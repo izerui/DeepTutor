@@ -46,7 +46,7 @@ export function ModeSwitch({
     <div
       role="group"
       aria-label={t("Conversation mode")}
-      className={`flex items-center gap-0.5 rounded-lg bg-[var(--muted)]/60 p-0.5 ${className}`}
+      className={`flex items-center gap-0.5 rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] p-0.5 ${className}`}
     >
       {modes.map((candidate) => {
         const active = candidate === mode;
@@ -75,7 +75,7 @@ export function ModeSwitch({
                 className={`h-[7px] w-[7px] rounded-full border transition-colors ${
                   active
                     ? "border-[var(--primary)] bg-[var(--primary)]"
-                    : "border-[var(--muted-foreground)]/45"
+                    : "border-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]"
                 }`}
               />
               {t(MASTERY_MODE_LABELS[candidate])}

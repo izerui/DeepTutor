@@ -12,6 +12,7 @@ import {
   CircleDashed,
   Copy,
   Footprints,
+  Lock,
   MapPin,
   MessageSquare,
   Pencil,
@@ -40,6 +41,18 @@ function Row({ icon: Icon, children }: { icon: typeof Bell; children: ReactNode 
     <div className="dt-cal-detail-row">
       <Icon aria-hidden size={15} strokeWidth={1.7} />
       <div className="min-w-0 flex-1">{children}</div>
+    </div>
+  )
+}
+
+function ReadOnlyNote({ children }: { children: ReactNode }) {
+  const { t } = useTranslation()
+  return (
+    <div className="dt-cal-readonly-note" role="note">
+      <Lock aria-hidden size={13} strokeWidth={2} />
+      <p>
+        <strong>{t('Read-only')}</strong> · <span>{children}</span>
+      </p>
     </div>
   )
 }
@@ -246,6 +259,9 @@ export function ReviewDetails({ item, onClose }: { item: ReviewItem; onClose: ()
         })}
         actions={<HeaderActionButton icon={X} label={t('Close')} onClick={onClose} />}
       />
+      <ReadOnlyNote>
+        {t('Reviews are scheduled from your forgetting curve. Open one to study; it leaves the calendar when done.')}
+      </ReadOnlyNote>
       <ul className="dt-cal-detail-links">
         {day.paths.map(path => (
           <li key={path.id}>
@@ -302,9 +318,7 @@ export function AutomationDetails({
           <p className="dt-cal-detail-notes">{run.message}</p>
         </Row>
       )}
-      <p className="dt-cal-detail-hint">
-        {t('Dito set this up in a conversation and runs it at that time.')}
-      </p>
+      <ReadOnlyNote>{t('Dito set this up in a conversation and runs it at that time.')}</ReadOnlyNote>
       <div className="dt-cal-detail-buttons">
         {run.session_id && (
           <Link

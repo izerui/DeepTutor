@@ -168,7 +168,7 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
                 const score = practiceScore(row);
                 const open = selected === row.id;
                 return (
-                  <tr key={row.id} className={`border-t border-[var(--border)] ${open ? "bg-[var(--muted)]/40" : ""}`}>
+                  <tr key={row.id} className={`border-t border-[var(--border)] ${open ? "bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]" : ""}`}>
                     <td className={`${cell} font-medium`}>
                       <button type="button" aria-expanded={open} className="text-[var(--foreground)] hover:underline"
                         onClick={() => setSelected(open ? null : row.id)}>

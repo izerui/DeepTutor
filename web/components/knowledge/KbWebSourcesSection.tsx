@@ -159,7 +159,7 @@ export default function KbWebSourcesSection({
       <div className="flex flex-col items-center justify-center gap-2 py-10">
         {error ? (
           <>
-            <p className="text-[12px] text-red-600 dark:text-red-400">
+            <p className="text-[12px] text-red-600">
               {error}
             </p>
             <button
@@ -221,7 +221,7 @@ export default function KbWebSourcesSection({
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50/60 p-2.5 text-[11.5px] text-red-700 dark:border-red-900/60 dark:bg-red-950/20 dark:text-red-300">
+        <div className="rounded-md border border-red-200 bg-red-50/60 p-2.5 text-[11.5px] text-red-700">
           {error}
         </div>
       )}
@@ -342,18 +342,18 @@ function WebSourceCard({
   const { t } = useTranslation();
   const statusColor =
     source.last_sync_status === "success"
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-emerald-600"
       : source.last_sync_status === "error"
-        ? "text-red-600 dark:text-red-400"
+        ? "text-red-600"
         : "text-[var(--muted-foreground)]";
   const lastSync = formatKnowledgeTimestamp(source.last_synced_at);
   const jobColor =
     job?.state === "running"
-      ? "text-blue-600 dark:text-blue-400"
+      ? "text-blue-600"
       : job?.state === "error" || job?.state === "interrupted"
-        ? "text-red-600 dark:text-red-400"
+        ? "text-red-600"
         : job?.state === "cancelled"
-          ? "text-amber-600 dark:text-amber-400"
+          ? "text-amber-600"
           : "text-[var(--muted-foreground)]";
   const nextRun =
     job?.state === "pending" && job.next_run_at
@@ -383,7 +383,7 @@ function WebSourceCard({
           )}
           {source.bilingual_pairings && source.bilingual_pairings.length > 0 && (
             <span
-              className="font-medium text-emerald-600 dark:text-emerald-400"
+              className="font-medium text-emerald-600"
               title={source.bilingual_pairings
                 .map(
                   (p) =>
@@ -441,12 +441,12 @@ function WebSourceCard({
           </label>
         </div>
         {source.last_sync_error && (
-          <p className="mt-1 text-[11px] text-red-600 dark:text-red-400">
+          <p className="mt-1 text-[11px] text-red-600">
             {source.last_sync_error}
           </p>
         )}
         {job?.error && (
-          <p className="mt-1 text-[11px] text-red-600 dark:text-red-400">
+          <p className="mt-1 text-[11px] text-red-600">
             {job.error}
           </p>
         )}

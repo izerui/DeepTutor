@@ -15,8 +15,8 @@ export const STATE_LABEL: Record<TaskState, string> = {
 };
 
 export const STATE_TONE: Record<TaskState, string> = {
-  open: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  completed: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+  open: "bg-sky-500/10 text-sky-700",
+  completed: "bg-emerald-500/10 text-emerald-700",
   closed: "bg-[var(--muted)] text-[var(--muted-foreground)]",
 };
 

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { notifyPartnersChanged } from "@/components/partners/PartnersRail";
 import PartnerAvatar from "@/components/partners/PartnerAvatar";
 import PartnerGroupChat from "@/components/partners/group/PartnerGroupChat";
 import GroupSessionPicker from "@/components/partners/group/GroupSessionPicker";
@@ -104,11 +105,11 @@ export default function PartnerGroupPage() {
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <header className="flex shrink-0 items-center justify-between gap-4 border-b border-[var(--border)] px-4 py-3 sm:px-6">
+      <header className="flex min-h-[64px] shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--border)] px-4 py-3 sm:px-6">
         <div className="flex min-w-0 items-center gap-3">
           <Link
             href="/partners"
-            className="shrink-0 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+            className="shrink-0 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] lg:hidden"
             aria-label={t("Back to Partners")}
           >
             <ArrowLeft size={17} />
@@ -120,10 +121,10 @@ export default function PartnerGroupPage() {
             {group.emoji || "👥"}
           </div>
           <div className="min-w-0">
-            <h1 className="truncate text-[14px] font-semibold text-[var(--foreground)]">
+            <h1 className="truncate font-serif text-[22px] font-bold leading-tight text-[var(--foreground)]">
               {group.name}
             </h1>
-            <div className="mt-0.5 flex items-center gap-2 text-[10.5px] text-[var(--muted-foreground)]">
+            <div className="mt-0.5 flex items-center gap-2 text-[13px] text-[var(--muted-foreground)]">
               <span>
                 {t("{{count}} members", { count: group.member_ids.length })}
               </span>
@@ -168,29 +169,29 @@ export default function PartnerGroupPage() {
             onClick={handleDownload}
             disabled={!groupMessages.length}
             aria-label={t("Download")}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 text-[11px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
           >
-            <Download size={12} />
+            <Download size={14} />
             {t("Download")}
           </button>
           <button
             type="button"
             onClick={() => setPanelOpen((value) => !value)}
-            className={`inline-flex h-8 items-center gap-1.5 rounded-lg border px-2.5 text-[11px] transition-colors ${
+            className={`inline-flex h-9 items-center gap-1.5 rounded-full border bg-[var(--card)] px-3.5 text-[13px] transition-colors ${
               panelOpen
                 ? "border-[var(--ring)] text-[var(--foreground)]"
                 : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             }`}
           >
-            <PanelRight size={12} />
+            <PanelRight size={14} />
             {t("Details")}
           </button>
           <button
             type="button"
             onClick={() => setEditing(true)}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 text-[11px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
           >
-            <Pencil size={12} />
+            <Pencil size={14} />
             {t("Manage")}
           </button>
         </div>
@@ -212,6 +213,7 @@ export default function PartnerGroupPage() {
           onSaved={(updated) => {
             setGroup(updated);
             setEditing(false);
+            notifyPartnersChanged();
           }}
           onDeleted={() => router.push("/partners")}
         />
@@ -353,7 +355,7 @@ function ManageGroupDialog({
                 onClick={() => toggle(partner.partner_id)}
                 className={`flex items-center gap-2 rounded-xl border p-2.5 text-left transition-colors ${
                   active
-                    ? "border-[var(--primary)] bg-[var(--primary)]/[0.04]"
+                    ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]"
                     : "border-[var(--border)] hover:border-[var(--ring)]"
                 }`}
               >

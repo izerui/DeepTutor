@@ -47,7 +47,7 @@ class UserRecord:
     created_at: str = ""
     disabled: bool = False
     # Avatar marker: "" (deterministic fallback), "icon:<name>:<color>" for a
-    # picked icon, or "img:<version>" when the user uploaded an image (the
+    # picked icon, "face:<kind>" for a picked eye face, or "img:<version>" when the user uploaded an image (the
     # version is bumped on every upload so clients can cache-bust).
     avatar: str = ""
 

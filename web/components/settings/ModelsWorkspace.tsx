@@ -846,7 +846,7 @@ function ModelEditor({
   return (
     <section
       aria-label={t("Model settings")}
-      // `border-[var(--primary)]/35` compiled to no rule at all, so this pane
+      // `border-[color-mix(in_srgb,var(--primary)_35%,transparent)]` compiled to no rule at all, so this pane
       // was drawing preflight's default grey border and read as unstyled.
       className="min-w-0 overflow-clip rounded-2xl border border-[color-mix(in_srgb,var(--primary)_35%,var(--border))]"
     >

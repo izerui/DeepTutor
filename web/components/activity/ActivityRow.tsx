@@ -132,7 +132,7 @@ export function ActivityRow({
                 {title}
               </span>
               <span
-                className={`min-w-0 truncate font-normal text-[var(--muted-foreground)]/50 ${
+                className={`min-w-0 truncate font-normal text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] ${
                   detailMono ? "font-mono text-[12.5px]" : ""
                 }`}
               >
@@ -162,7 +162,7 @@ export function ActivityRow({
         {expandable ? (
           <ChevronDown
             size={13}
-            className={`mt-1 shrink-0 text-[var(--muted-foreground)]/40 opacity-0 transition-[transform,opacity] duration-150 group-hover/row:opacity-100 ${
+            className={`mt-1 shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] opacity-0 transition-[transform,opacity] duration-150 group-hover/row:opacity-100 ${
               open ? "" : "-rotate-90"
             }`}
           />
@@ -176,7 +176,7 @@ export function ActivityRow({
           // column, so the detail visibly hangs from its own row. This is the
           // only rule in the stack — level one needs none, since the dots
           // already form an aligned axis.
-          className="dt-detail-in ml-[7px] mr-2 mt-1.5 max-h-[520px] overflow-y-auto border-l border-[var(--border)]/40 pl-[17px] pr-1"
+          className="dt-detail-in ml-[7px] mr-2 mt-1.5 max-h-[520px] overflow-y-auto border-l border-[color-mix(in_srgb,var(--border)_40%,transparent)] pl-[17px] pr-1"
         >
           {children}
         </StickyScroll>

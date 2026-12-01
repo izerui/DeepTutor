@@ -49,7 +49,7 @@ export default function NotebookRecordPicker({
       onClose={onClose}
       labelledBy="notebook-picker-title"
       className="p-4 backdrop-blur-md"
-      backdropClass="bg-[var(--background)]/65"
+      backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
       <div className="surface-card w-full max-w-4xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
@@ -62,7 +62,7 @@ export default function NotebookRecordPicker({
           )}
           onClose={onClose}
         />
-        <div className="bg-[var(--background)]/40 p-5">
+        <div className="bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-5">
           <NotebookSelector
             notebooks={notebooks}
             expandedNotebooks={expandedNotebooks}

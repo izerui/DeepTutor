@@ -215,7 +215,7 @@ function Installed({
         {apps.map((app, index) => (
           <li
             key={app.id}
-            className={`px-5 py-4 ${index > 0 ? "border-t border-[var(--border)]/60" : ""}`}
+            className={`px-5 py-4 ${index > 0 ? "border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)]" : ""}`}
           >
             <div className="flex flex-wrap items-start justify-between gap-3">
               <BrandIcon
@@ -229,7 +229,7 @@ function Installed({
                   <span className="text-[14px] font-semibold tracking-tight text-[var(--foreground)]">
                     {app.display_name}
                   </span>
-                  <code className="rounded bg-[var(--muted)]/60 px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">
+                  <code className="rounded bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">
                     {app.tool_name}
                   </code>
                   <TrustChip trust={app.trust} pinned={Boolean(app.pin)} />
@@ -245,7 +245,7 @@ function Installed({
                     {app.description}
                   </p>
                 )}
-                <p className="mt-1.5 text-[11px] text-[var(--muted-foreground)]/80">
+                <p className="mt-1.5 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                   {app.installed_at
                     ? t("Installed {{when}}", {
                         when: formatDay(app.installed_at, i18n.language),
@@ -309,7 +309,7 @@ function Installed({
 
       <p className="text-[11.5px] text-[var(--muted-foreground)]">
         {t("Installed under")}{" "}
-        <span className="font-mono text-[var(--foreground)]/65">
+        <span className="font-mono text-[color-mix(in_srgb,var(--foreground)_65%,transparent)]">
           {"data/cli-apps"}
         </span>
         {" — "}
@@ -462,7 +462,7 @@ function Store({
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           placeholder={t("Search CLI apps…")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)]/70 focus:border-[var(--ring)]"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[var(--ring)]"
           spellCheck={false}
         />
       </div>
@@ -557,7 +557,7 @@ function EntryCard({
           onOpen();
         }
       }}
-      className="group flex cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[var(--foreground)]/30 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
+      className="group flex cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
     >
       <div className="flex items-start gap-2.5">
         <BrandIcon namespace="cli" id={entry.id} name={entry.display_name} />
@@ -678,11 +678,11 @@ function EntryDetail({
       )}
       {entry.installable && (
         <Field label={t("Installs")}>
-          <code className="break-all font-mono text-[11.5px] text-[var(--foreground)]/80">
+          <code className="break-all font-mono text-[11.5px] text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">
             {entry.install_target}
           </code>
           {!entry.pinned && (
-            <span className="mt-1.5 block text-[11.5px] text-amber-700 dark:text-amber-400">
+            <span className="mt-1.5 block text-[11.5px] text-amber-700">
               {t(
                 "This resolves to whatever that source publishes today — it is not pinned to a reviewed revision.",
               )}
@@ -692,7 +692,7 @@ function EntryDetail({
       )}
       {entry.installable && (
         <Field label={t("Tool name in chat")}>
-          <code className="font-mono text-[11.5px] text-[var(--foreground)]/80">
+          <code className="font-mono text-[11.5px] text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">
             {`cli_${entry.id}`}
           </code>
         </Field>
@@ -737,7 +737,7 @@ function EntryDetail({
           )}
         </Banner>
       ) : (
-        <div className="space-y-3 rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40 px-5 py-5">
+        <div className="space-y-3 rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-5 py-5">
           {error !== null && (
             <Banner tone="error">{error || t("Something went wrong.")}</Banner>
           )}
@@ -766,7 +766,7 @@ function EntryDetail({
             </span>
           </div>
           {log && (
-            <details className="rounded-lg border border-[var(--border)]/60 bg-[var(--background)]/60">
+            <details className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)]">
               <summary className="cursor-pointer px-3 py-2 text-[12px] font-medium text-[var(--muted-foreground)]">
                 {t("Install output")}
               </summary>
@@ -787,10 +787,10 @@ const secondaryButton =
   "inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-60";
 
 const okChip =
-  "inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400";
+  "inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600";
 
 const warnChip =
-  "inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700 dark:text-amber-400";
+  "inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700";
 
 /**
  * Where the code came from, and whether the install is fixed to one revision.
@@ -803,7 +803,7 @@ function TrustChip({ trust, pinned }: { trust: string; pinned: boolean }) {
   const { t } = useTranslation();
   if (trust === "first-party") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:text-emerald-400">
+      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700">
         <ShieldCheck size={9} />
         {t("Pinned")}
       </span>
@@ -856,8 +856,8 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-[var(--border)]/60 bg-[var(--card)]/40 px-4 py-3">
-      <div className="mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]/80">
+    <div className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3">
+      <div className="mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
         {label}
       </div>
       <div className="text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
@@ -876,8 +876,8 @@ function Banner({
 }) {
   const styles = {
     error: "border-red-500/40 bg-red-500/5 text-red-500",
-    warn: "border-amber-500/25 bg-amber-500/10 text-amber-700 dark:text-amber-400",
-    info: "border-[var(--border)] bg-[var(--muted)]/40 text-[var(--muted-foreground)]",
+    warn: "border-amber-500/25 bg-amber-500/10 text-amber-700",
+    info: "border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] text-[var(--muted-foreground)]",
   }[tone];
   return (
     <div
@@ -906,8 +906,8 @@ function Empty({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/40 px-6 py-14 text-center">
-      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--muted)]/60 text-[var(--muted-foreground)]">
+    <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
+      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
         <Terminal size={18} />
       </div>
       <p className="text-[14px] font-medium text-[var(--foreground)]">
@@ -979,15 +979,15 @@ function FilterChip({
         active
           ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
           : muted
-            ? "border-dashed border-[var(--border)] text-[var(--muted-foreground)]/80 hover:text-[var(--foreground)]"
-            : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--foreground)]/30 hover:text-[var(--foreground)]"
+            ? "border-dashed border-[var(--border)] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] hover:text-[var(--foreground)]"
+            : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >
       {label}
       {typeof count === "number" && (
         <span
           className={`tabular-nums ${
-            active ? "opacity-80" : "text-[var(--muted-foreground)]/70"
+            active ? "opacity-80" : "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
           }`}
         >
           {count}

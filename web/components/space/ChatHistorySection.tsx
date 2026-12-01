@@ -1,6 +1,9 @@
 "use client";
 
-import { pageGridClass } from '@/components/layout/FeaturePage'
+import {
+  SEGMENT_TRACK_CLASS,
+  segmentTabClass,
+} from '@/components/layout/FeaturePage'
 import { navigateTask } from "@/lib/workspace-scope";
 import { sessionWorkspaceId } from "@/lib/session-api";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -15,6 +18,8 @@ import {
 import { useTranslation } from "react-i18next";
 import OrganizedSessionList from "@/components/courses/OrganizedSessionList";
 import ArchivedConversations from "@/components/space/ArchivedConversations";
+import ChatHistoryTable from "@/components/space/ChatHistoryTable";
+import { listCourses, type StudyCourse } from "@/lib/courses-api";
 import SpaceSectionHeader from "@/components/space/SpaceSectionHeader";
 import { useAppShell } from "@/context/AppShellContext";
 import {
@@ -75,9 +80,14 @@ export default function ChatHistorySection({
   const [searchError, setSearchError] = useState(false);
   const [searchVersion, setSearchVersion] = useState(0);
   const searchGenerationRef = useRef(0);
-  const [courseFilter] = useState("all");
+  const [courses, setCourses] = useState<StudyCourse[]>([]);
+  const [courseFilter, setCourseFilter] = useState("all");
   const [kindFilter, setKindFilter] = useState("all");
   const [archiveFilter, setArchiveFilter] = useState("active");
+  // "table" is the 2026-12 prototype; "grouped" keeps the organised list with
+  // its rename / pin / move-to-subject menu.
+  const [view, setView] = useState<"table" | "grouped">("table");
+  const [archivingId, setArchivingId] = useState<string | null>(null);
 
   // ``quiet`` refetches without swapping the panel for its skeleton: a restore
   // acts on one row and says so on that row, so blanking the whole archive
@@ -88,14 +98,17 @@ export default function ChatHistorySection({
       // Topic and collection labels only name which surface an archived
       // conversation came from, so losing them costs that line, never the
       // conversation.
-      const [nextSessions, nextTopics, nextCollections] = await Promise.all([
+      const [nextSessions, nextTopics, nextCollections, nextCourses] = await Promise.all([
         listAllSessions({ force, allWorkspaces: true }),
         fetchMasteryTopicIndex().catch(() => [] as MasteryTopicLabel[]),
         fetchReadingCollectionIndex().catch(
           () => [] as ReadingCollectionLabel[],
         ),
+        // Subjects only label and filter rows; the list stands without them.
+        listCourses({ force }).catch(() => [] as StudyCourse[]),
       ]);
       setSessions(nextSessions);
+      setCourses(nextCourses);
       setMasteryTopics(nextTopics);
       setReadingCollections(nextCollections);
     } finally {
@@ -153,6 +166,22 @@ export default function ChatHistorySection({
       controller?.abort();
     };
   }, [query, searchVersion]);
+
+  // Subjects offered as filters: every active one, plus an archived subject
+  // that still has conversations here.
+  const subjectOptions = useMemo(
+    () =>
+      courses.filter(
+        (course) =>
+          course.status !== "archived" ||
+          sessions.some((s) => s.preferences?.course_id === course.id),
+      ),
+    [courses, sessions],
+  );
+  const archivedCount = useMemo(
+    () => sessions.filter((s) => s.preferences?.archived).length,
+    [sessions],
+  );
 
   const filteredSessions = useMemo(() => {
     const source = query.trim() ? searchResults : sessions;
@@ -279,6 +308,25 @@ export default function ChatHistorySection({
     [filteredSessions, reload],
   );
 
+  const handleArchive = useCallback(
+    async (sessionId: string) => {
+      setArchivingId(sessionId);
+      try {
+        await handleOrganize(sessionId, { archived: true });
+      } finally {
+        setArchivingId(null);
+      }
+    },
+    [handleOrganize],
+  );
+
+  const tableShown =
+    view === "table" &&
+    !loading &&
+    !searchLoading &&
+    !searchError &&
+    filteredSessions.length > 0;
+
   const HeaderIcon = icon ?? History;
   const headerTitle = title ?? t("Chat History");
   const headerDescription =
@@ -302,7 +350,7 @@ export default function ChatHistorySection({
             type="button"
             onClick={() => void reload(true)}
             disabled={loading || searchLoading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)]/50 px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-40"
           >
             {loading || searchLoading ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -314,22 +362,19 @@ export default function ChatHistorySection({
         }
       />
 
-      <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
-        <div className="border-b border-[var(--border)]/60 px-4 py-3">
-          <label className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--muted-foreground)] focus-within:border-[var(--ring)]">
-            <Search size={14} strokeWidth={1.7} />
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              maxLength={200}
-              placeholder={t("Search chat history...")}
-              className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]/55"
-            />
-          </label>
-          {/* Course filter temporarily hidden pending further product work;
-              courseFilter stays at its "all" default so filteredSessions is
-              unaffected. */}
-          <div className={`mt-2 ${pageGridClass(2)}`}>
+      <section>
+        <div className="mb-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="flex min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-[14px] text-[var(--muted-foreground)] focus-within:border-[var(--ring)] sm:max-w-[300px]">
+              <Search size={15} strokeWidth={1.7} />
+              <input
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                maxLength={200}
+                placeholder={t("Search chat history...")}
+                className="min-w-0 flex-1 bg-transparent text-[14px] text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]"
+              />
+            </label>
             <label className="sr-only" htmlFor="history-kind-filter">
               {t("Filter by conversation type")}
             </label>
@@ -337,35 +382,102 @@ export default function ChatHistorySection({
               id="history-kind-filter"
               value={kindFilter}
               onChange={(event) => setKindFilter(event.target.value)}
-              className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+              className="h-9 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
             >
               <option value="all">{t("All conversation types")}</option>
               <option value="chat">{t("Main conversations")}</option>
               <option value="selection_tutor">{t("Tutor threads")}</option>
             </select>
-            <label className="sr-only" htmlFor="history-archive-filter">
-              {t("Filter by archive status")}
-            </label>
-            <select
-              id="history-archive-filter"
-              value={archiveFilter}
-              onChange={(event) => setArchiveFilter(event.target.value)}
-              className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+            <div
+              role="tablist"
+              aria-label={t("Filter by archive status")}
+              className={`${SEGMENT_TRACK_CLASS} sm:ml-auto`}
             >
-              <option value="active">{t("Active")}</option>
-              <option value="archived">{t("Archived")}</option>
-              <option value="all">{t("Active and archived")}</option>
-            </select>
+              {(
+                [
+                  ["active", t("Ongoing")],
+                  ["archived", `${t("Archived")} ${archivedCount}`],
+                  ["all", t("All")],
+                ] as const
+              ).map(([value, label]) => (
+                <button
+                  key={value}
+                  type="button"
+                  role="tab"
+                  aria-selected={archiveFilter === value}
+                  onClick={() => setArchiveFilter(value)}
+                  className={segmentTabClass(archiveFilter === value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="mt-2.5 flex flex-wrap items-center gap-2">
+            {subjectOptions.length > 0 ? (
+              <div
+                role="tablist"
+                aria-label={t("Filter by subject")}
+                className={SEGMENT_TRACK_CLASS}
+              >
+                {[
+                  { id: "all", name: t("All") },
+                  ...subjectOptions.map((c) => ({ id: c.id, name: c.name })),
+                  { id: "unclassified", name: t("Unclassified") },
+                ].map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={courseFilter === option.id}
+                    onClick={() => setCourseFilter(option.id)}
+                    className={segmentTabClass(courseFilter === option.id)}
+                  >
+                    {option.name}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            <div
+              role="tablist"
+              aria-label={t("History layout")}
+              className={`${SEGMENT_TRACK_CLASS} ml-auto`}
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "table"}
+                onClick={() => setView("table")}
+                className={segmentTabClass(view === "table")}
+              >
+                {t("Table")}
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={view === "grouped"}
+                onClick={() => setView("grouped")}
+                className={segmentTabClass(view === "grouped")}
+              >
+                {t("Grouped")}
+              </button>
+            </div>
           </div>
         </div>
 
-        <div className="px-3 py-3">
+        <div
+          className={
+            tableShown
+              ? ""
+              : "rounded-2xl border border-[var(--border)] bg-[var(--card)] px-3 py-3"
+          }
+        >
           {loading || searchLoading ? (
             <div className="space-y-2 p-2">
               {[0, 1, 2, 3].map((item) => (
                 <div
                   key={item}
-                  className="h-8 animate-pulse rounded bg-[var(--muted)]/45"
+                  className="h-8 animate-pulse rounded bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                 />
               ))}
             </div>
@@ -381,6 +493,24 @@ export default function ChatHistorySection({
                 {t("Retry")}
               </button>
             </div>
+          ) : view === "table" ? (
+            filteredSessions.length === 0 ? (
+              <p className="px-2 py-10 text-center text-[14px] text-[var(--muted-foreground)]">
+                {archiveFilter === "archived" && !query.trim()
+                  ? t("Nothing is archived yet.")
+                  : t("No conversations match these filters.")}
+              </p>
+            ) : (
+              <ChatHistoryTable
+                sessions={filteredSessions}
+                courses={courses}
+                busyId={restoringId ?? archivingId}
+                onOpen={handleSelect}
+                onArchive={(id) => void handleArchive(id)}
+                onRestore={(id) => void handleRestore(id)}
+                onDelete={(id) => void handleDelete(id)}
+              />
+            )
           ) : archiveFilter === "archived" ? (
             <ArchivedConversations
               buckets={archiveBuckets}

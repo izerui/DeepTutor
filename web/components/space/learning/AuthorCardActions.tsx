@@ -9,7 +9,7 @@ import type { AuthorTemplate } from '@/lib/teaching-api'
 import { unpublishableReason } from './teaching'
 
 const BUTTON =
-  'inline-flex h-8 items-center gap-1 rounded-md border border-[var(--border)] px-2 font-medium text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40'
+  'inline-flex h-8 items-center gap-1 rounded-md border border-[var(--border)] px-2 font-medium text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]'
 
 function TemplateStatus({ template }: { template: AuthorTemplate }) {
   const { t } = useTranslation()

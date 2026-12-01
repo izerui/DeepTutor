@@ -40,11 +40,11 @@ export function MyListings() {
         <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
           {rows.map((entry) => (
             <li key={`${entry.kind}:${entry.id}`}>
-              <Link href={manageHref(entry)} className="flex flex-wrap items-center gap-2 p-2.5 text-[12.5px] hover:bg-[var(--muted)]/40">
+              <Link href={manageHref(entry)} className="flex flex-wrap items-center gap-2 p-2.5 text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
                 <span className="w-24 shrink-0 text-[11px] text-[var(--muted-foreground)]">{kindLabel(entry.kind, t)}</span>
                 <span className="min-w-0 flex-1 truncate font-medium">{entry.title}</span>
                 {entry.needs_classification && (
-                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+                  <span className="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-700">
                     {t("Needs classification")}
                   </span>
                 )}

@@ -133,7 +133,7 @@ export default function DocumentParsingSettingsPage() {
       )}
 
       {!loading && error && (
-        <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600 dark:text-red-300">
+        <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600">
           {error}
         </div>
       )}
@@ -172,7 +172,7 @@ export default function DocumentParsingSettingsPage() {
                     className={`flex items-start justify-between gap-4 rounded-xl border px-4 py-3 text-left transition-colors disabled:opacity-60 ${
                       active
                         ? "border-[var(--foreground)] bg-[var(--card)]"
-                        : "border-[var(--border)] hover:border-[var(--foreground)]/40"
+                        : "border-[var(--border)] hover:border-[color-mix(in_srgb,var(--foreground)_40%,transparent)]"
                     }`}
                   >
                     <div className="min-w-0">
@@ -313,8 +313,8 @@ function ReadinessBadge({ readiness }: { readiness?: Readiness }) {
     <span
       className={`inline-flex items-center gap-1 text-[12px] ${
         readiness.ready
-          ? "text-emerald-600 dark:text-emerald-400"
-          : "text-amber-600 dark:text-amber-400"
+          ? "text-emerald-600"
+          : "text-amber-600"
       }`}
     >
       {readiness.ready ? (
@@ -336,7 +336,7 @@ function ReadinessNotice({ readiness }: { readiness?: Readiness }) {
   if (!readiness) return null;
   if (readiness.ready) {
     return (
-      <div className="flex items-center gap-1.5 py-3.5 text-[12px] text-emerald-600 dark:text-emerald-400">
+      <div className="flex items-center gap-1.5 py-3.5 text-[12px] text-emerald-600">
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
         {t("Ready to parse.")}
       </div>
@@ -344,7 +344,7 @@ function ReadinessNotice({ readiness }: { readiness?: Readiness }) {
   }
   return (
     <div className="py-3.5">
-      <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-[12px] leading-relaxed text-amber-700 dark:text-amber-300">
+      <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-[12px] leading-relaxed text-amber-700">
         <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         <span className="min-w-0">{t(readiness.message)}</span>
       </div>
@@ -539,8 +539,8 @@ function DoclingPanel({
                   <span
                     className={`inline-flex max-w-[40vw] items-center gap-1 text-[12px] ${
                       testResult.ok
-                        ? "text-emerald-600 dark:text-emerald-400"
-                        : "text-red-600 dark:text-red-400"
+                        ? "text-emerald-600"
+                        : "text-red-600"
                     }`}
                   >
                     {testResult.ok ? (
@@ -770,8 +770,8 @@ function TikaPanel({
               <span
                 className={`inline-flex max-w-[40vw] items-center gap-1 text-[12px] ${
                   testResult.ok
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-red-600 dark:text-red-400"
+                    ? "text-emerald-600"
+                    : "text-red-600"
                 }`}
               >
                 {testResult.ok ? (
@@ -1176,10 +1176,10 @@ function JobLog({
       <div
         className={`mb-2 inline-flex items-center gap-1.5 text-[12px] ${
           job.state === "done"
-            ? "text-emerald-600 dark:text-emerald-400"
+            ? "text-emerald-600"
             : job.state === "running"
               ? "text-[var(--muted-foreground)]"
-              : "text-red-600 dark:text-red-400"
+              : "text-red-600"
         }`}
       >
         {job.state === "running" ? (
@@ -1196,7 +1196,7 @@ function JobLog({
             : job.message || job.state}
       </div>
       {job.lines.length > 0 && (
-        <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[var(--border)]/60 bg-[var(--card)] px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+        <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--muted-foreground)]">
           {job.lines.join("\n")}
         </pre>
       )}

@@ -86,7 +86,7 @@ export function PassStandardControl({
                 aria-checked={item.value === current}
                 disabled={busy}
                 onClick={() => void choose(item.value)}
-                className={`h-7 rounded-md px-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40 disabled:opacity-60 ${
+                className={`h-7 rounded-md px-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60 ${
                   item.value === current
                     ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -106,7 +106,7 @@ export function PassStandardControl({
         )}
       </p>
       {error && (
-        <p role="alert" className="text-[11.5px] text-red-600 dark:text-red-400">
+        <p role="alert" className="text-[11.5px] text-red-600">
           {error}
         </p>
       )}

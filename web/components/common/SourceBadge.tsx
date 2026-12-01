@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import { provenanceLabel, type Provenance } from "@/lib/provenance";
 
 const TONE: Record<Provenance["kind"], string> = {
-  shared: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  school: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
+  shared: "bg-sky-500/10 text-sky-700",
+  school: "bg-violet-500/10 text-violet-700",
   own: "bg-[var(--muted)] text-[var(--muted-foreground)]",
 };
 

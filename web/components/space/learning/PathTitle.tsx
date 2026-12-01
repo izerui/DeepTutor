@@ -96,7 +96,7 @@ export function PathTitle({
               type="button"
               onClick={() => setEditing(true)}
               aria-label={t("Rename")}
-              className="shrink-0 cursor-pointer rounded-lg p-1.5 text-[var(--muted-foreground)]/60 transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+              className="shrink-0 cursor-pointer rounded-lg p-1.5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
             >
               <Pencil className="h-4 w-4" />
             </button>

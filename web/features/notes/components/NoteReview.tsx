@@ -7,6 +7,7 @@ import './note-library.css'
 import { FileDown, Layers, X } from 'lucide-react'
 import { exportNoteFlashcards, noteRequest } from '@/lib/notes-api'
 import PickerShell from '@/components/common/PickerShell'
+import Tooltip from '@/shared/ui/Tooltip'
 interface Card {
   page_id: string
   page_title: string
@@ -15,7 +16,12 @@ interface Card {
   front: string
   back: string
 }
-export default function NoteReview() {
+export default function NoteReview({
+  variant = 'library',
+}: {
+  /** `toolbar`: the notebook bar's always-present entry, empty or not. */
+  variant?: 'library' | 'toolbar'
+} = {}) {
   const { t } = useTranslation()
   const [cards, setCards] = useState<Card[]>([])
   const [open, setOpen] = useState(false)
@@ -24,7 +30,7 @@ export default function NoteReview() {
   const [busy, setBusy] = useState(false)
   useEffect(() => {
     void noteRequest<{ cards: Card[] }>('/review/due')
-      .then(r => setCards(r.cards))
+      .then(r => setCards(Array.isArray(r?.cards) ? r.cards : []))
       .catch(e => setError(String(e)))
   }, [])
   const card = cards[0]
@@ -56,20 +62,32 @@ export default function NoteReview() {
       setBusy(false)
     }
   }
-  if (!cards.length && !open) return null
+  if (variant === 'library' && !cards.length && !open) return null
+  const show = () => {
+    setRevealed(false)
+    setOpen(true)
+  }
   return (
     <>
-      <button
-        className="dt-notes-review-trigger"
-        onClick={() => {
-          setRevealed(false)
-          setOpen(true)
-        }}
-      >
-        <Layers size={14} strokeWidth={1.7} />
-        {t('Review flashcards')}
-        <span className="dt-notes-review-count">{cards.length}</span>
-      </button>
+      {variant === 'toolbar' ? (
+        <Tooltip label={t('Review flashcards')} side="bottom">
+          <button
+            className={`dt-note-tool ${open ? 'is-active' : ''}`}
+            aria-label={t('Review flashcards')}
+            onClick={show}
+          >
+            <Layers size={15} strokeWidth={1.7} />
+            <span className="dt-note-tool-label">{t('Flashcard review')}</span>
+            {cards.length > 0 && <span className="dt-note-tool-count">{cards.length}</span>}
+          </button>
+        </Tooltip>
+      ) : (
+        <button className="dt-notes-review-trigger" onClick={show}>
+          <Layers size={14} strokeWidth={1.7} />
+          {t('Review flashcards')}
+          <span className="dt-notes-review-count">{cards.length}</span>
+        </button>
+      )}
       <PickerShell open={open} onClose={() => setOpen(false)} ariaLabel={t('Review flashcards')}>
         <div className="dt-notes-review">
           <header>

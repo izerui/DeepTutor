@@ -102,12 +102,12 @@ export function SessionCamp({
                   key={session.session_id}
                   type="button"
                   onClick={() => openStudy(session.session_id)}
-                  className="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[var(--accent)]/70"
+                  className="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--accent)_70%,transparent)]"
                 >
                   <span
                     className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
                       running
-                        ? "bg-[var(--primary)]/10 text-[var(--primary)]"
+                        ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
                         : "bg-[var(--muted)] text-[var(--muted-foreground)]"
                     }`}
                   >
@@ -127,7 +127,7 @@ export function SessionCamp({
                         : `${session.message_count} ${t("messages")} · ${formatRelative(session.updated_at, zh)}`}
                     </span>
                     {session.last_message && (
-                      <span className="mt-1 block truncate text-[11px] text-[var(--muted-foreground)]/75">
+                      <span className="mt-1 block truncate text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
                         {session.last_message}
                       </span>
                     )}
@@ -139,7 +139,7 @@ export function SessionCamp({
             <button
               type="button"
               onClick={() => openStudy()}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border)] py-2.5 text-xs font-medium text-[var(--muted-foreground)] hover:border-[var(--primary)]/40 hover:text-[var(--foreground)]"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border)] py-2.5 text-xs font-medium text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
             >
               <Plus className="h-3.5 w-3.5" />
               {t("Start from a fresh angle")}

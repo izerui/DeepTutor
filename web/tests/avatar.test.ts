@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import {
   AVATAR_COLOR_NAMES,
   AVATAR_COLORS,
+  AVATAR_FACE_KINDS,
   AVATAR_ICON_NAMES,
   fallbackAvatarFor,
   parseAvatarMarker,
@@ -91,6 +92,9 @@ test("parseAvatarMarker degrades everything else to the fallback", () => {
     "icon:leaf:teal:extra",
     "../etc/passwd",
     "javascript:alert(1)",
+    "face:",
+    "face:unknown",
+    "face:mint:extra",
   ];
   for (const input of fallbackInputs) {
     assert.deepEqual(
@@ -99,4 +103,10 @@ test("parseAvatarMarker degrades everything else to the fallback", () => {
       `input: ${String(input)}`,
     );
   }
+});
+
+test("parseAvatarMarker classifies known eye-face markers", () => {
+  assert.deepEqual(parseAvatarMarker("face:mint"), { kind: "face", face: "mint" });
+  assert.deepEqual(parseAvatarMarker(" face:tutor "), { kind: "face", face: "tutor" });
+  assert.equal(new Set(AVATAR_FACE_KINDS).size, AVATAR_FACE_KINDS.length);
 });

@@ -38,7 +38,7 @@ export function StatusDot({
       : state === "awaiting"
         ? "bg-[var(--warning)]"
         : state === "running"
-          ? "bg-blue-600 dark:bg-blue-400"
+          ? "bg-blue-600"
           : "bg-[var(--muted-foreground)] opacity-40 group-hover/row:opacity-70";
 
   return (

@@ -48,7 +48,7 @@ export default function BlockBodyEditor({
   };
 
   return (
-    <div className="space-y-2 rounded-xl border border-[var(--primary)]/40 bg-[var(--card)] p-2">
+    <div className="space-y-2 rounded-xl border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[var(--card)] p-2">
       <textarea
         ref={textareaRef}
         value={draft}
@@ -65,7 +65,7 @@ export default function BlockBodyEditor({
             void commit();
           }
         }}
-        className="w-full resize-y rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] leading-relaxed text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+        className="w-full resize-y rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] leading-relaxed text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
       />
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] text-[var(--muted-foreground)]">

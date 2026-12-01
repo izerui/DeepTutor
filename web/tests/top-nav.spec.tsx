@@ -4,7 +4,14 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { isTopNavActive, MORE_NAV, TOP_NAV } from "@/components/sidebar/nav-entries";
 
-const fixture = vi.hoisted(() => ({ pathname: "/start", llm: true }));
+const fixture = vi.hoisted(() => ({
+  pathname: "/start",
+  llm: true,
+  workspaceId: "",
+  due: 0,
+  select: vi.fn(),
+  workspaces: [] as Array<{ workspace_id: string; display_name: string; kind: string; archived: boolean }>,
+}));
 
 vi.mock("next/navigation", () => ({
   usePathname: () => fixture.pathname,
@@ -16,8 +23,10 @@ vi.mock("react-i18next", () => ({
 vi.mock("@/components/access/CapabilityAccessContext", () => ({
   useCapabilityAccess: () => ({ has: (capability: string) => capability !== "llm" || fixture.llm }),
 }));
+const auth = vi.hoisted(() => ({ username: "chen" }));
 vi.mock("@/lib/auth", () => ({
-  fetchAuthStatus: () => Promise.resolve({ enabled: true, authenticated: true, username: "chen", role: "student" }),
+  fetchAuthStatus: () => Promise.resolve({ enabled: true, authenticated: true, username: auth.username, role: "student" }),
+  invalidateAuthStatusCache: () => undefined,
 }));
 vi.mock("@/components/notifications/NotificationBell", () => ({ NotificationBell: () => null }));
 vi.mock("@/components/sidebar/VersionBadge", () => ({ VersionBadge: () => null }));
@@ -25,12 +34,26 @@ vi.mock("@/components/auth/ProfileLink", () => ({ ProfileLink: () => <a href="/p
 vi.mock("@/components/auth/AdminLink", () => ({ AdminLink: () => null }));
 vi.mock("@/components/auth/LogoutButton", () => ({ LogoutButton: () => <button type="button">Sign out</button> }));
 vi.mock("@/components/UserAvatar", () => ({ UserAvatar: () => <span /> }));
+vi.mock("@/hooks/useChatWorkspaces", () => ({ useChatWorkspaces: () => ({ workspaces: fixture.workspaces, error: "" }) }));
+vi.mock("@/lib/practice-api", () => ({ getPracticeSummary: () => Promise.resolve({ due: fixture.due }) }));
+vi.mock("@/lib/workspace-scope", () => ({
+  activeWorkspaceId: () => fixture.workspaceId,
+  assetPath: (path: string) => path,
+  selectWorkspace: (...args: unknown[]) => fixture.select(...args),
+  scopedUrl: (path: string) => path,
+  inWorkspace: (path: string) => path,
+}));
 
 import TopNav from "@/components/layout/TopNav";
 
 afterEach(() => {
+  auth.username = "chen";
   fixture.pathname = "/start";
   fixture.llm = true;
+  fixture.workspaceId = "";
+  fixture.due = 0;
+  fixture.workspaces = [];
+  fixture.select.mockReset();
 });
 
 const entry = (href: string) => [...TOP_NAV, ...MORE_NAV].find((item) => item.href === href)!;
@@ -92,4 +115,42 @@ describe("TopNav", () => {
     expect(screen.getByRole("link", { name: "Settings" })).toHaveAttribute("href", "/settings");
     expect(screen.getByRole("button", { name: "Sign out" })).toBeInTheDocument();
   });
+});
+
+describe("TopNav workspace and due reviews", () => {
+  it("names the active workspace and switches on the same page", async () => {
+    fixture.pathname = "/learning/practice";
+    fixture.workspaceId = "ws-kaoyan";
+    fixture.workspaces = [
+      { workspace_id: "ws-kaoyan", display_name: "Kaoyan 2027", kind: "workspace", archived: false },
+      { workspace_id: "ws-g10", display_name: "Grade 10", kind: "workspace", archived: false },
+    ];
+    render(<TopNav />);
+    await screen.findByText("chen");
+    fireEvent.click(screen.getByRole("button", { name: "Workspace" }));
+    expect(screen.getByRole("menuitemradio", { name: /Kaoyan 2027/ })).toHaveAttribute("aria-checked", "true");
+    fireEvent.click(screen.getByRole("menuitemradio", { name: /Grade 10/ }));
+    expect(fixture.select).toHaveBeenCalledWith("ws-g10", "/learning/practice");
+  });
+
+  it("hides the switcher without workspaces and shows due reviews only when some are due", async () => {
+    fixture.due = 0;
+    const view = render(<TopNav />);
+    await screen.findByText("chen");
+    expect(screen.queryByRole("button", { name: "Workspace" })).toBeNull();
+    expect(screen.queryByText(/reviews due/)).toBeNull();
+    view.unmount();
+    fixture.due = 3;
+    render(<TopNav />);
+    const chip = await screen.findByRole("link", { name: /reviews due/ });
+    expect(chip.getAttribute("href")).toContain("/learning/practice");
+  });
+});
+
+it("re-reads the account after the profile changes (new avatar without a reload)", async () => {
+  render(<TopNav />);
+  await screen.findByText("chen");
+  auth.username = "chen-renamed";
+  window.dispatchEvent(new Event("deeptutor:auth-profile-changed"));
+  expect(await screen.findByText("chen-renamed")).toBeInTheDocument();
 });

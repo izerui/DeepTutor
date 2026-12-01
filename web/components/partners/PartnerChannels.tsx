@@ -13,8 +13,11 @@ import { apiFetch, apiUrl } from "@/lib/api";
 import {
   supportsChannelOnboarding,
   getChannelSchemas,
+  getPartnerChannelRuntime,
   type ChannelsSchemaResponse,
+  type PartnerChannelRuntimeResponse,
 } from "@/lib/partners-api";
+import { CHANNEL_BADGE_CLASS, channelBadge } from "@/components/partners/channel-status";
 import {
   SchemaField,
   defaultFor,
@@ -24,6 +27,8 @@ import WeixinQrLogin from "@/components/partners/WeixinQrLogin";
 import ChannelIcon from "@/components/partners/ChannelIcon";
 import ChannelOnboardingPanel from "@/components/partners/ChannelOnboardingPanel";
 import ChannelRuntimeStatus from "@/components/partners/ChannelRuntimeStatus";
+
+const RUNTIME_REFRESH_MS = 5000;
 
 const LEGACY_GLOBAL_DELIVERY_KEYS = new Set([
   "send_progress",
@@ -59,6 +64,30 @@ export default function PartnerChannels({
   const [saving, setSaving] = useState(false);
   /** dot-paths of secrets the user has explicitly toggled to plaintext. */
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
+  /** Saved, live listener state per channel — drives the list badges. */
+  const [runtime, setRuntime] = useState<PartnerChannelRuntimeResponse | null>(null);
+
+  const loadRuntime = useCallback(async () => {
+    try {
+      setRuntime(await getPartnerChannelRuntime(partnerId));
+    } catch {
+      setRuntime(null);
+    }
+  }, [partnerId]);
+
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | null = null;
+    let cancelled = false;
+    const tick = async () => {
+      if (document.visibilityState === "visible") await loadRuntime();
+      if (!cancelled) timer = setTimeout(tick, RUNTIME_REFRESH_MS);
+    };
+    void tick();
+    return () => {
+      cancelled = true;
+      if (timer) clearTimeout(timer);
+    };
+  }, [loadRuntime]);
 
   const loadCatalog = useCallback(async () => {
     setCatalogError(false);
@@ -126,7 +155,8 @@ export default function PartnerChannels({
   const onWeixinConnected = useCallback(() => {
     onToast(t("WeChat connected."));
     void loadDetail();
-  }, [loadDetail, onToast, t]);
+    void loadRuntime();
+  }, [loadDetail, loadRuntime, onToast, t]);
 
   const toggleSecret = useCallback((path: string) => {
     setRevealed((prev) => {
@@ -153,6 +183,7 @@ export default function PartnerChannels({
       if (res.ok) {
         onToast(t("Channels saved"));
         await loadDetail();
+        void loadRuntime();
       } else if (res.status === 422) {
         const err = (await res.json().catch(() => ({}))) as {
           detail?:
@@ -199,7 +230,7 @@ export default function PartnerChannels({
 
   if (!schemaCatalog || detailError) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-8 text-amber-700 dark:text-amber-300">
+      <div className="flex flex-col items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-8 text-amber-700">
         <p className="text-[13px]">{t("Could not load this section.")}</p>
         <button
           type="button"
@@ -233,7 +264,7 @@ export default function PartnerChannels({
   return (
     <div className="space-y-4">
       {reloadError && (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700 dark:text-amber-300">
+        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700">
           <strong className="font-medium">
             {t("Channel listeners failed to restart:")}
           </strong>{" "}
@@ -261,7 +292,7 @@ export default function PartnerChannels({
       </div>
 
       {/* Channel master-detail */}
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-[180px_1fr]">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[240px_1fr]">
         <aside className="h-fit rounded-xl border border-[var(--border)] p-2">
           <ul className="space-y-0.5">
             {channelEntries.map(([name, entry]) => {
@@ -269,6 +300,15 @@ export default function PartnerChannels({
               const enabled = cfg?.enabled === true;
               const isActive = activeChannel === name;
               const unavailable = entry.available === false;
+              const badge = channelBadge({
+                channel: name,
+                available: !unavailable,
+                runtime: runtime?.channels[name],
+                runtimeLoaded: runtime !== null,
+                partnerRunning: runtime?.running ?? false,
+                draftEnabled: enabled,
+                t,
+              });
               return (
                 <li key={name}>
                   <button
@@ -284,12 +324,12 @@ export default function PartnerChannels({
                     <span className="min-w-0 flex-1 truncate">
                       {entry.display_name}
                     </span>
-                    {enabled && (
-                      <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-emerald-600 dark:text-emerald-400">
-                        <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                        {t("Enabled")}
-                      </span>
-                    )}
+                    <span
+                      data-testid={`channel-badge-${name}`}
+                      className={`shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 text-[12px] font-normal ${CHANNEL_BADGE_CLASS[badge.tone]}`}
+                    >
+                      {badge.label}
+                    </span>
                   </button>
                 </li>
               );
@@ -314,7 +354,7 @@ export default function PartnerChannels({
                 </code>
               </div>
               {activeEntry.available === false || !activeEntry.json_schema ? (
-                <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700 dark:text-amber-300">
+                <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700">
                   <strong className="font-medium">
                     {t("This channel is not available on the server.")}
                   </strong>{" "}
@@ -345,7 +385,7 @@ export default function PartnerChannels({
                   {activeValue.enabled === true &&
                     Array.isArray(activeValue.allow_from) &&
                     activeValue.allow_from.length === 0 && (
-                      <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-700 dark:text-amber-300">
+                      <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-700">
                         {t(
                           "Add at least one allowed sender before starting this channel.",
                         )}

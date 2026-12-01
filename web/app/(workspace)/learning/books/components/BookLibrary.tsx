@@ -37,37 +37,37 @@ import Tooltip from '@/shared/ui/Tooltip'
 const STATUS_STYLES: Record<BookStatus, { label: string; className: string; dot: string }> = {
   draft: {
     label: 'Draft',
-    className: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300',
-    dot: 'bg-amber-500',
+    className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]',
+    dot: 'bg-[var(--warning)]',
   },
   spine_ready: {
     label: 'Outline',
-    className: 'bg-sky-50 text-sky-700 dark:bg-sky-500/10 dark:text-sky-300',
-    dot: 'bg-sky-500',
+    className: 'bg-[var(--info-surface)] text-[var(--info-foreground)]',
+    dot: 'bg-[var(--info)]',
   },
   compiling: {
     label: 'Compiling',
-    className: 'bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300',
-    dot: 'bg-violet-500 animate-pulse',
+    className: 'bg-[var(--info-surface)] text-[var(--info-foreground)]',
+    dot: 'bg-[var(--info)] animate-pulse',
   },
   paused: {
     label: 'Paused',
-    className: 'bg-amber-50 text-amber-700 dark:bg-amber-500/10 dark:text-amber-300',
-    dot: 'bg-amber-500',
+    className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]',
+    dot: 'bg-[var(--warning)]',
   },
   ready: {
     label: 'Ready',
-    className: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-300',
-    dot: 'bg-emerald-500',
+    className: 'bg-[var(--success-surface)] text-[var(--success-foreground)]',
+    dot: 'bg-[var(--success)]',
   },
   error: {
     label: 'Error',
-    className: 'bg-rose-50 text-rose-700 dark:bg-rose-500/10 dark:text-rose-300',
-    dot: 'bg-rose-500',
+    className: 'bg-[color-mix(in_srgb,var(--destructive)_8%,var(--card))] text-[var(--destructive)]',
+    dot: 'bg-[var(--destructive)]',
   },
   archived: {
     label: 'Archived',
-    className: 'bg-zinc-100 text-zinc-600 dark:bg-zinc-500/10 dark:text-zinc-400',
+    className: 'bg-[var(--muted)] text-[var(--muted-foreground)]',
     dot: 'bg-zinc-400',
   },
 }
@@ -143,7 +143,7 @@ export default function BookLibrary({
           <button
             type="button"
             onClick={onNewBook}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 text-xs font-semibold text-[var(--primary-foreground)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-[13.5px] font-medium text-[var(--primary-foreground)] hover:opacity-90"
           >
             <Plus size={14} />
             {t('New book')}
@@ -179,13 +179,13 @@ export default function BookLibrary({
             icon={<Sparkles size={14} />}
             label={t('Ready')}
             value={stats.ready}
-            accent="text-emerald-600 dark:text-emerald-400"
+            accent="text-[var(--success)]"
           />
           <StatCard
             icon={<Loader2 size={14} />}
             label={t('In progress')}
             value={stats.inProgress}
-            accent="text-violet-600 dark:text-violet-400"
+            accent="text-[var(--info)]"
           />
           <StatCard icon={<Layers size={14} />} label={t('Chapters')} value={stats.chapters} />
         </div>
@@ -193,10 +193,10 @@ export default function BookLibrary({
         {/* Section heading */}
         <div className="mb-3 flex items-end justify-between">
           <div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
+            <div className="font-serif text-[18px] font-bold text-[var(--foreground)]">
               {t('My library')}
             </div>
-            <div className="text-xs text-[var(--muted-foreground)]/80">
+            <div className="mt-0.5 text-[13px] text-[var(--muted-foreground)]">
               {t('{{shown}} of {{total}} books', {
                 shown: filtered.length,
                 total: books.length,
@@ -214,7 +214,7 @@ export default function BookLibrary({
             <EmptyState onNewBook={canCreate ? onNewBook : undefined} />
           )
         ) : filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[var(--border)] bg-[var(--secondary)]/30 px-6 py-12 text-center text-sm text-[var(--muted-foreground)]">
+          <div className="rounded-xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_30%,transparent)] px-6 py-12 text-center text-sm text-[var(--muted-foreground)]">
             {t('No books match “{{query}}”.', { query })}
           </div>
         ) : (
@@ -239,7 +239,7 @@ export default function BookLibrary({
                       onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')
                     }
                   }}
-                  className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]/70 transition-all hover:-translate-y-0.5 hover:border-[var(--primary)]/40 hover:shadow-md"
+                  className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] transition-all hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-md"
                 >
                   {/* No cover art.
                       A 112px band of gradient, radial glow, fake book-spine
@@ -288,8 +288,8 @@ export default function BookLibrary({
                           // does not exist on a phone.
                           className={`rounded-md p-1.5 transition-colors ${
                             isPendingDelete
-                              ? 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
-                              : 'text-[var(--muted-foreground)]/70 hover:bg-rose-500/10 hover:text-rose-600 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 dark:hover:text-rose-400'
+                              ? 'bg-[color-mix(in_srgb,var(--destructive)_12%,transparent)] text-[var(--destructive)]'
+                              : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
                           }`}
                         >
                           <Trash2 size={13} />
@@ -312,7 +312,7 @@ export default function BookLibrary({
                         progress={(book.reading?.percent ?? 0) / 100}
                       />
                     </div>
-                    <div className="mt-auto flex items-center justify-between text-[10px] text-[var(--muted-foreground)]/80">
+                    <div className="mt-auto flex items-center justify-between text-[12px] text-[var(--muted-foreground)]">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         {/* Only the states worth acting on. A "Ready" pill on
                             every card in a library of ready books is a word
@@ -322,7 +322,7 @@ export default function BookLibrary({
                             keeps one baseline. */}
                         {book.status !== 'ready' && (
                           <span
-                            className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${status.className}`}
+                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium ${status.className}`}
                           >
                             <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
                             {t(status.label)}
@@ -333,16 +333,16 @@ export default function BookLibrary({
                             <button type="button" onClick={event => {
                               event.stopPropagation()
                               onShareBook(book)
-                            }} className="min-h-6 rounded-full bg-[var(--muted)] px-2 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+                            }} className="min-h-6 rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
                               {book.visibility === 'public' ? t('Public') : t('Private')}
                             </button>
                           </Tooltip>
                         ) : book.visibility === 'public' && book.group === 'mine' ? (
-                          <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+                          <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                             {t('Public')}
                           </span>
                         ) : book.provenance && book.provenance.kind !== 'own' ? (
-                          <SourceBadge provenance={book.provenance} className="text-[10px]" />
+                          <SourceBadge provenance={book.provenance} className="text-[12px]" />
                         ) : null}
                         <span className="inline-flex items-center gap-1">
                           <Layers size={11} />
@@ -380,7 +380,7 @@ export default function BookLibrary({
                         e.stopPropagation()
                         onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')
                       }}
-                      className="mt-2 inline-flex items-center justify-center gap-1 rounded-md bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+                      className="mt-2 inline-flex items-center justify-center gap-1 rounded-full bg-[var(--primary)] px-4 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
                     >
                       <GraduationCap size={13} />
                       {/* Reading position is persisted, so the card can say
@@ -416,8 +416,8 @@ function StatCard({
   accent?: string
 }) {
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--secondary)]/40 px-4 py-3">
-      <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
+    <div className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)] px-4 py-3">
+      <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
         <span className={accent || 'text-[var(--muted-foreground)]'}>{icon}</span>
         {label}
       </div>

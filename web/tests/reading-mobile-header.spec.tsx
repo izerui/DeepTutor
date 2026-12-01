@@ -103,20 +103,20 @@ describe("reader header below 768px", () => {
       />,
     );
 
-    // The flexible middle: title and chapter indicator each truncate inside
-    // their own share of the row.
+    // The flexible middle: title over chapter indicator, each truncating
+    // inside one shrinkable column, so neither can push the buttons out.
     const title = await screen.findByText("Understanding Deep Learning");
     expect(title.className).toContain("min-w-0");
-    expect(title.className).toContain("flex-1");
     expect(title.className).toContain("truncate");
+    const column = title.parentElement!;
+    expect(column.className).toContain("min-w-0");
+    expect(column.className).toContain("flex-1");
+    expect(column.className).toContain("flex-col");
 
     const position = screen.getByText(/1\s*\/\s*10/);
+    expect(position.parentElement).toBe(column);
     expect(position.className).toContain("min-w-0");
     expect(position.className).toContain("truncate");
-    expect(position.className).toContain("max-w-[45%]");
-    // Desktop keeps the indicator unconstrained — the bound is mobile-only.
-    expect(position.className).toContain("md:max-w-none");
-    expect(position.className).toContain("md:shrink-0");
 
     // The four controls that stay: back, bookmark, more — all fixed-width.
     for (const name of ["Back", /Bookmark this page/, "More"]) {

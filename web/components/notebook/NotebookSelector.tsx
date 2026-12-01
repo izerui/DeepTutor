@@ -78,9 +78,9 @@ export default function NotebookSelector({
           </div>
         ) : notebooks.length === 0 ? (
           <div className="flex flex-col items-center gap-2 px-4 py-10 text-center text-sm text-[var(--muted-foreground)]">
-            <NotebookPen className="h-5 w-5 text-[var(--muted-foreground)]/60" />
+            <NotebookPen className="h-5 w-5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]" />
             <span>{t("No notebooks with records found")}</span>
-            <span className="text-[11px] text-[var(--muted-foreground)]/80">
+            <span className="text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
               {t("Save a chat result first to populate a notebook.")}
             </span>
           </div>
@@ -97,12 +97,12 @@ export default function NotebookSelector({
               return (
                 <div
                   key={notebook.id}
-                  className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)]/60"
+                  className="overflow-hidden rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)]"
                 >
                   {/* Notebook Header */}
                   <button
                     type="button"
-                    className="flex w-full cursor-pointer items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[var(--muted)]/50"
+                    className="flex w-full cursor-pointer items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
                     onClick={() => onToggleExpanded(notebook.id)}
                   >
                     {isExpanded ? (
@@ -131,7 +131,7 @@ export default function NotebookSelector({
 
                   {/* Records List */}
                   {isExpanded && (
-                    <div className="border-t border-[var(--border)] bg-[var(--background)]/30 px-3 pb-3 pt-2">
+                    <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_30%,transparent)] px-3 pb-3 pt-2">
                       {isLoadingRecords ? (
                         <div className="flex items-center justify-center py-4">
                           <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
@@ -178,8 +178,8 @@ export default function NotebookSelector({
                                   }}
                                   className={`cursor-pointer rounded-lg border p-2.5 transition-all ${
                                     isSelected
-                                      ? "border-[var(--primary)]/40 bg-[var(--primary)]/8"
-                                      : "border-transparent hover:border-[var(--border)] hover:bg-[var(--muted)]/40"
+                                      ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
+                                      : "border-transparent hover:border-[var(--border)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                                   }`}
                                 >
                                   <div className="flex items-start gap-2">

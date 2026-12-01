@@ -1183,3 +1183,62 @@ async def test_legacy_consultation_lookup_requires_unique_visible_registry_match
     )
     monkeypatch.setattr(sessions, "get_session", lambda key: "dt-native")
     assert await router.get_partner_consultation_session("chat", "Frank") is None
+
+
+class TestPartnerMcpStatus:
+    """``/mcp-status``: which deployment MCP servers failed, and a retry."""
+
+    class _Manager:
+        def __init__(self) -> None:
+            self.retried: list[tuple[str, str]] = []
+            self.rows = [
+                {"name": "arxiv", "status": "connected", "error": "", "tools": [{"name": "a"}]},
+                {"name": "wolfram", "status": "error", "error": "timed out", "tools": []},
+            ]
+
+        async def ensure_started(self) -> None:
+            return None
+
+        def status(self, owner: str = "_shared"):
+            return self.rows
+
+        async def retry_server(self, owner: str, name: str) -> bool:
+            self.retried.append((owner, name))
+            self.rows[1] = {"name": "wolfram", "status": "connected", "error": "", "tools": []}
+            return True
+
+    @pytest.fixture
+    def mcp(self, monkeypatch):
+        import deeptutor.api.routers.partners as partners_router_mod
+
+        manager = self._Manager()
+        monkeypatch.setattr(partners_router_mod, "get_mcp_manager", lambda: manager)
+        return manager
+
+    def test_lists_servers_with_their_state(self, client, mcp):
+        body = client.get("/api/partners/mcp-status").json()
+        assert body["servers"] == [
+            {"name": "arxiv", "status": "connected", "error": "", "tool_count": 1},
+            {"name": "wolfram", "status": "error", "error": "timed out", "tool_count": 0},
+        ]
+
+    def test_retry_reconnects_a_known_server(self, client, mcp):
+        res = client.post("/api/partners/mcp-status/wolfram/retry")
+        assert res.status_code == 200
+        assert res.json()["retried"] is True
+        assert mcp.retried == [("_shared", "wolfram")]
+        assert res.json()["servers"][1]["status"] == "connected"
+
+    def test_retry_unknown_server_is_404(self, client, mcp):
+        assert client.post("/api/partners/mcp-status/nope/retry").status_code == 404
+        assert mcp.retried == []
+
+    def test_grant_narrows_servers_for_non_admins(self, client, mcp, monkeypatch):
+        import deeptutor.api.routers.partners as partners_router_mod
+
+        monkeypatch.setattr(
+            partners_router_mod, "_caller_tool_reach", lambda: (set(), {"mcp_arxiv_search"})
+        )
+        body = client.get("/api/partners/mcp-status").json()
+        assert [row["name"] for row in body["servers"]] == ["arxiv"]
+        assert client.post("/api/partners/mcp-status/wolfram/retry").status_code == 404

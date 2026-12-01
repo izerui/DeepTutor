@@ -46,8 +46,8 @@ export function ProfileLink({ collapsed = false }: ProfileLinkProps) {
           className={`rounded-lg p-2 transition-colors
             ${
               active
-                ? "bg-[var(--primary)]/10 text-[var(--primary)]"
-                : "text-[var(--muted-foreground)] hover:bg-[var(--background)]/50 hover:text-[var(--foreground)]"
+                ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
+                : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--background)_50%,transparent)] hover:text-[var(--foreground)]"
             }`}
           aria-label={t("My profile")}
         >
@@ -64,8 +64,8 @@ export function ProfileLink({ collapsed = false }: ProfileLinkProps) {
         className={`flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-[13.5px] transition-colors
           ${
             active
-              ? "bg-[var(--primary)]/10 text-[var(--primary)]"
-              : "text-[var(--muted-foreground)] hover:bg-[var(--background)]/50 hover:text-[var(--foreground)]"
+              ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
+              : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--background)_50%,transparent)] hover:text-[var(--foreground)]"
           }`}
       >
         {avatar}

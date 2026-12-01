@@ -19,13 +19,15 @@ import {
   type NoteSummary,
   type NoteSuggestion,
 } from '@/lib/notes-api'
-import { exportCoWriterDocx } from '@/lib/co-writer-api'
+import { exportCoWriterDocx, importCoWriterDocx } from '@/lib/co-writer-api'
 import { notifyCoWriterChanged } from '@/lib/co-writer-events'
 import { browserStorage } from '@/shared/storage'
 import { useAuthStatus } from '@/hooks/useAuthStatus'
 import { researchOutline } from '../model/research'
 import type { NoteAsk, NoteEditorHandle } from './NoteEditor'
 import NotePageTree from './NotePageTree'
+import NotePageDrawer from './NotePageDrawer'
+import NoteTreeFavorites from './NoteTreeFavorites'
 import './note-workspace.css'
 import NotePageHead from './NotePageHead'
 import NoteTopBar, { type NoteSaveStatus } from './NoteTopBar'
@@ -49,6 +51,7 @@ const Editor = dynamic(() => import('./NoteEditor'), {
 })
 const SourcePicker = dynamic(() => import('./NoteSourcePicker'), { ssr: false })
 const FavoritesPicker = dynamic(() => import('./NoteFavoritesPicker'), { ssr: false })
+const NoteReview = dynamic(() => import('./NoteReview'), { ssr: false })
 
 export default function NoteWorkspace({
   docId,
@@ -68,6 +71,8 @@ export default function NoteWorkspace({
   const owner =
     auth.statusAvailable && !auth.loading ? (auth.enabled ? auth.userId : 'local') : null
   const [mutating, setMutating] = useState(false)
+  const [importing, setImporting] = useState(false)
+  const [drawer, setDrawer] = useState<'backlinks' | 'discussions' | null>(null)
   const [page, setPage] = useState<NotePage | null>(null)
   const [pages, setPages] = useState<NoteSummary[]>([])
   const [error, setError] = useState('')
@@ -221,7 +226,10 @@ export default function NoteWorkspace({
         // has authorized this account to read its original document.
         const legacy = loadDraft(window.localStorage, docId)
         if (legacy && legacy.content !== doc.content) setLegacyDraft(legacy.content)
-        setTreeOpen(browserStorage.readRaw('local', `deeptutor.notes.tree:${owner}`) === 'true')
+        // The page tree starts open on desktop (2026-12 layout); phones keep
+        // it folded until asked, since there it covers the page.
+        const savedTree = browserStorage.readRaw('local', `deeptutor.notes.tree:${owner}`)
+        setTreeOpen(savedTree === null ? window.matchMedia?.('(min-width: 1024px)').matches === true : savedTree === 'true')
         setOutlineOpenState(
           browserStorage.readRaw('local', `deeptutor.notes.outline:${owner}`) !== 'false'
         )
@@ -549,6 +557,33 @@ export default function NoteWorkspace({
       setMutating(false)
     }
   }
+  const importWord = async (file: File) => {
+    setImporting(true)
+    try {
+      await flush()
+      const doc = await importCoWriterDocx(file)
+      notifyCoWriterChanged()
+      refreshPages()
+      router.push(scopedUrl(`/co-writer/${doc.id}`))
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setImporting(false)
+    }
+  }
+  const pinPage = async (target: NoteSummary) => {
+    if (target.id === docId) return void metadata({ pinned: !target.pinned })
+    setMutating(true)
+    try {
+      await saveNote(target.id, { pinned: !target.pinned, expected_revision: target.revision })
+      refreshPages()
+      notifyCoWriterChanged()
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err))
+    } finally {
+      setMutating(false)
+    }
+  }
   const openPage = async (id: string) => {
     if (id === docId) return
     try {
@@ -602,112 +637,6 @@ export default function NoteWorkspace({
           })
       }}
     >
-      <NoteTopBar
-        page={page}
-        pages={pages}
-        invalidParents={invalidParents}
-        status={status}
-        busy={mutating}
-        embedded={embedded}
-        treeOpen={tree}
-        companionOpen={Boolean(threads.open)}
-        onToggleTree={() => setTree(!tree)}
-        onToggleCompanion={() => (threads.open ? foldPanel() : askAtCursor())}
-        onNavigate={navigate}
-        onOpenPage={id => void openPage(id)}
-        onCreatePage={() => void createPage()}
-        onMetadata={patch => void metadata(patch)}
-        onInsertFavorite={() => setFavorites(true)}
-        onExport={format => void exportFile(format)}
-      />
-      {error && (
-        <div role="alert" className="dt-note-banner is-error">
-          <span className="flex-1">{error}</span>
-          <button className="dt-note-button" onClick={() => void flush().catch(() => {})}>
-            {t('Retry')}
-          </button>
-          <button
-            className="dt-note-button"
-            onClick={async () => {
-              try {
-                if (latest.current?.blocks)
-                  keepRecovery({ title: latest.current.title, blocks: latest.current.blocks })
-                const result = await getNote(docId)
-                latest.current = result
-                setPage(result)
-                editor.current?.replace(result.blocks || editor.current.parse(result.content))
-                savedVersion.current = version.current
-                setError('')
-              } catch (err) {
-                setError(String(err))
-              }
-            }}
-          >
-            {t('Reload page')}
-          </button>
-        </div>
-      )}
-      {legacyDraft !== null && (
-        <div className="dt-note-banner">
-          <span className="flex-1">{t('A local draft differs from this page.')}</span>
-          <button
-            className="dt-note-button"
-            disabled={recoveringLegacy}
-            onClick={async () => {
-              setRecoveringLegacy(true)
-              try {
-                const doc = await createNote(`${page?.title || t('Untitled')} (${t('Recovered draft')})`, null, legacyDraft)
-                clearDraft(window.localStorage, docId)
-                setLegacyDraft(null)
-                notifyCoWriterChanged()
-                await flush()
-                router.push(scopedUrl(`/co-writer/${doc.id}`))
-              } catch (err) {
-                setError(String(err))
-              } finally {
-                setRecoveringLegacy(false)
-              }
-            }}
-          >
-            {t('Save draft as a new page')}
-          </button>
-        </div>
-      )}
-      {recovery && (
-        <div className="dt-note-banner">
-          <span className="flex-1">{t('A local draft differs from this page.')}</span>
-          <button
-            className="dt-note-button"
-            disabled={mutating}
-            onClick={async () => {
-              setMutating(true)
-              try {
-                await flush()
-                const doc = await createNote(`${recovery.title} (${t('Recovered draft')})`)
-                await saveNote(doc.id, { blocks: recovery.blocks, expected_revision: doc.revision })
-                if (recoveryKey) setRecoveries(removeNoteRecovery(recoveryKey, recovery))
-                refreshPages()
-                router.push(scopedUrl(`/co-writer/${doc.id}`))
-              } catch (err) {
-                setError(String(err))
-              } finally {
-                setMutating(false)
-              }
-            }}
-          >
-            {t('Save draft as a new page')}
-          </button>
-          <button className="dt-note-button" disabled={mutating} onClick={() => {
-            try {
-              if (recoveryKey) setRecoveries(removeNoteRecovery(recoveryKey, recovery))
-            } catch (err) {
-              setError(String(err))
-            }
-          }}>
-            {t('Discard')}
-          </button>
-        </div>
-      )}
       <div className="dt-note-body">
         {tree && (
           <NotePageTree
@@ -715,10 +644,139 @@ export default function NoteWorkspace({
             currentId={docId}
             busy={mutating}
             embedded={embedded}
+            importing={importing}
             onNavigate={navigate}
             onCreate={createPage}
+            onImport={embedded ? undefined : file => void importWord(file)}
+            onPin={target => void pinPage(target)}
+            favorites={embedded ? undefined : <NoteTreeFavorites />}
           />
         )}
+        {/* The page column: its bar, banners and the paper sheet. */}
+        <div className="dt-note-center">
+          <NoteTopBar
+            page={page}
+            pages={pages}
+            invalidParents={invalidParents}
+            status={status}
+            busy={mutating}
+            embedded={embedded}
+            treeOpen={tree}
+            companionOpen={Boolean(threads.open)}
+            onToggleTree={() => setTree(!tree)}
+            onToggleCompanion={() => (threads.open ? foldPanel() : askAtCursor())}
+            onNavigate={navigate}
+            onOpenPage={id => void openPage(id)}
+            onCreatePage={() => void createPage()}
+            onMetadata={patch => void metadata(patch)}
+            onInsertFavorite={() => setFavorites(true)}
+            onExport={format => void exportFile(format)}
+            backlinkCount={backlinks.length}
+            discussionCount={threads.threads.length}
+            drawer={drawer}
+            onDrawer={embedded ? undefined : setDrawer}
+            review={embedded ? undefined : <NoteReview variant="toolbar" />}
+          />
+          {drawer && !embedded && (
+            <NotePageDrawer
+              kind={drawer}
+              pageTitle={page?.title || ''}
+              backlinks={backlinks}
+              threads={threads.threads}
+              blockText={blockText}
+              onNavigate={navigate}
+              onOpenThread={openThread}
+              onClose={() => setDrawer(null)}
+            />
+          )}
+          {error && (
+            <div role="alert" className="dt-note-banner is-error">
+              <span className="flex-1">{error}</span>
+              <button className="dt-note-button" onClick={() => void flush().catch(() => {})}>
+                {t('Retry')}
+              </button>
+              <button
+                className="dt-note-button"
+                onClick={async () => {
+                  try {
+                    if (latest.current?.blocks)
+                      keepRecovery({ title: latest.current.title, blocks: latest.current.blocks })
+                    const result = await getNote(docId)
+                    latest.current = result
+                    setPage(result)
+                    editor.current?.replace(result.blocks || editor.current.parse(result.content))
+                    savedVersion.current = version.current
+                    setError('')
+                  } catch (err) {
+                    setError(String(err))
+                  }
+                }}
+              >
+                {t('Reload page')}
+              </button>
+            </div>
+          )}
+          {legacyDraft !== null && (
+            <div className="dt-note-banner">
+              <span className="flex-1">{t('A local draft differs from this page.')}</span>
+              <button
+                className="dt-note-button"
+                disabled={recoveringLegacy}
+                onClick={async () => {
+                  setRecoveringLegacy(true)
+                  try {
+                    const doc = await createNote(`${page?.title || t('Untitled')} (${t('Recovered draft')})`, null, legacyDraft)
+                    clearDraft(window.localStorage, docId)
+                    setLegacyDraft(null)
+                    notifyCoWriterChanged()
+                    await flush()
+                    router.push(scopedUrl(`/co-writer/${doc.id}`))
+                  } catch (err) {
+                    setError(String(err))
+                  } finally {
+                    setRecoveringLegacy(false)
+                  }
+                }}
+              >
+                {t('Save draft as a new page')}
+              </button>
+            </div>
+          )}
+          {recovery && (
+            <div className="dt-note-banner">
+              <span className="flex-1">{t('A local draft differs from this page.')}</span>
+              <button
+                className="dt-note-button"
+                disabled={mutating}
+                onClick={async () => {
+                  setMutating(true)
+                  try {
+                    await flush()
+                    const doc = await createNote(`${recovery.title} (${t('Recovered draft')})`)
+                    await saveNote(doc.id, { blocks: recovery.blocks, expected_revision: doc.revision })
+                    if (recoveryKey) setRecoveries(removeNoteRecovery(recoveryKey, recovery))
+                    refreshPages()
+                    router.push(scopedUrl(`/co-writer/${doc.id}`))
+                  } catch (err) {
+                    setError(String(err))
+                  } finally {
+                    setMutating(false)
+                  }
+                }}
+              >
+                {t('Save draft as a new page')}
+              </button>
+              <button className="dt-note-button" disabled={mutating} onClick={() => {
+                try {
+                  if (recoveryKey) setRecoveries(removeNoteRecovery(recoveryKey, recovery))
+                } catch (err) {
+                  setError(String(err))
+                }
+              }}>
+                {t('Discard')}
+              </button>
+            </div>
+          )}
         <main className="dt-note-main" ref={setMainEl}>
           {page && margin !== 'none' && (
             <NoteOutline
@@ -784,6 +842,7 @@ export default function NoteWorkspace({
             </div>
           )}
         </main>
+        </div>
         {threads.open && owner && Companion && (
           <div ref={slot} className="dt-note-companion-slot">
             <RequireCapability capability="llm">
@@ -843,6 +902,10 @@ export default function NoteWorkspace({
               onJump={() => threads.open && scrollToBlock(threads.open.blockId)}
               onSuggestions={refreshSuggestions}
               onClose={foldPanel}
+              suggestions={suggestions}
+              reviewBusy={mutating}
+              onReview={(suggestion, accept) => void applySuggestion(suggestion, accept)}
+              onJumpToBlock={blockId => scrollToBlock(blockId)}
             />
             </RequireCapability>
           </div>

@@ -53,7 +53,7 @@ export default function SectionBlock({ block }: SectionBlockProps) {
       </div>
 
       {keyTakeaway && (
-        <div className="mt-6 flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--muted)]/30 px-3 py-2 text-sm">
+        <div className="mt-6 flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2 text-sm">
           <Sparkles className="mt-0.5 h-4 w-4 flex-shrink-0 text-[var(--muted-foreground)]" />
           <div className="flex-1 text-[var(--foreground)]">
             <MarkdownRenderer

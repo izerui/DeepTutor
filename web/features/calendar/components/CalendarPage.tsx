@@ -2,10 +2,12 @@
 
 import { browserStorage } from '@/shared/storage'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Plus, Search, PanelLeft, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, Plus, Search, PanelLeft, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { PageHeader } from '@/components/layout/FeaturePage'
+import Tooltip from '@/shared/ui/Tooltip'
 import HeaderActionButton from '@/features/chat/components/HeaderActionButton'
+import CalendarBoardSwitch from './CalendarBoardSwitch'
 import { useActiveWorkspaceId } from '@/hooks/useActiveWorkspaceId'
 import { useAuthStatus } from '@/hooks/useAuthStatus'
 import { useTaskBoard } from '@/lib/task-board-store'
@@ -30,6 +32,7 @@ import {
   fromDateKey,
   monthWeeks,
   startOfDay,
+  startOfMonth,
   startOfWeek,
   weekStartsOn,
 } from '../model/dates'
@@ -42,6 +45,7 @@ import {
 } from '../model/draft'
 import {
   buildItems,
+  busyDays,
   DEFAULT_LAYERS,
   footprintsByDay,
   type CalendarItem,
@@ -73,6 +77,23 @@ type Panel = { anchor: Anchor } & (
   | { kind: 'move'; item: EventItem; start: Date; end: Date }
 )
 const center: Anchor = { top: 110, bottom: 140, left: 280, right: 280 }
+
+/**
+ * Items for a range other than the main view's: the sidebar's today list and
+ * the busy-day dots of the small month, which may show another month.
+ */
+function useSideItems(
+  first: Date,
+  last: Date,
+  workspaceId: string,
+  shared: Omit<Parameters<typeof buildItems>[0], 'occurrences' | 'layers'>
+): ReturnType<typeof buildItems> | null {
+  const range = { start: first.toISOString(), end: last.toISOString(), tz: browserTimeZone() }
+  const occurrences = useOccurrences(range)
+  const layers = useLayers(range, workspaceId, true)
+  if (!occurrences.occurrences || occurrences.stale) return null
+  return buildItems({ ...shared, occurrences: occurrences.occurrences, layers: layers.layers })
+}
 
 export default function CalendarPage() {
   const { t, i18n } = useTranslation()
@@ -128,6 +149,23 @@ export default function CalendarPage() {
     toggles,
   })
   const footprints = footprintsByDay(layers.layers, toggles.footprints)
+  const sideShared = {
+    calendars: entries,
+    tasks: tasks ?? [],
+    taskColors: board?.colors ?? DEFAULT_TASK_COLORS,
+    toggles,
+  }
+  const todayStart = startOfDay(now)
+  const todayItems = useSideItems(todayStart, addDays(todayStart, 1), workspaceId, sideShared)
+  const [miniMonth, setMiniMonth] = useState(() => startOfMonth(cursor))
+  const miniWeeks = monthWeeks(miniMonth, weekStart)
+  const miniItems = useSideItems(
+    miniWeeks[0][0],
+    addDays(miniWeeks[miniWeeks.length - 1][0], 7),
+    workspaceId,
+    sideShared
+  )
+  const miniBusy = busyDays(miniItems ?? [])
   const days = Array.from({ length: view === 'day' ? 1 : 7 }, (_, i) => addDays(first, i))
   useEffect(() => {
     const media = window.matchMedia('(max-width: 700px)')
@@ -373,7 +411,7 @@ export default function CalendarPage() {
         <HeaderActionButton icon={ChevronLeft} label={t('Previous')} onClick={() => navigate(-1)} />
         <HeaderActionButton icon={ChevronRight} label={t('Next')} onClick={() => navigate(1)} />
       </div>
-      <h2>{heading}</h2>
+      <h2 className="font-serif">{heading}</h2>
     </>
   )
   const tools = (
@@ -435,6 +473,17 @@ export default function CalendarPage() {
           </button>
         ))}
       </div>
+      <Tooltip label={t('Export all calendars')}>
+        <button
+          type="button"
+          className="dt-cal-export"
+          aria-label={t('Export ICS')}
+          onClick={() => void downloadIcs()}
+        >
+          <Download size={14} strokeWidth={1.8} aria-hidden />
+          <span>{t('Export ICS')}</span>
+        </button>
+      </Tooltip>
       <button
         className="dt-cal-primary dt-cal-new"
         disabled={!calendars}
@@ -452,7 +501,7 @@ export default function CalendarPage() {
       aria-busy={busy}
     >
       <div className="dt-cal-page-title">
-        <PageHeader title={t('Calendar')} />
+        <PageHeader title={t('Calendar')} meta={<CalendarBoardSwitch current="calendar" />} />
       </div>
       <div className="dt-cal-toolbar">
         {lead}
@@ -518,6 +567,10 @@ export default function CalendarPage() {
             onEnableNotifications={() => {
               void Notification.requestPermission().then(setPermission)
             }}
+            todayItems={todayItems}
+            busyDays={miniBusy}
+            onShownMonthChange={setMiniMonth}
+            onOpenItem={openItem}
           />
         )}
         <main className="dt-cal-main">

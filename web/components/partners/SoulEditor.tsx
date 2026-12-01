@@ -35,7 +35,7 @@ export default function SoulEditor({
 
   return (
     <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] transition-colors focus-within:border-[var(--ring)]">
-      <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--muted)]/40 py-1.5 pl-4 pr-1.5">
+      <div className="flex items-center justify-between border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] py-1.5 pl-4 pr-1.5">
         <span className="font-mono text-[11px] tracking-wide text-[var(--muted-foreground)]">
           SOUL.md
         </span>
@@ -77,7 +77,7 @@ export default function SoulEditor({
             )
           }
           spellCheck={false}
-          className={`block w-full resize-none bg-transparent px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]/60 ${heightClass}`}
+          className={`block w-full resize-none bg-transparent px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] ${heightClass}`}
         />
       ) : (
         <div

@@ -29,6 +29,8 @@ import {
 import { cleanQuote } from "@/lib/reading-selection";
 import type { JumpRequest, SelectionPayload } from "./PdfDocumentView";
 import { ReaderDisplayControls } from "./ReaderDisplayControls";
+import { useReaderToolbarSlot } from "./reader-toolbar-slot";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 
 import { collectLightboxImages } from "@/lib/reading-images";
@@ -674,6 +676,16 @@ export function EpubDocumentView({
     });
   }, [jump, unitRefs]);
 
+  // In a reader pane the size button sits in its bar, not a row of its own.
+  const toolbarSlot = useReaderToolbarSlot();
+  const displayControls = (
+    <ReaderDisplayControls
+      preferences={preferences}
+      onChange={updatePreferences}
+      showSpread
+    />
+  );
+
   const surface =
     preferences.readerTheme === "sepia"
       ? { background: "#f4ecd8", color: "#473c2c" }
@@ -686,13 +698,13 @@ export function EpubDocumentView({
       className="flex h-full min-h-0 flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]"
       style={surface}
     >
-      <div className="flex shrink-0 items-center gap-2 overflow-x-auto border-b border-[var(--border)] px-2 py-2 sm:px-3">
-        <ReaderDisplayControls
-          preferences={preferences}
-          onChange={updatePreferences}
-          showSpread
-        />
-      </div>
+      {toolbarSlot ? (
+        createPortal(displayControls, toolbarSlot)
+      ) : (
+        <div className="flex shrink-0 items-center gap-2 border-b border-[var(--border)] px-2 py-2 sm:px-3">
+          {displayControls}
+        </div>
+      )}
       <div className="relative min-h-0 flex-1">
         <div
           ref={hostRef}

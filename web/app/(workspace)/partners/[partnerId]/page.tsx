@@ -9,15 +9,20 @@ import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "rea
 import Link from "next/link";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
+  AlertTriangle,
   ArrowLeft,
   Archive,
   BookmarkPlus,
+  Copy,
   Download,
+  History as HistoryIcon,
   Link2,
   Loader2,
   MessageCircle,
   Play,
+  Plus,
   Radio,
+  RefreshCw,
   Settings2,
   Square,
   Trash2,
@@ -45,11 +50,19 @@ import {
   persistPartnerSessionKey,
 } from "@/lib/partner-session";
 import PartnerAvatar from "@/components/partners/PartnerAvatar";
+import PartnerSummaryCard from "@/components/partners/PartnerSummaryCard";
+import { notifyPartnersChanged, PartnerStatus } from "@/components/partners/PartnersRail";
+import {
+  pageActionClass,
+  SEGMENT_TRACK_CLASS,
+  segmentTabClass,
+} from "@/components/layout/FeaturePage";
 import PartnerChat from "@/components/partners/PartnerChat";
 import PartnerChannels from "@/components/partners/PartnerChannels";
 import PartnerConfigure from "@/components/partners/PartnerConfigure";
 import PartnerArchives from "@/components/partners/PartnerArchives";
 import PartnerLinkModal from "@/components/partners/PartnerLinkModal";
+import PartnerSessionHistory from "@/components/partners/PartnerSessionHistory";
 import SaveToNotebookModal, {
   type NotebookSaveMessage,
   type NotebookSavePayload,
@@ -75,6 +88,7 @@ function PartnerDetail() {
   );
   const [partner, setPartner] = useState<PartnerInfo | null>(null);
   const [showLinkModal, setShowLinkModal] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
   // A partner shared with you is a companion, not a project: you talk to it and
   // read your own history, but its soul, channels and library stay its owner's.
   const canManage = partner?.can_manage !== false;
@@ -340,7 +354,7 @@ function PartnerDetail() {
       } else {
         changeSessionKey(freshPartnerSessionKey());
       }
-      setToast(t("Archived conversation"));
+      setToast(t("Started a new conversation — the previous one is in History."));
     } catch (error) {
       setToast(error instanceof Error ? error.message : t("Action failed"));
     } finally {
@@ -356,6 +370,19 @@ function PartnerDetail() {
     sessionKey,
     t,
   ]);
+
+  const openPastSession = useCallback(
+    (key: string, activeKey: string | null, didCallResume: boolean) => {
+      if (continuityEnabled && didCallResume) {
+        if (activeKey) void changeSessionKey(activeKey, true);
+        else void reconcileSelection();
+      } else {
+        void changeSessionKey(key);
+      }
+      setTab("chat");
+    },
+    [changeSessionKey, continuityEnabled, reconcileSelection],
+  );
 
   const load = useCallback(async () => {
     try {
@@ -386,6 +413,7 @@ function PartnerDetail() {
         setToast(t("Partner started"));
       }
       await load();
+      notifyPartnersChanged();
     } catch (e) {
       setToast(e instanceof Error ? e.message : t("Action failed"));
     } finally {
@@ -404,6 +432,7 @@ function PartnerDetail() {
       return;
     try {
       await destroyPartner(partnerId);
+      notifyPartnersChanged();
       router.push("/partners");
     } catch (e) {
       setToast(e instanceof Error ? e.message : t("Delete failed"));
@@ -444,7 +473,7 @@ function PartnerDetail() {
             if (!accountId) window.location.reload();
             else setContinuityRetry((value) => value + 1);
           }}
-          className="rounded-md border border-[var(--border)] px-3 py-1.5 text-[var(--foreground)] hover:bg-[var(--muted)]"
+          className="rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[var(--foreground)] hover:bg-[var(--secondary)]"
         >
           {t("Retry")}
         </button>
@@ -460,18 +489,80 @@ function PartnerDetail() {
           { key: "channels", label: t("Channels"), icon: Radio },
         ] as const)
       : []),
-    { key: "archive", label: t("Conversations"), icon: Archive },
+    { key: "archive", label: t("History"), icon: Archive },
   ];
 
+  const iconButton =
+    "rounded-full p-2 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40";
+  const textButton =
+    "inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40";
+  // Opening a stopped partner no longer starts it: the chat waits behind this
+  // notice until its owner presses Start. A partner shared with you cannot be
+  // started by you, so it keeps starting on demand when you talk to it.
+  const pausedNotice =
+    canManage && !partner.running ? (
+      <div
+        role="status"
+        className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-xl border border-[var(--border)] bg-[var(--warning-surface)] px-3.5 py-2.5 text-[13px] text-[var(--warning-foreground)]"
+      >
+        <AlertTriangle className="h-4 w-4 shrink-0" aria-hidden />
+        <span className="min-w-0 flex-1">
+          {t("{{name}} is stopped. Start it to chat — earlier conversations are kept.", {
+            name: partner.name,
+          })}
+        </span>
+        <button
+          type="button"
+          onClick={() => void toggleRunning()}
+          disabled={lifecycleBusy}
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+        >
+          {lifecycleBusy ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+          ) : (
+            <Play className="h-3.5 w-3.5" />
+          )}
+          {t("Start")}
+        </button>
+      </div>
+    ) : undefined;
+
+  const exportButtons = (
+    <>
+      <Tooltip label={t("Save to Notebook")}>
+        <button
+          type="button"
+          onClick={() => setShowSaveModal(true)}
+          disabled={!canExport}
+          aria-label={t("Save to Notebook")}
+          className={iconButton}
+        >
+          <BookmarkPlus className="h-4 w-4" />
+        </button>
+      </Tooltip>
+      <Tooltip label={t("Download chat history as Markdown")}>
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={!canExport}
+          aria-label={t("Download Markdown")}
+          className={iconButton}
+        >
+          <Download className="h-4 w-4" />
+        </button>
+      </Tooltip>
+    </>
+  );
+
   return (
-    <div className="flex h-full flex-col">
-      {/* Header */}
-      <div className="grid min-h-[64px] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 border-b border-[var(--border)] px-5 py-3">
-        <div className="flex min-w-0 items-center gap-3">
+    <div className="flex h-full min-w-0 flex-col">
+      {/* Header: identity, the page's segmented tabs, run control. */}
+      <div className="flex min-h-[64px] flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--border)] px-4 py-3 md:grid md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:px-6">
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <Link
             href="/partners"
             aria-label={t("Back to Partners")}
-            className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+            className={`${iconButton} lg:hidden`}
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
@@ -480,42 +571,38 @@ function PartnerDetail() {
             emoji={partner.emoji}
             color={partner.color}
             image={partner.avatar}
-            size={32}
+            size={40}
           />
           <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <span className="truncate text-[14px] font-medium text-[var(--foreground)]">
+              <h1 className="truncate font-serif text-[22px] font-bold leading-tight text-[var(--foreground)]">
                 {partner.name}
-              </span>
-              <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-[var(--muted-foreground)]">
-                <span
-                  aria-hidden
-                  className={`h-1.5 w-1.5 rounded-full ${
-                    partner.running ? "bg-emerald-500" : "bg-[var(--border)]"
-                  }`}
-                />
-                {partner.running ? t("Running") : t("Stopped")}
-              </span>
+              </h1>
+              {!canManage ? (
+                <span className="shrink-0 rounded-full border border-[var(--border)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">
+                  {t("Shared with you")}
+                </span>
+              ) : null}
             </div>
             {partner.description ? (
-              <p className="truncate text-[11.5px] text-[var(--muted-foreground)]">
+              <p className="truncate text-[13px] text-[var(--muted-foreground)]">
                 {partner.description}
               </p>
-            ) : null}
+            ) : (
+              <PartnerStatus running={partner.running} />
+            )}
           </div>
         </div>
 
-        <nav className="flex justify-self-center gap-0.5 rounded-lg bg-[var(--muted)] p-0.5">
+        <nav role="tablist" aria-label={partner.name} className={`flex justify-self-center ${SEGMENT_TRACK_CLASS} order-last w-full justify-center md:order-none md:w-auto`}>
           {tabs.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
               type="button"
+              role="tab"
+              aria-selected={activeTab === key}
               onClick={() => setTab(key)}
-              className={`inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[12px] transition-colors ${
-                activeTab === key
-                  ? "bg-[var(--background)] font-medium text-[var(--foreground)] shadow-sm"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              }`}
+              className={`${segmentTabClass(activeTab === key)} inline-flex items-center gap-1.5`}
             >
               <Icon className="h-3.5 w-3.5" />
               {label}
@@ -523,108 +610,67 @@ function PartnerDetail() {
           ))}
         </nav>
 
-        <div className="flex min-w-0 items-center justify-end gap-0.5">
-          <Tooltip label={t("Share this conversation across browsers")}>
-            <label className="mr-1 inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
-              <input
-                type="checkbox"
-                aria-label={t("Sync browsers")}
-                checked={continuityEnabled}
-                disabled={continuityBusy || switchingSession || runtimeContinuityError || chatBusy}
-                onChange={() => void toggleContinuity()}
-                className="h-3.5 w-3.5 accent-[var(--primary)]"
-              />
-              <span className="hidden whitespace-nowrap xl:inline">
-                {t("Sync browsers")}
-              </span>
-            </label>
-          </Tooltip>
-          {(activeTab === "chat" || activeTab === "archive") && (
-            <>
-              {activeTab === "chat" ? (
-                <Tooltip label={t("Archive")}>
-                  <button
-                    type="button"
-                    onClick={() => void handleArchiveConversation()}
-                    disabled={!chatMessages.length || archiveBusy || switchingSession || chatBusy}
-                    aria-label={t("Archive")}
-                    className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    {archiveBusy ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Archive className="h-4 w-4" />
-                    )}
-                  </button>
-                </Tooltip>
-              ) : null}
-              <Tooltip label={t("Save to Notebook")}>
-                <button
-                  type="button"
-                  onClick={() => setShowSaveModal(true)}
-                  disabled={!canExport}
-                  aria-label={t("Save to Notebook")}
-                  className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <BookmarkPlus className="h-4 w-4" />
-                </button>
-              </Tooltip>
-              <Tooltip label={t("Download chat history as Markdown")}>
-                <button
-                  type="button"
-                  onClick={handleDownload}
-                  disabled={!canExport}
-                  aria-label={t("Download Markdown")}
-                  className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
-                >
-                  <Download className="h-4 w-4" />
-                </button>
-              </Tooltip>
-            </>
-          )}
+        <div className="flex min-w-0 flex-1 items-center justify-end gap-1">
           <Tooltip label={t("Link a chat account")}>
             <button
               type="button"
               onClick={() => setShowLinkModal(true)}
               aria-label={t("Link a chat account")}
-              className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className={iconButton}
             >
               <Link2 className="h-4 w-4" />
             </button>
           </Tooltip>
+          {!canManage ? (
+            <Link
+              href={`/partners/new?from=${encodeURIComponent(partnerId)}`}
+              className={`${pageActionClass("secondary")} ml-1`}
+            >
+              <Copy className="h-3.5 w-3.5" />
+              {t("Make my own copy")}
+            </Link>
+          ) : null}
           {canManage ? (
             <>
-              <Tooltip label={partner.running ? t("Stop") : t("Start")}>
-                <button
-                  type="button"
-                  onClick={() => void toggleRunning()}
-                  disabled={lifecycleBusy}
-                  aria-label={partner.running ? t("Stop") : t("Start")}
-                  className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
-                >
-                  {lifecycleBusy ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                  ) : partner.running ? (
-                    <Square className="h-4 w-4" />
-                  ) : (
-                    <Play className="h-4 w-4" />
-                  )}
-                </button>
-              </Tooltip>
               <Tooltip label={t("Delete partner")}>
                 <button
                   type="button"
                   onClick={() => void handleDestroy()}
                   aria-label={t("Delete partner")}
-                  className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-red-500"
+                  className={`${iconButton} hover:text-[var(--destructive)]`}
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>
               </Tooltip>
+              <button
+                type="button"
+                onClick={() => void toggleRunning()}
+                disabled={lifecycleBusy}
+                aria-label={partner.running ? t("Stop") : t("Start")}
+                className={`${pageActionClass(partner.running ? "secondary" : "primary")} ml-1`}
+              >
+                {lifecycleBusy ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : partner.running ? (
+                  <Square className="h-3.5 w-3.5" />
+                ) : (
+                  <Play className="h-3.5 w-3.5" />
+                )}
+                {partner.running ? t("Stop") : t("Start")}
+              </button>
             </>
           ) : null}
         </div>
       </div>
+
+      <PartnerSessionHistory
+        open={showHistory}
+        partnerId={partnerId}
+        currentKey={sessionKey}
+        onClose={() => setShowHistory(false)}
+        onOpenSession={openPastSession}
+        onShowAll={() => setTab("archive")}
+      />
 
       {showLinkModal ? (
         <PartnerLinkModal
@@ -650,62 +696,122 @@ function PartnerDetail() {
       {/* Body. Chat stays mounted (hidden off-tab) so an in-progress turn —
           its WebSocket and live trace — survives switching to another tab. */}
       <div className="min-h-0 flex-1">
-        <div className={activeTab === "chat" ? "h-full" : "hidden"}>
-          <div className="mx-auto h-full max-w-3xl px-5">
-            <PartnerChat
-              partnerId={partnerId}
-              partnerName={partner.name}
-              emoji={partner.emoji}
-              color={partner.color}
-              avatar={partner.avatar}
-              sessionKey={sessionKey}
-              onSessionKeyChange={changeSessionKey}
-              onToast={setToast}
-              onMessagesChange={setChatMessages}
-              onRuntimeReady={handleRuntimeReady}
-              onBusyChange={setChatBusy}
-              switchingSession={switchingSession || continuityBusy || archiveBusy || runtimeContinuityError}
-              sharedAcrossBrowsers={continuityEnabled}
-              onSelectionStale={handleSelectionStale}
-            />
-          </div>
+        <div className={activeTab === "chat" ? "flex h-full min-h-0 gap-4 p-3 md:p-4" : "hidden"}>
+          <section
+            aria-label={t("Chat")}
+            className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)]"
+          >
+            <div className="flex min-h-[52px] flex-wrap items-center gap-x-3 gap-y-1 border-b border-[var(--border)] px-4 py-2">
+              <Tooltip label={t("Share this conversation across browsers")}>
+                <label className="inline-flex cursor-pointer items-center gap-2 text-[13px] text-[var(--muted-foreground)]">
+                  <input
+                    type="checkbox"
+                    aria-label={t("Sync browsers")}
+                    checked={continuityEnabled}
+                    disabled={continuityBusy || switchingSession || runtimeContinuityError || chatBusy}
+                    onChange={() => void toggleContinuity()}
+                    className="h-3.5 w-3.5 accent-[var(--primary)]"
+                  />
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  <span className="whitespace-nowrap">{t("Sync browsers")}</span>
+                </label>
+              </Tooltip>
+              <div className="ml-auto flex items-center gap-1">
+                <Tooltip label={t("Archive this conversation and start a new one")}>
+                  <button
+                    type="button"
+                    onClick={() => void handleArchiveConversation()}
+                    disabled={!chatMessages.length || archiveBusy || switchingSession || chatBusy}
+                    className={textButton}
+                  >
+                    {archiveBusy ? (
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    ) : (
+                      <Plus className="h-3.5 w-3.5" />
+                    )}
+                    {t("New chat")}
+                  </button>
+                </Tooltip>
+                <button
+                  type="button"
+                  onClick={() => setShowHistory(true)}
+                  disabled={switchingSession || chatBusy}
+                  className={textButton}
+                >
+                  <HistoryIcon className="h-3.5 w-3.5" />
+                  {t("History")}
+                </button>
+                <span aria-hidden className="mx-1 h-4 w-px bg-[var(--border)]" />
+                {exportButtons}
+              </div>
+            </div>
+            <div className="min-h-0 flex-1 px-4">
+              <PartnerChat
+                partnerId={partnerId}
+                partnerName={partner.name}
+                emoji={partner.emoji}
+                color={partner.color}
+                avatar={partner.avatar}
+                sessionKey={sessionKey}
+                onSessionKeyChange={changeSessionKey}
+                onToast={setToast}
+                onMessagesChange={setChatMessages}
+                onRuntimeReady={handleRuntimeReady}
+                onBusyChange={setChatBusy}
+                switchingSession={switchingSession || continuityBusy || archiveBusy || runtimeContinuityError}
+                sharedAcrossBrowsers={continuityEnabled}
+                onSelectionStale={handleSelectionStale}
+                pausedNotice={pausedNotice}
+              />
+            </div>
+          </section>
+          <PartnerSummaryCard
+            partner={partner}
+            onConfigure={canManage ? () => setTab("configure") : undefined}
+          />
         </div>
         {activeTab === "archive" ? (
-          <div className="mx-auto h-full max-w-5xl overflow-hidden px-5 py-5">
-            <PartnerArchives
-              partnerId={partnerId}
-              onToast={setToast}
-              onMessagesChange={setArchiveMessages}
-              onDeleted={(deletedKey, activeKey) => {
-                if (continuityEnabled) {
-                  if (activeKey) changeSessionKey(activeKey, true);
-                  else if (deletedKey === sessionKey) void reconcileSelection();
-                } else if (deletedKey === sessionKey) {
-                  changeSessionKey(freshPartnerSessionKey());
-                }
-              }}
-              onResume={(key, activeKey, didCallResume) => {
-                if (continuityEnabled && didCallResume) {
-                  if (activeKey) changeSessionKey(activeKey, true);
-                  else void reconcileSelection();
-                } else {
-                  changeSessionKey(key);
-                }
-                setTab("chat");
-              }}
-            />
+          <div className="flex h-full min-h-0 flex-col p-3 md:p-4">
+            <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)]">
+              <div className="flex items-center justify-end gap-0.5 border-b border-[var(--border)] px-4 py-2">
+                {exportButtons}
+              </div>
+              <div className="min-h-0 flex-1 overflow-hidden p-4">
+                <PartnerArchives
+                  partnerId={partnerId}
+                  onToast={setToast}
+                  onMessagesChange={setArchiveMessages}
+                  onDeleted={(deletedKey, activeKey) => {
+                    if (continuityEnabled) {
+                      if (activeKey) changeSessionKey(activeKey, true);
+                      else if (deletedKey === sessionKey) void reconcileSelection();
+                    } else if (deletedKey === sessionKey) {
+                      changeSessionKey(freshPartnerSessionKey());
+                    }
+                  }}
+                  onResume={openPastSession}
+                />
+              </div>
+            </div>
           </div>
         ) : activeTab === "configure" ? (
-          <div className="mx-auto h-full max-w-3xl overflow-y-auto px-5 py-5">
-            <PartnerConfigure
-              partner={partner}
-              onToast={setToast}
-              onUpdated={() => void load()}
-            />
+          <div className="h-full overflow-y-auto">
+            <div className="mx-auto max-w-4xl px-4 py-5 md:px-6">
+              <PartnerConfigure
+                partner={partner}
+                onToast={setToast}
+                onUpdated={() => {
+                  void load();
+                  notifyPartnersChanged();
+                }}
+              />
+            </div>
           </div>
         ) : activeTab === "channels" ? (
-          <div className="mx-auto h-full max-w-3xl overflow-y-auto px-5 py-5">
-            <PartnerChannels partnerId={partnerId} onToast={setToast} />
+          <div className="h-full overflow-y-auto">
+            <div className="mx-auto max-w-4xl px-4 py-5 md:px-6">
+              <PartnerChannels partnerId={partnerId} onToast={setToast} />
+            </div>
           </div>
         ) : null}
       </div>

@@ -49,7 +49,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
       type="button"
       disabled={saving || applying}
       onClick={() => (hasUnsavedChanges ? setLeaving(true) : returnToApp())}
-      className="flex items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] font-medium text-foreground outline-none transition-colors hover:bg-accent/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"
+      className="flex items-center gap-2 rounded-full px-2.5 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] outline-none transition-colors hover:bg-[var(--secondary)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"
     >
       <ArrowLeft size={16} strokeWidth={1.7} />
       {t('Back to app')}
@@ -61,8 +61,9 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
       className="fixed inset-x-0 bottom-0 top-0 flex overflow-hidden bg-[var(--background)] max-md:h-dvh md:top-[60px]"
       data-settings-shell
     >
-      <aside className="hidden w-[248px] shrink-0 flex-col border-r border-border/60 bg-[color-mix(in_srgb,var(--muted)_25%,var(--background))] md:flex">
-        <div className="px-2.5 pb-1.5 pt-4">{returnButton}</div>
+      <aside className="hidden w-[248px] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--background)] md:flex">
+        <div className="px-2.5 pb-1 pt-4">{returnButton}</div>
+        <h2 className="px-5 pb-3 pt-1 font-serif text-[22px] font-bold text-[var(--foreground)]">{t('Settings')}</h2>
         <SettingsNav />
       </aside>
       <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
@@ -110,7 +111,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
       >
         <div className="space-y-5 p-5">
           {leaveFailed && (
-            <p role="alert" className="text-sm text-red-600 dark:text-red-400">
+            <p role="alert" className="text-sm text-[var(--destructive)]">
               {toast}
             </p>
           )}

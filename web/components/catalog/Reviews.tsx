@@ -71,7 +71,7 @@ function ReviewForm({
   const [stars, setStars] = useState(mine?.stars ?? 0);
   const [text, setText] = useState(mine?.text ?? "");
   return (
-    <form className="space-y-2 rounded-lg bg-[var(--muted)]/40 p-3" data-testid="review-form"
+    <form className="space-y-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3" data-testid="review-form"
       onSubmit={(e) => {
         e.preventDefault();
         if (stars >= 1) onSave(stars, text.trim());
@@ -248,7 +248,7 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
               </div>
               {review.text && <p className="whitespace-pre-line">{review.text}</p>}
               {review.reply && replying !== review.user_id && (
-                <div className="mt-1 rounded-lg bg-[var(--muted)]/50 p-2 text-[12.5px]" data-testid="review-reply">
+                <div className="mt-1 rounded-lg bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] p-2 text-[12.5px]" data-testid="review-reply">
                   <p className="text-[11.5px] font-medium text-[var(--muted-foreground)]">{t("Author's reply")}</p>
                   <p className="whitespace-pre-line">{review.reply}</p>
                 </div>

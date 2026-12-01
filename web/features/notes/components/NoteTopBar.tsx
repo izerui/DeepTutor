@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, type MouseEvent } from 'react'
+import { useState, type MouseEvent, type ReactNode } from 'react'
 import Link from 'next/link'
 import { scopedUrl } from '@/lib/workspace-scope'
 import { useTranslation } from 'react-i18next'
@@ -12,6 +12,8 @@ import {
   CornerUpRight,
   FileDown,
   FileText,
+  Link2,
+  MessagesSquare,
   MoreHorizontal,
   PanelLeft,
   Pin,
@@ -62,6 +64,11 @@ export default function NoteTopBar({
   onMetadata,
   onInsertFavorite,
   onExport,
+  backlinkCount = 0,
+  discussionCount = 0,
+  drawer = null,
+  onDrawer,
+  review,
 }: {
   page: NotePage | null
   pages: NoteSummary[]
@@ -80,6 +87,15 @@ export default function NoteTopBar({
   onMetadata: (patch: Partial<NotePage>) => void
   onInsertFavorite: () => void
   onExport: (format: 'md' | 'docx' | 'anki') => void
+  /** Pages that link here; the bar's 「Backlinks」 opens their list. */
+  backlinkCount?: number
+  /** Conversations anchored to lines of this page. */
+  discussionCount?: number
+  drawer?: 'backlinks' | 'discussions' | null
+  /** Opens or closes a side drawer; absent hides both buttons (embedded). */
+  onDrawer?: (drawer: 'backlinks' | 'discussions' | null) => void
+  /** The flashcard review entry, rendered between the drawers and Dito. */
+  review?: ReactNode
 }) {
   const { t } = useTranslation()
   const [open, setOpenState] = useState(false)
@@ -112,7 +128,7 @@ export default function NoteTopBar({
     onMetadata({ parent_id })
   }
   return (
-    <header className="dt-note-topbar">
+    <header className={`dt-note-topbar ${companionOpen ? 'is-tight' : ''}`}>
       <Tooltip label={t(treeOpen ? 'Hide pages' : 'Show pages')} side="bottom">
         <button
           className="dt-note-icon-button"
@@ -172,6 +188,35 @@ export default function NoteTopBar({
       >
         {t(status)}
       </span>
+      {onDrawer && (
+        <>
+          <Tooltip label={t('Pages that link here')} side="bottom">
+            <button
+              className={`dt-note-tool ${drawer === 'backlinks' ? 'is-active' : ''}`}
+              aria-pressed={drawer === 'backlinks'}
+              aria-label={t('Backlinks {{n}}', { n: backlinkCount })}
+              onClick={() => onDrawer(drawer === 'backlinks' ? null : 'backlinks')}
+            >
+              <Link2 size={15} strokeWidth={1.7} />
+              <span className="dt-note-tool-label">{t('Backlinks')}</span>
+              <span className="dt-note-tool-count">{backlinkCount}</span>
+            </button>
+          </Tooltip>
+          <Tooltip label={t('Discussions anchored to lines of this page')} side="bottom">
+            <button
+              className={`dt-note-tool ${drawer === 'discussions' ? 'is-active' : ''}`}
+              aria-pressed={drawer === 'discussions'}
+              aria-label={t('Discussions {{n}}', { n: discussionCount })}
+              onClick={() => onDrawer(drawer === 'discussions' ? null : 'discussions')}
+            >
+              <MessagesSquare size={15} strokeWidth={1.7} />
+              <span className="dt-note-tool-label">{t('Discussions')}</span>
+              <span className="dt-note-tool-count">{discussionCount}</span>
+            </button>
+          </Tooltip>
+        </>
+      )}
+      {review}
       <button
         className={`dt-note-ask ${companionOpen ? 'is-active' : ''}`}
         aria-pressed={companionOpen}

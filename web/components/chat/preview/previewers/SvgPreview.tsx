@@ -13,7 +13,7 @@ export default function SvgPreview({
   filename: string;
 }) {
   return (
-    <div className="flex h-full w-full items-center justify-center bg-[var(--muted)]/30 p-6">
+    <div className="flex h-full w-full items-center justify-center bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] p-6">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={url}

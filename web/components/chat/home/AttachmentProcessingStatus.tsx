@@ -61,7 +61,7 @@ export default function AttachmentProcessingStatus({
       role="status"
       aria-live="polite"
       aria-label={t("Attachment processing")}
-      className="mx-3 mb-2 space-y-1 rounded-xl border border-[var(--border)]/70 bg-[var(--muted)]/30 px-3 py-2"
+      className="mx-3 mb-2 space-y-1 rounded-xl border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2"
     >
       {items.map((item) => {
         const hasDetails =

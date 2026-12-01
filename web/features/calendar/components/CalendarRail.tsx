@@ -8,6 +8,7 @@ import {
   BellOff,
   GripVertical,
   Check,
+  Lock,
   CircleDashed,
   Download,
   Footprints,
@@ -20,7 +21,18 @@ import { useTranslation } from 'react-i18next'
 import Tooltip from '@/shared/ui/Tooltip'
 import { useMenuPopover } from '@/shared/ui/useMenuPopover'
 import type { TaskCard, TaskColors } from '@/lib/task-board-api'
-import { LAYER_COLORS, type LayerId, type LayerToggles } from '../model/items'
+import { formatDate, formatTime, type DateKey } from '../model/dates'
+import {
+  compareItems,
+  isReadOnlyItem,
+  isSpanItem,
+  LAYER_COLORS,
+  type CalendarItem,
+  type LayerId,
+  type LayerToggles,
+} from '../model/items'
+import { anchorOf, type Anchor } from './AnchoredPopover'
+import { itemTitle } from './ItemChip'
 import type { CalendarEntry } from '../transport/api'
 import { MiniMonth } from './MiniMonth'
 import { writeTaskDrag } from './task-drag'
@@ -59,6 +71,10 @@ export function CalendarRail({
   onToggleLayer,
   notifications,
   onEnableNotifications,
+  todayItems,
+  busyDays,
+  onShownMonthChange,
+  onOpenItem,
 }: {
   cursor: Date
   range: [string, string]
@@ -80,14 +96,62 @@ export function CalendarRail({
   onToggleLayer: (layer: LayerId) => void
   notifications: NotificationPermission | 'unsupported'
   onEnableNotifications: () => void
+  /** What is on today, whatever range the main view shows; null while loading. */
+  todayItems: CalendarItem[] | null
+  /** Days of the small month that have something on them. */
+  busyDays: Set<DateKey>
+  onShownMonthChange: (month: Date) => void
+  onOpenItem: (item: CalendarItem, anchor: Anchor) => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const unscheduled = (tasks ?? []).filter(
     card => !card.archived && card.status !== 'done' && !card.due_date
   )
   return (
     <aside className="dt-cal-rail" aria-label={t('Calendar sidebar')}>
-      <MiniMonth cursor={cursor} range={range} weekStart={weekStart} today={now} onPick={onPick} />
+      <MiniMonth
+        cursor={cursor}
+        range={range}
+        weekStart={weekStart}
+        today={now}
+        onPick={onPick}
+        busyDays={busyDays}
+        onShownChange={onShownMonthChange}
+      />
+
+      <section className="dt-cal-rail-section" aria-label={t('Today')}>
+        <div className="dt-cal-rail-label">
+          <span>
+            {t('Today')} ·{' '}
+            {formatDate(now, i18n.language, { month: 'short', day: 'numeric', weekday: 'short' })}
+          </span>
+        </div>
+        {todayItems === null ? null : todayItems.length ? (
+          <ul className="dt-cal-today-list">
+            {[...todayItems].sort(compareItems).map(item => (
+              <li key={item.key}>
+                <button
+                  type="button"
+                  className="dt-cal-today-row"
+                  style={{ '--ev': item.color } as CSSProperties}
+                  onClick={event => onOpenItem(item, anchorOf(event.currentTarget)!)}
+                >
+                  <span aria-hidden className="dt-cal-chip-dot" />
+                  <span className="dt-cal-today-time">
+                    {isSpanItem(item) ? t('All day') : formatTime(item.start, i18n.language)}
+                  </span>
+                  <span className="dt-cal-today-title">{itemTitle(item, t)}</span>
+                  {isReadOnlyItem(item) && (
+                    <Lock role="img" aria-label={t('Read-only')} size={11} strokeWidth={2} />
+                  )}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="dt-cal-rail-hint">{t('Nothing on today.')}</p>
+        )}
+      </section>
 
       <section className="dt-cal-rail-section">
         <div className="dt-cal-rail-label">
@@ -165,6 +229,7 @@ export function CalendarRail({
             icon={Repeat2}
             toggles={layers}
             onToggle={onToggleLayer}
+            readOnly
           />
           <LayerRow
             id="automations"
@@ -173,6 +238,7 @@ export function CalendarRail({
             icon={AlarmClock}
             toggles={layers}
             onToggle={onToggleLayer}
+            readOnly
           />
           <LayerRow
             id="footprints"
@@ -229,6 +295,7 @@ function LayerRow({
   icon: Icon,
   toggles,
   onToggle,
+  readOnly,
 }: {
   id: LayerId
   label: string
@@ -236,7 +303,9 @@ function LayerRow({
   icon: typeof Repeat2
   toggles: LayerToggles
   onToggle: (layer: LayerId) => void
+  readOnly?: boolean
 }) {
+  const { t } = useTranslation()
   return (
     <li>
       <button
@@ -248,6 +317,7 @@ function LayerRow({
       >
         <Swatch color={color} checked={toggles[id]} />
         <span className="dt-cal-calendar-name">{label}</span>
+        {readOnly && <span className="dt-cal-layer-readonly">{t('Read-only')}</span>}
         <Icon aria-hidden size={13} strokeWidth={1.8} className="dt-cal-layer-icon" />
       </button>
     </li>

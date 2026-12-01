@@ -64,7 +64,7 @@ function SettledRing({
       : state === "awaiting"
         ? "text-[var(--warning)] opacity-100"
         : tone === "accent"
-          ? "text-blue-600 opacity-100 dark:text-blue-400"
+          ? "text-blue-600 opacity-100"
           : "text-[var(--muted-foreground)] opacity-45 group-hover/mark:opacity-75";
   return (
     <svg

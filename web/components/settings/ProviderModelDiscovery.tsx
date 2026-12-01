@@ -127,13 +127,13 @@ function DiscoveryForm({
         </span>
       </div>
       <div role="status" aria-live="polite" className="break-words text-sm">
-        {error && <p className="text-red-600 dark:text-red-400">{error}</p>}
+        {error && <p className="text-red-600">{error}</p>}
         {result && (
           <p
             className={
               result.status === "connected"
-                ? "text-emerald-700 dark:text-emerald-400"
-                : "text-amber-700 dark:text-amber-400"
+                ? "text-emerald-700"
+                : "text-amber-700"
             }
           >
             {result.status === "connected" && (
@@ -151,7 +151,7 @@ function DiscoveryForm({
         )}
       </div>
       {!!result?.models.length && (onPick || onPickMany) && (
-        <div className="space-y-2 rounded-lg bg-[var(--muted)]/35 p-3">
+        <div className="space-y-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] p-3">
           <div className="block text-sm font-medium">
             <label htmlFor={pickerId}>
               {t("Choose a model from this provider")}

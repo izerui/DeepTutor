@@ -75,7 +75,7 @@ const CourseHandoff = memo(function CourseHandoff({
   return (
     <div className="mt-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]">
       <div className="flex items-start gap-3">
-        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] text-[var(--foreground)]/70">
+        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] text-[color-mix(in_srgb,var(--foreground)_70%,transparent)]">
           <Icon size={13} strokeWidth={1.8} />
         </div>
         <div className="min-w-0 flex-1">
@@ -88,7 +88,7 @@ const CourseHandoff = memo(function CourseHandoff({
                 Saying so beats letting the learner click through expecting the
                 tutor's opening line and finding an empty index instead. */}
             {!data.label && needsSetup ? (
-              <span className="text-[var(--muted-foreground)]/75">
+              <span className="text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
                 {" · "}
                 {t("nothing here yet — you'll set one up")}
               </span>
@@ -97,7 +97,7 @@ const CourseHandoff = memo(function CourseHandoff({
 
           {data.prompt && acceptsPrompt ? (
             <label className="mt-3 block">
-              <span className="text-[10.5px] text-[var(--muted-foreground)]/80">
+              <span className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                 {t("Opens with")}
               </span>
               <textarea

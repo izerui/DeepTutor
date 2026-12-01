@@ -70,7 +70,7 @@ export function LearnerProfileEditor({ username }: { username: string }) {
   }
 
   return (
-    <div className="border-t border-[var(--border)] bg-[var(--background)]/40 px-5 py-4">
+    <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-5 py-4">
       <div className="mb-3 flex items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-medium text-[var(--foreground)]">

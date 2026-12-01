@@ -65,7 +65,7 @@ export default function KbUpdateHistory({
               <button
                 type="button"
                 onClick={() => setExpandedId(expanded ? null : entry.id)}
-                className="flex w-full items-start gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-[var(--muted)]/40"
+                className="flex w-full items-start gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
               >
                 <span className="mt-0.5 shrink-0 text-[var(--muted-foreground)]">
                   {expanded ? (
@@ -78,8 +78,8 @@ export default function KbUpdateHistory({
                 <span
                   className={`mt-0.5 shrink-0 rounded-md p-1 ${
                     isError
-                      ? "bg-red-100 text-red-700 dark:bg-red-950/30 dark:text-red-300"
-                      : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300"
+                      ? "bg-red-100 text-red-700"
+                      : "bg-emerald-100 text-emerald-700"
                   }`}
                 >
                   {isError ? (
@@ -102,9 +102,9 @@ export default function KbUpdateHistory({
               </button>
 
               {expanded && (
-                <div className="border-t border-[var(--border)] bg-[var(--muted)]/30 px-3 py-2">
+                <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2">
                   {entry.error && (
-                    <pre className="mb-2 whitespace-pre-wrap break-words rounded-md border border-red-200 bg-red-50 px-2 py-1.5 font-mono text-[11px] leading-relaxed text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+                    <pre className="mb-2 whitespace-pre-wrap break-words rounded-md border border-red-200 bg-red-50 px-2 py-1.5 font-mono text-[11px] leading-relaxed text-red-700">
                       {entry.error}
                     </pre>
                   )}

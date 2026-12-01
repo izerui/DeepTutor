@@ -30,7 +30,7 @@ export default function BookPausedBanner({
   const manual = book.metadata?.pause_kind === "user";
 
   return (
-    <div className="border-b border-amber-300/70 bg-amber-50 px-8 py-3 text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+    <div className="border-b border-amber-300/70 bg-amber-50 px-8 py-3 text-amber-950">
       <div className="mx-auto flex w-full max-w-[78ch] items-start gap-3">
         <PauseCircle className="mt-0.5 h-4 w-4 shrink-0" />
         <div className="min-w-0 flex-1">
@@ -47,7 +47,7 @@ export default function BookPausedBanner({
                 )}
           </p>
           {reason && (
-            <code className="mt-1.5 block truncate rounded bg-white/50 px-1.5 py-0.5 text-[11px] dark:bg-white/10">
+            <code className="mt-1.5 block truncate rounded bg-white/50 px-1.5 py-0.5 text-[11px]">
               {reason}
             </code>
           )}
@@ -57,7 +57,7 @@ export default function BookPausedBanner({
             type="button"
             onClick={onResume}
             disabled={resuming}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-current px-2.5 py-1 text-xs font-medium hover:bg-white/40 disabled:cursor-not-allowed disabled:opacity-50 dark:hover:bg-white/10"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-current px-2.5 py-1 text-xs font-medium hover:bg-white/40 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {resuming ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

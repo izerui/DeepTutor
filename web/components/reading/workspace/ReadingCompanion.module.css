@@ -1,0 +1,31 @@
+/*
+ * Page citations in the companion's answers as page chips.
+ *
+ * `[p.12]` reaches the transcript as an ordinary Markdown link
+ * (`#dt-locator-…` / `#dt-material-…`, see lib/reading-citations.ts) and the
+ * reader catches the click. Styled here, scoped to the companion, so the
+ * shared Markdown renderer stays untouched.
+ */
+.companion :global(a[href^="#dt-locator-"]),
+.companion :global(a[href^="#dt-material-"]),
+.companion :global(a[href^="#dt-media-time-"]) {
+  display: inline-block;
+  margin: 0 2px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--success-surface);
+  color: var(--success-foreground);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  text-decoration: none;
+  vertical-align: 1px;
+  white-space: nowrap;
+  transition: background-color 120ms ease;
+}
+
+.companion :global(a[href^="#dt-locator-"]):hover,
+.companion :global(a[href^="#dt-material-"]):hover,
+.companion :global(a[href^="#dt-media-time-"]):hover {
+  background: color-mix(in srgb, var(--success) 22%, var(--success-surface));
+}

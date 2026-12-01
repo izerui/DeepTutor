@@ -44,7 +44,7 @@ export default function ProcessLogs({
       onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
       className="group rounded-lg border border-[var(--border)] bg-[var(--card)]"
     >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/50">
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]">
         <span className="inline-flex items-center gap-1.5">
           <Terminal size={13} strokeWidth={1.7} />
           {resolvedTitle}
@@ -86,7 +86,7 @@ export default function ProcessLogs({
             </div>
           ))}
           {executing && logs.length === 0 && (
-            <div className="text-[var(--muted-foreground)]/60">
+            <div className="text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
               {emptyMessage}
             </div>
           )}

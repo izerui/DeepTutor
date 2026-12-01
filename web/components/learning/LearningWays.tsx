@@ -193,7 +193,7 @@ function WayPanel({
     >
       {/* The scrim must not fade the shared elements along with itself. */}
       <motion.div
-        className="absolute inset-0 bg-black/30 backdrop-blur-[6px] dark:bg-black/50"
+        className="absolute inset-0 bg-black/30 backdrop-blur-[6px]"
         variants={{ hidden: { opacity: 0 }, visible: { opacity: 1 } }}
         transition={reduceMotion ? fade : { duration: 0.3 }}
         onClick={close}

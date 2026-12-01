@@ -73,7 +73,7 @@ export default function ReasoningEffortSelector({
               ? "cursor-not-allowed text-[var(--border)]"
               : open
                 ? "bg-[var(--muted)] text-[var(--foreground)]"
-                : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+                : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
           }`}
         >
           <Brain size={16} strokeWidth={1.7} className="shrink-0" />
@@ -95,10 +95,10 @@ export default function ReasoningEffortSelector({
                   onChange(item.value || null);
                   setOpen(false);
                 }}
-                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
+                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
                   isSelected
-                    ? "bg-[var(--primary)]/[0.06]"
-                    : "hover:bg-[var(--muted)]/45"
+                    ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
+                    : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                 }`}
               >
                 <span

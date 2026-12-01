@@ -1,5 +1,6 @@
 "use client";
 
+import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -173,7 +174,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
             >
               <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-4">
-                  <div className="rounded-xl bg-emerald-500/10 p-3 text-emerald-600 dark:text-emerald-400">
+                  <div className="rounded-xl bg-emerald-500/10 p-3 text-emerald-600">
                     <CalendarCheck size={22} />
                   </div>
                   <div>
@@ -230,7 +231,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
           <div
             role="tablist"
             aria-label={t("Practice collections")}
-            className="mb-5 flex gap-5 border-b border-border"
+            className={`mb-5 ${SEGMENT_TRACK_CLASS}`}
           >
             {(["bank", "mistakes"] as const).map(view => (
               <button
@@ -250,7 +251,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
                 }}
                 aria-controls="practice-collection"
                 onClick={() => switchTab(view)}
-                className={`border-b-2 px-1 pb-3 text-sm ${tab === view ? "border-primary font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"}`}
+                className={segmentTabClass(tab === view)}
               >
                 {view === "bank" ? t("Question Bank") : t("Mistakes")}
                 <span className="ml-2 text-xs tabular-nums text-muted-foreground">

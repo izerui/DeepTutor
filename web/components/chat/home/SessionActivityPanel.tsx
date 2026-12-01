@@ -562,7 +562,7 @@ function AttachmentRow({
           size={14}
           strokeWidth={1.7}
           aria-hidden="true"
-          className="shrink-0 text-[var(--muted-foreground)]/65 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+          className="shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
         />
         </button>
       </Tooltip>

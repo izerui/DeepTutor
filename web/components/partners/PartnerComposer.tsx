@@ -397,7 +397,7 @@ export const PartnerComposer = memo(function PartnerComposer({
     <div
       className={`relative rounded-2xl border bg-[var(--card)] shadow-sm transition-colors focus-within:border-[var(--ring)] ${
         dragging
-          ? "border-[var(--primary)] bg-[var(--primary)]/[0.03]"
+          ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_3%,transparent)]"
           : "border-[var(--border)]"
       }`}
       onDragEnter={handleDragEnter}
@@ -406,13 +406,13 @@ export const PartnerComposer = memo(function PartnerComposer({
       onDrop={handleDrop}
     >
       {dragging && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-[var(--primary)]/50 bg-[var(--primary)]/[0.04] backdrop-blur-[1px]">
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] backdrop-blur-[1px]">
           <div className="flex flex-col items-center gap-1 text-[var(--primary)]">
             <Paperclip className="h-5 w-5" strokeWidth={1.7} />
             <span className="text-[13px] font-medium">
               {t("Drop files here")}
             </span>
-            <span className="text-[11px] text-[var(--primary)]/70">
+            <span className="text-[11px] text-[color-mix(in_srgb,var(--primary)_70%,transparent)]">
               {t("Images, Office docs, code & text")}
             </span>
           </div>
@@ -445,7 +445,7 @@ export const PartnerComposer = memo(function PartnerComposer({
               className={`flex w-full items-baseline gap-2 px-3 py-2 text-left transition-colors ${
                 index === boundedSlashIndex
                   ? "bg-[var(--muted)]"
-                  : "hover:bg-[var(--muted)]/60"
+                  : "hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
               }`}
             >
               <span className="font-mono text-[12.5px] text-[var(--foreground)]">
@@ -493,7 +493,7 @@ export const PartnerComposer = memo(function PartnerComposer({
                   key={`${attachment.filename}-${index}`}
                   className="group relative"
                 >
-                  <div className="h-14 w-14 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--muted)]/35">
+                  <div className="h-14 w-14 overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={attachment.previewUrl}
@@ -521,7 +521,7 @@ export const PartnerComposer = memo(function PartnerComposer({
                 className="group relative"
               >
                 <div className="flex h-14 w-[150px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 text-left">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--muted)]/60">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
                     <Icon size={19} strokeWidth={1.5} className={spec.tint} />
                   </div>
                   <div className="min-w-0 flex-1">

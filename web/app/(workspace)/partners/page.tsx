@@ -19,6 +19,7 @@ import { formatRelativeTime } from "@/lib/relative-time";
 import ChannelIcon from "@/components/partners/ChannelIcon";
 import { useDiscussionModeLabel } from "@/components/partners/group/DiscussionModePicker";
 import PartnerAvatar from "@/components/partners/PartnerAvatar";
+import { PartnerStatus } from "@/components/partners/PartnersRail";
 
 function channelNames(partner: PartnerInfo): string[] {
   if (Array.isArray(partner.channels)) {
@@ -83,7 +84,7 @@ export default function PartnersPage() {
           <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : partners.length === 0 ? (
-        <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border)] text-center">
+        <div className="flex min-h-[360px] flex-col items-center justify-center rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-6 text-center">
           <HeartHandshake
             className="mb-3 h-8 w-8 text-[var(--muted-foreground)]"
             strokeWidth={1.5}
@@ -91,14 +92,14 @@ export default function PartnersPage() {
           <p className="text-[14px] font-medium text-[var(--foreground)]">
             {t("No partners yet")}
           </p>
-          <p className="mt-1.5 max-w-sm text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Create a partner, give it a soul and a slice of your library, then talk to it here or from Feishu, Telegram, Slack and more.",
             )}
           </p>
           <Link
             href="/partners/new"
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--primary-foreground)]"
+            className={`${pageActionClass()} mt-4`}
           >
             <Plus className="h-3.5 w-3.5" />
             {t("Create your first partner")}
@@ -112,7 +113,7 @@ export default function PartnersPage() {
               <Link
                 key={partner.partner_id}
                 href={`/partners/${encodeURIComponent(partner.partner_id)}`}
-                className="group flex items-start gap-3 rounded-2xl border border-[var(--border)] p-4 text-left transition-colors hover:border-[var(--ring)]"
+                className="group flex items-start gap-3 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4 text-left transition-colors hover:border-[var(--ring)]"
               >
                 <PartnerAvatar
                   name={partner.name}
@@ -126,23 +127,15 @@ export default function PartnersPage() {
                     <span className="truncate text-[14px] font-medium text-[var(--foreground)]">
                       {partner.name}
                     </span>
-                    <span className="inline-flex shrink-0 items-center gap-1 text-[10px] text-[var(--muted-foreground)]">
-                      <span
-                        aria-hidden
-                        className={`h-1.5 w-1.5 rounded-full ${
-                          partner.running ? "bg-emerald-500" : "bg-[var(--border)]"
-                        }`}
-                      />
-                      {partner.running ? t("Running") : t("Stopped")}
-                    </span>
+                    <PartnerStatus running={partner.running} />
                     {partner.can_manage === false ? (
-                      <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10.5px] text-[var(--muted-foreground)]">
+                      <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)]">
                         {t("Shared with you")}
                       </span>
                     ) : null}
                   </div>
                   {partner.description ? (
-                    <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+                    <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
                       {partner.description}
                     </p>
                   ) : null}
@@ -151,14 +144,14 @@ export default function PartnersPage() {
                       channels.map((channel) => (
                         <span
                           key={channel}
-                          className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-2 py-0.5 text-[11px] text-[var(--muted-foreground)]"
+                          className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]"
                         >
                           <ChannelIcon name={channel} size={11} />
                           {channel}
                         </span>
                       ))
                     ) : (
-                      <span className="text-[11px] text-[var(--muted-foreground)]">
+                      <span className="text-[12px] text-[var(--muted-foreground)]">
                         {t("No channels connected")}
                       </span>
                     )}
@@ -188,12 +181,12 @@ export default function PartnersPage() {
           />
 
           {groups.length === 0 ? (
-            <div className="flex items-center gap-3 rounded-2xl border border-dashed border-[var(--border)] px-4 py-5">
+            <div className="flex items-center gap-3 rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--card)] px-4 py-5">
               <Users
                 className="h-6 w-6 shrink-0 text-[var(--muted-foreground)]"
                 strokeWidth={1.5}
               />
-              <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+              <p className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
                 {canFormGroup
                   ? t(
                       "Bring two or more Partners together — they share the conversation but reason on their own.",
@@ -207,7 +200,7 @@ export default function PartnersPage() {
                 <Link
                   key={group.group_id}
                   href={`/partners/groups/${encodeURIComponent(group.group_id)}`}
-                  className="group flex items-start gap-3 rounded-2xl border border-[var(--border)] p-4 text-left transition-colors hover:border-[var(--ring)]"
+                  className="group flex items-start gap-3 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4 text-left transition-colors hover:border-[var(--ring)]"
                 >
                   <div
                     className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-2xl text-xl"
@@ -223,7 +216,7 @@ export default function PartnersPage() {
                       {group.name}
                     </div>
                     {group.description ? (
-                      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+                      <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
                         {group.description}
                       </p>
                     ) : null}
@@ -241,7 +234,7 @@ export default function PartnersPage() {
                           />
                         ))}
                       </div>
-                      <span className="truncate text-[11px] text-[var(--muted-foreground)]">
+                      <span className="truncate text-[12px] text-[var(--muted-foreground)]">
                         {t("{{count}} members", {
                           count: group.member_ids.length,
                         })}

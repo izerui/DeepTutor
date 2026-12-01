@@ -115,7 +115,7 @@ export function LearningBoard({
           {modules.map((module) => (
             <div
               key={module.id}
-              className="flex w-64 shrink-0 flex-col gap-2 rounded-lg border border-[var(--border)] bg-[var(--muted)]/40 p-3"
+              className="flex w-64 shrink-0 flex-col gap-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="min-w-0 truncate text-[13px] font-semibold text-[var(--foreground)]">
@@ -134,7 +134,7 @@ export function LearningBoard({
                       type="button"
                       onClick={() => toggle(card.id)}
                       aria-expanded={open}
-                      className={`w-full rounded-lg border bg-[var(--card)] p-3 text-left transition hover:bg-[var(--muted)]/60 ${STATUS_BORDER[card.status]}`}
+                      className={`w-full rounded-lg border bg-[var(--card)] p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] ${STATUS_BORDER[card.status]}`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span className="text-[13px] leading-snug text-[var(--foreground)]">

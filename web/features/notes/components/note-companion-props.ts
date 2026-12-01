@@ -1,3 +1,4 @@
+import type { NoteSuggestion } from '@/lib/notes-api'
 import type { NoteThreadView } from '../model/threads'
 import type { OpenThread, ThreadSendOptions } from './useNoteThreads'
 
@@ -27,4 +28,11 @@ export interface NoteCompanionProps {
   onJump: () => void
   onSuggestions: () => void
   onClose: () => void
+  /** The page's suggestions awaiting review; the panel keeps a working copy
+   *  of the cards the page shows inline. */
+  suggestions?: NoteSuggestion[]
+  reviewBusy?: boolean
+  onReview?: (suggestion: NoteSuggestion, accept: boolean) => void
+  /** Scrolls the page to a block. */
+  onJumpToBlock?: (blockId: string) => void
 }

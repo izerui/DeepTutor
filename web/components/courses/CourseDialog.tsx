@@ -150,7 +150,7 @@ export default function CourseDialog({
             course and applied by the composer when one opens here, so a subject
             that is always studied one way does not have to be set up by hand
             every time. */}
-        <fieldset className="border-t border-[var(--border)]/70 pt-4">
+        <fieldset className="border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] pt-4">
           <legend className="pr-2 text-[12px] font-medium text-[var(--foreground)]">
             {t("How conversations here start")}
           </legend>

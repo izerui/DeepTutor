@@ -70,7 +70,7 @@ export default function SettingsNav({ onNavigate }: { onNavigate?: () => void })
           placeholder={t('Search settings')}
           value={query}
           onChange={event => setQuery(event.target.value)}
-          className="w-full rounded-full bg-[var(--muted)] py-2.5 pl-8 pr-7 text-[13px] ring-1 ring-inset ring-transparent outline-none placeholder:text-muted-foreground/70 focus:ring-[var(--ring)]"
+          className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-8 pr-7 text-[14px] outline-none placeholder:text-muted-foreground/70 focus:border-[var(--ring)]"
         />
         {query && (
           <button
@@ -88,7 +88,7 @@ export default function SettingsNav({ onNavigate }: { onNavigate?: () => void })
           .filter(group => group.pages.length)
           .map(group => (
             <div key={group.label.en} className="mb-0.5">
-              <p className="px-2.5 pb-1.5 pt-5 text-[12px] font-medium text-muted-foreground">
+              <p className="px-2.5 pb-1.5 pt-4 text-[12px] font-medium text-muted-foreground">
                 {tr(group.label)}
               </p>
               <div className="space-y-0.5">
@@ -103,7 +103,7 @@ export default function SettingsNav({ onNavigate }: { onNavigate?: () => void })
                         onClick={onNavigate}
                         aria-current={active ? 'page' : undefined}
                         data-tour={`tour-nav-${page.key}`}
-                        className={`flex min-h-9 items-center gap-2 rounded-lg px-2.5 py-2 text-[13px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? 'bg-[var(--accent)] font-medium text-[var(--foreground)]' : 'text-[var(--foreground)] hover:bg-accent/60'}`}
+                        className={`flex min-h-9 items-center gap-2.5 rounded-xl border px-2.5 py-2 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? 'border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]' : 'border-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]'}`}
                       >
                         <Icon size={15} strokeWidth={1.8} className="shrink-0" />
                         <span>

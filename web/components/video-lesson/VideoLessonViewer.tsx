@@ -21,7 +21,7 @@ export default function VideoLessonViewer({
       : apiUrl(url);
 
   return (
-    <div className="mb-3 space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)]/70 p-3">
+    <div className="mb-3 space-y-3 rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] p-3">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2 text-[12px] font-medium text-[var(--foreground)]">
           <Clapperboard size={14} className="shrink-0" />

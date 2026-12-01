@@ -16,7 +16,7 @@ export function AiUsageNote() {
   const low = usage.remaining_percent < 20;
   return (
     <p role="status" data-testid="ai-usage"
-      className={`text-[12px] ${low ? "text-amber-700 dark:text-amber-300" : "text-[var(--muted-foreground)]"}`}>
+      className={`text-[12px] ${low ? "text-amber-700" : "text-[var(--muted-foreground)]"}`}>
       {usage.remaining_percent === 0
         ? t("Today's AI usage is used up. Come back tomorrow.")
         : t("AI left today: {{percent}}%", { percent: usage.remaining_percent })}

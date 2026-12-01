@@ -173,7 +173,7 @@ export default function BookCreator({
         <button
           type="button"
           onClick={() => setFormCollapsed(v => !v)}
-          className="flex w-full items-center justify-between gap-3 rounded-t-2xl px-5 py-3 text-left hover:bg-[var(--muted)]/40"
+          className="flex w-full items-center justify-between gap-3 rounded-t-2xl px-5 py-3 text-left hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
         >
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
@@ -196,7 +196,7 @@ export default function BookCreator({
                   summaryChips.map((chip, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1 rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[11px] font-medium text-[var(--primary)]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[11px] font-medium text-[var(--primary)]"
                     >
                       <chip.icon className="h-3 w-3" />
                       {chip.label}
@@ -231,7 +231,7 @@ export default function BookCreator({
                 placeholder={t(
                   'e.g. Build intuition for transformer attention with derivations and exercises.'
                 )}
-                className="mt-1.5 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+                className="mt-1.5 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
             </label>
 
@@ -281,8 +281,8 @@ export default function BookCreator({
                           aria-pressed={depth === option.value}
                           className={`px-2 py-0.5 font-medium transition-colors ${
                             depth === option.value
-                              ? 'bg-[var(--primary)]/12 text-[var(--foreground)]'
-                              : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/40 hover:text-[var(--foreground)]'
+                              ? 'bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-[var(--foreground)]'
+                              : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] hover:text-[var(--foreground)]'
                           }`}
                         >
                           {t(option.label)}
@@ -435,7 +435,7 @@ function ProposalForm({
             effectiveKbs.map(kb => (
               <span
                 key={kb}
-                className="inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--muted)]/40 px-2.5 py-0.5 text-[11px] text-[var(--foreground)]"
+                className="inline-flex items-center rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2.5 py-0.5 text-[11px] text-[var(--foreground)]"
               >
                 {kb}
               </span>

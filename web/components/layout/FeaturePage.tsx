@@ -106,3 +106,16 @@ export function pageActionClass(variant: 'primary' | 'secondary' = 'primary') {
 export function pageGridClass(columns: 2 | 3 | 4 | 5 | 'board' = 2) {
   return `dt-page-grid dt-page-grid-${columns}`
 }
+
+/** Segmented control (2026-12 redesign): a rounded track with the chosen
+ * option as a white pill. Put SEGMENT_TRACK_CLASS on the tablist and
+ * segmentTabClass(selected) on each tab button. */
+export const SEGMENT_TRACK_CLASS = 'inline-flex max-w-full flex-wrap gap-0.5 rounded-full bg-[var(--muted)] p-[3px]'
+
+export function segmentTabClass(selected: boolean) {
+  return `h-[30px] rounded-full px-3.5 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+    selected
+      ? 'bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+      : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
+  }`
+}

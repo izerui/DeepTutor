@@ -30,6 +30,7 @@ import {
   parseAvatarMarker,
 } from "@/lib/avatar";
 import { avatarImageUrl } from "@/lib/profile-api";
+import { TutorFace } from "@/components/common/TutorFace";
 
 /**
  * User avatars. Marker parsing and the deterministic fallback live in
@@ -143,7 +144,11 @@ export function UserAvatar({
       title={suppressTitle ? undefined : isAdmin ? `${username} — ${adminLabel}` : username}
       aria-label={isAdmin ? `${username} (${adminLabel})` : username}
     >
-      {isImage ? (
+      {descriptor.kind === "face" ? (
+        <span className="flex h-full w-full rounded-full" style={ringStyle}>
+          <TutorFace kind={descriptor.face} size={size} />
+        </span>
+      ) : isImage ? (
         /* Dynamic backend URL with cookie auth; next/image cannot optimize it. */
         // eslint-disable-next-line @next/next/no-img-element
         <img

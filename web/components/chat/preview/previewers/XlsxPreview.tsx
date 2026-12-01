@@ -117,15 +117,15 @@ export default function XlsxPreview({ url }: { url: string }) {
           <tbody>
             {sheet.rows.map((cells, r) => (
               <tr key={r}>
-                <td className="sticky left-0 z-10 border border-[var(--border)]/50 bg-[var(--muted)]/55 px-2 py-1 text-right text-[10px] tabular-nums text-[var(--muted-foreground)]/70">
+                <td className="sticky left-0 z-10 border border-[color-mix(in_srgb,var(--border)_50%,transparent)] bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] px-2 py-1 text-right text-[10px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                   {r + 1}
                 </td>
                 {cells.map((cell, c) => (
                   <td
                     key={c}
-                    className={`max-w-[280px] truncate border border-[var(--border)]/40 px-2 py-1 ${
+                    className={`max-w-[280px] truncate border border-[color-mix(in_srgb,var(--border)_40%,transparent)] px-2 py-1 ${
                       r === 0
-                        ? "bg-[var(--muted)]/35 font-medium"
+                        ? "bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] font-medium"
                         : "bg-[var(--card)]"
                     }`}
                     title={cell}
@@ -138,7 +138,7 @@ export default function XlsxPreview({ url }: { url: string }) {
           </tbody>
         </table>
         {sheet.truncated ? (
-          <p className="px-3 py-2 text-[11px] text-[var(--muted-foreground)]/70">
+          <p className="px-3 py-2 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
             {t("Large sheet — preview truncated. Download for the full file.")}
           </p>
         ) : null}
@@ -146,7 +146,7 @@ export default function XlsxPreview({ url }: { url: string }) {
 
       {/* Sheet tabs — only when the workbook has more than one. */}
       {sheets.length > 1 ? (
-        <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-t border-[var(--border)]/40 bg-[var(--muted)]/25 px-2 py-1.5">
+        <div className="flex shrink-0 items-center gap-1 overflow-x-auto border-t border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-2 py-1.5">
           {sheets.map((s, i) => (
             <Tooltip key={`${s.name}-${i}`} label={s.name} side="top">
               <button
@@ -156,7 +156,7 @@ export default function XlsxPreview({ url }: { url: string }) {
                 className={`shrink-0 rounded-md px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
                   i === active
                     ? "bg-[var(--card)] text-[var(--foreground)] shadow-sm"
-                    : "text-[var(--muted-foreground)] hover:bg-[var(--card)]/70 hover:text-[var(--foreground)]"
+                    : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--card)_70%,transparent)] hover:text-[var(--foreground)]"
                 }`}
               >
                 <span className="block max-w-[140px] truncate">{s.name}</span>

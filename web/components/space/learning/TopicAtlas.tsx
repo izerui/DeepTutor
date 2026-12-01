@@ -119,8 +119,8 @@ export function TopicAtlas({
         {control}
       </div>
       {dueCount > 0 && (
-        <section className="mt-8 flex flex-col gap-3 rounded-lg border border-[var(--border)] bg-[var(--muted-foreground)]/[0.07] px-4 py-3.5 text-sm text-[var(--foreground)] sm:flex-row sm:items-center">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--muted-foreground)]/15 text-[var(--muted-foreground)]">
+        <section className="mt-8 flex flex-col gap-3 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted-foreground)_7%,transparent)] px-4 py-3.5 text-sm text-[var(--foreground)] sm:flex-row sm:items-center">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] text-[var(--muted-foreground)]">
             <Sparkles className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">

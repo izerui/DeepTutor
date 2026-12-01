@@ -329,7 +329,7 @@ export function AnnotationPopover({
           onPointerCancel={onHandlePointerEnd}
           className="flex cursor-grab touch-none justify-center pb-0.5 pt-2"
         >
-          <span className="h-1.5 w-10 rounded-full bg-[var(--muted-foreground)]/40" />
+          <span className="h-1.5 w-10 rounded-full bg-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]" />
         </div>
         <div
           data-scroll={expanded ? "long" : "short"}

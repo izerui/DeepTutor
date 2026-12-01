@@ -301,7 +301,7 @@ export default function MemoryRunPanel({
               type="button"
               onClick={() => void handleReset()}
               disabled={isRunning}
-              className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 hover:bg-amber-500/20 hover:text-amber-800 disabled:opacity-40 dark:text-amber-300 dark:hover:text-amber-200"
+              className="inline-flex items-center gap-1 rounded-md border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 hover:bg-amber-500/20 hover:text-amber-800 disabled:opacity-40"
               aria-label={t("Reset memory (delete md + seen-id state)")}
             >
               <RotateCcw className="h-3 w-3" />
@@ -312,7 +312,7 @@ export default function MemoryRunPanel({
       </header>
 
       {/* Composer — two evenly-distributed rows pinned at the top */}
-      <div className="space-y-2 border-b border-[var(--border)] bg-[var(--background)]/40 px-3 py-2.5">
+      <div className="space-y-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-2.5">
         <div className="grid grid-cols-3 gap-1.5">
           {MODE_META.map(({ key, icon: Icon, tKey }) => (
             <button
@@ -399,7 +399,7 @@ export default function MemoryRunPanel({
               <TurnCard key={`${turn.kind}-${turn.id}`} turn={turn} t={t} />
             ))}
             {isRunning && (
-              <li className="flex items-center gap-2 rounded-md bg-[var(--muted)]/40 px-2.5 py-1.5 text-[11.5px] text-[var(--muted-foreground)]">
+              <li className="flex items-center gap-2 rounded-md bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2.5 py-1.5 text-[11.5px] text-[var(--muted-foreground)]">
                 <Loader2 className="h-3 w-3 animate-spin" />
                 {t("Working…")}
               </li>
@@ -515,10 +515,10 @@ function SystemEventRow({
       className={
         "flex items-start gap-2 rounded-md px-2 py-1.5 text-[11.5px] " +
         (display.tone === "ok"
-          ? "border border-emerald-500/30 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300"
+          ? "border border-emerald-500/30 bg-emerald-500/5 text-emerald-700"
           : display.tone === "warn"
-            ? "border border-amber-500/30 bg-amber-500/5 text-amber-700 dark:text-amber-300"
-            : "bg-[var(--muted)]/40 text-[var(--muted-foreground)]")
+            ? "border border-amber-500/30 bg-amber-500/5 text-amber-700"
+            : "bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] text-[var(--muted-foreground)]")
       }
     >
       <display.icon className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -764,7 +764,7 @@ function Disclosure({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="inline-flex items-center gap-1 rounded px-1 py-0.5 hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+        className="inline-flex items-center gap-1 rounded px-1 py-0.5 hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
       >
         {open ? (
           <ChevronDown className="h-3 w-3" />
@@ -775,7 +775,7 @@ function Disclosure({
         <span className="opacity-60">·&nbsp;{body.length}</span>
       </button>
       {open && (
-        <pre className="mt-1 max-h-60 overflow-y-auto whitespace-pre-wrap break-words rounded bg-[var(--muted)]/40 px-2 py-1.5 font-mono text-[10.5px] text-[var(--foreground)]">
+        <pre className="mt-1 max-h-60 overflow-y-auto whitespace-pre-wrap break-words rounded bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-1.5 font-mono text-[10.5px] text-[var(--foreground)]">
           {body}
         </pre>
       )}
@@ -882,8 +882,8 @@ function ModelPill({
           disabled={inactive}
           onClick={() => setOpen(!open)}
           className={
-            "flex w-full min-w-0 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11.5px] text-[var(--foreground)] transition hover:bg-[var(--muted)]/60 disabled:opacity-50 " +
-            (open ? "border-[var(--primary)]/40" : "")
+            "flex w-full min-w-0 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11.5px] text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] disabled:opacity-50 " +
+            (open ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)]" : "")
           }
         >
           <Bot className="h-3 w-3 shrink-0 text-[var(--muted-foreground)]" />
@@ -923,7 +923,7 @@ function ModelPill({
                   </span>
                 </span>
                 {opt.is_active_default && (
-                  <span className="shrink-0 rounded bg-[var(--primary)]/10 px-1 py-0.5 text-[9.5px] uppercase text-[var(--primary)]">
+                  <span className="shrink-0 rounded bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1 py-0.5 text-[9.5px] uppercase text-[var(--primary)]">
                     {t("default")}
                   </span>
                 )}

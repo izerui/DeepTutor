@@ -456,7 +456,7 @@ export default function MemorySection({
           )}
           meta={
             toast ? (
-              <span className="rounded-full border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-2 py-0.5 text-[10.5px] font-medium text-[var(--primary)]">
+              <span className="rounded-full border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--primary)]">
                 {toast}
               </span>
             ) : null
@@ -823,7 +823,7 @@ export function L1View({
                 <span
                   role="note"
                   tabIndex={0}
-                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
+                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700"
                 >
                   {t("{{n}} pending", { n: pendingCount })}
                 </span>
@@ -861,7 +861,7 @@ export function L1View({
                 <span
                   role="note"
                   tabIndex={0}
-                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300"
+                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700"
                 >
                   {t("{{n}} pending", { n: pendingCount })}
                 </span>
@@ -928,8 +928,8 @@ function SurfacePill({ active, onClick, icon: Icon, label }: SurfacePillProps) {
       onClick={onClick}
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] transition-colors ${
         active
-          ? "border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--primary)]"
-          : "border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]"
+          ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
+          : "border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >
       <Icon className="h-3 w-3" />
@@ -1070,7 +1070,7 @@ function EntityRow({ surface, ent, focused, pendingKind, t }: EntityRowProps) {
       <span
         className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded ${
           focused
-            ? "bg-[var(--primary)]/25 text-[var(--primary)]"
+            ? "bg-[color-mix(in_srgb,var(--primary)_25%,transparent)] text-[var(--primary)]"
             : "bg-[var(--muted)] text-[var(--muted-foreground)]"
         }`}
       >
@@ -1086,7 +1086,7 @@ function EntityRow({ surface, ent, focused, pendingKind, t }: EntityRowProps) {
           {pendingKind && <PendingBadge kind={pendingKind} t={t} />}
         </div>
         {preview && (
-          <p className="mt-1 line-clamp-2 text-[12px] text-[var(--muted-foreground)]/90">
+          <p className="mt-1 line-clamp-2 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_90%,transparent)]">
             {preview}
           </p>
         )}
@@ -1098,13 +1098,13 @@ function EntityRow({ surface, ent, focused, pendingKind, t }: EntityRowProps) {
   );
 
   const focusedRing = focused
-    ? "border-l-[3px] border-l-[var(--primary)] bg-[var(--primary)]/12 ring-1 ring-[var(--primary)]/30"
+    ? "border-l-[3px] border-l-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] ring-1 ring-[color-mix(in_srgb,var(--primary)_30%,transparent)]"
     : pendingKind === "added"
       ? "border-l-[3px] border-l-emerald-500 bg-emerald-500/5 hover:bg-emerald-500/10"
       : pendingKind === "modified"
         ? "border-l-[3px] border-l-amber-500 bg-amber-500/5 hover:bg-amber-500/10"
-        : "border-l-[3px] border-l-transparent hover:bg-[var(--muted)]/40";
-  const rowClass = `group flex items-start gap-3 border-b border-[var(--border)]/50 px-4 py-2.5 transition-colors last:border-0 ${focusedRing}`;
+        : "border-l-[3px] border-l-transparent hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]";
+  const rowClass = `group flex items-start gap-3 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-4 py-2.5 transition-colors last:border-0 ${focusedRing}`;
 
   return (
     <li
@@ -1136,15 +1136,15 @@ function PendingBadge({
   const map = {
     added: {
       label: t("new"),
-      cls: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+      cls: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700",
     },
     modified: {
       label: t("modified"),
-      cls: "border-amber-500/40 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+      cls: "border-amber-500/40 bg-amber-500/10 text-amber-700",
     },
     removed: {
       label: t("removed"),
-      cls: "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+      cls: "border-rose-500/40 bg-rose-500/10 text-rose-700",
     },
   } as const;
   const cfg = map[kind];
@@ -1190,7 +1190,7 @@ function ChangesList({ loading, changes, pending, t }: ChangesListProps) {
     <div className="space-y-2">
       {pending.length > 0 && (
         <div className="rounded-xl border border-amber-500/40 bg-amber-500/5">
-          <div className="flex items-center justify-between border-b border-amber-500/30 px-4 py-1.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">
+          <div className="flex items-center justify-between border-b border-amber-500/30 px-4 py-1.5 text-[11px] font-medium text-amber-700">
             <span>
               {t("Pending — {{n}} change(s) since last refresh", {
                 n: pending.length,
@@ -1218,7 +1218,7 @@ function ChangesList({ loading, changes, pending, t }: ChangesListProps) {
 
 function ChangeRow({ c }: { c: ChangeEntryDTO }) {
   return (
-    <li className="flex items-start gap-3 border-b border-[var(--border)]/50 px-4 py-2 last:border-0">
+    <li className="flex items-start gap-3 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-4 py-2 last:border-0">
       <ChangeGlyph kind={c.kind} />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-[var(--muted-foreground)]">
@@ -1280,7 +1280,7 @@ function KbQueriesList({ loading, queries, t }: KbQueriesListProps) {
         return (
           <li
             key={q.id}
-            className="flex items-start gap-3 border-b border-[var(--border)]/50 px-4 py-2 last:border-0"
+            className="flex items-start gap-3 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-4 py-2 last:border-0"
           >
             <GitCommit className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
             <div className="min-w-0 flex-1">
@@ -1324,8 +1324,8 @@ function DocList({ title, rows, selected, onSelect }: DocListProps) {
           return (
             <li
               key={`${row.layer}-${row.key}`}
-              className={`flex items-center justify-between border-b border-[var(--border)]/50 px-4 py-2 text-[13px] last:border-0 ${
-                isActive ? "bg-[var(--muted)]" : "hover:bg-[var(--muted)]/50"
+              className={`flex items-center justify-between border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-4 py-2 text-[13px] last:border-0 ${
+                isActive ? "bg-[var(--muted)]" : "hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
               }`}
             >
               <button
@@ -1399,7 +1399,7 @@ function DocPane({
             <button
               onClick={onSave}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--primary)]/10 px-2.5 py-1 text-[12px] font-medium text-[var(--primary)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary)] disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -1413,7 +1413,7 @@ function DocPane({
             <button
               onClick={onUpdate}
               disabled={busy || editing}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--primary)]/40 bg-[var(--primary)]/10 px-2.5 py-1 text-[12px] font-medium text-[var(--primary)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary)] disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -1481,7 +1481,7 @@ function StreamPanel({ stages, onDismiss, t }: StreamPanelProps) {
         {stages.map((s, i) => (
           <li
             key={i}
-            className="rounded bg-[var(--muted)]/50 px-3 py-2 font-mono"
+            className="rounded bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-3 py-2 font-mono"
           >
             <span className="font-semibold text-[var(--foreground)]">
               {s.stage}

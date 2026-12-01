@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
-import { PageHeader, pageGridClass } from "@/components/layout/FeaturePage";
+import { PageHeader, pageGridClass, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { marketQueryString, searchMarket, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
 
 import { catalogError } from "./catalog-format";
@@ -73,7 +73,7 @@ export default function MarketBrowser() {
         description={t("Find books, knowledge bases, Mastery Paths, practice sets and courses, and join to learn.")}
       />
       {/* Follow-ups §1: "My favorites" is a tab of the market (``favorites=1`` in the address). */}
-      <div role="tablist" aria-label={t("Learning market")} className="mb-4 flex gap-1 border-b border-[var(--border)]">
+      <div role="tablist" aria-label={t("Learning market")} className={`mb-4 ${SEGMENT_TRACK_CLASS}`}>
         {([
           [false, t("All")],
           [true, t("My favorites")],
@@ -81,9 +81,7 @@ export default function MarketBrowser() {
           const on = Boolean(query.favorites) === favorites;
           return (
             <button key={String(favorites)} type="button" role="tab" aria-selected={on}
-              className={`-mb-px border-b-2 px-3 py-1.5 text-[13px] transition-colors ${
-                on ? "border-[var(--primary)] font-medium text-[var(--foreground)]" : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              }`}
+              className={segmentTabClass(on)}
               onClick={() => go({ ...query, favorites, page: 1 })}>
               {label}
             </button>

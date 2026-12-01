@@ -108,7 +108,7 @@ export default function ConceptGraphBlock({
         </div>
       </figure>
 
-      <aside className="rounded-2xl border border-[var(--border)] bg-[var(--card)]/60 p-3 shadow-sm">
+      <aside className="rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_60%,transparent)] p-3 shadow-sm">
         <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
           {t("Chapter index")}
         </h3>

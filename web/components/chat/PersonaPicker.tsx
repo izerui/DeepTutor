@@ -74,7 +74,7 @@ export default function PersonaPicker({
       onClose={onClose}
       labelledBy="persona-picker-title"
       className="p-4 backdrop-blur-md"
-      backdropClass="bg-[var(--background)]/65"
+      backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
       <div className="surface-card w-full max-w-3xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
@@ -88,14 +88,14 @@ export default function PersonaPicker({
           onClose={onClose}
         />
 
-        <div className="bg-[var(--background)]/40 p-5">
+        <div className="bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-5">
           <button
             type="button"
             onClick={() => setSelected(null)}
             className={`mb-3 flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
               selected === null
-                ? "border-[var(--primary)]/40 bg-[var(--primary)]/8"
-                : "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--muted)]/40"
+                ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
+                : "border-[var(--border)] bg-[var(--card)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
             }`}
           >
             <div
@@ -124,7 +124,7 @@ export default function PersonaPicker({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search personas by name or description")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-[var(--primary)]/15"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
           </div>
@@ -144,8 +144,8 @@ export default function PersonaPicker({
                       onClick={() => setSelected(persona.name)}
                       className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ${
                         active
-                          ? "bg-[var(--primary)]/8"
-                          : "hover:bg-[var(--muted)]/40"
+                          ? "bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
+                          : "hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                       }`}
                     >
                       <div

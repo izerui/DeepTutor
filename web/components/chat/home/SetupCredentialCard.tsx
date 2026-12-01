@@ -30,7 +30,7 @@ export const SetupCredentialCard = memo(function SetupCredentialCard({
   return (
     <div className="mt-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]">
       <div className="flex items-start gap-3">
-        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] text-[12px] text-[var(--foreground)]/70">
+        <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] text-[12px] text-[color-mix(in_srgb,var(--foreground)_70%,transparent)]">
           🔑
         </div>
         <div className="flex-1">

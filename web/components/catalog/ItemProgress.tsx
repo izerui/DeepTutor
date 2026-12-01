@@ -38,7 +38,7 @@ export function ProgressLine({ progress }: { progress: ItemProgress }) {
       <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--muted-foreground)]">
         <span>{progressText(progress, t)}</span>
         {progress.finished && (
-          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300" data-testid="item-finished">
+          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700" data-testid="item-finished">
             {t("Finished")}
           </span>
         )}

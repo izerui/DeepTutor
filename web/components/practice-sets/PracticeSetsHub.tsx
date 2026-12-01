@@ -1,4 +1,5 @@
 "use client";
+import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -38,8 +39,8 @@ export default function PracticeSetsHub() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="font-serif text-[27px] text-[var(--foreground)]">{t("Practice sets")}</h1>
-        <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">
+        <h1 className={PAGE_TITLE_CLASS}>{t("Practice sets")}</h1>
+        <p className={PAGE_DESCRIPTION_CLASS}>
           {t("Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.")}
         </p>
       </header>
@@ -78,15 +79,14 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
   }, [tab, setParam]);
 
   if (tab === null) return <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />;
-  const tabClass = (on: boolean) =>
-    `rounded-lg px-3 py-1.5 text-[13px] ${on ? "bg-[var(--muted)] font-medium text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"}`;
+  const tabClass = segmentTabClass;
   const choose = (next: "mine" | "joined") => {
     setOpenSet(null);
     setTab(next);
   };
   return (
     <div className="space-y-4">
-      <div role="tablist" className="flex gap-1">
+      <div role="tablist" className={SEGMENT_TRACK_CLASS}>
         <button type="button" role="tab" aria-selected={tab === "joined"} className={tabClass(tab === "joined")} onClick={() => choose("joined")}>
           {t("Practice sets I joined")}
         </button>

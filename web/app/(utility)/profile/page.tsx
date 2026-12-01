@@ -1,6 +1,6 @@
 "use client";
 
-import { FeaturePage, PageHeader } from '@/components/layout/FeaturePage'
+import { FeaturePage, PAGE_TITLE_CLASS, PageHeader, pageActionClass } from '@/components/layout/FeaturePage'
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -24,7 +24,9 @@ import {
   fallbackAvatarFor,
   UserAvatar,
 } from "@/components/UserAvatar";
-import { parseAvatarMarker } from "@/lib/avatar";
+import { AVATAR_FACE_KINDS, parseAvatarMarker } from "@/lib/avatar";
+import { TutorFace } from "@/components/common/TutorFace";
+import { LearningProgressCard } from "@/components/profile/LearningProgressCard";
 import { formatDate, type Language } from "@/lib/datetime";
 import { accountRoleLabelKey } from "@/lib/account-role";
 import { DeleteAccountCard } from "@/components/profile/DeleteAccountCard";
@@ -189,17 +191,18 @@ export default function ProfilePage() {
 
   const descriptor = parseAvatarMarker(profile?.avatar);
   const hasImage = descriptor.kind === "image";
+  const selectedFace = descriptor.kind === "face" ? descriptor.face : null;
   const fallback = fallbackAvatarFor(profile?.username ?? "");
   const selectedIcon =
     descriptor.kind === "icon"
       ? descriptor.icon
-      : hasImage
+      : hasImage || selectedFace
         ? null
         : fallback.icon;
   const selectedColor =
     descriptor.kind === "icon"
       ? descriptor.color
-      : hasImage
+      : hasImage || selectedFace
         ? null
         : fallback.color;
   const isAdmin = profile?.role === "admin";
@@ -221,70 +224,71 @@ export default function ProfilePage() {
             <ArrowLeft size={16} />
             {t("Back")}
           </Link>
-          <PageHeader title={t("My profile")} description={t("View your account and personalize your avatar")} />
+          {!profile ? (
+            <PageHeader title={t("My profile")} description={t("View your account and personalize your avatar")} />
+          ) : null}
         </div>
 
         {error && (
-          <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
+          <div role="alert" className="mb-4 rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--destructive)]">
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="flex items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--card)] py-16 text-sm text-[var(--muted-foreground)] shadow-sm">
+          <div className="flex items-center justify-center rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6 py-16 text-sm text-[var(--muted-foreground)]">
             {t("Loading…")}
           </div>
         ) : !profile ? null : (
           <>
-            {/* Account card */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm">
-              <div className="flex items-center gap-5">
+            {/* Identity header: the person is the page title. */}
+            <header className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center">
+              <div className="flex min-w-0 flex-1 items-center gap-5">
                 <UserAvatar
                   username={profile.username}
                   userId={profile.id}
                   avatar={profile.avatar}
                   role={profile.role}
-                  size={72}
+                  size={80}
                 />
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2.5">
-                    <span className="truncate text-lg font-semibold text-[var(--foreground)]">
-                      {profile.username}
-                    </span>
+                  <h1 className={`${PAGE_TITLE_CLASS} truncate text-[27px] sm:text-[30px]`}>
+                    {profile.username}
+                  </h1>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[14px] text-[var(--muted-foreground)]">
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium ${
+                      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium ${
                         isAdmin
-                          ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                          : "bg-[var(--muted)]/70 text-[var(--muted-foreground)]"
+                          ? "bg-[var(--warning-surface)] text-[var(--warning-foreground)]"
+                          : "bg-[var(--secondary)] text-[var(--muted-foreground)]"
                       }`}
                     >
-                      {isAdmin && <ShieldCheck size={11} strokeWidth={2} />}
+                      {isAdmin && <ShieldCheck size={12} strokeWidth={2} />}
                       {t(accountRoleLabelKey(profile.role))}
                     </span>
+                    {joined && (
+                      <span>
+                        {t("Joined")}: {joined}
+                      </span>
+                    )}
                   </div>
-                  {joined && (
-                    <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-                      {t("Joined")}: {joined}
-                    </p>
-                  )}
                 </div>
               </div>
-              <Link
-                href="/session-handoff"
-                className="mt-5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm text-[var(--foreground)] transition-colors hover:bg-[var(--background)]/60"
-              >
+              <Link href="/session-handoff" className={pageActionClass("secondary")}>
                 <KeyRound size={14} />
                 {t("Public device sign-in")}
               </Link>
-            </div>
+            </header>
 
+            <div className="grid items-start gap-4 lg:grid-cols-2">
+            <div className="min-w-0 space-y-4">
             {/* Avatar card */}
-            <div className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm">
-              <h2 className="text-sm font-semibold text-[var(--foreground)]">
+            <div className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6">
+              <h2 className="text-[16px] font-semibold text-[var(--foreground)]">
                 {t("Avatar")}
               </h2>
               <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">
-                {t("Upload a picture or pick an icon")}
+                {t("Upload a picture, or pick an eye face or an icon")}
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-2.5">
@@ -301,9 +305,7 @@ export default function ProfilePage() {
                 <button
                   onClick={() => fileInputRef.current?.click()}
                   disabled={busy}
-                  className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm
-                             border border-[var(--border)] text-[var(--foreground)]
-                             hover:bg-[var(--background)]/60 disabled:opacity-50 transition-colors"
+                  className={pageActionClass("secondary")}
                 >
                   <ImageUp size={14} />
                   {t("Upload image")}
@@ -312,9 +314,7 @@ export default function ProfilePage() {
                   <button
                     onClick={() => void handleRemoveImage()}
                     disabled={busy}
-                    className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm
-                               border border-[var(--border)] text-[var(--muted-foreground)]
-                               hover:text-red-500 disabled:opacity-50 transition-colors"
+                    className={`${pageActionClass("secondary")} hover:text-[var(--destructive)]`}
                   >
                     <Trash2 size={14} />
                     {t("Remove photo")}
@@ -322,9 +322,38 @@ export default function ProfilePage() {
                 )}
               </div>
 
+              {/* Eye faces: the same round two-eyed marks the tutors wear. */}
+              <div className="mt-5">
+                <p className="mb-2 text-[13px] font-medium text-[var(--muted-foreground)]">
+                  {t("Eye face")}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {AVATAR_FACE_KINDS.map((face, index) => {
+                    const active = face === selectedFace;
+                    return (
+                      <button
+                        key={face}
+                        type="button"
+                        onClick={() => void applyMarker(`face:${face}`)}
+                        disabled={busy}
+                        aria-label={t("Eye face {{n}}", { n: index + 1 })}
+                        aria-pressed={active}
+                        className={`flex h-11 w-11 items-center justify-center rounded-xl border bg-[var(--card)] transition-colors disabled:opacity-50 ${
+                          active
+                            ? "border-[var(--foreground)] shadow-[inset_0_0_0_1px_var(--foreground)]"
+                            : "border-[var(--border)] hover:border-[var(--muted-foreground)]"
+                        }`}
+                      >
+                        <TutorFace kind={face} size={30} />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Icon grid */}
               <div className="mt-5">
-                <p className="mb-2 text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
+                <p className="mb-2 text-[13px] font-medium text-[var(--muted-foreground)]">
                   {t("Or pick an icon")}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -355,7 +384,7 @@ export default function ProfilePage() {
                     );
                   })}
                 </div>
-                <p className="mb-2 mt-4 text-xs font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
+                <p className="mb-2 mt-4 text-[13px] font-medium text-[var(--muted-foreground)]">
                   {t("Color")}
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -385,7 +414,7 @@ export default function ProfilePage() {
             {profile.can_change_password && profile.must_change_password && (
               <div
                 role="status"
-                className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700 dark:text-amber-400"
+                className="rounded-xl border border-[color-mix(in_srgb,var(--warning)_30%,transparent)] bg-[var(--warning-surface)] px-4 py-3 text-sm text-[var(--warning-foreground)]"
               >
                 {t("You are still using the password an administrator gave you. Please set your own below.")}
               </div>
@@ -399,13 +428,17 @@ export default function ProfilePage() {
               />
             )}
 
+            </div>
+            <div className="min-w-0 space-y-4">
+            <LearningProgressCard />
+
             {/* Polish batch §3: learners delete their own account; administrators cannot here. */}
             {!isAdmin && <DeleteAccountCard />}
 
             {/* Sign out card */}
-            <div className="mt-4 flex items-center justify-between rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm">
+            <div className="flex items-center justify-between gap-4 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6">
               <div>
-                <h2 className="text-sm font-semibold text-[var(--foreground)]">
+                <h2 className="text-[16px] font-semibold text-[var(--foreground)]">
                   {t("Sign out")}
                 </h2>
                 <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">
@@ -414,13 +447,13 @@ export default function ProfilePage() {
               </div>
               <button
                 onClick={() => void handleSignOut()}
-                className="flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm
-                           border border-red-500/40 text-red-600 dark:text-red-400
-                           hover:bg-red-500/10 transition-colors"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[13.5px] font-medium text-[var(--destructive)] transition-colors hover:bg-[var(--secondary)]"
               >
                 <LogOut size={14} />
                 {t("Sign out")}
               </button>
+            </div>
+            </div>
             </div>
           </>
         )}

@@ -1,7 +1,7 @@
 "use client";
 
 import { scopedUrl } from "@/lib/workspace-scope";
-import { READING_HOME, readingFolderRoute, readingSessionIdFromPath } from "@/lib/learning-routes";
+import { READING_HOME, readingSessionIdFromPath } from "@/lib/learning-routes";
 
 import Tooltip from "@/shared/ui/Tooltip";
 
@@ -14,20 +14,15 @@ import {
   useSearchParams,
 } from "next/navigation";
 import {
-  ArrowLeft,
   CircleAlert,
   Expand,
   GraduationCap,
   Loader2,
-  Maximize2,
   Minimize2,
   NotebookPen,
-  PanelLeftClose,
   PanelLeftOpen,
-  PanelRightClose,
   PanelRightOpen,
   Plus,
-  SquarePen,
   StickyNote,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -67,6 +62,8 @@ import {
   type ReadingLibraryMaterial,
 } from "@/lib/reading-workspace-api";
 import { SourceNavigator } from "./SourceNavigator";
+import { CollectionSwitcher } from "./CollectionSwitcher";
+import { PageQuizDialog } from "./PageQuizDialog";
 import { ReadingPanelSeparator } from "./ReadingPanelSeparator";
 import { useReadingPanelLayout } from "./useReadingPanelLayout";
 import {
@@ -237,6 +234,9 @@ export function ReadingWorkspacePage() {
   const { host: menuHost, sections: menuSections } = useWorkspaceMenuHost();
   const [showRename, setShowRename] = useState(false);
   const [showMastery, setShowMastery] = useState(false);
+  // Learning mode's opener comes from a hook further down; the menu reads it
+  // through a ref so the item list does not depend on it.
+  const openLearningRef = useRef<() => void>(() => undefined);
   const collectionMenu = useMemo<WorkspaceMenuItem[]>(
     () => [
       {
@@ -257,6 +257,14 @@ export function ReadingWorkspacePage() {
         label: t("Build Mastery Path"),
         onSelect: () => setShowMastery(true),
       },
+      // The bar has no room for this switch on a phone; it lives here there.
+      {
+        key: "learning",
+        icon: Expand,
+        label: t("Fullscreen learning"),
+        mobileOnly: true,
+        onSelect: () => openLearningRef.current(),
+      },
     ],
     [organizeNotes, t],
   );
@@ -272,6 +280,9 @@ export function ReadingWorkspacePage() {
     setCompanionOpen: setPreferredCompanionOpen,
     setNavigatorOpen,
   } = useReadingLearningMode(workspaceId);
+  useEffect(() => {
+    openLearningRef.current = openLearning;
+  }, [openLearning]);
   const { gridRef, ...panels } = useReadingPanelLayout({
     // The navigator owns a column from `lg`; the companion only from `xl`.
     enabled: isDocked,
@@ -383,9 +394,12 @@ export function ReadingWorkspacePage() {
   // "Quiz me": a quiz turn in this conversation, run by the same engine as
   // the composer's Quiz mode, with its settings chosen here instead of asked
   // for. The conversation's own mode is left as it was.
+  const [pageQuizSince, setPageQuizSince] = useState<number | null>(null);
+  const messageCount = state.messages?.length ?? 0;
   const quizThisPage = useCallback(() => {
     if (state.isStreaming) return;
     toggleCompanion(true);
+    setPageQuizSince(messageCount);
     setReadingViewport({ locator: activeLocator, selection: "" });
     sendMessage(
       t("Quiz me on this page"),
@@ -400,13 +414,14 @@ export function ReadingWorkspacePage() {
     linkedSessionIds,
     sendMessage,
     state.isStreaming,
+    messageCount,
     t,
     toggleCompanion,
   ]);
 
   if (loading) {
     return (
-      <div className="flex h-full items-center justify-center gap-2 bg-[var(--background)] text-[12px] text-[var(--muted-foreground)] dark:bg-[var(--background)]">
+      <div className="flex h-full items-center justify-center gap-2 bg-[var(--background)] text-[13px] text-[var(--muted-foreground)]">
         <Loader2 size={16} className="animate-spin" />
         {t("Opening collection…")}
       </div>
@@ -415,12 +430,12 @@ export function ReadingWorkspacePage() {
 
   if (error && !workspace) {
     return (
-      <div className="flex h-full flex-col items-center justify-center bg-[var(--background)] px-6 text-center dark:bg-[var(--background)]">
+      <div className="flex h-full flex-col items-center justify-center bg-[var(--background)] px-6 text-center">
         <CircleAlert size={25} className="text-[var(--primary)]" />
-        <p className="mt-3 text-[13px] font-medium">{error}</p>
+        <p className="mt-3 text-[14px] font-medium">{error}</p>
         <Link
           href={scopedUrl(READING_HOME)}
-          className="mt-5 rounded-xl bg-[var(--primary)] px-4 py-2 text-[11px] font-semibold text-[var(--primary-foreground)]"
+          className="mt-5 rounded-full bg-[var(--primary)] px-4 py-2 text-[13.5px] font-medium text-[var(--primary-foreground)]"
         >
           {t("Back to library")}
         </Link>
@@ -453,6 +468,72 @@ export function ReadingWorkspacePage() {
   const materialReady =
     activeTab?.material.status === "ready" && !isMedia && Boolean(material);
 
+  /* ── The one toolbar over the reading column ─────────────────────────
+     It used to be three rows: a workspace bar across the whole window, the
+     document's own bar, and a display-settings row. The collection's name
+     and "add" moved to the top of the left column (as in the prototype),
+     the conversation's own controls to the companion's header, and what is
+     left rides in the document bar — or in a bar of the same shape when the
+     column shows a video, an error or an empty collection. */
+  const iconButton =
+    "flex size-7 shrink-0 items-center justify-center rounded-full md:size-8 transition hover:bg-[var(--muted)]";
+  const toolbarLeading = !navigatorOpen ? (
+    <Tooltip label={t("Expand contents")}>
+      <button
+        type="button"
+        onClick={() => toggleNavigator(true)}
+        className={`${iconButton} mr-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]`}
+        aria-label={t("Expand contents")}
+        aria-expanded={false}
+      >
+        <PanelLeftOpen size={16} />
+      </button>
+    </Tooltip>
+  ) : null;
+  const toolbarTrailing = (
+    <div className="flex shrink-0 items-center gap-0 md:gap-0.5">
+      {notice && (
+        <span className="hidden max-w-[220px] truncate px-2 text-[12px] text-[var(--muted-foreground)] 2xl:inline">
+          {notice}
+        </span>
+      )}
+      <ReadAloudButton disabled={!materialReady} />
+      <PageToolButtons
+        disabled={!materialReady || state.isStreaming}
+        onQuiz={quizThisPage}
+      />
+      <Tooltip label={t(learning ? "Exit learning mode" : "Fullscreen learning")}>
+        <button
+          type="button"
+          onClick={() => (learning ? closeLearning() : openLearning())}
+          className={`${iconButton} max-md:hidden ${
+            learning
+              ? "text-[var(--primary)]"
+              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+          }`}
+          aria-pressed={learning}
+          aria-label={t(learning ? "Exit learning mode" : "Fullscreen learning")}
+        >
+          {learning ? <Minimize2 size={16} /> : <Expand size={16} />}
+        </button>
+      </Tooltip>
+      <WorkspaceMenu sections={menuSections} collection={collectionMenu} />
+      {!companionOpen && (
+        <Tooltip label={t("Reading companion")}>
+          <button
+            type="button"
+            onClick={() => toggleCompanion(!companionOpen)}
+            className={`${iconButton} text-[var(--muted-foreground)] hover:text-[var(--foreground)]`}
+            aria-label={t("Reading companion")}
+            aria-expanded={companionOpen}
+          >
+            <PanelRightOpen size={16} />
+          </button>
+        </Tooltip>
+      )}
+    </div>
+  );
+
   return (
     <ReadingActionsProvider
       materialId={materialReady ? (activeTab?.material.material_id ?? null) : null}
@@ -464,147 +545,8 @@ export function ReadingWorkspacePage() {
       ref={mainRef}
       data-learning={learning ? "true" : undefined}
       data-reading-workspace=""
-      className="reading-v2 flex h-full min-h-0 flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)] dark:bg-[var(--background)] dark:text-[var(--foreground)]"
+      className="reading-v2 flex h-full min-h-0 flex-col overflow-hidden bg-[var(--background)] text-[var(--foreground)]"
     >
-      <header className="flex h-11 shrink-0 items-center gap-1.5 border-b border-[var(--border)] bg-[var(--card)] px-2.5">
-        <Link
-          href={readingFolderRoute(workspace.workspace_id)}
-          className="flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]"
-          aria-label={t("Back to folder")}
-        >
-          <ArrowLeft size={14} />
-        </Link>
-        {/* The outline opens on the left, so its switch lives on the left:
-            it sat at the far right, next to the companion's, and a learner
-            had to guess which of two panel icons was which. */}
-        <Tooltip label={navigatorOpen ? t("Collapse contents") : t("Expand contents")}>
-          <button
-            type="button"
-            onClick={() => toggleNavigator(!navigatorOpen)}
-            className={`flex size-7 shrink-0 items-center justify-center rounded-md transition hover:bg-[var(--muted)] ${
-              navigatorOpen
-                ? "text-[var(--primary)]"
-                : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-            }`}
-            aria-label={
-              navigatorOpen ? t("Collapse contents") : t("Expand contents")
-            }
-            aria-expanded={navigatorOpen}
-          >
-            {navigatorOpen ? <PanelLeftClose size={14} /> : <PanelLeftOpen size={14} />}
-          </button>
-        </Tooltip>
-        <span className="inline-flex min-w-0 max-w-[240px] shrink-0">
-          <Tooltip label={t("Rename collection")} suppressed={showRename}>
-            <button
-              type="button"
-              onClick={() => setShowRename(true)}
-              className="min-w-0 max-w-[240px] truncate font-serif text-[13.5px] font-semibold tracking-[-0.01em] transition hover:text-[var(--primary)]"
-            >
-              {workspace.title}
-            </button>
-          </Tooltip>
-        </span>
-        <Tooltip label={t("Add material")}>
-          <button
-            type="button"
-            onClick={() => setShowAddSource(true)}
-            className="flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--primary)]"
-            aria-label={t("Add material")}
-          >
-            <Plus size={14} />
-          </button>
-        </Tooltip>
-
-        <div className="ml-auto flex shrink-0 items-center gap-0.5">
-          {notice && (
-            <span className="hidden max-w-[220px] truncate px-2 text-[10px] text-[var(--muted-foreground)] 2xl:inline">
-              {notice}
-            </span>
-          )}
-          <ReadAloudButton disabled={!materialReady} />
-          <PageToolButtons
-            disabled={!materialReady || state.isStreaming}
-            onQuiz={quizThisPage}
-          />
-          {/* An icon, like every other control on this bar: as the only
-              labelled button it read as the page's primary action. */}
-          <Tooltip label={t(learning ? "Exit learning mode" : "Fullscreen learning")}>
-            <button
-              type="button"
-              onClick={() => (learning ? closeLearning() : openLearning())}
-              className={`flex size-7 shrink-0 items-center justify-center rounded-md transition hover:bg-[var(--muted)] ${
-                learning
-                  ? "text-[var(--primary)]"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              }`}
-              aria-pressed={learning}
-              aria-label={t(
-                learning ? "Exit learning mode" : "Fullscreen learning",
-              )}
-            >
-              {learning ? <Minimize2 size={14} /> : <Expand size={14} />}
-            </button>
-          </Tooltip>
-          <WorkspaceMenu
-            sections={menuSections}
-            collection={collectionMenu}
-          />
-          {/* Past conversations are in the app sidebar with every other one;
-              this bar only starts a fresh one. Beside the companion's switch,
-              since that is the column it clears. */}
-          <Tooltip label={t("New conversation")}>
-            <button
-              type="button"
-              onClick={newConversation}
-              disabled={!activeConversation}
-              className="flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
-              aria-label={t("New conversation")}
-            >
-              <SquarePen size={14} />
-            </button>
-          </Tooltip>
-          <button
-            type="button"
-            onClick={() => toggleCompanion(!companionOpen)}
-            className={`flex size-7 items-center justify-center rounded-md transition hover:bg-[var(--muted)] ${
-              companionOpen
-                ? "text-[var(--primary)]"
-                : "text-[var(--muted-foreground)]"
-            }`}
-            aria-label={t("Reading companion")}
-            aria-expanded={companionOpen}
-          >
-            {companionOpen ? (
-              <PanelRightClose size={14} />
-            ) : (
-              <PanelRightOpen size={14} />
-            )}
-          </button>
-          {isDesktopWide && companionOpen && (
-            <Tooltip
-              label={
-                panels.companionFocus ? t("Exit companion focus") : t("Focus reading companion")
-              }
-            >
-              <button
-                type="button"
-                onClick={panels.toggleFocus}
-                className="flex size-7 items-center justify-center rounded-md text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--primary)]"
-                aria-label={
-                  panels.companionFocus
-                    ? t("Exit companion focus")
-                    : t("Focus reading companion")
-                }
-                aria-pressed={panels.companionFocus}
-              >
-                {panels.companionFocus ? <Minimize2 size={14} /> : <Maximize2 size={14} />}
-              </button>
-            </Tooltip>
-          )}
-        </div>
-      </header>
-
       <div
         ref={gridRef}
         className={`relative grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)] overflow-hidden ${
@@ -669,7 +611,25 @@ export function ReadingWorkspacePage() {
           annotationCount={annotations.length}
           unitCount={material?.unit_count ?? 0}
           open={navigatorOpen}
-          onClose={() => setNavigatorOpen(false)}
+          onClose={() => toggleNavigator(false)}
+          header={
+            <>
+              <CollectionSwitcher
+                workspace={workspace}
+                onRename={() => setShowRename(true)}
+              />
+              <Tooltip label={t("Add material")}>
+                <button
+                  type="button"
+                  onClick={() => setShowAddSource(true)}
+                  className="flex size-8 shrink-0 items-center justify-center rounded-full text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                  aria-label={t("Add material")}
+                >
+                  <Plus size={15} />
+                </button>
+              </Tooltip>
+            </>
+          }
           onNavigate={(locator, quote) => {
             setActiveLocator(locator);
             reportViewport({ locator });
@@ -696,7 +656,17 @@ export function ReadingWorkspacePage() {
           />
         )}
 
-        <section className="relative min-h-0 min-w-0 overflow-hidden border-r border-[var(--border)] bg-[var(--secondary)] dark:border-[var(--border)] dark:bg-[var(--secondary)]">
+        <section className="relative flex min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--secondary)]">
+          {!(activeTab?.material.status === "ready" && !isMedia) && (
+            <div className="flex h-14 shrink-0 items-center gap-1 border-b border-[var(--border)] bg-[var(--background)] px-3 md:px-4">
+              {toolbarLeading}
+              <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">
+                {activeTab?.material.title || workspace.title}
+              </span>
+              {toolbarTrailing}
+            </div>
+          )}
+          <div className="relative min-h-0 flex-1">
           {!activeTab ? (
             <EmptyWorkspace onAdd={() => setShowAddSource(true)} />
           ) : activeTab.material.status === "failed" ? (
@@ -743,10 +713,12 @@ export function ReadingWorkspacePage() {
                   void toggleBookmark(locator, label)
                 }
                 onClose={() => router.push(scopedUrl(READING_HOME))}
+                headerLeading={toolbarLeading}
+                headerTrailing={toolbarTrailing}
               />
             </div>
           )}
-
+          </div>
         </section>
 
         {panels.showCompanionHandle && (
@@ -771,6 +743,13 @@ export function ReadingWorkspacePage() {
             onClearSelection={() => setSelection(null)}
             onOpenLinker={openLinker}
             prefillInputRef={prefillInputRef}
+            onClose={() => toggleCompanion(false)}
+            onNewConversation={activeConversation ? newConversation : undefined}
+            focus={
+              isDesktopWide
+                ? { active: panels.companionFocus, toggle: panels.toggleFocus }
+                : undefined
+            }
           />
         )}
       </div>
@@ -869,6 +848,17 @@ export function ReadingWorkspacePage() {
             setShowNotebook(false);
             setNotice(t("Reading notes sent to Notebook."));
           }}
+        />
+      )}
+
+      {pageQuizSince !== null && (
+        <PageQuizDialog
+          messages={state.messages}
+          since={pageQuizSince}
+          isStreaming={state.isStreaming}
+          sessionId={state.sessionId}
+          language={state.language}
+          onClose={() => setPageQuizSince(null)}
         />
       )}
 

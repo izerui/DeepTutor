@@ -70,9 +70,14 @@ vi.mock('@/components/reading/ReadingActionsProvider', () => ({
   ),
 }))
 vi.mock('@/components/reading/workspace/SourceNavigator', () => ({
-  SourceNavigator: ({ open }: { open: boolean }) => (
+  // The column's own close button is how it folds away; reopening it is the
+  // reader bar's "Expand contents".
+  SourceNavigator: ({ open, onClose }: { open: boolean; onClose: () => void }) => (
     <div data-testid="reading-navigator" data-open={String(open)}>
       navigator
+      {open && (
+        <button type="button" aria-label="Close contents" onClick={onClose} />
+      )}
     </div>
   ),
 }))
@@ -180,7 +185,7 @@ describe('reading fullscreen learning', () => {
     await user.click(screen.getByRole('button', { name: 'Fullscreen learning' }))
     expect(screen.getByTestId('reading-navigator')).toHaveAttribute('data-open', 'true')
 
-    await user.click(screen.getByRole('button', { name: 'Collapse contents' }))
+    await user.click(screen.getByRole('button', { name: 'Close contents' }))
     expect(screen.getByTestId('reading-navigator')).toHaveAttribute('data-open', 'false')
     expect(screen.getByRole('button', { name: 'Reading companion' })).toHaveAttribute(
       'aria-expanded',

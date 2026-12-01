@@ -33,7 +33,7 @@ export function ReviewItLink({ kind, id }: { kind: string; id: string }) {
   const { t } = useTranslation();
   return (
     <Link href={`${itemHref(kind, id)}#reviews`} data-testid="review-it"
-      className="inline-flex items-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700 hover:underline dark:text-emerald-300">
+      className="inline-flex items-center rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700 hover:underline">
       {t("Finished · Review it")}
     </Link>
   );

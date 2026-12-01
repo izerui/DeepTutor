@@ -66,7 +66,7 @@ export default function ModelThinkingCard({
     <details
       ref={detailsRef}
       onToggle={handleToggle}
-      className="group/think my-3 overflow-hidden rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40 transition-colors hover:border-[var(--border)]"
+      className="group/think my-3 overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] transition-colors hover:border-[var(--border)]"
     >
       <summary className="flex cursor-pointer list-none items-center gap-2 px-3 py-2 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] [&::-webkit-details-marker]:hidden">
         <ChevronDown
@@ -84,15 +84,15 @@ export default function ModelThinkingCard({
           <Loader2
             size={11}
             strokeWidth={1.8}
-            className="ml-1 animate-spin text-[var(--muted-foreground)]/70"
+            className="ml-1 animate-spin text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
           />
         )}
       </summary>
-      <div className="border-t border-[var(--border)]/40 bg-[var(--background)]/40 px-3 py-2">
+      <div className="border-t border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-2">
         {hasBody ? (
           <MarkdownRenderer content={content} variant="trace" />
         ) : (
-          <div className="text-[11px] italic text-[var(--muted-foreground)]/70">
+          <div className="text-[11px] italic text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
             {placeholder}
           </div>
         )}

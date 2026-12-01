@@ -134,13 +134,13 @@ export default function AppearanceSettingsPage() {
             </select>
           }
         />
-        <div className="border-t border-[var(--border)]/50 py-4">
+        <div className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-4">
           <div className="mb-3 text-[13.5px] font-medium">
             {t("Learning text preview")}
           </div>
           <div
             data-testid="learning-text-preview"
-            className="learning-text space-y-3 rounded-lg bg-[var(--muted)]/40 p-4 font-serif [overflow-wrap:anywhere]"
+            className="learning-text space-y-3 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-4 font-serif [overflow-wrap:anywhere]"
             style={
               {
                 "--learning-text-base": "16px",
@@ -174,7 +174,7 @@ export default function AppearanceSettingsPage() {
           "Choose how code snippets look across the app after you apply changes.",
         )}
       >
-        <div className="border-t border-[var(--border)]/50 py-3.5 first:border-t-0">
+        <div className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-3.5 first:border-t-0">
           <div className="text-[13.5px] font-medium text-[var(--foreground)]">
             {t("Preview")}
           </div>

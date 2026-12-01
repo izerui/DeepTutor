@@ -178,7 +178,7 @@ export function ReviewTrail({
                 onStrategyChange(event.target.value);
               }}
               disabled={strategyLoading || strategyBusy}
-              className="h-7 max-w-36 rounded-md border border-[var(--border)] bg-[var(--card)] px-1.5 text-[11px] font-medium text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40 disabled:opacity-60"
+              className="h-7 max-w-36 rounded-md border border-[var(--border)] bg-[var(--card)] px-1.5 text-[11px] font-medium text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               <option value="">{t("Default")}</option>
               {strategyLoading && <option>{t("Loading…")}</option>}
@@ -205,7 +205,7 @@ export function ReviewTrail({
               disabled={strategyLoading}
               aria-pressed={editorOpen}
               aria-label={editorOpen ? t("Close strategy editor") : t("Edit strategy")}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40 disabled:opacity-60"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               <PencilRuler className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -217,7 +217,7 @@ export function ReviewTrail({
               onChange={(event) => onRetentionChange(Number(event.target.value))}
               disabled={retentionBusy}
               aria-describedby="review-retention-hint"
-              className="h-7 rounded-md border border-[var(--border)] bg-[var(--card)] px-1.5 text-[11px] font-medium tabular-nums text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40 disabled:opacity-60"
+              className="h-7 rounded-md border border-[var(--border)] bg-[var(--card)] px-1.5 text-[11px] font-medium tabular-nums text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               {retentionTargets.map((target) => (
                 <option key={target} value={target}>
@@ -251,7 +251,7 @@ export function ReviewTrail({
       {strategyError && (
         <div
           role="alert"
-          className="flex items-center gap-2 px-4 pt-1 text-[11px] text-red-600 dark:text-red-400"
+          className="flex items-center gap-2 px-4 pt-1 text-[11px] text-red-600"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{strategyError}</span>
@@ -278,7 +278,7 @@ export function ReviewTrail({
                     name: event.target.value,
                   }))
                 }
-                className="mt-1 h-7 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2 text-[11px] text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40"
+                className="mt-1 h-7 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2 text-[11px] text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
               />
             </label>
             {INTERVAL_TYPES.map((type) => (
@@ -298,7 +298,7 @@ export function ReviewTrail({
                       },
                     }))
                   }
-                  className="mt-1 h-7 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2 font-mono text-[11px] normal-case text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40"
+                  className="mt-1 h-7 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2 font-mono text-[11px] normal-case text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
                 />
               </label>
             ))}
@@ -306,7 +306,7 @@ export function ReviewTrail({
           {formError && (
             <p
               role="alert"
-              className="mt-2 text-[11px] text-red-600 dark:text-red-400"
+              className="mt-2 text-[11px] text-red-600"
             >
               {formError}
             </p>
@@ -316,7 +316,7 @@ export function ReviewTrail({
               type="button"
               onClick={() => void submitStrategy()}
               disabled={strategyBusy}
-              className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[var(--primary)] px-2.5 text-[11px] font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40 disabled:opacity-60"
+              className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[var(--primary)] px-2.5 text-[11px] font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               <Check className="h-3 w-3" aria-hidden="true" />
               {editingCustom ? t("Save") : t("Save as custom")}
@@ -332,7 +332,7 @@ export function ReviewTrail({
                     ).then(() => setEditorOpen(false))
                   }
                   disabled={strategyBusy}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40 disabled:opacity-60"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
                 >
                   <Copy className="h-3 w-3" aria-hidden="true" />
                 </button>
@@ -348,7 +348,7 @@ export function ReviewTrail({
                     )
                   }
                   disabled={strategyBusy}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-red-200 text-red-600 hover:bg-red-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40 disabled:opacity-60 dark:border-red-900"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-red-200 text-red-600 hover:bg-red-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40 disabled:opacity-60"
                 >
                   <Trash2 className="h-3 w-3" aria-hidden="true" />
                 </button>
@@ -360,7 +360,7 @@ export function ReviewTrail({
       {retentionError && (
         <p
           role="alert"
-          className="shrink-0 px-4 pt-1 text-[11px] text-red-600 dark:text-red-400"
+          className="shrink-0 px-4 pt-1 text-[11px] text-red-600"
         >
           {retentionError}
         </p>
@@ -385,7 +385,7 @@ export function ReviewTrail({
               <button
                 type="button"
                 onClick={() => onSelect(review.knowledge_point_id)}
-                className="min-w-0 flex-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40"
+                className="min-w-0 flex-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
               >
                 <span className="block truncate text-xs font-medium text-[var(--foreground)]">
                   {review.knowledge_point_name}
@@ -400,7 +400,7 @@ export function ReviewTrail({
                     })}
                   </span>
                   {review.recent_failure && (
-                    <span className="ml-2 text-red-600 dark:text-red-400">
+                    <span className="ml-2 text-red-600">
                       {t("recent failure")}
                     </span>
                   )}
@@ -417,7 +417,7 @@ export function ReviewTrail({
                 onClick={() =>
                   onStartReview(review.knowledge_point_id, review.knowledge_point_name)
                 }
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
               >
                 <Play className="h-3 w-3" />
               </button>
@@ -428,7 +428,7 @@ export function ReviewTrail({
             <button
               type="button"
               onClick={() => setExpanded((value) => !value)}
-              className="mt-1 w-full rounded-md px-2.5 py-2 text-left text-[11px] font-medium text-[var(--primary)] hover:bg-[var(--muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]/40"
+              className="mt-1 w-full rounded-md px-2.5 py-2 text-left text-[11px] font-medium text-[var(--primary)] hover:bg-[var(--muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
             >
               {expanded
                 ? t("Show fewer")

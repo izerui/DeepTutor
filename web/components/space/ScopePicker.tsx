@@ -86,14 +86,14 @@ export default function ScopePicker({
           <button
             type="button"
             onClick={onSelectAll}
-            className="rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]"
+            className="rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
           >
             {t("Select all")}
           </button>
           <button
             type="button"
             onClick={onClearAll}
-            className="rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]"
+            className="rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
           >
             {t("Clear")}
           </button>
@@ -109,8 +109,8 @@ export default function ScopePicker({
               key={group.key}
               className={`overflow-hidden rounded-xl border transition-colors ${
                 checked
-                  ? "border-[var(--primary)]/40 bg-[var(--primary)]/[0.04]"
-                  : "border-[var(--border)]/60 bg-[var(--card)]/40"
+                  ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]"
+                  : "border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)]"
               }`}
             >
               <div className="flex items-center gap-2.5 px-2.5 py-2">
@@ -122,7 +122,7 @@ export default function ScopePicker({
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
                     checked
                       ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
-                      : "border-[var(--border)] bg-transparent hover:border-[var(--primary)]/60"
+                      : "border-[var(--border)] bg-transparent hover:border-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
                   }`}
                 >
                   {checked ? <Check size={11} strokeWidth={3} /> : null}
@@ -154,7 +154,7 @@ export default function ScopePicker({
                         : group.label}
                     </span>
                     {group.sublabel ? (
-                      <span className="block truncate text-[10.5px] text-[var(--muted-foreground)]/80">
+                      <span className="block truncate text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                         {group.sublabel}
                       </span>
                     ) : null}
@@ -166,7 +166,7 @@ export default function ScopePicker({
               </div>
 
               {isOpen && (
-                <ul className="divide-y divide-[var(--border)]/40 border-t border-[var(--border)]/40">
+                <ul className="divide-y divide-[color-mix(in_srgb,var(--border)_40%,transparent)] border-t border-[color-mix(in_srgb,var(--border)_40%,transparent)]">
                   {group.sessions.map((session) => (
                     <li
                       key={session.externalId}
@@ -175,7 +175,7 @@ export default function ScopePicker({
                       <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--muted-foreground)]">
                         {session.provisionalTitle || t("Untitled conversation")}
                       </span>
-                      <span className="shrink-0 text-[10.5px] text-[var(--muted-foreground)]/70">
+                      <span className="shrink-0 text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                         {formatRelativeTime(session.lastModified / 1000, lang)}
                       </span>
                     </li>

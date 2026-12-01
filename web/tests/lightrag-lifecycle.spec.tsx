@@ -16,6 +16,7 @@ import {
   type KnowledgeBase,
 } from "@/lib/knowledge-helpers";
 
+vi.mock("@/components/knowledge/KbDocumentsTab", () => ({ default: () => null }));
 vi.mock("@/components/knowledge/KbFilesTab", () => ({ default: () => null }));
 vi.mock("@/features/knowledge/api/files", async (original) => ({
   ...(await original<typeof import("@/features/knowledge/api/files")>()),

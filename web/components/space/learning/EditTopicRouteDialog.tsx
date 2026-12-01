@@ -101,7 +101,7 @@ export function EditTopicRouteDialog({
           </button>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7">
-          <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted-foreground)]/[0.06] p-3 text-xs leading-5 text-[var(--muted-foreground)]">
+          <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted-foreground)_6%,transparent)] p-3 text-xs leading-5 text-[var(--muted-foreground)]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
             {t(
               "Renaming preserves existing evidence. Removing a knowledge point also removes its mastery, review schedule, and manual override. Confirm the structure before saving.",

@@ -284,7 +284,7 @@ function ListView({
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder={tr("搜索技能名称或描述…", "Search skills…")}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)]/70 focus:border-[var(--foreground)]/30"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)]"
           />
         </div>
       </div>
@@ -295,7 +295,7 @@ function ListView({
             <Loader2 size={20} className="animate-spin" />
           </div>
         ) : error ? (
-          <div className="mx-auto max-w-md rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-center text-[12.5px] text-amber-700 dark:text-amber-400">
+          <div className="mx-auto max-w-md rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-center text-[12.5px] text-amber-700">
             <AlertTriangle size={16} className="mx-auto mb-1.5" />
             <p>{tr("无法连接 EduHub。", "Couldn't reach EduHub.")}</p>
             <p className="mt-0.5 break-words text-[11.5px] opacity-80">
@@ -364,10 +364,10 @@ function SkillCard({
             onOpen();
           }
         }}
-        className="group relative flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[var(--foreground)]/30 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
+        className="group relative flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
       >
         <div className="flex items-start gap-2.5">
-          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border)]/60 bg-[var(--background)] text-[var(--muted-foreground)]">
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] text-[var(--muted-foreground)]">
             <Wand2 size={13} strokeWidth={1.6} />
           </span>
           <div className="min-w-0 flex-1">
@@ -376,7 +376,7 @@ function SkillCard({
                 {skill.name}
               </span>
               {installed ? (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600">
                   <CheckCircle2 size={9} />
                   {tr("已导入", "Installed")}
                 </span>
@@ -387,7 +387,7 @@ function SkillCard({
                 {skill.summary}
               </p>
             ) : (
-              <p className="mt-0.5 text-[12px] italic text-[var(--muted-foreground)]/60">
+              <p className="mt-0.5 text-[12px] italic text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
                 {tr("暂无描述。", "No description.")}
               </p>
             )}
@@ -417,7 +417,7 @@ function SkillCard({
         </div>
 
         {state?.kind === "error" ? (
-          <p className="mt-2 line-clamp-2 text-[11px] text-amber-700 dark:text-amber-400">
+          <p className="mt-2 line-clamp-2 text-[11px] text-amber-700">
             {state.message}
           </p>
         ) : null}
@@ -510,7 +510,7 @@ function DetailView({
             {detail.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center rounded-full border border-[var(--border)]/60 bg-[var(--muted)]/40 px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]"
+                className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]"
               >
                 {tag}
               </span>
@@ -519,7 +519,7 @@ function DetailView({
         ) : null}
 
         {installState?.kind === "error" ? (
-          <div className="mb-4 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700 dark:text-amber-400">
+          <div className="mb-4 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700">
             {t("Import failed: {{message}}", { message: installState.message })}
           </div>
         ) : null}
@@ -529,7 +529,7 @@ function DetailView({
             <Loader2 size={18} className="animate-spin" />
           </div>
         ) : error ? (
-          <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12.5px] text-amber-700 dark:text-amber-400">
+          <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12.5px] text-amber-700">
             {error}
           </div>
         ) : detail ? (
@@ -578,7 +578,7 @@ function InstallButton({
         e.stopPropagation();
         onClick(installed);
       }}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] shadow-sm transition-colors hover:bg-[var(--muted)]/60"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] shadow-sm transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
     >
       <Icon size={12} strokeWidth={2} />
       {label}

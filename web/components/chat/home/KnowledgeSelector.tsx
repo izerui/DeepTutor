@@ -89,8 +89,8 @@ export default function KnowledgeSelector({
             open
               ? "bg-[var(--muted)] text-[var(--foreground)]"
               : count > 0
-                ? "text-[var(--primary)] hover:bg-[var(--primary)]/[0.07]"
-                : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+                ? "text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]"
+                : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
           }`}
         >
           <Database size={16} strokeWidth={1.7} className="shrink-0" />
@@ -125,7 +125,7 @@ export default function KnowledgeSelector({
                 placeholder={t("Search")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full rounded-lg bg-[var(--muted)]/50 px-2 py-2 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]"
+                className="w-full rounded-lg bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-2 py-2 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]"
               />
             </div>
           )}
@@ -155,10 +155,10 @@ export default function KnowledgeSelector({
                       type="button"
                       aria-pressed={active}
                       onClick={() => onToggle(savedRef ?? knowledgeBaseRef(kb))}
-                      className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
+                      className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
                         active
-                          ? "bg-[var(--primary)]/[0.06]"
-                          : "hover:bg-[var(--muted)]/45"
+                          ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
+                          : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                       }`}
                     >
                       <Database

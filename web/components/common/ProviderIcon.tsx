@@ -29,7 +29,7 @@ export default function ProviderIcon({
         width={size}
         height={size}
         draggable={false}
-        className={`h-full w-full select-none object-contain ${spec.darkFile ? "dark:hidden" : spec.mono ? "dark:invert" : ""}`}
+        className={`h-full w-full select-none object-contain ${spec.darkFile ? "" : spec.mono ? "" : ""}`}
       />
       {spec.darkFile && (
         // eslint-disable-next-line @next/next/no-img-element
@@ -39,7 +39,7 @@ export default function ProviderIcon({
           width={size}
           height={size}
           draggable={false}
-          className="hidden h-full w-full select-none object-contain dark:block"
+          className="hidden h-full w-full select-none object-contain"
         />
       )}
     </span>

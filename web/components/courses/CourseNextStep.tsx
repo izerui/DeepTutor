@@ -154,9 +154,13 @@ function present(step: CourseNextStepData | undefined, t: Translate, courseId: s
 export default function CourseNextStep({
   state,
   courseId,
+  onAskAssistant,
 }: {
   state: CourseState | null;
   courseId: string;
+  /** When the course assistant is on the same page, a chat step is handed to
+   *  it (its opening line prefilled) instead of navigating to /chat. */
+  onAskAssistant?: (prompt: string) => void;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -167,13 +171,17 @@ export default function CourseNextStep({
 
   const take = () => {
     if (!step.action || going) return;
+    if (onAskAssistant && step.action.href.startsWith("/chat?")) {
+      onAskAssistant(step.action.prompt ?? "");
+      return;
+    }
     setGoing(true);
     if (step.action.prompt) setPendingPrompt(step.action.prompt, step.action.scope);
     router.push(step.action.href);
   };
 
   return (
-    <section className="rounded-2xl border border-[var(--border)] bg-[var(--secondary)]/40 p-4">
+    <section className="rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)] p-4">
       <div className="flex items-start gap-3">
         <Signpost
           size={15}
@@ -193,7 +201,7 @@ export default function CourseNextStep({
             type="button"
             onClick={take}
             disabled={going}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/50 disabled:opacity-60"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:opacity-60"
           >
             {going ? t("Opening") : step.action.label}
             <ArrowRight size={13} />

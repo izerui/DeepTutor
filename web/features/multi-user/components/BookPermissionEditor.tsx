@@ -73,7 +73,7 @@ function UserBookPermissionEditor({ userId }: { userId: string }) {
   }
 
   return (
-    <section className="border-t border-[var(--border)] bg-[var(--background)]/40 px-5 py-4">
+    <section className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-5 py-4">
       <div className="mb-3 flex items-start justify-between gap-4">
         <div className="min-w-0">
           <h3 className="flex items-center gap-2 text-sm font-semibold text-[var(--foreground)]">

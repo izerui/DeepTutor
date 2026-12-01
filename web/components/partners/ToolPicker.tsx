@@ -13,6 +13,7 @@
 
 import { useTranslation } from "react-i18next";
 import McpToolGroups from "@/components/common/McpToolGroups";
+import McpServerIssues from "@/components/partners/McpServerIssues";
 import type { ToolOptions } from "@/lib/partners-api";
 
 function ToggleRow({
@@ -56,6 +57,7 @@ export default function ToolPicker({
   onChangeEnabledTools,
   onChangeBuiltinTools,
   onChangeMcpTools,
+  onMcpReconnected,
 }: {
   options: ToolOptions | null;
   enabledTools: string[];
@@ -64,6 +66,8 @@ export default function ToolPicker({
   onChangeEnabledTools: (next: string[]) => void;
   onChangeBuiltinTools: (next: string[]) => void;
   onChangeMcpTools: (next: string[]) => void;
+  /** Re-read tool options after a failed MCP server reconnects. */
+  onMcpReconnected?: () => void;
 }) {
   const { t } = useTranslation();
   if (!options) {
@@ -184,9 +188,12 @@ export default function ToolPicker({
         </p>
       </div>
 
+      {options.mcp_tools.length === 0 && (
+        <McpServerIssues heading={t("MCP tools")} onReconnected={onMcpReconnected} />
+      )}
       {options.mcp_tools.length > 0 && (
-        <div>
-          <div className="mb-1.5 flex items-baseline justify-between">
+        <div className="space-y-1.5">
+          <div className="flex items-baseline justify-between">
             <h4 className="text-[13px] font-medium text-[var(--muted-foreground)]">
               {t("MCP tools")}
             </h4>
@@ -209,6 +216,7 @@ export default function ToolPicker({
               </button>
             </div>
           </div>
+          <McpServerIssues onReconnected={onMcpReconnected} />
           <McpToolGroups
             tools={options.mcp_tools}
             selected={mcpTools}

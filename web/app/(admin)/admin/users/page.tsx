@@ -361,7 +361,7 @@ export default function AdminUsersPage() {
         <MigrationResultsNotice />
 
         {actionError && (
-          <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600 dark:text-red-400">
+          <div className="mb-4 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-600">
             {actionError}
           </div>
         )}
@@ -380,7 +380,7 @@ export default function AdminUsersPage() {
                 placeholder={t("Search users…")}
                 aria-label={t("Search users")}
                 className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-sm
-                           text-[var(--foreground)] placeholder:text-[var(--muted-foreground)]/70
+                           text-[var(--foreground)] placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]
                            outline-none focus:border-[var(--ring)] transition-colors"
               />
             </div>
@@ -411,7 +411,7 @@ export default function AdminUsersPage() {
               </button>
               <button
                 onClick={() => setShowBatchDeleteConfirm(true)}
-                className="flex items-center gap-1.5 rounded-lg border border-red-500/40 px-3 py-1.5 text-sm text-red-600 hover:bg-red-500/10 transition-colors dark:text-red-400"
+                className="flex items-center gap-1.5 rounded-lg border border-red-500/40 px-3 py-1.5 text-sm text-red-600 hover:bg-red-500/10 transition-colors"
               >
                 <Trash2 size={14} />
                 {t("Delete selected")}
@@ -428,12 +428,12 @@ export default function AdminUsersPage() {
                   key={row}
                   className="flex animate-pulse items-center gap-3 px-5 py-4"
                 >
-                  <div className="h-8 w-8 rounded-full bg-[var(--muted)]/60" />
+                  <div className="h-8 w-8 rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" />
                   <div className="flex-1 space-y-2">
-                    <div className="h-3 w-36 rounded bg-[var(--muted)]/60" />
-                    <div className="h-2.5 w-24 rounded bg-[var(--muted)]/40" />
+                    <div className="h-3 w-36 rounded bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" />
+                    <div className="h-2.5 w-24 rounded bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]" />
                   </div>
-                  <div className="h-5 w-16 rounded-full bg-[var(--muted)]/40" />
+                  <div className="h-5 w-16 rounded-full bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]" />
                 </div>
               ))}
             </div>
@@ -446,7 +446,7 @@ export default function AdminUsersPage() {
               <Users
                 size={28}
                 strokeWidth={1.5}
-                className="text-[var(--muted-foreground)]/50"
+                className="text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]"
               />
               <p className="mt-3 text-sm font-medium text-[var(--foreground)]">
                 {t("No users yet")}
@@ -458,7 +458,7 @@ export default function AdminUsersPage() {
                 onClick={openCreateDialog}
                 className="mt-4 flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm
                            border border-[var(--border)] text-[var(--foreground)]
-                           hover:bg-[var(--background)]/60 transition-colors"
+                           hover:bg-[color-mix(in_srgb,var(--background)_60%,transparent)] transition-colors"
               >
                 <UserPlus size={14} />
                 {t("Add user")}
@@ -469,7 +469,7 @@ export default function AdminUsersPage() {
               <Search
                 size={28}
                 strokeWidth={1.5}
-                className="text-[var(--muted-foreground)]/50"
+                className="text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]"
               />
               <p className="mt-3 text-sm font-medium text-[var(--foreground)]">
                 {t("No users match “{{query}}”", { query: query.trim() })}
@@ -478,7 +478,7 @@ export default function AdminUsersPage() {
                 onClick={() => setQuery("")}
                 className="mt-4 rounded-lg px-3 py-1.5 text-sm border border-[var(--border)]
                            text-[var(--muted-foreground)] hover:text-[var(--foreground)]
-                           hover:bg-[var(--background)]/60 transition-colors"
+                           hover:bg-[color-mix(in_srgb,var(--background)_60%,transparent)] transition-colors"
               >
                 {t("Clear search")}
               </button>
@@ -526,7 +526,7 @@ export default function AdminUsersPage() {
                   const canManageAssignments = !isAdmin && Boolean(user.id);
                   return (
                     <Fragment key={user.username}>
-                      <tr className="group hover:bg-[var(--background)]/50 transition-colors">
+                      <tr className="group hover:bg-[color-mix(in_srgb,var(--background)_50%,transparent)] transition-colors">
                         <td className="px-5 py-3.5">
                           <input
                             type="checkbox"
@@ -563,8 +563,8 @@ export default function AdminUsersPage() {
                             className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium
                             ${
                               isAdmin
-                                ? "bg-amber-500/15 text-amber-600 dark:text-amber-400"
-                                : "bg-[var(--muted)]/50 text-[var(--muted-foreground)]"
+                                ? "bg-amber-500/15 text-amber-600"
+                                : "bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] text-[var(--muted-foreground)]"
                             }`}
                           >
                             {isAdmin && <ShieldCheck size={11} strokeWidth={2} />}
@@ -736,7 +736,7 @@ export default function AdminUsersPage() {
       >
         {confirmTarget && (
           <>
-            <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--background)]/50 px-3 py-2.5">
+            <div className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] px-3 py-2.5">
               <UserAvatar
                 username={confirmTarget.user.username}
                 userId={confirmTarget.user.id}
@@ -946,7 +946,7 @@ export default function AdminUsersPage() {
                       <span
                         className={
                           result.ok
-                            ? "shrink-0 text-emerald-600 dark:text-emerald-400"
+                            ? "shrink-0 text-emerald-600"
                             : "shrink-0 text-red-500"
                         }
                       >

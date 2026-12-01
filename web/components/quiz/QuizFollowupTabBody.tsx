@@ -145,8 +145,8 @@ export default function QuizFollowupTabBody({
   return (
     <div className="flex h-full flex-col bg-[var(--card)]">
       {/* Header strip — mimics a chat-page title bar but with quiz crumbs. */}
-      <div className="flex shrink-0 items-center gap-2 border-b border-[var(--border)]/40 bg-[var(--card)] px-4 py-2.5">
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--primary)]/12">
+      <div className="flex shrink-0 items-center gap-2 border-b border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[var(--card)] px-4 py-2.5">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--primary)_12%,transparent)]">
           {isSelectionTutor ? (
             <GraduationCap
               size={15}
@@ -183,7 +183,7 @@ export default function QuizFollowupTabBody({
             <button
               type="button"
               onClick={backToSource}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
             >
               <CornerUpLeft size={12} strokeWidth={1.8} aria-hidden="true" />
               {t("Back to source")}
@@ -194,7 +194,7 @@ export default function QuizFollowupTabBody({
       {sourceMissing && !sourceDeleted ? (
         <div
           role="status"
-          className="shrink-0 border-b border-[var(--border)]/40 bg-[var(--muted)]/40 px-4 py-1.5 text-[11.5px] text-[var(--muted-foreground)]"
+          className="shrink-0 border-b border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-4 py-1.5 text-[11.5px] text-[var(--muted-foreground)]"
         >
           {t("The original message is no longer in this conversation")}
         </div>
@@ -213,7 +213,7 @@ export default function QuizFollowupTabBody({
       >
         <div className="mx-auto flex max-w-[640px] flex-col gap-3">
           {isWholeMessage ? (
-            <div className="rounded-md border border-[var(--border)]/70 bg-[var(--background)]/70 px-3 py-2">
+            <div className="rounded-md border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
               <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                 {t("About this reply")}
               </div>
@@ -224,7 +224,7 @@ export default function QuizFollowupTabBody({
               ) : null}
             </div>
           ) : (
-            <div className="rounded-md border border-[var(--border)]/70 bg-[var(--background)]/70 px-3 py-2">
+            <div className="rounded-md border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
               <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                 {t(isSelectionTutor ? "Selected text" : "Question")}
               </div>
@@ -238,7 +238,7 @@ export default function QuizFollowupTabBody({
           )}
 
           {!isSelectionTutor && (
-            <div className="rounded-md border border-[var(--border)]/70 bg-[var(--background)]/70 px-3 py-2">
+            <div className="rounded-md border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
               <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                 {t("Your Answer")}
               </div>
@@ -289,7 +289,7 @@ export default function QuizFollowupTabBody({
           )}
 
           {!isSelectionTutor && context.aiJudgment && (
-            <div className="rounded-md border border-[var(--primary)]/30 bg-[var(--primary)]/[0.04] px-3 py-2">
+            <div className="rounded-md border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] px-3 py-2">
               <div className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--primary)]">
                 <Sparkles size={10} />
                 {t("AI Judgment")}
@@ -305,7 +305,7 @@ export default function QuizFollowupTabBody({
 
           <div className="flex flex-col gap-3 py-1">
             {visibleMessages.length === 0 ? (
-              <div className="rounded-md border border-dashed border-[var(--border)] bg-[var(--background)]/40 px-3 py-3 text-[12px] text-[var(--muted-foreground)]">
+              <div className="rounded-md border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-3 text-[12px] text-[var(--muted-foreground)]">
                 {t(
                   isWholeMessage
                     ? "Ask anything about this reply."
@@ -347,7 +347,7 @@ export default function QuizFollowupTabBody({
               })
             )}
             {thread.error && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-2 py-1 text-[11px] text-red-700 dark:border-red-950/50 dark:bg-red-950/20 dark:text-red-300">
+              <div className="rounded-md border border-red-200 bg-red-50 px-2 py-1 text-[11px] text-red-700">
                 {thread.error}
               </div>
             )}
@@ -359,7 +359,7 @@ export default function QuizFollowupTabBody({
       {/* Composer — the same ChatComposer used on the main chat page,
           wired through FollowupChatComposer to route sends into the
           QuizFollowupController and keep its own state pool. */}
-      <div className="shrink-0 border-t border-[var(--border)]/50 bg-[var(--card)] px-4 pt-3">
+      <div className="shrink-0 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] bg-[var(--card)] px-4 pt-3">
         <FollowupChatComposer context={context} />
       </div>
     </div>

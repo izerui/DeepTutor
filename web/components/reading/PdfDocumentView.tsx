@@ -1019,7 +1019,7 @@ export function PdfDocumentView({
         onMouseUp={handlePointerUp}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        // The desk the pages lie on. This was `bg-[var(--muted)]/40`, which
+        // The desk the pages lie on. This was `bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]`, which
         // compiles to nothing here — a var() colour has no channels for the
         // `/NN` modifier to reach into, so the rule was dropped and the desk
         // rendered the same white as the paper on it. `--secondary` is the

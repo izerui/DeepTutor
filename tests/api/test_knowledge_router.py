@@ -1711,6 +1711,7 @@ def test_reindex_task_persists_completed_progress(
         "file_name": "",
         "progress_percent": 100,
         "timestamp": progress["timestamp"],
+        "started_at": progress["started_at"],
         "indexed_count": 1,
         "index_changed": True,
         "index_action": "reindex",

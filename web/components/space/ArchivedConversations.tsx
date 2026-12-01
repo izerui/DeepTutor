@@ -70,7 +70,7 @@ export default function ArchivedConversations({
     return (
       <div
         key={session.session_id}
-        className="flex items-center justify-between gap-4 border-t border-[var(--border)]/50 py-2.5 first:border-t-0"
+        className="flex items-center justify-between gap-4 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-2.5 first:border-t-0"
       >
         <button
           type="button"
@@ -142,7 +142,7 @@ export default function ArchivedConversations({
           <span className="min-w-0 truncate">{label}</span>
           <span className="tabular-nums opacity-60">{rows.length}</span>
         </div>
-        <div className="rounded-xl border border-[var(--border)]/60 px-3">
+        <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-3">
           {rows.map(renderRow)}
         </div>
       </div>

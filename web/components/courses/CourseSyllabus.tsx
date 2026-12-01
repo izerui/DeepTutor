@@ -133,7 +133,7 @@ export default function CourseSyllabus({
         <button
           type="button"
           onClick={() => setEditing((open) => !open)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/50"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
         >
           <Pencil size={12} />
           {editing ? t("Cancel") : syllabus.total > 0 ? t("Edit") : t("Add")}
@@ -149,7 +149,7 @@ export default function CourseSyllabus({
           aria-valuemax={100}
         >
           <div
-            className="h-full rounded-full bg-[var(--foreground)]/45 transition-[width] duration-300"
+            className="h-full rounded-full bg-[color-mix(in_srgb,var(--foreground)_45%,transparent)] transition-[width] duration-300"
             style={{ width: `${percent}%` }}
           />
         </div>
@@ -190,8 +190,8 @@ export default function CourseSyllabus({
             return (
               <li key={unit.id}>
                 <label
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-[var(--muted)]/40 ${
-                    isNext ? "bg-[var(--muted)]/30" : ""
+                  className={`flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${
+                    isNext ? "bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]" : ""
                   }`}
                 >
                   <input
@@ -223,7 +223,7 @@ export default function CourseSyllabus({
                       {unit.position + 1}. {unit.title}
                     </span>
                     {unit.topics.length > 0 ? (
-                      <span className="mt-0.5 block truncate text-[10.5px] text-[var(--muted-foreground)]/80">
+                      <span className="mt-0.5 block truncate text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                         {unit.topics.join(" · ")}
                       </span>
                     ) : null}

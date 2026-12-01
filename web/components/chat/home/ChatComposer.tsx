@@ -167,8 +167,8 @@ function CapMenuItem({
     <button
       type="button"
       onClick={() => onSelect(cap.value)}
-      className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
-        selected ? "bg-[var(--primary)]/[0.06]" : "hover:bg-[var(--muted)]/45"
+      className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
+        selected ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]" : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
       }`}
     >
       <Icon
@@ -210,7 +210,7 @@ type SendState = "idle" | "blocked" | "ready" | "streaming";
  *
  * Translucency goes through `color-mix` rather than Tailwind's `/NN` opacity
  * modifier. Tailwind 3 can only apply that modifier to colours it can split
- * into channels, so `bg-[var(--primary)]/90` — where the variable holds a hex
+ * into channels, so `bg-[color-mix(in_srgb,var(--primary)_90%,transparent)]` — where the variable holds a hex
  * literal — compiles to nothing at all. `hover:ring-[5px]` and the lift carry
  * the hover state here; the fill deliberately doesn't shift, which also keeps
  * it from having to mix in a direction that reads right on all four themes.
@@ -1410,15 +1410,15 @@ export default memo(function ChatComposer({
       }}
     >
       {hasMessages && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-transparent to-[var(--background)]/72" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-6 bg-gradient-to-b from-transparent to-[color-mix(in_srgb,var(--background)_72%,transparent)]" />
       )}
 
       <div className="relative">
         <div
           className={`${styles.surface} relative rounded-[26px] border bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.025),0_10px_28px_-10px_rgba(0,0,0,0.08)] transition-colors ${
             dragging
-              ? "border-[var(--primary)] bg-[var(--primary)]/[0.03]"
-              : "border-[var(--border)]/55"
+              ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_3%,transparent)]"
+              : "border-[color-mix(in_srgb,var(--border)_55%,transparent)]"
           }`}
           onDragEnter={onDragEnter}
           onDragLeave={onDragLeave}
@@ -1427,13 +1427,13 @@ export default memo(function ChatComposer({
           data-drag-counter={dragCounter.current}
         >
           {dragging && (
-            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-[26px] border-2 border-dashed border-[var(--primary)]/50 bg-[var(--primary)]/[0.04]">
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-[26px] border-2 border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]">
               <div className="flex flex-col items-center gap-1 text-[var(--primary)]">
                 <Paperclip size={22} strokeWidth={1.6} />
                 <span className="text-[13px] font-medium">
                   {t("Drop files here")}
                 </span>
-                <span className="text-[11px] text-[var(--primary)]/70">
+                <span className="text-[11px] text-[color-mix(in_srgb,var(--primary)_70%,transparent)]">
                   {t("Images, Office docs, code & text")}
                 </span>
               </div>
@@ -1530,8 +1530,8 @@ export default memo(function ChatComposer({
                         aria-label={t(activeCap.label)}
                         className={`inline-flex h-8 max-w-full items-center rounded-lg px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
                           capMenuOpen
-                            ? "bg-[var(--primary)]/10 text-[var(--primary)]"
-                            : "text-[var(--foreground)] hover:bg-[var(--muted)]/55"
+                            ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
+                            : "text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)]"
                         }`}
                       >
                         <CapIcon size={16} strokeWidth={1.7} className="shrink-0" />
@@ -1588,11 +1588,11 @@ export default memo(function ChatComposer({
                                 onClick={() => setMoreCapsOpen((open) => !open)}
                                 className={`flex w-full items-center gap-2.5 px-3 py-1.5 text-left transition-colors ${
                                   moreCapsOpen
-                                    ? "bg-[var(--muted)]/45"
-                                    : "group-hover/more:bg-[var(--muted)]/45"
+                                    ? "bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
+                                    : "group-hover/more:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                                 } ${
                                   loopSelected && !moreCapsOpen
-                                    ? "bg-[var(--primary)]/[0.06]"
+                                    ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
                                     : ""
                                 }`}
                               >
@@ -1771,7 +1771,7 @@ export default memo(function ChatComposer({
                     className={`group relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] transition-[background-color,color,transform] duration-150 active:scale-90 disabled:opacity-40 ${
                       recorder.state === "recording"
                         ? "bg-red-500/15 text-red-500"
-                        : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+                        : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
                     }`}
                     aria-label={recorder.state === "recording" ? t("Stop recording") : t("Record voice")}
                   >

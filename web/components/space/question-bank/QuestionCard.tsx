@@ -93,15 +93,15 @@ function AnswerBlock({
 }) {
   const toneClass =
     tone === "wrong"
-      ? "border-red-200/60 bg-red-50/40 dark:border-red-900/40 dark:bg-red-950/15"
+      ? "border-red-200/60 bg-red-50/40"
       : tone === "correct"
-        ? "border-green-200/60 bg-green-50/40 dark:border-green-900/40 dark:bg-green-950/15"
-        : "border-[var(--border)] bg-[var(--muted)]/30";
+        ? "border-green-200/60 bg-green-50/40"
+        : "border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]";
   const labelClass =
     tone === "wrong"
-      ? "text-red-500 dark:text-red-400"
+      ? "text-red-500"
       : tone === "correct"
-        ? "text-green-600 dark:text-green-400"
+        ? "text-green-600"
         : "text-[var(--muted-foreground)]";
 
   return (
@@ -180,7 +180,7 @@ export default function QuestionCard({
     <li
       className={`group rounded-xl border bg-[var(--card)] px-4 py-3.5 transition-all ${
         selected
-          ? "border-[var(--primary)]/50 shadow-sm ring-1 ring-[var(--primary)]/20"
+          ? "border-[color-mix(in_srgb,var(--primary)_50%,transparent)] shadow-sm ring-1 ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]"
           : "border-[var(--border)] hover:border-[var(--border)] hover:shadow-sm"
       } ${disabled ? "pointer-events-none opacity-50" : ""}`}
     >
@@ -206,10 +206,10 @@ export default function QuestionCard({
               <span
                 className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium uppercase ${
                   entry.difficulty === "hard"
-                    ? "bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400"
+                    ? "bg-red-50 text-red-600"
                     : entry.difficulty === "medium"
-                      ? "bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-400"
-                      : "bg-green-50 text-green-600 dark:bg-green-950/30 dark:text-green-400"
+                      ? "bg-amber-50 text-amber-600"
+                      : "bg-green-50 text-green-600"
                 }`}
               >
                 {entry.difficulty}
@@ -237,8 +237,8 @@ export default function QuestionCard({
               <span
                 className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
                   entry.resolved
-                    ? "bg-green-100 text-green-700 dark:bg-green-950/30 dark:text-green-400"
-                    : "bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-400"
+                    ? "bg-green-100 text-green-700"
+                    : "bg-amber-100 text-amber-700"
                 }`}
               >
                 {entry.resolved ? t("Resolved") : t("Needs Review")}
@@ -265,7 +265,7 @@ export default function QuestionCard({
               className={`rounded-lg p-1.5 transition-colors disabled:opacity-40 ${
                 entry.bookmarked
                   ? "text-[var(--primary)]"
-                  : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+                  : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
               }`}
             >
               <Bookmark className="h-3.5 w-3.5" fill={entry.bookmarked ? "currentColor" : "none"} />
@@ -280,8 +280,8 @@ export default function QuestionCard({
                 aria-label={entry.resolved ? t("Reopen Review") : t("Mark Resolved")}
                 className={`rounded-lg p-1.5 transition-colors disabled:opacity-40 ${
                   entry.resolved
-                    ? "text-green-600 dark:text-green-400"
-                    : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+                    ? "text-green-600"
+                    : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
                 }`}
               >
                 {entry.resolved ? (
@@ -298,7 +298,7 @@ export default function QuestionCard({
               onClick={onDelete}
               disabled={disabled}
               aria-label={t("Delete")}
-              className="rounded-lg p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-500 disabled:opacity-40 dark:hover:bg-red-950/30"
+              className="rounded-lg p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-500 disabled:opacity-40"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -334,18 +334,18 @@ export default function QuestionCard({
                   key={key}
                   className={`flex items-start gap-2.5 rounded-lg border px-3 py-1.5 text-[13px] ${
                     isCorrectAnswer
-                      ? "border-green-200 bg-green-50/60 dark:border-green-900 dark:bg-green-950/20"
+                      ? "border-green-200 bg-green-50/60"
                       : isWrongPick
-                        ? "border-red-200 bg-red-50/60 dark:border-red-900 dark:bg-red-950/20"
-                        : "border-transparent bg-[var(--muted)]/30"
+                        ? "border-red-200 bg-red-50/60"
+                        : "border-transparent bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
                   }`}
                 >
                   <span
                     className={`mt-px shrink-0 font-semibold ${
                       isCorrectAnswer
-                        ? "text-green-600 dark:text-green-400"
+                        ? "text-green-600"
                         : isWrongPick
-                          ? "text-red-600 dark:text-red-400"
+                          ? "text-red-600"
                           : "text-[var(--muted-foreground)]"
                     }`}
                   >
@@ -367,12 +367,12 @@ export default function QuestionCard({
                     />
                   </div>
                   {isCorrectAnswer && (
-                    <span className="mt-px shrink-0 text-[10px] font-medium text-green-600 dark:text-green-400">
+                    <span className="mt-px shrink-0 text-[10px] font-medium text-green-600">
                       ✓ {t("Correct")}
                     </span>
                   )}
                   {isWrongPick && (
-                    <span className="mt-px shrink-0 text-[10px] font-medium text-red-600 dark:text-red-400">
+                    <span className="mt-px shrink-0 text-[10px] font-medium text-red-600">
                       ✗ {t("Your pick")}
                     </span>
                   )}
@@ -412,8 +412,8 @@ export default function QuestionCard({
           )}
 
           {entry.explanation && (
-            <div className="rounded-lg border border-blue-200/60 bg-blue-50/30 px-3 py-2 dark:border-blue-900/40 dark:bg-blue-950/15">
-              <div className="mb-1 text-[10.5px] font-medium uppercase tracking-wide text-blue-600 dark:text-blue-400">
+            <div className="rounded-lg border border-blue-200/60 bg-blue-50/30 px-3 py-2">
+              <div className="mb-1 text-[10.5px] font-medium uppercase tracking-wide text-blue-600">
                 {t("Explanation")}
               </div>
               <div className="text-[13px] leading-relaxed text-[var(--foreground)]">
@@ -442,7 +442,7 @@ export default function QuestionCard({
             {filed.map(category => (
               <span
                 key={category.id}
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--muted)]/40 py-0.5 pl-2 pr-1 text-[var(--muted-foreground)]"
+                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] py-0.5 pl-2 pr-1 text-[var(--muted-foreground)]"
               >
                 {category.name}
                 <Tooltip label={t("Remove tag")}>
@@ -468,42 +468,42 @@ export default function QuestionCard({
                       )
                     : `/chat/${encodeURIComponent(entry.session_id)}`
                 }
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--muted)]/40 px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <ExternalLink size={10} />
                 {entry.session_title || t("Original Session")}
               </Link>
             )}
             {independentProvenance && (
-              <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--muted)]/40 px-2 py-0.5 text-[var(--muted-foreground)]">
+              <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
                 {independentProvenance}
               </span>
             )}
             {entry.source === "book" && entry.material_id && (
               <Link
                 href={bookRoute(entry.material_id, entry.section_id)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--muted)]/40 px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <ExternalLink size={10} />
                 {entry.section_title || entry.material_title || t("Material")}
               </Link>
             )}
             {entry.source === "mastery_path" && entry.material_title && (
-              <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--muted)]/40 px-2 py-0.5 text-[var(--muted-foreground)]">
+              <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
                 {entry.material_title}
                 {entry.section_title ? ` · ${entry.section_title}` : ""}
               </span>
             )}
             {entry.source === "immersive_reading" &&
               (entry.material_title || entry.section_title || entry.material_id) && (
-                <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[var(--muted)]/40 px-2 py-0.5 text-[var(--muted-foreground)]">
+                <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
                   {entry.section_title || entry.material_title || entry.material_id}
                 </span>
               )}
             {entry.followup_session_id && (
               <Link
                 href={`/chat/${encodeURIComponent(entry.followup_session_id)}`}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--muted)]/40 px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <MessageSquare size={10} />
                 {t("Follow-up")}

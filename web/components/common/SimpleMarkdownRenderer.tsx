@@ -100,25 +100,25 @@ export default function SimpleMarkdownRenderer({
     li: ({ node, ...props }: any) => <li className="my-0.5 pl-0" {...props} />,
     table: ({ node, children, ...props }: any) =>
       hasRenderableChildren(children) ? (
-        <div className="my-1 overflow-x-auto rounded border border-[var(--border)]/50">
+        <div className="my-1 overflow-x-auto rounded border border-[color-mix(in_srgb,var(--border)_50%,transparent)]">
           <table className="min-w-full text-[inherit]" {...props}>
             {children}
           </table>
         </div>
       ) : null,
     thead: ({ node, ...props }: any) => (
-      <thead className="bg-[var(--muted)]/50" {...props} />
+      <thead className="bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]" {...props} />
     ),
     th: ({ node, ...props }: any) => (
       <th
-        className="border-b border-[var(--border)]/50 px-1.5 py-0.5 text-left font-medium"
+        className="border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-1.5 py-0.5 text-left font-medium"
         {...props}
       />
     ),
     tbody: ({ node, ...props }: any) => <tbody {...props} />,
     td: ({ node, ...props }: any) => (
       <td
-        className="border-b border-[var(--border)]/30 px-1.5 py-0.5"
+        className="border-b border-[color-mix(in_srgb,var(--border)_30%,transparent)] px-1.5 py-0.5"
         {...props}
       />
     ),
@@ -268,7 +268,7 @@ export default function SimpleMarkdownRenderer({
       />
     ),
     tr: ({ node, ...props }: any) => (
-      <tr className="transition-colors hover:bg-[var(--muted)]/60" {...props} />
+      <tr className="transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" {...props} />
     ),
     pre: ({ children }: any) => <div dir="ltr">{children}</div>,
     code: ({ node, children, ...props }: any) => {
@@ -338,7 +338,7 @@ export default function SimpleMarkdownRenderer({
                   <a
                     href={citationAnchor ? `#${citationAnchor}` : href}
                     onClick={(event) => scrollToRef(event, id)}
-                    className="cursor-pointer text-[var(--primary)] no-underline transition-colors hover:text-[var(--primary)]/70 hover:underline"
+                    className="cursor-pointer text-[var(--primary)] no-underline transition-colors hover:text-[color-mix(in_srgb,var(--primary)_70%,transparent)] hover:underline"
                   >
                     {prefix ? (
                       <>
@@ -373,7 +373,7 @@ export default function SimpleMarkdownRenderer({
             const target = document.getElementById(targetId);
             target?.scrollIntoView({ block: "start", behavior: "smooth" });
           }}
-          className="text-[var(--primary)] underline decoration-[var(--primary)]/40 underline-offset-2 transition-colors hover:decoration-[var(--primary)]"
+          className="text-[var(--primary)] underline decoration-[color-mix(in_srgb,var(--primary)_40%,transparent)] underline-offset-2 transition-colors hover:decoration-[var(--primary)]"
           {...props}
         >
           {children}

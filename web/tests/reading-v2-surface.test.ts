@@ -121,10 +121,10 @@ test("media relies on native player controls and PDF navigation is honest", () =
   assert.match(navigator, /material\?\.render_mode === "pdf"/);
   assert.match(navigator, /synthesised/);
   assert.match(navigator, /Page \{\{page\}\}/);
-  assert.match(
-    page,
-    /navigatorOpen \? t\("Collapse contents"\) : t\("Expand contents"\)/,
-  );
+  // The column folds away from its own close button; the reader's bar
+  // offers to bring it back only while it is closed.
+  assert.match(page, /!navigatorOpen \? \(/);
+  assert.match(page, /aria-label=\{t\("Expand contents"\)\}/);
   assert.match(page, /externalJump=\{documentJump\}/);
   assert.match(reader, /requestJump\(externalJump\.locator/);
 });

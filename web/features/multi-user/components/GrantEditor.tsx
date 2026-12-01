@@ -65,7 +65,7 @@ function CheckRow({
   onToggle: () => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-[var(--border)]/60 p-2 text-[var(--foreground)]">
+    <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-2 text-[var(--foreground)]">
       <input
         type="checkbox"
         checked={checked}
@@ -108,7 +108,7 @@ function ModeSwitch({
   const base =
     "rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45";
   return (
-    <div className="mb-2 inline-flex gap-1 rounded-lg bg-[var(--muted)]/50 p-0.5">
+    <div className="mb-2 inline-flex gap-1 rounded-lg bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] p-0.5">
       <button
         type="button"
         disabled={disabled}
@@ -278,9 +278,9 @@ export function GrantEditor({ userId }: { userId: string }) {
 
   const statusTone =
     saveState === "error"
-      ? "text-red-600 dark:text-red-400"
+      ? "text-red-600"
       : saveState === "saved" && !dirty
-        ? "text-emerald-700 dark:text-emerald-300"
+        ? "text-emerald-700"
         : "text-[var(--muted-foreground)]";
 
   const toolsSummary =
@@ -294,7 +294,7 @@ export function GrantEditor({ userId }: { userId: string }) {
 
   if (loading && !resources) {
     return (
-      <div className="border-t border-[var(--border)] bg-[var(--background)]/40 p-4">
+      <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-4">
         <div className="flex h-[420px] items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--muted-foreground)]">
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           {t("Loading assignments...")}
@@ -304,7 +304,7 @@ export function GrantEditor({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="border-t border-[var(--border)] bg-[var(--background)]/40 p-4">
+    <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-4">
       <div className="flex h-[620px] max-h-[calc(100vh-170px)] min-h-[420px] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
         <div className="shrink-0 border-b border-[var(--border)] px-5 py-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
@@ -317,16 +317,16 @@ export function GrantEditor({ userId }: { userId: string }) {
               </p>
             </div>
             <div className="flex flex-wrap gap-1.5 text-[11px] text-[var(--muted-foreground)]">
-              <span className="rounded-full bg-[var(--muted)]/60 px-2 py-1">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-2 py-1">
                 {t("{{count}} models", { count: selectedModelCount })}
               </span>
-              <span className="rounded-full bg-[var(--muted)]/60 px-2 py-1">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-2 py-1">
                 {t("{{count}} skills", { count: skillIds.size })}
               </span>
-              <span className="rounded-full bg-[var(--muted)]/60 px-2 py-1">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-2 py-1">
                 {toolsSummary}
               </span>
-              <span className="rounded-full bg-[var(--muted)]/60 px-2 py-1">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-2 py-1">
                 {mcpSummary}
               </span>
             </div>
@@ -341,7 +341,7 @@ export function GrantEditor({ userId }: { userId: string }) {
                 {(resources?.models.llm || []).map((profile) => (
                   <div
                     key={profile.profile_id}
-                    className="rounded-lg border border-[var(--border)]/60 p-2"
+                    className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-2"
                   >
                     <div className="mb-1 truncate text-[var(--muted-foreground)]">
                       {profile.name}

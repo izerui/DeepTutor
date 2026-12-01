@@ -135,7 +135,7 @@ export default function SubagentTabBody({
       </div>
       <div className="shrink-0 border-t border-[var(--border)] bg-[var(--background)] px-3 py-2.5">
         {error && (
-          <div className="mb-1.5 text-[11.5px] text-red-600 dark:text-red-400">
+          <div className="mb-1.5 text-[11.5px] text-red-600">
             {error}
           </div>
         )}
@@ -156,7 +156,7 @@ export default function SubagentTabBody({
                 ? t("Message {{name}} directly…", { name })
                 : t("Message the agent directly…")
             }
-            className="max-h-32 min-h-[36px] flex-1 resize-none rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)]/50 focus:border-[var(--ring)] disabled:opacity-60"
+            className="max-h-32 min-h-[36px] flex-1 resize-none rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] focus:border-[var(--ring)] disabled:opacity-60"
           />
           <button
             type="button"

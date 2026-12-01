@@ -117,25 +117,21 @@ export default function AppShell({ sidebar, children }: AppShellProps) {
               onClick={() => setDrawerOpen(true)}
               aria-label={t("Open navigation")}
               aria-expanded={drawerOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
             >
               <Menu size={18} strokeWidth={1.7} />
             </button>
             <Link href="/" className="flex items-center gap-1.5">
               <Image
                 src={assetPath("/logo.png")}
-                alt="DeepTutor"
-                width={20}
-                height={20}
-                className="h-5 w-5"
+                alt=""
+                width={22}
+                height={22}
+                className="h-[22px] w-[22px]"
               />
-              <Image
-                src={assetPath("/banner.png")}
-                alt="DeepTutor"
-                width={897}
-                height={236}
-                className="h-[18px] w-auto"
-              />
+              <span className="text-[15px] font-semibold text-[var(--foreground)]">
+                DeepTutor
+              </span>
             </Link>
           </div>
 

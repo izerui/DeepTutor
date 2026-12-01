@@ -229,7 +229,7 @@ export default function HistorySessionPicker({
       onClose={onClose}
       labelledBy="history-picker-title"
       className="p-4 backdrop-blur-md"
-      backdropClass="bg-[var(--background)]/65"
+      backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
       <div className="surface-card flex h-[78vh] max-h-[660px] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
@@ -257,7 +257,7 @@ export default function HistorySessionPicker({
                   }}
                   maxLength={200}
                   placeholder={t("Search full conversation history")}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-[var(--primary)]/15"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
                 />
               </div>
               {selectedIds.length > 0 && (
@@ -295,10 +295,10 @@ export default function HistorySessionPicker({
                         onFocus={() => setActiveId(id)}
                         className={`group relative flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors ${
                           active
-                            ? "bg-[var(--muted)]/60"
+                            ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
                             : selected
-                              ? "bg-[var(--primary)]/[0.05] hover:bg-[var(--muted)]/40"
-                              : "hover:bg-[var(--muted)]/35"
+                              ? "bg-[color-mix(in_srgb,var(--primary)_5%,transparent)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
+                              : "hover:bg-[color-mix(in_srgb,var(--muted)_35%,transparent)]"
                         }`}
                       >
                         {/* Accent rail marks the previewed row */}
@@ -311,7 +311,7 @@ export default function HistorySessionPicker({
                           className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[6px] border transition-colors ${
                             selected
                               ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
-                              : "border-[var(--border)] text-transparent group-hover:border-[var(--muted-foreground)]/60"
+                              : "border-[var(--border)] text-transparent group-hover:border-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]"
                           }`}
                         >
                           <Check size={11} strokeWidth={3} />
@@ -323,7 +323,7 @@ export default function HistorySessionPicker({
                               placeholderLabel,
                             )}
                           </span>
-                          <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]/85">
+                          <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
                             <MessageSquare size={11} strokeWidth={1.8} />
                             {session.message_count ?? 0} {t("messages")}
                           </span>
@@ -387,10 +387,10 @@ export default function HistorySessionPicker({
           </div>
 
           {/* ── Right: live preview of the focused session ── */}
-          <div className="hidden min-w-0 flex-1 flex-col bg-[var(--background)]/30 md:flex">
+          <div className="hidden min-w-0 flex-1 flex-col bg-[color-mix(in_srgb,var(--background)_30%,transparent)] md:flex">
             {activeSession ? (
               <>
-                <div className="flex items-start justify-between gap-3 border-b border-[var(--border)]/70 px-5 py-3.5">
+                <div className="flex items-start justify-between gap-3 border-b border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-5 py-3.5">
                   <div className="min-w-0">
                     <div className="truncate text-[14px] font-semibold text-[var(--foreground)]">
                       {displaySessionTitle(
@@ -415,7 +415,7 @@ export default function HistorySessionPicker({
                     </div>
                   </div>
                   {selectedIds.includes(activeId!) && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
                       <Check size={10} strokeWidth={3} />
                       {t("Selected")}
                     </span>
@@ -529,7 +529,7 @@ function ConversationPreview({
               focusMessageId !== null &&
               focusMessageId !== undefined &&
               String(turn.id) === String(focusMessageId)
-                ? "rounded-xl bg-[var(--primary)]/[0.06] p-3 ring-1 ring-[var(--primary)]/20"
+                ? "rounded-xl bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] p-3 ring-1 ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]"
                 : undefined
             }
           >
@@ -541,7 +541,7 @@ function ConversationPreview({
               )}
               {isUser ? t("You") : t("Assistant")}
             </div>
-            <div className="whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-[var(--foreground)]/85">
+            <div className="whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]">
               {turn.text}
             </div>
           </div>

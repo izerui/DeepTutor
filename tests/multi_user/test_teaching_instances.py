@@ -180,6 +180,12 @@ def test_legacy_progress_list_and_every_path_route_close_a_revoked_instance(
 
     listed = client.get("/api/mastery-paths/progress", headers=_auth("sara")).json()
     assert {row["book_id"] for row in listed["summaries"]} == {path_id, "topic_own"}
+    everywhere = client.get(
+        "/api/mastery-paths/progress?all_workspaces=true", headers=_auth("sara")
+    ).json()
+    assert {row["book_id"] for row in everywhere["summaries"]} == {path_id, "topic_own"}
+    assert all(row["content_workspace_id"] == "" for row in everywhere["summaries"])
+    assert all("mastered_kp_count" in row for row in everywhere["summaries"])
     assert client.get(f"/api/mastery-paths/topics/{path_id}", headers=_auth("sara")).status_code == 200
 
     with as_account("tina"):

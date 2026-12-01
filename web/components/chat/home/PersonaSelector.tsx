@@ -146,8 +146,8 @@ export default function PersonaSelector({
             open
               ? "bg-[var(--muted)] text-[var(--foreground)]"
               : value
-                ? "text-[var(--primary)] hover:bg-[var(--primary)]/[0.07]"
-                : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+                ? "text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]"
+                : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
           }`}
         >
           <UserRound size={16} strokeWidth={1.7} className="shrink-0" />
@@ -175,8 +175,8 @@ export default function PersonaSelector({
               : `absolute right-0 z-50 ${menuPlacementClass} w-[min(280px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`
           }
         >
-          <div className="border-b border-[var(--border)]/50 p-2">
-            <div className="flex items-center gap-1.5 rounded-lg border border-[var(--border)]/60 bg-[var(--background)] px-2 py-1">
+          <div className="border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] p-2">
+            <div className="flex items-center gap-1.5 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] px-2 py-1">
               <Search
                 size={12}
                 strokeWidth={1.7}
@@ -202,10 +202,10 @@ export default function PersonaSelector({
               <button
                 type="button"
                 onClick={() => pick("")}
-                className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
+                className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
                   !value
-                    ? "bg-[var(--primary)]/[0.06]"
-                    : "hover:bg-[var(--muted)]/45"
+                    ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
+                    : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                 }`}
               >
                 <Sparkles
@@ -241,10 +241,10 @@ export default function PersonaSelector({
                   key={persona.name}
                   type="button"
                   onClick={() => pick(persona.name)}
-                  className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
+                  className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
                     selected
-                      ? "bg-[var(--primary)]/[0.06]"
-                      : "hover:bg-[var(--muted)]/45"
+                      ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
+                      : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                   }`}
                 >
                   <UserRound

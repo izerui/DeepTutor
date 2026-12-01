@@ -7,11 +7,11 @@
  * partner's Channels tab.
  */
 
-import { PageContainer, PageHeader } from '@/components/layout/FeaturePage'
+import { PAGE_TITLE_CLASS, PageContainer, pageActionClass } from '@/components/layout/FeaturePage'
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Loader2, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Copy, Loader2, Sparkles } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   listLLMOptions,
@@ -21,6 +21,7 @@ import {
 import type { LLMSelection } from "@/features/chat/model/protocol";
 import {
   createPartner,
+  getPartner,
   getToolOptions,
   type SoulSpec,
   type ToolOptions,
@@ -90,6 +91,37 @@ export default function NewPartnerPage() {
 
   const [creating, setCreating] = useState(false);
   const [error, setError] = useState("");
+  // "Make my own copy" of a partner shared with you lands here with
+  // ``?from=<id>``. Only its identity card is readable to a non-owner, so the
+  // copy starts from that; the soul, tools and library are chosen afresh.
+  const [copiedFrom, setCopiedFrom] = useState("");
+
+  useEffect(() => {
+    const source = new URLSearchParams(window.location.search).get("from");
+    if (!source) return;
+    let cancelled = false;
+    void getPartner(source)
+      .then((partner) => {
+        if (cancelled) return;
+        setCopiedFrom(partner.name);
+        setName(t("{{name}} (my copy)", { name: partner.name }));
+        setDescription(partner.description ?? "");
+        setFace({
+          emoji: partner.emoji ?? "",
+          color: partner.color ?? "",
+          avatar: partner.avatar ?? "",
+        });
+        setLanguage(partner.language ?? "");
+      })
+      .catch(() => {
+        // An unreadable source just means a blank wizard.
+      });
+    return () => {
+      cancelled = true;
+    };
+    // Prefill once on arrival; later language changes must not overwrite edits.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     void (async () => {
@@ -232,31 +264,35 @@ export default function NewPartnerPage() {
   };
 
   return (
-    <div className="flex h-full flex-col">
-      {/* Top bar: back link + step indicator */}
-      <div className="flex items-center justify-between px-6 pt-5">
+    <div className="h-full min-h-0 overflow-y-auto">
+      <PageContainer className="max-w-[880px]">
         <Link
           href="/partners"
-          className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           <ArrowLeft className="h-4 w-4" />
           {t("Partners")}
         </Link>
-        <ol className="flex items-center gap-1.5">
+        <h1 className={`${PAGE_TITLE_CLASS} mb-5 text-[27px] sm:text-[30px]`}>{t("New partner")}</h1>
+
+        <div className="rounded-[18px] border border-[var(--border)] bg-[var(--card)]">
+        {/* Step indicator */}
+        <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-[var(--border)] px-5 py-4 sm:px-7">
           {steps.map(({ key, label }, index) => {
             const stateClass =
               index === stepIndex
                 ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                 : index < stepIndex
-                  ? "border-[var(--primary)] text-[var(--primary)]"
+                  ? "border-[var(--success)] bg-[var(--success)] text-white"
                   : "border-[var(--border)] text-[var(--muted-foreground)]";
             return (
-              <li key={key} className="flex items-center gap-1.5">
+              <li key={key} className="flex items-center gap-2">
                 {index > 0 && (
                   <span
+                    aria-hidden
                     className={`h-px w-5 transition-colors ${
                       index <= stepIndex
-                        ? "bg-[var(--primary)]/40"
+                        ? "bg-[var(--ring)]"
                         : "bg-[var(--border)]"
                     }`}
                   />
@@ -265,11 +301,14 @@ export default function NewPartnerPage() {
                   type="button"
                   disabled={index > stepIndex}
                   onClick={() => setStepIndex(index)}
-                  className="group flex items-center gap-1.5 disabled:cursor-default"
+                  aria-current={index === stepIndex ? "step" : undefined}
+                  className={`group flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 transition-colors disabled:cursor-default ${
+                    index === stepIndex ? "bg-[var(--secondary)]" : "enabled:hover:bg-[var(--secondary)]"
+                  }`}
                   aria-label={label}
                 >
                   <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-semibold transition-all duration-200 group-enabled:group-hover:scale-105 ${stateClass}`}
+                    className={`flex h-6 w-6 items-center justify-center rounded-full border text-[12px] font-semibold transition-colors ${stateClass}`}
                   >
                     {index < stepIndex ? (
                       <Check className="h-3.5 w-3.5" strokeWidth={3} />
@@ -278,9 +317,9 @@ export default function NewPartnerPage() {
                     )}
                   </span>
                   <span
-                    className={`hidden text-[12.5px] transition-colors sm:block ${
+                    className={`hidden text-[13px] transition-colors sm:block ${
                       index === stepIndex
-                        ? "font-medium text-[var(--foreground)]"
+                        ? "font-semibold text-[var(--foreground)]"
                         : "text-[var(--muted-foreground)] group-enabled:group-hover:text-[var(--foreground)]"
                     }`}
                   >
@@ -291,17 +330,28 @@ export default function NewPartnerPage() {
             );
           })}
         </ol>
-        <span className="w-16" />
-      </div>
 
-      {/* Step body */}
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <PageContainer key={step} className="animate-fade-in">
-          <PageHeader title={stepTitle[step].title} description={stepTitle[step].subtitle} />
+        {/* Step body */}
+        <div key={step} className="animate-fade-in px-5 py-6 sm:px-7">
+          <h2 className="font-serif text-[20px] font-bold text-[var(--foreground)]">{stepTitle[step].title}</h2>
+          {stepTitle[step].subtitle ? (
+            <p className="mb-5 mt-1 text-[14px] leading-relaxed text-[var(--muted-foreground)]">{stepTitle[step].subtitle}</p>
+          ) : <div className="mb-5" />}
           <div className="max-w-2xl">
 
           {step === "identity" && (
             <div className="space-y-5">
+              {copiedFrom ? (
+                <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--secondary)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--foreground)]">
+                  <Copy className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
+                  <span>
+                    {t(
+                      "Copying {{name}}: its name, look and description are filled in. Its soul, tools and library stay with its owner — choose your own in the next steps.",
+                      { name: copiedFrom },
+                    )}
+                  </span>
+                </div>
+              ) : null}
               <div>
                 <label className="mb-1.5 block text-[13px] font-medium">
                   {t("Name")}
@@ -396,6 +446,11 @@ export default function NewPartnerPage() {
                   setToolsTouched(true);
                   setMcpTools(next);
                 }}
+                onMcpReconnected={() => {
+                  void getToolOptions()
+                    .then(setToolOptions)
+                    .catch(() => {});
+                }}
               />
             </div>
           )}
@@ -481,18 +536,15 @@ export default function NewPartnerPage() {
             </div>
           )}
           </div>
-        </PageContainer>
-      </div>
+        </div>
 
-      {/* Footer actions */}
-      <div className="border-t border-[var(--border)]">
-        <PageContainer spacing="toolbar">
-        <div className="flex w-full max-w-2xl items-center justify-between">
+        {/* Footer actions */}
+        <div className="flex items-center justify-between border-t border-[var(--border)] px-5 py-4 sm:px-7">
           <button
             type="button"
             onClick={goBack}
             disabled={stepIndex === 0}
-            className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-[13.5px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:invisible"
+            className={`${pageActionClass("secondary")} disabled:invisible`}
           >
             <ArrowLeft className="h-4 w-4" />
             {t("Back")}
@@ -502,7 +554,7 @@ export default function NewPartnerPage() {
               type="button"
               onClick={() => void submit()}
               disabled={creating || !name.trim()}
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--primary-foreground)] shadow-sm transition-all duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-40"
+              className={`${pageActionClass()} disabled:opacity-40`}
             >
               {creating ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -516,15 +568,15 @@ export default function NewPartnerPage() {
               type="button"
               onClick={goNext}
               disabled={!canContinue}
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-5 py-2.5 text-[13.5px] font-medium text-[var(--primary-foreground)] shadow-sm transition-all duration-150 hover:opacity-90 active:scale-[0.98] disabled:opacity-40"
+              className={`${pageActionClass()} disabled:opacity-40`}
             >
               {t("Continue")}
               <ArrowRight className="h-4 w-4" />
             </button>
           )}
         </div>
-        </PageContainer>
-      </div>
+        </div>
+      </PageContainer>
     </div>
   );
 }

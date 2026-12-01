@@ -268,7 +268,7 @@ export default memo(function ChatSpaceMenu({
                 idx === 1 &&
                 items[0]?.key === "attach" && (
                   <div
-                    className={`border-t border-[var(--border)]/60 ${
+                    className={`border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] ${
                       compact ? "mx-3 my-1" : "mx-1 my-1"
                     }`}
                   />
@@ -284,10 +284,10 @@ export default memo(function ChatSpaceMenu({
                   setPickerOrigin(e.currentTarget.getBoundingClientRect());
                   onSelectItem(key as SelectableSpaceKey);
                 }}
-                className={`${variant === "resources" && key === "attach" ? "col-span-2" : ""} flex w-full items-center gap-2.5 text-left transition-[background-color,transform] active:scale-[0.98] active:bg-[var(--muted)]/70 ${
+                className={`${variant === "resources" && key === "attach" ? "col-span-2" : ""} flex w-full items-center gap-2.5 text-left transition-[background-color,transform] active:scale-[0.98] active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
                   isActive || count > 0
-                    ? "bg-[var(--primary)]/[0.07]"
-                    : "hover:bg-[var(--muted)]/40"
+                    ? "bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]"
+                    : "hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                 } ${
                   compact
                     ? "px-3 py-2 text-[12px]"
@@ -310,7 +310,7 @@ export default memo(function ChatSpaceMenu({
                   )}
                 </span>
                 {count > 0 && (
-                  <span className="shrink-0 rounded-full bg-[var(--primary)]/10 px-1.5 py-px text-[9px] font-semibold text-[var(--primary)]">
+                  <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-px text-[9px] font-semibold text-[var(--primary)]">
                     {count}
                   </span>
                 )}
@@ -318,7 +318,7 @@ export default memo(function ChatSpaceMenu({
                   <ChevronRight
                     size={14}
                     strokeWidth={1.8}
-                    className="shrink-0 text-[var(--muted-foreground)]/55"
+                    className="shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]"
                   />
                 )}
               </button>

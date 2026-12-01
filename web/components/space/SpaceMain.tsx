@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { FeaturePage } from "@/components/layout/FeaturePage";
+import SpaceSideNav from "./SpaceSideNav";
 
 // Hub-and-spoke: the dashboard at `/space` is the only navigator. Once inside a
 // section we don't re-list every sibling on a rail — a single "back to the hub"
@@ -33,21 +34,28 @@ export default function SpaceMain({
   const pathname = usePathname() ?? "";
   const isDashboard = pathname === "/space";
 
+  // Desktop: grouped section rail on the left, the section on the right.
+  // Phones keep the single "back to the hub" link.
   return (
+    <div className="flex h-full min-h-0 w-full min-w-0">
+      <SpaceSideNav className="hidden lg:flex" />
+      <div className="min-h-0 min-w-0 flex-1">
     <FeaturePage>
       {!isDashboard && (
-        <div className="mb-5">
+        <div className="mb-5 lg:hidden">
           <BackToHub />
         </div>
       )}
       {['/space/skills', '/space/mcp'].includes(pathname) && (
-        <div className="mb-5 rounded-lg border border-[var(--border)] p-3 text-sm text-[var(--muted-foreground)]">
+        <div className="mb-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[14px] text-[var(--muted-foreground)]">
           <ResourceLibraryNote />
         </div>
       )}
       {pathname === "/space/skills" && <SkillLibraryScope />}
       {children}
     </FeaturePage>
+      </div>
+    </div>
   );
 }
 

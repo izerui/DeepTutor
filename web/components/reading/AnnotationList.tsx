@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Tooltip from "@/shared/ui/Tooltip";
+import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import {
   ANNOTATION_SWATCH,
   type AnnotationColor,
@@ -69,8 +70,9 @@ export function AnnotationList({
       <div
         role="tablist"
         aria-label={t("Saved reading marks")}
-        className="grid shrink-0 grid-cols-2 gap-1 border-b border-[var(--border)] p-2"
+        className="shrink-0 px-3 pb-2 pt-3"
       >
+        <div className={`${SEGMENT_TRACK_CLASS} flex w-full flex-nowrap`}>
         <ViewTab
           active={view === "annotations"}
           icon={Highlighter}
@@ -83,17 +85,18 @@ export function AnnotationList({
           label={t("Citations")}
           onClick={() => setView("citations")}
         />
+        </div>
       </div>
 
       {!visibleAnnotations.length ? (
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
           <Sparkles size={18} className="text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]" />
-          <p className="text-[12px] font-medium text-[var(--foreground)]">
+          <p className="text-[14px] font-medium text-[var(--foreground)]">
             {t(
               view === "citations" ? "No citations yet" : "No annotations yet",
             )}
           </p>
-          <p className="max-w-[220px] text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="max-w-[220px] text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               view === "citations"
                 ? "Select text in the document to save a citation."
@@ -102,13 +105,13 @@ export function AnnotationList({
           </p>
         </div>
       ) : (
-        <div className="dt-reader-scroll min-h-0 flex-1 overflow-y-auto px-2.5 py-2">
+        <div className="dt-reader-scroll min-h-0 flex-1 overflow-y-auto px-3 py-1">
           {groups.map(([locator, rows]) => (
             <section key={locator} className="mb-3 last:mb-1">
-              <h4 className="sticky top-0 z-10 mb-1 bg-[color-mix(in_srgb,var(--background)_95%,transparent)] px-1 py-1 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--muted-foreground)] backdrop-blur">
+              <h4 className="sticky top-0 z-10 bg-[color-mix(in_srgb,var(--background)_95%,transparent)] px-1 py-1.5 text-[12px] text-[var(--muted-foreground)] backdrop-blur">
                 {t(unitLabel(unit))} {locator}
               </h4>
-              <ul className="space-y-1">
+              <ul>
                 {rows.map((annotation) => (
                   <li key={annotation.annotation_id}>
                     <div
@@ -121,15 +124,15 @@ export function AnnotationList({
                           onSelect(annotation);
                         }
                       }}
-                      className={`group/anno relative w-full cursor-pointer rounded-lg border px-2.5 py-2 text-left transition ${
+                      className={`group/anno relative flex w-full cursor-pointer gap-2.5 rounded-xl border px-2 py-2.5 text-left transition ${
                         annotation.annotation_id === activeId
-                          ? "border-[var(--ring)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
-                          : "border-transparent hover:border-[var(--border)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
+                          ? "border-[var(--border)] bg-[var(--card)]"
+                          : "border-transparent hover:bg-[var(--muted)]"
                       }`}
                     >
                       <span
                         aria-hidden
-                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full"
+                        className="mt-[5px] size-2.5 shrink-0 rounded-[3px]"
                         style={{
                           background:
                             ANNOTATION_SWATCH[
@@ -137,47 +140,49 @@ export function AnnotationList({
                             ] ?? ANNOTATION_SWATCH.yellow,
                         }}
                       />
+                      <span className="min-w-0 flex-1 pr-3">
                       {annotation.quote && (
-                        <p className="line-clamp-3 pl-1.5 text-[12px] leading-[1.55] text-[var(--foreground)]">
+                        <p className="line-clamp-2 font-serif text-[13.5px] leading-[1.5] text-[var(--foreground)]">
                           {annotation.quote}
                         </p>
                       )}
                       {annotation.note && (
-                        <p className="mt-1 line-clamp-3 pl-1.5 text-[11px] leading-[1.5] text-[var(--muted-foreground)]">
+                        <p className="mt-0.5 line-clamp-2 text-[12px] leading-[1.5] text-[var(--muted-foreground)]">
                           {annotation.note}
                         </p>
                       )}
-                      <div className="mt-1 flex items-center gap-1.5 pl-1.5">
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5 empty:hidden">
                         {annotation.author === "assistant" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-[1px] text-[10px] font-medium text-[var(--primary)]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-[1px] text-[12px] font-medium text-[var(--primary)]">
                             <Bot size={9} />
                             {t("AI")}
                           </span>
                         )}
                         {annotation.kind === "underline" && (
-                          <span className="text-[10px] text-[var(--muted-foreground)]">
+                          <span className="text-[12px] text-[var(--muted-foreground)]">
                             {t("Underline")}
                           </span>
                         )}
                         {annotation.kind === "citation" && (
-                          <span className="inline-flex items-center gap-1 text-[10px] text-[var(--muted-foreground)]">
+                          <span className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)]">
                             <Bookmark size={9} />
                             {t("Citation")}
                           </span>
                         )}
                         {annotation.resolution === "unresolved" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--destructive)_8%,transparent)] px-1.5 py-[1px] text-[10px] font-medium text-[var(--destructive)]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--destructive)_8%,transparent)] px-1.5 py-[1px] text-[12px] font-medium text-[var(--destructive)]">
                             <AlertCircle size={9} />
                             {t("Not found")}
                           </span>
                         )}
                         {annotation.resolution === "ambiguous" && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--warning,oklch(0.78_0.16_70))_10%,transparent)] px-1.5 py-[1px] text-[10px] font-medium text-[var(--warning,oklch(0.62_0.16_45))]">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--warning,oklch(0.78_0.16_70))_10%,transparent)] px-1.5 py-[1px] text-[12px] font-medium text-[var(--warning,oklch(0.62_0.16_45))]">
                             <AlertCircle size={9} />
                             {t("Ambiguous")}
                           </span>
                         )}
                       </div>
+                      </span>
                       <span className="absolute right-1.5 top-1.5 opacity-0 transition focus-within:opacity-100 group-hover/anno:opacity-100">
                         <Tooltip label={t("Delete annotation")}>
                           <button
@@ -222,13 +227,9 @@ function ViewTab({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`inline-flex min-w-0 items-center justify-center gap-1 rounded-lg px-2 py-1.5 text-[11px] font-medium transition ${
-        active
-          ? "bg-[var(--muted)] text-[var(--foreground)]"
-          : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
-      }`}
+      className={`${segmentTabClass(active)} inline-flex min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap px-2`}
     >
-      <Icon size={12} />
+      <Icon size={12} className="hidden shrink-0 2xl:block" />
       <span className="truncate">{label}</span>
     </button>
   );

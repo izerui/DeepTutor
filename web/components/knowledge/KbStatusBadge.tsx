@@ -29,12 +29,12 @@ export default function KbStatusBadge({
 
   const tone =
     needsReindex || embeddingUnavailable
-      ? "bg-amber-100 text-amber-700 dark:bg-amber-950/30 dark:text-amber-300"
+      ? "bg-[var(--warning-surface)] text-[var(--warning-foreground)]"
       : isError
-        ? "bg-red-100 text-red-700 dark:bg-red-950/30 dark:text-red-300"
+        ? "bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] text-[var(--destructive)]"
         : isLive
-          ? "bg-sky-100 text-sky-700 dark:bg-sky-950/30 dark:text-sky-300"
-          : "bg-emerald-100 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300";
+          ? "bg-[var(--warning-surface)] text-[var(--warning-foreground)]"
+          : "bg-[var(--success-surface)] text-[var(--success-foreground)]";
 
   const Icon = isLive ? Clock3 : isReady ? CheckCircle2 : AlertTriangle;
 
@@ -50,12 +50,12 @@ export default function KbStatusBadge({
           : isLive
             ? t("Processing live")
             : isReady
-              ? t("Ready")
+              ? t("Indexed")
               : status.replaceAll("_", " ");
 
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium ${tone}`}
+      className={`inline-flex h-[22px] items-center gap-1 rounded-full px-2 text-[12px] font-medium ${tone}`}
     >
       <Icon className="h-3 w-3" />
       {label}

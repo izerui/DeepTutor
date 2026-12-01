@@ -1,4 +1,5 @@
 "use client";
+import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -61,7 +62,7 @@ export function AdminHome() {
   const home = useHome();
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-6 py-8" data-testid="admin-home">
-      <h1 className="font-serif text-[27px] text-[var(--foreground)]">{t("Home")}</h1>
+      <h1 className={PAGE_TITLE_CLASS}>{t("Home")}</h1>
       <HomeAnnouncements items={home?.announcements ?? []} />
       <div className="grid gap-3 sm:grid-cols-3">
         {links.map(([href, label]) => (

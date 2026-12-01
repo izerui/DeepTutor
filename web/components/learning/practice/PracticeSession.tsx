@@ -45,6 +45,8 @@ export function PracticeSession({
   const [saved, setSaved] = useState(0)
   const [saving, setSaving] = useState(false)
   const [nextDue, setNextDue] = useState<number | null>(null)
+  // When the previous question was saved and rescheduled, say when it returns.
+  const [lastScheduled, setLastScheduled] = useState<number | null>(null)
   const dueDates = useRef(new Map<string, number>())
   const complete = index >= queue.length
   return (
@@ -69,9 +71,14 @@ export function PracticeSession({
         aria-label={t('Practice progress')}
         className="mb-6 h-1.5 w-full accent-primary"
       />
+      {lastScheduled ? (
+        <p role="status" className="-mt-3 mb-4 text-xs text-muted-foreground">
+          {t('Saved')} · {t('Next review: {{date}}', { date: new Date(lastScheduled * 1000).toLocaleDateString() })}
+        </p>
+      ) : null}
       {complete ? (
         <div className="rounded-2xl border border-border bg-card px-6 py-12 text-center">
-          <CheckCircle2 className="mx-auto mb-4 text-emerald-600" size={32} />
+          <CheckCircle2 className="mx-auto mb-4 text-[var(--success)]" size={32} />
           <h2 className="font-serif text-2xl font-semibold">{t('Practice complete')}</h2>
           <p className="mt-3 text-sm text-muted-foreground">
             {t('{{count}} reviews saved. Your next review dates have been updated.', {
@@ -104,6 +111,7 @@ export function PracticeSession({
           workspaceName={queue[index].content_workspace_name}
           onBusy={setSaving}
           onSaved={(due, rating) => {
+            setLastScheduled(rating === 'again' ? null : due)
             if (rating === 'again') setQueue(current => [...current, current[index]])
             else setSaved(value => value + 1)
             if (due !== null) {
@@ -243,6 +251,15 @@ function PracticeTurn({
   const multi =
     entry?.question_type === 'multi_choice' || entry?.question_type === 'multiple_select'
   const choices = Object.entries(entry?.options || {})
+  // The answer saved on an earlier attempt, when it is not the one just given.
+  const lastAnswer = (() => {
+    const previous = entry?.practice?.last_answer?.trim() || ''
+    return previous && previous !== answer.trim() ? previous : ''
+  })()
+  const revealedKeys = (entry?.correct_answer || '')
+    .split(',')
+    .map(value => value.trim().toUpperCase())
+    .filter(Boolean)
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-8">
       {error && (
@@ -277,9 +294,9 @@ function PracticeTurn({
               </span>
             ))}
           </div>
-          <div className="text-base leading-relaxed">
+          <div className="font-serif text-[20px] font-semibold leading-relaxed text-[var(--foreground)]">
             <Markdown
-              learningTextSize={16}
+              learningTextSize={20}
               content={practiceMarkdown(entry.question)}
               allowHtml={false}
               className="[overflow-wrap:anywhere] [&_pre]:max-w-full [&_pre]:overflow-x-auto"
@@ -289,14 +306,34 @@ function PracticeTurn({
             <p className="mt-3 text-xs text-muted-foreground">{t('Select all correct answers')}</p>
           )}
           {choices.length > 0 ? (
-            <fieldset disabled={revealed || busy} className="mt-6 grid gap-2">
+            <fieldset
+              disabled={revealed || busy}
+              className={`mt-6 grid gap-2.5 ${choices.every(([, text]) => text.length <= 40) ? 'md:grid-cols-2' : ''}`}
+            >
               <legend className="sr-only">{t('Your answer')}</legend>
               {choices.map(([key, text]) => {
                 const selected = multi ? answer.split(',').includes(key) : answer === key
+                // Once revealed, mark the reference keys green and a wrong pick red.
+                const isKey = revealed && revealedKeys.includes(key)
+                const wrongPick = revealed && selected && !isKey
+                const tone = isKey
+                  ? 'border-[var(--success)] bg-[var(--success-surface)]'
+                  : wrongPick
+                    ? 'border-[var(--destructive)] bg-[color-mix(in_srgb,var(--destructive)_7%,var(--card))]'
+                    : selected
+                      ? 'border-[var(--foreground)] shadow-[inset_0_0_0_1px_var(--foreground)]'
+                      : 'border-border hover:border-[var(--ring)]'
+                const letterTone = isKey
+                  ? 'bg-[var(--success)] text-white'
+                  : wrongPick
+                    ? 'bg-[var(--destructive)] text-white'
+                    : selected
+                      ? 'bg-[var(--foreground)] text-[var(--background)]'
+                      : 'bg-[var(--muted)] text-[var(--muted-foreground)]'
                 return (
                   <label
                     key={key}
-                    className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm ${selected ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/40'}`}
+                    className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-2xl border bg-[var(--card)] px-4 py-3 text-[15px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)] ${tone}`}
                   >
                     <input
                       type={multi ? 'checkbox' : 'radio'}
@@ -315,10 +352,14 @@ function PracticeTurn({
                             : key
                         )
                       }
-                      className="mt-1 accent-primary"
+                      className="sr-only"
                     />
-                    <span className="font-semibold">{key}</span>
-                    <div className="min-w-0">
+                    <span
+                      className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold ${letterTone}`}
+                    >
+                      {key}
+                    </span>
+                    <div className="min-w-0 leading-normal [&_p]:m-0">
                       <Markdown learningTextSize={16} content={practiceMarkdown(text)} allowHtml={false} />
                     </div>
                   </label>
@@ -345,7 +386,7 @@ function PracticeTurn({
                 type="button"
                 disabled={busy}
                 onClick={() => void reveal()}
-                className="rounded-xl bg-primary px-4 py-2.5 text-sm text-primary-foreground disabled:opacity-50"
+                className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {busy ? t('Checking…') : t('Check and reveal answer')}
               </button>
@@ -353,7 +394,7 @@ function PracticeTurn({
                 type="button"
                 disabled={busy || conflict}
                 onClick={() => void rate('good', true)}
-                className="rounded-xl border border-border px-4 py-2.5 text-sm hover:bg-muted"
+                className="rounded-full border border-border bg-[var(--card)] px-5 py-2.5 text-sm hover:bg-[var(--secondary)]"
               >
                 {t('I have mastered this')}
               </button>
@@ -368,7 +409,15 @@ function PracticeTurn({
             </div>
           ) : (
             <div className="mt-6 space-y-5">
-              <div className="rounded-xl bg-muted/50 p-4">
+              <div
+                className={`rounded-2xl p-4 ${
+                  correct === true
+                    ? 'bg-[var(--success-surface)]'
+                    : correct === false
+                      ? 'bg-[color-mix(in_srgb,var(--destructive)_8%,var(--card))]'
+                      : 'bg-muted/50'
+                }`}
+              >
                 <p className="mb-3 text-sm font-semibold">
                   {correct === null
                     ? t('Compare your answer with the reference')
@@ -393,6 +442,22 @@ function PracticeTurn({
                   )}
                 </div>
               </div>
+              {lastAnswer || entry.ai_judgment ? (
+                <div className="space-y-2 rounded-2xl border border-border bg-[var(--card)] p-4 text-sm">
+                  {lastAnswer ? (
+                    <p>
+                      <span className="text-muted-foreground">{t('Your last answer')}：</span>
+                      <span className="font-medium">{lastAnswer}</span>
+                    </p>
+                  ) : null}
+                  {entry.ai_judgment ? (
+                    <div>
+                      <p className="mb-1 text-muted-foreground">{t('AI Judgment')}</p>
+                      <Markdown learningTextSize={15} content={entry.ai_judgment} allowHtml={false} />
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
               {correct !== null ? (
                 <div className="flex flex-wrap items-center justify-between gap-4">
                   <p className="text-xs text-muted-foreground">
@@ -406,7 +471,7 @@ function PracticeTurn({
                     type="button"
                     disabled={busy || conflict}
                     onClick={() => void rate(correct ? 'good' : 'again')}
-                    className="rounded-xl bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground disabled:opacity-40"
+                    className="rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
                   >
                     {correct ? t('Mastered · Next question') : t('Practice again')}
                   </button>
@@ -431,7 +496,7 @@ function PracticeTurn({
                           (!!submission.current && submission.current.rating !== rating.value)
                         }
                         onClick={() => void rate(rating.value)}
-                        className="rounded-xl border border-border p-3 text-left transition hover:border-primary hover:bg-primary/5 disabled:cursor-not-allowed disabled:opacity-35"
+                        className="rounded-2xl border border-border bg-[var(--card)] p-3 text-left transition hover:border-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-35"
                       >
                         <span className="block text-sm font-semibold">{t(rating.label)}</span>
                         <span className="mt-1 block text-xs text-muted-foreground">

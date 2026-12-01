@@ -15,27 +15,27 @@ const VARIANT_STYLES: Record<
 > = {
   key_idea: {
     icon: Lightbulb,
-    rule: "border-amber-400/70 dark:border-amber-300/60",
-    tint: "bg-amber-50/60 text-amber-950 dark:bg-amber-500/[0.06] dark:text-amber-100",
-    accent: "text-amber-700 dark:text-amber-300",
+    rule: "border-[var(--warning)]",
+    tint: "bg-[var(--background)] text-[var(--foreground)]",
+    accent: "text-[var(--warning-foreground)]",
   },
   common_pitfall: {
     icon: AlertTriangle,
-    rule: "border-rose-400/70 dark:border-rose-300/60",
-    tint: "bg-rose-50/60 text-rose-950 dark:bg-rose-500/[0.06] dark:text-rose-100",
-    accent: "text-rose-700 dark:text-rose-300",
+    rule: "border-[var(--destructive)]",
+    tint: "bg-[var(--background)] text-[var(--foreground)]",
+    accent: "text-[var(--destructive)]",
   },
   summary: {
     icon: BookmarkCheck,
-    rule: "border-sky-400/70 dark:border-sky-300/60",
-    tint: "bg-sky-50/60 text-sky-950 dark:bg-sky-500/[0.06] dark:text-sky-100",
-    accent: "text-sky-700 dark:text-sky-300",
+    rule: "border-[var(--info)]",
+    tint: "bg-[var(--background)] text-[var(--foreground)]",
+    accent: "text-[var(--info-foreground)]",
   },
   tip: {
     icon: Sparkles,
-    rule: "border-emerald-400/70 dark:border-emerald-300/60",
-    tint: "bg-emerald-50/60 text-emerald-950 dark:bg-emerald-500/[0.06] dark:text-emerald-100",
-    accent: "text-emerald-700 dark:text-emerald-300",
+    rule: "border-[var(--success)]",
+    tint: "bg-[var(--background)] text-[var(--foreground)]",
+    accent: "text-[var(--success-foreground)]",
   },
 };
 
@@ -51,20 +51,20 @@ export default function CalloutBlock({ block }: CalloutBlockProps) {
   const Icon = style.icon;
   return (
     <aside
-      className={`relative flex gap-3 border-l-[3px] ${style.rule} ${style.tint} py-2 pl-4 pr-3`}
+      className={`relative flex gap-3 rounded-lg border-l-[3px] ${style.rule} ${style.tint} py-3 pl-4 pr-4`}
     >
       <Icon className={`mt-[3px] h-4 w-4 shrink-0 ${style.accent}`} />
       <div className="min-w-0 space-y-1">
         <div
-          className={`text-[11px] font-semibold uppercase tracking-[0.16em] ${style.accent}`}
+          className={`font-sans text-[12.5px] font-semibold ${style.accent}`}
         >
           {label}
         </div>
-        <div className="text-[14.5px] leading-relaxed">
+        <div className="text-[15px] leading-relaxed">
           <MarkdownRenderer
             content={body}
             variant="compact"
-            className="font-sans text-[14.5px] [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-0"
+            className="text-[15px] [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-0"
             allowHtml={false}
           />
         </div>

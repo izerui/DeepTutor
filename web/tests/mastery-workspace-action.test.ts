@@ -70,7 +70,9 @@ test("the mastery composer pins its action and renders no action menu", () => {
     "utf8",
   );
 
-  assert.match(source, /pinnedCapability: MASTERY_CAPABILITY_VALUE/);
+  // The mastery tutor is the default pin; the subject page passes course study.
+  assert.match(source, /pinnedCapability = MASTERY_CAPABILITY_VALUE/);
+  assert.match(source, /useWorkspaceChatActions\(\{ pinnedCapability \}\)/);
   assert.match(source, /showCapabilityChip=\{false\}/);
   // The pin has to also be on the session configuration, or every
   // configuration pass would reset the capability to chat.
@@ -79,6 +81,17 @@ test("the mastery composer pins its action and renders no action menu", () => {
     "utf8",
   );
   assert.match(sessionHook, /capability: MASTERY_CAPABILITY_VALUE/);
+  // The subject page's assistant pins course study the same way.
+  const courseHook = fs.readFileSync(
+    path.join(process.cwd(), "hooks/useCourseStudySession.ts"),
+    "utf8",
+  );
+  assert.match(courseHook, /capability: COURSE_STUDY_CAPABILITY/);
+  const panel = fs.readFileSync(
+    path.join(process.cwd(), "components/courses/CourseAssistantPanel.tsx"),
+    "utf8",
+  );
+  assert.match(panel, /pinnedCapability=\{COURSE_STUDY_CAPABILITY\}/);
 });
 
 test("the mastery composer reuses Chat's skill and MCP pickers", () => {

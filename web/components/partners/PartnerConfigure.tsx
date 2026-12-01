@@ -45,14 +45,14 @@ function Section({
   action?: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-[var(--border)] p-4">
-      <div className="mb-3 flex items-start justify-between gap-3">
+    <section className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5">
+      <div className="mb-4 flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-[13px] font-medium text-[var(--foreground)]">
+          <h3 className="text-[15px] font-semibold text-[var(--foreground)]">
             {title}
           </h3>
           {description && (
-            <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
               {description}
             </p>
           )}
@@ -338,7 +338,7 @@ export default function PartnerConfigure({
             type="button"
             onClick={() => void saveIdentity()}
             disabled={savingIdentity || !name.trim()}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {savingIdentity ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -351,33 +351,33 @@ export default function PartnerConfigure({
       >
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div>
-            <label className="mb-1 block text-[12px] font-medium">
+            <label className="mb-1.5 block text-[13px] font-medium">
               {t("Name")}
             </label>
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none focus:border-[var(--ring)]"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
             />
           </div>
           <div>
-            <label className="mb-1 block text-[12px] font-medium">
+            <label className="mb-1.5 block text-[13px] font-medium">
               {t("Reply language")}
             </label>
             <PartnerReplyLanguageSelect
               value={language}
               onChange={setLanguage}
-              className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none focus:border-[var(--ring)]"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
             />
           </div>
           <div className="sm:col-span-2">
-            <label className="mb-1 block text-[12px] font-medium">
+            <label className="mb-1.5 block text-[13px] font-medium">
               {t("Description")}
             </label>
             <input
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none focus:border-[var(--ring)]"
+              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
             />
           </div>
           <div className="sm:col-span-2 mt-1">
@@ -399,7 +399,7 @@ export default function PartnerConfigure({
             type="button"
             onClick={() => void saveSoul()}
             disabled={savingSoul || !soulLoaded}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {savingSoul ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -411,7 +411,7 @@ export default function PartnerConfigure({
         }
       >
         {soulError && (
-          <div className="mb-3 flex items-center gap-2 text-[12px] text-red-500">
+          <div className="mb-3 flex items-center gap-2 text-[12px] text-[var(--destructive)]">
             <span>{soulError}</span>
             <button type="button" onClick={() => void loadSoul()}>
               {t("Retry")}
@@ -429,7 +429,7 @@ export default function PartnerConfigure({
       >
         <div className="max-w-md space-y-3">
           <div>
-            <label className="mb-1 block text-[12px] font-medium">
+            <label className="mb-1.5 block text-[13px] font-medium">
               {t("Primary model")}
             </label>
             <PartnerModelSelect
@@ -443,7 +443,7 @@ export default function PartnerConfigure({
             />
           </div>
           <div>
-            <label className="mb-1 block text-[12px] font-medium">
+            <label className="mb-1.5 block text-[13px] font-medium">
               {t("Backup model")}
             </label>
             <PartnerModelSelect
@@ -468,7 +468,7 @@ export default function PartnerConfigure({
             type="button"
             onClick={() => void saveTools()}
             disabled={savingTools || !toolOptions}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {savingTools ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -487,6 +487,12 @@ export default function PartnerConfigure({
           onChangeEnabledTools={setEnabledTools}
           onChangeBuiltinTools={setBuiltinTools}
           onChangeMcpTools={setMcpTools}
+          onMcpReconnected={() => {
+            // Only the option list changes; the owner's picks stay as they are.
+            void getToolOptions()
+              .then(setToolOptions)
+              .catch(() => {});
+          }}
         />
       </Section>
 
@@ -509,7 +515,7 @@ export default function PartnerConfigure({
             <button
               type="button"
               onClick={() => setShowAssetPicker((v) => !v)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] hover:border-[var(--ring)]"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--ring)]"
             >
               {showAssetPicker ? (
                 <X className="h-3.5 w-3.5" />
@@ -536,7 +542,7 @@ export default function PartnerConfigure({
                 type="button"
                 onClick={() => void submitAssets()}
                 disabled={addingAssets || pendingCount === 0}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
               >
                 {addingAssets ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -565,12 +571,12 @@ export default function PartnerConfigure({
                   <span className="min-w-0 text-[13px] text-[var(--foreground)]">
                     <span className="block truncate">
                       {row.label}
-                      <span className="ml-2 text-[11px] text-[var(--muted-foreground)]">
+                      <span className="ml-2 text-[12px] text-[var(--muted-foreground)]">
                         {row.kind}
                       </span>
                     </span>
                     {row.notice && (
-                      <span className="mt-0.5 block break-words text-[11px] text-amber-600 dark:text-amber-400">
+                      <span className="mt-0.5 block break-words text-[11px] text-[var(--warning-foreground)]">
                         {row.notice}
                       </span>
                     )}
@@ -578,7 +584,7 @@ export default function PartnerConfigure({
                   <button
                     type="button"
                     onClick={() => void removeAsset(row.type, row.id)}
-                    className="shrink-0 rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-red-500"
+                    className="shrink-0 rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
                     aria-label={t("Remove")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

@@ -22,7 +22,7 @@ export function LockedFeatureNotice({
 
   return (
     <div className="flex h-full w-full items-center justify-center p-6">
-      <div className="flex max-w-md flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[var(--secondary)]/40 px-8 py-10 text-center">
+      <div className="flex max-w-md flex-col items-center gap-4 rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)] px-8 py-10 text-center">
         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[var(--background)] text-[var(--muted-foreground)]">
           <Lock size={20} strokeWidth={1.8} />
         </div>

@@ -183,7 +183,7 @@ export default function ScopeEditorModal({
         {phase === "error" && (
           <CenteredStatus
             icon={
-              <AlertTriangle className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+              <AlertTriangle className="h-6 w-6 text-amber-600" />
             }
             title={t("Couldn't read this folder")}
             subtitle={t("Refresh failed — try re-adding the agent.")}
@@ -216,7 +216,7 @@ function CenteredStatus({
 }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-12 text-center">
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border)]/60 bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm">
+      <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm">
         {icon}
       </span>
       <div className="space-y-1">

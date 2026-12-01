@@ -765,3 +765,31 @@ export async function getPartnerConsultationSession(chatSessionId: string, partn
   const query = new URLSearchParams({ chat_session_id: chatSessionId, partner_name: partnerName });
   return json(await apiFetch(apiUrl(`/api/partners/consultation-session?${query}`)));
 }
+
+/** One deployment MCP server a partner's tools can come from. */
+export interface PartnerMcpServerStatus {
+  name: string;
+  /** connecting | connected | error | needs_auth | disabled */
+  status: string;
+  error: string;
+  tool_count: number;
+}
+
+export async function getPartnerMcpStatus(): Promise<PartnerMcpServerStatus[]> {
+  const result = await json<{ servers: PartnerMcpServerStatus[] }>(
+    await apiFetch(apiUrl("/api/partners/mcp-status"), { cache: "no-store" }),
+  );
+  return result.servers;
+}
+
+/** Reconnect a failed MCP server now; answers the refreshed server list. */
+export async function retryPartnerMcpServer(
+  server: string,
+): Promise<{ retried: boolean; servers: PartnerMcpServerStatus[] }> {
+  return json(
+    await apiFetch(
+      apiUrl(`/api/partners/mcp-status/${encodeURIComponent(server)}/retry`),
+      { method: "POST" },
+    ),
+  );
+}

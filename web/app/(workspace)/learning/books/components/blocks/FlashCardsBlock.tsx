@@ -25,36 +25,36 @@ export default function FlashCardsBlock({ block }: FlashCardsBlockProps) {
   const card = cards[Math.min(idx, cards.length - 1)] || {};
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
+    <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 font-sans">
       <div className="flex items-center justify-between">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+        <span className="text-[13px] font-semibold text-[var(--muted-foreground)]">
           {t("Flash Cards")}
         </span>
-        <span className="text-xs text-[var(--muted-foreground)]">
+        <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">
           {idx + 1} / {cards.length}
         </span>
       </div>
       <button
         onClick={() => setShowBack((v) => !v)}
-        className="mt-3 flex h-40 w-full flex-col items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-6 text-center transition hover:border-[var(--primary)]/40"
+        className="mt-3 flex h-44 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--background)] px-8 text-center shadow-[0_8px_20px_rgba(60,50,30,0.06)] transition hover:border-[var(--ring)]"
       >
-        <span className="text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]">
+        <span className="text-[12px] text-[var(--muted-foreground)]">
           {showBack ? t("Answer") : t("Question")}
         </span>
-        <div className="text-base font-medium text-[var(--foreground)]">
+        <div className="text-[17px] font-semibold leading-relaxed text-[var(--foreground)]">
           <MarkdownRenderer
             content={String((showBack ? card.back : card.front) ?? "")}
             variant="compact"
-            className="font-sans text-base font-medium [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-0"
+            className="font-sans text-[17px] font-semibold [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-0"
             allowHtml={false}
           />
         </div>
         {!showBack && card.hint && (
-          <div className="text-xs italic text-[var(--muted-foreground)]">
+          <div className="text-[13px] italic text-[var(--muted-foreground)]">
             <MarkdownRenderer
               content={`${t("Hint")}: ${card.hint}`}
               variant="compact"
-              className="font-sans text-xs italic [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-0"
+              className="font-sans text-[13px] italic [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-0"
               allowHtml={false}
             />
           </div>
@@ -67,13 +67,13 @@ export default function FlashCardsBlock({ block }: FlashCardsBlockProps) {
             setIdx((i) => Math.max(0, i - 1));
           }}
           disabled={idx === 0}
-          className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-xs disabled:opacity-30"
+          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[13px] text-[var(--foreground)] transition-colors hover:bg-[var(--background)] disabled:opacity-30"
         >
           <ChevronLeft className="h-3.5 w-3.5" /> {t("Prev")}
         </button>
         <button
           onClick={() => setShowBack((v) => !v)}
-          className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-xs hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[13px] text-[var(--foreground)] transition-colors hover:bg-[var(--background)] disabled:opacity-30"
         >
           <RotateCcw className="h-3.5 w-3.5" /> {t("Flip")}
         </button>
@@ -83,7 +83,7 @@ export default function FlashCardsBlock({ block }: FlashCardsBlockProps) {
             setIdx((i) => Math.min(cards.length - 1, i + 1));
           }}
           disabled={idx >= cards.length - 1}
-          className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-xs disabled:opacity-30"
+          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[13px] text-[var(--foreground)] transition-colors hover:bg-[var(--background)] disabled:opacity-30"
         >
           {t("Next")} <ChevronRight className="h-3.5 w-3.5" />
         </button>

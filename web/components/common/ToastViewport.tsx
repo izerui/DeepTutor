@@ -71,10 +71,10 @@ export default function ToastViewport() {
 function toneClass(tone: Notification["tone"]): string {
   switch (tone) {
     case "error":
-      return "border-[var(--destructive)]/30 bg-[var(--destructive)]/10 text-[var(--destructive)]";
+      return "border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] text-[var(--destructive)]";
     case "success":
-      return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300";
+      return "border-emerald-500/30 bg-emerald-500/10 text-emerald-700";
     default:
-      return "border-[var(--border)] bg-[var(--card)]/95 text-[var(--foreground)]";
+      return "border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] text-[var(--foreground)]";
   }
 }

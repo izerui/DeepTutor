@@ -6,12 +6,13 @@ import {
   CircleCheck,
   CircleDashed,
   CircleDot,
+  Lock,
   Repeat2,
   type LucideIcon,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { formatTime } from '../model/dates'
-import type { CalendarItem } from '../model/items'
+import { isReadOnlyItem, type CalendarItem } from '../model/items'
 
 const TASK_ICONS: Record<string, LucideIcon> = {
   todo: CircleDashed,
@@ -70,11 +71,13 @@ export const ItemChip = forwardRef<
   const { t, i18n } = useTranslation()
   const Icon = itemIcon(item)
   const done = item.kind === 'task' && item.card.status === 'done'
+  const readOnly = isReadOnlyItem(item)
   return (
     <button
       ref={ref}
       type="button"
       data-kind={item.kind}
+      data-readonly={readOnly || undefined}
       data-variant={variant}
       data-selected={selected || undefined}
       data-past={past || undefined}
@@ -95,6 +98,9 @@ export const ItemChip = forwardRef<
         })}
       {variant === 'line' && showTime && !item.allDay && (
         <span className="dt-cal-chip-time">{formatTime(item.start, i18n.language)}</span>
+      )}
+      {readOnly && (
+        <Lock role="img" aria-label={t('Read-only')} size={10} strokeWidth={2.2} className="dt-cal-chip-lock" />
       )}
       <span className="dt-cal-chip-title">{itemTitle(item, t)}</span>
     </button>

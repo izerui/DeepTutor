@@ -104,7 +104,7 @@ export function FolderDialog({
         aria-modal="true"
         aria-labelledby={headingId}
         onSubmit={submit}
-        className="w-full max-w-[380px] rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg dark:bg-[var(--popover)]"
+        className="w-full max-w-[380px] rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg"
       >
         <h2 id={headingId} className="font-serif text-[17px] font-semibold">
           {collection ? t("Edit collection") : t("New collection")}

@@ -164,7 +164,7 @@ function StatusBadge({ status }: { status: ProviderConnectionStatus }) {
   const { t } = useTranslation();
   if (status === "ready") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">
+      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700">
         <Check className="h-3 w-3" />
         {t("Ready")}
       </span>
@@ -172,14 +172,14 @@ function StatusBadge({ status }: { status: ProviderConnectionStatus }) {
   }
   if (status === "needs_key") {
     return (
-      <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10.5px] font-medium text-amber-700 dark:bg-amber-950/30 dark:text-amber-300">
+      <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10.5px] font-medium text-amber-700">
         {t("Needs key")}
       </span>
     );
   }
   if (status === "needs_setup") {
     return (
-      <span className="inline-flex items-center rounded-full bg-sky-100 px-2 py-0.5 text-[10.5px] font-medium text-sky-700 dark:bg-sky-950/30 dark:text-sky-300">
+      <span className="inline-flex items-center rounded-full bg-sky-100 px-2 py-0.5 text-[10.5px] font-medium text-sky-700">
         {t("Needs setup")}
       </span>
     );
@@ -216,7 +216,7 @@ function CopyableCommand({ command }: { command: string }) {
   const { t } = useTranslation();
   const [outcome, setOutcome] = useState<"idle" | "copied" | "failed">("idle");
   return (
-    <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-2">
+    <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2">
       <code className="truncate font-mono text-[12px] text-[var(--foreground)]">
         {command}
       </code>
@@ -280,7 +280,7 @@ function NumberField({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
       />
       {hint && (
         <span className="text-[11px] text-[var(--muted-foreground)]">
@@ -314,7 +314,7 @@ function TextField({
         value={value}
         maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25"
+        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
       />
       {hint && (
         <span className="text-[11px] text-[var(--muted-foreground)]">
@@ -368,7 +368,7 @@ function ModeSelector({
             onClick={() => void pick(mode)}
             className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition-colors ${
               active
-                ? "border-[var(--primary)] bg-[var(--primary)]/5"
+                ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                 : "border-[var(--border)] hover:border-[var(--ring)]"
             }`}
           >
@@ -520,7 +520,7 @@ export function LlamaIndexForm({
                 onClick={() => set({ retrieval_profile: p.id })}
                 className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition-colors ${
                   active
-                    ? "border-[var(--primary)] bg-[var(--primary)]/5"
+                    ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                     : "border-[var(--border)] hover:border-[var(--ring)]"
                 }`}
               >
@@ -620,7 +620,7 @@ export function LlamaIndexForm({
                 onClick={() => set({ vector_index_type: indexType.id })}
                 className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition-colors ${
                   active
-                    ? "border-[var(--primary)] bg-[var(--primary)]/5"
+                    ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                     : "border-[var(--border)] hover:border-[var(--ring)]"
                 }`}
               >
@@ -804,7 +804,7 @@ export function ImaForm({
           disabled={saving}
           autoComplete="off"
           placeholder={t("Enter your IMA Client ID")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
       </div>
 
@@ -823,14 +823,14 @@ export function ImaForm({
               ? t("•••••••• (configured — leave blank to keep)")
               : t("Enter your IMA API key")
           }
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
         {keySet && (
           <button
             type="button"
             onClick={() => void persist({ api_key: "" })}
             disabled={saving}
-            className="mt-1.5 text-[11px] font-medium text-red-600 transition-colors hover:text-red-700 disabled:opacity-40 dark:text-red-400"
+            className="mt-1.5 text-[11px] font-medium text-red-600 transition-colors hover:text-red-700 disabled:opacity-40"
           >
             {t("Remove stored key")}
           </button>
@@ -885,7 +885,7 @@ function ResponseTypeSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25"
+        className="w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
       >
         {RESPONSE_TYPE_PRESETS.map((p) => (
           <option key={p} value={p}>
@@ -1361,7 +1361,7 @@ function LightRagServerForm({
               setProbe(null);
             }}
             placeholder={t("LightRAG server URL placeholder")}
-            className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25"
+            className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
           />
           <button
             type="button"
@@ -1396,7 +1396,7 @@ function LightRagServerForm({
               ? t("Saved key · leave blank to keep")
               : t("Only if your server requires one")
           }
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
         />
       </label>
 
@@ -1404,8 +1404,8 @@ function LightRagServerForm({
         <div
           className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-[11.5px] leading-relaxed ${
             probe.ok
-              ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/30 dark:text-emerald-300"
-              : "border-red-200 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300"
+              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
+              : "border-red-200 bg-red-50 text-red-700"
           }`}
         >
           {probe.ok ? (
@@ -1589,7 +1589,7 @@ function ModelsSection({
                       const [pid, mid] = candidateKey.split("::");
                       void select(kind, pid, mid);
                     }}
-                    className="w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+                    className="w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
                   >
                     {entry!.options.map((o) => (
                       <option
@@ -1658,10 +1658,10 @@ function ModelsSection({
                       <div
                         className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-[11.5px] leading-relaxed ${
                           visibleCompatibility.status === "compatible"
-                            ? "border-emerald-500/25 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300"
+                            ? "border-emerald-500/25 bg-emerald-500/5 text-emerald-700"
                             : visibleCompatibility.status === "incompatible"
-                              ? "border-red-500/25 bg-red-500/5 text-red-700 dark:text-red-300"
-                              : "border-amber-500/25 bg-amber-500/5 text-amber-700 dark:text-amber-300"
+                              ? "border-red-500/25 bg-red-500/5 text-red-700"
+                              : "border-amber-500/25 bg-amber-500/5 text-amber-700"
                         }`}
                       >
                         {visibleCompatibility.status === "compatible" ? (
@@ -1726,10 +1726,10 @@ function CheckRow({
   const { t } = useTranslation();
   const Icon = ok ? CheckCircle2 : optional ? CircleSlash : XCircle;
   const tone = ok
-    ? "text-emerald-600 dark:text-emerald-400"
+    ? "text-emerald-600"
     : optional
       ? "text-[var(--muted-foreground)]"
-      : "text-red-600 dark:text-red-400";
+      : "text-red-600";
   return (
     <li className="flex items-start gap-2">
       <Icon className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${tone}`} />
@@ -1822,8 +1822,8 @@ function EnvRequirements({
               <span
                 className={`inline-flex items-center gap-1 text-[11.5px] font-medium ${
                   report.ok
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-amber-600 dark:text-amber-400"
+                    ? "text-emerald-600"
+                    : "text-amber-600"
                 }`}
               >
                 {report.ok ? t("Ready to use") : t("Not ready")}
@@ -2002,7 +2002,7 @@ export default function EngineDetail({
                     key={kb.name}
                     type="button"
                     onClick={() => onOpenKb(kb.name)}
-                    className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[var(--muted)]/40 ${
+                    className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${
                       i > 0 ? "border-t border-[var(--border)]" : ""
                     }`}
                   >

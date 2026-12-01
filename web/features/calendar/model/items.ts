@@ -9,6 +9,7 @@ import type {
 } from '../transport/api'
 import {
   addDays,
+  addDaysToKey,
   dateKey,
   daysBetween,
   fromDateKey,
@@ -66,6 +67,27 @@ export interface AutomationItem extends ItemBase {
   run: AutomationRun
 }
 export type CalendarItem = EventItem | TaskItem | ReviewItem | AutomationItem
+
+/**
+ * Items the system schedules (reviews coming due, automations Dito set up).
+ * They open somewhere else but are never edited or moved in the calendar.
+ */
+export function isReadOnlyItem(item: CalendarItem): item is ReviewItem | AutomationItem {
+  return item.kind === 'review' || item.kind === 'automation'
+}
+
+/** Every local day (as a key) touched by at least one item. */
+export function busyDays(items: CalendarItem[]): Set<DateKey> {
+  const days = new Set<DateKey>()
+  for (const item of items) {
+    const [first, last] = itemDays(item)
+    for (let day = first, guard = 0; day <= last && guard < 62; guard++) {
+      days.add(day)
+      day = addDaysToKey(day, 1)
+    }
+  }
+  return days
+}
 
 /** Automations are moments; they take this much room in a time grid. */
 export const AUTOMATION_MINUTES = 30

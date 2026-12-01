@@ -24,7 +24,7 @@ export default function AgentSetupHelp() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)]/50 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-4">
         <p className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
           {t("settings.agentSetup.description")}
         </p>

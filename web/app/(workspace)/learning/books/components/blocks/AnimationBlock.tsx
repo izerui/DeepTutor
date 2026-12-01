@@ -42,7 +42,7 @@ export default function AnimationBlock({ block, bookId, pageId }: AnimationBlock
 
   if (!rawVideoUrl && artifacts.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/40 p-4 text-xs italic text-[var(--muted-foreground)]">
+      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-4 text-xs italic text-[var(--muted-foreground)]">
         {t("(Animation payload is empty)")}
       </div>
     );

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { listReviewQueue } from "@/lib/catalog-api";
 
 /** How many listings wait for review; ``null`` while unknown. */
@@ -27,14 +28,11 @@ export function AdminNav({ refresh = 0 }: { refresh?: number }) {
   const { t } = useTranslation();
   const pathname = usePathname() ?? "";
   const pending = usePendingReviews(refresh);
-  const tab = (active: boolean) =>
-    `inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] transition-colors ${
-      active ? "bg-[var(--primary)]/10 font-medium text-[var(--primary)]" : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-    }`;
+  const tab = (active: boolean) => `inline-flex items-center gap-1.5 ${segmentTabClass(active)}`;
   return (
-    <nav aria-label={t("Administration")} className="mb-6 flex flex-wrap gap-1.5">
-      <Link href="/admin/users" className={tab(pathname.startsWith("/admin/users"))}>{t("User Management")}</Link>
-      <Link href="/admin/review" className={tab(pathname.startsWith("/admin/review"))}>
+    <nav aria-label={t("Administration")} className={`mb-6 ${SEGMENT_TRACK_CLASS}`}>
+      <Link href="/admin/users" aria-current={pathname.startsWith("/admin/users") ? "page" : undefined} className={tab(pathname.startsWith("/admin/users"))}>{t("User Management")}</Link>
+      <Link href="/admin/review" aria-current={pathname.startsWith("/admin/review") ? "page" : undefined} className={tab(pathname.startsWith("/admin/review"))}>
         {t("Listing review")}
         {pending ? (
           <span className="rounded-full bg-[var(--primary)] px-1.5 text-[11px] font-semibold text-[var(--primary-foreground)]" data-testid="pending-count">
@@ -42,7 +40,7 @@ export function AdminNav({ refresh = 0 }: { refresh?: number }) {
           </span>
         ) : null}
       </Link>
-      <Link href="/admin/catalog" className={tab(pathname.startsWith("/admin/catalog"))}>{t("Classification and tags")}</Link>
+      <Link href="/admin/catalog" aria-current={pathname.startsWith("/admin/catalog") ? "page" : undefined} className={tab(pathname.startsWith("/admin/catalog"))}>{t("Classification and tags")}</Link>
     </nav>
   );
 }

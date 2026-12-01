@@ -962,12 +962,14 @@ export default SessionViewerPanel;
  * and never closeable; a tab's close button stays visible on the focused tab
  * and appears on hover for the others.
  */
+// Segmented-control look (2026-12 redesign): the strip is a rounded track and
+// the open tab a white pill.
 const TAB_PILL =
-  "inline-flex h-7 shrink-0 items-center rounded-lg text-[12.5px] font-medium transition-colors";
+  "inline-flex h-[30px] shrink-0 items-center rounded-full text-[12.5px] font-medium transition-colors";
 const TAB_ACTIVE =
-  "bg-[color-mix(in_srgb,var(--muted)_85%,transparent)] text-[var(--foreground)]";
+  "bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]";
 const TAB_IDLE =
-  "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]";
+  "text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
 const TAB_FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]";
 const HEADER_ICON = `inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] hover:text-[var(--foreground)] disabled:pointer-events-none disabled:opacity-40 ${TAB_FOCUS}`;
@@ -998,7 +1000,7 @@ function TabBar({
   const { t } = useTranslation();
   return (
     <div className="flex h-12 shrink-0 items-center gap-1 pl-2.5 pr-2">
-      <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto rounded-full bg-[var(--muted)] p-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         <button
           type="button"
           onClick={onSelectHome}

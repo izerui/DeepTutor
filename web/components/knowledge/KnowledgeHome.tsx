@@ -1,13 +1,10 @@
 "use client";
 
-import { FeaturePage, PageHeader, pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
-import { SourceBadge } from "@/components/common/SourceBadge";
+import { FeaturePage, PageHeader, PAGE_SECTION_TITLE_CLASS, pageActionClass, pageGridClass, SEGMENT_TRACK_CLASS, segmentTabClass } from '@/components/layout/FeaturePage'
 import { groupKnowledgeBases, knowledgeBaseRef } from "@/lib/knowledge-helpers";
-import { groupByProvenance, provenanceGroupTitle, type Provenance } from "@/lib/provenance";
-
-/** The server's provenance; older payloads without it fall back on ``owned``. */
-const kbProvenance = (kb: { provenance?: Provenance; owned?: boolean; created_by_name?: string }): Provenance =>
-  kb.provenance ?? { kind: kb.owned === false ? "shared" : "own", name: kb.created_by_name ?? "" };
+import { groupByProvenance, provenanceGroupTitle } from "@/lib/provenance";
+import KbSourceTags, { kbProvenance } from "./KbSourceTags";
+import { useRemainingMinutes } from "./kbEta";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -21,18 +18,24 @@ import {
   Plus,
   Search,
   Server,
-  Star,
   Globe,
   Lock,
   Plug,
+  AlertTriangle,
+  Loader2,
+  RefreshCw,
 } from "lucide-react";
 import {
   kbDocCount,
+  kbEmbeddingUnavailable,
   kbHasLiveProgress,
   kbNeedsReindex,
   kbProvider,
+  isMarginNoteKb,
   providerConnectionStatus,
   resolveKbStatus,
+  resolveKnowledgeIndexFailure,
+  resolveProgressPercent,
   type ProviderConnectionStatus,
   type KnowledgeBase,
 } from "@/lib/knowledge-helpers";
@@ -51,6 +54,8 @@ interface KnowledgeHomeProps {
   onOpenEngine?: (id: string) => void;
   onOpenSource?: (id: "obsidian" | "marginnote4" | "kiwix") => void;
   onCreate?: () => void;
+  /** Re-runs a failed index from the stored documents (the detail page's retry). */
+  onRetry?: (name: string) => Promise<void>;
   /** Offer the remote sources only administrators may connect (Kiwix). */
   canConnectRemote?: boolean;
   activeSection: KnowledgeHomeSection;
@@ -61,7 +66,7 @@ function EngineStatusBadge({ status }: { status: ProviderConnectionStatus }) {
   const { t } = useTranslation();
   if (status === "ready") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-300">
+      <span className={`${TAG} bg-[var(--success-surface)] text-[var(--success-foreground)]`}>
         <Check className="h-3 w-3" />
         {t("Ready")}
       </span>
@@ -69,40 +74,69 @@ function EngineStatusBadge({ status }: { status: ProviderConnectionStatus }) {
   }
   if (status === "needs_key") {
     return (
-      <span className="inline-flex items-center rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:bg-amber-950/30 dark:text-amber-300">
+      <span className={`${TAG} bg-[var(--warning-surface)] text-[var(--warning-foreground)]`}>
         {t("Needs key")}
       </span>
     );
   }
   if (status === "needs_setup") {
     return (
-      <span className="inline-flex items-center rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-medium text-sky-700 dark:bg-sky-950/30 dark:text-sky-300">
+      <span className={`${TAG} bg-[var(--info-surface)] text-[var(--info-foreground)]`}>
         {t("Needs setup")}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+    <span className={`${TAG} bg-[var(--secondary)] text-[var(--muted-foreground)]`}>
       {t("Not installed")}
     </span>
   );
 }
 
-function StatusDot({ kb }: { kb: KnowledgeBase }) {
+/** Index state as a tag (2026-12): indexed green, indexing amber, failed red. */
+function KbStatusTag({ kb }: { kb: KnowledgeBase }) {
+  const { t } = useTranslation();
   const status = resolveKbStatus(kb);
-  const needsReindex = kbNeedsReindex(kb);
-  const isLive = kbHasLiveProgress(kb);
-  const tone = needsReindex
-    ? "bg-amber-500"
-    : status === "error"
-      ? "bg-red-500"
-      : isLive
-        ? "bg-sky-500 animate-pulse"
-        : status === "ready"
-          ? "bg-emerald-500"
-          : "bg-[var(--muted-foreground)]";
-  return <span className={`inline-block h-2 w-2 rounded-full ${tone}`} />;
+  if (kbHasLiveProgress(kb)) {
+    const percent = resolveProgressPercent(kb.progress);
+    return (
+      <span className={`${TAG} bg-[var(--warning-surface)] text-[var(--warning-foreground)]`}>
+        <Loader2 className="h-3 w-3 animate-spin" />
+        {t("Indexing now")}
+        {percent > 0 ? ` ${percent}%` : ""}
+      </span>
+    );
+  }
+  if (status === "error")
+    return (
+      <span className={`${TAG} bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] text-[var(--destructive)]`}>
+        <AlertTriangle className="h-3 w-3" />
+        {t("Failed")}
+      </span>
+    );
+  if (kbNeedsReindex(kb) || kbEmbeddingUnavailable(kb))
+    return (
+      <span className={`${TAG} bg-[var(--warning-surface)] text-[var(--warning-foreground)]`}>
+        <AlertTriangle className="h-3 w-3" />
+        {kbNeedsReindex(kb) ? t("Needs reindex") : t("Check embedding model")}
+      </span>
+    );
+  if (status === "ready")
+    return (
+      <span className={`${TAG} bg-[var(--success-surface)] text-[var(--success-foreground)]`}>
+        <Check className="h-3 w-3" />
+        {t("Indexed")}
+      </span>
+    );
+  return (
+    <span className={`${TAG} bg-[var(--secondary)] text-[var(--muted-foreground)]`}>
+      {status.replaceAll("_", " ")}
+    </span>
+  );
 }
+
+const TAG = "inline-flex h-[22px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 text-[12px] font-medium";
+const CARD = "rounded-[18px] border border-[var(--border)] bg-[var(--card)] transition-colors hover:border-[var(--ring)]";
 
 export default function KnowledgeHome({
   kbs,
@@ -111,6 +145,7 @@ export default function KnowledgeHome({
   onOpenEngine,
   onOpenSource,
   onCreate,
+  onRetry,
   canConnectRemote = true,
   activeSection,
   onSectionChange,
@@ -181,21 +216,21 @@ export default function KnowledgeHome({
         type="button"
         disabled={!onOpenEngine}
         onClick={() => onOpenEngine?.(provider.id)}
-        className="group flex min-w-0 flex-col gap-2 rounded-2xl border border-[var(--border)] p-3.5 text-left transition-colors hover:border-[var(--ring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+        className={`group flex min-w-0 flex-col gap-2 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${CARD}`}
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-2">
             <KnowledgeEngineIcon engine={provider.id} size={24} />
-            <span className="truncate text-[13.5px] font-medium text-[var(--foreground)]">
+            <span className="truncate text-[15px] font-semibold text-[var(--foreground)]">
               {provider.name}
             </span>
           </div>
           <EngineStatusBadge status={status} />
         </div>
-        <p className="line-clamp-2 text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+        <p className="line-clamp-2 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
           {provider.description}
         </p>
-        <div className="mt-auto flex items-center gap-2 pt-1 text-[11px] text-[var(--muted-foreground)]">
+        <div className="mt-auto flex items-center gap-2 pt-1 text-[12px] text-[var(--muted-foreground)]">
           {provider.modes &&
             provider.modes.length > 0 &&
             provider.default_mode && (
@@ -215,22 +250,29 @@ export default function KnowledgeHome({
       key={source.id}
       type="button"
       onClick={() => onOpenSource?.(source.id)}
-      className="group flex min-w-0 flex-col gap-2 rounded-2xl border border-[var(--border)] p-3.5 text-left transition-colors hover:border-[var(--ring)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+      className={`group flex min-w-0 flex-col gap-2 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${CARD}`}
     >
       <div className="flex min-w-0 items-center gap-2.5">
         <KnowledgeEngineIcon engine={source.id} size={26} />
-        <span className="truncate text-[13.5px] font-medium text-[var(--foreground)]">
+        <span className="truncate text-[15px] font-semibold text-[var(--foreground)]">
           {source.name}
         </span>
+        {source.count > 0 ? (
+          <span className={`${TAG} ml-auto bg-[var(--success-surface)] text-[var(--success-foreground)]`}>
+            <Check className="h-3 w-3" />
+            {t("{{count}} connected", { count: source.count })}
+          </span>
+        ) : (
+          <span className={`${TAG} ml-auto bg-[var(--secondary)] text-[var(--muted-foreground)]`}>
+            {t("Not connected")}
+          </span>
+        )}
       </div>
-      <p className="line-clamp-2 text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+      <p className="line-clamp-2 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
         {source.description}
       </p>
-      <div className="mt-auto flex items-center gap-2 pt-1 text-[11px] text-[var(--muted-foreground)]">
+      <div className="mt-auto flex items-center gap-2 pt-1 text-[12px] text-[var(--muted-foreground)]">
         <span>{source.action}</span>
-        {source.count > 0 && (
-          <span>{t("{{count}} connected", { count: source.count })}</span>
-        )}
         <ChevronRight className="ml-auto h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-60" />
       </div>
     </button>
@@ -256,7 +298,7 @@ export default function KnowledgeHome({
         <div
           role="tablist"
           aria-label={t("Knowledge Center")}
-          className="mt-6 flex border-b border-[var(--border)]"
+          className={`mt-6 ${SEGMENT_TRACK_CLASS}`}
         >
           {[
             {
@@ -283,22 +325,16 @@ export default function KnowledgeHome({
                 aria-selected={active}
                 aria-controls={`${item.id}-panel`}
                 onClick={() => onSectionChange(item.id)}
-                className={`relative min-w-0 px-4 py-2.5 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)] ${
-                  active
-                    ? "text-[var(--primary)]"
-                    : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                }`}
+                className={`min-w-0 ${segmentTabClass(active)}`}
               >
                 <span className="flex items-center gap-2 text-[13px] font-medium">
                   <Icon className="h-4 w-4 shrink-0" strokeWidth={1.7} />
                   <span className="truncate">{item.label}</span>
-                  <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-normal text-[var(--muted-foreground)]">
+                  <span className="rounded-full bg-[var(--background)] px-1.5 py-0.5 text-[12px] font-normal text-[var(--muted-foreground)]">
                     {item.count}
                   </span>
                 </span>
-                {active && (
-                  <span className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-[var(--primary)]" />
-                )}
+
               </button>
             );
           })}
@@ -311,16 +347,12 @@ export default function KnowledgeHome({
             aria-labelledby="knowledge-bases-tab"
             className="mt-6 pb-2"
           >
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <h2 className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
-                <Database className="h-3.5 w-3.5" />
+            <div className="mb-4 flex items-center justify-between gap-2">
+              <h2 className="sr-only">
                 {t("Knowledge bases")}
-                <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] text-[var(--muted-foreground)]">
-                  {kbs.length}
-                </span>
               </h2>
               {kbs.length > 6 && (
-                <div className="relative w-48">
+                <div className="relative ml-auto w-64 max-w-full">
                   <Search
                     className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted-foreground)]"
                     aria-hidden
@@ -329,19 +361,19 @@ export default function KnowledgeHome({
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder={t("Search knowledge bases…")}
-                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] py-1.5 pl-8 pr-3 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[var(--foreground)]/25"
+                    className="w-full rounded-full border border-[var(--border)] bg-[var(--card)] py-2 pl-8 pr-3 text-[14px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[var(--ring)]"
                   />
                 </div>
               )}
             </div>
 
             {kbs.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[var(--border)] px-4 py-12 text-center">
+              <div className="rounded-[18px] border border-dashed border-[color-mix(in_srgb,var(--ring)_60%,transparent)] bg-[var(--card)] px-4 py-12 text-center">
                 <Database className="mx-auto mb-2 h-6 w-6 text-[var(--muted-foreground)]" />
-                <div className="text-[13px] font-medium text-[var(--foreground)]">
+                <div className="font-serif text-[18px] font-bold text-[var(--foreground)]">
                   {t("No knowledge bases yet")}
                 </div>
-                <p className="mx-auto mt-1 max-w-sm text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+                <p className="mx-auto mt-1 max-w-sm text-[14px] leading-relaxed text-[var(--muted-foreground)]">
                   {t(
                     "Create one to upload documents and retrieve grounded context in chat.",
                   )}
@@ -349,14 +381,14 @@ export default function KnowledgeHome({
                 {onCreate && <button
                   type="button"
                   onClick={onCreate}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+                  className={`mt-4 ${pageActionClass()}`}
                 >
                   <Plus size={14} />
                   {t("New knowledge base")}
                 </button>}
               </div>
             ) : filteredKbs.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-[12px] text-[var(--muted-foreground)]">
+              <div className="rounded-[18px] border border-dashed border-[var(--border)] px-4 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
                 {t("No matches")}
               </div>
             ) : (
@@ -372,68 +404,62 @@ export default function KnowledgeHome({
                     group.items,
                   ] as const),
                   [t("My connectors"), Plug, groups.connectors] as const,
-                ]).map(([title, Icon, items]) => items.length > 0 && (
+                ]).filter(([, , items]) => items.length > 0).map(([title, Icon, items], index) => (
                 <section key={title} className="space-y-3">
-                  <h3 className="flex items-center gap-2 text-sm font-medium">
-                    <Icon className="h-3.5 w-3.5" />{title}<span>{items.length}</span>
+                  <h3 className="flex items-center gap-2 text-[14px] font-semibold text-[var(--foreground)]">
+                    <Icon className="h-4 w-4 text-[var(--muted-foreground)]" />{title}<span className="text-[13px] font-normal text-[var(--muted-foreground)]">{items.length}</span>
                   </h3>
-                  <div className={pageGridClass(2)}>
-                {items.map((kb) => {
-                  const docs = kbDocCount(kb);
-                  return (
-                    <button
-                      key={knowledgeBaseRef(kb)}
-                      type="button"
-                      onClick={() => onOpenKb(knowledgeBaseRef(kb))}
-                      className="group flex min-w-0 flex-col gap-2 rounded-lg border border-[var(--border)] p-4 text-left transition-colors hover:border-[var(--ring)]"
-                    >
-                      <div className="flex items-start gap-3">
-                        <KnowledgeEngineIcon
-                          engine={knowledgeSourceIconId({
-                            provider: kbProvider(kb),
-                            type: kb.metadata?.type,
-                          })}
-                          size={32}
-                        />
-                        <div className="min-w-0 flex-1 pt-0.5">
-                          <div className="flex items-center gap-2">
-                            <StatusDot kb={kb} />
-                            <span className="truncate text-[13.5px] font-medium text-[var(--foreground)]">
-                              {kb.name}
-                            </span>
-                            {kb.is_default && (
-                              <Star
-                                className="h-3 w-3 shrink-0 text-amber-500"
-                                fill="currentColor"
-                              />
-                            )}
-                          </div>
-                          <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                            <SourceBadge provenance={kbProvenance(kb)} />
-                            {kbProvenance(kb).kind === "own" && kb.visibility === "public" && (
-                              <span className="text-[11px] text-[var(--muted-foreground)]">{t("Published")}</span>
-                            )}
-                          </div>
-                          <div className="mt-2 flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
-                            <span className="rounded-full border border-[var(--border)] px-1.5 py-0.5">
-                              {providerName(kbProvider(kb))}
-                            </span>
-                            {kb.visibility === "public" && <span className="inline-flex items-center gap-1"><Globe className="h-3 w-3" />{t("Public")}</span>}
-                            {docs !== null && (
-                              <span>
-                                {docs} {t("docs")}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
+                  <div className={pageGridClass(3)}>
+                {items.map((kb) => (
+                  <KnowledgeBaseCard
+                    key={knowledgeBaseRef(kb)}
+                    kb={kb}
+                    providerName={providerName(kbProvider(kb))}
+                    onOpen={() => onOpenKb(knowledgeBaseRef(kb))}
+                    onRetry={onRetry}
+                  />
+                ))}
+                {index === 0 && onCreate && !query.trim() && (
+                  <button
+                    type="button"
+                    onClick={onCreate}
+                    className="flex min-h-[150px] flex-col items-center justify-center gap-1.5 rounded-[18px] border border-dashed border-[color-mix(in_srgb,var(--ring)_60%,transparent)] px-4 py-6 text-center transition-colors hover:bg-[var(--card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                  >
+                    <Plus className="h-5 w-5 text-[var(--muted-foreground)]" />
+                    <span className="text-[14px] font-semibold text-[var(--foreground)]">{t("New knowledge base")}</span>
+                    <span className="text-[13px] text-[var(--muted-foreground)]">{t("Create one to upload documents and retrieve grounded context in chat.")}</span>
+                  </button>
+                )}
                   </div>
                 </section>
                 ))}
               </div>
+            )}
+
+            {/* The same external sources as the engines tab (2026-12 layout):
+                a learner looking for their libraries finds them here too. */}
+            {onOpenSource && externalSources.length > 0 && (
+              <section
+                aria-labelledby="kb-external-sources-title"
+                className="mt-10"
+              >
+                <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  <h2
+                    id="kb-external-sources-title"
+                    className={PAGE_SECTION_TITLE_CLASS}
+                  >
+                    {t("External knowledge sources")}
+                  </h2>
+                  <p className="text-[13px] text-[var(--muted-foreground)]">
+                    {t(
+                      "Connect live libraries and note apps without rebuilding an index.",
+                    )}
+                  </p>
+                </div>
+                <div className={pageGridClass(2)}>
+                  {externalSources.map(renderExternalSource)}
+                </div>
+              </section>
             )}
           </section>
         ) : (
@@ -445,12 +471,12 @@ export default function KnowledgeHome({
           >
             <section>
               <div className="mb-3 flex items-start gap-2">
-                <HardDrive className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
+                <HardDrive className="mt-1.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
                 <div>
-                  <h2 className="text-[13px] font-medium text-[var(--foreground)]">
+                  <h2 className={PAGE_SECTION_TITLE_CLASS}>
                     {t("Local engines")}
                   </h2>
-                  <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+                  <p className="mt-0.5 text-[13px] text-[var(--muted-foreground)]">
                     {t("Indexes and retrieves on this device.")}
                   </p>
                 </div>
@@ -462,12 +488,12 @@ export default function KnowledgeHome({
 
             <section>
               <div className="mb-3 flex items-start gap-2">
-                <Server className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
+                <Server className="mt-1.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
                 <div>
-                  <h2 className="text-[13px] font-medium text-[var(--foreground)]">
+                  <h2 className={PAGE_SECTION_TITLE_CLASS}>
                     {t("Server engines")}
                   </h2>
-                  <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+                  <p className="mt-0.5 text-[13px] text-[var(--muted-foreground)]">
                     {t("Connects to a retrieval server you operate.")}
                   </p>
                 </div>
@@ -479,12 +505,12 @@ export default function KnowledgeHome({
 
             <section>
               <div className="mb-3 flex items-start gap-2">
-                <Cloud className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
+                <Cloud className="mt-1.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
                 <div>
-                  <h2 className="text-[13px] font-medium text-[var(--foreground)]">
+                  <h2 className={PAGE_SECTION_TITLE_CLASS}>
                     {t("Cloud services")}
                   </h2>
-                  <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+                  <p className="mt-0.5 text-[13px] text-[var(--muted-foreground)]">
                     {t("Managed providers connected with account credentials.")}
                   </p>
                 </div>
@@ -496,12 +522,12 @@ export default function KnowledgeHome({
 
             {onOpenSource && <section>
               <div className="mb-3 flex items-start gap-2">
-                <Library className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
+                <Library className="mt-1.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
                 <div>
-                  <h2 className="text-[13px] font-medium text-[var(--foreground)]">
+                  <h2 className={PAGE_SECTION_TITLE_CLASS}>
                     {t("External knowledge sources")}
                   </h2>
-                  <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+                  <p className="mt-0.5 text-[13px] text-[var(--muted-foreground)]">
                     {t(
                       "Connect live libraries and note apps without rebuilding an index.",
                     )}
@@ -515,5 +541,140 @@ export default function KnowledgeHome({
           </div>
         )}
     </FeaturePage>
+  );
+}
+
+/** One knowledge base (2026-12): white card, serif name, tags, and a footer
+ * with the last update, live progress, or the failure and its retry. */
+function KnowledgeBaseCard({
+  kb,
+  providerName,
+  onOpen,
+  onRetry,
+}: {
+  kb: KnowledgeBase;
+  providerName: string;
+  onOpen: () => void;
+  onRetry?: (name: string) => Promise<void>;
+}) {
+  const { t, i18n } = useTranslation();
+  const [retrying, setRetrying] = useState(false);
+  const docs = kbDocCount(kb);
+  const status = resolveKbStatus(kb);
+  const live = kbHasLiveProgress(kb);
+  const percent = live ? resolveProgressPercent(kb.progress) : 0;
+  const minutesLeft = useRemainingMinutes(kb.progress, live);
+  const failure = resolveKnowledgeIndexFailure(kb);
+  // The same guard as the detail page's retry; LightRAG reviews a rebuild there.
+  const canRetry =
+    Boolean(onRetry) &&
+    status === "error" &&
+    !kb.read_only &&
+    !isMarginNoteKb(kb) &&
+    kb.metadata?.type !== "kiwix" &&
+    kbProvider(kb) !== "lightrag";
+  const updated = kb.metadata?.last_updated;
+  const updatedDate = updated && !Number.isNaN(Date.parse(updated))
+    ? new Date(updated).toLocaleDateString(i18n.language || undefined, { month: "short", day: "numeric" })
+    : null;
+  return (
+    <div className={`group flex min-w-0 flex-col overflow-hidden ${CARD}`}>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="flex min-w-0 flex-1 flex-col gap-3 p-[18px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]"
+      >
+        <div className="flex min-w-0 items-start gap-3">
+          <KnowledgeEngineIcon
+            engine={knowledgeSourceIconId({ provider: kbProvider(kb), type: kb.metadata?.type })}
+            size={40}
+          />
+          <div className="min-w-0 flex-1">
+            <div className="truncate font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">
+              {kb.name}
+            </div>
+            <div className="mt-0.5 truncate text-[13px] text-[var(--muted-foreground)]">
+              {providerName}
+              {docs !== null && ` · ${docs} ${t("docs")}`}
+            </div>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <KbStatusTag kb={kb} />
+          <KbSourceTags kb={kb} />
+        </div>
+      </button>
+      <div className="flex min-h-[50px] items-center gap-3 border-t border-[var(--border)] px-[18px] py-2.5 text-[13px] text-[var(--muted-foreground)]">
+        {live ? (
+          <>
+            <div
+              role="progressbar"
+              aria-label={t("Indexing now")}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={percent}
+              className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[var(--muted)]"
+            >
+              <div className="h-full rounded-full bg-[var(--success)] transition-[width] duration-500" style={{ width: `${Math.max(4, percent)}%` }} />
+            </div>
+            <span className="shrink-0 tabular-nums">{percent}%</span>
+            {minutesLeft !== null && (
+              <span data-testid="kb-eta" className="shrink-0">
+                {t("About {{count}} min left", { count: minutesLeft })}
+              </span>
+            )}
+          </>
+        ) : status === "error" ? (
+          <>
+            <span className="min-w-0 flex-1 truncate text-[var(--destructive)]" title={failure?.message}>
+              {failure?.message || t("Failed")}
+            </span>
+            {canRetry ? (
+              <button
+                type="button"
+                disabled={retrying}
+                onClick={async () => {
+                  setRetrying(true);
+                  try {
+                    await onRetry?.(knowledgeBaseRef(kb));
+                  } finally {
+                    setRetrying(false);
+                  }
+                }}
+                className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--secondary)] disabled:opacity-60"
+              >
+                {retrying ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <RefreshCw className="h-3.5 w-3.5" />}
+                {retrying ? t("Retrying…") : t("Retry")}
+              </button>
+            ) : (
+              <OpenLink onOpen={onOpen} />
+            )}
+          </>
+        ) : (
+          <>
+            <span className="min-w-0 flex-1 truncate">
+              {updatedDate ? t("Updated {{date}}", { date: updatedDate }) : null}
+            </span>
+            <OpenLink onOpen={onOpen} />
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function OpenLink({ onOpen }: { onOpen: () => void }) {
+  const { t } = useTranslation();
+  return (
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-hidden
+      onClick={onOpen}
+      className="inline-flex shrink-0 items-center gap-0.5 text-[13px] font-medium text-[var(--foreground)] hover:underline"
+    >
+      {t("Open")}
+      <ChevronRight className="h-3.5 w-3.5" />
+    </button>
   );
 }

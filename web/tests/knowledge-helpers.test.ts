@@ -55,7 +55,7 @@ test("knowledge groups and learner policy retain public reads without write sect
   assert.deepEqual(groups.publicKbs.map((kb) => kb.name), ["public"]);
   assert.deepEqual(groups.privateKbs.map((kb) => kb.name), ["private", "legacy"]);
   assert.deepEqual(groups.connectors.map((kb) => kb.name), ["connector"]);
-  assert.deepEqual(kbDetailSections({ name: "owned", owned: true, read_only: true }), ["files", "versions", "settings"]);
+  assert.deepEqual(kbDetailSections({ name: "owned", owned: true, read_only: true }), ["files", "versions", "history", "logs", "settings"]);
 });
 
 test("knowledge upload extension matching supports compound Docling suffixes", () => {
@@ -295,11 +295,13 @@ test("an ordinary knowledge base has no devices section", () => {
   // Spec 2026-10-29 P1c: linked server folders are retired.
   assert.deepEqual(kbDetailSections(indexed), [
     "files",
+    "versions",
+    "history",
+    "logs",
+    "settings",
     "add",
     "github",
     "web",
-    "versions",
-    "settings",
   ]);
   assert.equal(isMarginNoteKb(indexed), false);
 });
@@ -310,6 +312,6 @@ test("connected knowledge bases do not expose local source-folder controls", () 
       name: "Obsidian",
       metadata: { type: "obsidian", vault_path: "/notes" },
     }),
-    ["files", "add", "github", "web", "versions", "settings"],
+    ["files", "versions", "history", "logs", "settings", "add", "github", "web"],
   );
 });

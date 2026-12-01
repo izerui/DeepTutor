@@ -326,7 +326,7 @@ export function CodexOAuthCard() {
       : messageKey;
 
   return (
-    <section className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/30 p-4">
+    <section className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] p-4">
       <div className="flex items-start gap-3">
         <ShieldCheck className="mt-0.5 h-5 w-5 text-[var(--primary)]" />
         <div className="min-w-0 flex-1">
@@ -342,7 +342,7 @@ export function CodexOAuthCard() {
               {t("codex.oauth.localOnly")}
             </p>
           )}
-          <p className="mt-1 text-xs text-amber-600 dark:text-amber-400">
+          <p className="mt-1 text-xs text-amber-600">
             {t("codex.oauth.experimental")}
           </p>
           {displayMessageKey && (

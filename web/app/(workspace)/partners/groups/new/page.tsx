@@ -223,7 +223,7 @@ export default function NewPartnerGroupPage() {
                     onClick={() => toggle(partner.partner_id)}
                     className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
                       active
-                        ? "border-[var(--primary)] bg-[var(--primary)]/[0.05]"
+                        ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                         : "border-[var(--border)] hover:border-[var(--ring)]"
                     }`}
                   >

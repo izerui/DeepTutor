@@ -43,6 +43,7 @@ import BookPausedBanner from './components/BookPausedBanner'
 import BookGenerationActivity from './components/BookGenerationActivity'
 import BookSidebar from './components/BookSidebar'
 import PageReader from './components/PageReader'
+import { chapterQuizCount, chapterSections } from './components/chapter-outline'
 import LearningCapturePanel from './components/LearningCapturePanel'
 import SpineEditor from './components/SpineEditor'
 import type { QuizAttemptArgs } from './components/blocks/QuizBlock'
@@ -411,6 +412,9 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
 
   // ── Selectors ──────────────────────────────────────────────────────
 
+  // Scroll depth of the open chapter, reported by the reader for the
+  // progress card at the foot of the chapter list.
+  const [chapterPercent, setChapterPercent] = useState(0)
   const selectedPage: Page | null = useMemo(() => {
     if (!detail || !selectedPageId) return null
     return detail.pages.find(p => p.id === selectedPageId) || null
@@ -1171,6 +1175,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
   // Keep the previous reader, sidebar, and activity out of the new URL.
   const displayView = requestedBookId && (selectedBookId !== requestedBookId || !detail)
     ? 'opening' : view
+  const chapterQuiz = chapterQuizCount(selectedPage, detail?.progress.quiz_attempts)
 
   return (
     <div className="flex h-full w-full">
@@ -1187,6 +1192,16 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
           rebuilding={rebuildingBook}
           visitedPageIds={detail?.progress.visited_page_ids}
           bookmarkedPageIds={detail?.progress.bookmarked_page_ids}
+          sections={displayView === 'reader' ? chapterSections(selectedPage, t) : []}
+          chapterProgress={
+            displayView === 'reader' && selectedPage
+              ? {
+                  percent: chapterPercent,
+                  quizDone: chapterQuiz.done,
+                  quizTotal: chapterQuiz.total,
+                }
+              : null
+          }
         />
       )}
 
@@ -1219,7 +1234,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
           )}
           <div className="min-h-0 flex-1 overflow-hidden">
           {displayView === 'opening' && (
-            <div role="status" aria-busy="true" className="flex h-full w-full items-center justify-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+            <div role="status" aria-busy="true" className="flex h-full w-full items-center justify-center gap-2 text-[13px] text-[var(--muted-foreground)]">
               <Loader2 className="h-4 w-4 animate-spin" />
               <BookLoadingText />
             </div>
@@ -1248,8 +1263,8 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
             onClose={() => setReferencedDelete(null)} busy={deleting}
             footer={<>
               <button type="button" data-autofocus disabled={deleting} onClick={() => setReferencedDelete(null)}
-                className="rounded-lg px-3 py-1.5 text-sm">{t('Cancel')}</button>
-              <button type="button" disabled={deleting} className="rounded-lg bg-red-600 px-3 py-1.5 text-sm text-white"
+                className="rounded-full px-4 py-1.5 text-[13.5px] hover:bg-[var(--muted)]">{t('Cancel')}</button>
+              <button type="button" disabled={deleting} className="rounded-full bg-[var(--destructive)] px-4 py-1.5 text-[13.5px] font-medium text-[var(--destructive-foreground)]"
                 onClick={() => {
                   if (!referencedDelete || deleting) return
                   const { book, impact } = referencedDelete
@@ -1268,7 +1283,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
           {displayView === 'creator' && (
             <div className="h-full overflow-y-auto [scrollbar-gutter:stable]">
               <BookCreator
-                back={<button type="button" onClick={() => void handleSelectBook(null)} className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"><ArrowLeft size={14} />{t('All books')}</button>}
+                back={<button type="button" onClick={() => void handleSelectBook(null)} className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"><ArrowLeft size={14} />{t('All books')}</button>}
                 book={pendingBook}
                 onCreate={handleCreate}
                 loading={creating}
@@ -1325,7 +1340,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
               />
               )}
               {detail?.book.source === 'shared' && (
-                <div className="mx-6 mt-3 rounded-lg border border-sky-300/60 bg-sky-50 px-3 py-2 text-xs text-sky-900 dark:border-sky-500/30 dark:bg-sky-500/10 dark:text-sky-100">
+                <div className="mx-6 mt-3 rounded-xl border border-[color-mix(in_srgb,var(--info)_30%,transparent)] bg-[var(--info-surface)] px-3.5 py-2 text-[13px] text-[var(--info-foreground)]">
                   {canEditBook
                     ? t(
                         'Shared book: content edits affect everyone who can access it. Reading progress and captures remain private to you.'
@@ -1372,6 +1387,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
                       !!detail?.progress.bookmarked_page_ids.includes(selectedPage.id)
                     }
                     onToggleBookmark={() => void handleToggleBookmark()}
+                    onReadingProgress={setChapterPercent}
                     pendingDeepDiveTopic={pendingDeepDiveTopic}
                     onRecompile={
                       canEditBook && selectedPage

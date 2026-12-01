@@ -60,7 +60,7 @@ export default function SubagentRunTranscript({
       style={{ fontFamily: MONO_FONT }}
     >
       {visible.length === 0 ? (
-        <div className="text-[var(--muted-foreground)]/70">…</div>
+        <div className="text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">…</div>
       ) : (
         visible.map((event, idx) => (
           <SubagentLine
@@ -104,7 +104,7 @@ function SubagentLine({ channel, text }: { channel: string; text: string }) {
       // Heads each round: the question DeepTutor (or the user, from the sidebar)
       // put to the agent.
       return (
-        <div className="mt-1 border-t border-[var(--border)]/60 pt-2.5 first:mt-0 first:border-t-0 first:pt-0">
+        <div className="mt-1 border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] pt-2.5 first:mt-0 first:border-t-0 first:pt-0">
           <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--primary)]">
             {channel === "user_question" ? t("You ask") : t("DeepTutor asks")}
           </div>
@@ -116,7 +116,7 @@ function SubagentLine({ channel, text }: { channel: string; text: string }) {
     case "text":
     case "result":
       return (
-        <BulletLine bulletClass="text-[var(--foreground)]/70">
+        <BulletLine bulletClass="text-[color-mix(in_srgb,var(--foreground)_70%,transparent)]">
           {text}
         </BulletLine>
       );
@@ -136,13 +136,13 @@ function SubagentLine({ channel, text }: { channel: string; text: string }) {
       return <ToolResultBlock text={text} />;
     case "error":
       return (
-        <div className="whitespace-pre-wrap break-words pl-4 leading-[1.55] text-red-600 dark:text-red-400">
+        <div className="whitespace-pre-wrap break-words pl-4 leading-[1.55] text-red-600">
           {text}
         </div>
       );
     default:
       return (
-        <div className="whitespace-pre-wrap break-all pl-4 text-[12px] leading-[1.55] text-[var(--muted-foreground)]/70">
+        <div className="whitespace-pre-wrap break-all pl-4 text-[12px] leading-[1.55] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
           {text}
         </div>
       );
@@ -159,7 +159,7 @@ function ToolResultBlock({ text }: { text: string }) {
     open || !overflow ? lines : lines.slice(0, RESULT_PREVIEW_LINES);
   const hidden = lines.length - RESULT_PREVIEW_LINES;
   return (
-    <div className="ml-4 rounded-md border border-[var(--border)]/60 bg-[var(--muted)]/50 px-2.5 py-1.5">
+    <div className="ml-4 rounded-md border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-2.5 py-1.5">
       <pre
         className={`m-0 whitespace-pre-wrap break-all text-[12px] leading-[1.55] text-[var(--muted-foreground)] ${
           open ? "" : "max-h-20 overflow-hidden"
@@ -172,7 +172,7 @@ function ToolResultBlock({ text }: { text: string }) {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="mt-1 text-[11px] text-[var(--muted-foreground)]/80 transition-colors hover:text-[var(--foreground)]"
+          className="mt-1 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] transition-colors hover:text-[var(--foreground)]"
         >
           {open
             ? zh

@@ -156,7 +156,7 @@ export default function KbGitHubSourcesSection({
 
       {/* Error banner */}
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50/60 p-2.5 text-[11.5px] text-red-700 dark:border-red-900/60 dark:bg-red-950/20 dark:text-red-300">
+        <div className="rounded-md border border-red-200 bg-red-50/60 p-2.5 text-[11.5px] text-red-700">
           {error}
         </div>
       )}
@@ -260,9 +260,9 @@ function SourceCard({
 
   const statusColor =
     source.last_sync_status === "success"
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-emerald-600"
       : source.last_sync_status === "error"
-        ? "text-red-600 dark:text-red-400"
+        ? "text-red-600"
         : "text-[var(--muted-foreground)]";
 
   const lastSync = formatKnowledgeTimestamp(source.last_synced_at);
@@ -301,7 +301,7 @@ function SourceCard({
           )}
         </div>
         {source.last_sync_error && (
-          <p className="mt-1 text-[11px] text-red-600 dark:text-red-400">
+          <p className="mt-1 text-[11px] text-red-600">
             {source.last_sync_error}
           </p>
         )}

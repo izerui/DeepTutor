@@ -25,7 +25,7 @@ export default function FallbackPreview({
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center">
-      <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[var(--muted)]/60">
+      <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
         <Icon size={40} strokeWidth={1.4} className={tint} />
       </div>
       <div className="space-y-1">
@@ -44,7 +44,7 @@ export default function FallbackPreview({
         <a
           href={url}
           download={filename}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--primary)]"
         >
           <Download size={13} strokeWidth={1.7} />
           {t("Download")}

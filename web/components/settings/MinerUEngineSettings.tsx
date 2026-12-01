@@ -274,8 +274,8 @@ export function MinerUEngineSettings() {
           <span
             className={`inline-flex max-w-[40vw] items-center gap-1 text-[12px] ${
               testResult.ok
-                ? "text-emerald-600 dark:text-emerald-400"
-                : "text-red-600 dark:text-red-400"
+                ? "text-emerald-600"
+                : "text-red-600"
             }`}
           >
             {testResult.ok ? (
@@ -310,7 +310,7 @@ export function MinerUEngineSettings() {
 
   if (error && !draft) {
     return (
-      <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600 dark:text-red-300">
+      <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600">
         {error}
       </div>
     );
@@ -321,7 +321,7 @@ export function MinerUEngineSettings() {
   return (
     <>
       {error && (
-        <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600 dark:text-red-300">
+        <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600">
           {error}
         </div>
       )}
@@ -513,10 +513,10 @@ export function MinerUEngineSettings() {
               <div
                 className={`mb-2 inline-flex items-center gap-1.5 text-[12px] ${
                   download.state === "done"
-                    ? "text-emerald-600 dark:text-emerald-400"
+                    ? "text-emerald-600"
                     : download.state === "running"
                       ? "text-[var(--muted-foreground)]"
-                      : "text-red-600 dark:text-red-400"
+                      : "text-red-600"
                 }`}
               >
                 {download.state === "running" ? (
@@ -531,7 +531,7 @@ export function MinerUEngineSettings() {
                   : download.message || download.state}
               </div>
               {download.lines.length > 0 && (
-                <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[var(--border)]/60 bg-[var(--card)] px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--muted-foreground)]">
                   {download.lines.join("\n")}
                 </pre>
               )}

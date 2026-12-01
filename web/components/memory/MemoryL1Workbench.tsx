@@ -165,14 +165,14 @@ export default function MemoryL1Workbench({
                       "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[12.5px] transition " +
                       (active
                         ? "bg-[var(--muted)] text-[var(--foreground)]"
-                        : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]")
+                        : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]")
                     }
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" />
                     <span className="flex-1 truncate">{t(label)}</span>
                     {p > 0 ? (
                       <span
-                        className="rounded-full bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-600 dark:text-amber-400"
+                        className="rounded-full bg-amber-500/10 px-1.5 py-0.5 text-[10px] text-amber-600"
                       >
                         {t("{{n}} pending", { n: p })}
                       </span>
@@ -206,7 +206,7 @@ export default function MemoryL1Workbench({
       </div>
 
       {toast && (
-        <div className="self-start rounded-md border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-1 text-[11.5px] text-[var(--primary)]">
+        <div className="self-start rounded-md border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-3 py-1 text-[11.5px] text-[var(--primary)]">
           {toast}
         </div>
       )}
@@ -246,7 +246,7 @@ function LayerSwitcher({ t }: { t: (k: string) => string }) {
           <Link
             key={key}
             href={href}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
           >
             <Icon className="h-3 w-3" />
             {label}

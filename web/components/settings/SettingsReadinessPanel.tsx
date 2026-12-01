@@ -31,16 +31,16 @@ import {
 
 /** Colored text, not a filled pill: 26 green badges is a wall, not a report. */
 const STATE_TONES: Record<ReadinessState, string> = {
-  enabled_verified: "text-emerald-600 dark:text-emerald-400",
+  enabled_verified: "text-emerald-600",
   available_disabled: "text-[var(--muted-foreground)]",
   unavailable: "text-[var(--muted-foreground)] opacity-60",
-  misconfigured: "text-amber-600 dark:text-amber-400",
+  misconfigured: "text-amber-600",
   not_selected: "text-[var(--muted-foreground)] opacity-60",
 };
 
 const SEVERITY_TONES: Record<ReadinessSeverity, string> = {
-  blocker: "text-amber-700 dark:text-amber-300",
-  warning: "text-amber-600 dark:text-amber-400",
+  blocker: "text-amber-700",
+  warning: "text-amber-600",
   suggestion: "text-[var(--muted-foreground)]",
 };
 
@@ -259,7 +259,7 @@ export default function SettingsReadinessPanel({
         </button>
       </header>
 
-      <div className="border-t border-[var(--border)]/60">
+      <div className="border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)]">
         {error && (
           <p role="alert" className="py-3 text-[12.5px] text-amber-600">
             {t("readiness.error")}
@@ -282,16 +282,16 @@ export default function SettingsReadinessPanel({
               {t("readiness.attention.title")}
             </h3>
             {attention.length === 0 ? (
-              <p className="flex items-center gap-2 border-t border-[var(--border)]/50 py-2.5 text-[12.5px] text-[var(--muted-foreground)]">
+              <p className="flex items-center gap-2 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-2.5 text-[12.5px] text-[var(--muted-foreground)]">
                 <Check className="h-3.5 w-3.5 text-emerald-500" />
                 {t("readiness.attention.none")}
               </p>
             ) : (
-              <ul className="border-t border-[var(--border)]/50">
+              <ul className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)]">
                 {attention.map((item) => (
                   <li
                     key={item.key}
-                    className="flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 border-b border-[var(--border)]/50 py-2.5"
+                    className="flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-2.5"
                   >
                     <span className="min-w-0 text-[12.5px] text-[var(--foreground)]">
                       <span className={SEVERITY_TONES[item.severity]}>
@@ -364,7 +364,7 @@ function ReadinessGroup({
           </span>
         )}
       </div>
-      <ul className="border-t border-[var(--border)]/50">
+      <ul className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)]">
         {prominent.map((row) => (
           <ReadinessRow key={row.id} row={row} />
         ))}
@@ -376,7 +376,7 @@ function ReadinessGroup({
           <summary className="cursor-pointer list-none py-2 text-[11.5px] text-[var(--muted-foreground)] transition-colors marker:content-none hover:text-[var(--foreground)]">
             {t("readiness.group.folded", { n: folded.length })}
           </summary>
-          <ul className="border-t border-[var(--border)]/50 pb-1">
+          <ul className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] pb-1">
             {folded.map((row) => (
               <ReadinessRow key={row.id} row={row} />
             ))}
@@ -394,7 +394,7 @@ function ReadinessRow({ row }: { row: PanelRow }) {
   const label = t(row.label);
 
   return (
-    <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-[var(--border)]/40 py-2">
+    <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-[color-mix(in_srgb,var(--border)_40%,transparent)] py-2">
       <span className="flex min-w-0 flex-wrap items-baseline gap-x-2 gap-y-0.5">
         {row.href ? (
           <Link

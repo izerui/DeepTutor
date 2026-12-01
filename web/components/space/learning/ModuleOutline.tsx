@@ -153,7 +153,7 @@ export function ModuleOutline({
                       className={`flex w-full items-center gap-3 px-4 py-2.5 text-left transition ${
                         selected
                           ? "bg-[var(--muted)]"
-                          : "hover:bg-[var(--muted)]/60"
+                          : "hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
                       }`}
                     >
                       <StatusMark point={point} />
@@ -167,14 +167,14 @@ export function ModuleOutline({
                         {point.name}
                       </span>
                       {current && (
-                        <span className="shrink-0 rounded-full bg-[var(--primary)]/10 px-2 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
+                        <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
                           {t("Next")}
                         </span>
                       )}
                       {point.needs_reassessment ? (
                         // Shown on every width: it is the one status that asks
                         // the learner to do something.
-                        <span className="shrink-0 rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-400">
+                        <span className="shrink-0 rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-700">
                           {statusLabel(point, t)}
                         </span>
                       ) : (
@@ -263,7 +263,7 @@ function ObjectiveDrawer({
   };
 
   return (
-    <aside className="border-t border-[var(--border)] bg-[var(--secondary)]/60 py-4 pl-[52px] pr-4">
+    <aside className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_60%,transparent)] py-4 pl-[52px] pr-4">
       {!report ? (
         <div className="flex min-h-32 items-center justify-center text-[var(--muted-foreground)]">
           {error ? error : <Loader2 className="h-5 w-5 animate-spin" />}
@@ -275,12 +275,12 @@ function ObjectiveDrawer({
               <div className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
                 <span>{knowledgeTypeLabel(report.type, t)}</span>
                 {report.needs_reassessment && (
-                  <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-700 dark:text-amber-400">
+                  <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-700">
                     {t("Needs re-assessment")}
                   </span>
                 )}
                 {report.mastery_source === "learner" && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[var(--muted-foreground)]/10 px-2 py-0.5 text-[var(--muted-foreground)]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--muted-foreground)_10%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
                     <Sparkles className="h-3 w-3" />
                     {t("Confirmed by you")}
                   </span>

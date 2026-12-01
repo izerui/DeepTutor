@@ -124,7 +124,7 @@ export function RouteDraftEditor({
             }
             maxLength={500}
             rows={compact ? 2 : 3}
-            className="mt-2 w-full resize-none rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2.5 text-sm leading-5 outline-none focus:border-[var(--ring)] focus:ring-2 focus:ring-[var(--ring)]/15"
+            className="mt-2 w-full resize-none rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2.5 text-sm leading-5 outline-none focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_15%,transparent)]"
           />
         </label>
       )}
@@ -147,7 +147,7 @@ export function RouteDraftEditor({
               }`}
             >
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[var(--primary)]/10 text-[11px] font-semibold text-[var(--primary)]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[11px] font-semibold text-[var(--primary)]">
                   {moduleIndex + 1}
                 </span>
                 <input
@@ -204,7 +204,7 @@ export function RouteDraftEditor({
                       key={point.id}
                       className="flex flex-wrap items-center gap-1.5 sm:flex-nowrap sm:gap-2"
                     >
-                      <span className="h-2 w-2 shrink-0 rounded-full border-2 border-[var(--primary)]/60" />
+                      <span className="h-2 w-2 shrink-0 rounded-full border-2 border-[color-mix(in_srgb,var(--primary)_60%,transparent)]" />
                       <input
                         aria-label={t(
                           "Knowledge point {{point}} name in module {{region}}",
@@ -319,7 +319,7 @@ export function RouteDraftEditor({
                       ],
                     })
                   }
-                  className="mt-1 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-[var(--primary)] hover:bg-[var(--primary)]/[0.06]"
+                  className="mt-1 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
                 >
                   <Plus className="h-3 w-3" />
                   {t("Add knowledge point")}
@@ -333,7 +333,7 @@ export function RouteDraftEditor({
         <button
           type="button"
           onClick={addModule}
-          className="mt-3 inline-flex h-9 items-center gap-2 rounded-xl border border-dashed border-[var(--border)] px-3 text-xs text-[var(--muted-foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--foreground)]"
+          className="mt-3 inline-flex h-9 items-center gap-2 rounded-xl border border-dashed border-[var(--border)] px-3 text-xs text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] hover:text-[var(--foreground)]"
         >
           <Plus className="h-3.5 w-3.5" />
           {t("Add module")}

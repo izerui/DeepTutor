@@ -1,10 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { browserStorage } from "@/shared/storage";
 import Tooltip from "@/shared/ui/Tooltip";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
+import { useReaderFollow } from "./reader-follow";
+import { ReaderToolbarSlotContext } from "./reader-toolbar-slot";
 import {
   ArrowLeft,
   ArrowRight,
@@ -86,7 +87,6 @@ const EpubDocumentView = dynamic(
 
 /** Event the reader dispatches to prefill the composer from a selection. */
 export { READER_ASK_EVENT } from "./reading-actions-context";
-const AUTO_JUMP_KEY = "dt.reader.autoJump";
 
 function locationEntry(
   material: MaterialDetail,
@@ -148,6 +148,13 @@ export interface ReaderPaneProps {
    * the narrowest thing on screen.
    */
   ownAnnotationList?: boolean;
+  /**
+   * Workspace controls drawn into this pane's own bar, so the reading
+   * column has one toolbar instead of a workspace bar, a document bar and a
+   * display-settings row stacked over the page.
+   */
+  headerLeading?: ReactNode;
+  headerTrailing?: ReactNode;
 }
 
 /**
@@ -180,6 +187,8 @@ export function ReaderPane({
   onToggleBookmark,
   onLocatorChange,
   ownAnnotationList = true,
+  headerLeading,
+  headerTrailing,
 }: ReaderPaneProps) {
   const { t, i18n } = useTranslation();
   // Document + annotations live in the provider (workspace layout), so they
@@ -231,7 +240,11 @@ export function ReaderPane({
   // a layout bug rather than an affordance. An explicit true/false means the
   // user decided, and that wins from then on.
   const [annotationPanel, setAnnotationPanel] = useState<boolean | null>(null);
-  const [autoJump, setAutoJump] = useState(true);
+  // Shared with the companion's "follow the explanation" checkbox.
+  const [autoJump, setAutoJump] = useReaderFollow();
+  // Where the document views draw their display controls (font size, page
+  // arrows): a slot in this bar rather than a row of their own.
+  const [toolbarSlot, setToolbarSlot] = useState<HTMLSpanElement | null>(null);
   const [exporting, setExporting] = useState(false);
   const [currentLocator, setCurrentLocator] = useState(1);
   const [epubPosition, setEpubPosition] = useState<{
@@ -327,26 +340,7 @@ export function ReaderPane({
 
   // -- persisted auto-jump preference --------------------------------------
 
-  useEffect(() => {
-    try {
-      const stored = browserStorage.readRaw("local", AUTO_JUMP_KEY);
-      if (stored !== null) setAutoJump(stored === "1");
-    } catch {
-      // Private mode / storage disabled — keep the default.
-    }
-  }, []);
-
-  const toggleAutoJump = useCallback(() => {
-    setAutoJump((current) => {
-      const next = !current;
-      try {
-        browserStorage.writeRaw("local", AUTO_JUMP_KEY, next ? "1" : "0");
-      } catch {
-        // Non-fatal: the toggle still works for this session.
-      }
-      return next;
-    });
-  }, []);
+  const toggleAutoJump = useCallback(() => setAutoJump(), [setAutoJump]);
 
   // -- viewport reporting --------------------------------------------------
 
@@ -964,10 +958,12 @@ export function ReaderPane({
   const menuHosted = useWorkspaceMenuSection("material", menuItems);
 
   return (
-    <div className="relative flex h-full min-w-0 flex-col border-r border-[var(--border)] bg-[var(--background)]">
-      <header className="flex h-11 shrink-0 items-center gap-1 border-b border-[var(--border)] px-2.5">
+    <ReaderToolbarSlotContext.Provider value={toolbarSlot}>
+    <div className="relative flex h-full min-w-0 flex-col bg-[var(--background)]">
+      <header className="flex h-14 shrink-0 items-center gap-1 border-b border-[var(--border)] bg-[var(--background)] px-3 md:px-4">
+        {headerLeading}
         <FileText
-          size={14}
+          size={15}
           className="hidden shrink-0 text-[var(--muted-foreground)] md:block"
         />
         {/* The title, not the filename. A material saved from the web is
@@ -975,13 +971,34 @@ export function ReaderPane({
             "65228f9f372d6e9b.md" for every page the learner opened — the one
             place in the reader that names what they are reading, spelling it
             as a checksum. The filename is worth keeping for uploads, where it
-            is what the learner recognises, so it stays as the tooltip. */}
-        <span
-          className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-[var(--foreground)]"
-          title={material?.filename || material?.title}
-        >
-          {material?.title || material?.filename || t("Immersive reading")}
-        </span>
+            is what the learner recognises, so it stays as the tooltip.
+
+            The reader's position sits under the title, the way a page is
+            captioned: one place says what you are reading and where. */}
+        <div className="ml-1 flex min-w-0 flex-1 flex-col justify-center">
+          <span
+            className="min-w-0 flex-1 truncate text-[14px] font-semibold leading-5 text-[var(--foreground)]"
+            title={material?.filename || material?.title}
+          >
+            {material?.title || material?.filename || t("Immersive reading")}
+          </span>
+          {material && (
+            <span className="min-w-0 truncate whitespace-nowrap text-[12px] leading-4 tabular-nums text-[var(--muted-foreground)]">
+              {isEpub ? (
+                <>
+                  <span>{currentUnitTitle || material.title}</span>
+                  {epubProgress !== null && <span>{` · ${epubProgress}%`}</span>}
+                </>
+              ) : (
+                t("{{unit}} {{n}} / {{total}}", {
+                  unit: unitWord,
+                  n: currentLocator,
+                  total: material.unit_count,
+                })
+              )}
+            </span>
+          )}
+        </div>
 
         {/* Back and Forward stay in the bar because they are how a learner
             returns from a citation the assistant jumped to. Everything else
@@ -990,8 +1007,7 @@ export function ReaderPane({
             grey icons beside the title read as noise. They live under ⋯.
             Below 768px the bar converges further (#916): back, title +
             chapter, bookmark, ⋯. Forward is a secondary command there and
-            moves into the menu, and the file icon gives its width to the
-            chapter indicator. */}
+            moves into the menu. */}
         {locationHistory.entries.length > 0 && (
           <>
             <HeaderButton
@@ -1013,30 +1029,17 @@ export function ReaderPane({
           </>
         )}
 
+        {/* The open view's display controls land here (see
+            ReaderToolbarSlotContext); empty while nothing is open. */}
+        <span
+          ref={setToolbarSlot}
+          data-reader-toolbar-slot=""
+          className="flex shrink-0 items-center empty:hidden"
+        />
+        {headerTrailing}
+
         {material && (
           <>
-            {/* The one place the reader's position is stated. Monospace is for
-                code, not for a line of UI copy; tabular figures alone stop the
-                number from jittering as the learner scrolls. Below md it is the
-                "chapter" half of the converged title — title and indicator each
-                truncate inside their own share of the row, so together they
-                can never push the buttons past the edge. */}
-            <span className="min-w-0 max-w-[45%] shrink truncate whitespace-nowrap px-1 text-[11.5px] tabular-nums text-[var(--muted-foreground)] md:max-w-none md:shrink-0">
-              {isEpub ? (
-                <>
-                  <span className="max-w-[180px] truncate">
-                    {currentUnitTitle || material.title}
-                  </span>
-                  {epubProgress !== null && <span>{` · ${epubProgress}%`}</span>}
-                </>
-              ) : (
-                t("{{unit}} {{n}} / {{total}}", {
-                  unit: unitWord,
-                  n: currentLocator,
-                  total: material.unit_count,
-                })
-              )}
-            </span>
             {onToggleBookmark && (
               <HeaderButton
                 icon={bookmarkedHere ? BookmarkCheck : Bookmark}
@@ -1075,7 +1078,7 @@ export function ReaderPane({
           ref={moreToolsMenuRef}
           role="menu"
           aria-label={t("More")}
-          className="absolute top-11 right-2 z-40 w-64 rounded-xl border border-[var(--border)] bg-[var(--background)] p-1.5 shadow-xl"
+          className="absolute top-14 right-3 z-40 w-72 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,.14)]"
         >
           {locationHistory.entries.length > 0 && (
             <MenuToolButton
@@ -1140,7 +1143,7 @@ export function ReaderPane({
       {showHistory && locationHistory.entries.length > 0 && (
         <div
           ref={historyPanelRef}
-          className="absolute top-11 right-2 z-30 max-h-72 w-72 overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--background)] p-1.5 shadow-xl">
+          className="absolute top-14 right-3 z-30 max-h-72 w-72 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,.14)]">
           {[...locationHistory.entries]
             .map((entry, index) => ({ entry, index }))
             .reverse()
@@ -1154,17 +1157,17 @@ export function ReaderPane({
                     index === locationHistory.index ? "location" : undefined
                   }
                   onClick={() => selectHistoryEntry(index)}
-                  className={`flex w-full items-start gap-2 rounded-lg px-2.5 py-2 text-left transition hover:bg-[var(--muted)] ${
+                  className={`flex w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left transition hover:bg-[var(--muted)] ${
                     index === locationHistory.index
-                      ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
+                      ? "bg-[var(--accent)] text-[var(--foreground)]"
                       : "text-[var(--foreground)]"
                   }`}
                 >
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[11.5px] font-medium">
+                    <span className="block truncate text-[13px] font-medium">
                       {entry.title}
                     </span>
-                    <span className="block truncate font-mono text-[10px] text-[var(--muted-foreground)]">
+                    <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
                       {t(unitLabel(entry.source?.unit || "section"))}{" "}
                       {entry.locator}
                       {unavailable ? ` · ${t("Unavailable")}` : ""}
@@ -1179,9 +1182,9 @@ export function ReaderPane({
       {notice && (
         <div
           role="alert"
-          className="flex items-start gap-2 border-b border-[color-mix(in_srgb,var(--destructive)_25%,transparent)] bg-[var(--destructive)]/[0.06] px-3 py-2"
+          className="flex items-start gap-2 border-b border-[color-mix(in_srgb,var(--destructive)_25%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_6%,transparent)] px-3 py-2"
         >
-          <p className="flex-1 text-[11.5px] leading-relaxed text-[var(--destructive)]">
+          <p className="flex-1 text-[13px] leading-relaxed text-[var(--destructive)]">
             {notice}
           </p>
           <button
@@ -1209,19 +1212,19 @@ export function ReaderPane({
       <div className="relative flex min-h-0 flex-1">
         <div className="min-w-0 flex-1">
           {loadingMaterial ? (
-            <div className="flex h-full items-center justify-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+            <div className="flex h-full items-center justify-center gap-2 text-[13px] text-[var(--muted-foreground)]">
               <Loader2 size={14} className="animate-spin" />
               {t("Opening document…")}
             </div>
           ) : !material ? (
             <div className="flex h-full flex-col items-center justify-center gap-1 px-6 text-center">
-              <p className="text-[12.5px] text-[var(--muted-foreground)]">
+              <p className="text-[14px] text-[var(--muted-foreground)]">
                 {t("This document could not be opened.")}
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="text-[11.5px] font-medium text-[var(--primary)] underline-offset-2 hover:underline"
+                className="text-[13px] font-medium text-[var(--primary)] underline-offset-2 hover:underline"
               >
                 {t("Back to the library")}
               </button>
@@ -1283,7 +1286,7 @@ export function ReaderPane({
         </div>
 
         {material && ownAnnotationList && showAnnotations && (
-          <aside className="hidden w-[248px] shrink-0 border-l border-[var(--border)] bg-[var(--background)] lg:block">
+          <aside className="hidden w-[260px] shrink-0 border-l border-[var(--border)] bg-[var(--background)] lg:block">
             <AnnotationList
               annotations={annotations}
               unit={material.unit}
@@ -1317,6 +1320,7 @@ export function ReaderPane({
         />
       )}
     </div>
+    </ReaderToolbarSlotContext.Provider>
   );
 }
 
@@ -1352,15 +1356,15 @@ function HeaderButton({
         aria-expanded={menu ? active : undefined}
         disabled={spinning || disabled}
         onClick={onClick}
-        className={`h-7 w-7 shrink-0 items-center justify-center rounded-lg transition disabled:cursor-default ${
+        className={`h-8 w-8 shrink-0 items-center justify-center rounded-full transition disabled:cursor-default ${
           className || "inline-flex"
         } ${
           active
-            ? "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-[var(--primary)]"
+            ? "bg-[var(--muted)] text-[var(--foreground)]"
             : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-35 disabled:hover:bg-transparent"
         }`}
       >
-        <Icon size={14} className={spinning ? "animate-spin" : undefined} />
+        <Icon size={16} className={spinning ? "animate-spin" : undefined} />
       </button>
     </Tooltip>
   );
@@ -1394,9 +1398,9 @@ function MenuToolButton({
       aria-checked={active}
       disabled={spinning || disabled}
       onClick={onClick}
-      className={`${className} flex w-full items-center gap-2 rounded-lg px-2.5 text-left text-[12px] transition disabled:cursor-default ${hint ? "py-1.5" : "h-9"} ${
+      className={`${className} flex w-full items-center gap-2 rounded-xl px-2.5 text-left text-[13px] transition disabled:cursor-default ${hint ? "py-1.5" : "h-9"} ${
         active
-          ? "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-[var(--primary)]"
+          ? "bg-[var(--accent)] text-[var(--foreground)]"
           : "text-[var(--foreground)] hover:bg-[var(--muted)] disabled:opacity-35 disabled:hover:bg-transparent"
       }`}
     >
@@ -1411,7 +1415,7 @@ function MenuToolButton({
       <span className="min-w-0 flex-1">
         <span className="block truncate">{label}</span>
         {hint ? (
-          <span className="block text-[10.5px] leading-snug opacity-75">
+          <span className="block text-[12px] leading-snug text-[var(--muted-foreground)]">
             {hint}
           </span>
         ) : null}

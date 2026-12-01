@@ -90,8 +90,8 @@ export default function AgentSelector({
             open
               ? "bg-[var(--muted)] text-[var(--foreground)]"
               : selected
-                ? "text-[var(--primary)] hover:bg-[var(--primary)]/[0.07]"
-                : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+                ? "text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]"
+                : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
           }`}
         >
           {SelectedGlyph ? (
@@ -130,7 +130,7 @@ export default function AgentSelector({
                 placeholder={t("Search")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full rounded-lg bg-[var(--muted)]/50 px-2 py-2 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]"
+                className="w-full rounded-lg bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-2 py-2 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]"
               />
             </div>
           )}
@@ -152,10 +152,10 @@ export default function AgentSelector({
                       onSelect(active ? null : agent.name);
                       setOpen(false);
                     }}
-                    className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
+                    className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
                       active
-                        ? "bg-[var(--primary)]/[0.06]"
-                        : "hover:bg-[var(--muted)]/45"
+                        ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
+                        : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                     }`}
                   >
                     <RowGlyph size={15} className="shrink-0" />
@@ -189,7 +189,7 @@ export default function AgentSelector({
                       Math.max(BUDGET_MIN, (budget ?? BUDGET_MIN) - 1),
                     )
                   }
-                  className="flex h-5 w-5 items-center justify-center rounded-md text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)] disabled:opacity-40"
+                  className="flex h-5 w-5 items-center justify-center rounded-md text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)] disabled:opacity-40"
                 >
                   <Minus size={12} />
                 </button>
@@ -205,7 +205,7 @@ export default function AgentSelector({
                       Math.min(BUDGET_MAX, (budget ?? BUDGET_MIN) + 1),
                     )
                   }
-                  className="flex h-5 w-5 items-center justify-center rounded-md text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)] disabled:opacity-40"
+                  className="flex h-5 w-5 items-center justify-center rounded-md text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)] disabled:opacity-40"
                 >
                   <Plus size={12} />
                 </button>

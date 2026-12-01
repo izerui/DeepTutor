@@ -100,7 +100,7 @@ export function AuthorPathBanner({
       {notice && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--muted)]/50 px-3 py-2.5 text-sm"
+          className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-3 py-2.5 text-sm"
         >
           <Megaphone aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]" />
           <div className="min-w-0 flex-1">

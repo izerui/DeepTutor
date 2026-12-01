@@ -543,7 +543,7 @@ export function ServiceConfigEditor({
   return (
     <div data-tour={`tour-${service}`} className="space-y-6">
       {!embedded && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border)]/70 px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-4 py-3">
           <div className="min-w-0">
             <p className="text-xs text-[var(--muted-foreground)]">
               {t("Currently active")}
@@ -555,7 +555,7 @@ export function ServiceConfigEditor({
             </p>
           </div>
           {serviceChanged && (
-            <span className="text-xs text-amber-600 dark:text-amber-400">
+            <span className="text-xs text-amber-600">
               {t("Apply pending settings using the bar below.")}
             </span>
           )}
@@ -634,7 +634,7 @@ export function ServiceConfigEditor({
                 {openedProfile?.id === profile.id &&
                   (embedded || collapsedProfileId !== profile.id) && (
                     <section
-                      className="border-t border-[var(--border)]/60 p-4 sm:p-5"
+                      className="border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-4 sm:p-5"
                       aria-label={t("Provider configuration")}
                     >
                       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -1406,10 +1406,10 @@ function ContextWindowMeta({ model }: { model: CatalogModel }) {
   return (
     <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-[var(--muted-foreground)]">
       <span>{t("Source")}:</span>
-      <span className="text-[var(--foreground)]/80">{source}</span>
+      <span className="text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">{source}</span>
       {updatedAt && (
         <>
-          <span className="text-[var(--muted-foreground)]/40">·</span>
+          <span className="text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]">·</span>
           <span title={model.context_window_detected_at}>{updatedAt}</span>
         </>
       )}
@@ -1653,9 +1653,9 @@ function ProfileFields({
           <p
             className={`mt-1.5 text-[11px] ${
               isSupportedSearchProvider
-                ? "text-emerald-600 dark:text-emerald-400"
+                ? "text-emerald-600"
                 : isDeprecatedSearchProvider
-                  ? "text-amber-600 dark:text-amber-400"
+                  ? "text-amber-600"
                   : "text-red-500"
             }`}
           >
@@ -1692,7 +1692,7 @@ function ProfileFields({
         </div>
       )}
       {linkedConnection && (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border border-[var(--border)] bg-[var(--muted)]/25 px-3 py-2.5 sm:col-span-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-3 py-2.5 sm:col-span-2">
           <span className="text-[11.5px] text-[var(--muted-foreground)]">
             {t(
               "These credentials are shared by {{name}}. Editing them updates its linked services.",
@@ -1753,7 +1753,7 @@ function ProfileFields({
         <details
           key={providerValue}
           open={showConnectionOptions}
-          className="sm:col-span-2 rounded-lg border border-[var(--border)]/60"
+          className="sm:col-span-2 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)]"
         >
           <summary className="cursor-pointer px-3.5 py-3 text-xs font-medium">
             {t("Connection options")}
@@ -1761,7 +1761,7 @@ function ProfileFields({
               {t("Address, protocol and request headers")}
             </span>
           </summary>
-          <div className="grid gap-4 border-t border-[var(--border)]/60 p-3.5 sm:grid-cols-2">
+          <div className="grid gap-4 border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-3.5 sm:grid-cols-2">
             {fields.baseUrl && (
               <div className="sm:col-span-2">
                 <div className="mb-1.5 text-[12px] text-[var(--muted-foreground)]">
@@ -1792,7 +1792,7 @@ function ProfileFields({
                   </p>
                 )}
                 {missingRequiredBaseUrl && (
-                  <p className="mt-1.5 text-[11px] text-amber-600 dark:text-amber-400">
+                  <p className="mt-1.5 text-[11px] text-amber-600">
                     {t(
                       "Required — without it, search falls back to DuckDuckGo.",
                     )}

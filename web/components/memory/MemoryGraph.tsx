@@ -265,7 +265,7 @@ export default function MemoryGraph() {
 
           {loading && (
             <div className="pointer-events-none absolute inset-0 grid place-items-center">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)]/80 px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] shadow-sm backdrop-blur">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_80%,transparent)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] shadow-sm backdrop-blur">
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
                 {t("Composing memory graph…")}
               </div>
@@ -302,7 +302,7 @@ function Header({
 }) {
   const { t } = useTranslation();
   return (
-    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--background)]/80 px-6 py-3 backdrop-blur md:px-10">
+    <div className="flex items-center justify-between border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_80%,transparent)] px-6 py-3 backdrop-blur md:px-10">
       <div className="flex items-center gap-3">
         <Link
           href="/memory"
@@ -806,7 +806,7 @@ function Controls({
   const { t } = useTranslation();
   return (
     <div className="pointer-events-none absolute right-4 top-4 flex flex-col items-end gap-2">
-      <div className="pointer-events-auto inline-flex items-center overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]/95 shadow-sm backdrop-blur">
+      <div className="pointer-events-auto inline-flex items-center overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] shadow-sm backdrop-blur">
         <IconButton onClick={() => zoomBy(1.25)} title={t("Zoom in")}>
           <ZoomIn className="h-3.5 w-3.5" />
         </IconButton>
@@ -821,7 +821,7 @@ function Controls({
         </span>
       </div>
 
-      <div className="pointer-events-auto flex flex-col gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)]/95 p-1.5 shadow-sm backdrop-blur">
+      <div className="pointer-events-auto flex flex-col gap-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] p-1.5 shadow-sm backdrop-blur">
         {(["L3", "L2", "L1"] as const).map((layer) => (
           <button
             key={layer}
@@ -844,7 +844,7 @@ function Controls({
             {layerOn[layer] ? (
               <Eye className="ml-1 h-3 w-3 text-[var(--muted-foreground)]" />
             ) : (
-              <EyeOff className="ml-1 h-3 w-3 text-[var(--muted-foreground)]/60" />
+              <EyeOff className="ml-1 h-3 w-3 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]" />
             )}
           </button>
         ))}
@@ -891,7 +891,7 @@ function Legend({ graph }: { graph: MemoryGraph }) {
   }, [graph.nodes]);
 
   return (
-    <div className="pointer-events-none absolute bottom-4 left-4 max-w-md rounded-lg border border-[var(--border)] bg-[var(--card)]/92 p-3 text-[11.5px] shadow-sm backdrop-blur">
+    <div className="pointer-events-none absolute bottom-4 left-4 max-w-md rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_92%,transparent)] p-3 text-[11.5px] shadow-sm backdrop-blur">
       <div className="mb-2 flex items-center gap-3 text-[var(--muted-foreground)]">
         {(["L3", "L2", "L1"] as const).map((layer) => (
           <span key={layer} className="inline-flex items-center gap-1.5">
@@ -948,7 +948,7 @@ function HoverCard({ hover, view }: { hover: HoverState; view: ViewState }) {
         {node.section && (
           <>
             <span className="text-[var(--border)]">·</span>
-            <span className="text-[var(--foreground)]/80">{node.section}</span>
+            <span className="text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">{node.section}</span>
           </>
         )}
       </div>

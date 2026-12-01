@@ -51,7 +51,7 @@ export default function FigureBlock({ block }: FigureBlockProps) {
 
   if (!content.trim()) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/40 p-4 text-xs italic text-[var(--muted-foreground)]">
+      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-4 text-[13px] italic text-[var(--muted-foreground)]">
         {t("(Figure payload is empty)")}
       </div>
     );
@@ -99,7 +99,7 @@ export default function FigureBlock({ block }: FigureBlockProps) {
     <figure className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm">
       <VisualizationViewer result={result} />
       {description && (
-        <figcaption className="mt-3 text-xs leading-snug text-[var(--muted-foreground)]">
+        <figcaption className="mt-3 font-sans text-[12.5px] leading-snug text-[var(--muted-foreground)]">
           <MarkdownRenderer content={description} variant="default" />
         </figcaption>
       )}

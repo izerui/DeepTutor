@@ -236,7 +236,7 @@ function GateBar({ report }: { report: ObjectiveReport }) {
         />
         {report.gate === "quantitative" && (
           <div
-            className="absolute inset-y-0 w-px bg-[var(--foreground)]/40"
+            className="absolute inset-y-0 w-px bg-[color-mix(in_srgb,var(--foreground)_40%,transparent)]"
             style={{ left: `${thresholdPct}%` }}
           />
         )}

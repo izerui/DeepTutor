@@ -738,6 +738,75 @@ def _tool_name(tool: Any) -> str:
     return str(tool.get("name") or "") if isinstance(tool, dict) else str(tool)
 
 
+def _reachable_mcp_server(server: str, mcp: set[str] | None) -> bool:
+    """Whether the caller's MCP grant reaches any tool of *server*.
+
+    A failed server has no live tools to match against, so the grant is read
+    by the ``mcp_<server>_`` prefix every wrapped tool name carries.
+    """
+    if mcp is None:
+        return True
+    from deeptutor.services.mcp.manager import wrapped_tool_name
+
+    prefix = wrapped_tool_name(server, "")
+    return any(name.startswith(prefix) for name in mcp)
+
+
+def _mcp_server_rows() -> list[dict[str, Any]]:
+    from deeptutor.services.mcp.manager import SHARED_OWNER
+
+    _optional, mcp = _caller_tool_reach()
+    rows = []
+    for row in get_mcp_manager().status(SHARED_OWNER):
+        name = str(row.get("name") or "")
+        if not name or not _reachable_mcp_server(name, mcp):
+            continue
+        rows.append(
+            {
+                "name": name,
+                "status": str(row.get("status") or ""),
+                "error": str(row.get("error") or ""),
+                "tool_count": len(row.get("tools") or []),
+            }
+        )
+    return rows
+
+
+def get_mcp_manager():
+    from deeptutor.services.mcp import get_mcp_manager as _get
+
+    return _get()
+
+
+@router.get("/mcp-status")
+async def mcp_status():
+    """Connection state of the MCP servers a partner's tools come from.
+
+    Partners only load the deployment's MCP servers, so this lists those —
+    narrowed to the ones the caller's own tool grant reaches. A server that
+    failed to connect has no tools in ``/tool-options``; this is what lets the
+    configure page say so and offer a retry.
+    """
+    try:
+        await get_mcp_manager().ensure_started()
+    except Exception:
+        logger.debug("MCP manager unavailable for partner MCP status", exc_info=True)
+    return {"servers": _mcp_server_rows()}
+
+
+@router.post("/mcp-status/{server}/retry")
+async def retry_mcp_server(server: str):
+    """Reconnect one failed deployment MCP server now instead of after backoff."""
+    from deeptutor.services.mcp.manager import SHARED_OWNER
+
+    _optional, mcp = _caller_tool_reach()
+    known = {row.get("name") for row in get_mcp_manager().status(SHARED_OWNER)}
+    if server not in known or not _reachable_mcp_server(server, mcp):
+        raise HTTPException(status_code=404, detail="MCP server not found")
+    retried = await get_mcp_manager().retry_server(SHARED_OWNER, server)
+    return {"retried": retried, "servers": _mcp_server_rows()}
+
+
 # ── Create / read / update / lifecycle ─────────────────────────
 
 

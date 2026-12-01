@@ -1,5 +1,6 @@
 'use client'
 
+import { SEGMENT_TRACK_CLASS, segmentTabClass } from '@/components/layout/FeaturePage'
 import { scopedUrl } from "@/lib/workspace-scope";
 import { LearningShell } from '@/components/learning/LearningShell'
 
@@ -78,14 +79,14 @@ export function LibraryShell({
         <button
           type="button"
           onClick={onAction}
-          className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 text-[12px] font-semibold text-[var(--primary-foreground)] transition hover:opacity-90"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
         >
           <Plus size={14} />
           {actionLabel}
         </button>
       }
       tabs={
-        <nav className="mt-5 flex gap-1 border-b border-[var(--border)]">
+        <nav className={`mt-5 ${SEGMENT_TRACK_CLASS}`}>
           <ViewTab
             href={scopedUrl(READING_HOME)}
             label={t('Collections')}
@@ -121,15 +122,11 @@ function ViewTab({
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={`-mb-px flex items-center gap-1.5 border-b-2 px-3 pb-2.5 pt-2 text-[12.5px] transition ${
-        active
-          ? 'border-[var(--primary)] font-semibold text-[var(--foreground)]'
-          : 'border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
-      }`}
+      className={`inline-flex items-center gap-1.5 ${segmentTabClass(active)}`}
     >
       {label}
       {typeof count === 'number' && (
-        <span className="text-[10.5px] tabular-nums text-[var(--muted-foreground)]">{count}</span>
+        <span className="text-[11px] tabular-nums text-[var(--muted-foreground)]">{count}</span>
       )}
     </Link>
   )

@@ -156,7 +156,7 @@ export default function CoursesShelf() {
             <Link
               key={course.id}
               href={`/courses/${course.id}`}
-              className="group flex min-h-32 flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--foreground)]/20 hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              className="group flex min-h-32 flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               <div className="flex items-start justify-between gap-3">
                 <h3 className="flex min-w-0 items-center gap-2 font-serif text-[16px] font-semibold text-[var(--foreground)]">
@@ -169,18 +169,18 @@ export default function CoursesShelf() {
                 </h3>
                 <ArrowRight
                   size={15}
-                  className="mt-0.5 shrink-0 text-[var(--muted-foreground)]/45 transition-transform group-hover:translate-x-0.5"
+                  className="mt-0.5 shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)] transition-transform group-hover:translate-x-0.5"
                 />
               </div>
               <p className="mt-1 line-clamp-2 flex-1 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
                 {course.description || t("A focused home for this subject.")}
               </p>
               {course.resources.length === 0 ? (
-                <p className="mt-3 text-[10.5px] text-[var(--muted-foreground)]/75">
+                <p className="mt-3 text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
                   {t("Nothing attached yet")}
                 </p>
               ) : (
-                <div className="mt-3 flex items-center gap-3 text-[10.5px] text-[var(--muted-foreground)]/75">
+                <div className="mt-3 flex items-center gap-3 text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
                   <span
                     className="inline-flex items-center gap-1"
                   >
@@ -211,7 +211,7 @@ export default function CoursesShelf() {
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
-            className="group flex min-h-32 flex-col items-start justify-center gap-2 rounded-xl border border-dashed border-[var(--border)] bg-[var(--card)]/40 p-4 text-left transition-colors hover:border-[var(--foreground)]/25 hover:bg-[var(--card)]"
+            className="group flex min-h-32 flex-col items-start justify-center gap-2 rounded-xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-4 text-left transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] hover:bg-[var(--card)]"
           >
             <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
               {courses.length === 0 ? (
@@ -241,7 +241,7 @@ export default function CoursesShelf() {
           <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]">
             <Archive size={13} strokeWidth={1.7} />
             {t("Archived subjects")}
-            <span className="text-[11px] text-[var(--muted-foreground)]/70">
+            <span className="text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
               {archived.length}
             </span>
           </summary>
@@ -250,7 +250,7 @@ export default function CoursesShelf() {
               <li key={course.id}>
                 <Link
                   href={`/courses/${course.id}`}
-                  className="flex items-baseline gap-2 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-[var(--muted)]/40"
+                  className="flex items-baseline gap-2 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                 >
                   <span
                     className="h-1.5 w-1.5 shrink-0 self-center rounded-full opacity-60"
@@ -261,7 +261,7 @@ export default function CoursesShelf() {
                     {course.name}
                   </span>
                   {course.archived_at > 0 ? (
-                    <span className="shrink-0 text-[10.5px] text-[var(--muted-foreground)]/70">
+                    <span className="shrink-0 text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                       {formatRelativeTime(course.archived_at, i18n.language)}
                     </span>
                   ) : null}

@@ -58,7 +58,7 @@ export function ActivityHeader({
 }) {
   const breathing = settled ? "" : "dt-breathing-text";
   const textColor = settled
-    ? "text-[var(--muted-foreground)]/70"
+    ? "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
     : "text-[var(--muted-foreground)]";
 
   const inner = (
@@ -66,12 +66,12 @@ export function ActivityHeader({
       {showOrb ? <ActivityOrb state={orb} speed={orbSpeed} /> : null}
       <span className={breathing}>{label}</span>
       {duration ? (
-        <span className="text-[12px] font-medium tabular-nums text-[var(--muted-foreground)]/55">
+        <span className="text-[12px] font-medium tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]">
           · {duration}
         </span>
       ) : null}
       {summary ? (
-        <span className="text-[12px] font-medium text-[var(--muted-foreground)]/55">
+        <span className="text-[12px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]">
           · {summary}
         </span>
       ) : null}

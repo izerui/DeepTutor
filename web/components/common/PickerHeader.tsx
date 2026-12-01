@@ -46,7 +46,7 @@ export default function PickerHeader({
   const reuse = useResourceReuse();
   return (
     <div className="flex items-start gap-3.5 border-b border-[var(--border)] px-5 py-4">
-      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)]/10 text-[var(--primary)]">
+      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
         <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </div>
       <div className="min-w-0 flex-1">

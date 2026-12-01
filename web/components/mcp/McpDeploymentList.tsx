@@ -35,14 +35,14 @@ export default function McpDeploymentList({
           {t("Read-only")}
         </span>
       </div>
-      <ul className="overflow-hidden rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/30">
+      <ul className="overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_30%,transparent)]">
         {names.map((name, idx) => {
           const row = statusByName.get(name);
           return (
             <li
               key={name}
               className={`flex items-center gap-3 px-5 py-3 ${
-                idx > 0 ? "border-t border-[var(--border)]/50" : ""
+                idx > 0 ? "border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)]" : ""
               }`}
             >
               <Plug className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />

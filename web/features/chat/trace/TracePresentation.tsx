@@ -726,7 +726,7 @@ function TraceSection({
   if (!children) return null;
   return (
     <div className="space-y-0.5">
-      <div className="not-italic text-[10px] font-semibold tracking-[0.04em] text-[var(--muted-foreground)]/70">
+      <div className="not-italic text-[10px] font-semibold tracking-[0.04em] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
         {title}
       </div>
       {children}

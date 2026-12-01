@@ -11,7 +11,7 @@ import {
   Trash2,
   X,
 } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { useReading } from "@/context/ReadingContext";
 import {
@@ -62,6 +62,7 @@ export function SourceNavigator({
   bookmarks,
   onRemoveBookmark,
   onOpenAnnotation,
+  header,
 }: {
   material: ReadingLibraryMaterial | null;
   materials: ReadingWorkspaceTab[];
@@ -94,18 +95,24 @@ export function SourceNavigator({
    * about.
    */
   onOpenAnnotation?: (locator: number, quote?: string) => void;
+  /**
+   * The column's top row: the collection switcher and "add". Without one the
+   * column is titled "Contents".
+   */
+  header?: ReactNode;
 }) {
   const { t } = useTranslation();
   // The document's marks, listed here rather than in a column of the reader:
   // beside the navigator and the companion, a fourth column left the page
   // itself the narrowest thing on screen.
   const reading = useReading();
-  const [view, setView] = useState<"contents" | "notes">("contents");
   const [activeAnnotationId, setActiveAnnotationId] = useState<string | null>(
     null,
   );
   const notesAvailable = Boolean(onOpenAnnotation) && !mediaSourceOf(material);
-  const showNotes = notesAvailable && view === "notes";
+  // Contents and this document's marks share the column, one above the
+  // other: as tabs, the marks were one click away and so mostly unseen.
+  const showNotes = notesAvailable && Boolean(material);
   const openAnnotation = (annotation: AnnotationItem) => {
     setActiveAnnotationId(annotation.annotation_id);
     onOpenAnnotation?.(annotation.locator, annotation.quote || undefined);
@@ -209,76 +216,50 @@ export function SourceNavigator({
 
   return (
     <aside
-      className={`min-h-0 min-w-0 flex-col border-r border-[var(--border)] bg-[var(--card)] dark:border-[var(--border)] dark:bg-[var(--card)] ${
+      className={`min-h-0 min-w-0 flex-col border-r border-[var(--border)] bg-[var(--background)] ${
         open
           ? "absolute inset-y-0 left-0 z-30 flex w-[min(300px,88vw)] shadow-[18px_0_42px_rgba(0,0,0,.12)] lg:static lg:w-auto lg:shadow-none"
           : "hidden"
       }`}
     >
-      <div className="flex h-11 shrink-0 items-center gap-1 border-b border-[var(--border)] px-2 dark:border-[var(--border)]">
-        {notesAvailable ? (
-          <div role="tablist" className="flex min-w-0 flex-1 items-center gap-0.5">
-            <NavigatorTab
-              active={!showNotes}
-              icon={ListTree}
-              label={t("Contents")}
-              onClick={() => setView("contents")}
-            />
-            <NavigatorTab
-              active={showNotes}
-              icon={Highlighter}
-              label={t("Annotations")}
-              count={annotationCount}
-              onClick={() => setView("notes")}
-            />
-          </div>
-        ) : (
-          <p className="flex min-w-0 flex-1 items-center gap-2 truncate px-1 text-[12px] font-semibold">
-            <ListTree size={13} className="shrink-0 text-[var(--primary)]" />
+      <div className="flex h-14 shrink-0 items-center gap-1 px-3">
+        {header ?? (
+          <p className="flex min-w-0 flex-1 items-center gap-2 truncate px-1 text-[14px] font-semibold">
+            <ListTree size={14} className="shrink-0 text-[var(--muted-foreground)]" />
             {t("Contents")}
           </p>
         )}
         <button
           type="button"
           onClick={onClose}
-          className="flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+          className="flex size-8 shrink-0 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
           aria-label={t("Close contents")}
         >
           <X size={13} />
         </button>
       </div>
 
-      {showNotes && material ? (
-        <div className="min-h-0 flex-1">
-          <AnnotationList
-            annotations={reading.annotations}
-            unit={reading.material?.unit ?? "page"}
-            activeId={activeAnnotationId}
-            onSelect={openAnnotation}
-            onDelete={(annotation) => void reading.removeMark(annotation)}
-          />
-        </div>
-      ) : (
+      {(
         <>
-          <label className="mx-2 mt-2 flex h-8 shrink-0 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 dark:border-[var(--border)] dark:bg-[var(--card)]">
-            <Search size={12} className="text-[var(--muted-foreground)]" />
+          <label className="mx-3 flex h-9 shrink-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 focus-within:border-[var(--ring)]">
+            <Search size={14} className="text-[var(--muted-foreground)]" />
             <input
               value={search}
               onChange={(event) => onSearch(event.target.value)}
               placeholder={t("Search materials and contents")}
-              className="min-w-0 flex-1 bg-transparent text-[12px] outline-none"
+              className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-[var(--muted-foreground)]"
             />
           </label>
 
-          <div className="mt-2 min-h-0 flex-1 overflow-y-auto px-2 pb-3">
+          <div className="mt-3 min-h-0 flex-1 overflow-y-auto px-3 pb-3">
             {bookmarks.length > 0 && (
               /* The reader's own short index, in front of the document's long
                  one. Above rather than below because it is the shorter list and
                  the one they came here for — scrolling past 74 outline rows to
                  reach three saved places would defeat the point. */
               <div className="mb-2 border-b border-[var(--border)] pb-2">
-                <p className="flex items-center gap-1.5 px-2 py-1 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
-                  <BookmarkCheck size={11} className="text-[var(--primary)]" />
+                <p className="flex items-center gap-1.5 px-2 py-1 text-[12px] text-[var(--muted-foreground)]">
+                  <BookmarkCheck size={12} />
                   {t("Bookmarks")}
                   <span className="tabular-nums opacity-70">
                     {bookmarks.length}
@@ -289,7 +270,7 @@ export function SourceNavigator({
                     key={row.bookmark_id}
                     className={`group flex items-center gap-1 rounded-lg transition ${
                       activeLocator === row.locator
-                        ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
+                        ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
                         : "text-[var(--foreground)] hover:bg-[var(--muted)]"
                     }`}
                   >
@@ -298,14 +279,14 @@ export function SourceNavigator({
                       onClick={() => onNavigate(row.locator)}
                       className="flex min-w-0 flex-1 items-baseline gap-2 px-2 py-1.5 text-left"
                     >
-                      <span className="w-7 shrink-0 text-right text-[11px] tabular-nums text-[var(--muted-foreground)]">
+                      <span className="w-7 shrink-0 text-right text-[12px] tabular-nums text-[var(--muted-foreground)]">
                         {row.locator}
                       </span>
                       {/* A bookmark saved without a label is "this page", so it
                           borrows the outline's own heading for that locator
                           rather than making the reader name a place before they
                           are allowed to keep it. */}
-                      <span className="line-clamp-2 min-w-0 text-[12px] leading-[1.5]">
+                      <span className="line-clamp-2 min-w-0 text-[13px] leading-[1.5]">
                         {row.label ||
                           outline.find((entry) => entry.locator === row.locator)
                             ?.title ||
@@ -325,7 +306,7 @@ export function SourceNavigator({
               </div>
             )}
             {visibleMaterials.length === 0 ? (
-              <div className="px-2 py-4 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+              <div className="px-2 py-4 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
                 {query ? (
                   <p>{t("No matching materials or contents.")}</p>
                 ) : mediaSource && transcriptUnavailable ? (
@@ -361,24 +342,24 @@ export function SourceNavigator({
                   return (
                     <li key={candidate.material_id} className="mb-1">
                       <div
-                        className={`flex items-center gap-1 rounded-lg transition ${
+                        className={`flex items-center gap-1 rounded-xl border transition ${
                           active
-                            ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
-                            : "text-[var(--foreground)] hover:bg-[var(--muted)]"
+                            ? "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                            : "border-transparent text-[var(--foreground)] hover:bg-[var(--muted)]"
                         }`}
                       >
                         <button
                           type="button"
                           onClick={() => selectMaterial(candidate)}
                           aria-current={active ? "true" : undefined}
-                          className="flex min-w-0 flex-1 items-center gap-2 px-2 py-2 text-left"
+                          className="flex min-w-0 flex-1 items-start gap-2 px-2.5 py-2.5 text-left"
                         >
                           {busy ? (
-                            <Loader2 size={12} className="shrink-0 animate-spin" />
+                            <Loader2 size={14} className="mt-[3px] shrink-0 animate-spin text-[var(--muted-foreground)]" />
                           ) : (
-                            <MaterialIcon size={12} className="shrink-0" />
+                            <MaterialIcon size={14} className="mt-[3px] shrink-0 text-[var(--muted-foreground)]" />
                           )}
-                          <span className="line-clamp-2 min-w-0 text-[12.5px] font-medium leading-[1.35]">
+                          <span className={`line-clamp-2 min-w-0 text-[14px] leading-[1.45] ${active ? "font-semibold" : ""}`}>
                             {candidate.title || candidate.filename}
                           </span>
                         </button>
@@ -422,7 +403,7 @@ export function SourceNavigator({
                       </div>
 
                       {expanded && (
-                        <div className="ml-2 mt-0.5 border-l border-[var(--border)] pl-1">
+                        <div className="ml-3 mt-1 border-l-2 border-[var(--border)] pl-1.5">
                           {mediaSource ? (
                             rows.map((row) => (
                               <button
@@ -438,14 +419,14 @@ export function SourceNavigator({
                                 }
                                 className={`mb-0.5 flex w-full gap-2 rounded-lg px-2 py-2 text-left transition ${
                                   activeLocator === row.locator
-                                    ? "bg-[var(--muted)] text-[var(--primary)]"
+                                    ? "bg-[var(--accent)] text-[var(--foreground)]"
                                     : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
                                 }`}
                               >
-                                <span className="mt-0.5 w-10 shrink-0 text-[11px] font-medium tabular-nums text-[var(--primary)]">
+                                <span className="mt-0.5 w-10 shrink-0 text-[12px] font-medium tabular-nums text-[var(--foreground)]">
                                   {row.title || row.locator}
                                 </span>
-                                <span className="line-clamp-3 text-[12px] leading-[1.45]">
+                                <span className="line-clamp-3 text-[13px] leading-[1.45]">
                                   {row.text}
                                 </span>
                               </button>
@@ -483,9 +464,9 @@ export function SourceNavigator({
                                         10 + (Math.min(heading.level, 4) - 1) * 10
                                       }px`,
                                     }}
-                                    className={`mb-0.5 block w-full truncate rounded-lg py-1.5 pr-2 text-left text-[12px] leading-[1.4] transition ${
+                                    className={`mb-0.5 block w-full truncate rounded-lg py-1.5 pr-2 text-left text-[13px] leading-[1.4] transition ${
                                       activeHeadingId === heading.id
-                                        ? "bg-[var(--muted)] font-medium text-[var(--primary)]"
+                                        ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
                                         : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                                     }`}
                                   >
@@ -504,7 +485,9 @@ export function SourceNavigator({
             )}
           </div>
 
-          <div className="shrink-0 border-t border-[var(--border)] px-3 py-2 text-[11px] text-[var(--muted-foreground)] dark:border-[var(--border)]">
+          {/* The count only while it closes the column; above the marks it
+              would read as a heading for them. */}
+          <div className={`mx-3 shrink-0 border-t border-[var(--border)] px-1 py-2.5 text-[12px] text-[var(--muted-foreground)] ${showNotes ? "hidden" : ""}`}>
             {material && material.status === "ready"
               ? mediaSource
                 ? t("{{count}} passages available to the companion", {
@@ -517,6 +500,30 @@ export function SourceNavigator({
                     })
               : t(material?.status || "queued")}
           </div>
+
+          {showNotes && (
+            <section
+              aria-label={t("Marks in this document")}
+              className="flex h-[42%] min-h-[180px] shrink-0 flex-col border-t border-[var(--border)]"
+            >
+              <p className="flex shrink-0 items-center gap-1.5 px-4 pt-3 text-[12px] font-medium text-[var(--muted-foreground)]">
+                <Highlighter size={12} />
+                {t("Marks in this document")}
+                {annotationCount > 0 && (
+                  <span className="tabular-nums">{annotationCount}</span>
+                )}
+              </p>
+              <div className="min-h-0 flex-1">
+                <AnnotationList
+                  annotations={reading.annotations}
+                  unit={reading.material?.unit ?? "page"}
+                  activeId={activeAnnotationId}
+                  onSelect={openAnnotation}
+                  onDelete={(annotation) => void reading.removeMark(annotation)}
+                />
+              </div>
+            </section>
+          )}
         </>
       )}
     </aside>
@@ -529,45 +536,6 @@ function mediaSourceOf(material: ReadingLibraryMaterial | null) {
     material?.render_mode === "audio" ||
     material?.source_kind === "youtube" ||
     material?.source_kind === "bilibili"
-  );
-}
-
-function NavigatorTab({
-  active,
-  icon: Icon,
-  label,
-  count,
-  onClick,
-}: {
-  active: boolean;
-  icon: typeof ListTree;
-  label: string;
-  count?: number;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={active}
-      onClick={onClick}
-      className={`inline-flex h-7 min-w-0 items-center gap-1.5 rounded-md px-2 text-[12px] font-medium transition ${
-        active
-          ? "bg-[var(--muted)] text-[var(--foreground)]"
-          : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-      }`}
-    >
-      <Icon
-        size={12}
-        className={active ? "shrink-0 text-[var(--primary)]" : "shrink-0"}
-      />
-      <span className="truncate">{label}</span>
-      {count ? (
-        <span className="rounded-full bg-[var(--background)] px-1.5 text-[10.5px] tabular-nums text-[var(--muted-foreground)]">
-          {count}
-        </span>
-      ) : null}
-    </button>
   );
 }
 
@@ -619,11 +587,11 @@ export function WorkspaceOutlineBranch({
             className="flex min-w-0 flex-1 items-baseline gap-2 px-2 py-1.5 text-left"
           >
             {showLocator && (
-              <span className="w-7 shrink-0 text-right text-[11px] tabular-nums text-[var(--muted-foreground)]">
+              <span className="w-7 shrink-0 text-right text-[12px] tabular-nums text-[var(--muted-foreground)]">
                 {node.row.locator}
               </span>
             )}
-            <span className="line-clamp-3 min-w-0 text-[12px] leading-[1.5]">
+            <span className="line-clamp-3 min-w-0 text-[13px] leading-[1.5]">
               {node.row.title}
             </span>
           </button>
@@ -633,7 +601,7 @@ export function WorkspaceOutlineBranch({
             <div
               className={`group flex items-center gap-1 rounded-lg transition ${
                 active
-                  ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
+                  ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
                   : "text-[var(--foreground)] hover:bg-[var(--muted)]"
               }`}
             >

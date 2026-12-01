@@ -50,7 +50,7 @@ export default function BankSelectionBar({
         <button
           type="button"
           onClick={onSelectAll}
-          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
         >
           <CheckSquare className="h-3.5 w-3.5" />
           {t("Select all")}
@@ -73,7 +73,7 @@ export default function BankSelectionBar({
         <button
           type="button"
           onClick={() => void onUnfileFromCurrent()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2 py-1.5 text-[11.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2 py-1.5 text-[11.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
         >
           <FolderMinus className="h-3.5 w-3.5" />
           {t("Remove tag")}
@@ -85,7 +85,7 @@ export default function BankSelectionBar({
           type="button"
           onClick={onClear}
           aria-label={t("Clear selection")}
-          className="rounded-lg p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+          className="rounded-lg p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
         >
           <X className="h-3.5 w-3.5" />
         </button>

@@ -101,14 +101,14 @@ export default function ResearchOutlineEditor({
   const headerClickable = locked;
 
   return (
-    <div className="my-2 rounded-lg border border-[var(--border)]/30 bg-[var(--background)] shadow-sm">
+    <div className="my-2 rounded-lg border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[var(--background)] shadow-sm">
       <button
         type="button"
         disabled={!headerClickable}
         onClick={headerClickable ? toggleCollapsed : undefined}
-        className={`block w-full text-left ${displayCollapsed ? "" : "border-b border-[var(--border)]/20"} px-4 py-2 ${
+        className={`block w-full text-left ${displayCollapsed ? "" : "border-b border-[color-mix(in_srgb,var(--border)_20%,transparent)]"} px-4 py-2 ${
           headerClickable
-            ? "cursor-pointer transition-colors hover:bg-[var(--muted-foreground)]/[0.025]"
+            ? "cursor-pointer transition-colors hover:bg-[color-mix(in_srgb,var(--muted-foreground)_2.5%,transparent)]"
             : "cursor-default"
         }`}
       >
@@ -117,7 +117,7 @@ export default function ResearchOutlineEditor({
             {headerClickable && (
               <ChevronDown
                 size={12}
-                className={`shrink-0 text-[var(--muted-foreground)]/50 transition-transform ${
+                className={`shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] transition-transform ${
                   displayCollapsed ? "-rotate-90" : ""
                 }`}
               />
@@ -126,13 +126,13 @@ export default function ResearchOutlineEditor({
               {t("Research Outline")}
             </h3>
             {displayCollapsed && validItems.length > 0 && (
-              <span className="text-[11px] text-[var(--muted-foreground)]/45">
+              <span className="text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
                 · {validItems.length} {t("sub-topics")}
               </span>
             )}
           </div>
           {statusLabel && (
-            <span className="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]/60">
+            <span className="flex items-center gap-1.5 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
               <StatusIcon
                 size={12}
                 className={
@@ -147,7 +147,7 @@ export default function ResearchOutlineEditor({
           )}
         </div>
         {!locked && !collapsed && (
-          <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]/60">
+          <p className="mt-0.5 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
             {t(
               "Review and edit the sub-topics below, then start the research. You can also type in the chat to regenerate the outline.",
             )}
@@ -156,13 +156,13 @@ export default function ResearchOutlineEditor({
       </button>
       {!displayCollapsed && (
         <>
-          <div className="space-y-0 divide-y divide-[var(--border)]/15">
+          <div className="space-y-0 divide-y divide-[color-mix(in_srgb,var(--border)_15%,transparent)]">
             {validItems.map((item, index) => (
               <div
                 key={index}
-                className="group flex items-start gap-2 px-3 py-1.5 transition-colors hover:bg-[var(--muted-foreground)]/[0.02]"
+                className="group flex items-start gap-2 px-3 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted-foreground)_2%,transparent)]"
               >
-                <span className="mt-[3px] w-4 shrink-0 text-center text-[11px] font-medium tabular-nums leading-tight text-[var(--muted-foreground)]/30">
+                <span className="mt-[3px] w-4 shrink-0 text-center text-[11px] font-medium tabular-nums leading-tight text-[color-mix(in_srgb,var(--muted-foreground)_30%,transparent)]">
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1 space-y-0.5">
@@ -172,7 +172,7 @@ export default function ResearchOutlineEditor({
                         {item.title}
                       </div>
                       {item.overview && (
-                        <div className="text-[11px] leading-snug text-[var(--muted-foreground)]/70">
+                        <div className="text-[11px] leading-snug text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                           {item.overview}
                         </div>
                       )}
@@ -186,7 +186,7 @@ export default function ResearchOutlineEditor({
                           updateItem(index, "title", e.target.value)
                         }
                         placeholder={t("Sub-topic title...")}
-                        className="w-full bg-transparent text-[12px] font-medium leading-snug text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]/30"
+                        className="w-full bg-transparent text-[12px] font-medium leading-snug text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_30%,transparent)]"
                       />
                       <textarea
                         value={item.overview ?? ""}
@@ -195,7 +195,7 @@ export default function ResearchOutlineEditor({
                         }
                         placeholder={t("Research direction and focus...")}
                         rows={1}
-                        className="w-full resize-none bg-transparent text-[11px] leading-snug text-[var(--muted-foreground)]/70 outline-none placeholder:text-[var(--muted-foreground)]/25"
+                        className="w-full resize-none bg-transparent text-[11px] leading-snug text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_25%,transparent)]"
                         style={
                           { fieldSizing: "content" } as React.CSSProperties
                         }
@@ -207,7 +207,7 @@ export default function ResearchOutlineEditor({
                   <button
                     type="button"
                     onClick={() => removeItem(index)}
-                    className="mt-0.5 shrink-0 rounded p-0.5 text-[var(--muted-foreground)]/20 opacity-0 transition-all hover:bg-red-500/10 hover:text-red-500/60 group-hover:opacity-100"
+                    className="mt-0.5 shrink-0 rounded p-0.5 text-[color-mix(in_srgb,var(--muted-foreground)_20%,transparent)] opacity-0 transition-all hover:bg-red-500/10 hover:text-red-500/60 group-hover:opacity-100"
                   >
                     <Trash2 size={12} />
                   </button>
@@ -217,11 +217,11 @@ export default function ResearchOutlineEditor({
           </div>
 
           {!locked && (
-            <div className="flex items-center justify-between border-t border-[var(--border)]/20 px-4 py-2">
+            <div className="flex items-center justify-between border-t border-[color-mix(in_srgb,var(--border)_20%,transparent)] px-4 py-2">
               <button
                 type="button"
                 onClick={addItem}
-                className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--muted-foreground)]/50 transition-colors hover:bg-[var(--muted-foreground)]/5 hover:text-[var(--muted-foreground)]/70"
+                className="flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted-foreground)_5%,transparent)] hover:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
               >
                 <Plus size={12} />
                 {t("Add sub-topic")}

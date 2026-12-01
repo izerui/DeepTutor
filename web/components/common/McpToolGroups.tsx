@@ -60,7 +60,7 @@ export default function McpToolGroups<T extends ProviderToolLike>({
         const open = overrides[group.id] ?? state === "partial";
         return (
           <div key={group.id}>
-            <div className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-[var(--muted)]/50">
+            <div className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]">
               <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"

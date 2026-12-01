@@ -10,6 +10,7 @@ import {
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
+vi.mock("@/components/knowledge/KbDocumentsTab", () => ({ default: () => <div>File browser</div> }));
 vi.mock("@/components/knowledge/KbFilesTab", () => ({
   default: () => <div>File browser</div>,
 }));

@@ -99,7 +99,7 @@ export default function DiscussionModePicker({
               onClick={() => onChange(mode.name)}
               className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left transition-colors disabled:opacity-50 ${
                 active
-                  ? "border-[var(--primary)] bg-[var(--primary)]/[0.05]"
+                  ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                   : "border-[var(--border)] hover:border-[var(--ring)]"
               }`}
             >

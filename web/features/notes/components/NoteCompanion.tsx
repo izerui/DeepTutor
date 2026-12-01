@@ -22,13 +22,13 @@ import { useTranslation } from 'react-i18next'
 import {
   ArrowUp,
   Check,
+  Crosshair,
   FilePlus2,
   Files,
   Languages,
   Lightbulb,
   ListChecks,
   MessageSquareText,
-  MessagesSquare,
   Minimize2,
   PenLine,
   Plus,
@@ -41,6 +41,7 @@ import {
   AlignLeft,
   WandSparkles,
 } from 'lucide-react'
+import { TutorFace } from '@/components/common/TutorFace'
 import { ChatMessageList, RoughActionButton } from '@/features/chat/messages'
 import {
   useChatStateAdapter,
@@ -63,6 +64,7 @@ import { listLLMOptions, type LLMOption } from '@/lib/llm-options'
 import type { LLMSelection } from '@/features/chat/model/protocol'
 import { notify } from '@/lib/notifications'
 import { createNote, noteRequest, saveNote } from '@/lib/notes-api'
+import PendingReviews from './NotePendingReviews'
 import Tooltip from '@/shared/ui/Tooltip'
 import { useMenuPopover } from '@/shared/ui/useMenuPopover'
 import { resultLearningBlock } from '../model/results'
@@ -180,12 +182,7 @@ function EmbeddedNotice({ pageId, onClose }: NoteCompanionProps) {
   return (
     <aside className="dt-note-companion" aria-label={t('Dito')}>
       <header className="dt-note-companion-head">
-        <Sparkles
-          size={15}
-          strokeWidth={1.8}
-          className="shrink-0 text-[var(--primary)]"
-          aria-hidden
-        />
+        <TutorFace kind="guide" size={30} />
         <h2 className="flex-1">{t('Dito')}</h2>
         <button className="dt-note-icon-button" aria-label={t('Close')} onClick={onClose}>
           <X size={16} strokeWidth={1.7} />
@@ -220,8 +217,13 @@ function ThreadPanel({
   onJump,
   onSuggestions,
   onClose,
+  suggestions = [],
+  reviewBusy = false,
+  onReview,
+  onJumpToBlock,
 }: NoteCompanionProps) {
   const { t } = useTranslation()
+  const [tab, setTab] = useState<'ask' | 'threads'>('ask')
   const {
     state,
     submitUserReply,
@@ -352,12 +354,7 @@ function ThreadPanel({
   return (
     <aside className="dt-note-companion" aria-label={t('Dito')}>
       <header className="dt-note-companion-head">
-        <Sparkles
-          size={15}
-          strokeWidth={1.8}
-          className="shrink-0 text-[var(--primary)]"
-          aria-hidden
-        />
+        <TutorFace kind="guide" size={30} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate">{current?.title || t('Dito')}</h2>
           <p>
@@ -368,12 +365,6 @@ function ThreadPanel({
                 : t('New conversation')}
           </p>
         </div>
-        <ThreadSwitcher
-          threads={threads}
-          currentId={thread.sessionId}
-          blockText={blockText}
-          onSelect={onSelect}
-        />
         <Tooltip label={t('New conversation at this line')} side="bottom">
           <button
             className="dt-note-icon-button"
@@ -390,6 +381,37 @@ function ThreadPanel({
           </button>
         </Tooltip>
       </header>
+      <div className="dt-note-companion-tabs" role="tablist" aria-label={t('Dito')}>
+        <button
+          role="tab"
+          aria-selected={tab === 'ask'}
+          className={tab === 'ask' ? 'is-on' : ''}
+          onClick={() => setTab('ask')}
+        >
+          {t('Ask Dito')}
+        </button>
+        <button
+          role="tab"
+          aria-selected={tab === 'threads'}
+          className={tab === 'threads' ? 'is-on' : ''}
+          onClick={() => setTab('threads')}
+        >
+          {t('Conversations on this page')}
+          {threads.length > 0 && <span>{threads.length}</span>}
+        </button>
+      </div>
+      {tab === 'threads' ? (
+        <ThreadList
+          threads={threads}
+          currentId={thread.sessionId}
+          blockText={blockText}
+          onSelect={sessionId => {
+            setTab('ask')
+            onSelect(sessionId)
+          }}
+        />
+      ) : (
+      <>
       <button
         className="dt-note-anchor"
         data-gone={anchorText === null || undefined}
@@ -472,6 +494,15 @@ function ThreadPanel({
             </div>
           </div>
         )}
+        {onReview && suggestions.length > 0 && (
+          <PendingReviews
+            suggestions={suggestions}
+            busy={reviewBusy}
+            blockText={blockText}
+            onReview={onReview}
+            onJump={onJumpToBlock}
+          />
+        )}
         {savedPage && (
           <Link className="dt-note-companion-link" href={scopedUrl(`/co-writer/${savedPage}`)}>
             {t('Open saved subpage')} →
@@ -485,6 +516,14 @@ function ThreadPanel({
         <div ref={endRef} className="h-px" />
       </div>
       <div ref={composerBoxRef} className="dt-note-companion-composer">
+        <p className="dt-note-companion-where" role="note">
+          <Crosshair size={13} strokeWidth={1.8} aria-hidden />
+          <span className="truncate">
+            {anchorText === null
+              ? t('Position: at the end of the page')
+              : t('Position: below “{{line}}”', { line: quote || t('Empty line') })}
+          </span>
+        </p>
         <ThreadComposer
           key={thread.key}
           disabled={!bound}
@@ -512,6 +551,8 @@ function ThreadPanel({
           onStop={cancelStreamingTurn}
         />
       </div>
+      </>
+      )}
       <SessionViewerPanel
         ref={viewerPanelRef}
         open={viewerOpen}
@@ -525,8 +566,9 @@ function ThreadPanel({
   )
 }
 
-/** Every conversation on the page; picking one scrolls the page to its line. */
-function ThreadSwitcher({
+/** Every conversation on the page; picking one opens it and scrolls the
+ *  page to its line. */
+function ThreadList({
   threads,
   currentId,
   blockText,
@@ -538,12 +580,7 @@ function ThreadSwitcher({
   onSelect: (sessionId: string) => void
 }) {
   const { t, i18n } = useTranslation()
-  const [open, setOpen] = useState(false)
   const [query, setQuery] = useState('')
-  const menu = useMenuPopover<HTMLDivElement>(open, value => {
-    setOpen(value)
-    if (!value) setQuery('')
-  })
   const needle = query.trim().toLowerCase()
   const rows = [...threads]
     .sort((a, b) => b.updated_at - a.updated_at)
@@ -555,71 +592,48 @@ function ThreadSwitcher({
           .toLowerCase()
           .includes(needle)
     )
-  // Positioned against the panel header, not the button: the list must fit
-  // inside the panel whatever sits to the button's right.
   return (
-    <div ref={menu}>
-      <Tooltip label={t('Conversations on this page')} side="bottom" suppressed={open}>
-        <button
-          className="dt-note-thread-switch"
-          aria-haspopup="dialog"
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          <MessagesSquare size={15} strokeWidth={1.7} />
-          {threads.length > 0 && <span>{threads.length}</span>}
-        </button>
-      </Tooltip>
-      {open && (
-        <div
-          className="dt-popover dt-note-thread-list"
-          role="dialog"
-          aria-label={t('Conversations on this page')}
-        >
-          <label className="dt-note-thread-search">
-            <Search size={13} strokeWidth={1.8} aria-hidden />
-            <input
-              autoFocus
-              value={query}
-              placeholder={t('Search conversations on this page…')}
-              onChange={e => setQuery(e.target.value)}
-            />
-          </label>
-          <div className="dt-note-thread-list-rows">
-            {rows.map(thread => {
-              const line = blockText(thread.block_id)
-              return (
-                <button
-                  key={thread.session_id}
-                  className="dt-note-thread-row-main"
-                  aria-current={thread.session_id === currentId || undefined}
-                  onClick={() => {
-                    setOpen(false)
-                    setQuery('')
-                    onSelect(thread.session_id)
-                  }}
-                >
-                  <span className="dt-note-thread-row-head">
-                    <span className="dt-note-orb is-static" data-state={thread.state} aria-hidden />
-                    <strong>{thread.label}</strong>
-                    <time>{relativeTime(thread.updated_at, i18n.language)}</time>
-                  </span>
-                  <span className="dt-note-thread-row-line">
-                    {line === null ? t('Deleted line') : thread.quote || line || t('Empty line')}
-                  </span>
-                </button>
-              )
-            })}
-            {!rows.length && (
-              <p className="dt-note-menu-empty">
-                {t(
-                  threads.length ? 'No matching conversations' : 'No conversations on this page yet'
-                )}
-              </p>
-            )}
-          </div>
-        </div>
+    <div className="dt-note-thread-panel" role="tabpanel" aria-label={t('Conversations on this page')}>
+      {threads.length > 0 && (
+        <label className="dt-note-thread-search">
+          <Search size={13} strokeWidth={1.8} aria-hidden />
+          <input
+            value={query}
+            placeholder={t('Search conversations on this page…')}
+            onChange={e => setQuery(e.target.value)}
+          />
+        </label>
       )}
+      <div className="dt-note-thread-list-rows">
+        {rows.map(thread => {
+          const line = blockText(thread.block_id)
+          return (
+            <button
+              key={thread.session_id}
+              className="dt-note-thread-row-main"
+              aria-current={thread.session_id === currentId || undefined}
+              onClick={() => {
+                setQuery('')
+                onSelect(thread.session_id)
+              }}
+            >
+              <span className="dt-note-thread-row-head">
+                <span className="dt-note-orb is-static" data-state={thread.state} aria-hidden />
+                <strong>{thread.label}</strong>
+                <time>{relativeTime(thread.updated_at, i18n.language)}</time>
+              </span>
+              <span className="dt-note-thread-row-line">
+                {line === null ? t('Deleted line') : thread.quote || line || t('Empty line')}
+              </span>
+            </button>
+          )
+        })}
+        {!rows.length && (
+          <p className="dt-note-menu-empty">
+            {t(threads.length ? 'No matching conversations' : 'No conversations on this page yet')}
+          </p>
+        )}
+      </div>
     </div>
   )
 }

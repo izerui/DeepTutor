@@ -41,11 +41,11 @@ function SidebarMock({
   size: number;
 }) {
   return (
-    <div className="w-[268px] rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40 p-2">
+    <div className="w-[268px] rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-2">
       {TITLES.map((title, i) => (
         <div
           key={title}
-          className="group/session flex items-center gap-2.5 rounded-lg px-2 py-[7px] text-[13.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/50"
+          className="group/session flex items-center gap-2.5 rounded-lg px-2 py-[7px] text-[13.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
         >
           <SessionAvatar sessionId={title} mark={marks[i]} size={size} />
           <span className="min-w-0 truncate">{title}</span>
@@ -95,7 +95,7 @@ export default function AvatarPreview() {
         >
           {t("Step forward")}
         </button>
-        <span className="ml-2 text-[var(--muted-foreground)]/60">{t("Size")}</span>
+        <span className="ml-2 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">{t("Size")}</span>
         {[11, 12, 13, 14].map((px) => (
           <button
             key={px}
@@ -114,17 +114,17 @@ export default function AvatarPreview() {
 
       <div className="mt-7 flex flex-wrap items-start gap-10">
         <div>
-          <div className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]/50">
+          <div className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
             {t("Sidebar 1:1")}
           </div>
           <SidebarMock marks={marks} size={size} />
         </div>
 
         <div>
-          <div className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]/50">
+          <div className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
             {t("State snapshots · 4× zoom")}
           </div>
-          <div className="flex gap-7 rounded-xl border border-[var(--border)]/60 p-5">
+          <div className="flex gap-7 rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-5">
             {(
               ["running", "unread", "failed", "idle"] as SessionMark[]
             ).map((mark) => (
@@ -132,7 +132,7 @@ export default function AvatarPreview() {
                 <span style={{ zoom: 4 }}>
                   <SessionAvatar sessionId={mark} mark={mark} size={size} />
                 </span>
-                <span className="text-[11px] text-[var(--muted-foreground)]/60">
+                <span className="text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
                   {t({ running: "Running", unread: "Unread", failed: "Failed", idle: "Idle" }[mark])}
                 </span>
               </div>

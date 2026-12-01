@@ -255,7 +255,7 @@ function CourseEditor({
                 </span>
                 {/* Audit fix B §5: learners see this lesson closed until it asks for something else. */}
                 {task.target_archived && (
-                  <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-amber-700 dark:text-amber-300"
+                  <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-amber-700"
                     data-testid="lesson-target-archived">
                     {t("You archived what this lesson asks for; learners cannot open it.")}
                   </span>
@@ -279,7 +279,7 @@ function CourseEditor({
           </ol>
         )}
         {editable && (
-          <form className="flex flex-wrap items-center gap-2 rounded-lg bg-[var(--muted)]/40 p-2" data-testid="course-new-task" onSubmit={(event) => {
+          <form className="flex flex-wrap items-center gap-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2" data-testid="course-new-task" onSubmit={(event) => {
             event.preventDefault();
             const name = newTitle.trim();
             setNewTitle("");

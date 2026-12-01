@@ -379,7 +379,7 @@ export default function ComposerResources({
                   {current ? (
                     <div key={current.key}>
                       {current.onClear && (
-                        <div className="flex items-center justify-between gap-2 bg-[var(--muted)]/30 px-3 py-2 text-xs text-[var(--muted-foreground)]">
+                        <div className="flex items-center justify-between gap-2 bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2 text-xs text-[var(--muted-foreground)]">
                           <span>{current.summary || t("Default")}</span>
                           <button
                             type="button"
@@ -432,7 +432,7 @@ export default function ComposerResources({
                         return (
                           <section
                             key={group}
-                            className="border-t border-[var(--border)]/60 py-1"
+                            className="border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] py-1"
                           >
                             <h3 className="px-4 py-1 text-[11px] font-medium text-[var(--muted-foreground)]">
                               {t(group)}
@@ -449,7 +449,7 @@ export default function ComposerResources({
                                   setSelectedKey(item.key);
                                 }}
                                 aria-pressed={item.count > 0}
-                                className={`flex min-h-9 w-full items-center gap-2 px-3 py-1.5 text-left transition-colors active:scale-[0.99] ${item.count > 0 ? "bg-[var(--primary)]/[0.07] text-[var(--primary)]" : "hover:bg-[var(--muted)]/60"}`}
+                                className={`flex min-h-9 w-full items-center gap-2 px-3 py-1.5 text-left transition-colors active:scale-[0.99] ${item.count > 0 ? "bg-[color-mix(in_srgb,var(--primary)_7%,transparent)] text-[var(--primary)]" : "hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"}`}
                               >
                                 <item.icon
                                   size={15}
@@ -460,7 +460,7 @@ export default function ComposerResources({
                                   {item.label}
                                 </span>
                                 <span
-                                  className={`max-w-[120px] truncate rounded-md px-1.5 py-0.5 text-[11px] ${item.count > 0 ? "bg-[var(--primary)]/10 font-medium text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
+                                  className={`max-w-[120px] truncate rounded-md px-1.5 py-0.5 text-[11px] ${item.count > 0 ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] font-medium text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
                                 >
                                   {item.summary ||
                                     (item.count

@@ -14,6 +14,7 @@ import {
   Ear,
   Github,
   History,
+  Lock,
   NotebookPen,
   Plug,
   Terminal,
@@ -109,7 +110,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Review and reopen previous conversations.",
         },
         unit: { zh: "段对话", en: "conversations" },
-        tile: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+        tile: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
         load: async () => (await listSessions(200, 0, { force: true })).length,
       },
       {
@@ -122,7 +123,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Organize saved outputs from chat, research, Co-Writer, and more.",
         },
         unit: { zh: "个笔记本", en: "notebooks" },
-        tile: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+        tile: "bg-[var(--warning-surface)] text-[var(--warning-foreground)]",
         load: async () => (await listNotebooks()).length,
       },
       {
@@ -131,7 +132,7 @@ const GROUPS: DashboardGroup[] = [
         icon: NotebookPen,
         title: { zh: "学习日志", en: "Learning journal" },
         blurb: { zh: "查看当前目标、上次会话交接和已确认的学习记录。", en: "Inspect your mission, session handoff and confirmed records." },
-        tile: "bg-teal-500/10 text-teal-600 dark:text-teal-400",
+        tile: "bg-[var(--success-surface)] text-[var(--success-foreground)]",
       },
       {
         key: "question_bank",
@@ -143,7 +144,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Review and organize quiz questions across sessions.",
         },
         unit: { zh: "道题", en: "questions" },
-        tile: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+        tile: "bg-[var(--success-surface)] text-[var(--success-foreground)]",
         load: async () => (await listNotebookEntries({ limit: 1 })).total,
       },
       {
@@ -156,7 +157,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Manage knowledge bases and retrieval engines.",
         },
         unit: { zh: "个知识库", en: "knowledge bases" },
-        tile: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+        tile: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
         load: async () => (await listKnowledgeBases({ library: true })).length,
       },
     ],
@@ -168,13 +169,13 @@ const GROUPS: DashboardGroup[] = [
         key: "personas",
         href: "/space/personas",
         icon: UserRound,
-        title: { zh: "Personas", en: "Personas" },
+        title: { zh: "人格", en: "Personas" },
         blurb: {
           zh: "可在每轮对话中套用的行为预设。",
           en: "Behavior presets you can apply per chat turn.",
         },
         unit: { zh: "个预设", en: "personas" },
-        tile: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+        tile: "bg-[var(--warning-surface)] text-[var(--warning-foreground)]",
         load: async () => (await listPersonas()).length,
       },
       {
@@ -187,7 +188,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Capability playbooks the model reads on demand.",
         },
         unit: { zh: "个技能", en: "skills" },
-        tile: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+        tile: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
         load: async () => (await listSkills()).length,
       },
       {
@@ -201,7 +202,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Connect hosted MCP services and bring their tools into chat.",
         },
         unit: { zh: "个服务", en: "services" },
-        tile: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+        tile: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
         // The account's own servers only: the deployment's are shown on the page
         // but are not this reader's to count.
         load: async () =>
@@ -217,7 +218,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Command-line tools from the CLI-Anything catalog, callable from chat.",
         },
         unit: { zh: "个应用", en: "apps" },
-        tile: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+        tile: "bg-[var(--secondary)] text-[var(--foreground)]",
         // What this reader can actually use, not what the deployment installed:
         // an app they were not granted is visible on the page but is not theirs.
         load: async () =>
@@ -233,7 +234,7 @@ const GROUPS: DashboardGroup[] = [
           zh: "查看与整理导师记住的偏好和学习经历。",
           en: "Review what your tutor remembers about you.",
         },
-        tile: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+        tile: "bg-[var(--warning-surface)] text-[var(--warning-foreground)]",
       },
     ],
   },
@@ -249,7 +250,7 @@ const GROUPS: DashboardGroup[] = [
           zh: "双席位咨询练习房间：督导只对受训者耳语。",
           en: "Dual-seat practice room — the supervisor whispers to the trainee only.",
         },
-        tile: "bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
+        tile: "bg-[var(--secondary)] text-[var(--foreground)]",
         credit: "alanguan73",
         // Served by the out-of-tree psych-academy plugin, not by this repo.
         requiresCapability: "whisper_visitor",
@@ -289,40 +290,93 @@ export function visibleGroups(
 
 export { GROUPS as DASHBOARD_GROUPS };
 
-export default function SpaceDashboard() {
-  const { t, i18n } = useTranslation();
-  const zh = i18n.language?.toLowerCase().startsWith("zh");
-  const tr = useCallback((l: Lang) => (zh ? l.zh : t(l.en)), [zh, t]);
+/**
+ * Live counts are shown twice on `/space` (the dashboard tiles and the section
+ * rail beside them) and once on every section page (the rail). One short-lived
+ * promise per tile keeps that to a single request per endpoint.
+ */
+const COUNT_TTL_MS = 15_000;
+const countCache = new Map<DashKey, { at: number; value: Promise<number> }>();
 
+export function loadSpaceCount(item: DashboardItem): Promise<number> | null {
+  if (!item.load) return null;
+  const now = Date.now();
+  const cached = countCache.get(item.key);
+  if (cached && now - cached.at < COUNT_TTL_MS) return cached.value;
+  const value = item.load();
+  countCache.set(item.key, { at: now, value });
+  // A failed count must not stick for the whole TTL.
+  value.catch(() => {
+    if (countCache.get(item.key)?.value === value) countCache.delete(item.key);
+  });
+  return value;
+}
+
+/** Test hook: forget every cached count. */
+export function resetSpaceCountCache(): void {
+  countCache.clear();
+}
+
+/**
+ * Counts for every countable tile the reader may see. A tile whose endpoint
+ * fails is simply left out, so it renders without a number.
+ */
+export function useSpaceCounts(): Partial<Record<DashKey, number>> {
   const [counts, setCounts] = useState<Partial<Record<DashKey, number>>>({});
-
-  const capabilityAvailable = useCapabilityFilter();
   const { isAdmin, loading: authLoading } = useAuthStatus();
-  const groups = useMemo(
-    () => visibleGroups(GROUPS, capabilityAvailable, isAdmin),
-    [capabilityAvailable, isAdmin]
-  );
 
   useEffect(() => {
     if (authLoading) return;
     let cancelled = false;
     // Each tile loads independently so one slow/failed endpoint never blanks
-    // the whole dashboard.
+    // the others.
     for (const item of ALL_ITEMS) {
-      if (!item.load || (item.adminOnly && !isAdmin)) continue;
-      item
-        .load()
+      if (item.adminOnly && !isAdmin) continue;
+      const pending = loadSpaceCount(item);
+      if (!pending) continue;
+      pending
         .then(n => {
           if (!cancelled) setCounts(prev => ({ ...prev, [item.key]: n }));
         })
         .catch(() => {
-          /* leave undefined → tile just omits the count */
+          /* leave undefined → the tile just omits the count */
         });
     }
     return () => {
       cancelled = true;
     };
   }, [authLoading, isAdmin]);
+
+  return counts;
+}
+
+/** Marker on a section only administrators can see (learners get no entry). */
+export function AdminOnlyBadge({ className = "" }: { className?: string }) {
+  const { t } = useTranslation();
+  return (
+    <span
+      title={t("Only administrators see this section. Learners don't.")}
+      className={`inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--secondary)] px-2 py-0.5 text-[12px] font-medium leading-none text-[var(--muted-foreground)] ${className}`}
+    >
+      <Lock size={11} strokeWidth={2} aria-hidden />
+      {t("Admin only")}
+    </span>
+  );
+}
+
+export default function SpaceDashboard() {
+  const { t, i18n } = useTranslation();
+  const zh = i18n.language?.toLowerCase().startsWith("zh");
+  const tr = useCallback((l: Lang) => (zh ? l.zh : t(l.en)), [zh, t]);
+
+  const counts = useSpaceCounts();
+
+  const capabilityAvailable = useCapabilityFilter();
+  const { isAdmin } = useAuthStatus();
+  const groups = useMemo(
+    () => visibleGroups(GROUPS, capabilityAvailable, isAdmin),
+    [capabilityAvailable, isAdmin]
+  );
 
   return (
     <div>
@@ -376,19 +430,22 @@ function DashboardCard({
   return (
     <Link
       href={item.key === "journal" ? scopedUrl(item.href) : item.href}
-      className="group relative flex flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--foreground)]/20 hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)]"
+      className="group relative flex flex-col rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
     >
       <div className="flex items-start gap-3">
         <span
           aria-hidden
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${item.tile}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${item.tile}`}
         >
           <Icon size={18} strokeWidth={1.7} />
         </span>
         <div className="min-w-0 flex-1">
-          <h3 className="truncate text-[14.5px] font-medium leading-tight tracking-tight text-[var(--foreground)]">
-            {tr(item.title)}
-          </h3>
+          <div className="flex min-w-0 items-center gap-2">
+            <h3 className="truncate text-[15px] font-semibold leading-tight text-[var(--foreground)]">
+              {tr(item.title)}
+            </h3>
+            {item.adminOnly ? <AdminOnlyBadge /> : null}
+          </div>
           {item.unit ? (
             <div className="mt-1 flex items-baseline gap-1.5">
               {loaded ? (
@@ -396,7 +453,7 @@ function DashboardCard({
                   <span className="text-[20px] font-semibold leading-none tabular-nums text-[var(--foreground)]">
                     {formatted}
                   </span>
-                  <span className="text-[12px] text-[var(--muted-foreground)]">
+                  <span className="text-[13px] text-[var(--muted-foreground)]">
                     {tr(item.unit)}
                   </span>
                 </>
@@ -408,14 +465,14 @@ function DashboardCard({
         </div>
         <ArrowUpRight
           size={16}
-          className="shrink-0 text-[var(--muted-foreground)]/40 transition-colors group-hover:text-[var(--foreground)]"
+          className="shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] transition-colors group-hover:text-[var(--foreground)]"
         />
       </div>
-      <p className="mt-3 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="mt-3 text-[14px] leading-relaxed text-[var(--muted-foreground)]">
         {tr(item.blurb)}
       </p>
       {item.credit ? (
-        <span className="mt-2.5 inline-flex items-center gap-1 self-start text-[11px] leading-none text-[var(--muted-foreground)] opacity-60">
+        <span className="mt-2.5 inline-flex items-center gap-1 self-start text-[12px] leading-none text-[var(--muted-foreground)]">
           <Github size={11} strokeWidth={1.8} aria-hidden />
           {item.credit}
         </span>

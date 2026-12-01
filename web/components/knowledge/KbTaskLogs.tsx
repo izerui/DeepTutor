@@ -3,6 +3,7 @@
 import { useTranslation } from "react-i18next";
 import ProcessLogs from "@/components/common/ProcessLogs";
 import type { TaskState } from "@/hooks/useKnowledgeProgress";
+import { useRemainingMinutes } from "./kbEta";
 import {
   kbHasLiveProgress,
   progressMessage,
@@ -22,6 +23,7 @@ export default function KbTaskLogs({
   const executing = task?.executing ?? kbHasLiveProgress(kb);
   const message = kb.progress ? progressMessage(kb.progress, t) : undefined;
   const logs = task?.logs.length ? task.logs : message ? [message] : [];
+  const minutesLeft = useRemainingMinutes(kb.progress, executing);
   if (!task && !executing) return null;
   if (!executing && !logs.length && !task?.error) return null;
   const percent = Math.max(
@@ -48,7 +50,7 @@ export default function KbTaskLogs({
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={percent}
-            className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--border)]/70"
+            className="h-1.5 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--border)_70%,transparent)]"
           >
             <div
               className="h-full rounded-full bg-[var(--primary)] transition-all duration-300"
@@ -57,13 +59,15 @@ export default function KbTaskLogs({
           </div>
           <span className="text-[11px] text-[var(--muted-foreground)]">
             {t("Current phase")}: {percent}%
+            {minutesLeft !== null &&
+              ` · ${t("About {{count}} min left", { count: minutesLeft })}`}
           </span>
         </div>
       )}
       {task?.error && (
         <p
           role="alert"
-          className="whitespace-pre-wrap break-words text-xs text-red-600 dark:text-red-300"
+          className="whitespace-pre-wrap break-words text-xs text-red-600"
         >
           {task.error}
         </p>

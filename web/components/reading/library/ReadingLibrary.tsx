@@ -421,7 +421,7 @@ function FolderTile({
           <div className="fixed inset-0 z-10" onClick={onCloseMenu} />
           <div
             role="menu"
-            className="absolute right-1.5 top-9 z-20 w-44 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 text-[12px] shadow-md dark:bg-[var(--popover)]"
+            className="absolute right-1.5 top-9 z-20 w-44 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 text-[12px] shadow-md"
           >
             <Link
               role="menuitem"
@@ -570,7 +570,7 @@ export function DeleteCollectionDialog({
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
-      <div className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg dark:bg-[var(--popover)]">
+      <div className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg">
         <h2 className="font-serif text-[17px] font-semibold">
           {t("Delete collection")}
         </h2>

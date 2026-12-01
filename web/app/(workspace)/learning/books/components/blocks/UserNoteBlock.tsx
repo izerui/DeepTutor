@@ -67,7 +67,7 @@ export default function UserNoteBlock({
   };
 
   return (
-    <aside className="group/note flex gap-3 border-l-[3px] border-dashed border-[var(--primary)]/50 bg-[var(--primary)]/[0.04] py-2 pl-4 pr-3">
+    <aside className="group/note flex gap-3 border-l-[3px] border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] py-2 pl-4 pr-3">
       <StickyNote className="mt-[3px] h-4 w-4 shrink-0 text-[var(--primary)]" />
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex items-center justify-between gap-2">
@@ -108,7 +108,7 @@ export default function UserNoteBlock({
               }}
               rows={4}
               placeholder={t("Markdown supported. ⌘/Ctrl + Enter to save.")}
-              className="w-full resize-y rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]/60 focus:border-[var(--primary)]/50"
+              className="w-full resize-y rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
             />
             <div className="flex items-center justify-end gap-1.5">
               <button

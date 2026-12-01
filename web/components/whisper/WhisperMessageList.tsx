@@ -21,7 +21,7 @@ function bubbleClass(msg: WhisperMessage): string {
     return "mr-auto border border-violet-500/40 bg-violet-500/10 text-[var(--foreground)]";
   }
   if (msg.role === "system") {
-    return "mx-auto border border-dashed border-[var(--border)] bg-[var(--background)]/60 text-[var(--muted-foreground)]";
+    return "mx-auto border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)] text-[var(--muted-foreground)]";
   }
   return "mr-auto border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]";
 }
@@ -45,7 +45,7 @@ export default function WhisperMessageList({
 
   if (messages.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)]/50 p-4 text-xs leading-6 text-[var(--muted-foreground)]">
+      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] p-4 text-xs leading-6 text-[var(--muted-foreground)]">
         <p className="mb-2 font-medium text-[var(--foreground)]">
           {t("Dual-seat whisper — 3 steps")}
         </p>
@@ -105,7 +105,7 @@ export default function WhisperMessageList({
               {showMeta && (
                 <div className="mb-1.5 flex flex-wrap items-center gap-1.5 text-[10px] uppercase tracking-wide opacity-70">
                   {isWhisper && (
-                    <span className="inline-flex items-center gap-1 font-semibold text-amber-600 dark:text-amber-400">
+                    <span className="inline-flex items-center gap-1 font-semibold text-amber-600">
                       <Lock className="h-3 w-3" aria-hidden />
                       {t("whisper")}
                     </span>

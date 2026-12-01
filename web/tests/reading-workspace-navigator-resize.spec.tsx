@@ -164,10 +164,14 @@ beforeEach(() => {
 
 afterEach(() => vi.unstubAllGlobals());
 
-/** Open the outline and let the measured grid settle. */
+/**
+ * Open the outline and let the measured grid settle. Where it docks (from
+ * `lg`) it is already open on arrival; below that it is opened by hand.
+ */
 async function openOutline() {
   const user = userEvent.setup();
-  await user.click(screen.getByRole("button", { name: "Expand contents" }));
+  const expand = screen.queryByRole("button", { name: "Expand contents" });
+  if (expand) await user.click(expand);
   await waitFor(() =>
     expect(
       document.querySelector('[data-reading-workspace] aside'),

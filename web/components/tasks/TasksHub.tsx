@@ -1,4 +1,5 @@
 "use client";
+import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -25,8 +26,8 @@ export default function TasksHub() {
   return (
     <div className="space-y-6">
       <header>
-        <h1 className="font-serif text-[27px] text-[var(--foreground)]">{t("My courses")}</h1>
-        <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">
+        <h1 className={PAGE_TITLE_CLASS}>{t("My courses")}</h1>
+        <p className={PAGE_DESCRIPTION_CLASS}>
           {t("The courses you are learning and the courses you created.")}
         </p>
       </header>
@@ -69,11 +70,10 @@ function CourseTabs({ isAdmin }: { isAdmin: boolean }) {
     setNotMine(false);
     setTab(tabFor(params, isAdmin));
   }
-  const tabClass = (on: boolean) =>
-    `rounded-lg px-3 py-1.5 text-[13px] ${on ? "bg-[var(--muted)] font-medium text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"}`;
+  const tabClass = segmentTabClass;
   return (
     <div className="space-y-4">
-      <div role="tablist" className="flex gap-1">
+      <div role="tablist" className={SEGMENT_TRACK_CLASS}>
         <button type="button" role="tab" aria-selected={tab === "joined"} className={tabClass(tab === "joined")} onClick={() => setTab("joined")}>
           {t("Courses tab: learning")}
         </button>

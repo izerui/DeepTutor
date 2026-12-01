@@ -338,7 +338,7 @@ export function TagAdmin() {
             <ul className="flex flex-wrap gap-1.5" aria-label={t("Tags in use")}>
               {data.tags.map((row) => (
                 <li key={row.tag}>
-                  <button type="button" className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] hover:bg-[var(--muted)]/70"
+                  <button type="button" className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"
                     onClick={() => (from ? setTo(row.tag) : setFrom(row.tag))}>
                     #{row.tag} <span className="text-[var(--muted-foreground)]">{row.count}</span>
                   </button>

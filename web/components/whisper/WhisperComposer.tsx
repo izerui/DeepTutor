@@ -45,7 +45,7 @@ export default function WhisperComposer({
   }
 
   return (
-    <div className="border-t border-[var(--border)] bg-[var(--card)]/40 px-4 py-3 backdrop-blur">
+    <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3 backdrop-blur">
       <div className="mx-auto flex w-full max-w-3xl flex-col gap-2">
         <div className="flex items-end gap-2">
           <textarea

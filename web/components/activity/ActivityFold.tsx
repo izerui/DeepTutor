@@ -26,7 +26,7 @@ export function FoldCaret({ open }: { open: boolean }) {
   return (
     <ChevronRight
       aria-hidden
-      className={`size-3 shrink-0 text-[var(--muted-foreground)]/45 transition-[transform,color] group-hover/act:text-current ${FOLD_EASE} ${
+      className={`size-3 shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)] transition-[transform,color] group-hover/act:text-current ${FOLD_EASE} ${
         open ? "rotate-90" : ""
       }`}
     />

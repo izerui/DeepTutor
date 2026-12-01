@@ -24,14 +24,26 @@ import dynamic from "next/dynamic";
 import {
   BookmarkPlus,
   Download,
+  FilePlus2,
   Link2,
   ListOrdered,
+  Maximize2,
+  Minimize2,
   PanelRight,
+  PanelRightClose,
+  SquarePen,
+  Star,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ChatMessageList } from "@/features/chat/messages";
+import { ChatMessageList, RoughActionButton } from "@/features/chat/messages";
+import type { MessageItem } from "@/features/chat/ChatStateAdapter";
+import { createCoWriterDocument } from "@/lib/co-writer-api";
+import { notify } from "@/lib/notifications";
+import Tooltip from "@/shared/ui/Tooltip";
+import { useReaderFollow } from "@/components/reading/reader-follow";
+import styles from "./ReadingCompanion.module.css";
 import { buildSessionActivity } from "@/components/chat/home/SessionActivityPanel";
 import SessionViewerPanel, {
   type SessionViewerPanelHandle,
@@ -59,6 +71,7 @@ import {
   useReadingActions,
   type ReadingActionCard,
 } from "@/components/reading/reading-actions-context";
+import { TutorFace } from "@/components/common/TutorFace";
 import { ReadingActionCards } from "./ReadingActionCards";
 import { ReadingComposer } from "./ReadingComposer";
 import { CompanionWelcome } from "./WorkspaceChrome";
@@ -85,6 +98,9 @@ export function ReadingCompanion({
   onClearSelection,
   onOpenLinker,
   prefillInputRef,
+  onClose,
+  onNewConversation,
+  focus,
 }: {
   workspaceId: string;
   /** The material currently open in the reader, if any. */
@@ -98,6 +114,12 @@ export function ReadingCompanion({
   onClearSelection: () => void;
   onOpenLinker: () => void;
   prefillInputRef: React.MutableRefObject<((text: string) => void) | null>;
+  /** Fold the column away; the reader's bar has the switch to bring it back. */
+  onClose?: () => void;
+  /** Start a fresh conversation; absent while there is nothing to clear. */
+  onNewConversation?: () => void;
+  /** Widen the companion over the page (desktop only). */
+  focus?: { active: boolean; toggle: () => void };
 }) {
   const { t } = useTranslation();
   const {
@@ -356,22 +378,168 @@ export function ReadingCompanion({
   ]);
   useWorkspaceMenuSection("conversation", menuItems);
 
+  /* ── Under each answer: keep it ───────────────────────────────────────
+     "Save to notes" writes the question and the answer into a new note,
+     with the material named as its source. "Favorite" opens the favorites
+     picker on just this exchange. Both act on one answer, not the whole
+     conversation (that one is still in the ⋯). */
+  const [follow, setFollow] = useReaderFollow();
+  const [savingNoteFor, setSavingNoteFor] = useState<number | null>(null);
+  const [favoriteMessages, setFavoriteMessages] = useState<MessageItem[] | null>(
+    null,
+  );
+  const exchangeFor = useCallback(
+    (message: MessageItem): MessageItem[] => {
+      const index = state.messages.indexOf(message);
+      const question = index > 0 ? state.messages[index - 1] : undefined;
+      return question?.role === "user" ? [question, message] : [message];
+    },
+    [state.messages],
+  );
+  const favoriteSave = useMemo(
+    () =>
+      favoriteMessages
+        ? buildConversationNotebookSave(favoriteMessages, {
+            source: "immersive_reading",
+            fallbackTitle: material?.title || "Reading conversation",
+            activeCapability: state.activeCapability,
+            language: state.language,
+            sessionId: state.sessionId,
+          })
+        : null,
+    [
+      favoriteMessages,
+      material?.title,
+      state.activeCapability,
+      state.language,
+      state.sessionId,
+    ],
+  );
+  const saveAnswerToNotes = useCallback(
+    async (message: MessageItem) => {
+      const [question] = exchangeFor(message);
+      const asked = question && question !== message ? question.content.trim() : "";
+      const title = (asked || material?.title || t("Reading conversation")).slice(0, 80);
+      const source = material?.title
+        ? `\n\n— ${t("Source: {{title}}", { title: material.title })}`
+        : "";
+      const quoted = asked
+        ? `${asked.split("\n").map((line) => `> ${line}`).join("\n")}\n\n`
+        : "";
+      setSavingNoteFor(message.id ?? -1);
+      try {
+        await createCoWriterDocument({
+          title,
+          content: `${quoted}${message.content.trim()}${source}\n`,
+        });
+        notify(t("Saved to notes."), { tone: "success" });
+      } catch {
+        notify(t("Could not save to notes."), { tone: "error" });
+      } finally {
+        setSavingNoteFor(null);
+      }
+    },
+    [exchangeFor, material?.title, t],
+  );
+  const answerActions = useCallback(
+    (message: MessageItem) => {
+      if (message.role !== "assistant" || !message.content.trim()) return null;
+      const saving = savingNoteFor === (message.id ?? -1);
+      // Icons with their names as tooltips, in the same row and the same
+      // shape as copy / read aloud: at 380px a row of worded buttons wrapped
+      // one character per line beside the usage note.
+      return (
+        <>
+          <RoughActionButton
+            icon={FilePlus2}
+            label={t("Save to notes")}
+            disabled={saving}
+            onClick={() => void saveAnswerToNotes(message)}
+          />
+          <RoughActionButton
+            icon={Star}
+            label={t("Favorite this answer")}
+            onClick={() => setFavoriteMessages(exchangeFor(message))}
+          />
+        </>
+      );
+    },
+    [exchangeFor, saveAnswerToNotes, savingNoteFor, t],
+  );
+
   const copyAssistantMessage = useCallback(
     (content: string) => copyText(content),
     [],
   );
 
   return (
-    <aside className="absolute inset-y-0 right-0 z-30 flex w-[min(420px,100%)] min-h-0 min-w-0 flex-col bg-[var(--card)] shadow-[-18px_0_42px_rgba(0,0,0,.12)] dark:bg-[var(--background)] xl:static xl:w-auto xl:shadow-none">
-      {/* No header of its own: the workspace bar above already names this
-          column, and its actions live there (new conversation, quiz) or in
-          the workspace ⋯ (save, export, link). The question list is the one
-          thing that still opens here, over the conversation it jumps through. */}
+    <aside
+      aria-label={t("Reading companion")}
+      className={`${styles.companion} absolute inset-y-0 right-0 z-30 flex w-[min(420px,100%)] min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--card)] shadow-[-18px_0_42px_rgba(0,0,0,.12)] xl:static xl:w-auto xl:shadow-none xl:my-4 xl:ml-2 xl:mr-4 xl:rounded-[18px] xl:border xl:border-[var(--border)]`}
+    >
+      {/* Names the column and says what it answers from. Its actions live on
+          the workspace bar (new conversation, quiz) or in the workspace ⋯
+          (save, export, link); the question list is the one thing that
+          still opens here, over the conversation it jumps through. */}
+      <header className="flex shrink-0 items-center gap-3 border-b border-[var(--border)] px-4 py-3">
+        <TutorFace kind="reader" size={32} />
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-[14.5px] font-semibold text-[var(--foreground)]">
+            {t("Reading companion")}
+          </p>
+          <p className="truncate text-[12.5px] text-[var(--muted-foreground)]">
+            {t("Answers from this material and points back to the page.")}
+          </p>
+        </div>
+        <div className="-mr-1.5 flex shrink-0 items-center">
+          {onNewConversation && (
+            <Tooltip label={t("New conversation")}>
+              <button
+                type="button"
+                onClick={onNewConversation}
+                className="flex size-8 items-center justify-center rounded-full text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                aria-label={t("New conversation")}
+              >
+                <SquarePen size={15} />
+              </button>
+            </Tooltip>
+          )}
+          {focus && (
+            <Tooltip
+              label={focus.active ? t("Exit companion focus") : t("Focus reading companion")}
+            >
+              <button
+                type="button"
+                onClick={focus.toggle}
+                className="flex size-8 items-center justify-center rounded-full text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                aria-label={
+                  focus.active ? t("Exit companion focus") : t("Focus reading companion")
+                }
+                aria-pressed={focus.active}
+              >
+                {focus.active ? <Minimize2 size={15} /> : <Maximize2 size={15} />}
+              </button>
+            </Tooltip>
+          )}
+          {onClose && (
+            <Tooltip label={t("Close reading companion")}>
+              <button
+                type="button"
+                onClick={onClose}
+                className="flex size-8 items-center justify-center rounded-full text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                aria-label={t("Close reading companion")}
+              >
+                <PanelRightClose size={15} />
+              </button>
+            </Tooltip>
+          )}
+        </div>
+      </header>
       {turnsOpen && (
         <div className="relative z-50 h-0">
           <div className="fixed inset-0" onClick={closeTurns} />
-          <div className="absolute right-2 top-2 w-60 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 text-[12px] shadow-[0_20px_50px_rgba(0,0,0,.18)] dark:border-[var(--border)] dark:bg-[var(--popover)]">
-            <p className="flex w-full items-center gap-1.5 px-2.5 py-2 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+          <div className="absolute right-2 top-2 w-64 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 text-[13px] shadow-[0_20px_50px_rgba(0,0,0,.18)]">
+            <p className="flex w-full items-center gap-1.5 px-2.5 py-2 text-[12px] font-medium text-[var(--muted-foreground)]">
               <ListOrdered size={11} />
               {t("Jump to a question")}
             </p>
@@ -386,10 +554,10 @@ export function ReadingCompanion({
                   }}
                   className="flex w-full items-start gap-2 rounded-md px-2.5 py-2 text-left transition hover:bg-[var(--muted)]"
                 >
-                  <span className="mt-[1px] shrink-0 text-[9px] tabular-nums text-[var(--muted-foreground)]">
+                  <span className="mt-[1px] shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                     {entry.ordinal}
                   </span>
-                  <span className="line-clamp-2 min-w-0 flex-1 text-[10.5px] leading-relaxed text-[var(--foreground)]">
+                  <span className="line-clamp-2 min-w-0 flex-1 text-[13px] leading-relaxed text-[var(--foreground)]">
                     {entry.title}
                   </span>
                 </button>
@@ -440,6 +608,7 @@ export function ReadingCompanion({
       >
         {state.messages.length ? (
           <ChatMessageList
+            assistantFace="reader"
             messages={state.messages}
             isStreaming={state.isStreaming}
             sessionId={state.sessionId}
@@ -468,6 +637,7 @@ export function ReadingCompanion({
               }
             }}
             showModeBadge={false}
+            assistantActions={answerActions}
           />
         ) : hasCards ? null : (
           <CompanionWelcome hasMaterial={Boolean(material)} />
@@ -486,7 +656,7 @@ export function ReadingCompanion({
         className="shrink-0 pt-1"
       >
         {!!linkedSessionIds.length && (
-          <div className="mx-4 mb-2 flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+          <div className="mx-4 mb-2 flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
             <Link2 size={11} />
             {t("Using {{count}} linked conversations as context", {
               count: linkedSessionIds.length,
@@ -507,8 +677,25 @@ export function ReadingCompanion({
           linkedSessionIds={linkedSessionIds}
           prefillInputRef={prefillInputRef}
         />
+        {/* The same switch as "Follow the assistant" in the ⋯, put where the
+            question that moves the page is asked. */}
+        <label className="mx-5 -mt-1 mb-3 flex w-fit cursor-pointer items-center gap-2 text-[12.5px] text-[var(--muted-foreground)]">
+          <input
+            type="checkbox"
+            checked={follow}
+            onChange={(event) => setFollow(event.target.checked)}
+            className="size-3.5 accent-[var(--primary)]"
+          />
+          {t("Page follows the explanation")}
+        </label>
       </div>
 
+      <SaveToNotebookModal
+        open={Boolean(favoriteSave?.payload)}
+        payload={favoriteSave?.payload ?? null}
+        messages={favoriteSave?.modalMessages ?? null}
+        onClose={() => setFavoriteMessages(null)}
+      />
       <SaveToNotebookModal
         open={showSaveModal}
         payload={chatSavePayload}

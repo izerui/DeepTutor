@@ -162,7 +162,7 @@ export const Mermaid: React.FC<MermaidProps> = ({ chart, className = "" }) => {
   if (!stable && !svg) {
     return (
       <div
-        className={`my-4 rounded-xl border border-[var(--border)] bg-[var(--muted)]/50 px-4 py-3 text-sm text-[var(--muted-foreground)] ${className}`}
+        className={`my-4 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-4 py-3 text-sm text-[var(--muted-foreground)] ${className}`}
       >
         {t("Rendering diagram...")}
       </div>

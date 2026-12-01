@@ -34,7 +34,7 @@ export function ModalShell({
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-[2px]">
       <div
-        className={`w-full ${wide ? "max-w-3xl" : "max-w-md"} rounded-[22px] border border-[var(--border)] bg-[var(--card)] p-5 shadow-2xl dark:border-[var(--border)] dark:bg-[var(--popover)]`}
+        className={`w-full ${wide ? "max-w-3xl" : "max-w-md"} rounded-[22px] border border-[var(--border)] bg-[var(--card)] p-5 shadow-2xl`}
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-serif text-[19px] font-semibold">{title}</h2>
@@ -94,7 +94,7 @@ export function ConversationLinkDialog({
                       : [...values, row.session_id],
                   )
                 }
-                className="flex w-full items-center gap-3 rounded-xl border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)] dark:border-[var(--border)]"
+                className="flex w-full items-center gap-3 rounded-xl border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)]"
               >
                 <span
                   className={`flex size-4 items-center justify-center rounded border ${
@@ -195,7 +195,7 @@ export function NotebookCaptureDialog({
                       : [...current, notebook.id],
                   )
                 }
-                className="flex w-full items-center gap-3 rounded-xl border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)] dark:border-[var(--border)]"
+                className="flex w-full items-center gap-3 rounded-xl border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)]"
               >
                 <span
                   className={`flex size-4 items-center justify-center rounded border ${checked ? "border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)]"}`}
@@ -279,7 +279,7 @@ export function OrganizedNotesDialog({
           <Copy size={11} /> {t("Copy Markdown")}
         </button>
       </div>
-      <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 font-sans text-[10.5px] leading-relaxed text-[var(--muted-foreground)] dark:border-[var(--border)] dark:bg-[var(--background)] dark:text-[var(--foreground)]">
+      <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 font-sans text-[10.5px] leading-relaxed text-[var(--muted-foreground)]">
         {notes.markdown}
       </pre>
     </ModalShell>
@@ -333,7 +333,7 @@ export function WorkspaceValueDialog({
             autoFocus
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            className="mt-2 h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-[12px] font-normal normal-case tracking-normal outline-none focus:border-[var(--ring)] dark:border-[var(--border)] dark:bg-[var(--background)]"
+            className="mt-2 h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-[12px] font-normal normal-case tracking-normal outline-none focus:border-[var(--ring)]"
           />
         </label>
         {error && <p className="mt-3 text-[11px] text-red-600">{error}</p>}

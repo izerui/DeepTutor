@@ -118,7 +118,7 @@ export function TakeSet({ setId }: { setId: string }) {
       </header>
 
       {result && (
-        <div role="status" className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 p-4 text-[13px]">
+        <div role="status" className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-4 text-[13px]">
           <p className="text-[15px] font-semibold">
             {result.score === null
               ? t("Submitted")

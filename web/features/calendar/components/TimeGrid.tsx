@@ -11,6 +11,7 @@ import {
   type DragEvent,
   type PointerEvent as ReactPointerEvent,
 } from 'react'
+import { Lock } from 'lucide-react'
 import Tooltip from '@/shared/ui/Tooltip'
 import { useTranslation } from 'react-i18next'
 import {
@@ -29,6 +30,7 @@ import {
 } from '../model/dates'
 import {
   compareItems,
+  isReadOnlyItem,
   isSpanItem,
   itemDays,
   minutesOnDay,
@@ -707,10 +709,12 @@ function TimedBlock({
   const Icon = itemIcon(item)
   const time = `${formatTime(item.start, i18n.language)} – ${formatTime(item.end, i18n.language)}`
   const done = item.kind === 'task' && item.card.status === 'done'
+  const readOnly = isReadOnlyItem(item)
   return (
     <div
       data-cal-item
       data-kind={item.kind}
+      data-readonly={readOnly || undefined}
       data-selected={selected || undefined}
       data-past={past || undefined}
       data-done={done || undefined}
@@ -736,6 +740,15 @@ function TimedBlock({
               strokeWidth: 2,
               className: 'dt-cal-chip-icon',
             })}
+          {readOnly && (
+            <Lock
+              role="img"
+              aria-label={t('Read-only')}
+              size={10}
+              strokeWidth={2.2}
+              className="dt-cal-chip-lock"
+            />
+          )}
           {itemTitle(item, t)}
           {compact && item.kind !== 'automation' && (
             <span className="dt-cal-block-time">{formatTime(item.start, i18n.language)}</span>

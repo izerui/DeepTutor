@@ -7,37 +7,47 @@
   color: var(--foreground);
   font-size: 13px;
   overflow: hidden;
+  /* Same gutters as FeaturePage: 24px, 36px from 768px; 28px / 36px top. */
+  padding: 28px 24px 20px;
 }
-.dt-cal-page-title {
-  padding: 0 20px;
+@media (min-width: 768px) {
+  .dt-calendar {
+    padding-inline: 36px;
+  }
+}
+@media (min-width: 1024px) {
+  .dt-calendar {
+    padding-top: 36px;
+    padding-bottom: 24px;
+  }
 }
 .dt-cal-page-title .dt-page-header {
-  margin-bottom: 0;
+  margin-bottom: 16px;
 }
 .dt-cal-toolbar {
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 52px;
-  padding: 0 16px 0 12px;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: 14px;
   flex-shrink: 0;
-  border-bottom: 1px solid var(--border);
 }
 .dt-cal-toolbar h2 {
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
   white-space: nowrap;
-  margin: 0 10px 0 6px;
+  margin: 0 10px 0 8px;
   font-variant-numeric: tabular-nums;
 }
 .dt-cal-today {
-  height: 30px;
-  margin-left: 4px;
-  padding: 0 12px !important;
-  border-radius: 8px !important;
+  height: 34px;
+  margin-left: 2px;
+  padding: 0 16px !important;
+  border-radius: 999px !important;
+  background: var(--card) !important;
   box-shadow: inset 0 0 0 1px var(--border);
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
 }
 .dt-cal-step {
@@ -47,15 +57,15 @@
   display: flex;
   gap: 2px;
   margin-left: 6px;
-  padding: 2px;
-  border-radius: 9px;
-  background: var(--secondary);
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--muted);
 }
 .dt-cal-views button {
-  height: 26px;
-  padding: 0 11px;
-  border-radius: 7px;
-  font-size: 12.5px;
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
   color: var(--muted-foreground);
   transition: background-color 120ms, color 120ms, box-shadow 120ms;
 }
@@ -63,17 +73,17 @@
   color: var(--foreground);
 }
 .dt-cal-views button[aria-selected='true'] {
-  background: var(--background);
+  background: var(--card);
   color: var(--foreground);
-  font-weight: 500;
-  box-shadow: 0 0 0 1px rgb(var(--dt-ink, 55 53 47) / 0.08), 0 1px 2px rgb(15 15 15 / 0.08);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
 }
 .dt-cal-new {
-  height: 30px;
+  height: 36px;
   margin-left: 8px;
-  padding: 0 12px 0 10px !important;
-  border-radius: 8px !important;
-  font-size: 13px;
+  padding: 0 16px 0 13px !important;
+  border-radius: 999px !important;
+  font-size: 13.5px;
   font-weight: 500;
 }
 .dt-calendar button,
@@ -116,10 +126,11 @@
 }
 .dt-cal-search.is-open {
   width: 220px;
-  height: 30px;
-  padding: 0 2px 0 10px;
-  border-radius: 8px;
-  background: var(--secondary);
+  height: 34px;
+  padding: 0 4px 0 12px;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--border);
 }
 .dt-cal-search.is-open:focus-within {
   background: var(--background);
@@ -139,7 +150,9 @@
   background: var(--background);
 }
 .dt-cal-workspace {
+  position: relative;
   display: flex;
+  gap: 16px;
   flex: 1;
   min-height: 0;
   overflow: hidden;
@@ -148,10 +161,9 @@
   display: flex;
   flex-direction: column;
   flex: 0 0 248px;
-  padding: 16px 14px 14px 16px;
-  border-right: 1px solid var(--border);
+  padding: 0 2px 4px 0;
   overflow-y: auto;
-  font-size: 13px;
+  font-size: 13.5px;
   scrollbar-width: thin;
 }
 .dt-cal-main {
@@ -161,6 +173,15 @@
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+}
+.dt-cal-mini {
+  padding: 14px 12px 10px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
 }
 .dt-cal-rail-section {
   margin-top: 22px;
@@ -169,7 +190,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--muted-foreground);
   margin-bottom: 6px;
@@ -186,7 +207,7 @@
   padding: 0 5px;
   border-radius: 999px;
   background: var(--secondary);
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 17px;
   text-align: center;
   color: var(--foreground);
@@ -209,7 +230,7 @@ button.dt-cal-rail-link {
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.5;
   color: var(--muted-foreground);
   margin-top: 6px;
@@ -245,7 +266,7 @@ button.dt-cal-rail-link {
 }
 .dt-cal-mini-day,
 .dt-cal-mini-weekday {
-  font-size: 11.5px;
+  font-size: 12px;
   min-width: 0;
   height: 28px;
   display: grid;
@@ -281,8 +302,8 @@ button.dt-cal-rail-link {
   gap: 8px;
   height: 32px;
   padding: 0 6px 0 8px;
-  border-radius: 8px;
-  background: var(--background);
+  border-radius: 10px;
+  background: var(--card);
   box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgb(15 15 15 / 0.04);
   cursor: grab;
   transition: box-shadow 140ms;
@@ -350,7 +371,7 @@ button.dt-cal-rail-link {
   background: var(--ev);
 }
 .dt-cal-count {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .dt-cal-calendar-list > li {
@@ -371,7 +392,7 @@ button.dt-cal-rail-link {
   border-radius: 6px;
   text-align: left;
   color: var(--muted-foreground);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .dt-cal-rail-notify:hover {
   background: var(--accent, var(--secondary));
@@ -448,7 +469,7 @@ button.dt-cal-rail-link {
 }
 .dt-cal-weekday {
   color: var(--muted-foreground);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .dt-cal-daynum {
   font-size: 20px;
@@ -475,7 +496,7 @@ button.dt-cal-rail-link {
   overflow: auto;
 }
 .dt-cal-span-label {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-foreground);
   padding: 8px 5px;
   text-align: right;
@@ -500,7 +521,7 @@ button.dt-cal-rail-link {
 .dt-cal-hours {
   position: relative;
   color: var(--muted-foreground);
-  font-size: 10.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 .dt-cal-hours > span {
@@ -531,7 +552,7 @@ button.dt-cal-rail-link {
 .dt-cal-now {
   position: absolute;
   height: 1px;
-  background: #df4545;
+  background: var(--destructive);
   left: 0;
   right: 0;
   pointer-events: none;
@@ -545,20 +566,20 @@ button.dt-cal-rail-link {
   top: -2.5px;
   left: -3px;
   border-radius: 50%;
-  background: #df4545;
+  background: var(--destructive);
 }
 .dt-cal-now-label {
-  color: #df4545;
+  color: var(--destructive);
   font-weight: 500;
-  background: var(--background);
+  background: var(--card);
   z-index: 2;
 }
 .dt-cal-block {
   position: absolute;
   overflow: hidden;
-  border-radius: 4px;
+  border-radius: 6px;
   border-left: 3px solid var(--ev);
-  background: color-mix(in srgb, var(--ev) 16%, var(--background));
+  background: color-mix(in srgb, var(--ev) 16%, var(--card));
   color: var(--foreground);
   z-index: 2;
   touch-action: none;
@@ -587,7 +608,7 @@ button.dt-cal-rail-link {
   overflow: hidden;
 }
 .dt-cal-block-time {
-  font-size: 10px;
+  font-size: 12px;
   opacity: 0.8;
   white-space: nowrap;
 }
@@ -619,9 +640,10 @@ button.dt-cal-rail-link {
 .dt-cal-month-head {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  padding: 7px 0;
-  text-align: center;
-  font-size: 11.5px;
+  padding: 10px 0;
+  text-align: left;
+  text-indent: 12px;
+  font-size: 13px;
   color: var(--muted-foreground);
   border-bottom: 1px solid var(--border);
 }
@@ -658,10 +680,10 @@ button.dt-cal-rail-link {
   align-items: center;
   gap: 2px;
   height: 30px;
-  padding: 3px 6px;
+  padding: 4px 6px;
 }
 .dt-cal-cell-date {
-  font-size: 12.5px;
+  font-size: 13px;
   min-width: 24px;
   height: 24px;
   border-radius: 999px;
@@ -712,22 +734,26 @@ button.dt-cal-rail-link {
   display: flex;
   align-items: center;
   gap: 5px;
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 1px 6px;
+  border-radius: 6px;
   overflow: hidden;
   min-width: 0;
   white-space: nowrap;
   text-align: left;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 17px;
   z-index: 2;
   touch-action: none;
 }
+/* Month-view chips read as soft bars tinted by their calendar colour. */
+.dt-cal-chip[data-variant='line'] {
+  background: color-mix(in srgb, var(--ev) 12%, var(--card));
+}
 .dt-cal-chip[data-variant='line']:hover {
-  background: var(--accent, var(--secondary));
+  background: color-mix(in srgb, var(--ev) 20%, var(--card));
 }
 .dt-cal-chip[data-variant='span'] {
-  background: color-mix(in srgb, var(--ev) 18%, var(--background));
+  background: color-mix(in srgb, var(--ev) 18%, var(--card));
   color: var(--foreground);
   border-left: 2px solid var(--ev);
 }
@@ -761,12 +787,12 @@ button.dt-cal-rail-link {
 }
 .dt-cal-chip-time {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-cal-more {
   position: absolute;
   left: 7px;
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-foreground);
   z-index: 3;
 }
@@ -806,20 +832,20 @@ button.dt-cal-rail-link {
   background: var(--secondary);
 }
 .dt-cal-agenda-time {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-foreground);
   width: 135px;
   flex-shrink: 0;
 }
 .dt-cal-agenda-title {
-  font-size: 13px;
+  font-size: 14px;
   flex: 1;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .dt-cal-agenda-sub {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-foreground);
   max-width: 25%;
   overflow: hidden;
@@ -842,17 +868,19 @@ button.dt-cal-rail-link {
   align-items: center;
   gap: 4px;
   min-height: 36px;
+  margin-bottom: 12px;
   padding: 4px 12px 4px 18px;
-  font-size: 12.5px;
+  font-size: 13px;
   background: var(--secondary);
-  border-bottom: 1px solid var(--border);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 .dt-cal-alert > span {
   flex: 1;
 }
 .dt-cal-alert.is-error {
-  background: color-mix(in srgb, #ef4444 7%, var(--background));
-  color: #b91c1c;
+  background: color-mix(in srgb, var(--destructive) 7%, var(--background));
+  color: var(--destructive);
 }
 .dt-cal-alert button {
   height: 26px;
@@ -926,7 +954,7 @@ button.dt-cal-rail-link {
   font-size: 12px;
 }
 .dt-cal-detail-hint {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-foreground);
   line-height: 1.6;
 }
@@ -1039,11 +1067,10 @@ button.dt-cal-rail-link {
     padding: 14px 10px;
   }
   .dt-cal-toolbar {
-    padding: 10px;
     flex-wrap: wrap;
   }
   .dt-cal-toolbar h2 {
-    font-size: 16px;
+    font-size: 20px;
     margin: 0 5px;
   }
   .dt-cal-search {
@@ -1053,7 +1080,9 @@ button.dt-cal-rail-link {
 @media (max-width: 700px) {
   .dt-cal-rail {
     position: absolute;
-    inset: 100px auto 0 0;
+    inset: 0 auto 0 0;
+    padding: 12px;
+    border-radius: 18px;
     background: var(--background);
     width: 215px;
     z-index: 20;
@@ -1509,13 +1538,143 @@ button.dt-cal-rail-link {
 @media (max-width: 1000px) {
   .dt-cal-toolbar {
     height: auto;
-    min-height: 52px;
-    padding-block: 8px;
+    min-height: 44px;
   }
   .dt-cal-new span {
     display: none;
   }
   .dt-cal-search.is-open {
     width: 160px;
+  }
+}
+
+/* 2026-12 prototype parity: today list, busy-day dots, read-only layers, ICS export. */
+.dt-cal-export {
+  height: 34px;
+  margin-left: 6px;
+  padding: 0 13px !important;
+  border-radius: 999px !important;
+  background: var(--card) !important;
+  box-shadow: inset 0 0 0 1px var(--border);
+  font-size: 13px;
+  font-weight: 500;
+}
+.dt-cal-export:hover {
+  background: var(--secondary) !important;
+}
+.dt-cal-mini-day {
+  position: relative;
+}
+.dt-cal-mini-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--success);
+}
+.dt-cal-mini-day[aria-current='date'] .dt-cal-mini-dot {
+  background: var(--primary-foreground);
+}
+.dt-cal-today-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.dt-cal-today-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  padding: 6px 6px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 13px;
+}
+.dt-cal-today-row:hover {
+  background: var(--secondary);
+}
+.dt-cal-today-row svg {
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+.dt-cal-today-time {
+  flex: none;
+  min-width: 42px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.dt-cal-today-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dt-cal-layer-readonly {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.dt-cal-chip-lock {
+  flex-shrink: 0;
+  color: var(--ev);
+}
+.dt-cal-chip[data-readonly][data-variant='line'],
+.dt-cal-chip[data-readonly][data-variant='span'] {
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ev) 45%, transparent);
+  border-left: 2px solid var(--ev);
+}
+.dt-cal-chip[data-readonly][data-variant='line']:hover,
+.dt-cal-chip[data-readonly][data-variant='span']:hover {
+  background: color-mix(in srgb, var(--ev) 8%, var(--card));
+}
+.dt-cal-block[data-readonly] {
+  background: var(--card);
+  border: 1px dashed color-mix(in srgb, var(--ev) 60%, transparent);
+  border-left: 3px solid var(--ev);
+}
+.dt-cal-block[data-readonly] .dt-cal-chip-lock {
+  margin-right: 3px;
+  vertical-align: -1px;
+}
+.dt-cal-readonly-tag {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--secondary);
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.dt-cal-readonly-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 10px 0 4px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: var(--info-surface, var(--secondary));
+  color: var(--info-foreground, var(--foreground));
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+.dt-cal-readonly-note svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.dt-cal-readonly-note strong {
+  font-weight: 600;
+}
+@media (max-width: 1000px) {
+  .dt-cal-export span {
+    display: none;
   }
 }

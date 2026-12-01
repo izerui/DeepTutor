@@ -79,6 +79,10 @@ class ProgressTracker:
         self.progress_file = self.kb_dir / ".progress.json"
         self._callbacks: list = []  # Support multiple callbacks
         self.task_id: str | None = None  # Task ID (for log identification)
+        # When the current task started, so a client can estimate the time
+        # left from the elapsed time and the percent done.
+        self._started_at: str | None = None
+        self._started_task: str | None = None
 
     def set_callback(self, callback: Callable[[dict], None]):
         """Set progress callback function (can be called multiple times to add multiple callbacks)"""
@@ -152,6 +156,7 @@ class ProgressTracker:
                     "error_code": progress.get("error_code"),
                     "retryable": progress.get("retryable"),
                     "timestamp": progress.get("timestamp"),
+                    "started_at": progress.get("started_at"),
                     "task_id": progress.get("task_id"),
                     "indexed_count": progress.get("indexed_count"),
                     "index_changed": progress.get("index_changed"),
@@ -213,6 +218,7 @@ class ProgressTracker:
             "file_name": file_name,
             "progress_percent": int(current / total * 100) if total > 0 else 0,
             "timestamp": datetime.now().isoformat(),
+            "started_at": self._task_started_at(),
         }
         if indexed_count is not None:
             progress["indexed_count"] = indexed_count
@@ -323,6 +329,32 @@ class ProgressTracker:
                 raise ValueError("Knowledge-base progress belongs to another task.")
         except Exception as exc:
             raise RuntimeError("Index terminal state was not persisted.") from exc
+
+    def _task_started_at(self) -> str:
+        """Start time of the current task, kept stable across updates.
+
+        Another tracker instance may resume the same task (a retry worker, a
+        reloaded server), so the persisted snapshot's start time is reused
+        when it belongs to this task; a new task starts the clock afresh.
+        """
+        if self._started_at and self._started_task == self.task_id:
+            return self._started_at
+        started: str | None = None
+        if self.task_id:
+            try:
+                with self.progress_file.open(encoding="utf-8") as handle:
+                    persisted = json.load(handle)
+                if (
+                    isinstance(persisted, dict)
+                    and persisted.get("task_id") == self.task_id
+                    and isinstance(persisted.get("started_at"), str)
+                ):
+                    started = persisted["started_at"]
+            except (OSError, ValueError):
+                pass
+        self._started_at = started or datetime.now().astimezone().isoformat()
+        self._started_task = self.task_id
+        return self._started_at
 
     def get_progress(self) -> dict | None:
         """Get current progress"""

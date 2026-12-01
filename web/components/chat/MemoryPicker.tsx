@@ -78,7 +78,7 @@ export default function MemoryPicker({
       onClose={onClose}
       labelledBy="memory-picker-title"
       className="p-4 backdrop-blur-md"
-      backdropClass="bg-[var(--background)]/65"
+      backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
       <div className="surface-card w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
@@ -92,7 +92,7 @@ export default function MemoryPicker({
           onClose={onClose}
         />
 
-        <div className="bg-[var(--background)]/40 p-5">
+        <div className="bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-5">
           <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]">
             <div className="divide-y divide-[var(--border)]">
               {MEMORY_OPTIONS.map((option) => {
@@ -104,8 +104,8 @@ export default function MemoryPicker({
                     onClick={() => toggle(option.key)}
                     className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ${
                       active
-                        ? "bg-[var(--primary)]/8"
-                        : "hover:bg-[var(--muted)]/40"
+                        ? "bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
+                        : "hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                     }`}
                   >
                     <div

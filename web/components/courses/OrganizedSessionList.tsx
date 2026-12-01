@@ -291,7 +291,7 @@ export default function OrganizedSessionList({
 
   if (entries.length === 0) {
     return (
-      <div className="px-3 py-2 text-[11px] text-[var(--muted-foreground)]/65">
+      <div className="px-3 py-2 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
         {emptyLabel ?? t("No conversations yet")}
       </div>
     );
@@ -323,7 +323,7 @@ export default function OrganizedSessionList({
             }
           }}
           className={`group/session flex min-w-0 items-center gap-1.5 rounded-lg py-1.5 pr-1 transition-colors ${
-            child ? "ml-4 border-l border-[var(--border)]/60 pl-2" : "pl-1.5"
+            child ? "ml-4 border-l border-[color-mix(in_srgb,var(--border)_60%,transparent)] pl-2" : "pl-1.5"
           } ${
             active
               ? "bg-background/60 text-[var(--foreground)]"
@@ -361,7 +361,7 @@ export default function OrganizedSessionList({
             className={child ? "opacity-65" : "opacity-80"}
           />
           {child ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--muted)]/70 px-1.5 py-0.5 text-[9px] font-medium text-[var(--muted-foreground)]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] px-1.5 py-0.5 text-[9px] font-medium text-[var(--muted-foreground)]">
               {session.preferences?.session_kind === "quiz_followup" ? (
                 <>
                   <MessageSquarePlus size={9} strokeWidth={1.8} />
@@ -511,8 +511,8 @@ export default function OrganizedSessionList({
                 ) : null}
                 {courses.length > 0 ? (
                   <>
-                    <div className="my-1 border-t border-[var(--border)]/70" />
-                    <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]/65">
+                    <div className="my-1 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)]" />
+                    <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
                       {t("Move to subject")}
                     </div>
                     <MenuButton
@@ -549,8 +549,8 @@ export default function OrganizedSessionList({
                     conversations they have and stop taking new ones. */}
                 {(sessionWorkspaceId(session) || workspaces.some((workspace) => workspace.kind === "workspace" && !workspace.archived)) ? (
                   <>
-                    <div className="my-1 border-t border-[var(--border)]/70" />
-                    <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]/65">
+                    <div className="my-1 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)]" />
+                    <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
                       {t("Move to workspace")}
                     </div>
                     <MenuButton
@@ -594,7 +594,7 @@ export default function OrganizedSessionList({
                 ) : null}
                 {onResetOrder && (manualOrder?.length ?? 0) > 0 ? (
                   <>
-                    <div className="my-1 border-t border-[var(--border)]/70" />
+                    <div className="my-1 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)]" />
                     <MenuButton
                       icon={RotateCcw}
                       label={t("Reset chat order")}
@@ -606,7 +606,7 @@ export default function OrganizedSessionList({
                     />
                   </>
                 ) : null}
-                <div className="my-1 border-t border-[var(--border)]/70" />
+                <div className="my-1 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)]" />
                 <MenuButton
                   icon={Trash2}
                   label={t("Delete chat")}
@@ -733,7 +733,7 @@ export default function OrganizedSessionList({
         )}
         </div>
         {collapsed ? null : (
-          <div className={recent ? "" : "ml-1.5 border-l border-[var(--border)]/40 pl-1"}>
+          <div className={recent ? "" : "ml-1.5 border-l border-[color-mix(in_srgb,var(--border)_40%,transparent)] pl-1"}>
             {visibleRows.map((session) => renderRow(session))}
             {entry.rows.length > limit && (
               <button type="button" className="px-2 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]"

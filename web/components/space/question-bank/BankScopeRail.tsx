@@ -62,7 +62,7 @@ export default function BankScopeRail({
     `inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] transition-colors ${
       active
         ? "bg-[var(--foreground)] font-medium text-[var(--background)]"
-        : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+        : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
     }`;
 
   return (
@@ -84,7 +84,7 @@ export default function BankScopeRail({
             {!collectionMode && (
               <span
                 className={`tabular-nums text-[11px] ${
-                  active ? "text-[var(--background)]/70" : "text-[var(--muted-foreground)]"
+                  active ? "text-[color-mix(in_srgb,var(--background)_70%,transparent)]" : "text-[var(--muted-foreground)]"
                 }`}
               >
                 {count(stats)}
@@ -111,7 +111,7 @@ export default function BankScopeRail({
             {!collectionMode && (
               <span
                 className={`tabular-nums text-[11px] ${
-                  active ? "text-[var(--background)]/70" : "text-[var(--muted-foreground)]"
+                  active ? "text-[color-mix(in_srgb,var(--background)_70%,transparent)]" : "text-[var(--muted-foreground)]"
                 }`}
               >
                 {category.entry_count}

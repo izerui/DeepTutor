@@ -53,10 +53,10 @@ export function MenuItem({
       disabled={disabled}
       role={active === undefined ? undefined : "menuitemcheckbox"}
       aria-checked={active}
-      className={`${mobileOnly ? "md:hidden " : ""}flex w-full items-start gap-2 rounded-md px-2.5 py-2 text-left text-[var(--foreground)] transition hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent`}
+      className={`${mobileOnly ? "md:hidden " : ""}flex w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left text-[var(--foreground)] transition hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:bg-transparent`}
     >
       <Icon
-        size={13}
+        size={14}
         className={`mt-[2px] shrink-0 ${
           active ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"
         } ${spinning ? "animate-spin" : ""}`}
@@ -64,13 +64,13 @@ export function MenuItem({
       <span className="min-w-0 flex-1">
         <span className="block">{label}</span>
         {hint ? (
-          <span className="mt-0.5 block text-[10.5px] leading-snug text-[var(--muted-foreground)]">
+          <span className="mt-0.5 block text-[12px] leading-snug text-[var(--muted-foreground)]">
             {hint}
           </span>
         ) : null}
       </span>
       {active ? (
-        <Check size={13} className="mt-[2px] shrink-0 text-[var(--primary)]" />
+        <Check size={14} className="mt-[2px] shrink-0 text-[var(--primary)]" />
       ) : null}
     </button>
   );
@@ -81,10 +81,10 @@ export function CompanionWelcome({ hasMaterial }: { hasMaterial: boolean }) {
   return (
     <div className="mx-auto flex min-h-full max-w-[290px] flex-col items-center justify-center py-10 text-center">
       <SelectPassageMark />
-      <p className="mt-5 font-serif text-[18px] font-medium tracking-[-0.01em] text-[var(--foreground)]">
+      <p className="mt-5 font-serif text-[19px] font-bold tracking-[-0.01em] text-[var(--foreground)]">
         {t("Read and ask as you go")}
       </p>
-      <p className="mt-2 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted-foreground)]">
         {hasMaterial
           ? t(
               "Select any passage to ask about it, explain it or translate it — or just ask below. Answers point back to the page they come from.",
@@ -152,14 +152,14 @@ export function EmptyWorkspace({ onAdd }: { onAdd: () => void }) {
   const { t } = useTranslation();
   return (
     <div className="flex h-full flex-col items-center justify-center text-center">
-      <Library size={25} className="text-[var(--primary)]" />
-      <p className="mt-3 font-serif text-[18px] font-medium">
+      <Library size={25} className="text-[var(--muted-foreground)]" />
+      <p className="mt-3 font-serif text-[19px] font-bold">
         {t("Add material to begin")}
       </p>
       <button
         type="button"
         onClick={onAdd}
-        className="mt-5 rounded-xl bg-[var(--primary)] px-4 py-2 text-[11px] font-semibold text-[var(--primary-foreground)]"
+        className="mt-5 rounded-full bg-[var(--primary)] px-4 py-2 text-[13.5px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
       >
         {t("Add material")}
       </button>
@@ -175,11 +175,11 @@ export function MaterialProcessing({
   const { t } = useTranslation();
   return (
     <div className="flex h-full flex-col items-center justify-center text-center">
-      <Loader2 size={24} className="animate-spin text-[var(--primary)]" />
-      <p className="mt-4 font-serif text-[18px] font-medium">
+      <Loader2 size={24} className="animate-spin text-[var(--muted-foreground)]" />
+      <p className="mt-4 font-serif text-[19px] font-bold">
         {t("Preparing {{title}}", { title: material.title })}
       </p>
-      <p className="mt-2 text-[10.5px] text-[var(--muted-foreground)]">
+      <p className="mt-2 text-[13px] text-[var(--muted-foreground)]">
         {t("Extracting structure and grounded passages…")} {material.progress}%
       </p>
     </div>
@@ -215,22 +215,22 @@ export function MaterialFailure({
 
   return (
     <div className="flex h-full flex-col items-center justify-center px-8 text-center">
-      <CircleAlert size={24} className="text-red-600" />
-      <p className="mt-4 font-serif text-[18px] font-medium">
+      <CircleAlert size={24} className="text-[var(--destructive)]" />
+      <p className="mt-4 font-serif text-[19px] font-bold">
         {t("This material could not be prepared")}
       </p>
-      <p className="mt-2 max-w-lg text-[10.5px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-[var(--muted-foreground)]">
         {readingFailureMessage(material, t) ||
           t("Try importing this material again.")}
       </p>
       {retryError && (
-        <p className="mt-2 max-w-lg text-[10.5px] text-red-700">{retryError}</p>
+        <p className="mt-2 max-w-lg text-[13px] text-[var(--destructive)]">{retryError}</p>
       )}
       <button
         type="button"
         onClick={() => void retry()}
         disabled={retrying}
-        className="mt-5 inline-flex h-9 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-[11px] font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+        className="mt-5 inline-flex h-9 items-center gap-2 rounded-full bg-[var(--primary)] px-4 text-[13.5px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
         {retrying && <Loader2 size={12} className="animate-spin" />}
         {retrying ? t("Retrying…") : t("Retry")}

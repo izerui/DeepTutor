@@ -675,7 +675,7 @@ export default function CreateKbModal({
             disabled={submitting}
             placeholder={t("e.g. project-papers")}
             aria-invalid={nameProblems.length > 0}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           {nameProblems.length > 0 && (
             <p className="mt-1 text-[11px] text-[var(--destructive)]">
@@ -824,7 +824,7 @@ export default function CreateKbModal({
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
             <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed">
               {error}
             </pre>
@@ -882,7 +882,7 @@ function ModeToggle({
             onClick={() => onChange(opt.id)}
             className={`flex flex-col gap-1 rounded-2xl border p-3 text-left transition-colors disabled:opacity-50 ${
               selected
-                ? "border-[var(--primary)] bg-[var(--primary)]/5"
+                ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                 : "border-[var(--border)] hover:border-[var(--ring)]"
             }`}
           >
@@ -973,7 +973,7 @@ function NewModeFields({
                   }}
                   className={`group flex w-full flex-1 flex-col gap-1 rounded-2xl border p-3 text-left transition-colors disabled:opacity-50 ${
                     selected
-                      ? "border-[var(--primary)] bg-[var(--primary)]/5"
+                      ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                       : "border-[var(--border)] hover:border-[var(--ring)]"
                   }`}
                 >
@@ -983,7 +983,7 @@ function NewModeFields({
                       <span className="truncate">{p.name}</span>
                     </span>
                     {needsKey ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:bg-amber-950/30 dark:text-amber-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
                         {t("Needs key")}
                       </span>
                     ) : unavailable ? (
@@ -1014,7 +1014,7 @@ function NewModeFields({
           })}
         </div>
         {providerUnavailable && (
-          <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+          <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-800">
             <span className="flex items-center gap-1.5">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
               {providerNeedsKey
@@ -1030,7 +1030,7 @@ function NewModeFields({
               <button
                 type="button"
                 onClick={() => onConfigureProvider(provider)}
-                className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-amber-900 underline-offset-2 hover:underline dark:text-amber-100"
+                className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-amber-900 underline-offset-2 hover:underline"
               >
                 {t("Configure")}
               </button>
@@ -1040,7 +1040,7 @@ function NewModeFields({
       </div>
 
       {activeProvider && (
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/25 p-3">
+        <div className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] p-3">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="text-[12px] font-medium text-[var(--foreground)]">
@@ -1089,7 +1089,7 @@ function NewModeFields({
             value={retrievalMode}
             onChange={(event) => setRetrievalMode(event.target.value)}
             disabled={submitting}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           >
             <option value="">
               {t("Use engine default: {{mode}}", {
@@ -1114,7 +1114,7 @@ function NewModeFields({
         <div>
           <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("Index mode")}
-            <span className="ml-2 normal-case tracking-normal text-[var(--muted-foreground)]/80">
+            <span className="ml-2 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
               · {t("optional")}
             </span>
           </label>
@@ -1124,7 +1124,7 @@ function NewModeFields({
               setPageIndexMode(event.target.value as "" | "flash" | "standard")
             }
             disabled={submitting}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           >
             <option value="">
               {t("Default — Flash, summaries and full optimization")}
@@ -1144,11 +1144,11 @@ function NewModeFields({
         <div>
           <label className="mb-2 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("Initial documents")}
-            <span className="ml-1 normal-case tracking-normal text-[var(--muted-foreground)]/80">
+            <span className="ml-1 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
               ({t("optional")})
             </span>
             {(isPageIndexCloud || isPageIndexOSS) && (
-              <span className="ml-2 normal-case tracking-normal text-[var(--muted-foreground)]/80">
+              <span className="ml-2 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                 ·{" "}
                 {isPageIndexOSS
                   ? t(
@@ -1212,7 +1212,7 @@ function LightRagServerFields({
             onChange={(event) => setServerUrl(event.target.value)}
             disabled={submitting}
             placeholder={EXAMPLE_SERVER_URL}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           <button
             type="button"
@@ -1234,7 +1234,7 @@ function LightRagServerFields({
           )}
         </p>
         {usingSavedDefault && (
-          <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+          <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
             <Check className="h-3 w-3" />
             {t("Using saved engine default · editable for this KB")}
           </p>
@@ -1244,7 +1244,7 @@ function LightRagServerFields({
       <div>
         <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("API key")}
-          <span className="ml-2 normal-case tracking-normal text-[var(--muted-foreground)]/80">
+          <span className="ml-2 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
             · {t("optional")}
           </span>
         </label>
@@ -1255,7 +1255,7 @@ function LightRagServerFields({
           type="password"
           autoComplete="off"
           placeholder={t("Only if your server requires one")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
       </div>
 
@@ -1281,7 +1281,7 @@ function ServerProbeVerdict({
 }) {
   if (!probe.ok) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
         <span className="flex items-center gap-1.5 font-medium">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           {t("Could not connect")}
@@ -1291,8 +1291,8 @@ function ServerProbeVerdict({
     );
   }
   return (
-    <div className="space-y-1 rounded-lg border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-2.5 text-[12px]">
-      <div className="flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300">
+    <div className="space-y-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
+      <div className="flex items-center gap-1.5 font-medium text-emerald-700">
         <Check className="h-3.5 w-3.5 shrink-0" />
         {t("Connected to LightRAG server")}
       </div>
@@ -1352,7 +1352,7 @@ function WeKnoraFields({
             onChange={(event) => setServerUrl(event.target.value)}
             disabled={submitting}
             placeholder={EXAMPLE_SERVER_URL}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           <button
             type="button"
@@ -1386,7 +1386,7 @@ function WeKnoraFields({
           type="password"
           autoComplete="off"
           placeholder={t("Required to access your WeKnora knowledge base")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
       </div>
 
@@ -1401,7 +1401,7 @@ function WeKnoraFields({
             onChange={(event) => setKnowledgeBaseId(event.target.value)}
             disabled={submitting}
             placeholder={t("WeKnora knowledge base ID")}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 pl-9 pr-3 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 pl-9 pr-3 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
         </div>
       </div>
@@ -1414,7 +1414,7 @@ function WeKnoraFields({
 function WeKnoraProbeVerdict({ probe, t }: { probe: WeKnoraProbe; t: TFn }) {
   if (!probe.ok) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
         <span className="flex items-center gap-1.5 font-medium">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           {t("Could not connect")}
@@ -1425,8 +1425,8 @@ function WeKnoraProbeVerdict({ probe, t }: { probe: WeKnoraProbe; t: TFn }) {
   }
 
   return (
-    <div className="space-y-1 rounded-lg border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-2.5 text-[12px]">
-      <div className="flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300">
+    <div className="space-y-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
+      <div className="flex items-center gap-1.5 font-medium text-emerald-700">
         <Check className="h-3.5 w-3.5 shrink-0" />
         {t("Connected to WeKnora")}
       </div>
@@ -1499,7 +1499,7 @@ function LinkModeFields({
                   aria-label={p.name}
                   className={`group flex h-full w-full flex-col gap-1 rounded-2xl border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                     selected
-                      ? "border-[var(--primary)] bg-[var(--primary)]/5"
+                      ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                       : "border-[var(--border)] hover:border-[var(--ring)]"
                   }`}
                 >
@@ -1515,7 +1515,7 @@ function LinkModeFields({
                         {t("Cloud index")}
                       </span>
                     ) : p.id === IMA_PROVIDER ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-medium text-sky-700 dark:bg-sky-950/30 dark:text-sky-300">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-medium text-sky-700">
                         {t("Read only")}
                       </span>
                     ) : null}
@@ -1535,7 +1535,7 @@ function LinkModeFields({
             onClick={() => setLinkSource(MARGINNOTE4_SOURCE)}
             className={`group flex flex-col gap-1 rounded-2xl border p-3 text-left transition-colors disabled:opacity-50 ${
               linkIsMarginNote
-                ? "border-[var(--primary)] bg-[var(--primary)]/5"
+                ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                 : "border-[var(--border)] hover:border-[var(--ring)]"
             }`}
           >
@@ -1560,7 +1560,7 @@ function LinkModeFields({
       {linkIsIma ? (
         connectionForm
       ) : linkIsMarginNote ? (
-        <p className="rounded-lg border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-2 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+        <p className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
           {t(
             "The library starts empty. Pair a device from its Devices tab, then enter the token in the MarginNote 4 add-on to start syncing.",
           )}
@@ -1579,7 +1579,7 @@ function LinkModeFields({
                 placeholder={
                   linkIsObsidian ? EXAMPLE_VAULT_PATH : EXAMPLE_INDEX_PATH
                 }
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[var(--foreground)]/25 disabled:opacity-50"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
               />
               {!linkIsObsidian && (
                 <button
@@ -1618,7 +1618,7 @@ function LinkModeFields({
 function ProbeVerdict({ probe, t }: { probe: LinkedFolderProbe; t: TFn }) {
   if (!probe.ok) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
         <span className="flex items-center gap-1.5 font-medium">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           {t("This folder can't be linked")}
@@ -1630,8 +1630,8 @@ function ProbeVerdict({ probe, t }: { probe: LinkedFolderProbe; t: TFn }) {
 
   const compatible = probe.embedding.compatible;
   return (
-    <div className="space-y-2 rounded-lg border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-2.5 text-[12px]">
-      <div className="flex items-center gap-1.5 font-medium text-emerald-700 dark:text-emerald-300">
+    <div className="space-y-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
+      <div className="flex items-center gap-1.5 font-medium text-emerald-700">
         <Check className="h-3.5 w-3.5 shrink-0" />
         {t("Ready index found")}
       </div>
@@ -1641,7 +1641,7 @@ function ProbeVerdict({ probe, t }: { probe: LinkedFolderProbe; t: TFn }) {
           <span>{t("{{count}} documents", { count: probe.doc_count })}</span>
         )}
         {compatible === true && (
-          <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
+          <span className="inline-flex items-center gap-1 text-emerald-700">
             <Check className="h-3 w-3" />
             {t("Embedding model matches")}
           </span>
@@ -1650,7 +1650,7 @@ function ProbeVerdict({ probe, t }: { probe: LinkedFolderProbe; t: TFn }) {
       {probe.warnings.map((warning, index) => (
         <p
           key={index}
-          className="flex items-start gap-1.5 leading-relaxed text-amber-700 dark:text-amber-300"
+          className="flex items-start gap-1.5 leading-relaxed text-amber-700"
         >
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{warning}</span>

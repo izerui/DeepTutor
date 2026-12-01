@@ -95,7 +95,7 @@ export default function McpServerRow({
               {name}
             </span>
             {transport && (
-              <span className="rounded-full bg-[var(--muted)]/40 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+              <span className="rounded-full bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
                 {transport}
               </span>
             )}
@@ -118,7 +118,7 @@ export default function McpServerRow({
                   key={field}
                   label={t("Stored on the server and never shown here.")}
                 >
-                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)]/60 bg-[var(--muted)]/40 px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
                     <KeyRound className="h-2.5 w-2.5" />
                     <span className="font-mono">{field}</span>
                     <span className="opacity-70">{t("configured")}</span>
@@ -146,7 +146,7 @@ export default function McpServerRow({
             className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11.5px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
               oauthAuthorized
                 ? "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
-                : "border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--primary)] hover:bg-[var(--primary)]/15"
+                : "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
             }`}
           >
             <ShieldCheck className="h-3 w-3" />
@@ -200,8 +200,8 @@ function Toggle({
         onClick={onChange}
         className={`relative inline-flex h-[18px] w-[32px] shrink-0 items-center rounded-full border transition-colors ${
           checked
-            ? "border-[var(--primary)] bg-[var(--primary)]/70"
-            : "border-[var(--border)] bg-[var(--muted)]/50"
+            ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_70%,transparent)]"
+            : "border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
         } ${disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
       >
         <span

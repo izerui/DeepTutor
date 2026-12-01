@@ -67,6 +67,8 @@ ProgressCallback = Callable[[float, float | None, str | None], Awaitable[None]]
 # instead of staying dead for the process's lifetime.
 _RETRY_BACKOFF_START_S = 30.0
 _RETRY_BACKOFF_MAX_S = 300.0
+# Minimum gap between two manual "Retry" presses for the same server.
+_MANUAL_RETRY_COOLDOWN_S = 5.0
 
 # Bounds on per-account scopes: every connected server is a live session in this
 # one process, so a deployment with hundreds of accounts must not accumulate
@@ -230,6 +232,8 @@ class _ServerConnection:
     # Backoff state for a failed connection (monotonic loop time).
     retry_at: float = 0.0
     retry_delay: float = _RETRY_BACKOFF_START_S
+    # Earliest loop time a manual retry may run again (see ``retry_server``).
+    manual_retry_at: float = 0.0
 
 
 class MCPConnectionManager:
@@ -386,6 +390,32 @@ class MCPConnectionManager:
             delay, key = conn.retry_delay, (conn.owner, conn.name)
             self._connections.pop(key, None)
             await self._connect(conn.name, conn.config, owner=owner, retry_delay=delay)
+
+    async def retry_server(self, owner: str, name: str) -> bool:
+        """Reconnect one failed server now, skipping its backoff wait.
+
+        The "Retry" a person presses next to a failed server. Only a server
+        whose last attempt failed is reconnected, so a connected or still
+        connecting one is never torn down by it; a short cooldown keeps a
+        repeated click from hammering an unreachable host. Answers whether a
+        reconnect attempt was made.
+        """
+        async with self._lock_for(owner):
+            conn = self._connections.get((owner, name))
+            if conn is None or conn.status != "error":
+                return False
+            now = asyncio.get_running_loop().time()
+            if now < conn.manual_retry_at:
+                return False
+            delay = conn.retry_delay
+            self._connections.pop((owner, name), None)
+            await self._connect(name, conn.config, owner=owner, retry_delay=delay)
+            fresh = self._connections.get((owner, name))
+            if fresh is not None:
+                fresh.manual_retry_at = (
+                    asyncio.get_running_loop().time() + _MANUAL_RETRY_COOLDOWN_S
+                )
+            return True
 
     # ── public queries ─────────────────────────────────────────────────
 

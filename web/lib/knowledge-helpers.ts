@@ -77,6 +77,10 @@ export interface ProgressInfo {
   error?: string;
   error_code?: string;
   retryable?: boolean;
+  /** When this progress was last written (ISO). */
+  timestamp?: string;
+  /** When the current task started (ISO, with offset); used for a time-left estimate. */
+  started_at?: string;
 }
 
 /**
@@ -357,16 +361,20 @@ export const isSubagentKb = (kb: KnowledgeBase): boolean =>
 export const isMarginNoteKb = (kb: KnowledgeBase): boolean =>
   kb.metadata?.type === MARGINNOTE4_KB_TYPE;
 
+// Order follows the 2026-12 layout: Documents · Index versions · Update
+// history · Task log · Overview ("settings"), then the ways to add sources.
 export const KB_DETAIL_SECTIONS = [
   "files",
+  "versions",
+  "history",
+  "logs",
+  "settings",
   "add",
   "folders",
   "github",
   "web",
-  "versions",
   "devices",
   "kiwix",
-  "settings",
 ] as const;
 
 export type KbDetailSection = (typeof KB_DETAIL_SECTIONS)[number];

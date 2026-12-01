@@ -20,6 +20,10 @@ const runtimeStatusSource = readFileSync(
   path.resolve(process.cwd(), "components/partners/ChannelRuntimeStatus.tsx"),
   "utf8",
 );
+const channelStatusSource = readFileSync(
+  path.resolve(process.cwd(), "components/partners/channel-status.ts"),
+  "utf8",
+);
 
 type Captured = { method: string; url: string; body?: unknown };
 
@@ -65,8 +69,10 @@ test("channel runtime setup output is rendered in the WebUI", () => {
   assert.match(runtimeStatusSource, /setup\.qr_data_url/);
   assert.match(runtimeStatusSource, /setup\.message/);
   assert.match(runtimeStatusSource, /getPartnerChannelRuntime/);
-  assert.match(runtimeStatusSource, /Listener running/);
-  assert.match(runtimeStatusSource, /Configuration required/);
+  // The labels live in one helper shared with the channel list's badges.
+  assert.match(runtimeStatusSource, /channelSetupLabel\(setup\?\.status, channel, t\)/);
+  assert.match(channelStatusSource, /Listener running/);
+  assert.match(channelStatusSource, /Configuration required/);
   assert.match(runtimeStatusSource, /if \(!enabled\)/);
 });
 

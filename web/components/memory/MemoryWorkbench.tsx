@@ -362,7 +362,7 @@ export default function MemoryWorkbench({
                       "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-[12.5px] text-left transition " +
                       (active
                         ? "bg-[var(--muted)] text-[var(--foreground)]"
-                        : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]")
+                        : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]")
                     }
                   >
                     <Icon className="h-3.5 w-3.5 shrink-0" />
@@ -453,7 +453,7 @@ export default function MemoryWorkbench({
             )}
           </div>
           {toast && (
-            <div className="self-start rounded-md border border-[var(--primary)]/30 bg-[var(--primary)]/10 px-3 py-1 text-[11.5px] text-[var(--primary)]">
+            <div className="self-start rounded-md border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-3 py-1 text-[11.5px] text-[var(--primary)]">
               {toast}
             </div>
           )}
@@ -548,7 +548,7 @@ function LayerSwitcher({
           <Link
             key={key}
             href={href}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
           >
             <Icon className="h-3 w-3" />
             {label}
@@ -583,7 +583,7 @@ function ViewSwitch({
             "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11.5px] transition " +
             (view === key
               ? "bg-[var(--muted)] text-[var(--foreground)]"
-              : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60")
+              : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]")
           }
         >
           <Icon className="h-3.5 w-3.5" />

@@ -225,3 +225,27 @@ it("keeps a successful preview available when import saving fails", async () => 
   await waitFor(() => expect(onImported).toHaveBeenCalledOnce());
   expect(api.previewPracticeImport).toHaveBeenCalledWith(expect.any(File), "mistakes", "");
 });
+
+it("shows the earlier answer and AI judgment after revealing, and when the saved question returns", async () => {
+  const base = await api.getPracticeQuestion(8);
+  vi.mocked(api.getPracticeQuestion).mockResolvedValue({
+    ...base,
+    entry: {
+      ...base.entry,
+      ai_judgment: "Mixed up the two oceans.",
+      practice: { is_mistake: true, due_at: 100, review_count: 1, last_answer: "A", last_rating: "again" },
+    },
+  });
+  vi.mocked(api.checkPracticeAnswer).mockResolvedValue({ correct: true });
+  render(<PracticeSession ids={[8, 8]} onClose={vi.fn()} />);
+  await screen.findByText("Which ocean?");
+  expect(screen.queryByText("Mixed up the two oceans.")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("radio", { name: "B Atlantic" }));
+  fireEvent.click(screen.getByRole("button", { name: "Check and reveal answer" }));
+  expect(await screen.findByText("Mixed up the two oceans.")).toBeInTheDocument();
+  expect(screen.getByText("Your last answer：")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Mastered · Next question" }));
+  expect(
+    await screen.findByText(`Saved · Next review: ${new Date(200000 * 1000).toLocaleDateString()}`),
+  ).toHaveAttribute("role", "status");
+});

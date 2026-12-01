@@ -51,7 +51,7 @@ export default function SelectedResources({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: reduced ? 1 : 0.96 }}
                 transition={{ duration: reduced ? 0 : 0.14 }}
-                className="inline-flex max-w-[240px] items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--muted)]/35 px-2 py-1 text-[11px]"
+                className="inline-flex max-w-[240px] items-center gap-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] px-2 py-1 text-[11px]"
               >
                 <button
                   type="button"

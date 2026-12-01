@@ -456,7 +456,7 @@ export function SubagentSettingsEditor({ kind }: { kind: string }) {
       )}
 
       {!loading && error && (
-        <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600 dark:text-red-300">
+        <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600">
           {error}
         </div>
       )}
@@ -503,8 +503,8 @@ export function SubagentSettingsEditor({ kind }: { kind: string }) {
                 <span
                   className={`inline-flex items-center gap-1.5 text-[12px] ${
                     options.available
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-amber-600 dark:text-amber-400"
+                      ? "text-emerald-600"
+                      : "text-amber-600"
                   }`}
                 >
                   {Glyph ? <Glyph size={15} /> : null}
@@ -555,7 +555,7 @@ export function SubagentSettingsEditor({ kind }: { kind: string }) {
                     type="button"
                     disabled={syncing}
                     onClick={() => void sync()}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--foreground)]/40 disabled:opacity-60"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_40%,transparent)] disabled:opacity-60"
                   >
                     <RefreshCw
                       className={`h-3.5 w-3.5 ${syncing ? "animate-spin" : ""}`}

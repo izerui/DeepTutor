@@ -364,6 +364,8 @@ class LearnerProfileRequest(BaseModel):
 # managed exclusively by the upload endpoint so users cannot point their
 # avatar at a file that was never validated.
 _ICON_MARKER_RE = re.compile(r"^icon:[a-z0-9-]{1,32}:[a-z0-9-]{1,32}$")
+# "face:<kind>" picks one of the round two-eyed faces (TutorFace kinds).
+_FACE_MARKER_RE = re.compile(r"^face:[a-z0-9-]{1,32}$")
 
 # User ids are generated as "u_<uuid hex>" (plus the "local-admin" /
 # "env-admin" sentinels); reject anything else before it reaches the
@@ -380,8 +382,8 @@ class UpdateProfileRequest(BaseModel):
     @classmethod
     def avatar_valid(cls, v: str) -> str:
         v = v.strip()
-        if v and not _ICON_MARKER_RE.match(v):
-            raise ValueError("Avatar must be empty or 'icon:<name>:<color>'")
+        if v and not (_ICON_MARKER_RE.match(v) or _FACE_MARKER_RE.match(v)):
+            raise ValueError("Avatar must be empty, 'icon:<name>:<color>' or 'face:<kind>'")
         return v
 
 
@@ -1296,7 +1298,7 @@ async def update_profile(
 ) -> dict:
     """Update the current user's own avatar marker (icon choice or reset).
 
-    Only the validated ``icon:<name>:<color>`` form (or empty string) is
+    Only the validated ``icon:<name>:<color>`` / ``face:<kind>`` forms (or empty string) are
     accepted here; ``img:`` markers are owned by the upload endpoint.
     """
     current = _require_profile_identity(payload)

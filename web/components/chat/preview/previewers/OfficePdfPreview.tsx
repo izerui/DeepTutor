@@ -103,7 +103,7 @@ export default function OfficePdfPreview({
   }
   if (current.kind === "fallback") return <>{fallback}</>;
   return (
-    <div className="flex h-full items-center justify-center gap-2 bg-[var(--muted)]/30 text-[12px] text-[var(--muted-foreground)]">
+    <div className="flex h-full items-center justify-center gap-2 bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] text-[12px] text-[var(--muted-foreground)]">
       <Loader2 size={14} className="animate-spin" />
       <span>{t("Loading preview…")}</span>
     </div>

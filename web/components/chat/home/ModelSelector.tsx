@@ -58,8 +58,8 @@ function ModelOptionRow({
         setRevealFull(!!el && el.scrollWidth > el.clientWidth + 1);
       }}
       onMouseLeave={() => setRevealFull(false)}
-      className={`relative flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
-        selected ? "bg-[var(--primary)]/[0.06]" : "hover:bg-[var(--muted)]/45"
+      className={`relative flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
+        selected ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]" : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
       }`}
     >
       <ProviderIcon
@@ -203,7 +203,7 @@ export default function ModelSelector({
               ? "cursor-not-allowed text-[var(--border)]"
               : open
                 ? "bg-[var(--muted)] text-[var(--foreground)]"
-                : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+                : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
           }`}
         >
           {error ? (
@@ -226,7 +226,7 @@ export default function ModelSelector({
           className={`absolute right-0 z-50 ${menuPlacementClass} w-[min(280px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`}
         >
           {helperText ? (
-            <div className="border-b border-[var(--border)]/50 px-3 py-1.5 text-[11px] text-[var(--muted-foreground)]">
+            <div className="border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-3 py-1.5 text-[11px] text-[var(--muted-foreground)]">
               {helperText}
             </div>
           ) : null}
@@ -240,10 +240,10 @@ export default function ModelSelector({
                   setOpen(false);
                   linger();
                 }}
-                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
+                className={`flex w-full items-center gap-2 px-3 py-1.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
                   selectedKey === ""
-                    ? "bg-[var(--primary)]/[0.06]"
-                    : "hover:bg-[var(--muted)]/45"
+                    ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
+                    : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                 }`}
               >
                 <Bot

@@ -10,7 +10,7 @@ const fixture = vi.hoisted(() => ({
 }));
 
 vi.mock("react-i18next", () => ({
-  useTranslation: () => ({ t: (key: string) => key }),
+  useTranslation: () => ({ t: (key: string) => key, i18n: { language: "en" } }),
 }));
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
@@ -32,6 +32,11 @@ vi.mock("@/lib/reading-workspace-api", () => ({
 }));
 vi.mock("@/lib/session-archive", () => ({
   collectArchivedConversations: vi.fn(() => ({ groups: [] })),
+}));
+vi.mock("@/lib/courses-api", () => ({
+  listCourses: vi.fn(async () => [
+    { id: "calc", name: "Calculus", color: "#F2B49B", status: "active", default_persona: "" },
+  ]),
 }));
 vi.mock("@/lib/session-events", () => ({
   notifySessionsChanged: vi.fn(),
@@ -77,6 +82,17 @@ vi.mock("@/lib/session-api", () => ({
       updated_at: 1,
       message_count: 2,
       last_message: "unrelated ending",
+    },
+    {
+      id: "calc-chat",
+      session_id: "calc-chat",
+      title: "Implicit derivatives",
+      created_at: 1,
+      updated_at: 1,
+      message_count: 14,
+      last_message: "",
+      status: "failed",
+      preferences: { course_id: "calc", capability: "deep_solve" },
     },
   ]),
   searchAllSessions: vi.fn(
@@ -202,9 +218,41 @@ it("restores an archived search match in its own workspace", async () => {
     preferences: { archived: true }, match_excerpt: "Bayes", match_role: "user",
     match_message_id: 7, match_created_at: 1,
   }]);
-  fireEvent.change(screen.getByLabelText("Filter by archive status"), { target: { value: "archived" } });
+  fireEvent.click(screen.getByRole("tab", { name: /^Archived/ }));
   fireEvent.change(screen.getByPlaceholderText("Search chat history..."), { target: { value: "Bayes" } });
   await act(async () => { vi.advanceTimersByTime(300); });
   await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Unarchive" })); });
   expect(updateSessionOrganization).toHaveBeenCalledWith("older", { archived: false }, "other-workspace");
+});
+
+it("lists conversations as a table with subject, mode, messages and status", async () => {
+  render(<ChatHistorySection />);
+  await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+  const row = screen.getByText("Implicit derivatives").closest("tr")!;
+  expect(row).toHaveTextContent("Calculus");
+  expect(row).toHaveTextContent("Solve");
+  expect(row).toHaveTextContent("14");
+  expect(row).toHaveTextContent("Failed");
+  expect(screen.getByText("Recent chat").closest("tr")).toHaveTextContent("Unclassified");
+});
+
+it("filters by subject and archives a row", async () => {
+  render(<ChatHistorySection />);
+  await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+  fireEvent.click(screen.getByRole("tab", { name: "Calculus" }));
+  expect(screen.queryByText("Recent chat")).toBeNull();
+  expect(screen.getByText("Implicit derivatives")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("tab", { name: "Unclassified" }));
+  expect(screen.getByText("Recent chat")).toBeInTheDocument();
+  expect(screen.queryByText("Implicit derivatives")).toBeNull();
+  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Archive" })); });
+  expect(updateSessionOrganization).toHaveBeenCalledWith("recent", { archived: true }, "");
+});
+
+it("keeps the grouped list one click away", async () => {
+  render(<ChatHistorySection />);
+  await act(async () => { await Promise.resolve(); await Promise.resolve(); });
+  fireEvent.click(screen.getByRole("tab", { name: "Grouped" }));
+  expect(screen.queryByRole("table")).toBeNull();
+  expect(screen.getByText("Recent chat")).toBeInTheDocument();
 });

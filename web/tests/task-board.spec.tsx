@@ -79,15 +79,39 @@ describe('Task Board', () => {
       ).toBeInTheDocument()
     )
     fireEvent.click(screen.getByRole('button', { name: 'Review derivatives: Archive' }))
-    await waitFor(() => expect(screen.queryByText('Review derivatives')).not.toBeInTheDocument())
-    fireEvent.click(screen.getByRole('button', { name: 'Show archived' }))
-    fireEvent.click(await screen.findByRole('button', { name: 'Review derivatives: Restore' }))
-    await waitFor(() => expect(screen.queryByText('Review derivatives')).not.toBeInTheDocument())
-    fireEvent.click(screen.getByRole('button', { name: 'Show active' }))
-    expect(
-      within(screen.getByRole('region', { name: 'In progress' })).getByText('Review derivatives')
-    ).toBeInTheDocument()
+    await waitFor(() =>
+      expect(
+        within(screen.getByRole('region', { name: 'Archived' })).getByText('Review derivatives')
+      ).toBeInTheDocument()
+    )
+    expect(board.cards[0]).toMatchObject({ archived: true, status: 'doing' })
+    // Moving back returns it to the column it was archived from.
+    fireEvent.click(
+      await screen.findByRole('button', { name: 'Review derivatives: Move to In progress' })
+    )
+    await waitFor(() =>
+      expect(
+        within(screen.getByRole('region', { name: 'In progress' })).getByText('Review derivatives')
+      ).toBeInTheDocument()
+    )
+    expect(board.cards[0].archived).toBe(false)
     expect(screen.getByText('Three examples')).toBeInTheDocument()
+  })
+
+  it('moves cards along with buttons, through Done into Archived', async () => {
+    render(<TaskBoardRuntime><KanbanPage /></TaskBoardRuntime>)
+    await addTask()
+    const region = (name: string) => screen.getByRole('region', { name })
+    fireEvent.click(screen.getByRole('button', { name: 'Review derivatives: Move to In progress' }))
+    await waitFor(() => expect(within(region('In progress')).getByText('Review derivatives')).toBeInTheDocument())
+    fireEvent.click(screen.getByRole('button', { name: 'Review derivatives: Move to Done' }))
+    await waitFor(() => expect(within(region('Done')).getByText('Review derivatives')).toBeInTheDocument())
+    fireEvent.click(screen.getByRole('button', { name: 'Review derivatives: Move to Archived' }))
+    await waitFor(() => expect(within(region('Archived')).getByText('Review derivatives')).toBeInTheDocument())
+    expect(board.cards[0]).toMatchObject({ archived: true, status: 'done' })
+    expect(
+      screen.queryByRole('button', { name: 'Review derivatives: Move to Archived' })
+    ).not.toBeInTheDocument()
   })
 
   it('moves a dragged card and reads it again after remounting', async () => {

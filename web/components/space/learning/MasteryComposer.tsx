@@ -44,6 +44,7 @@ export function MasteryComposer({
   disabled,
   prefillInputRef,
   knowledgeBaseLabels,
+  pinnedCapability = MASTERY_CAPABILITY_VALUE,
 }: {
   placeholder: string;
   /** A question the tutor suggests asking here; Tab takes it. "" for none. */
@@ -54,6 +55,8 @@ export function MasteryComposer({
   prefillInputRef?: React.MutableRefObject<((text: string) => void) | null>;
   /** Fallback display names for KB refs the catalog does not list (e.g. author-path references). */
   knowledgeBaseLabels?: Record<string, string>;
+  /** The one action this screen runs (mastery tutor by default; the subject page pins course study). */
+  pinnedCapability?: string;
 }) {
   const {
     state,
@@ -72,7 +75,7 @@ export function MasteryComposer({
   const { workspaces } = useChatWorkspaces();
   const resourceCatalog = useComposerResources(state.workspaceId, workspaces);
   // Pins the turn to the tutor loop; returns no capabilities to offer.
-  useWorkspaceChatActions({ pinnedCapability: MASTERY_CAPABILITY_VALUE });
+  useWorkspaceChatActions({ pinnedCapability });
   const contextBudget = useContextBudget(state.messages);
   const { t } = useTranslation();
   const fallbackInputRef = useRef<((text: string) => void) | null>(null);

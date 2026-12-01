@@ -151,7 +151,7 @@ export default function MemoryUsageItem() {
         {(usage.processes ?? []).map((row) => (
           <span key={row.label} className="tabular-nums">
             {roleLabel(row)}{" "}
-            <span className="text-[var(--foreground)]/70">
+            <span className="text-[color-mix(in_srgb,var(--foreground)_70%,transparent)]">
               {formatBytes(row.rss_bytes)}
             </span>
           </span>
@@ -160,7 +160,7 @@ export default function MemoryUsageItem() {
           {usage.limit_source === "cgroup"
             ? t("Container available")
             : t("System available")}{" "}
-          <span className="text-[var(--foreground)]/70">
+          <span className="text-[color-mix(in_srgb,var(--foreground)_70%,transparent)]">
             {formatBytes(usage.available_bytes)}
           </span>
         </span>

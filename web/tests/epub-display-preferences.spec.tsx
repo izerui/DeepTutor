@@ -106,6 +106,8 @@ it("opens EPUB in single-page mode and keeps the CFI when switching spreads", as
       expect.objectContaining({ spread: "none" }),
     ),
   );
+  // The display settings open under the one "Text size" button.
+  fireEvent.click(screen.getByRole("button", { name: /^Text size/ }));
   fireEvent.click(screen.getByRole("button", { name: "Switch to two-page spread" }));
 
   await waitFor(() => expect(fixture.rendition.spread).toHaveBeenCalledWith("auto"));
@@ -192,6 +194,8 @@ it("overrides a publisher's explicit paragraph and span ink and font", async () 
   expect(getComputedStyle(publisherSpan).fontFamily).toContain("ui-sans-serif");
   expect(getComputedStyle(publisherSpan).fontSize).toBe("23px");
   expect(fixture.rendition.themes.fontSize).toHaveBeenCalledWith("23px");
+  // The display settings open under the one "Text size" button.
+  fireEvent.click(screen.getByRole("button", { name: /^Text size/ }));
   fireEvent.click(screen.getByRole("button", { name: "Reset reading display" }));
   await waitFor(() =>
     expect(getComputedStyle(publisherSpan).color).toBe("rgb(0, 0, 0)"),
@@ -216,6 +220,8 @@ it("drops a previous book's pending CFI before the next book relayout", async ()
     <EpubDocumentView materialId="old-book" {...props} />,
   );
   await waitFor(() => expect(fixture.renderTo).toHaveBeenCalledTimes(1));
+  // The display settings open under the one "Text size" button.
+  fireEvent.click(screen.getByRole("button", { name: /^Text size/ }));
   fireEvent.click(screen.getByRole("button", { name: "Switch to two-page spread" }));
   await waitFor(() => expect(fixture.rendition.spread).toHaveBeenCalledWith("auto"));
   const oldCfiDisplays = fixture.rendition.display.mock.calls.filter(

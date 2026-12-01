@@ -143,7 +143,7 @@ export function SentOut() {
         <ul className="space-y-1.5">
           {sent.map((item) => (
             <li key={`${item.kind}:${item.id}`}>
-              <Link href={sentHref(item.kind, item.id)} className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-[12.5px] hover:bg-[var(--muted)]/40">
+              <Link href={sentHref(item.kind, item.id)} className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
                 <span className="w-24 shrink-0 text-[11px] text-[var(--muted-foreground)]">{t(SENT_KIND[item.kind])}</span>
                 <span className="min-w-0 flex-1 truncate font-medium">{item.title}</span>
                 {item.done === null ? (

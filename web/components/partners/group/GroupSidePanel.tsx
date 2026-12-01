@@ -139,7 +139,7 @@ export default function GroupSidePanel({
                     data-trace={`${round.turnId}:${seat.partnerId}`}
                     className={`rounded-xl border p-2.5 transition-colors ${
                       focused
-                        ? "border-[var(--ring)] bg-[var(--muted)]/30"
+                        ? "border-[var(--ring)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
                         : "border-[var(--border)]"
                     }`}
                   >

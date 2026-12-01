@@ -179,7 +179,7 @@ export default function CourseResources({
         <button
           type="button"
           onClick={() => setPicking((open) => !open)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/50"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
         >
           <Plus size={13} />
           {t("Add")}
@@ -199,7 +199,7 @@ export default function CourseResources({
             return (
               <li
                 key={resource.id}
-                className="group flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-[var(--muted)]/40"
+                className="group flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
               >
                 <Icon
                   size={14}
@@ -240,14 +240,14 @@ export default function CourseResources({
                       <span
                         role="note"
                         tabIndex={0}
-                        className="shrink-0 cursor-help text-[10.5px] text-[var(--muted-foreground)]/80"
+                        className="shrink-0 cursor-help text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]"
                       >
                         · {t("Unavailable")}
                       </span>
                     </Tooltip>
                   ) : null}
                 </span>
-                <span className="shrink-0 text-[10.5px] text-[var(--muted-foreground)]/70">
+                <span className="shrink-0 text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                   {kindNames[resource.kind]}
                 </span>
                 <button
@@ -284,7 +284,7 @@ export default function CourseResources({
                 if (rows.length === 0) return null;
                 return (
                   <div key={kind}>
-                    <p className="text-[10.5px] text-[var(--muted-foreground)]/80">
+                    <p className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                       {kindNames[kind] ?? kind}
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -299,7 +299,7 @@ export default function CourseResources({
                             onClick={() =>
                               void attach(kind, row.ref_id, row.label)
                             }
-                            className="max-w-[220px] truncate rounded-lg border border-[var(--border)] px-2 py-1 text-[11.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/50 disabled:opacity-40"
+                            className="max-w-[220px] truncate rounded-lg border border-[var(--border)] px-2 py-1 text-[11.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:opacity-40"
                           >
                             {already ? `✓ ${row.label}` : row.label}
                           </button>
@@ -310,8 +310,8 @@ export default function CourseResources({
                 );
               })}
 
-              <div className="border-t border-[var(--border)]/70 pt-3">
-                <p className="text-[10.5px] text-[var(--muted-foreground)]/80">
+              <div className="border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] pt-3">
+                <p className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                   {t("Start something new")}
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">

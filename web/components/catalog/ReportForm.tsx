@@ -68,7 +68,7 @@ export function ReportForm({
 
   return (
     <form
-      className="space-y-2 rounded-lg border border-[var(--border)] bg-[var(--muted)]/30 p-3 text-[12.5px]"
+      className="space-y-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] p-3 text-[12.5px]"
       data-testid="report-form"
       onSubmit={(e) => {
         e.preventDefault();

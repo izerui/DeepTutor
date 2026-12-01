@@ -103,8 +103,8 @@ function ChartJsRenderer({ config }: { config: string }) {
 
   if (error) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900/60 dark:bg-red-950/30">
-        <p className="text-sm font-medium text-red-600 dark:text-red-400">
+      <div className="rounded-lg border border-red-200 bg-red-50 p-4">
+        <p className="text-sm font-medium text-red-600">
           {t("Chart rendering error")}
         </p>
         <pre className="mt-2 whitespace-pre-wrap text-xs text-red-500">
@@ -199,7 +199,7 @@ function HtmlRenderer({ html }: { html: string }) {
       <button
         type="button"
         onClick={handleOpenInNewTab}
-        className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--background)]/90 px-2 py-1 text-[10px] font-medium text-[var(--muted-foreground)] backdrop-blur transition-colors hover:text-[var(--foreground)]"
+        className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-2 py-1 text-[10px] font-medium text-[var(--muted-foreground)] backdrop-blur transition-colors hover:text-[var(--foreground)]"
       >
         <ExternalLink size={10} strokeWidth={1.8} />
         {t("Open in new tab")}
@@ -402,8 +402,8 @@ function SvgFigure({ svg }: { svg: string }) {
 
   if (!looksSvg || !safe) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 p-4 dark:border-red-900/60 dark:bg-red-950/30">
-        <p className="text-sm font-medium text-red-600 dark:text-red-400">
+      <div className="rounded-lg border border-red-200 bg-red-50 p-4">
+        <p className="text-sm font-medium text-red-600">
           {t("SVG rendering error")}
         </p>
         <pre className="mt-2 whitespace-pre-wrap text-xs text-red-500">
@@ -596,7 +596,7 @@ export default function VisualizationViewer({
           <button
             type="button"
             onClick={() => setFullscreen(true)}
-            className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--background)]/90 px-2 py-1 text-[10px] font-medium text-[var(--muted-foreground)] backdrop-blur transition-colors hover:text-[var(--foreground)]"
+            className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-2 py-1 text-[10px] font-medium text-[var(--muted-foreground)] backdrop-blur transition-colors hover:text-[var(--foreground)]"
           >
             <Maximize2 size={10} strokeWidth={1.8} />
             {t("Fullscreen")}
@@ -629,7 +629,7 @@ export default function VisualizationViewer({
           {copied ? t("Copied") : t("Copy code")}
         </button>
 
-        <span className="ml-auto text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]/50">
+        <span className="ml-auto text-[10px] uppercase tracking-wider text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
           {visualizationLabel(result)}
         </span>
       </div>

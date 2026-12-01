@@ -105,7 +105,7 @@ export function CodeBuddyAuthCard() {
             : "codebuddy.auth.failed";
 
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[var(--muted)]/20 p-4">
+    <div className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_20%,transparent)] p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[13px] font-medium text-[var(--foreground)]">
@@ -136,7 +136,7 @@ export function CodeBuddyAuthCard() {
           </span>
         ) : status?.connection === "connected" ? (
           <>
-            <span className="inline-flex items-center gap-1.5 text-[12px] text-emerald-600 dark:text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 text-[12px] text-emerald-600">
               <CheckCircle2 className="h-3.5 w-3.5" />
               {status.user_label
                 ? t("codebuddy.auth.loggedInAs", { user: status.user_label })

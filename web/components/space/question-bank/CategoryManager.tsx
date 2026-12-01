@@ -57,7 +57,7 @@ export default function CategoryManager({
         {categories.map((category) => (
           <div
             key={category.id}
-            className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-[var(--muted)]/40"
+            className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
           >
             {renaming?.id === category.id ? (
               <>
@@ -74,7 +74,7 @@ export default function CategoryManager({
                     if (event.key === "Enter") void commitRename();
                     if (event.key === "Escape") setRenaming(null);
                   }}
-                  className="min-w-0 flex-1 rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+                  className="min-w-0 flex-1 rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                 />
                 <Tooltip label={t("Save")}>
                   <button
@@ -136,7 +136,7 @@ export default function CategoryManager({
                         void run(() => onDelete(category.id));
                     }}
                     aria-label={t("Delete")}
-                    className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-500 disabled:opacity-40 dark:hover:bg-red-950/30"
+                    className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-500 disabled:opacity-40"
                   >
                     <Trash2 size={13} />
                   </button>
@@ -152,7 +152,7 @@ export default function CategoryManager({
         )}
       </div>
 
-      <div className="mt-2.5 flex items-center gap-1.5 border-t border-[var(--border)]/70 pt-2.5">
+      <div className="mt-2.5 flex items-center gap-1.5 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] pt-2.5">
         <input
           value={newName}
           disabled={busy}
@@ -165,7 +165,7 @@ export default function CategoryManager({
             });
           }}
           placeholder={t("New tag name...")}
-          className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)]/50"
+          className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
         />
         <button
           type="button"

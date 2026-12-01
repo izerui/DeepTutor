@@ -94,8 +94,8 @@ export function CoursePill({
         aria-expanded={open}
         className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2 text-[13px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
           unbound
-            ? "text-[var(--primary)] hover:bg-[var(--primary)]/10"
-            : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+            ? "text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)]"
+            : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
         }`}
       >
         {active?.color ? (
@@ -139,7 +139,7 @@ export function CoursePill({
                     onSelect(course.id);
                     setOpen(false);
                   }}
-                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/60"
+                  className="flex w-full items-center gap-2 px-3 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
                 >
                   <span
                     aria-hidden
@@ -162,7 +162,7 @@ export function CoursePill({
                 onSelect("");
                 setOpen(false);
               }}
-              className="mt-1 flex w-full items-center gap-2 border-t border-[var(--border)]/70 px-3 py-1.5 pt-2 text-left text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+              className="mt-1 flex w-full items-center gap-2 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-3 py-1.5 pt-2 text-left text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
             >
               {t("Not in a subject")}
             </button>
@@ -171,7 +171,7 @@ export function CoursePill({
           <Link
             href="/courses"
             onClick={() => setOpen(false)}
-            className="flex w-full items-center gap-2 border-t border-[var(--border)]/70 px-3 py-1.5 pt-2 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+            className="flex w-full items-center gap-2 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-3 py-1.5 pt-2 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
           >
             {t("Manage subjects")}
           </Link>

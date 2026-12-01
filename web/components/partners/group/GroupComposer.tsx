@@ -160,7 +160,7 @@ export default function GroupComposer({
             </span>
           </span>
           {resolved.unknown.length ? (
-            <span className="shrink-0 text-amber-600 dark:text-amber-500">
+            <span className="shrink-0 text-amber-600">
               {t("Unrecognized: {{names}}", {
                 names: resolved.unknown.map((item) => `@${item}`).join(" "),
               })}
@@ -169,7 +169,7 @@ export default function GroupComposer({
         </div>
 
         {quote ? (
-          <div className="mb-2 flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 px-3 py-2">
+          <div className="mb-2 flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2">
             <div className="min-w-0 flex-1">
               <div className="text-[10px] font-medium text-[var(--muted-foreground)]">
                 {t("Following up on {{name}}", { name: quote.name })}

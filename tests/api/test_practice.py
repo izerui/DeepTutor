@@ -534,3 +534,16 @@ def test_analytics_local_midnight_dst_zero_days_and_deleted_sources(bank):
     with repo.connect() as conn:
         conn.execute("UPDATE sessions SET deleted_at=? WHERE id='lesson'", (now,))
     assert repo.analytics("America/New_York", 7, now=now)["sources"] == []
+
+
+def test_analytics_counts_recalled_reviews_for_accuracy(bank):
+    store, repo, client = bank
+    now = datetime(2026, 9, 19, 12, tzinfo=timezone.utc).timestamp()
+    entry = seed(store, source="mastery_path", result="ungraded")
+    repo.review(entry["id"], "r-again", 0, "again", "A", now=now - DAY)
+    repo.review(entry["id"], "r-good", 1, "good", "B", now=now - 1)
+    report = repo.analytics("Asia/Shanghai", 7, now=now)
+    assert report["totals"]["reviews"] == 2
+    assert report["correct_reviews"] == 1
+    assert repo.analytics("Asia/Shanghai", 7, session_ids=[], now=now)["correct_reviews"] == 0
+    assert "correct_reviews" in client.get("/practice/analytics?days=7").json()

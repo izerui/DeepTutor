@@ -31,13 +31,13 @@ export default function McpAdminRegistry() {
       className={`overflow-hidden rounded-xl border transition-colors ${
         open
           ? "border-[var(--border)] bg-[var(--card)] shadow-sm"
-          : "border-[var(--border)]/60 bg-[var(--card)]/40"
+          : "border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)]"
       }`}
     >
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--muted)]/30"
+        className="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
       >
         <span className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[var(--foreground)]">
           <ShieldCheck
@@ -62,7 +62,7 @@ export default function McpAdminRegistry() {
       </button>
 
       {open && (
-        <div className="space-y-4 border-t border-[var(--border)]/70 px-4 pb-4 pt-3">
+        <div className="space-y-4 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-4 pb-4 pt-3">
           <p className="text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Servers every account on this deployment can use. Local commands (stdio) are only configurable here.",
@@ -106,7 +106,7 @@ export default function McpAdminRegistry() {
               />
 
               {mcp.editingKey === "" ? (
-                <div className="rounded-xl border border-[var(--border)]/60 bg-[var(--background)]/40 px-5 py-5">
+                <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-5 py-5">
                   <div className="mb-4 text-[13px] font-semibold text-[var(--foreground)]">
                     {t("Add MCP server")}
                   </div>
@@ -137,7 +137,7 @@ export default function McpAdminRegistry() {
                   hosted: say where the parameters actually live. */}
               <p className="text-[11.5px] text-[var(--muted-foreground)]">
                 {t("Saved to")}{" "}
-                <span className="font-mono text-[var(--foreground)]/65">
+                <span className="font-mono text-[color-mix(in_srgb,var(--foreground)_65%,transparent)]">
                   {"data/user/settings/mcp.json"}
                 </span>
               </p>

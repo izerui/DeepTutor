@@ -273,3 +273,32 @@ async def test_shutdown_closes_every_scope(manager: MCPConnectionManager) -> Non
 
     assert manager._connections == {}
     assert manager.adapters_for("u_ada") == []
+
+
+@pytest.mark.asyncio
+async def test_retry_server_reconnects_only_a_failed_server_and_cools_down(
+    manager: MCPConnectionManager, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A manual retry skips the backoff wait but never touches a live server."""
+    _write_user_servers("u_ada", notion="https://ada.example/mcp")
+    await manager.ensure_scope("u_ada")
+    conn = manager._connections[("u_ada", "notion")]
+
+    # Connected: nothing to retry, and the live connection stays put.
+    assert await manager.retry_server("u_ada", "notion") is False
+    assert manager._connections[("u_ada", "notion")] is conn
+
+    manager._mark_failed(conn, "boom")
+    assert conn.retry_at > asyncio.get_running_loop().time()  # still backing off
+
+    assert await manager.retry_server("u_ada", "notion") is True
+    fresh = manager._connections[("u_ada", "notion")]
+    assert fresh is not conn
+    assert fresh.status == "connected"
+
+    # A second press right after a failed retry is held by the cooldown.
+    manager._mark_failed(fresh, "boom again")
+    assert await manager.retry_server("u_ada", "notion") is False
+    assert await manager.retry_server("u_ada", "missing") is False
+
+    await manager.shutdown()

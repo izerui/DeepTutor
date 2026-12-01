@@ -1,6 +1,7 @@
 "use client";
 
 import CoursesShelf from "@/components/courses/CoursesShelf";
+import { FeaturePage } from "@/components/layout/FeaturePage";
 
 /**
  * The Courses index — a top-level surface, sibling to Mastery Path and
@@ -10,5 +11,9 @@ import CoursesShelf from "@/components/courses/CoursesShelf";
  * would put two titles on one screen saying the same thing.
  */
 export default function CoursesPage() {
-  return <CoursesShelf />;
+  return (
+    <FeaturePage>
+      <CoursesShelf />
+    </FeaturePage>
+  );
 }

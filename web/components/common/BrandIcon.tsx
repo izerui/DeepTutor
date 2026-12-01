@@ -45,7 +45,7 @@ export default function BrandIcon({
       // The name is already adjacent in every current caller, so the mark is
       // decorative and announcing it again would just double every row.
       aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-lg border border-[var(--border)]/60 bg-[var(--background)] font-semibold tracking-tight text-[var(--muted-foreground)] ${box} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] font-semibold tracking-tight text-[var(--muted-foreground)] ${box} ${className}`}
     >
       {icon ? (
         <svg
@@ -75,7 +75,7 @@ export function TrademarkNote({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   return (
     <p
-      className={`text-[11px] leading-relaxed text-[var(--muted-foreground)]/70 ${className}`}
+      className={`text-[11px] leading-relaxed text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] ${className}`}
     >
       {t(
         "Product names and logos are trademarks of their respective owners, shown for identification only.",

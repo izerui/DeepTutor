@@ -323,7 +323,7 @@ export default function MyAgentsPicker({
       onClose={onClose}
       labelledBy="agents-picker-title"
       className="p-4 backdrop-blur-md"
-      backdropClass="bg-[var(--background)]/65"
+      backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
       <div className="w-[min(48rem,92vw)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_18px_56px_rgba(0,0,0,0.16)]">
         <PickerHeader
@@ -337,7 +337,7 @@ export default function MyAgentsPicker({
           onClose={onClose}
         />
 
-        <div className="bg-[var(--background)]/40 p-5">
+        <div className="bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-5">
           {/* Agent filter chips */}
           {chips.length > 0 && (
             <div className="mb-3 flex flex-wrap items-center gap-1.5">
@@ -365,7 +365,7 @@ export default function MyAgentsPicker({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search conversations by title or last message")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-[var(--primary)]/15"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
             <button
@@ -410,7 +410,7 @@ export default function MyAgentsPicker({
                     group.kind === "date" ? CalendarDays : FolderOpen;
                   return (
                     <div key={group.key}>
-                      <div className="sticky top-0 z-10 flex items-center gap-2.5 border-b border-[var(--border)] bg-[var(--card)]/95 px-4 py-2.5 backdrop-blur">
+                      <div className="sticky top-0 z-10 flex items-center gap-2.5 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] px-4 py-2.5 backdrop-blur">
                         <TriCheck
                           state={checkState}
                           onClick={() => toggleGroup(group)}
@@ -456,8 +456,8 @@ export default function MyAgentsPicker({
                                 key={row.id}
                                 className={`group/row flex w-full items-start transition-colors ${
                                   selected
-                                    ? "bg-[var(--primary)]/[0.08]"
-                                    : "hover:bg-[var(--muted)]/40"
+                                    ? "bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
+                                    : "hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                                 }`}
                               >
                                 <button
@@ -488,7 +488,7 @@ export default function MyAgentsPicker({
                                         )}
                                       </p>
                                     ) : null}
-                                    <div className="mt-2 text-[11px] text-[var(--muted-foreground)]/85">
+                                    <div className="mt-2 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
                                       {row.messageCount} {t("messages")}
                                     </div>
                                   </div>
@@ -558,7 +558,7 @@ function TriCheck({
       aria-label={label}
       className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
         state === "none"
-          ? "border-[var(--border)] bg-transparent hover:border-[var(--primary)]/60"
+          ? "border-[var(--border)] bg-transparent hover:border-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
           : "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
       }`}
     >
@@ -590,7 +590,7 @@ function PreviewPane({
   );
   return (
     <div className="animate-fade-in">
-      <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-[var(--border)] bg-[var(--card)]/95 px-3 py-2.5 backdrop-blur">
+      <div className="sticky top-0 z-10 flex items-center gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] px-3 py-2.5 backdrop-blur">
         <button
           type="button"
           onClick={onBack}
@@ -632,7 +632,7 @@ function PreviewPane({
               <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
                 {m.role === "user" ? t("You") : t("Assistant")}
               </div>
-              <div className="whitespace-pre-wrap break-words rounded-xl border border-[var(--border)]/60 bg-[var(--background)]/40 px-3 py-2 text-[12.5px] leading-relaxed text-[var(--foreground)]">
+              <div className="whitespace-pre-wrap break-words rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--foreground)]">
                 {m.content}
               </div>
             </div>
@@ -665,7 +665,7 @@ function Chip({
       className={`inline-flex max-w-[200px] items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
         active
           ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
-          : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--foreground)]"
+          : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >
       <span className="truncate">{label}</span>
@@ -673,7 +673,7 @@ function Chip({
         <span
           className={`rounded-full px-1.5 text-[10px] font-semibold ${
             active
-              ? "bg-[var(--primary-foreground)]/20"
+              ? "bg-[color-mix(in_srgb,var(--primary-foreground)_20%,transparent)]"
               : "bg-[var(--muted)] text-[var(--muted-foreground)]"
           }`}
         >

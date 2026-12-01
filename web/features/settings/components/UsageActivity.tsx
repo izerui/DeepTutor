@@ -7,10 +7,10 @@ import { activityCalendar, type DailyUsage } from '@/lib/usage-statistics'
 
 const colors = [
   'bg-[var(--muted)]',
-  'bg-emerald-200 dark:bg-emerald-900',
-  'bg-emerald-400 dark:bg-emerald-700',
-  'bg-emerald-600 dark:bg-emerald-500',
-  'bg-emerald-800 dark:bg-emerald-300',
+  'bg-emerald-200',
+  'bg-emerald-400',
+  'bg-emerald-600',
+  'bg-emerald-800',
 ]
 export default function UsageActivity({
   days,
@@ -110,7 +110,7 @@ export default function UsageActivity({
                         aria-label={dayLabel(day)}
 
                         aria-pressed={selected?.date === day.date}
-                        className={`h-[11px] w-[11px] rounded-[2px] outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] ${future ? 'bg-[var(--muted)]/40' : colors[level]} ${selected?.date === day.date ? 'ring-1 ring-[var(--foreground)] ring-offset-1 ring-offset-[var(--background)]' : ''}`}
+                        className={`h-[11px] w-[11px] rounded-[2px] outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)] ${future ? 'bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]' : colors[level]} ${selected?.date === day.date ? 'ring-1 ring-[var(--foreground)] ring-offset-1 ring-offset-[var(--background)]' : ''}`}
                         onMouseEnter={() => setSelected(day)}
                         onFocus={() => {
                           setSelected(day)

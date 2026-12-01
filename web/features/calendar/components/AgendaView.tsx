@@ -1,7 +1,7 @@
 'use client'
 
 import type { CSSProperties } from 'react'
-import { CalendarSearch, CalendarX2, Repeat } from 'lucide-react'
+import { CalendarSearch, CalendarX2, Lock, Repeat } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import {
   addDays,
@@ -14,6 +14,7 @@ import {
 } from '../model/dates'
 import {
   compareItems,
+  isReadOnlyItem,
   isSpanItem,
   itemDays,
   occurrenceBounds,
@@ -128,6 +129,12 @@ export function AgendaView({
                     <span className="dt-cal-agenda-title">{itemTitle(item, t)}</span>
                     {item.kind === 'event' && item.occurrence.location && (
                       <span className="dt-cal-agenda-sub">{item.occurrence.location}</span>
+                    )}
+                    {isReadOnlyItem(item) && (
+                      <span className="dt-cal-readonly-tag">
+                        <Lock aria-hidden size={11} strokeWidth={2} />
+                        {t('Read-only')}
+                      </span>
                     )}
                   </button>
                 </li>

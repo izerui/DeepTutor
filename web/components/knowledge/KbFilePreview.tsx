@@ -149,7 +149,7 @@ export default function KbFilePreview({
     return (
       <div className="flex h-full flex-col">
         {onToggleFileList && (
-          <div className="flex items-center justify-end border-b border-[var(--border)] bg-[var(--card)]/40 px-3 py-1.5">
+          <div className="flex items-center justify-end border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-3 py-1.5">
             <Tooltip label={
                 fileListCollapsed ? t("Show file list") : t("Hide file list")
               } side="top">
@@ -213,7 +213,7 @@ export default function KbFilePreview({
       }
     >
       {/* Header */}
-      <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--card)]/80 px-3 py-2">
+      <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_80%,transparent)] px-3 py-2">
         {onToggleFileList && !fullscreen && (
           <Tooltip label={
               fileListCollapsed ? t("Show file list") : t("Hide file list")
@@ -234,7 +234,7 @@ export default function KbFilePreview({
             </button>
           </Tooltip>
         )}
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[var(--muted)]/60">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
           <HeaderIcon size={15} strokeWidth={1.6} className={spec.tint} />
         </div>
         <div className="min-w-0 flex-1">

@@ -412,7 +412,7 @@ function MaterialRow({
             {quizStars > 0 && (
               <span
                 aria-label={t("Quiz stars: {{count}}", { count: quizStars })}
-                className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-semibold text-amber-600 dark:text-amber-400"
+                className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-semibold text-amber-600"
               >
                 <Star size={11} fill="currentColor" aria-hidden="true" />
                 <span aria-hidden="true" className="tabular-nums">
@@ -514,7 +514,7 @@ function MaterialRow({
       </div>
 
       {menuOpen && (
-        <div className="absolute right-1 top-[calc(100%-8px)] z-10 w-44 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 text-[11.5px] shadow-md dark:bg-[var(--popover)]">
+        <div className="absolute right-1 top-[calc(100%-8px)] z-10 w-44 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 text-[11.5px] shadow-md">
           <button
             type="button"
             onClick={onAssign}
@@ -586,7 +586,7 @@ function AssignDialog({
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
-      <div className="flex max-h-[80vh] w-full max-w-md flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg dark:bg-[var(--popover)]">
+      <div className="flex max-h-[80vh] w-full max-w-md flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg">
         <div className="border-b border-[var(--border)] px-5 py-4">
           <h2 className="font-serif text-[17px] font-semibold">
             {t("Add to a collection")}
@@ -687,7 +687,7 @@ function DeleteMaterialDialog({
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
-      <div className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg dark:bg-[var(--popover)]">
+      <div className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg">
         <h2 className="font-serif text-[17px] font-semibold">
           {t("Delete material")}
         </h2>

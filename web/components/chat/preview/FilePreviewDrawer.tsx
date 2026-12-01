@@ -215,7 +215,7 @@ export default function FilePreviewDrawer({
       // Full-screen sheet below the drawer breakpoint, matching
       // SessionViewerPanel — a 92vw overlay on a phone is an awkward
       // near-miss rather than a usable second column.
-      className={`fixed right-0 top-0 z-[30] flex h-dvh w-full flex-col border-l border-[var(--border)] bg-[var(--card)] md:w-[min(560px,92vw)] ${
+      className={`fixed right-0 top-0 z-[30] flex h-dvh w-full flex-col border-l border-[var(--border)] md:top-[60px] md:h-[calc(100dvh-60px)] bg-[var(--card)] md:w-[min(560px,92vw)] ${
         // shadow-2xl only while visible — parked off-screen at translate-x-full,
         // the blurred shadow still bleeds ~38px back onto the viewport's right
         // edge. Dropping it off-screen kills that stray sliver.
@@ -234,7 +234,7 @@ export default function FilePreviewDrawer({
         <>
           {/* Header */}
           <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--card)] px-4 py-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[var(--muted)]/60">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
               <HeaderIcon size={18} strokeWidth={1.5} className={spec.tint} />
             </div>
             <div className="min-w-0 flex-1">
@@ -253,7 +253,7 @@ export default function FilePreviewDrawer({
                   onClick={() => void handleOpenInReading()}
                   disabled={openingInReader}
                   aria-label={t("Open in Immersive Reading")}
-                  className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--primary)]/10 px-2.5 text-[10px] font-semibold text-[var(--primary)] transition hover:bg-[var(--primary)]/15 disabled:opacity-50"
+                  className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 text-[10px] font-semibold text-[var(--primary)] transition hover:bg-[color-mix(in_srgb,var(--primary)_15%,transparent)] disabled:opacity-50"
                 >
                   {openingInReader ? (
                     <Loader2 size={12} className="animate-spin" />
@@ -311,7 +311,7 @@ export default function FilePreviewDrawer({
           </div>
 
           {readerError && (
-            <div className="border-b border-[var(--destructive)]/20 bg-[var(--destructive)]/[0.06] px-4 py-2 text-[10.5px] text-[var(--destructive)]">
+            <div className="border-b border-[color-mix(in_srgb,var(--destructive)_20%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_6%,transparent)] px-4 py-2 text-[10.5px] text-[var(--destructive)]">
               {readerError}
             </div>
           )}

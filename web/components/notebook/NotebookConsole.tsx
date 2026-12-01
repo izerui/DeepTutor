@@ -19,7 +19,8 @@ import {
 import { useTranslation } from 'react-i18next'
 import Tooltip from '@/shared/ui/Tooltip'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
-import NotebookRecordRow from '@/components/notebook/NotebookRecordRow'
+import NotebookRecordRow, { recordBadgeLabel } from '@/components/notebook/NotebookRecordRow'
+import NotebookRecordDetail from '@/components/notebook/NotebookRecordDetail'
 import { useNotebookLibrary } from '@/components/notebook/useNotebookLibrary'
 import { attachCourseResource } from '@/lib/courses-api'
 import { notify } from '@/lib/notifications'
@@ -30,6 +31,20 @@ import {
 } from '@/lib/notebook-api'
 import { notebookRoute } from '@/lib/resource-routes'
 import { scopedUrl } from '@/lib/workspace-scope'
+
+/** Wide screens show the selected record in a pane beside the list. */
+function useWideLayout(): boolean {
+  const [wide, setWide] = useState(false)
+  useEffect(() => {
+    const query = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 1280px)') : null
+    if (!query) return
+    const update = () => setWide(query.matches)
+    update()
+    query.addEventListener?.('change', update)
+    return () => query.removeEventListener?.('change', update)
+  }, [])
+  return wide
+}
 
 const SWATCHES = ['#6366F1', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#64748B']
 
@@ -82,6 +97,7 @@ export default function NotebookConsole({
   const [deleting, setDeleting] = useState(false)
   const [sourceError, setSourceError] = useState<string | null>(null)
   const sourceRef = useRef<HTMLDivElement>(null)
+  const wide = useWideLayout()
 
   const { notebooks, selected, selectedId } = library
   const courseId = courseScope?.id ?? null
@@ -208,6 +224,13 @@ export default function NotebookConsole({
     )
   }, [selected, recordQuery, initialRecordId])
 
+  // Wide screens always have a record in the detail pane once there is one.
+  useEffect(() => {
+    if (!wide || !selected || library.detailLoading) return
+    if (selected.records.some(record => record.id === expandedRecordId)) return
+    setExpandedRecordId(selected.records[0]?.id ?? null)
+  }, [wide, selected, library.detailLoading, expandedRecordId])
+
   const handleCreate = useCallback(async () => {
     const name = newName.trim()
     if (!name) return
@@ -306,13 +329,14 @@ export default function NotebookConsole({
   }
 
   return (
-    <div className="flex h-full min-h-0 bg-[var(--background)]">
+    <div className="flex h-full min-h-0 flex-col bg-[var(--background)] md:flex-row">
       {/* ── Notebook rail ─────────────────────────────────── */}
-      <aside className="flex w-[250px] shrink-0 flex-col border-r border-[var(--border)]">
+      {/* Phones stack the rail above the records instead of squeezing both. */}
+      <aside className="flex max-h-[38vh] w-full shrink-0 flex-col border-b border-[var(--border)] bg-[var(--background)] md:max-h-none md:w-[260px] md:border-b-0 md:border-r">
         <div className="flex flex-col gap-2.5 px-3 pb-2.5 pt-3">
           <Link
             href={scopedUrl('/space')}
-            className="group inline-flex w-fit items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+            className="group inline-flex w-fit items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
           >
             <ArrowLeft
               size={13}
@@ -323,10 +347,10 @@ export default function NotebookConsole({
           </Link>
 
           <div className="flex items-center justify-between">
-            <h1 className="flex items-center gap-1.5 font-serif text-[15px] font-semibold tracking-tight text-[var(--foreground)]">
+            <h1 className="flex items-center gap-1.5 font-serif text-[18px] font-bold text-[var(--foreground)]">
               <NotebookPen size={14} strokeWidth={1.7} />
               {t('Notebooks')}
-              <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-normal tabular-nums text-[var(--muted-foreground)]">
+              <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 font-sans text-[12px] font-normal tabular-nums text-[var(--muted-foreground)]">
                 {scopedNotebooks.length}
               </span>
             </h1>
@@ -354,7 +378,7 @@ export default function NotebookConsole({
                   if (e.key === 'Escape') setCreating(false)
                 }}
                 placeholder={t('Notebook name')}
-                className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+                className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
               <input
                 value={newDescription}
@@ -364,7 +388,7 @@ export default function NotebookConsole({
                   if (e.key === 'Escape') setCreating(false)
                 }}
                 placeholder={t('Description (optional)')}
-                className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+                className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
               <div className="flex gap-1.5">
                 <button
@@ -415,7 +439,7 @@ export default function NotebookConsole({
                 value={notebookQuery}
                 onChange={e => setNotebookQuery(e.target.value)}
                 placeholder={t('Filter notebooks')}
-                className="w-full rounded-md border border-[var(--border)] bg-[var(--background)] py-1.5 pl-7 pr-2 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+                className="w-full rounded-md border border-[var(--border)] bg-[var(--background)] py-1.5 pl-7 pr-2 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
             </div>
           )}
@@ -444,7 +468,7 @@ export default function NotebookConsole({
                       if (e.key === 'Escape') setEditingNotebookId(null)
                     }}
                     placeholder={t('Notebook name')}
-                    className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+                    className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                   />
                   <input
                     aria-label={t('Description (optional)')}
@@ -454,7 +478,7 @@ export default function NotebookConsole({
                       if (e.key === 'Escape') setEditingNotebookId(null)
                     }}
                     placeholder={t('Description (optional)')}
-                    className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+                    className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                   />
                   <div className="flex items-center gap-1.5">
                     <div className="flex items-center gap-1">
@@ -466,7 +490,7 @@ export default function NotebookConsole({
                           aria-label={swatch}
                           className={`h-3.5 w-3.5 rounded-full transition-transform ${
                             metaColor === swatch
-                              ? 'ring-2 ring-[var(--foreground)]/40 ring-offset-1 ring-offset-[var(--card)]'
+                              ? 'ring-2 ring-[color-mix(in_srgb,var(--foreground)_40%,transparent)] ring-offset-1 ring-offset-[var(--card)]'
                               : 'hover:scale-110'
                           }`}
                           style={{ backgroundColor: swatch }}
@@ -495,21 +519,15 @@ export default function NotebookConsole({
             return (
               <div
                 key={notebook.id}
-                className={`group/nb relative mb-0.5 flex w-full items-start gap-2 rounded-lg py-2 pl-3 pr-2 text-left transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 ${
-                  active ? 'bg-[var(--primary)]/10' : 'hover:bg-[var(--muted)]/50'
+                className={`group/nb relative mb-0.5 flex w-full items-start gap-2 rounded-xl border py-2 pl-3 pr-2 text-left transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+                  active ? 'border-[var(--border)] bg-[var(--card)]' : 'border-transparent hover:bg-[var(--secondary)]'
                 }`}
               >
-                {/* A left rail on the active row: the dot alone carries the
+                {/* The active row is a white pill: the dot alone carries the
                     notebook's colour, not its selected state. */}
                 <span
                   aria-hidden
-                  className={`absolute left-0 top-1/2 w-[2.5px] -translate-y-1/2 rounded-r-full bg-[var(--primary)] transition-all duration-200 ${
-                    active ? 'h-[62%] opacity-100' : 'h-0 opacity-0'
-                  }`}
-                />
-                <span
-                  aria-hidden
-                  className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
+                  className="mt-[7px] h-2 w-2 shrink-0 rounded-full"
                   style={{ backgroundColor: notebook.color || '#6366F1' }}
                 />
                 <button
@@ -524,20 +542,20 @@ export default function NotebookConsole({
                   <span className="min-w-0 flex-1">
                     <span className="flex items-center gap-1.5">
                       <span
-                        className={`min-w-0 flex-1 truncate text-[12.5px] ${active ? 'font-semibold text-[var(--foreground)]' : 'font-medium text-[var(--foreground)]/85'}`}
+                        className={`min-w-0 flex-1 truncate text-[14px] ${active ? 'font-semibold text-[var(--foreground)]' : 'font-medium text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]'}`}
                       >
                         {notebook.name}
                       </span>
                       {notebook.unreadable ? (
                         <AlertTriangle size={11} className="shrink-0 text-[var(--destructive)]" />
                       ) : (
-                        <span className="shrink-0 text-[10.5px] tabular-nums text-[var(--muted-foreground)]">
+                        <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                           {notebook.record_count ?? 0}
                         </span>
                       )}
                     </span>
                     {notebook.description && (
-                      <span className="mt-0.5 block truncate text-[11px] text-[var(--muted-foreground)]">
+                      <span className="mt-0.5 block truncate text-[12px] text-[var(--muted-foreground)]">
                         {notebook.description}
                       </span>
                     )}
@@ -570,11 +588,11 @@ export default function NotebookConsole({
       </aside>
 
       {/* ── Records ───────────────────────────────────────── */}
-      <section className="flex min-w-0 flex-1 flex-col">
+      <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--card)]">
         {banner && (
           <div
             role="alert"
-            className="flex items-center gap-2 border-b border-[var(--destructive)]/30 bg-[var(--destructive)]/10 px-4 py-2 text-[12px] text-[var(--destructive)]"
+            className="flex items-center gap-2 border-b border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] px-4 py-2 text-[12px] text-[var(--destructive)]"
           >
             <AlertTriangle size={13} />
             <span className="flex-1">{banner}</span>
@@ -628,27 +646,27 @@ export default function NotebookConsole({
           />
         ) : (
           <>
-            <header className="flex shrink-0 flex-col gap-2 border-b border-[var(--border)] px-4 py-3">
-              <div className="flex items-center gap-2.5">
+            <header className="mx-auto flex w-full max-w-[840px] shrink-0 flex-col gap-3 px-4 pb-4 pt-5 md:px-6 md:pt-7">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <span
                   aria-hidden
-                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  className="h-3 w-3 shrink-0 self-start rounded-full mt-3"
                   style={{ backgroundColor: selected?.color || '#6366F1' }}
                 />
-                <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-[14.5px] font-semibold tracking-tight text-[var(--foreground)]">
+                <div className="min-w-[60%] flex-1 md:min-w-0">
+                  <h2 className="truncate font-serif text-[28px] font-bold leading-tight text-[var(--foreground)]">
                     {selected?.name}
                   </h2>
                   {selected?.description && (
-                    <p className="truncate text-[11.5px] text-[var(--muted-foreground)]">
+                    <p className="mt-1 truncate text-[14px] text-[var(--muted-foreground)]">
                       {selected.description}
                     </p>
                   )}
                 </div>
-                <span className="shrink-0 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+                <span className="shrink-0 text-[13px] tabular-nums text-[var(--muted-foreground)]">
                   {selected?.records.length ?? 0} {t('records')}
                 </span>
-                <div className="flex shrink-0 items-center gap-0.5">
+                <div className="flex shrink-0 items-center gap-2">
                   <HeaderAction
                     label={t('Export as Markdown')}
                     icon={Download}
@@ -673,7 +691,7 @@ export default function NotebookConsole({
                     value={recordQuery}
                     onChange={e => setRecordQuery(e.target.value)}
                     placeholder={t('Search records in this notebook')}
-                    className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] py-1.5 pl-8 pr-2 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]/50"
+                    className="w-full rounded-full border border-[var(--border)] bg-[var(--card)] py-2 pl-8 pr-3 text-[14px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
                   />
                 </div>
               )}
@@ -685,19 +703,27 @@ export default function NotebookConsole({
                   <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
                 </div>
               ) : visibleRecords.length ? (
-                <div className="divide-y divide-[var(--border)]/70">
+                <div className="mx-auto w-full max-w-[840px] space-y-2 px-4 pb-10 md:px-6">
                   {visibleRecords.map(record => (
                     <div
                       key={record.id}
                       ref={record.id === initialRecordId ? sourceRef : undefined}
+                      className={`overflow-hidden rounded-[14px] border bg-[var(--card)] transition-colors hover:border-[var(--ring)] ${
+                        wide && expandedRecordId === record.id
+                          ? 'border-[var(--foreground)] ring-1 ring-[var(--foreground)]'
+                          : 'border-[var(--border)]'
+                      }`}
                     >
                       <NotebookRecordRow
                         record={record}
                         notebooks={notebooks}
                         currentNotebookId={selected!.id}
-                        expanded={expandedRecordId === record.id}
+                        expanded={!wide && expandedRecordId === record.id}
+                        selected={wide ? expandedRecordId === record.id : undefined}
                         onToggle={() =>
-                          setExpandedRecordId(expandedRecordId === record.id ? null : record.id)
+                          setExpandedRecordId(
+                            wide ? record.id : expandedRecordId === record.id ? null : record.id
+                          )
                         }
                         onEdit={library.editRecord}
                         onDelete={library.removeRecord}
@@ -724,6 +750,22 @@ export default function NotebookConsole({
           </>
         )}
       </section>
+
+      {wide &&
+        selected &&
+        (() => {
+          const record = selected.records.find(item => item.id === expandedRecordId)
+          if (!record) return null
+          return (
+            <NotebookRecordDetail
+              record={record}
+              notebook={notebooks.find(item => item.id === selected.id)}
+              badge={recordBadgeLabel(record, t)}
+              onEdit={library.editRecord}
+              onClose={() => setExpandedRecordId(null)}
+            />
+          )
+        })()}
 
       <ConfirmDialog
         open={confirmingDelete && Boolean(selected)}
@@ -759,20 +801,18 @@ function HeaderAction({
   tone?: 'default' | 'danger'
 }) {
   return (
-    <Tooltip label={label} side="bottom">
-      <button
-        type="button"
-        onClick={onClick}
-        aria-label={label}
-        className={`inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40 ${
-          tone === 'danger'
-            ? 'hover:bg-[var(--destructive)]/10 hover:text-[var(--destructive)]'
-            : 'hover:bg-[var(--muted)] hover:text-[var(--foreground)]'
-        }`}
-      >
-        <Icon size={13} />
-      </button>
-    </Tooltip>
+    <button
+      type="button"
+      onClick={onClick}
+      className={`inline-flex h-8 items-center gap-1.5 rounded-full border bg-[var(--card)] px-3 text-[13px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+        tone === 'danger'
+          ? 'border-[color-mix(in_srgb,var(--destructive)_35%,var(--border))] text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_6%,transparent)]'
+          : 'border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]'
+      }`}
+    >
+      <Icon size={14} />
+      {label}
+    </button>
   )
 }
 
@@ -796,7 +836,7 @@ function ConsoleNotice({
       <span
         className={`flex h-9 w-9 items-center justify-center rounded-xl ${
           tone === 'error'
-            ? 'bg-[var(--destructive)]/10 text-[var(--destructive)]'
+            ? 'bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] text-[var(--destructive)]'
             : 'bg-[var(--muted)] text-[var(--muted-foreground)]'
         }`}
       >

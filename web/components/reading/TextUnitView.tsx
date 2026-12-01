@@ -53,6 +53,8 @@ import { collectLightboxImages } from "@/lib/reading-images";
 import { toRecogitoTextAnnotation } from "@/lib/reading-w3c-annotations";
 import type { JumpRequest, SelectionPayload } from "./PdfDocumentView";
 import { PreferenceButton, ReaderDisplayControls } from "./ReaderDisplayControls";
+import { useReaderToolbarSlot } from "./reader-toolbar-slot";
+import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 
 import type { LightboxImage } from "./ReaderImageLightbox";
@@ -308,10 +310,20 @@ export function TextUnitView({
   // to move), not deriving state from props — so setting state here is the
   // intended shape. The locator is also user-controlled via the arrows, which is
   // why it cannot simply be computed from `jump`.
+  // A jump (a page chip in an answer, a mark in the list) briefly rings the
+  // sheet it landed on, so the eye finds where the page went.
+  const [flashing, setFlashing] = useState(false);
+  useEffect(() => {
+    if (!flashing) return;
+    const timer = window.setTimeout(() => setFlashing(false), 1600);
+    return () => window.clearTimeout(timer);
+  }, [flashing]);
+
   useEffect(() => {
     if (!jump) return;
     const target = Math.min(Math.max(1, jump.locator), unitCount);
     setLocator(target);
+    setFlashing(true);
     // Assigned rather than animated: programmatic smooth scrolling is a silent
     // no-op in some embedded browsers, and landing at the top of the section is
     // the part that matters. CSS `scroll-behavior` supplies the easing.
@@ -510,6 +522,34 @@ export function TextUnitView({
   const canPrev = locator > 1;
   const canNext = locator < unitCount;
 
+  // In a reader pane these go up into its bar (one toolbar over the page);
+  // standing alone the view keeps them on a row of its own.
+  const toolbarSlot = useReaderToolbarSlot();
+  const displayControls = (
+    <>
+      <ReaderDisplayControls
+        preferences={{ fontSize, lineWidth, serif, readerTheme, spreadMode }}
+        onChange={updatePreferences}
+      />
+      <div className="flex shrink-0 items-center gap-0.5">
+        <PreferenceButton
+          label={t("Previous {{unit}}", { unit: t(unitLabel(unit)) })}
+          icon={ChevronLeft}
+          disabled={!canPrev}
+          onClick={() => setLocator((current) => Math.max(1, current - 1))}
+        />
+        <PreferenceButton
+          label={t("Next {{unit}}", { unit: t(unitLabel(unit)) })}
+          icon={ChevronRight}
+          disabled={!canNext}
+          onClick={() =>
+            setLocator((current) => Math.min(unitCount, current + 1))
+          }
+        />
+      </div>
+    </>
+  );
+
   return (
     <div
       ref={readerRootRef}
@@ -550,32 +590,13 @@ export function TextUnitView({
           the new value on press, which the silent spans never did), and the
           position is the header's to state, since that is the one line that is
           there in every render mode. What is left here is what you can *do*. */}
-      <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[var(--border)] px-2 py-2 sm:px-3">
-        {/* #1641: scroll display controls independently so a narrow reader
-            never hides the only way to reach the next section. */}
-        <div className="min-w-0 flex-1 overflow-x-auto">
-          <ReaderDisplayControls
-            preferences={{ fontSize, lineWidth, serif, readerTheme, spreadMode }}
-            onChange={updatePreferences}
-          />
-        </div>
-        <div className="flex shrink-0 items-center gap-0.5">
-          <PreferenceButton
-            label={t("Previous {{unit}}", { unit: t(unitLabel(unit)) })}
-            icon={ChevronLeft}
-            disabled={!canPrev}
-            onClick={() => setLocator((current) => Math.max(1, current - 1))}
-          />
-          <PreferenceButton
-            label={t("Next {{unit}}", { unit: t(unitLabel(unit)) })}
-            icon={ChevronRight}
-            disabled={!canNext}
-            onClick={() =>
-              setLocator((current) => Math.min(unitCount, current + 1))
-            }
-          />
-        </div>
-      </div>
+      {toolbarSlot
+        ? createPortal(displayControls, toolbarSlot)
+        : (
+          <div className="flex shrink-0 items-center justify-between gap-2 px-2 pb-1 pt-2 sm:px-4">
+            {displayControls}
+          </div>
+        )}
 
       <div
         ref={containerRef}
@@ -595,6 +616,15 @@ export function TextUnitView({
           <>
           <article
             ref={articleRef}
+            // The sheet's corner label, drawn by CSS from this attribute so it
+            // never enters the text the selection offsets are measured in.
+            data-page-label={
+              !paperSheet
+                ? undefined
+                : unit === "page"
+                  ? t("p. {{page}}", { page: locator })
+                  : `${t(unitLabel(unit))} ${locator}`
+            }
             // The sheet. Text used to run edge to edge on the same white as
             // everything around it, so the chosen line width was invisible and
             // the reading column had no boundary to sit inside — four white
@@ -609,7 +639,7 @@ export function TextUnitView({
             // the mastery cards draw themselves with.
             className={`mx-auto leading-[1.75] selection:bg-[color-mix(in_srgb,var(--primary)_20%,transparent)] ${
               paperSheet
-                ? "rounded-2xl border border-[var(--border)] bg-[var(--card)] px-6 py-8 shadow-[0_1px_3px_rgba(0,0,0,0.06),0_10px_30px_-16px_rgba(0,0,0,0.14)] sm:px-10 "
+                ? "relative rounded-lg border border-[var(--border)] bg-[var(--card)] px-6 pb-12 pt-10 shadow-[0_10px_30px_rgba(60,50,30,0.07)] before:pointer-events-none before:absolute before:right-5 before:top-4 before:font-sans before:text-[12px] before:tabular-nums before:text-[var(--muted-foreground)] before:content-[attr(data-page-label)] sm:px-14 sm:pt-12 "
                 : ""
             }${isWebMarkdown ? "" : "whitespace-pre-wrap "}${
               serif ? "font-serif" : "font-sans"
@@ -622,6 +652,13 @@ export function TextUnitView({
                 : `${lineWidth}ch`,
               fontSize: `${fontSize}px`,
               color: readerTheme === "auto" ? "var(--foreground)" : "inherit",
+              transition: "box-shadow 400ms ease",
+              ...(flashing
+                ? {
+                    boxShadow:
+                      "0 0 0 3px color-mix(in srgb, var(--success) 45%, transparent)",
+                  }
+                : {}),
             }}
           >
             {!text.trim() ? (

@@ -3199,6 +3199,15 @@ class LearningService:
                         "avg_mastery_pct": round(total_mastery / total_kps * 100)
                         if total_kps
                         else 0,
+                        # Waypoints the route may advance past (assessed or learner-claimed).
+                        "mastered_kp_count": len(
+                            {
+                                kp.id
+                                for m in progress.modules
+                                for kp in m.knowledge_points
+                                if policy.is_mastered(progress, kp)
+                            }
+                        ),
                         "updated_at": progress.updated_at,
                     }
                 )

@@ -40,7 +40,7 @@ export function OptionBars({ question }: { question: PracticeReport["questions"]
         const share = total ? Math.round((100 * n) / total) : 0;
         return (
           <li key={key} className="flex items-center gap-2 text-[11.5px]">
-            <span className={`w-40 truncate ${right.has(key) ? "font-semibold text-emerald-700 dark:text-emerald-400" : ""}`}>
+            <span className={`w-40 truncate ${right.has(key) ? "font-semibold text-emerald-700" : ""}`}>
               {label}
             </span>
             <span className="h-1.5 w-28 overflow-hidden rounded-full bg-[var(--muted)]">
@@ -90,7 +90,7 @@ export function AttemptReview({
       </div>
       <ol className="space-y-2">
         {attempt.questions.map((q, index) => (
-          <li key={q.question_id} className="space-y-1 rounded-lg bg-[var(--muted)]/40 p-2 text-[12.5px]">
+          <li key={q.question_id} className="space-y-1 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[12.5px]">
             <p className="whitespace-pre-line"><span className="font-semibold">{index + 1}.</span> {q.question}</p>
             {q.answer != null && (
               <p className="whitespace-pre-line rounded bg-[var(--background)] p-1.5">

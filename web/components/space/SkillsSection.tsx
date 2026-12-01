@@ -413,7 +413,7 @@ export default function SkillsSection() {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setImportOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--foreground)] shadow-sm transition-colors hover:bg-[var(--muted)]/50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--foreground)] shadow-sm transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
             >
               <Store size={13} strokeWidth={1.9} />
               {t("Import from EduHub")}
@@ -434,12 +434,12 @@ export default function SkillsSection() {
         className={`overflow-hidden rounded-xl border transition-colors ${
           tagManagerOpen
             ? "border-[var(--border)] bg-[var(--card)] shadow-sm"
-            : "border-[var(--border)]/60 bg-[var(--card)]/40"
+            : "border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)]"
         }`}
       >
         <button
           onClick={() => setTagManagerOpen((v) => !v)}
-          className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-[var(--muted)]/30"
+          className="flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
         >
           <span className="flex items-center gap-2 text-[13px] font-medium text-[var(--foreground)]">
             <TagIcon
@@ -461,7 +461,7 @@ export default function SkillsSection() {
         </button>
 
         {tagManagerOpen && (
-          <div className="border-t border-[var(--border)]/70 px-4 pb-4 pt-3">
+          <div className="border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-4 pb-4 pt-3">
             <p className="mb-3 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
               {t(
                 "Tags help you group skills by purpose. Renaming a tag updates every skill using it.",
@@ -471,7 +471,7 @@ export default function SkillsSection() {
               {tagVocab.map((tag) => (
                 <div
                   key={tag}
-                  className="flex items-center justify-between gap-2 rounded-lg bg-[var(--muted)]/40 px-3 py-1.5"
+                  className="flex items-center justify-between gap-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-1.5"
                 >
                   {renamingTag?.original === tag ? (
                     <input
@@ -492,7 +492,7 @@ export default function SkillsSection() {
                     />
                   ) : (
                     <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--foreground)]">
-                      <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[var(--foreground)]/40" />
+                      <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[color-mix(in_srgb,var(--foreground)_40%,transparent)]" />
                       {tag}
                       <span className="text-[var(--muted-foreground)]">
                         ({tagCounts.get(tag) ?? 0})
@@ -514,7 +514,7 @@ export default function SkillsSection() {
                     <Tooltip label={t("Delete")} side="top">
                       <button
                         onClick={() => void handleDeleteTag(tag)}
-                        className="rounded p-1 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-950/30"
+                        className="rounded p-1 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-500"
                         aria-label={t("Delete")}
                       >
                         <Trash2 size={12} />
@@ -579,7 +579,7 @@ export default function SkillsSection() {
       </div>
 
       {errorMsg && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
           {errorMsg}
         </div>
       )}
@@ -589,8 +589,8 @@ export default function SkillsSection() {
           <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : skills.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/40 px-6 py-14 text-center">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--muted)]/60 text-[var(--muted-foreground)]">
+        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
             <Sparkles size={18} />
           </div>
           <p className="text-[14px] font-medium text-[var(--foreground)]">
@@ -637,11 +637,11 @@ export default function SkillsSection() {
                       void openView(skill);
                     }
                   }}
-                  className="group relative flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[var(--foreground)]/30 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
+                  className="group relative flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
                 >
                   <div className="mb-2 flex items-start justify-between gap-2">
                     <div className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border)]/60 bg-[var(--background)] text-[var(--muted-foreground)]">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] text-[var(--muted-foreground)]">
                         <Wand2 size={13} strokeWidth={1.6} />
                       </span>
                       <div className="min-w-0">
@@ -661,7 +661,7 @@ export default function SkillsSection() {
                             {skill.description}
                           </p>
                         ) : (
-                          <p className="mt-0.5 text-[12px] italic text-[var(--muted-foreground)]/60">
+                          <p className="mt-0.5 text-[12px] italic text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
                             {t("No description.")}
                           </p>
                         )}
@@ -692,7 +692,7 @@ export default function SkillsSection() {
                               void handleDelete(skill.name);
                             }}
                             disabled={deleting === skill.name}
-                            className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50 dark:hover:bg-red-950/30"
+                            className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                             aria-label={t("Delete")}
                           >
                             {deleting === skill.name ? (
@@ -715,16 +715,16 @@ export default function SkillsSection() {
                             e.stopPropagation();
                             setFilterTag(tag);
                           }}
-                          className="inline-flex items-center gap-1 rounded-full border border-[var(--border)]/60 bg-[var(--muted)]/40 px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--foreground)]/30 hover:text-[var(--foreground)]"
+                          className="inline-flex items-center gap-1 rounded-full border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)]"
                         >
-                          <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[var(--foreground)]/40" />
+                          <span className="inline-flex h-1.5 w-1.5 rounded-full bg-[color-mix(in_srgb,var(--foreground)_40%,transparent)]" />
                           {tag}
                         </button>
                       ))}
                     </div>
                   ) : (
                     <div className="mt-auto pt-2">
-                      <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-[var(--border)] px-2 py-0.5 text-[10.5px] text-[var(--muted-foreground)]/70">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-dashed border-[var(--border)] px-2 py-0.5 text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                         <TagIcon size={10} />
                         {t("Untagged")}
                       </span>
@@ -800,7 +800,7 @@ export default function SkillsSection() {
                   <Loader2 size={18} className="animate-spin" />
                 </div>
               ) : viewer.error ? (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12.5px] text-red-700 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-300">
+                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12.5px] text-red-700">
                   {viewer.error}
                 </div>
               ) : (
@@ -850,17 +850,17 @@ export default function SkillsSection() {
                     })
                   }
                   placeholder={t("e.g. socratic-math-mentor")}
-                  className={`w-full rounded-lg border bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[var(--foreground)]/25 ${
+                  className={`w-full rounded-lg border bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] ${
                     editorNameInvalid
-                      ? "border-red-400 dark:border-red-600"
+                      ? "border-red-400"
                       : "border-[var(--border)]"
                   }`}
                 />
                 <p
                   className={`mt-1 text-[11px] transition-colors ${
                     editorNameInvalid
-                      ? "text-red-500 dark:text-red-400"
-                      : "text-[var(--muted-foreground)]/70"
+                      ? "text-red-500"
+                      : "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
                   }`}
                 >
                   {t("Lowercase letters, digits, and hyphens only.")}
@@ -877,7 +877,7 @@ export default function SkillsSection() {
                     setEditor({ ...editor, description: e.target.value })
                   }
                   placeholder={t("Short summary used by Auto mode")}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[var(--foreground)]/25"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
                 />
               </div>
 
@@ -887,7 +887,7 @@ export default function SkillsSection() {
                 </label>
                 <div className="flex flex-wrap gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] p-2">
                   {availableTagsForEditor.length === 0 && (
-                    <span className="px-1 text-[11px] italic text-[var(--muted-foreground)]/70">
+                    <span className="px-1 text-[11px] italic text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                       {t("No tags yet — add one below.")}
                     </span>
                   )}
@@ -901,7 +901,7 @@ export default function SkillsSection() {
                         className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11.5px] transition-colors ${
                           active
                             ? "bg-[var(--foreground)] text-[var(--background)]"
-                            : "border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--foreground)]/30 hover:text-[var(--foreground)]"
+                            : "border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)]"
                         }`}
                       >
                         {active ? (
@@ -931,7 +931,7 @@ export default function SkillsSection() {
                     type="button"
                     onClick={() => void handleCreateEditorTag()}
                     disabled={!editorTagDraft.trim()}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--muted)]/40 px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-40"
                   >
                     <Plus size={12} strokeWidth={2.2} />
                     {t("Add")}
@@ -950,9 +950,9 @@ export default function SkillsSection() {
                   }
                   rows={14}
                   spellCheck={false}
-                  className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12px] leading-relaxed outline-none transition-colors focus:border-[var(--foreground)]/25"
+                  className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12px] leading-relaxed outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
                 />
-                <p className="mt-1 text-[11px] text-[var(--muted-foreground)]/70">
+                <p className="mt-1 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                   {t(
                     "YAML frontmatter is optional and is auto-managed for name, description, and tags.",
                   )}
@@ -960,7 +960,7 @@ export default function SkillsSection() {
               </div>
 
               {editor.error && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
                   {editor.error}
                 </div>
               )}
@@ -1021,14 +1021,14 @@ function TagFilterChip({
         active
           ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
           : muted
-            ? "border-dashed border-[var(--border)] text-[var(--muted-foreground)]/80 hover:text-[var(--foreground)]"
-            : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--foreground)]/30 hover:text-[var(--foreground)]"
+            ? "border-dashed border-[var(--border)] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] hover:text-[var(--foreground)]"
+            : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >
       {label}
       <span
         className={`tabular-nums ${
-          active ? "opacity-80" : "text-[var(--muted-foreground)]/70"
+          active ? "opacity-80" : "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
         }`}
       >
         {count}

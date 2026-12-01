@@ -51,11 +51,20 @@ export function useReadingLearningMode(workspaceId: string) {
   const [companionOpen, setCompanionOpen] = useState(() =>
     learning ? false : (learningSnapshot?.companionOpen ?? true)
   )
-  // The outline starts closed: a learner opens a collection to read, and the
-  // page is the thing to show. Learning mode still opens it on entry.
+  // The left column (materials, outline and this document's marks) starts
+  // open where it docks beside the page — a desktop has the room, and the
+  // marks were otherwise never seen. On a phone it would be a sheet over the
+  // page, so it stays closed there. Learning mode always opens it on entry.
   const [navigatorOpen, setNavigatorOpen] = useState(() =>
     learning ? true : (learningSnapshot?.navigatorOpen ?? false)
   )
+  const restoredNavigator = learning || learningSnapshot !== null
+  useEffect(() => {
+    if (restoredNavigator) return
+    if (window.matchMedia?.('(min-width: 1024px)').matches) setNavigatorOpen(true)
+    // Entry-time default only; afterwards the learner's toggles rule.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   const mainRef = useRef<HTMLElement | null>(null)
 
   const openLearning = useCallback(() => {

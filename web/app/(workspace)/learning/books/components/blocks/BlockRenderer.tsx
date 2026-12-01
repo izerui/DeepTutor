@@ -138,25 +138,25 @@ export default function BlockRenderer({
       | { kind?: string; message?: string; retryable?: boolean }
       | undefined;
     return (
-      <div className="rounded-2xl border border-rose-300/60 bg-rose-50 px-4 py-3 text-sm text-rose-900 dark:border-rose-500/40 dark:bg-rose-500/10 dark:text-rose-100">
+      <div className="rounded-2xl border border-[color-mix(in_srgb,var(--destructive)_35%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_6%,var(--card))] px-4 py-3 text-[14px] text-[var(--destructive)]">
         <div className="mb-1 flex items-center gap-2 font-medium">
           <AlertTriangle className="h-4 w-4" />
           {t("{{type}} block failed", { type: t(block.type) })}
         </div>
         {failure?.kind && (
-          <div className="mb-1 text-[11px] uppercase tracking-wider opacity-70">
+          <div className="mb-1 text-[12px] font-medium">
             {failure.kind}
             {failure.retryable === false ? ` · ${t("not retryable")}` : ""}
           </div>
         )}
-        <div className="text-xs opacity-80">
+        <div className="text-[13px]">
           {block.error || failure?.message || t("Unknown error")}
         </div>
         {onRegenerate && (
           <button
             onClick={() => onRegenerate(block)}
             disabled={regenerateDisabled}
-            className="mt-2 inline-flex items-center gap-1 rounded-md border border-rose-400/60 bg-white/40 px-2 py-1 text-xs font-medium hover:bg-white/60 dark:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+            className="mt-2 inline-flex items-center gap-1 rounded-full border border-current px-3 py-1 text-[13px] font-medium hover:bg-[var(--card)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {regenerating && <Loader2 className="h-3 w-3 animate-spin" />}
             {regenerating ? t("Retrying…") : t("Retry")}
@@ -338,7 +338,7 @@ export default function BlockRenderer({
                           setShowTypeMenu(false);
                           onChangeType(block, type);
                         }}
-                        className="block w-full rounded px-2 py-1 text-left text-xs hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                        className="block w-full rounded-lg px-2 py-1.5 text-left text-[13px] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                       >
                         {t(type)}
                       </button>
@@ -398,8 +398,8 @@ export default function BlockRenderer({
                 }
                 className={`pointer-events-auto rounded p-1 ${
                   confirmDelete
-                    ? "bg-rose-500/15 text-rose-600 dark:text-rose-300"
-                    : "hover:bg-rose-100 hover:text-rose-700 dark:hover:bg-rose-500/10 dark:hover:text-rose-200"
+                    ? "bg-[color-mix(in_srgb,var(--destructive)_12%,transparent)] text-[var(--destructive)]"
+                    : "hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)]"
                 }`}
               >
                 <Trash2 className="h-3.5 w-3.5" />

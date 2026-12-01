@@ -84,7 +84,7 @@ export default function MathAnimatorViewer({
   return (
     <div
       ref={rootRef}
-      className={bare ? "space-y-3" : "mb-3 space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)]/70 p-3"}
+      className={bare ? "space-y-3" : "mb-3 space-y-3 rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] p-3"}
     >
       {videos.length > 0 ? (
         <section className="space-y-2">
@@ -157,7 +157,7 @@ export default function MathAnimatorViewer({
 
       {!bare && result.render.visual_review &&
       result.render.visual_review.passed === false ? (
-        <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-2.5 text-[12px] leading-[1.6] text-amber-900 dark:text-amber-200">
+        <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3 py-2.5 text-[12px] leading-[1.6] text-amber-900">
           <div className="font-medium">
             {t("Visual review warning:")}{" "}
             {result.render.visual_review.summary ||

@@ -62,11 +62,22 @@ export function WorkspaceMenu({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  const groups: Array<[string, string, WorkspaceMenuItem[] | undefined]> = [
-    ["collection", t("Collection"), collection],
-    ["material", t("Document"), sections.material],
-    ["conversation", t("Conversation"), sections.conversation],
+  // Actions are tiles in one grid, whoever owns them — the learner is
+  // looking for "export" or "organize", not for which panel holds it.
+  // Settings that stay on (follow the assistant, annotations) read as
+  // switches, so they keep a row each under the grid.
+  const all = [
+    ...collection,
+    ...(sections.material ?? []),
+    ...(sections.conversation ?? []),
   ];
+  const actions = all.filter((item) => item.active === undefined);
+  const toggles = all.filter((item) => item.active !== undefined);
+  const select = (item: WorkspaceMenuItem) => {
+    // A toggle stays open so the learner sees it flip.
+    if (item.active === undefined) setOpen(false);
+    item.onSelect();
+  };
 
   return (
     <div className="relative">
@@ -74,12 +85,12 @@ export function WorkspaceMenu({
         <button
           type="button"
           onClick={() => setOpen((current) => !current)}
-          className="flex size-7 items-center justify-center rounded-md text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]"
+          className="flex size-7 shrink-0 items-center justify-center rounded-full text-[var(--muted-foreground)] md:size-8 transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
           aria-label={t("More")}
           aria-haspopup="menu"
           aria-expanded={open}
         >
-          <MoreHorizontal size={14} />
+          <MoreHorizontal size={16} />
         </button>
       </Tooltip>
       {open && (
@@ -88,41 +99,57 @@ export function WorkspaceMenu({
           <div
             role="menu"
             aria-label={t("More")}
-            className="absolute right-0 top-8 z-40 max-h-[calc(100vh-4rem)] w-64 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 text-[12px] shadow-md dark:bg-[var(--popover)]"
+            className="absolute right-0 top-9 z-40 max-h-[calc(100vh-4rem)] w-[min(420px,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 text-[13px] shadow-[0_20px_50px_rgba(0,0,0,.14)]"
           >
-            {groups.map(([key, heading, items], index) => {
-              if (!items?.length) return null;
-              return (
-                <div key={key}>
-                  {index > 0 && (
-                    <div
-                      className="mx-1.5 my-1 h-px bg-[var(--border)]"
-                      aria-hidden
-                    />
-                  )}
-                  <p className="px-2.5 pb-0.5 pt-1.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
-                    {heading}
-                  </p>
-                  {items.map((item) => (
-                    <MenuItem
+            <p className="px-1 pb-2.5 font-serif text-[16px] font-bold text-[var(--foreground)]">
+              {t("What else this material can do")}
+            </p>
+            {actions.length > 0 && (
+              <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                {actions.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
                       key={item.key}
-                      icon={item.icon}
-                      label={item.label}
-                      hint={item.hint}
-                      active={item.active}
-                      spinning={item.spinning}
+                      type="button"
                       disabled={item.disabled}
-                      mobileOnly={item.mobileOnly}
-                      onClick={() => {
-                        // A toggle stays open so the learner sees it flip.
-                        if (item.active === undefined) setOpen(false);
-                        item.onSelect();
-                      }}
-                    />
-                  ))}
-                </div>
-              );
-            })}
+                      onClick={() => select(item)}
+                      className={`${item.mobileOnly ? "md:hidden " : ""}flex min-h-[86px] flex-col items-start gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-2.5 text-left text-[var(--foreground)] transition hover:border-[var(--ring)] hover:bg-[var(--card)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[var(--border)] disabled:hover:bg-[var(--background)]`}
+                    >
+                      <Icon
+                        size={17}
+                        className={`shrink-0 text-[var(--muted-foreground)] ${item.spinning ? "animate-spin" : ""}`}
+                      />
+                      <span className="text-[13px] font-medium leading-snug">
+                        {item.label}
+                      </span>
+                      {item.hint ? (
+                        <span className="line-clamp-2 text-[12px] leading-snug text-[var(--muted-foreground)]">
+                          {item.hint}
+                        </span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+            {toggles.length > 0 && (
+              <div className="mt-2 border-t border-[var(--border)] pt-1.5">
+                {toggles.map((item) => (
+                  <MenuItem
+                    key={item.key}
+                    icon={item.icon}
+                    label={item.label}
+                    hint={item.hint}
+                    active={item.active}
+                    spinning={item.spinning}
+                    disabled={item.disabled}
+                    mobileOnly={item.mobileOnly}
+                    onClick={() => select(item)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </>
       )}

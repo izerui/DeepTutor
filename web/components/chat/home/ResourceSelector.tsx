@@ -111,8 +111,8 @@ export default function ResourceSelector({
             open
               ? "bg-[var(--muted)] text-[var(--foreground)]"
               : count > 0
-                ? "text-[var(--primary)] hover:bg-[var(--primary)]/[0.07]"
-                : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+                ? "text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_7%,transparent)]"
+                : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
           }`}
         >
           <Icon size={16} strokeWidth={1.7} className="shrink-0" />
@@ -190,8 +190,8 @@ export default function ResourceSelector({
                       unavailable && !active
                         ? "cursor-not-allowed opacity-45"
                         : active
-                          ? "bg-[var(--primary)]/[0.06] active:bg-[var(--muted)]/70"
-                          : "hover:bg-[var(--muted)]/45 active:bg-[var(--muted)]/70"
+                          ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"
+                          : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)] active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"
                     }`}
                   >
                     <Icon

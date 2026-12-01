@@ -201,7 +201,7 @@ export function ListingPanel({
         {t("Nobody receives it until they join from the learning market.")}
       </p>
       {showReason && (
-        <p role="note" className="rounded-lg bg-red-500/10 p-2 text-[12px] text-red-700 dark:text-red-300">
+        <p role="note" className="rounded-lg bg-red-500/10 p-2 text-[12px] text-red-700">
           {listing.status === "rejected"
             ? t("Not approved: {{reason}}", { reason: listing.reason })
             : t("Taken out of the market by the platform: {{reason}}", { reason: listing.reason })}
@@ -240,7 +240,7 @@ export function ListingPanel({
         <p className="text-[12px] text-[var(--muted-foreground)]">
           {t("It is still private. It becomes public when you submit; only people who join it can read it.")}
         </p>
-      ) : listing.not_ready && <p className="text-[12px] text-amber-700 dark:text-amber-300">{serverMessage(listing.not_ready, t)}</p>}
+      ) : listing.not_ready && <p className="text-[12px] text-amber-700">{serverMessage(listing.not_ready, t)}</p>}
       {(!listing.not_ready || privateItem) && missing && buttons.includes("submit") && (
         <p className="text-[12px] text-[var(--muted-foreground)]">{missing}</p>
       )}

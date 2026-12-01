@@ -1027,7 +1027,8 @@ body[data-picker-open] .dt-breathing-text {
 }
 @media (min-width: 768px) {
   .dt-viewer-panel {
-    top: var(--viewer-inset);
+    /* Below the 60px desktop top navigation (TopNav). */
+    top: calc(60px + var(--viewer-inset));
     right: var(--viewer-inset);
     bottom: var(--viewer-inset);
     height: auto;
@@ -1462,4 +1463,26 @@ a[href^="#dt-locator-"]:hover {
 .learning-text .learning-text-excluded {
   font-size: 16px;
   line-height: 1.5;
+}
+
+/* Reader selection toolbar: a dark floating bar over the warm page (2026-12
+   redesign). Everything inside reads the palette tokens, so re-pointing them
+   here inverts its buttons and text without touching the components. The
+   phone bottom sheet (.dt-reader-sheet) stays light. */
+.dt-reader-popover {
+  --popover: #22211f;
+  --popover-foreground: #f2efe7;
+  --foreground: #f2efe7;
+  --muted-foreground: #c9c4b8;
+  --muted: #3a3833;
+  --secondary: #2e2d2a;
+  --accent: #3a3833;
+  --accent-foreground: #f2efe7;
+  --card: #2e2d2a;
+  --border: #3a3833;
+  --input: #3a3833;
+  --primary: #f7f6f2;
+  --primary-foreground: #1b1b1a;
+  --ring: #c9c4b8;
+  color: var(--foreground);
 }

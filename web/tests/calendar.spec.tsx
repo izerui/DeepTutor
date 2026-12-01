@@ -28,6 +28,7 @@ vi.mock('@/hooks/useActiveWorkspaceId', () => ({ useActiveWorkspaceId: () => '' 
 let events: Occurrence[]
 let revision: number
 let failSave: boolean
+let reviewDays: { date: string; mastery: number; practice: number; paths: { id: string; title: string; count: number }[] }[]
 const calendar = {
   id: 'default',
   name: '',
@@ -43,6 +44,7 @@ beforeEach(() => {
   events = []
   revision = 0
   failSave = false
+  reviewDays = []
   window.history.replaceState({}, '', '/calendar?dt_workspace=')
   vi.stubGlobal('EventSource', undefined)
   vi.stubGlobal(
@@ -60,7 +62,7 @@ beforeEach(() => {
         return Response.json({ calendars: [calendar], revision })
       if (path === '/api/calendar/task-blocks') return Response.json({})
       if (path === '/api/calendar/layers')
-        return Response.json({ workspace_id: '', reviews: [], automations: [], footprints: [] })
+        return Response.json({ workspace_id: '', reviews: reviewDays, automations: [], footprints: [] })
       if (path === '/api/calendar/export.ics')
         return new Response('BEGIN:VCALENDAR\r\nEND:VCALENDAR\r\n', {
           status: 200,
@@ -114,11 +116,70 @@ it('creates an event, shows it in the agenda, and deletes it with undo available
   await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
   expect(events[0].title).toBe('Study algebra')
   fireEvent.click(screen.getByRole('tab', { name: 'Agenda' }))
-  fireEvent.click(await screen.findByRole('button', { name: /Study algebra/ }))
+  fireEvent.click(await within(screen.getByRole('main')).findByRole('button', { name: /Study algebra/ }))
   fireEvent.click(screen.getByRole('button', { name: 'Delete event' }))
   fireEvent.click(screen.getByRole('button', { name: 'Delete' }))
   expect(await screen.findByRole('button', { name: 'Undo' })).toBeInTheDocument()
   expect(events).toHaveLength(0)
+})
+
+it('lists today in the sidebar, dots busy days and marks system items read-only', async () => {
+  const today = new Date()
+  const key = dateKey(today)
+  events = [
+    {
+      id: 'e1',
+      event_id: 'e1',
+      occurrence: key,
+      calendar_id: 'default',
+      title: 'Algebra lesson',
+      all_day: true,
+      start: key,
+      end: dateKey(addDays(today, 1)),
+      series_id: null,
+      recurring: false,
+      reminder_times: [],
+    } as unknown as Occurrence,
+  ]
+  reviewDays = [{ date: key, mastery: 2, practice: 0, paths: [{ id: 'p1', title: 'Limits', count: 2 }] }]
+  mount()
+  const todayList = await screen.findByRole('region', { name: 'Today' })
+  await waitFor(() => expect(within(todayList).getByText('Algebra lesson')).toBeInTheDocument())
+  expect(within(todayList).getByText('2 reviews due')).toBeInTheDocument()
+  expect(within(todayList).getByRole('img', { name: 'Read-only' })).toBeInTheDocument()
+  // The small month dots today; the main grid locks the review chip.
+  const label = new Intl.DateTimeFormat('en', { year: 'numeric', month: 'long', day: 'numeric' }).format(today)
+  await waitFor(() =>
+    expect(screen.getByRole('gridcell', { name: `${label} · Has events` })).toBeInTheDocument()
+  )
+  fireEvent.click(screen.getByRole('tab', { name: 'Agenda' }))
+  const review = await within(screen.getByRole('main')).findByRole('button', { name: /2 reviews due/ })
+  expect(review).toHaveTextContent('Read-only')
+  fireEvent.click(review)
+  expect(await screen.findByRole('note')).toHaveTextContent('Read-only')
+  expect(screen.queryByRole('button', { name: 'Edit event' })).not.toBeInTheDocument()
+})
+
+it('exports every calendar from the toolbar', async () => {
+  const originalCreate = URL.createObjectURL
+  const originalRevoke = URL.revokeObjectURL
+  URL.createObjectURL = vi.fn(() => 'blob:x')
+  URL.revokeObjectURL = vi.fn()
+  try {
+    mount()
+    fireEvent.click(await screen.findByRole('button', { name: 'Export ICS' }))
+    await waitFor(() =>
+      expect(
+        vi.mocked(fetch).mock.calls.some(([url]) => {
+          const value = String(url)
+          return value.includes('/api/calendar/export.ics') && !value.includes('calendar_id=')
+        })
+      ).toBe(true)
+    )
+  } finally {
+    URL.createObjectURL = originalCreate
+    URL.revokeObjectURL = originalRevoke
+  }
 })
 
 it('retains the editor draft when saving fails', async () => {

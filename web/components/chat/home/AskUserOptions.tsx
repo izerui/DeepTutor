@@ -1302,8 +1302,8 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
                 className={
                   "flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11.5px] font-medium transition-all " +
                   (isActive
-                    ? "border-[var(--foreground)]/35 bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] text-[var(--foreground)]"
-                    : "border-[var(--border)] bg-transparent text-[var(--muted-foreground)] hover:border-[var(--foreground)]/25 hover:text-[var(--foreground)]") +
+                    ? "border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] text-[var(--foreground)]"
+                    : "border-[var(--border)] bg-transparent text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] hover:text-[var(--foreground)]") +
                   " disabled:cursor-not-allowed disabled:opacity-60"
                 }
               >
@@ -1312,7 +1312,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
                     "flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] " +
                     (answered
                       ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-                      : "bg-[var(--muted)]/60 text-[var(--muted-foreground)]")
+                      : "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]")
                   }
                 >
                   {answered ? "✓" : idx + 1}
@@ -1354,14 +1354,14 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
         </div>
       )}
 
-      <div className="mt-2 flex items-center justify-between gap-2 border-t border-[var(--border)]/60 pt-2">
+      <div className="mt-2 flex items-center justify-between gap-2 border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] pt-2">
         <div className="flex min-w-0 flex-1 items-center">
           {totalQuestions > 1 && activeIdx > 0 ? (
             <button
               type="button"
               onClick={() => setActiveIdx((idx) => Math.max(0, idx - 1))}
               disabled={locked}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-transparent px-2 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--foreground)]/30 hover:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-transparent px-2 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft size={14} strokeWidth={2} />
               <span>{t("Previous question")}</span>
@@ -1387,7 +1387,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
               type="button"
               onClick={skipQuestion}
               disabled={locked}
-              className="rounded-md border border-[var(--border)] px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--foreground)]/30 hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-md border border-[var(--border)] px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Skip")}
             </button>
@@ -1543,7 +1543,7 @@ const QuestionBody = memo(function QuestionBody({
                 placeholder={question.placeholder ?? t("Type your reply…")}
                 rows={2}
                 disabled={locked}
-                className="min-h-[1.5rem] w-full resize-y bg-transparent pt-0.5 text-[14px] leading-snug text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]/80 disabled:opacity-60"
+                className="min-h-[1.5rem] w-full resize-y bg-transparent pt-0.5 text-[14px] leading-snug text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] disabled:opacity-60"
               />
             </div>
           ) : (
@@ -1628,7 +1628,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
         >
           <ChevronDown
             size={12}
-            className={`shrink-0 text-[var(--muted-foreground)]/50 transition-transform ${
+            className={`shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] transition-transform ${
               collapsed ? "-rotate-90" : ""
             }`}
           />
@@ -1636,7 +1636,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
             {t("Your answers")}
           </span>
           {collapsed && (
-            <span className="text-[11px] text-[var(--muted-foreground)]/45">
+            <span className="text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
               · {answeredCount}/{payload.questions.length} {t("answered")}
             </span>
           )}
@@ -1655,7 +1655,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
                   {value ? (
                     <InlineMarkdown content={value} />
                   ) : (
-                    <span className="font-normal italic text-[var(--muted-foreground)]/70">
+                    <span className="font-normal italic text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                       {t("(skipped)")}
                     </span>
                   )}

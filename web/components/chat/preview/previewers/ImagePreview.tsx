@@ -24,7 +24,7 @@ export default function ImagePreview({
 
   return (
     <div
-      className="relative flex h-full w-full items-center justify-center bg-[var(--muted)]/30"
+      className="relative flex h-full w-full items-center justify-center bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
       style={{
         backgroundImage:
           "linear-gradient(45deg, rgba(0,0,0,0.04) 25%, transparent 25%), " +

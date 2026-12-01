@@ -27,7 +27,7 @@ export default function VideoLessonProgress({
 
   return (
     <div
-      className="mb-3 rounded-2xl border border-[var(--border)] bg-[var(--card)]/70 p-3"
+      className="mb-3 rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] p-3"
       data-testid="video-lesson-progress"
       aria-live="polite"
     >

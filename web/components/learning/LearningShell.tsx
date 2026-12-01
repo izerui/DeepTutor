@@ -92,7 +92,7 @@ export function LearningErrorState({
   return (
     <div
       role="alert"
-      className="my-4 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--destructive)]/20 bg-[var(--destructive)]/5 p-4 text-sm"
+      className="my-4 flex flex-wrap items-center gap-3 rounded-xl border border-[color-mix(in_srgb,var(--destructive)_20%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] p-4 text-sm"
     >
       <AlertCircle size={16} className="shrink-0 text-[var(--destructive)]" />
       <span className="min-w-0 flex-1">{message}</span>
@@ -117,7 +117,7 @@ export function LearningSkeleton({ count = 3 }: { count?: number }) {
       {Array.from({ length: count }, (_, index) => (
         <div
           key={index}
-          className="h-20 animate-pulse rounded-xl border border-[var(--border)] bg-[var(--muted)]/60 motion-reduce:animate-none"
+          className="h-20 animate-pulse rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] motion-reduce:animate-none"
         />
       ))}
     </div>

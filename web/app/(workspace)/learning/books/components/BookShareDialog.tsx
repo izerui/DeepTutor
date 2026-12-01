@@ -138,12 +138,12 @@ function SharingForm({ book, isAdmin, onClose, onChanged }: {
           </select>
         </label>)}
       </fieldset>}
-      {makingPublic && issues.length > 0 && <ul className="space-y-1 text-amber-700 dark:text-amber-300">
+      {makingPublic && issues.length > 0 && <ul className="space-y-1 text-amber-700">
         {issues.map(issue => <li key={`${issue.ref}:${issue.kb_id}`}>{issue.name}: {t(ISSUE_MESSAGES[issue.code])}</li>)}
       </ul>}
       {makingPublic && !!sharing?.kbs.missing.length && <p>{t("Some knowledge bases of this book no longer exist: {{items}}", { items: sharing.kbs.missing.join(", ") })}</p>}
       {!makingPublic && otherReferences.total > 0 && !impact && <p>{describeOtherReferences(otherReferences, t)}</p>}
-      {!makingPublic && impact && <p role="alert" className="whitespace-pre-line text-amber-700 dark:text-amber-300">
+      {!makingPublic && impact && <p role="alert" className="whitespace-pre-line text-amber-700">
         {describeWithdrawalImpact(impact, t)}
       </p>}
       {isAdmin && makingPublic && issues.length > 0 && <label className="flex items-start gap-2">

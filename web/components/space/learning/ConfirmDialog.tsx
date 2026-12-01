@@ -43,7 +43,7 @@ export function ConfirmDialog({
             className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
               destructive
                 ? "bg-red-500/10 text-red-600"
-                : "bg-[var(--muted-foreground)]/10 text-[var(--muted-foreground)]"
+                : "bg-[color-mix(in_srgb,var(--muted-foreground)_10%,transparent)] text-[var(--muted-foreground)]"
             }`}
           >
             <AlertTriangle className="h-4 w-4" />

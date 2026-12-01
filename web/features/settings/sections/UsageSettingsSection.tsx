@@ -95,7 +95,7 @@ export default function UsageSettingsSection() {
       {error && (
         <div
           role="alert"
-          className="mb-5 flex items-center justify-between rounded-lg bg-[var(--destructive)]/5 px-3 py-2 text-xs text-[var(--destructive)]"
+          className="mb-5 flex items-center justify-between rounded-lg bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-xs text-[var(--destructive)]"
         >
           <span>
             {t('Unable to load usage statistics.')}
@@ -151,7 +151,7 @@ export default function UsageSettingsSection() {
               <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
                 <table className="w-full min-w-[720px] text-xs tabular-nums">
                   <thead>
-                    <tr className="border-b border-[var(--border)] bg-[var(--muted)]/40 text-[11px] text-[var(--muted-foreground)]">
+                    <tr className="border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] text-[11px] text-[var(--muted-foreground)]">
                       {[
                         t('Model'),
                         t('Total tokens'),
@@ -176,7 +176,7 @@ export default function UsageSettingsSection() {
                     {models.map(model => (
                       <tr
                         key={JSON.stringify([model.provider, model.model])}
-                        className="border-b border-[var(--border)]/60 last:border-0 hover:bg-[var(--muted)]/30"
+                        className="border-b border-[color-mix(in_srgb,var(--border)_60%,transparent)] last:border-0 hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
                       >
                         <th
                           scope="row"

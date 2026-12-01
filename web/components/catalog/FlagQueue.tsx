@@ -80,7 +80,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
 
       <ul className="space-y-1.5 text-[12.5px]" aria-label={t("Reported content")}>
         {group.reports.map((report, index) => (
-          <li key={index} className="rounded-lg bg-[var(--muted)]/40 p-2">
+          <li key={index} className="rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2">
             <p className="text-[11.5px] text-[var(--muted-foreground)]">
               {report.reporter || t("Learner")} · {flagReasonLabel(report.reason, t)} · {formatDay(report.created_at)}
             </p>
@@ -161,11 +161,11 @@ export function FlagQueue({ onChanged }: { onChanged?: () => void }) {
               return (
                 <li key={key}>
                   <button type="button" aria-current={on ? "true" : undefined}
-                    className={`w-full space-y-0.5 p-2.5 text-left text-[12.5px] hover:bg-[var(--muted)]/40 ${on ? "bg-[var(--muted)]/60" : ""}`}
+                    className={`w-full space-y-0.5 p-2.5 text-left text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${on ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" : ""}`}
                     onClick={() => setSelected(key)}>
                     <span className="flex items-center gap-1.5">
                       <span className="min-w-0 flex-1 truncate font-medium">{group.title}</span>
-                      <span className="shrink-0 rounded-full bg-red-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-red-700 dark:text-red-300">
+                      <span className="shrink-0 rounded-full bg-red-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-red-700">
                         {group.count}
                       </span>
                     </span>

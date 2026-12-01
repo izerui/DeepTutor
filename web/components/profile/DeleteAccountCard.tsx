@@ -18,10 +18,10 @@ export function DeleteAccountCard() {
   return (
     <section
       aria-labelledby="delete-account-heading"
-      className="mt-4 space-y-3 rounded-2xl border border-red-500/30 bg-[var(--card)] p-6 shadow-sm"
+      className="space-y-3 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6"
       data-testid="delete-account"
     >
-      <h2 id="delete-account-heading" className="text-sm font-semibold text-[var(--foreground)]">
+      <h2 id="delete-account-heading" className="text-[16px] font-semibold text-[var(--foreground)]">
         {t("Delete account")}
       </h2>
       <p className="text-sm text-[var(--muted-foreground)]">
@@ -50,7 +50,7 @@ export function DeleteAccountCard() {
             autoComplete="current-password"
             aria-label={t("Enter your password to confirm")}
             placeholder={t("Enter your password to confirm")}
-            className="h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)]"
+            className="h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)]"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
@@ -58,7 +58,7 @@ export function DeleteAccountCard() {
             <button
               type="submit"
               disabled={busy || !password}
-              className="flex items-center gap-1.5 rounded-lg bg-red-600 px-3 py-1.5 text-sm font-medium text-white disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-full bg-[var(--destructive)] px-4 py-2 text-[13.5px] font-medium text-[var(--destructive-foreground)] disabled:opacity-50"
             >
               <Trash2 size={14} />
               {t("Delete my account")}
@@ -71,18 +71,18 @@ export function DeleteAccountCard() {
                 setPassword("");
                 setError("");
               }}
-              className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-sm"
+              className="rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[13.5px]"
             >
               {t("Cancel")}
             </button>
           </div>
-          {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+          {error && <p role="alert" className="text-sm text-[var(--destructive)]">{error}</p>}
         </form>
       ) : (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-1.5 rounded-lg border border-red-500/40 px-3 py-1.5 text-sm text-red-600 hover:bg-red-500/10 dark:text-red-400"
+          className="flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[13.5px] font-medium text-[var(--destructive)] hover:bg-[var(--secondary)]"
         >
           <Trash2 size={14} />
           {t("Delete account")}

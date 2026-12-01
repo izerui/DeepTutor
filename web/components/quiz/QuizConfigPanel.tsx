@@ -167,7 +167,7 @@ export default memo(function QuizConfigPanel({
 
   const body = (
     <>
-      <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-[var(--border)]/25 p-0.5">
+      <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-[color-mix(in_srgb,var(--border)_25%,transparent)] p-0.5">
         {(["custom", "mimic"] as const).map((m) => (
           <button
             key={m}
@@ -176,7 +176,7 @@ export default memo(function QuizConfigPanel({
             className={`flex h-[26px] items-center justify-center rounded-md text-[11px] font-medium transition-all ${
               value.mode === m
                 ? "bg-[var(--muted)] text-[var(--foreground)] shadow-sm"
-                : "text-[var(--muted-foreground)]/50 hover:text-[var(--muted-foreground)]"
+                : "text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] hover:text-[var(--muted-foreground)]"
             }`}
           >
             {m === "custom" ? t("Custom") : t("Mimic Paper")}
@@ -225,8 +225,8 @@ export default memo(function QuizConfigPanel({
           </div>
 
           {showRatioBar && (
-            <div className="rounded-lg border border-[var(--border)]/30 bg-[var(--background)]/40 p-2.5">
-              <div className="mb-1.5 flex items-center justify-between text-[10px] font-medium text-[var(--muted-foreground)]/60">
+            <div className="rounded-lg border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-2.5">
+              <div className="mb-1.5 flex items-center justify-between text-[10px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
                 <span>{t("Type Mix")}</span>
                 <span className="tabular-nums">
                   {totalCount}/{value.num_questions}
@@ -263,10 +263,10 @@ export default memo(function QuizConfigPanel({
         <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
           <Field label={t("Paper")} width="min-w-[180px] flex-[1.3]">
             {uploadedPdf ? (
-              <div className="flex h-[30px] items-center gap-2 rounded-lg border border-[var(--border)]/30 bg-[var(--background)]/50 px-2.5 text-[12px]">
+              <div className="flex h-[30px] items-center gap-2 rounded-lg border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] px-2.5 text-[12px]">
                 <FileText
                   size={12}
-                  className="shrink-0 text-[var(--primary)]/60"
+                  className="shrink-0 text-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
                 />
                 <span className="min-w-0 truncate text-[var(--foreground)]">
                   {uploadedPdf.name}
@@ -274,7 +274,7 @@ export default memo(function QuizConfigPanel({
                 <button
                   type="button"
                   onClick={() => onUploadPdf(null)}
-                  className="ml-auto shrink-0 text-[var(--muted-foreground)]/40 transition-colors hover:text-[var(--foreground)]"
+                  className="ml-auto shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] transition-colors hover:text-[var(--foreground)]"
                   aria-label={t("Remove PDF")}
                 >
                   <X size={11} />
@@ -284,8 +284,8 @@ export default memo(function QuizConfigPanel({
               <label
                 className={`flex h-[30px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-2.5 text-[12px] transition-colors ${
                   dragOver
-                    ? "border-[var(--primary)]/35 text-[var(--primary)]"
-                    : "border-[var(--border)]/35 text-[var(--muted-foreground)]/50 hover:border-[var(--border)]/55 hover:text-[var(--foreground)]"
+                    ? "border-[color-mix(in_srgb,var(--primary)_35%,transparent)] text-[var(--primary)]"
+                    : "border-[color-mix(in_srgb,var(--border)_35%,transparent)] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] hover:border-[color-mix(in_srgb,var(--border)_55%,transparent)] hover:text-[var(--foreground)]"
                 }`}
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -539,7 +539,7 @@ function TypeMultiSelect({ value, onChange }: TypeMultiSelectProps) {
               active={value.length === 0}
               onClick={() => toggle(null)}
             />
-            <div className="my-1 h-px bg-[var(--border)]/40" />
+            <div className="my-1 h-px bg-[color-mix(in_srgb,var(--border)_40%,transparent)]" />
             {QUIZ_QUESTION_TYPES.map((qt) => (
               <DropdownRow
                 key={qt}
@@ -568,7 +568,7 @@ function TypeMultiSelect({ value, onChange }: TypeMultiSelectProps) {
             <span className="min-w-0 truncate text-left">{summary}</span>
             <ChevronDown
               size={12}
-              className={`shrink-0 text-[var(--muted-foreground)]/60 transition-transform ${
+              className={`shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-transform ${
                 open ? "rotate-180" : ""
               }`}
             />
@@ -723,7 +723,7 @@ function DraggableRatioBar({
   return (
     <div
       ref={barRef}
-      className="relative flex h-9 w-full select-none overflow-hidden rounded-md bg-[var(--muted)]/30"
+      className="relative flex h-9 w-full select-none overflow-hidden rounded-md bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
     >
       {types.map((qt) => {
         const count = counts[qt] ?? 0;

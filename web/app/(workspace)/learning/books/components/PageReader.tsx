@@ -32,6 +32,13 @@ import BlockRenderer from "./blocks/BlockRenderer";
 import type { QuizAttemptArgs } from "./blocks/QuizBlock";
 import PageOutlineNav from "./PageOutlineNav";
 
+/**
+ * The page itself: a white sheet on the grey desk of the scroll area, the same
+ * surface immersive reading puts a document on. 78ch of text plus its margins.
+ */
+const PAPER_CLASS =
+  "relative w-full max-w-[calc(78ch+6rem)] rounded-lg border border-[var(--border)] bg-[var(--card)] px-6 py-9 shadow-[0_10px_30px_rgba(60,50,30,0.07)] sm:px-12 sm:py-11";
+
 const INSERTABLE_TYPES: BlockType[] = [
   "text",
   "callout",
@@ -109,6 +116,8 @@ export interface PageReaderProps {
   onNavigate?: (pageId: string) => void;
   bookmarked?: boolean;
   onToggleBookmark?: () => void;
+  /** How far down this chapter the reader is, for the chapter progress card. */
+  onReadingProgress?: (percent: number) => void;
 
   onCaptureSelection?: (payload: {
     page_id: string;
@@ -145,6 +154,7 @@ export default function PageReader({
   onNavigate,
   bookmarked = false,
   onToggleBookmark,
+  onReadingProgress,
   onCaptureSelection,
 }: PageReaderProps) {
   const { t } = useTranslation();
@@ -158,6 +168,9 @@ export default function PageReader({
   );
   const [readingPercent, setReadingPercent] = useState(0);
   const [chapterHasScroll, setChapterHasScroll] = useState(false);
+  useEffect(() => {
+    onReadingProgress?.(readingPercent);
+  }, [onReadingProgress, readingPercent]);
   const pendingScrollPlacementRef = useRef<ChapterScrollPlacement>("start");
   const pendingScrollPlacementPageIdRef = useRef<string | null>(null);
   const lastSeenPageIdRef = useRef<string | null>(null);
@@ -463,32 +476,32 @@ export default function PageReader({
     <div className="relative flex h-full flex-col">
       <header
         className={[
-          "border-b border-[var(--border)] bg-[var(--card)]/60 backdrop-blur transition-all duration-200 ease-out",
-          headerCollapsed ? "px-8 py-2" : "px-8 py-5",
+          "border-b border-[var(--border)] bg-[var(--background)] transition-all duration-200 ease-out",
+          headerCollapsed ? "px-4 py-2.5 sm:px-6" : "px-4 py-4 sm:px-6",
         ].join(" ")}
       >
-        <div className="mx-auto flex w-full max-w-[78ch] items-start justify-between gap-3">
+        <div className="mx-auto flex w-full max-w-[calc(78ch+6rem)] flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
           <div className="min-w-0 flex-1">
             <h1
               className={[
-                "font-semibold leading-tight tracking-tight text-[var(--foreground)] transition-all duration-200",
-                headerCollapsed ? "truncate text-[15px]" : "text-[26px]",
+                "font-serif font-bold leading-tight tracking-[-0.01em] text-[var(--foreground)] transition-all duration-200",
+                headerCollapsed ? "truncate text-[15px]" : "text-[21px] sm:text-[24px]",
               ].join(" ")}
               title={page.title || t("Untitled chapter")}
             >
               {page.title || t("Untitled chapter")}
             </h1>
             {!headerCollapsed && page.learning_objectives.length > 0 && (
-              <ul className="mt-3 space-y-0.5 text-[12.5px] text-[var(--muted-foreground)]">
+              <ul className="mt-2.5 space-y-0.5 text-[13.5px] leading-relaxed text-[var(--muted-foreground)]">
                 {page.learning_objectives.map((obj, idx) => (
                   <li key={idx}>• {obj}</li>
                 ))}
               </ul>
             )}
           </div>
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="-ml-1 flex shrink-0 flex-wrap items-center gap-1 sm:ml-0">
             {!headerCollapsed && (
-              <span className="rounded-full bg-[var(--muted)] px-2.5 py-0.5 text-[11px] uppercase tracking-wider text-[var(--muted-foreground)]">
+              <span className="mr-1 whitespace-nowrap rounded-full bg-[var(--muted)] px-2.5 py-0.5 text-[12px] text-[var(--muted-foreground)]">
                 {t(page.status)}
               </span>
             )}
@@ -501,10 +514,10 @@ export default function PageReader({
                   onClick={onToggleBookmark}
                   aria-label={bookmarked ? t("Remove bookmark") : t("Bookmark this chapter")}
                   aria-pressed={bookmarked}
-                  className={`inline-flex h-6 w-6 items-center justify-center rounded-md transition-colors ${
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition-colors ${
                     bookmarked
-                      ? "text-[var(--primary)]"
-                      : "text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                      ? "bg-[var(--muted)] text-[var(--foreground)]"
+                      : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                   }`}
                 >
                   {bookmarked ? (
@@ -512,6 +525,11 @@ export default function PageReader({
                   ) : (
                     <Bookmark className="h-3.5 w-3.5" />
                   )}
+                  {/* Words, not a bare icon: a ribbon alone read as "save the
+                      book" or "bookmark the paragraph" equally well. */}
+                  <span className={headerCollapsed ? "sr-only" : undefined}>
+                    {bookmarked ? t("Bookmarked") : t("Bookmark this chapter")}
+                  </span>
                 </button>
               </Tooltip>
             )}
@@ -519,7 +537,7 @@ export default function PageReader({
               <button
                 onClick={onRecompile}
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-xs font-medium text-[var(--muted-foreground)] hover:border-[var(--primary)]/40 hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -537,12 +555,12 @@ export default function PageReader({
                   setUserToggled(true);
                 }}
                 aria-label={headerCollapsed ? expandTip : collapseTip}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 {headerCollapsed ? (
-                  <ChevronDown className="h-3.5 w-3.5" />
+                  <ChevronDown className="h-4 w-4" />
                 ) : (
-                  <ChevronUp className="h-3.5 w-3.5" />
+                  <ChevronUp className="h-4 w-4" />
                 )}
               </button>
             </Tooltip>
@@ -553,10 +571,10 @@ export default function PageReader({
       <div
         ref={setScrollContainer}
         data-testid="chapter-scroll-container"
-        className="flex-1 overflow-y-auto px-8 py-8"
+        className="flex-1 overflow-y-auto bg-[var(--secondary)] px-4 py-7 sm:px-8"
       >
         {(writing || hydrating) && page.blocks.length === 0 ? (
-          <div className="mx-auto w-full max-w-[78ch]">
+          <div className={`${PAPER_CLASS} mx-auto`}>
             <ActivityHeader
               orb="composing"
               label={
@@ -571,8 +589,8 @@ export default function PageReader({
         ) : queued && page.blocks.length === 0 ? (
           // Queued is not empty and not broken. Say which it is, and keep the
           // manual way in: opening a chapter promotes it in the compile queue.
-          <div className="mx-auto w-full max-w-[78ch] space-y-3">
-            <p className="text-sm text-[var(--muted-foreground)]">
+          <div className={`${PAPER_CLASS} mx-auto space-y-3`}>
+            <p className="text-[14px] leading-relaxed text-[var(--muted-foreground)]">
               {t(
                 "This chapter has not been written yet. It will be generated in turn — or start it now.",
               )}
@@ -581,7 +599,7 @@ export default function PageReader({
               <button
                 type="button"
                 onClick={onRecompile}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-medium text-[var(--muted-foreground)] hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 py-2 text-[13.5px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
               >
                 <RefreshCcw className="h-3.5 w-3.5" />
                 {t("Generate this chapter")}
@@ -589,9 +607,9 @@ export default function PageReader({
             )}
           </div>
         ) : (
-          <article className="mx-auto flex w-full max-w-[78ch] flex-col gap-6 [&>:first-child]:mt-0">
+          <article className={`${PAPER_CLASS} mx-auto flex flex-col gap-6 [&>:first-child]:mt-0`}>
             {hasFailedBlocks && (
-              <div className="rounded-2xl border border-amber-300/70 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-500/40 dark:bg-amber-500/10 dark:text-amber-100">
+              <div className="rounded-2xl border border-[color-mix(in_srgb,var(--warning)_35%,transparent)] bg-[var(--warning-surface)] px-4 py-3 text-[14px] text-[var(--warning-foreground)]">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <div className="font-semibold">
                     {failedBlocks.length === 1
@@ -606,7 +624,7 @@ export default function PageReader({
                     <button
                       onClick={onRecompile}
                       disabled={loading}
-                      className="inline-flex items-center gap-1 rounded-md border border-current px-2 py-1 text-xs font-medium hover:bg-white/40 dark:hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+                      className="inline-flex items-center gap-1 rounded-full border border-current px-3 py-1 text-[13px] font-medium hover:bg-[var(--card)] disabled:cursor-not-allowed disabled:opacity-50"
                     >
                       {loading ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -617,7 +635,7 @@ export default function PageReader({
                     </button>
                   )}
                 </div>
-                <div className="space-y-1.5 text-xs opacity-90">
+                <div className="space-y-1.5 text-[13px]">
                   {failedBlocks.slice(0, 5).map((block) => {
                     const failure = block.metadata?.failure as
                       | { kind?: string; message?: string }
@@ -627,7 +645,7 @@ export default function PageReader({
                         key={block.id}
                         className="flex flex-wrap items-center gap-2"
                       >
-                        <code className="rounded bg-white/50 px-1.5 py-0.5 dark:bg-white/10">
+                        <code className="rounded bg-[var(--card)] px-1.5 py-0.5">
                           {block.type}
                         </code>
                         <span>
@@ -640,7 +658,7 @@ export default function PageReader({
                           <button
                             onClick={() => onRegenerateBlock(block)}
                             disabled={regeneratingBlockId !== null}
-                            className="inline-flex items-center gap-1 rounded border border-current px-1.5 py-0.5 text-[11px] font-medium hover:bg-white/40 dark:hover:bg-white/10 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="inline-flex items-center gap-1 rounded-full border border-current px-2 py-0.5 text-[12px] font-medium hover:bg-[var(--card)] disabled:cursor-not-allowed disabled:opacity-50"
                           >
                             {regeneratingBlockId === block.id && (
                               <Loader2 className="h-3 w-3 animate-spin" />
@@ -685,7 +703,7 @@ export default function PageReader({
               </div>
             ))}
             {page.blocks.length === 0 && !writing && !queued && !hydrating && (
-              <p className="text-sm text-[var(--muted-foreground)]">
+              <p className="text-[14px] text-[var(--muted-foreground)]">
                 {t("This chapter is empty.")}
               </p>
             )}
@@ -695,7 +713,7 @@ export default function PageReader({
                 <button
                   onClick={() => setShowInsertMenu((v) => !v)}
                   disabled={inserting}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-medium text-[var(--muted-foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)] disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)] disabled:opacity-60"
                 >
                   {inserting ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -705,7 +723,7 @@ export default function PageReader({
                   {t("Insert block")}
                 </button>
                 {showInsertMenu && (
-                  <div className="absolute top-full mt-1 z-10 grid w-72 grid-cols-2 gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] p-2 shadow-lg">
+                  <div className="absolute top-full mt-1 z-10 grid w-72 grid-cols-2 gap-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-[0_20px_50px_rgba(0,0,0,.14)]">
                     {INSERTABLE_TYPES.map((blockType) => (
                       <button
                         key={blockType}
@@ -718,7 +736,7 @@ export default function PageReader({
                             setInserting(false);
                           }
                         }}
-                        className="rounded px-2 py-1 text-left text-xs text-[var(--foreground)] hover:bg-[var(--background)]"
+                        className="rounded-lg px-2.5 py-1.5 text-left text-[13px] text-[var(--foreground)] hover:bg-[var(--muted)]"
                       >
                         {t(blockType)}
                       </button>
@@ -729,7 +747,7 @@ export default function PageReader({
                   <button
                     type="button"
                     onClick={captureSelection}
-                    className="inline-flex items-center justify-center rounded-full border border-dashed border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-xs font-medium text-[var(--muted-foreground)] hover:border-[var(--primary)]/50 hover:text-[var(--primary)]"
+                    className="inline-flex items-center justify-center rounded-full border border-dashed border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)]"
                   >
                     <Pencil className="mr-1.5 h-3.5 w-3.5" />
                     {t("Save selection")}
@@ -742,8 +760,8 @@ export default function PageReader({
       </div>
 
       {(previousPage || nextPage) && onNavigate && (
-        <footer className="border-t border-[var(--border)] bg-[var(--card)]/60 px-8 py-2.5">
-          <div className="mx-auto flex w-full max-w-[78ch] items-center justify-between gap-3">
+        <footer className="border-t border-[var(--border)] bg-[var(--background)] px-3 py-2.5 sm:px-6">
+          <div className="mx-auto flex w-full max-w-[calc(78ch+6rem)] items-center justify-between gap-3">
             <NavButton
               page={previousPage}
               direction="previous"
@@ -751,19 +769,19 @@ export default function PageReader({
               onNavigate={onNavigate}
             />
             <div className="flex min-w-0 shrink-0 flex-col items-center gap-1">
-              <span className="text-[10px] uppercase tracking-wider text-[var(--muted-foreground)]/70">
+              <span className="hidden text-[12px] text-[var(--muted-foreground)] sm:inline">
                 {t("← / → to turn pages")}
               </span>
               {chapterHasScroll && (
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] text-[var(--muted-foreground)]/70">
+                  <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">
                     {t("Chapter progress: {{percent}}%", {
                       percent: readingPercent,
                     })}
                   </span>
                   <progress
                     data-testid="chapter-progress"
-                    className="h-1.5 w-24 accent-[var(--primary)]"
+                    className="h-1.5 w-24 overflow-hidden rounded-full accent-[var(--success)] [&::-webkit-progress-bar]:bg-[var(--muted)] [&::-webkit-progress-value]:bg-[var(--success)]"
                     max={100}
                     value={readingPercent}
                     aria-label={t("Chapter progress: {{percent}}%", {
@@ -819,13 +837,13 @@ function NavButton({
         <button
           type="button"
           onClick={() => onNavigate(page.id)}
-          className={`group inline-flex w-full min-w-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/40 hover:text-[var(--foreground)] ${
+          className={`group inline-flex w-full min-w-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] ${
             isNext ? "justify-end text-right" : "justify-start text-left"
           }`}
         >
           {!isNext && <ChevronLeft className="h-3.5 w-3.5 shrink-0" />}
           <span className="min-w-0">
-            <span className="block text-[10px] uppercase tracking-wider opacity-70">
+            <span className="block text-[12px] text-[var(--muted-foreground)]">
               {label}
             </span>
             <span className="block truncate">{page.title}</span>

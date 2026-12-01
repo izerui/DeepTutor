@@ -119,3 +119,32 @@ def test_update_keeps_an_explicit_message_verbatim(tmp_path) -> None:
 
     assert seen[-1]["message"] == "already rendered"
     assert "message_key" not in seen[-1]
+
+
+def test_progress_tracker_keeps_task_start_time_across_updates(tmp_path) -> None:
+    tracker = ProgressTracker("demo-kb", tmp_path)
+    tracker.task_id = "task-1"
+    tracker.update(ProgressStage.PROCESSING_DOCUMENTS, "Parsing", current=1, total=4)
+    first = json.loads(tracker.progress_file.read_text(encoding="utf-8"))["started_at"]
+    tracker.update(ProgressStage.PROCESSING_DOCUMENTS, "Parsing", current=2, total=4)
+
+    payload = json.loads(tracker.progress_file.read_text(encoding="utf-8"))
+    assert payload["started_at"] == first
+    status = KnowledgeBaseManager(base_dir=str(tmp_path)).get_kb_status("demo-kb")
+    assert status is not None
+    assert status["progress"]["started_at"] == first
+
+    # Another tracker resuming the same task keeps the clock; a new task restarts it.
+    resumed = ProgressTracker("demo-kb", tmp_path)
+    resumed.task_id = "task-1"
+    resumed.update(ProgressStage.PROCESSING_DOCUMENTS, "Parsing", current=3, total=4)
+    assert json.loads(resumed.progress_file.read_text(encoding="utf-8"))["started_at"] == first
+
+    fresh = ProgressTracker("demo-kb", tmp_path)
+    fresh.task_id = "task-2"
+    fresh._started_at = None
+    persisted = json.loads(fresh.progress_file.read_text(encoding="utf-8"))
+    persisted["started_at"] = "2000-01-01T00:00:00"
+    fresh.progress_file.write_text(json.dumps(persisted), encoding="utf-8")
+    fresh.update(ProgressStage.PROCESSING_DOCUMENTS, "Parsing", current=1, total=4)
+    assert json.loads(fresh.progress_file.read_text(encoding="utf-8"))["started_at"] != "2000-01-01T00:00:00"

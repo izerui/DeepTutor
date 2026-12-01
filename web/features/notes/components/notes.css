@@ -1686,13 +1686,14 @@
   border-radius: 6px;
 }
 .dt-note-review-card {
-  border: 1px solid color-mix(in srgb, var(--primary) 25%, var(--border));
-  border-radius: 12px;
-  padding: 16px;
-  background: var(--background);
-  box-shadow: 0 3px 12px #00000005;
+  /* AI suggestions waiting for review: a pale yellow card (2026-12). */
+  border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--border));
+  border-radius: 14px;
+  padding: 0 14px 12px;
+  background: var(--card);
+  overflow: hidden;
   font-size: 14px;
-  line-height: 1.6;
+  line-height: 1.7;
 }
 .dt-note-review-card header {
   display: flex;
@@ -1700,7 +1701,10 @@
   gap: 8px;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 10px;
+  margin: 0 -14px 10px;
+  padding: 8px 10px 8px 14px;
+  background: var(--warning-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--warning) 25%, var(--border));
 }
 .dt-note-review-card header > span,
 .dt-note-review-card header > div {
@@ -1709,12 +1713,29 @@
   gap: 6px;
 }
 .dt-note-review-card header > span {
-  color: var(--primary);
+  color: var(--warning-foreground);
+  font-size: 13px;
   font-weight: 600;
 }
+.dt-note-review-card .dt-note-button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card);
+  font-size: 13px;
+}
+.dt-note-review-card .dt-note-button:hover {
+  background: var(--secondary);
+}
 .dt-note-review-card .dt-note-review-accept {
+  border-color: var(--primary);
   color: var(--primary-foreground);
   background: var(--primary);
+}
+.dt-note-review-card .dt-note-review-accept:hover {
+  background: var(--primary);
+  opacity: 0.9;
 }
 .dt-note-review-reason {
   color: var(--muted-foreground);

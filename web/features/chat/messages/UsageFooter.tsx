@@ -108,7 +108,7 @@ export function UsageFooter({ turn, session }: { turn: UsageSummary; session: Us
         aria-controls={id}
         aria-haspopup="dialog"
         onClick={() => setOpen(!open)}
-        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
       >
         <Database size={12} aria-hidden="true" />
         <span>
@@ -144,7 +144,7 @@ export function UsageFooter({ turn, session }: { turn: UsageSummary; session: Us
                   onClick={() => {
                     setScope(value)
                   }}
-                  className={`flex-1 rounded-md px-2 py-1 text-[11px] transition-colors ${scope === value ? 'bg-[var(--muted)] font-medium' : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/50'}`}
+                  className={`flex-1 rounded-md px-2 py-1 text-[11px] transition-colors ${scope === value ? 'bg-[var(--muted)] font-medium' : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]'}`}
                 >
                   {value === 'turn' ? t('This turn') : t('This session')}
                 </button>

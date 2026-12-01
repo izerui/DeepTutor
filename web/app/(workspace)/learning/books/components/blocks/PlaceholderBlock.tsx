@@ -25,7 +25,7 @@ export default function PlaceholderBlock({ block }: PlaceholderBlockProps) {
     ? String(block.params.intended_block_type)
     : block.type;
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--muted)]/30 px-4 py-3 text-sm text-[var(--muted-foreground)]">
+    <div className="flex items-center gap-3 rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-4 py-3 text-sm text-[var(--muted-foreground)]">
       <Sparkles className="h-4 w-4 text-[var(--primary)]" />
       <div>
         <div className="font-medium text-[var(--foreground)]">{t(label)}</div>

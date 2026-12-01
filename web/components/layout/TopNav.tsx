@@ -3,8 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ChevronDown, Lock, Settings } from "lucide-react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { Check, ChevronDown, Clock, Folder, Lock, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useCapabilityAccess } from "@/components/access/CapabilityAccessContext";
@@ -21,7 +21,11 @@ import {
 import { VersionBadge } from "@/components/sidebar/VersionBadge";
 import { UserAvatar } from "@/components/UserAvatar";
 import { fetchAuthStatus, type AuthStatus } from "@/lib/auth";
-import { assetPath } from "@/lib/workspace-scope";
+import { AUTH_PROFILE_CHANGED_EVENT } from "@/lib/profile-api";
+import { useChatWorkspaces } from "@/hooks/useChatWorkspaces";
+import { getPracticeSummary } from "@/lib/practice-api";
+import { practiceRoute } from "@/lib/learning-routes";
+import { activeWorkspaceId, assetPath, selectWorkspace } from "@/lib/workspace-scope";
 import Tooltip from "@/shared/ui/Tooltip";
 
 const pill =
@@ -29,6 +33,11 @@ const pill =
 const pillIdle =
   "text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]";
 const pillActive = "bg-[var(--accent)] font-semibold text-[var(--foreground)]";
+
+function subscribeToHistory(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
 
 /** Closes a popover on outside click, Escape, and route change. */
 function usePopover(pathname: string) {
@@ -110,14 +119,39 @@ export default function TopNav() {
     box: accountBox,
   } = usePopover(pathname);
   const [auth, setAuth] = useState<AuthStatus | null>(null);
+  const {
+    open: wsOpen,
+    setOpen: setWsOpen,
+    box: wsBox,
+  } = usePopover(pathname);
+  const { workspaces } = useChatWorkspaces();
+  // The active workspace lives in the URL (?dt_workspace=); TopNav re-renders on
+  // every route change, so reading it per render keeps the label current.
+  const workspaceId = useSyncExternalStore(subscribeToHistory, activeWorkspaceId, () => "");
+  const currentWorkspace = workspaces.find((row) => row.workspace_id === workspaceId);
+  const [due, setDue] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    getPracticeSummary("", "*")
+      .then((summary) => alive && setDue(summary.due ?? 0))
+      .catch(() => alive && setDue(0));
+    return () => {
+      alive = false;
+    };
+  }, [pathname]);
 
   useEffect(() => {
     let alive = true;
-    fetchAuthStatus().then((next) => {
-      if (alive && next?.enabled && next?.authenticated) setAuth(next);
-    });
+    const load = () =>
+      fetchAuthStatus().then((next) => {
+        if (alive && next?.enabled && next?.authenticated) setAuth(next);
+      });
+    void load();
+    // A new avatar saved on the profile page shows up here without a reload.
+    window.addEventListener(AUTH_PROFILE_CHANGED_EVENT, load);
     return () => {
       alive = false;
+      window.removeEventListener(AUTH_PROFILE_CHANGED_EVENT, load);
     };
   }, []);
 
@@ -200,6 +234,61 @@ export default function TopNav() {
       </nav>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
+        {workspaces.length > 0 ? (
+          <div ref={wsBox} className="relative">
+            <button
+              type="button"
+              aria-haspopup="menu"
+              aria-expanded={wsOpen}
+              aria-label={t("Workspace") as string}
+              onClick={() => setWsOpen((value) => !value)}
+              className="flex h-[34px] max-w-[200px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 text-[13px] text-[var(--foreground)] transition-colors hover:bg-[var(--secondary)]"
+            >
+              <Folder size={15} strokeWidth={1.7} className="shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />
+              <span className="truncate">{currentWorkspace?.display_name || t("Default workspace")}</span>
+              <ChevronDown size={13} strokeWidth={1.8} className="shrink-0" aria-hidden="true" />
+            </button>
+            {wsOpen ? (
+              <div
+                role="menu"
+                className="absolute right-0 top-full z-50 mt-2 flex w-64 flex-col gap-0.5 rounded-2xl border border-[var(--border)] bg-[var(--popover)] p-2 shadow-[var(--shadow-raised)]"
+              >
+                {[{ workspace_id: "", display_name: t("Default workspace") as string }, ...workspaces.filter((row) => !row.archived)].map((row) => {
+                  const current = row.workspace_id === workspaceId;
+                  return (
+                    <button
+                      key={row.workspace_id || "default"}
+                      type="button"
+                      role="menuitemradio"
+                      aria-checked={current}
+                      onClick={() => {
+                        setWsOpen(false);
+                        if (!current) void selectWorkspace(row.workspace_id, pathname);
+                      }}
+                      className={`flex min-h-9 items-center gap-2 rounded-xl px-3 text-left text-[13.5px] transition-colors ${
+                        current ? "bg-[var(--accent)] font-semibold" : "hover:bg-[var(--secondary)]"
+                      }`}
+                    >
+                      <Folder size={15} strokeWidth={1.7} className="shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />
+                      <span className="min-w-0 flex-1 truncate">{row.display_name}</span>
+                      {current ? <Check size={14} strokeWidth={2} aria-hidden="true" /> : null}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
+        {due > 0 ? (
+          <Link
+            href={practiceRoute(undefined, "")}
+            prefetch={false}
+            className="flex h-[34px] items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 text-[13px] text-[var(--foreground)] transition-colors hover:bg-[var(--secondary)]"
+          >
+            <Clock size={15} strokeWidth={1.7} className="text-[var(--warning-foreground)]" aria-hidden="true" />
+            {t("{{count}} reviews due", { count: due })}
+          </Link>
+        ) : null}
         <NotificationBell placement="below" />
         <div ref={accountBox} className="relative">
           <button

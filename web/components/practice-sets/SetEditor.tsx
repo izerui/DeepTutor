@@ -443,7 +443,7 @@ function GeneratePanel({
     );
   }
   return (
-    <div className="space-y-2 rounded-lg bg-[var(--muted)]/40 p-3 text-[12.5px]">
+    <div className="space-y-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3 text-[12.5px]">
       <textarea
         className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2"
         rows={2}
@@ -544,7 +544,7 @@ function AddToCourse({ courseId, setId }: { courseId: string; setId: string }) {
   // Not one's own course (or gone), or already in it: nothing to offer.
   if (title === null && state !== "added") return null;
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg bg-[var(--muted)]/40 p-2 text-[12.5px]" data-testid="add-to-course">
+    <div className="flex flex-wrap items-center gap-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[12.5px]" data-testid="add-to-course">
       {state === "added" ? (
         <p role="status">{t("Added to the course")}</p>
       ) : (

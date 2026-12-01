@@ -174,7 +174,7 @@ export function SettingsTourOverlay() {
         aria-labelledby="tour-title"
       >
         {/* Step progress bar — thin strip across the top of the card. */}
-        <div className="h-1 w-full bg-[var(--muted)]/40">
+        <div className="h-1 w-full bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
           <div
             className="h-full bg-[var(--foreground)] transition-all duration-500"
             style={{
@@ -186,7 +186,7 @@ export function SettingsTourOverlay() {
         <div className="px-5 pt-4 pb-3">
           {/* Header row: step pill + skip × */}
           <div className="mb-3 flex items-center justify-between">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-[var(--muted)]/50 px-2.5 py-1 text-[11px] font-medium text-[var(--muted-foreground)]">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted-foreground)]">
               <Sparkles className="h-3 w-3" />
               <span>
                 {t("Step {{current}} of {{total}}", {
@@ -199,7 +199,7 @@ export function SettingsTourOverlay() {
               type="button"
               onClick={skipTour}
               aria-label={t("Skip tour")}
-              className="rounded-md p-1 text-[var(--muted-foreground)]/60 transition-colors hover:bg-[var(--muted)]/40 hover:text-[var(--foreground)]"
+              className="rounded-md p-1 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] hover:text-[var(--foreground)]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -217,7 +217,7 @@ export function SettingsTourOverlay() {
         </div>
 
         {/* Footer: Back / Next */}
-        <div className="flex items-center justify-between gap-2 border-t border-[var(--border)]/60 bg-[var(--background)]/30 px-5 py-3">
+        <div className="flex items-center justify-between gap-2 border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_30%,transparent)] px-5 py-3">
           <button
             type="button"
             onClick={goBackTour}
@@ -230,7 +230,7 @@ export function SettingsTourOverlay() {
           <button
             type="button"
             onClick={skipTour}
-            className="text-[12px] text-[var(--muted-foreground)]/60 transition-colors hover:text-[var(--muted-foreground)]"
+            className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-colors hover:text-[var(--muted-foreground)]"
           >
             {t("Skip tour")}
           </button>

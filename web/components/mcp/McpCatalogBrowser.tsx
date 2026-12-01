@@ -245,7 +245,7 @@ export default function McpCatalogBrowser({
           value={queryDraft}
           onChange={(e) => setQueryDraft(e.target.value)}
           placeholder={t("Search MCP services…")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)]/70 focus:border-[var(--ring)]"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[var(--ring)]"
           spellCheck={false}
         />
       </div>
@@ -278,7 +278,7 @@ export default function McpCatalogBrowser({
       </div>
 
       {error && (
-        <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12.5px] text-amber-700 dark:text-amber-400">
+        <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12.5px] text-amber-700">
           {error}
         </div>
       )}
@@ -293,8 +293,8 @@ export default function McpCatalogBrowser({
             {t("No services match this filter.")}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/40 px-6 py-14 text-center">
-            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--muted)]/60 text-[var(--muted-foreground)]">
+          <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
               <Plug size={18} />
             </div>
             <p className="text-[14px] font-medium text-[var(--foreground)]">
@@ -374,7 +374,7 @@ function EntryCard({
             onOpen();
           }
         }}
-        className="group flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[var(--foreground)]/30 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
+        className="group flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
       >
         <div className="flex items-start gap-2.5">
           <BrandIcon namespace="mcp" id={entry.id} name={entry.display_name} />
@@ -384,7 +384,7 @@ function EntryCard({
                 {entry.display_name}
               </span>
               {installed && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600">
                   <CheckCircle2 size={9} />
                   {t("Installed")}
                 </span>
@@ -401,7 +401,7 @@ function EntryCard({
             <span className={chipClass}>{t("mcp.tier.registry")}</span>
           )}
           {entry.trust !== "verified" && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700">
               <ShieldAlert size={9} />
               {t("Unverified")}
             </span>
@@ -518,7 +518,7 @@ function EntryDetail({
               {entry.display_name}
             </h2>
             {installed && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600">
                 <CheckCircle2 size={9} />
                 {t("Installed")}
               </span>
@@ -534,7 +534,7 @@ function EntryDetail({
             <span className={chipClass}>{t(`mcp.tier.${entry.tier}`)}</span>
             <span className={chipClass}>{entry.transport}</span>
             {entry.trust !== "verified" && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700 dark:text-amber-400">
+              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700">
                 <ShieldAlert size={9} />
                 {t("Unverified")}
               </span>
@@ -544,7 +544,7 @@ function EntryDetail({
       </div>
 
       {requires && (
-        <div className="rounded-lg border border-[var(--border)]/60 bg-[var(--card)]/40 px-4 py-3">
+        <div className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3">
           <div className={labelClass}>{t("Requirements")}</div>
           <p className="text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
             {requires}
@@ -579,7 +579,7 @@ function EntryDetail({
         </div>
       )}
 
-      <div className="space-y-4 rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40 px-5 py-5">
+      <div className="space-y-4 rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-5 py-5">
         <div>
           <label className={labelClass}>{t("Install as")}</label>
           <input
@@ -627,7 +627,7 @@ function EntryDetail({
         )}
 
         {atCapacity && (
-          <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700 dark:text-amber-400">
+          <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700">
             {t("You have reached your MCP server limit. Remove one first.")}
           </div>
         )}
@@ -649,8 +649,8 @@ function EntryDetail({
           <div
             className={`rounded-lg border px-3 py-2 text-[12px] ${
               probe.ok
-                ? "border-emerald-500/40 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400"
-                : "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-400"
+                ? "border-emerald-500/40 bg-emerald-500/5 text-emerald-600"
+                : "border-amber-500/30 bg-amber-500/10 text-amber-700"
             }`}
           >
             {probe.ok ? (
@@ -741,15 +741,15 @@ function FilterChip({
         active
           ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
           : muted
-            ? "border-dashed border-[var(--border)] text-[var(--muted-foreground)]/80 hover:text-[var(--foreground)]"
-            : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-[var(--foreground)]/30 hover:text-[var(--foreground)]"
+            ? "border-dashed border-[var(--border)] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] hover:text-[var(--foreground)]"
+            : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >
       {label}
       {typeof count === "number" && (
         <span
           className={`tabular-nums ${
-            active ? "opacity-80" : "text-[var(--muted-foreground)]/70"
+            active ? "opacity-80" : "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
           }`}
         >
           {count}

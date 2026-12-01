@@ -1,7 +1,7 @@
 "use client";
 
-import { PageHeader, pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { pageGridClass } from '@/components/layout/FeaturePage'
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
@@ -11,11 +11,13 @@ import {
   MessageSquarePlus,
   MoreHorizontal,
   Pencil,
-  Signpost,
   Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import CourseAssistantPanel from "@/components/courses/CourseAssistantPanel";
 import CourseConventions from "@/components/courses/CourseConventions";
+import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { useCourseStudySession } from "@/hooks/useCourseStudySession";
 import CourseDialog from "@/components/courses/CourseDialog";
 import CourseNextStep from "@/components/courses/CourseNextStep";
 import CourseProgress from "@/components/courses/CourseProgress";
@@ -84,6 +86,44 @@ export default function CourseDetailPage() {
   useEffect(() => {
     void load();
   }, [load]);
+
+  // The embedded course assistant: resume this subject's latest course-study
+  // conversation, or open a fresh one bound to the subject.
+  const assistant = useCourseStudySession(courseId, loading ? null : sessions);
+  const prefillInputRef = useRef<((text: string) => void) | null>(null);
+  const askAssistant = useCallback((prompt: string) => {
+    if (prompt) prefillInputRef.current?.(prompt);
+  }, []);
+
+  // The assistant's course_edit tool changes the syllabus and materials on the
+  // server; when a turn settles, re-read the subject so the right column follows.
+  const [refreshing, setRefreshing] = useState(false);
+  const wasStreamingRef = useRef(false);
+  useEffect(() => {
+    const was = wasStreamingRef.current;
+    wasStreamingRef.current = assistant.isStreaming;
+    if (!was || assistant.isStreaming) return;
+    let alive = true;
+    setRefreshing(true);
+    void Promise.all([
+      getCourseState(courseId, { force: true }).catch(() => null),
+      listCourses({ force: true }).catch(() => null),
+      listAllSessions({ force: true }).catch(() => null),
+    ])
+      .then(([nextState, nextCourses, nextSessions]) => {
+        if (!alive) return;
+        if (nextState) setState(nextState);
+        if (nextSessions) setSessions(nextSessions);
+        if (nextCourses) {
+          setCourses(nextCourses);
+          setCourse(nextCourses.find((item) => item.id === courseId) ?? null);
+        }
+      })
+      .finally(() => alive && setRefreshing(false));
+    return () => {
+      alive = false;
+    };
+  }, [assistant.isStreaming, courseId]);
 
   const courseSessions = useMemo(
     () =>
@@ -227,33 +267,77 @@ export default function CourseDetailPage() {
   ).length;
 
   return (
-    <div>
-      <div className="mb-5">
-        <Link
-          href="/courses"
-          className="group inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
-        >
-          <ArrowLeft
-            size={15}
-            strokeWidth={1.8}
-            className="transition-transform group-hover:-translate-x-0.5"
-          />
-          {t("My subjects")}
-        </Link>
-      </div>
-      <PageHeader
-        title={course.name}
-        description={course.description || t("A focused home for this subject.")}
-        meta={course.status === "archived" ? <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[11px] text-[var(--muted-foreground)]">{t("Archived")}</span> : null}
-        action={
+    <div className="flex h-full min-h-0">
+      <aside
+        aria-label={t("My subjects") as string}
+        className="hidden w-[232px] shrink-0 flex-col gap-0.5 overflow-y-auto border-r border-[var(--border)] px-3.5 py-4 lg:flex"
+      >
+        <div className="flex items-center justify-between px-2 pb-2.5 text-[13px] text-[var(--muted-foreground)]">
+          <Link href="/courses" className="hover:text-[var(--foreground)]">
+            {t("My subjects")}
+          </Link>
+        </div>
+        {courses
+          .filter((item) => item.status !== "archived" || item.id === courseId)
+          .map((item) => {
+            const active = item.id === courseId;
+            return (
+              <Link
+                key={item.id}
+                href={`/courses/${encodeURIComponent(item.id)}`}
+                aria-current={active ? "page" : undefined}
+                className={`flex items-center gap-2.5 rounded-[14px] px-2.5 py-2 text-left transition-colors ${
+                  active
+                    ? "border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+                    : "hover:bg-[var(--secondary)]"
+                }`}
+              >
+                <TutorFace kind={faceForKey(item.id)} size={34} />
+                <span className="min-w-0">
+                  <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">
+                    {item.name}
+                  </span>
+                  {item.description ? (
+                    <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
+                      {item.description}
+                    </span>
+                  ) : null}
+                </span>
+              </Link>
+            );
+          })}
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex min-h-16 shrink-0 flex-wrap items-center gap-3 border-b border-[var(--border)] px-5 py-3">
+          <Link
+            href="/courses"
+            aria-label={t("My subjects") as string}
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)] lg:hidden"
+          >
+            <ArrowLeft size={17} strokeWidth={1.8} />
+          </Link>
+          <TutorFace kind={faceForKey(course.id)} size={40} />
+          <div className="min-w-0 flex-1">
+            <div className="flex items-center gap-2">
+              <h1 className="truncate font-serif text-[20px] font-bold leading-tight text-[var(--foreground)]">
+                {course.name}
+              </h1>
+              {course.status === "archived" ? (
+                <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[11px] text-[var(--muted-foreground)]">
+                  {t("Archived")}
+                </span>
+              ) : null}
+            </div>
+            <p className="truncate text-[12.5px] text-[var(--muted-foreground)]">
+              {course.description || t("A focused home for this subject.")}
+              {" · "}
+              {t("{{count}} active conversations", { count: rootCount })}
+            </p>
+          </div>
+          <div className="shrink-0">
+
           <div className="relative flex shrink-0 items-center gap-2">
-            <Link
-              href={`/chat?course=${encodeURIComponent(course.id)}&capability=course_study`}
-              className={pageActionClass()}
-            >
-              <Signpost size={14} />
-              {t("Start subject study")}
-            </Link>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
@@ -317,87 +401,109 @@ export default function CourseDetailPage() {
               </div>
             ) : null}
           </div>
-        }
-      />
-      <p className="-mt-3 mb-6 text-[11px] text-[var(--muted-foreground)]">
-        {t("{{count}} active conversations", { count: rootCount })}
-      </p>
+        
+          </div>
+        </header>
 
-      <div className="mt-4">
-        <CourseNextStep state={state} courseId={courseId} />
-      </div>
+        <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 xl:flex-row xl:overflow-hidden">
+          <div className="flex min-h-[440px] min-w-0 flex-col xl:min-h-0 xl:w-[460px] xl:shrink-0">
+            <CourseAssistantPanel
+              courseName={course.name}
+              ready={assistant.ready}
+              onNewConversation={assistant.startNewConversation}
+              prefillInputRef={prefillInputRef}
+            />
+          </div>
 
-      <div className="mt-4">
-        <CourseProgress state={state} courseId={courseId} />
-      </div>
+          <div
+            aria-label={t("Subject overview") as string}
+            className="min-w-0 flex-1 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4 md:p-5 xl:min-h-0 xl:overflow-y-auto"
+          >
+            {refreshing ? (
+              <p role="status" className="mb-3 text-[12px] text-[var(--muted-foreground)]">
+                {t("Updating…")}
+              </p>
+            ) : null}
+            <CourseNextStep
+              state={state}
+              courseId={courseId}
+              onAskAssistant={askAssistant}
+            />
 
-      <div className="mt-4">
-        <CourseSyllabus
-          state={state}
-          onSave={saveSyllabus}
-          onToggle={toggleUnit}
-        />
-      </div>
+            <div className="mt-4">
+              <CourseProgress state={state} courseId={courseId} />
+            </div>
 
-      <div className={`mt-4 ${pageGridClass(2)}`}>
-        <CourseResources
-          courseId={course.id}
-          resources={state?.resources ?? []}
-          onAttach={attachResource}
-          onDetach={detachResource}
-        />
-        <CourseConventions
-          instructions={course.instructions}
-          agentNotes={course.agent_notes}
-          onSave={saveInstructions}
-        />
-      </div>
+            <div className="mt-4">
+              <CourseSyllabus
+                state={state}
+                onSave={saveSyllabus}
+                onToggle={toggleUnit}
+              />
+            </div>
 
-      <section className="mt-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3">
-        <div className="flex items-center justify-between px-2 pb-2">
-          <div>
-            <h2 className="font-serif text-[17px] font-semibold">
-              {t("Conversations")}
-            </h2>
-            <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
-              {t(
-                "Tutor threads stay nested under the conversation they came from.",
-              )}
-            </p>
+            <div className={`mt-4 ${pageGridClass(2)}`}>
+              <CourseResources
+                courseId={course.id}
+                resources={state?.resources ?? []}
+                onAttach={attachResource}
+                onDetach={detachResource}
+              />
+              <CourseConventions
+                instructions={course.instructions}
+                agentNotes={course.agent_notes}
+                onSave={saveInstructions}
+              />
+            </div>
+
+            <section className="mt-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3">
+              <div className="flex items-center justify-between px-2 pb-2">
+                <div>
+                  <h2 className="font-serif text-[17px] font-semibold">
+                    {t("Conversations")}
+                  </h2>
+                  <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+                    {t(
+                      "Tutor threads stay nested under the conversation they came from.",
+                    )}
+                  </p>
+                </div>
+              </div>
+              <OrganizedSessionList
+                sessions={activeSessions}
+                courses={courses}
+                activeSessionId={null}
+                emptyLabel={t("No conversations in this subject")}
+                onSelect={(sessionId) => router.push(`/chat/${sessionId}`)}
+                onRename={renameSession}
+                onDelete={removeSession}
+                onOrganize={patchSession}
+              />
+            </section>
+
+            {archivedSessions.length > 0 ? (
+              <details className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3">
+                <summary className="flex cursor-pointer list-none items-center gap-2 px-2 py-1 text-[13px] font-medium">
+                  <Archive size={14} />
+                  {t("Archived conversations")}
+                  <span className="text-[11px] font-normal text-[var(--muted-foreground)]">
+                    {archivedSessions.length}
+                  </span>
+                </summary>
+                <OrganizedSessionList
+                  sessions={archivedSessions}
+                  courses={courses}
+                  activeSessionId={null}
+                  onSelect={(sessionId) => router.push(`/chat/${sessionId}`)}
+                  onRename={renameSession}
+                  onDelete={removeSession}
+                  onOrganize={patchSession}
+                />
+              </details>
+            ) : null}
           </div>
         </div>
-        <OrganizedSessionList
-          sessions={activeSessions}
-          courses={courses}
-          activeSessionId={null}
-          emptyLabel={t("No conversations in this subject")}
-          onSelect={(sessionId) => router.push(`/chat/${sessionId}`)}
-          onRename={renameSession}
-          onDelete={removeSession}
-          onOrganize={patchSession}
-        />
-      </section>
-
-      {archivedSessions.length > 0 ? (
-        <details className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3">
-          <summary className="flex cursor-pointer list-none items-center gap-2 px-2 py-1 text-[13px] font-medium">
-            <Archive size={14} />
-            {t("Archived conversations")}
-            <span className="text-[11px] font-normal text-[var(--muted-foreground)]">
-              {archivedSessions.length}
-            </span>
-          </summary>
-          <OrganizedSessionList
-            sessions={archivedSessions}
-            courses={courses}
-            activeSessionId={null}
-            onSelect={(sessionId) => router.push(`/chat/${sessionId}`)}
-            onRename={renameSession}
-            onDelete={removeSession}
-            onOrganize={patchSession}
-          />
-        </details>
-      ) : null}
+      </div>
 
       <CourseDialog
         open={editOpen}

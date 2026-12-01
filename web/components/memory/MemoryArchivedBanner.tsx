@@ -62,7 +62,7 @@ export default function MemoryArchivedBanner({
   }
 
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--muted)]/60 text-[12px]">
+    <div className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[12px]">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}

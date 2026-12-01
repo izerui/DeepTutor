@@ -578,8 +578,8 @@ function QuizQuestions({
                 role="status"
                 className={`mt-1 font-medium ${
                   verdicts[key]
-                    ? "text-emerald-600 dark:text-emerald-400"
-                    : "text-amber-600 dark:text-amber-400"
+                    ? "text-emerald-600"
+                    : "text-amber-600"
                 }`}
               >
                 {verdicts[key] ? t("Correct") : t("Incorrect")}
@@ -591,7 +591,7 @@ function QuizQuestions({
       {reward ? (
         <p
           role="status"
-          className="mt-3 flex items-center gap-1.5 font-medium text-amber-600 dark:text-amber-400"
+          className="mt-3 flex items-center gap-1.5 font-medium text-amber-600"
         >
           <Star size={14} fill="currentColor" aria-hidden="true" />
           {t("Quiz stars: {{count}}", { count: reward.stars })}

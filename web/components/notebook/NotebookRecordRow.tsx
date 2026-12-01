@@ -41,40 +41,51 @@ interface NotebookRecordRowProps {
   onDelete: (recordId: string) => Promise<void>
   onRelocate: (recordId: string, targetNotebookId: string, mode: 'move' | 'copy') => Promise<void>
   onOpenSession: (sessionId: string) => void
+  /** Wide screens: the row is picked for the detail pane instead of expanding. */
+  selected?: boolean
 }
 
 const BADGES: Record<string, { labelKey: string; className: string; icon: typeof MessageSquare }> =
   {
     chat: {
       labelKey: 'Chat',
-      className: 'bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300',
+      className: 'bg-[var(--info-surface)] text-[var(--info-foreground)]',
       icon: MessageSquare,
     },
     tutorbot: {
       labelKey: 'Partner',
-      className: 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300',
+      className: 'bg-[var(--secondary)] text-[var(--foreground)]',
       icon: Bot,
     },
     research: {
       labelKey: 'Research',
-      className: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300',
+      className: 'bg-[var(--success-surface)] text-[var(--success-foreground)]',
       icon: Search,
     },
     co_writer: {
       labelKey: 'Co-Writer',
-      className: 'bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300',
+      className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]',
       icon: Pencil,
     },
     video_learning: {
       labelKey: 'Video Learning',
-      className: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300',
+      className: 'bg-[var(--secondary)] text-[var(--foreground)]',
       icon: Video,
     },
   }
 
 const FALLBACK_BADGE = {
-  className: 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400',
+  className: 'bg-[var(--secondary)] text-[var(--muted-foreground)]',
   icon: NotebookPen,
+}
+
+/** The record's source label: its kind, or the partner's name. */
+export function recordBadgeLabel(record: NotebookRecordItem, t: (key: string) => string): string {
+  const badge = BADGES[record.type]
+  const partnerName =
+    typeof record.metadata?.partner_name === 'string' ? record.metadata.partner_name.trim() : ''
+  if (!badge) return record.type
+  return record.type === 'tutorbot' && partnerName ? partnerName : t(badge.labelKey)
 }
 
 /** Which confirmation the dialog is currently asking for, if any. */
@@ -90,6 +101,7 @@ export default function NotebookRecordRow({
   onDelete,
   onRelocate,
   onOpenSession,
+  selected,
 }: NotebookRecordRowProps) {
   const { t } = useTranslation()
   const [editing, setEditing] = useState(false)
@@ -207,31 +219,41 @@ export default function NotebookRecordRow({
     <div
       className={`group/row transition-opacity duration-150 ${busy ? 'pointer-events-none opacity-50' : ''}`}
     >
-      <div className="flex items-center gap-2.5 px-3 transition-colors duration-150 hover:bg-[var(--muted)]/40">
+      <div className="flex items-center gap-2.5 px-4 transition-colors duration-150">
         <button
           type="button"
           onClick={onToggle}
-          className="flex min-w-0 flex-1 items-center gap-2.5 py-2.5 text-left focus-visible:outline-none"
-          aria-expanded={expanded}
+          className="flex min-w-0 flex-1 items-center gap-2.5 py-3.5 text-left focus-visible:outline-none"
+          aria-expanded={selected === undefined ? expanded : undefined}
+          aria-pressed={selected}
         >
-          <ChevronRight
-            size={13}
-            className={`shrink-0 text-[var(--muted-foreground)] transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`}
-          />
+          {selected === undefined && (
+            <ChevronRight
+              size={13}
+              className={`shrink-0 text-[var(--muted-foreground)] transition-transform duration-200 ${expanded ? 'rotate-90' : ''}`}
+            />
+          )}
           <span
-            className={`inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-0.5 text-[10.5px] font-medium ${badge?.className ?? FALLBACK_BADGE.className}`}
+            className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium ${badge?.className ?? FALLBACK_BADGE.className}`}
           >
             <BadgeIcon size={10} />
             {badgeLabel}
           </span>
-          <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[var(--foreground)]">
-            {record.title}
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[14.5px] font-semibold text-[var(--foreground)]">
+              {record.title}
+            </span>
+            {selected !== undefined && record.summary && (
+              <span className="mt-0.5 block truncate text-[13px] text-[var(--muted-foreground)]">
+                {record.summary}
+              </span>
+            )}
           </span>
         </button>
 
         {/* The timestamp holds its place whether or not the row is hovered —
             swapping it out for the action button made rows twitch. */}
-        <span className="shrink-0 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+        <span className="hidden shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)] sm:inline">
           {timestamp}
         </span>
 
@@ -241,6 +263,10 @@ export default function NotebookRecordRow({
             disabled={busy}
             aria-label={t('Edit record')}
             onClick={() => {
+              if (selected !== undefined) {
+                if (!selected) onToggle()
+                return
+              }
               if (!expanded) onToggle()
               startEditing()
             }}
@@ -254,6 +280,10 @@ export default function NotebookRecordRow({
           targets={moveTargets}
           disabled={busy}
           onEdit={() => {
+            if (selected !== undefined) {
+              if (!selected) onToggle()
+              return
+            }
             if (!expanded) onToggle()
             startEditing()
           }}
@@ -263,11 +293,11 @@ export default function NotebookRecordRow({
       </div>
 
       {expanded && (
-        <div className="animate-pop-in px-3 pb-4 pl-9">
+        <div className="animate-pop-in px-4 pb-4 pl-10">
           {failure && (
             <p
               role="alert"
-              className="mb-2.5 rounded-lg bg-[var(--destructive)]/10 px-3 py-2 text-[12px] text-[var(--destructive)]"
+              className="mb-2.5 rounded-lg bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] px-3 py-2 text-[12px] text-[var(--destructive)]"
             >
               {failure}
             </p>
@@ -290,12 +320,12 @@ export default function NotebookRecordRow({
           ) : (
             <>
               {record.summary && (
-                <p className="mb-2.5 text-[12.5px] leading-6 text-[var(--foreground)]/80">
+                <p className="mb-2.5 text-[14px] leading-6 text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">
                   {record.summary}
                 </p>
               )}
               {record.type !== 'chat' && record.user_query && (
-                <p className="mb-2.5 text-[12px] text-[var(--muted-foreground)]">
+                <p className="mb-2.5 text-[13px] text-[var(--muted-foreground)]">
                   <span className="font-medium">{t('Query:')}</span> {record.user_query}
                 </p>
               )}
@@ -303,13 +333,13 @@ export default function NotebookRecordRow({
                 <button
                   type="button"
                   onClick={() => onOpenSession(sessionId)}
-                  className="mb-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+                  className="mb-2.5 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--primary)]"
                 >
                   <ExternalLink size={12} />
                   {t('Open chat session')}
                 </button>
               )}
-              <div className="max-h-[420px] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--muted)]/25 px-3 py-2.5">
+              <div className="max-h-[420px] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5">
                 <NotebookFavoriteContent
                   type={record.type}
                   markdown={record.output || ''}
@@ -399,7 +429,7 @@ function RecordEditor({
 
   return (
     <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
-      <div className="flex flex-col gap-1 border-b border-[var(--border)]/70 px-3 py-2.5">
+      <div className="flex flex-col gap-1 border-b border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-3 py-2.5">
         <input
           autoFocus
           value={title}
@@ -414,11 +444,11 @@ function RecordEditor({
           placeholder={t('Short summary')}
           aria-label={t('Short summary')}
           rows={2}
-          className="w-full resize-none border-0 bg-transparent p-0 text-[12.5px] leading-6 text-[var(--foreground)]/80 outline-none placeholder:text-[var(--muted-foreground)]"
+          className="w-full resize-none border-0 bg-transparent p-0 text-[12.5px] leading-6 text-[color-mix(in_srgb,var(--foreground)_80%,transparent)] outline-none placeholder:text-[var(--muted-foreground)]"
         />
       </div>
 
-      <div className="flex items-center justify-between border-b border-[var(--border)]/70 bg-[var(--muted)]/25 px-3 py-1.5">
+      <div className="flex items-center justify-between border-b border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-3 py-1.5">
         <span className="text-[10.5px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t('Body')}
         </span>
@@ -427,7 +457,7 @@ function RecordEditor({
         <div
           role="tablist"
           aria-label={t('Body')}
-          className="flex items-center gap-0.5 rounded-lg bg-[var(--muted)]/70 p-0.5"
+          className="flex items-center gap-0.5 rounded-lg bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] p-0.5"
         >
           {[
             { key: 'original', label: t('Saved original'), active: !previewing },
@@ -472,7 +502,7 @@ function RecordEditor({
         />
       )}
 
-      <div className="flex items-center justify-end gap-2 border-t border-[var(--border)]/70 px-3 py-2">
+      <div className="flex items-center justify-end gap-2 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-3 py-2">
         {dirty && (
           <span className="mr-auto text-[11px] text-[var(--muted-foreground)]">
             {t('Unsaved changes')}

@@ -19,5 +19,12 @@ test("an empty search has no launch intent", () => {
   assert.deepEqual(readChatLaunchIntent(""), {
     capability: null,
     tools: [],
+    create: null,
   });
+});
+
+test("create mode is read from ?create= and left for the caller to validate", () => {
+  assert.equal(readChatLaunchIntent("?create=persona").create, "persona");
+  assert.equal(readChatLaunchIntent("?create=+skill+").create, "skill");
+  assert.equal(readChatLaunchIntent("?capability=").create, null);
 });

@@ -154,7 +154,7 @@ function SegmentRow({
       <span className="shrink-0 text-[11.5px] tabular-nums text-[var(--muted-foreground)]">
         {formatTokens(tokens)}
       </span>
-      <span className="w-9 shrink-0 text-right text-[11px] tabular-nums text-[var(--muted-foreground)]/70">
+      <span className="w-9 shrink-0 text-right text-[11px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
         {formatPercent(share)}
       </span>
     </div>
@@ -242,7 +242,7 @@ export default function ContextBudgetChip({
             ? "bg-[var(--muted)] text-[var(--foreground)]"
             : nearFull
               ? "text-amber-500 hover:bg-amber-500/10"
-              : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/55 hover:text-[var(--foreground)]"
+              : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
         }`}
       >
         <UsageRing share={usedShare} />
@@ -262,10 +262,10 @@ export default function ContextBudgetChip({
                 {t("contextBudget.title")}
               </span>
               {budget.model ? (
-                <span className="min-w-0 truncate text-[10.5px] text-[var(--muted-foreground)]/70">
+                <span className="min-w-0 truncate text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                   {budget.model}
                   {budget.reasoning_effort ? (
-                    <span className="text-[var(--muted-foreground)]/50">
+                    <span className="text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
                       {" · "}
                       {t("Reasoning effort")}: {budget.reasoning_effort}
                     </span>
@@ -322,7 +322,7 @@ export default function ContextBudgetChip({
           </div>
 
           {hasNotes && (
-            <div className="space-y-1 border-t border-[var(--border)]/60 px-3 py-2 text-[10.5px] leading-[1.5] text-[var(--muted-foreground)]/80">
+            <div className="space-y-1 border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-3 py-2 text-[10.5px] leading-[1.5] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
               {estimatedWindow && (
                 <p>{t("contextBudget.note.estimatedWindow")}</p>
               )}

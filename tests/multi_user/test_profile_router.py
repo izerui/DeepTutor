@@ -159,9 +159,31 @@ def test_admin_learner_profile_endpoints_are_scoped_to_ordinary_users(profile_cl
     assert client.put(admin_url, headers=_auth("admin-token"), json={"age": 10}).status_code == 404
 
 
+def test_put_profile_accepts_eye_face_marker(profile_client):
+    from deeptutor.multi_user.identity import load_users
+
+    client, _ = profile_client
+    response = client.put(
+        "/api/auth/profile",
+        headers=_auth("user-token"),
+        json={"avatar": "face:mint"},
+    )
+    assert response.status_code == 200
+    assert response.json()["avatar"] == "face:mint"
+    assert load_users()["bob"]["avatar"] == "face:mint"
+
+
 def test_put_profile_rejects_img_and_malformed_markers(profile_client):
     client, _ = profile_client
-    for bad in ("img:1", "icon:Leaf:teal", "icon:a:b:c", "../etc/passwd"):
+    for bad in (
+        "img:1",
+        "icon:Leaf:teal",
+        "icon:a:b:c",
+        "../etc/passwd",
+        "face:",
+        "face:Mint",
+        "face:a:b",
+    ):
         response = client.put(
             "/api/auth/profile",
             headers=_auth("user-token"),

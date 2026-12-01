@@ -8,6 +8,10 @@ import Tooltip from "@/shared/ui/Tooltip";
 
 const READ_ALOUD_KEY = "read_aloud:read";
 
+/** A labelled pill on wide screens, an icon below `lg`. */
+export const TOOL_PILL_CLASS =
+  "inline-flex h-7 min-w-7 shrink-0 items-center justify-center gap-1.5 rounded-full px-1.5 text-[13px] md:h-8 md:min-w-8 md:px-2 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent lg:px-3";
+
 /**
  * Read-aloud as one header toggle: speaker to start, square to stop.
  *
@@ -36,19 +40,22 @@ export function ReadAloudButton({ disabled }: { disabled?: boolean }) {
         }
         aria-label={label}
         aria-pressed={shared.speaking}
-        className={`flex size-7 shrink-0 items-center justify-center rounded-md transition hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-40 ${
+        className={`${TOOL_PILL_CLASS} ${
           shared.speaking
-            ? "text-[var(--primary)]"
-            : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            ? "bg-[var(--muted)] text-[var(--foreground)]"
+            : ""
         }`}
       >
         {busy ? (
-          <Loader2 size={14} className="animate-spin" />
+          <Loader2 size={15} className="animate-spin" />
         ) : shared.speaking ? (
           <Square size={11} fill="currentColor" />
         ) : (
-          <Volume2 size={14} />
+          <Volume2 size={15} />
         )}
+        <span className="hidden lg:inline">
+          {shared.speaking ? t("Stop reading aloud") : t("Read aloud")}
+        </span>
       </button>
     </Tooltip>
   );
@@ -73,7 +80,7 @@ export function PageToolButtons({
   const shared = useReadingActions();
   if (!shared || shared.ageMode !== "default") return null;
   const buttonClass =
-    "flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40";
+    "flex size-7 shrink-0 items-center justify-center rounded-full text-[var(--muted-foreground)] md:size-8 transition hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40";
   return (
     <>
       <Tooltip label={t("Quiz me on this page")}>
@@ -82,9 +89,10 @@ export function PageToolButtons({
           disabled={disabled}
           onClick={onQuiz}
           aria-label={t("Quiz me on this page")}
-          className={buttonClass}
+          className={TOOL_PILL_CLASS}
         >
-          <ListChecks size={14} />
+          <ListChecks size={15} />
+          <span className="hidden lg:inline">{t("Quiz me on this page")}</span>
         </button>
       </Tooltip>
       {shared.actions
@@ -103,9 +111,9 @@ export function PageToolButtons({
                 className={buttonClass}
               >
                 {busy ? (
-                  <Loader2 size={14} className="animate-spin" />
+                  <Loader2 size={15} className="animate-spin" />
                 ) : (
-                  <Sparkles size={14} />
+                  <Sparkles size={15} />
                 )}
               </button>
             </Tooltip>

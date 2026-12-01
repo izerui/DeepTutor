@@ -23,7 +23,7 @@ export interface Classification {
 const chip = (on: boolean) =>
   `inline-flex items-center rounded-full border px-2.5 py-1 text-[12px] transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
     on
-      ? "border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary)]"
+      ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
       : "border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)]"
   }`;
 

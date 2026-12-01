@@ -118,11 +118,11 @@ export default function CategoryMenu({
           } ${
             open
               ? variant === "outlined"
-                ? "border-[var(--primary)]/40 bg-[var(--primary)]/10 text-[var(--primary)]"
-                : "bg-[var(--muted)]/60 text-[var(--primary)]"
+                ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
+                : "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--primary)]"
               : variant === "outlined"
-                ? "border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
-                : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+                ? "border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
+                : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
           }`}
         >
           <FolderPlus className="h-3.5 w-3.5" />
@@ -156,7 +156,7 @@ export default function CategoryMenu({
                       if (ok) setOpen(false);
                     })
                   }
-                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]/70 disabled:opacity-50"
+                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] disabled:opacity-50"
                 >
                   <span className="min-w-0 flex-1 truncate">
                     {category.name}
@@ -173,7 +173,7 @@ export default function CategoryMenu({
             })}
           </div>
 
-          <div className="flex items-center gap-1.5 border-t border-[var(--border)]/70 p-1.5">
+          <div className="flex items-center gap-1.5 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] p-1.5">
             <input
               value={name}
               autoFocus={categories.length === 0}
@@ -186,7 +186,7 @@ export default function CategoryMenu({
                   void handleCreate();
               }}
               placeholder={t("New tag…")}
-              className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[var(--primary)]/50"
+              className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
             />
             <Tooltip label={t("Create and add")}>
               <button

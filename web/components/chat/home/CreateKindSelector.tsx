@@ -34,8 +34,8 @@ export default function CreateKindSelector({
             type="button"
             aria-pressed={selected}
             onClick={() => onChange(selected ? null : kind)}
-            className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[var(--muted)]/70 ${
-              selected ? "bg-[var(--primary)]/[0.06]" : "hover:bg-[var(--muted)]/45"
+            className={`flex w-full items-center gap-2.5 px-3 py-2.5 text-left transition-colors active:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] ${
+              selected ? "bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]" : "hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
             }`}
           >
             <Icon

@@ -23,9 +23,9 @@ interface Run {
   documents: Record<string, { status: string; reason?: string; detail?: string; parse_reused: boolean }>;
 }
 
-export default function KbIndexingRun({ kbName, readOnly = false }: { kbName: string; readOnly?: boolean }) {
+export default function KbIndexingRun({ kbName, readOnly = false, defaultOpen = false, className = "shrink-0 border-b border-[var(--border)] px-6 py-2 text-xs" }: { kbName: string; readOnly?: boolean; defaultOpen?: boolean; className?: string }) {
   const { t } = useTranslation();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const [snapshot, setSnapshot] = useState<{ key: string; run: Run | null }>();
   const [error, setError] = useState<{ key: string; taskId?: string }>();
   const [now, setNow] = useState(Date.now() / 1000);
@@ -70,7 +70,7 @@ export default function KbIndexingRun({ kbName, readOnly = false }: { kbName: st
     } catch { setError({ key: kbName, taskId: run.task_id }); }
     finally { setCancelling(previous => previous === runKey ? undefined : previous); }
   };
-  return <details open={open} className="shrink-0 border-b border-[var(--border)] px-6 py-2 text-xs">
+  return <details open={open} className={className}>
     <summary className="cursor-pointer" onClick={(event) => { event.preventDefault(); setOpen((value) => !value); }}>{t("Indexing recovery details")}</summary>
     {open && <div className="max-h-56 space-y-2 overflow-auto py-2">
       {error?.key === kbName && (!error.taskId || error.taskId === run?.task_id) && <p role="alert">{t("Could not read indexing state. Refresh and retry.")}</p>}

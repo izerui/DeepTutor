@@ -63,8 +63,8 @@ function ScopeOption({
       aria-pressed={active}
       className={`px-2.5 py-1.5 font-medium transition-colors ${
         active
-          ? "bg-[var(--primary)]/12 text-[var(--foreground)]"
-          : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/40 hover:text-[var(--foreground)]"
+          ? "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-[var(--foreground)]"
+          : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >
       {label}
@@ -291,7 +291,7 @@ export default function SpineEditor({
 
   return (
     <div className="flex h-full flex-col">
-      <header className="border-b border-[var(--border)] bg-[var(--card)]/60 px-6 py-4">
+      <header className="border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_60%,transparent)] px-6 py-4">
         <h2 className="text-lg font-semibold text-[var(--foreground)]">
           {t("Review the chapter spine")}
         </h2>
@@ -334,7 +334,7 @@ export default function SpineEditor({
                   </button>
                   <button
                     onClick={() => remove(idx)}
-                    className="rounded-md border border-rose-300/60 p-1 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-500/10"
+                    className="rounded-md border border-rose-300/60 p-1 text-rose-500 hover:bg-rose-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -374,7 +374,7 @@ export default function SpineEditor({
                       </option>
                     ))}
                   </select>
-                  <span className="mt-1 block text-[11px] leading-snug text-[var(--muted-foreground)]/80">
+                  <span className="mt-1 block text-[11px] leading-snug text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                     {t(
                       CONTENT_TYPE_OPTIONS.find(
                         (o) => o.value === chapter.content_type,
@@ -417,14 +417,14 @@ export default function SpineEditor({
 
           <button
             onClick={addChapter}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] hover:border-[var(--primary)]/40 hover:text-[var(--primary)]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--primary)]"
           >
             <Plus className="h-4 w-4" /> {t("Add chapter")}
           </button>
         </div>
       </div>
 
-      <footer className="border-t border-[var(--border)] bg-[var(--card)]/60 px-6 py-3">
+      <footer className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_60%,transparent)] px-6 py-3">
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3">
           {/* Confirming here starts dozens of model calls. Say so first. */}
           <div className="flex items-center gap-3 text-[11px] text-[var(--muted-foreground)]">
@@ -461,7 +461,7 @@ export default function SpineEditor({
                   type="button"
                   onClick={() => setTypesOpen((current) => !current)}
                   aria-expanded={typesOpen}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-[7px] text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)]/40 hover:text-[var(--foreground)]"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-[7px] text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
                 >
                   <Blocks className="h-3 w-3" />
                   {blockTypes.length === typeCatalog.length

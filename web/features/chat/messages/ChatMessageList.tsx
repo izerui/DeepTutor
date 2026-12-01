@@ -1,6 +1,6 @@
 "use client";
 
-import { TutorFace } from "@/components/common/TutorFace";
+import { TutorFace, type TutorFaceKind } from "@/components/common/TutorFace";
 import dynamic from "next/dynamic";
 import { UsageFooter } from "./UsageFooter";
 import { cumulativeMessageUsage, messageUsage } from "./usage-summary";
@@ -396,7 +396,7 @@ function ProcessFold({
         type="button"
         onClick={() => setUserOpen(!open)}
         aria-expanded={open}
-        className="group/act flex items-center gap-2 text-left text-[12px] font-medium text-[var(--muted-foreground)]/55 transition-colors hover:text-[var(--foreground)]"
+        className="group/act flex items-center gap-2 text-left text-[12px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)] transition-colors hover:text-[var(--foreground)]"
       >
         {toolCalls > 0
           ? t("{{count}} tool calls", { count: toolCalls })
@@ -691,7 +691,7 @@ export function GeneratedFileCards({
               <button
                 type="button"
                 onClick={onOpen ? () => onOpen(a) : undefined}
-                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition hover:bg-[var(--muted)]/30"
+                className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
               >
                 <span className="min-w-0">
                   <span className="block truncate text-[12.5px] font-medium text-[var(--foreground)]">
@@ -722,7 +722,7 @@ export function GeneratedFileCards({
             <button
               type="button"
               onClick={onOpen ? () => onOpen(a) : undefined}
-              className="group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-left shadow-sm transition hover:border-[var(--border)] hover:bg-[var(--muted)]/30"
+              className="group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-left shadow-sm transition hover:border-[var(--border)] hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)]">
                 <Icon className={`h-[18px] w-[18px] ${spec.tint}`} />
@@ -736,7 +736,7 @@ export function GeneratedFileCards({
                   {size ? ` · ${size}` : ""}
                 </span>
               </span>
-              <span className="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--foreground)] transition group-hover:bg-[var(--muted)]/40">
+              <span className="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--foreground)] transition group-hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
                 {t("Open")}
               </span>
             </button>
@@ -1408,7 +1408,7 @@ export function RoughActionButton({
         onClick={onClick}
         disabled={disabled}
         aria-label={label}
-        className="inline-flex items-center justify-center rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-35"
+        className="inline-flex items-center justify-center rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-35"
       >
         <Icon size={15} strokeWidth={1.5} />
       </button>
@@ -1478,7 +1478,7 @@ export function CopyActionButton({
             ? "text-[var(--primary)]"
             : outcome === "failed"
               ? "text-[var(--destructive)]"
-              : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]"
+              : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
         }`}
       >
         {outcome === "copied" ? (
@@ -1557,14 +1557,14 @@ function DeleteTurnButton({ onDelete }: { onDelete: () => void }) {
           onDelete();
           setConfirm(false);
         }}
-        className="rounded-md px-1.5 py-0.5 font-medium text-[var(--destructive)] hover:bg-[var(--destructive)]/10"
+        className="rounded-md px-1.5 py-0.5 font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
       >
         {t("Delete")}
       </button>
       <button
         type="button"
         onClick={() => setConfirm(false)}
-        className="rounded-md px-1.5 py-0.5 font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)]/40"
+        className="rounded-md px-1.5 py-0.5 font-medium text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
       >
         {t("Cancel")}
       </button>
@@ -1827,7 +1827,7 @@ export const UserMessage = memo(function UserMessage({
           </div>
         )}
         {editing ? (
-          <div className="w-[min(620px,75vw)] rounded-2xl border border-[var(--primary)]/40 bg-[var(--secondary)] px-3 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)] shadow-sm">
+          <div className="w-[min(620px,75vw)] rounded-2xl border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[var(--secondary)] px-3 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)] shadow-sm">
             {msg.failedSubmission ? quotes : editQuotes.map((text, index) => (
               <QuotedPassage key={index} quote={text} onRemove={() => setEditQuotes((prev) => prev.filter((_, i) => i !== index))} />
             ))}
@@ -1854,7 +1854,7 @@ export const UserMessage = memo(function UserMessage({
               className="w-full resize-none border-0 bg-transparent text-[14px] leading-relaxed text-[var(--foreground)] outline-none focus:outline-none"
             />
             <div className="mt-1 flex items-center justify-between gap-2">
-              <span className="text-[10.5px] text-[var(--muted-foreground)]/80">
+              <span className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                 {t("Use the arrows below to switch between branches.")}
               </span>
               <div className="flex shrink-0 items-center gap-1.5">
@@ -1862,7 +1862,7 @@ export const UserMessage = memo(function UserMessage({
                   type="button"
                   onClick={cancelEdit}
                   disabled={submittingEdit}
-                  className="rounded-md px-2 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)]/40"
+                  className="rounded-md px-2 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                 >
                   {t("Cancel")}
                 </button>
@@ -1925,7 +1925,7 @@ export const UserMessage = memo(function UserMessage({
             )}
             {onDiscardFailedSubmission && typeof msg.id === "number" && msg.id < 0 && (
               <button type="button" onClick={() => void discardDraft()} disabled={editDisabled || discarding}
-                className="ml-2 rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/50 disabled:cursor-not-allowed disabled:opacity-40">
+                className="ml-2 rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:cursor-not-allowed disabled:opacity-40">
                 {discarding ? t("Discarding…") : t("Discard unsent draft")}
               </button>
             )}
@@ -2039,7 +2039,10 @@ export const ChatMessageList = memo(function ChatMessageList({
   onOpenThread,
   onDeleteThread,
   onDetachThread,
+  assistantFace = "tutor",
 }: {
+  /** Face beside assistant replies (the reading companion passes "reader"). */
+  assistantFace?: TutorFaceKind;
   messages: ChatMessageItem[];
   isStreaming: boolean;
   sessionId?: string | null;
@@ -2386,7 +2389,7 @@ export const ChatMessageList = memo(function ChatMessageList({
                 <div
                   role="alert"
                   data-orphaned-failed-turn={orphanedFailure.turn_id}
-                  className="mt-3 flex w-full max-w-[min(520px,90%)] items-center gap-2 rounded-xl border border-[var(--destructive)]/30 bg-[var(--destructive)]/5 px-3 py-2"
+                  className="mt-3 flex w-full max-w-[min(520px,90%)] items-center gap-2 rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0 text-[var(--destructive)]" />
                   <span className="min-w-0 flex-1 text-[12px] leading-[1.5] text-[var(--foreground)]">
@@ -2404,7 +2407,7 @@ export const ChatMessageList = memo(function ChatMessageList({
                     <button
                       type="button"
                       onClick={onResendLastTurn}
-                      className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-[var(--destructive)] hover:bg-[var(--destructive)]/10"
+                      className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
                     >
                       {t("Retry")}
                     </button>
@@ -2463,7 +2466,7 @@ export const ChatMessageList = memo(function ChatMessageList({
             data-chat-message-id={msg.id}
             data-chat-message-role={msg.role}
           >
-            <TutorFace kind="tutor" size={30} className="mt-0.5 max-md:hidden" />
+            <TutorFace kind={assistantFace} size={30} className="mt-0.5 max-md:hidden" />
             <div className="min-w-0 flex-1">
             <InlineFileCardProvider
               attachments={msg.attachments ?? []}
@@ -2509,7 +2512,7 @@ export const ChatMessageList = memo(function ChatMessageList({
               );
               if (!terminalError && !emptyResponse) return null;
               return (
-                <div role="alert" className="mt-3 flex w-full max-w-[min(520px,90%)] items-center gap-2 rounded-xl border border-[var(--destructive)]/30 bg-[var(--destructive)]/5 px-3 py-2">
+                <div role="alert" className="mt-3 flex w-full max-w-[min(520px,90%)] items-center gap-2 rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2">
                   <AlertCircle className="h-4 w-4 shrink-0 text-[var(--destructive)]" />
                   <span className="min-w-0 flex-1 text-[12px] leading-[1.5] text-[var(--foreground)]">
                     {(() => {
@@ -2527,7 +2530,7 @@ export const ChatMessageList = memo(function ChatMessageList({
                     <button
                       type="button"
                       onClick={() => onRegenerateMessage()}
-                      className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-[var(--destructive)] hover:bg-[var(--destructive)]/10"
+                      className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
                     >
                       {t("Retry")}
                     </button>
@@ -2545,7 +2548,7 @@ export const ChatMessageList = memo(function ChatMessageList({
               );
             })()}
             {(showActions || costSummary || showDelete) && (
-              <div className="mt-3 flex items-center">
+              <div className="mt-3 flex flex-wrap items-center gap-y-1">
                 {(showActions || showDelete) && (
                   <div className="flex items-center gap-1">
                     {showActions && (

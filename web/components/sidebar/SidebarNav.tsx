@@ -48,7 +48,6 @@ import { Tooltip } from "@/shared/ui/Tooltip";
 import { useDragSort, type DragSort } from "@/hooks/useDragSort";
 import { placeMenu, type FloatingMenuPosition } from "@/lib/floating-menu";
 import {
-  readNavLayout,
   reorderNavSection,
   resolveNavLayout,
   setNavCollapsed,
@@ -101,12 +100,13 @@ export function SidebarNav({
   const menuRootRef = useRef<HTMLDivElement>(null);
   const menuAnchorRef = useRef<HTMLElement | null>(null);
 
-  // Hydrate after first paint so the server and the client agree on the
-  // shipped order, then settle into this machine's arrangement.
+  // The navigation order is fixed (2026-12 redesign: desktop uses the top
+  // navigation; this list only serves the phone drawer and is not
+  // arrangeable). A per-machine arrangement saved by earlier builds is ignored.
+  // Only whether "More" is expanded is remembered.
   useEffect(() => {
     if (typeof window === "undefined") return;
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    setLayout(readNavLayout());
     setMoreExpanded(browserStorage.readRaw("local", MORE_EXPANDED_KEY) === "1");
   }, []);
 
@@ -141,14 +141,14 @@ export function SidebarNav({
 
   const visibleDrag = useDragSort({
     ids: resolved.visible,
-    disabled: collapsed,
+    disabled: true,
     scrollRef,
     onReorder: (next) =>
       applyLayout(reorderNavSection(editable, resolved.visible, next)),
   });
   const foldedDrag = useDragSort({
     ids: resolved.collapsed,
-    disabled: collapsed,
+    disabled: true,
     scrollRef,
     onReorder: (next) =>
       applyLayout(reorderNavSection(editable, resolved.collapsed, next)),
@@ -292,24 +292,6 @@ export function SidebarNav({
   }
 
   /* ---- Expanded list ---- */
-  const openRowMenu =
-    (href: string, folded: boolean) => (event: React.MouseEvent) => {
-      event.preventDefault();
-      event.stopPropagation();
-      if (menu?.href === href) {
-        closeMenus();
-        return;
-      }
-      const anchor = event.currentTarget as HTMLElement;
-      menuAnchorRef.current = anchor;
-      setRailMenu(null);
-      setMenu({
-        href,
-        folded,
-        position: placeMenu(anchor.getBoundingClientRect(), MENU_WIDTH),
-      });
-    };
-
   const renderRow = (href: string, drag: DragSort, folded: boolean) => {
     const entry = NAV_BY_HREF.get(href);
     if (!entry) return null;
@@ -374,22 +356,6 @@ export function SidebarNav({
             {body}
           </Link>
         )}
-        <button
-          key={`${href}-arrange`}
-          type="button"
-          data-no-drag
-          onClick={openRowMenu(href, folded)}
-          aria-label={t("Arrange {{feature}}", { feature: label })}
-          aria-haspopup="menu"
-          aria-expanded={menuOpen}
-          className={`absolute right-1 top-1/2 -translate-y-1/2 rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-background/70 hover:text-[var(--foreground)] ${
-            menuOpen
-              ? "opacity-100"
-              : "opacity-0 focus-visible:opacity-100 group-hover/nav:opacity-100"
-          }`}
-        >
-          <MoreHorizontal size={13} />
-        </button>
       </div>
     );
   };
@@ -475,46 +441,6 @@ export function SidebarNav({
         </div>
       ) : null}
 
-      {menu && typeof document !== "undefined"
-        ? createPortal(
-            <FloatingPanel
-              ref={menuRootRef}
-              position={menu.position}
-              label={t("Arrange sidebar")}
-            >
-              <MenuRow
-                icon={menu.folded ? ArrowUpFromLine : ArrowDownToLine}
-                label={menu.folded ? t("Move out of More") : t("Move to More")}
-                onClick={() => {
-                  applyLayout(
-                    setNavCollapsed(editable, menu.href, !menu.folded),
-                  );
-                  // Folding something shows where it went; unfolding leaves the
-                  // group open so the next one is one click away.
-                  showMore(true);
-                  closeMenus();
-                }}
-              />
-              {resolved.customized ? (
-                <>
-                  <div className="my-1 border-t border-border/70" />
-                  <MenuRow
-                    icon={RotateCcw}
-                    label={t("Reset sidebar order")}
-                    onClick={() => {
-                      applyLayout({
-                        order: [...PRIMARY_NAV_HREFS],
-                        collapsed: [...DEFAULT_COLLAPSED_NAV],
-                      });
-                      closeMenus();
-                    }}
-                  />
-                </>
-              ) : null}
-            </FloatingPanel>,
-            document.body,
-          )
-        : null}
     </nav>
   );
 }

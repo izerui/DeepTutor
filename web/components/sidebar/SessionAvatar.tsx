@@ -67,9 +67,9 @@ function SettledMark({
       style={taskColor ? { color: taskColor, opacity: 1 } : undefined}
       className={`transition-[color,opacity] duration-300 ease-out ${
         mark === "failed"
-          ? "text-amber-500 opacity-100 dark:text-amber-400"
+          ? "text-amber-500 opacity-100"
           : mark === "unread"
-            ? "text-blue-600 opacity-100 dark:text-blue-400"
+            ? "text-blue-600 opacity-100"
             : "text-[var(--muted-foreground)] opacity-45 group-hover/session:opacity-75"
       }`}
     >

@@ -4,6 +4,7 @@
  * The marker format (persisted in the user record) is:
  *   ""                    — deterministic icon+color derived from the username
  *   "icon:<name>:<color>" — an explicitly picked icon and color (keys below)
+ *   "face:<kind>"         — a picked round two-eyed face (TutorFace kind)
  *   "img:<version>"       — an uploaded image served from /api/auth/avatar
  *
  * Kept free of React/lucide imports so node unit tests can pin the behavior;
@@ -47,6 +48,24 @@ export const AVATAR_COLORS: Record<string, string> = {
 
 export const AVATAR_COLOR_NAMES = Object.keys(AVATAR_COLORS);
 
+// The eye faces a user may pick — TutorFace kinds with distinct colour/eye
+// combinations ("warm" draws the same face as "solve", so it is left out).
+export const AVATAR_FACE_KINDS = [
+  "stone",
+  "solve",
+  "guide",
+  "quiz",
+  "research",
+  "viz",
+  "reader",
+  "mint",
+  "sage",
+  "sand",
+  "tutor",
+] as const;
+
+export type AvatarFaceKind = (typeof AVATAR_FACE_KINDS)[number];
+
 // Cheap, stable FNV-1a hash (same as SessionAvatar) so a username always maps
 // to the same fallback icon/color without anything persisted.
 function hashString(input: string): number {
@@ -74,9 +93,11 @@ export function fallbackAvatarFor(username: string): {
 export type AvatarDescriptor =
   | { kind: "image"; version: string }
   | { kind: "icon"; icon: string; color: string }
+  | { kind: "face"; face: AvatarFaceKind }
   | { kind: "fallback" };
 
 const ICON_MARKER_RE = /^icon:([a-z0-9-]+):([a-z0-9-]+)$/;
+const FACE_MARKER_RE = /^face:([a-z0-9-]+)$/;
 
 /**
  * Classify an avatar marker. Unknown icon/color names (e.g. from a stale or
@@ -89,6 +110,10 @@ export function parseAvatarMarker(
   const value = (marker ?? "").trim();
   if (value.startsWith("img:")) {
     return { kind: "image", version: value.slice(4) };
+  }
+  const face = FACE_MARKER_RE.exec(value)?.[1];
+  if (face && (AVATAR_FACE_KINDS as readonly string[]).includes(face)) {
+    return { kind: "face", face: face as AvatarFaceKind };
   }
   const match = ICON_MARKER_RE.exec(value);
   if (

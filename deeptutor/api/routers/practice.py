@@ -70,6 +70,8 @@ class PracticeAnalytics(BaseModel):
     daily: list[PracticeDailyCounts]
     sources: list[PracticeSourceCounts]
     totals: PracticeCounts
+    # Reviews rated "good" or "easy" in the window; divide by totals.reviews for accuracy.
+    correct_reviews: int = 0
 
 
 class AnswerRequest(BaseModel):
@@ -217,6 +219,7 @@ async def practice_analytics(
             metric: sum(row["totals"][metric] for row in rows)
             for metric in ("questions", "mistakes", "reviews")
         }
+        result["correct_reviews"] = sum(row.get("correct_reviews", 0) for row in rows)
         return result
 
     store = get_sqlite_session_store()

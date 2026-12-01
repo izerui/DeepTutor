@@ -36,7 +36,7 @@ export const selectOptionClass =
   "bg-[var(--background)] text-[var(--foreground)]";
 
 // Nested panel inside a settings editor (provider probe, connection test, add
-// form). These used to be `bg-[var(--muted)]/20`, which Tailwind 3 compiles to
+// form). These used to be `bg-[color-mix(in_srgb,var(--muted)_20%,transparent)]`, which Tailwind 3 compiles to
 // nothing at all for a hex custom property — so the panels had no fill and the
 // pages read as a stack of hairlines. color-mix does compile.
 export const subPanelClass =
@@ -149,7 +149,7 @@ export function SettingRow({
   control: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:gap-6 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-5 first:border-t-0">
+    <div className="flex flex-col items-start justify-between gap-3 border-t border-[var(--border)] py-4 first:border-t-0 sm:flex-row sm:items-center sm:gap-6">
       <div className="min-w-0 flex-1">
         <div className="text-[14px] font-medium text-[var(--foreground)]">
           {title}
@@ -176,8 +176,8 @@ export function SettingSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mb-10">
-      <header className="mb-3">
+    <section className="mb-5 rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-5 pb-1.5 pt-5 sm:px-6">
+      <header className="mb-1">
         <h2 className="text-[15px] font-semibold tracking-tight text-[var(--foreground)]">
           {title}
         </h2>
@@ -187,13 +187,9 @@ export function SettingSection({
           </p>
         )}
       </header>
-      {/* A rule, not a box. The app divides with hairlines and whitespace —
-          a bordered, tinted panel around rows that already separate
-          themselves with hairlines was dividing the same content twice. The
-          top rule is what tells a section where it starts, and it has to live
-          here rather than on the first row because sections also hold custom
-          content (theme tiles, previews) that draws no rule of its own. */}
-      <div className="border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)]">
+      {/* One white card per section (2026-12 redesign): rows inside divide
+          themselves with hairlines, so the card is the only box. */}
+      <div>
         {children}
       </div>
     </section>

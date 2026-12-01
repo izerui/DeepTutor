@@ -545,7 +545,7 @@ export function MediaReadingStage({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div className="flex h-10 shrink-0 items-center justify-between border-b border-[var(--border)] bg-[var(--background)] px-3 dark:border-[var(--border)] dark:bg-[var(--background)]">
+      <div className="flex h-10 shrink-0 items-center justify-between border-b border-[var(--border)] bg-[var(--background)] px-3">
         <div className="min-w-0">
           <p className="truncate text-[10.5px] font-semibold">{title}</p>
           <p className="truncate text-[10.5px] text-[var(--muted-foreground)]">
@@ -635,7 +635,7 @@ export function MediaReadingStage({
                 />
               </div>
             ) : material.render_mode === "audio" ? (
-              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-[0_18px_50px_rgba(0,0,0,.08)] dark:border-[var(--border)] dark:bg-[var(--card)]">
+              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-[0_18px_50px_rgba(0,0,0,.08)]">
                 <span className="mb-5 flex size-20 items-center justify-center rounded-full bg-[var(--muted)] text-[var(--primary)]">
                   <FileAudio size={30} />
                 </span>
@@ -667,7 +667,7 @@ export function MediaReadingStage({
 
             <div
               aria-live="polite"
-              className="grid shrink-0 grid-cols-1 gap-1 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[11.5px] leading-[1.55] dark:border-[var(--border)] dark:bg-[var(--card)]"
+              className="grid shrink-0 grid-cols-1 gap-1 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[11.5px] leading-[1.55]"
             >
               {[activeCue, nextCue].map((row, index) =>
                 row ? (
@@ -699,7 +699,7 @@ export function MediaReadingStage({
           </div>
 
           {(playerError || transcriptUnavailable) && (
-            <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[10.5px] leading-relaxed text-[var(--muted-foreground)] dark:border-[var(--border)] dark:bg-[var(--card)]">
+            <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[10.5px] leading-relaxed text-[var(--muted-foreground)]">
               {playerError ||
                 (chaptersOnly
                   ? t(
@@ -722,12 +722,12 @@ export function MediaReadingStage({
             </div>
           )}
 
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 dark:border-[var(--border)] dark:bg-[var(--card)]">
+          <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3">
             <div className="min-w-0">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
                 {t("Current passage")}
               </p>
-              <p className="mt-1 truncate text-[11px] text-[var(--muted-foreground)] dark:text-[var(--foreground)]">
+              <p className="mt-1 truncate text-[11px] text-[var(--muted-foreground)]">
                 {activeRef?.title || t("Beginning")}
               </p>
               {/* Say it once, here, where the claim is made. A player that
@@ -775,9 +775,9 @@ export function MediaReadingStage({
             </div>
           </div>
 
-          <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--card)] dark:border-[var(--border)] dark:bg-[var(--card)]">
+          <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--card)]">
             {noteEditorOpen && (
-              <div className="border-b border-[var(--border)] p-3 dark:border-[var(--border)]">
+              <div className="border-b border-[var(--border)] p-3">
                 <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                   {editingNoteId ? t("Edit note") : t("New note")}
                 </label>
@@ -818,7 +818,7 @@ export function MediaReadingStage({
               </div>
             )}
             {activeNotes.length ? (
-              <ul className="divide-y divide-[var(--border)] dark:divide-[var(--border)]">
+              <ul className="divide-y divide-[var(--border)]">
                 {activeNotes.map((annotation) => (
                   <li
                     key={annotation.annotation_id}
@@ -881,8 +881,8 @@ export function MediaReadingStage({
             )}
           </div>
 
-          <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)] dark:border-[var(--border)] dark:bg-[var(--card)]">
-            <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] px-3 py-2 dark:border-[var(--border)]">
+          <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+            <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] px-3 py-2">
               <label className="relative min-w-[180px] flex-1">
                 <span className="sr-only">{t("Search transcript")}</span>
                 <Search

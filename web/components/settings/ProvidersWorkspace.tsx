@@ -269,7 +269,7 @@ export function ProvidersWorkspace() {
             ) : source && connection ? (
               <section
                 aria-label={t("Provider settings")}
-                // `border-[var(--primary)]/35` compiled to no rule at all, so
+                // `border-[color-mix(in_srgb,var(--primary)_35%,transparent)]` compiled to no rule at all, so
                 // this pane was drawing preflight's default grey border.
                 className="min-w-0 overflow-hidden rounded-2xl border border-[color-mix(in_srgb,var(--primary)_35%,var(--border))]"
               >

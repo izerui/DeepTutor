@@ -58,8 +58,8 @@ export default function McpServerList({
     // duplicate its heading while it is open.
     if (editingName !== null) return null;
     return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--border)]/70 bg-[var(--card)]/30 px-6 py-14 text-center">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[var(--muted)]/60">
+      <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--card)_30%,transparent)] px-6 py-14 text-center">
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
           <Plug className="h-4 w-4 text-[var(--muted-foreground)]" />
         </div>
         <div className="text-[14px] font-medium text-[var(--foreground)]">
@@ -75,7 +75,7 @@ export default function McpServerList({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40">
+    <div className="overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)]">
       {names.map((name, idx) => {
         const cfg = servers[name];
         const status = statusByName.get(name);
@@ -85,7 +85,7 @@ export default function McpServerList({
           <div
             key={name}
             className={
-              idx > 0 ? "border-t border-[var(--border)]/50" : undefined
+              idx > 0 ? "border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)]" : undefined
             }
           >
             <McpServerRow
@@ -106,7 +106,7 @@ export default function McpServerList({
               <McpToolList tools={status.tools} />
             )}
             {isEditing && (
-              <div className="border-t border-[var(--border)]/40 bg-[var(--background)]/40 px-5 py-5">
+              <div className="border-t border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-5 py-5">
                 <McpServerForm
                   surface={surface}
                   originalName={name}

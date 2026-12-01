@@ -1,4 +1,5 @@
 "use client";
+import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -313,10 +314,10 @@ export default function ReviewDesk() {
         </Link>
         <AdminNav refresh={refresh} />
         <h1 className="mb-4 font-serif text-xl font-semibold">{t("Listing review")}</h1>
-        <div role="tablist" className="mb-4 flex gap-1.5">
+        <div role="tablist" className={`mb-4 ${SEGMENT_TRACK_CLASS}`}>
           {(["pending", "listed", "reports"] as Tab[]).map((key) => (
             <button key={key} type="button" role="tab" aria-selected={tab === key}
-              className={`rounded-lg px-3 py-1.5 text-[13px] ${tab === key ? "bg-[var(--muted)] font-medium" : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"}`}
+              className={segmentTabClass(tab === key)}
               onClick={() => {
                 setTab(key);
                 setSelected(null);
@@ -358,12 +359,12 @@ export default function ReviewDesk() {
                     return (
                       <li key={`${row.kind}:${row.id}`}>
                         <button type="button" aria-current={on ? "true" : undefined}
-                          className={`w-full space-y-0.5 p-2.5 text-left text-[12.5px] hover:bg-[var(--muted)]/40 ${on ? "bg-[var(--muted)]/60" : ""}`}
+                          className={`w-full space-y-0.5 p-2.5 text-left text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${on ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" : ""}`}
                           onClick={() => setSelected(row)}>
                           <span className="flex items-center gap-1.5">
                             <span className="min-w-0 flex-1 truncate font-medium">{row.title}</span>
                             {tab === "listed" && row.needs_classification && (
-                              <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-amber-700 dark:text-amber-300"
+                              <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-amber-700"
                                 data-testid="needs-classification">
                                 {t("Needs classification")}
                               </span>

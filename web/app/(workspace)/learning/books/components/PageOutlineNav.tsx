@@ -42,7 +42,7 @@ const TYPE_ICON: Record<BlockType, LucideIcon> = {
   concept_graph: Layers,
 };
 
-const TYPE_LABEL_EN: Record<BlockType, string> = {
+export const TYPE_LABEL_EN: Record<BlockType, string> = {
   text: "Text",
   section: "Section",
   callout: "Callout",
@@ -59,7 +59,7 @@ const TYPE_LABEL_EN: Record<BlockType, string> = {
   concept_graph: "Concept graph",
 };
 
-function shortLabel(block: Block, fallback: string): string {
+export function shortLabel(block: Block, fallback: string): string {
   const title = (block.title || "").trim();
   if (title) return title;
   const params = (block.params || {}) as Record<string, unknown>;
@@ -80,13 +80,13 @@ function statusDotClass(status: BlockStatus): string {
     case "generating":
       return "bg-amber-400 animate-pulse";
     case "pending":
-      return "bg-[var(--muted-foreground)]/40";
+      return "bg-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]";
     case "error":
       return "bg-rose-500";
     case "hidden":
-      return "bg-[var(--muted-foreground)]/20";
+      return "bg-[color-mix(in_srgb,var(--muted-foreground)_20%,transparent)]";
     default:
-      return "bg-[var(--muted-foreground)]/40";
+      return "bg-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]";
   }
 }
 
@@ -185,7 +185,7 @@ export default function PageOutlineNav({
           its own content). */}
       <div
         className={[
-          "pointer-events-auto relative overflow-hidden border border-[var(--border)] bg-[var(--card)]/85 shadow-md backdrop-blur",
+          "pointer-events-auto relative overflow-hidden border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_85%,transparent)] shadow-md backdrop-blur",
           collapsed ? "w-6 rounded-l-md border-r-0" : "w-56 rounded-xl",
         ].join(" ")}
         style={{
@@ -224,7 +224,7 @@ export default function PageOutlineNav({
           }}
         >
           <div className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-3 py-2">
-            <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--muted-foreground)]">
+            <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
               <Layers className="h-3 w-3" />
               <span>{headerText}</span>
             </div>
@@ -259,7 +259,7 @@ export default function PageOutlineNav({
                     className={[
                       "group flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors duration-150",
                       isActive
-                        ? "bg-[var(--primary)]/10 text-[var(--foreground)]"
+                        ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--foreground)]"
                         : "text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]",
                     ].join(" ")}
                   >
@@ -280,7 +280,7 @@ export default function PageOutlineNav({
                       )}
                     </span>
                     <span className="flex min-w-0 flex-1 items-center gap-1.5">
-                      <span className="shrink-0 text-[10.5px] tabular-nums text-[var(--muted-foreground)]/70">
+                      <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span className="truncate">{label}</span>

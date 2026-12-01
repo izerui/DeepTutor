@@ -221,7 +221,7 @@ export default function BookReferencePicker({
       onClose={onClose}
       labelledBy="book-picker-title"
       className="p-4 backdrop-blur-md"
-      backdropClass="bg-[var(--background)]/65"
+      backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
       <div className="surface-card flex h-[78vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
@@ -236,14 +236,14 @@ export default function BookReferencePicker({
         />
 
         <div className="grid min-h-0 flex-1 grid-cols-[300px_minmax(0,1fr)]">
-          <aside className="flex min-h-0 flex-col border-r border-[var(--border)] bg-[var(--background)]/40 p-4">
+          <aside className="flex min-h-0 flex-col border-r border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-4">
             <div className="relative mb-3">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--muted-foreground)]" />
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search books")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] outline-none transition focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-[var(--primary)]/15"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
@@ -264,8 +264,8 @@ export default function BookReferencePicker({
                         onClick={() => setActiveBookId(book.id)}
                         className={`flex w-full items-center gap-3 px-3 py-3 text-left transition-colors ${
                           active
-                            ? "bg-[var(--primary)]/8"
-                            : "hover:bg-[var(--muted)]/40"
+                            ? "bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
+                            : "hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                         }`}
                       >
                         <BookOpen className="h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
@@ -278,7 +278,7 @@ export default function BookReferencePicker({
                           </span>
                         </span>
                         {selectedPages > 0 && (
-                          <span className="rounded-full bg-[var(--primary)]/10 px-1.5 py-px text-[9px] font-semibold text-[var(--primary)]">
+                          <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-px text-[9px] font-semibold text-[var(--primary)]">
                             {selectedPages}
                           </span>
                         )}
@@ -325,13 +325,13 @@ export default function BookReferencePicker({
                   return (
                     <div
                       key={chapter?.id || pages[0]?.id}
-                      className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--background)]/35"
+                      className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_35%,transparent)]"
                     >
                       <button
                         onClick={() =>
                           toggleChapter(activeBook, chapter, pages)
                         }
-                        className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-[var(--muted)]/35 ${
+                        className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] ${
                           showPageRows ? "border-b border-[var(--border)]" : ""
                         }`}
                       >
@@ -376,8 +376,8 @@ export default function BookReferencePicker({
                                 }
                                 className={`flex w-full items-start gap-3 px-5 py-3 text-left transition-colors ${
                                   checked
-                                    ? "bg-[var(--primary)]/8"
-                                    : "hover:bg-[var(--muted)]/30"
+                                    ? "bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
+                                    : "hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
                                 }`}
                               >
                                 <span

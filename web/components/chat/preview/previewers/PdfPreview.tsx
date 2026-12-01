@@ -24,7 +24,7 @@ export default function PdfPreview({
   const [loading, setLoading] = useState(true);
 
   return (
-    <div className="relative h-full w-full bg-[var(--muted)]/30">
+    <div className="relative h-full w-full bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]">
       {loading && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
           <div className="flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">

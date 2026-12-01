@@ -224,7 +224,7 @@ def set_avatar(username: str, avatar: str) -> bool:
     """
     Update the avatar marker for an existing user. Returns True on success.
 
-    The marker is either '' (deterministic fallback), 'icon:<name>:<color>',
+    The marker is either '' (deterministic fallback), 'icon:<name>:<color>', 'face:<kind>',
     or 'img:<version>' (managed by the avatar upload endpoint).
     """
     from deeptutor.multi_user.identity import set_avatar as _set_avatar

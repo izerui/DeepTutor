@@ -11,7 +11,7 @@
  * the same retraction rules as chat.
  */
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import dynamic from "next/dynamic";
 import { Paperclip } from "lucide-react";
@@ -47,6 +47,7 @@ import {
   type PartnerPendingAttachment,
 } from "@/components/partners/PartnerComposer";
 import PartnerAvatar from "@/components/partners/PartnerAvatar";
+import PartnerSourcesStrip from "@/components/partners/PartnerSourcesStrip";
 
 const AssistantResponse = dynamic(
   () => import("@/components/common/AssistantResponse"),
@@ -249,7 +250,7 @@ function AttachmentStrip({
           return (
             <div
               key={`${attachment.filename}-${index}`}
-              className="h-14 w-14 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--muted)]/35"
+              className="h-14 w-14 overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)]"
               title={attachment.filename}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -268,10 +269,10 @@ function AttachmentStrip({
         return (
           <div
             key={`${attachment.filename}-${index}`}
-            className="flex max-w-[190px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)]/80 px-2 py-1.5"
+            className="flex max-w-[190px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_80%,transparent)] px-2 py-1.5"
             title={attachment.filename}
           >
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[var(--muted)]/60">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
               {attachment.filename ? (
                 <Icon size={15} strokeWidth={1.5} className={spec.tint} />
               ) : (
@@ -309,6 +310,7 @@ export default function PartnerChat({
   sharedAcrossBrowsers = false,
   onSelectionStale,
   embedded = false,
+  pausedNotice,
 }: {
   partnerId: string;
   partnerName: string;
@@ -334,7 +336,12 @@ export default function PartnerChat({
   switchingSession?: boolean;
   sharedAcrossBrowsers?: boolean;
   onSelectionStale?: () => void | Promise<void>;
+  /** Set while the partner is stopped: the transcript stays readable, but no
+   *  socket is opened (opening one would start the partner on demand) and
+   *  this notice — carrying its Start button — sits above a disabled composer. */
+  pausedNotice?: ReactNode;
 }) {
+  const paused = Boolean(pausedNotice);
   const { t } = useTranslation();
   const [messages, setMessages] = useState<ChatMsg[]>([]);
   const [olderBefore, setOlderBefore] = useState<number | null>(null);
@@ -579,6 +586,13 @@ export default function PartnerChat({
 
   useEffect(() => {
     attachedRef.current = false;
+    if (paused) {
+      // Stopping the partner cancels any turn in flight; settle the UI.
+      setConnected(false);
+      setStreaming(false);
+      setDraft(null);
+      return;
+    }
     // Authoritative live-turn accumulator. Lives in the effect scope so
     // connection handlers can mutate it cheaply; renders see snapshots only.
     let live: { events: StreamEvent[]; content: string } | null = null;
@@ -905,7 +919,7 @@ export default function PartnerChat({
       connection.stop();
       if (connectionRef.current === connection) connectionRef.current = null;
     };
-  }, [onRuntimeReady, onSelectionStale, onToast, partnerId, t, tryAttach]);
+  }, [onRuntimeReady, onSelectionStale, onToast, partnerId, paused, t, tryAttach]);
 
   // Report the settled transcript to the parent for header export controls.
   useEffect(() => {
@@ -1267,6 +1281,9 @@ export default function PartnerChat({
                         />
                       </InlineFileCardProvider>
                     )}
+                    {msg.error ? null : (
+                      <PartnerSourcesStrip events={msg.events} />
+                    )}
                   </div>
                 </div>
               ),
@@ -1349,7 +1366,9 @@ export default function PartnerChat({
       </div>
 
       <div className="mx-auto w-full max-w-2xl px-1 pb-4">
-        {!connected ? (
+        {paused ? (
+          <div className="mb-2">{pausedNotice}</div>
+        ) : !connected ? (
           <p className="mb-1 text-center text-[11px] text-[var(--muted-foreground)]">
             {t("Connecting…")}
           </p>
@@ -1358,7 +1377,8 @@ export default function PartnerChat({
           onSend={handleSend}
           onStop={sendStop}
           streaming={streaming}
-          disabled={!connected || reconciling || commandBusy || switchingSession || historyLoadedKey !== sessionKey}
+          disabled={paused || !connected || reconciling || commandBusy || switchingSession || historyLoadedKey !== sessionKey}
+          placeholder={paused ? t("Partner is stopped") : undefined}
           restoreDraft={restoreDraft ?? undefined}
         />
       </div>

@@ -206,7 +206,7 @@ export function PlayAudioButton({
             `inline-flex items-center justify-center rounded-md p-1 transition-colors ${
               state === 'playing'
                 ? 'text-[var(--primary)]'
-                : 'text-[var(--muted-foreground)] hover:bg-[var(--muted)]/50 hover:text-[var(--foreground)]'
+                : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]'
             }`
           }
         >

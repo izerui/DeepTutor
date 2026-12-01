@@ -90,7 +90,7 @@ export function GoalStep({
           placeholder={t(
             'I want to build geometric intuition for vector spaces and transformations, then solve eigenvalue problems independently.'
           )}
-          className="mt-2 w-full resize-none rounded-lg border border-[var(--input)] bg-[var(--background)] px-3.5 py-3 text-sm leading-6 outline-none transition focus:border-[var(--ring)] focus:ring-2 focus:ring-[var(--ring)]/15"
+          className="mt-2 w-full resize-none rounded-lg border border-[var(--input)] bg-[var(--background)] px-3.5 py-3 text-sm leading-6 outline-none transition focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_15%,transparent)]"
         />
       </label>
       <fieldset className="mt-5">
@@ -105,7 +105,7 @@ export function GoalStep({
               aria-label={t('Choose goal emblem {{emblem}}', { emblem: value })}
               className={`flex h-10 w-10 items-center justify-center rounded-xl border transition ${
                 emoji === value
-                  ? 'border-[var(--primary)] bg-[var(--primary)]/10 text-[var(--primary)]'
+                  ? 'border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]'
                   : 'border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]'
               }`}
             >

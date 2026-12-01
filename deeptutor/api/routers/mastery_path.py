@@ -1386,9 +1386,30 @@ async def mastery_topic_websocket(ws: WebSocket) -> None:
 
 
 @router.get("/progress")
-async def list_all_progress():
-    service = get_learning_service()
-    return await asyncio.to_thread(service.list_progress)
+async def list_all_progress(all_workspaces: bool = False):
+    if not all_workspaces:
+        service = get_learning_service()
+        return await asyncio.to_thread(service.list_progress)
+    # Account-wide view (the profile page): one summary row per path in every workspace.
+    from deeptutor.services.workspace.navigation import read_workspace_indexes
+
+    async def read() -> list[dict]:
+        listed = await asyncio.to_thread(get_learning_service().list_progress)
+        return [
+            *({"kind": "summary", **row} for row in listed["summaries"]),
+            *({"kind": "error", **row} for row in listed["errors"]),
+        ]
+
+    rows, unavailable = await read_workspace_indexes(read)
+
+    def strip(row: dict) -> dict:
+        return {key: value for key, value in row.items() if key != "kind"}
+
+    return {
+        "summaries": [strip(row) for row in rows if row["kind"] == "summary"],
+        "errors": [strip(row) for row in rows if row["kind"] == "error"],
+        "unavailable_workspaces": unavailable,
+    }
 
 
 @router.get("/progress/{book_id}")

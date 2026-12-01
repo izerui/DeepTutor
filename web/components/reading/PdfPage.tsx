@@ -473,7 +473,7 @@ export function PdfPage({
                   event.stopPropagation()
                   onImageClick(locator, box)
                 }}
-                className="pointer-events-auto absolute cursor-zoom-in rounded-[3px] transition hover:bg-black/[0.05] hover:ring-1 hover:ring-[var(--primary)]/40"
+                className="pointer-events-auto absolute cursor-zoom-in rounded-[3px] transition hover:bg-black/[0.05] hover:ring-1 hover:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
                 style={{
                   left: `${box.x0 * 100}%`,
                   top: `${box.y0 * 100}%`,

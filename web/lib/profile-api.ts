@@ -1,4 +1,14 @@
 import { apiFetch, apiUrl } from "@/lib/api";
+import { invalidateAuthStatusCache } from "@/lib/auth";
+
+/** Fired after the signed-in account's avatar changes, so chrome showing it
+ *  (the top navigation's account menu) can re-read the profile. */
+export const AUTH_PROFILE_CHANGED_EVENT = "deeptutor:auth-profile-changed";
+
+function announceProfileChange(): void {
+  invalidateAuthStatusCache();
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(AUTH_PROFILE_CHANGED_EVENT));
+}
 import type { AccountRole } from "@/lib/account-role";
 
 export interface LearnerProfile {
@@ -44,7 +54,7 @@ export interface ProfileInfo {
   must_change_password?: boolean;
   /** False where passwords are not managed locally (PocketBase or auth off). */
   can_change_password?: boolean;
-  /** Avatar marker: "", "icon:<name>:<color>", or "img:<version>". */
+  /** Avatar marker: "", "icon:<name>:<color>", "face:<kind>", or "img:<version>". */
   avatar?: string;
 }
 
@@ -102,6 +112,7 @@ export async function setAvatarMarker(avatar: string): Promise<string> {
     throw new Error(extractDetail(data, "Failed to update avatar"));
   }
   const data = await res.json();
+  announceProfileChange();
   return String(data.avatar ?? avatar);
 }
 
@@ -118,6 +129,7 @@ export async function uploadAvatarImage(blob: Blob): Promise<string> {
     throw new Error(extractDetail(data, "Failed to upload avatar"));
   }
   const data = await res.json();
+  announceProfileChange();
   return String(data.avatar ?? "");
 }
 
@@ -130,6 +142,7 @@ export async function removeAvatarImage(): Promise<void> {
     const data = await res.json().catch(() => ({}));
     throw new Error(extractDetail(data, "Failed to remove avatar"));
   }
+  announceProfileChange();
 }
 
 /** Build the image URL for an "img:<version>" marker (version cache-busts). */
@@ -138,4 +151,25 @@ export function avatarImageUrl(userId: string, marker: string): string {
   return apiUrl(
     `/api/auth/avatar/${encodeURIComponent(userId)}?v=${encodeURIComponent(version)}`,
   );
+}
+
+/** One learning path's mastery summary, from any of the account's workspaces. */
+export interface AccountProgressSummary {
+  book_id: string;
+  name: string;
+  kp_count: number;
+  avg_mastery_pct: number;
+  /** Knowledge points cleared; absent from servers older than this field. */
+  mastered_kp_count?: number;
+  updated_at: number;
+  content_workspace_id?: string;
+  content_workspace_name?: string;
+}
+
+/** Mastery summaries for every learning path across all workspaces. */
+export async function fetchAccountProgress(): Promise<AccountProgressSummary[]> {
+  const res = await apiFetch(apiUrl("/api/mastery-paths/progress?all_workspaces=true"));
+  if (!res.ok) throw new Error("Failed to fetch learning progress");
+  const data = (await res.json()) as { summaries?: AccountProgressSummary[] };
+  return data.summaries ?? [];
 }

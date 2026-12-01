@@ -14,11 +14,15 @@ export interface ChatLaunchIntent {
   capability: string | null;
   /** Raw `tool` values — the caller filters these against its registry. */
   tools: string[];
+  /** Create mode to open in (`?create=persona|skill`); null when absent.
+   *  The caller validates it against the creatable kinds. */
+  create: string | null;
 }
 
 const EMPTY_INTENT: ChatLaunchIntent = {
   capability: null,
   tools: [],
+  create: null,
 };
 
 /** Read the launch intent out of a `location.search` string. */
@@ -29,5 +33,6 @@ export function readChatLaunchIntent(search: string): ChatLaunchIntent {
   return {
     capability: capability === null ? null : capability.trim(),
     tools: params.getAll("tool").map((tool) => tool.trim()),
+    create: params.get("create")?.trim() || null,
   };
 }

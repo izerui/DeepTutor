@@ -61,7 +61,7 @@ function NumberSlider({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="shrink-0 text-[10px] text-[var(--muted-foreground)]/60">
+      <span className="shrink-0 text-[10px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
         {label}
       </span>
       <input
@@ -71,7 +71,7 @@ function NumberSlider({
         step={1}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-[var(--muted-foreground)]/15 accent-[var(--primary)] [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--primary)]"
+        className="h-1 flex-1 cursor-pointer appearance-none rounded-full bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] accent-[var(--primary)] [&::-webkit-slider-thumb]:h-3.5 [&::-webkit-slider-thumb]:w-3.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-[var(--primary)]"
       />
       <span className="w-5 text-center text-[11px] font-semibold tabular-nums text-[var(--foreground)]">
         {value}
@@ -130,7 +130,7 @@ export default memo(function ResearchConfigPanel({
         </Field>
       </div>
       {value.depth === "manual" && (
-        <div className="space-y-1.5 rounded-md bg-[var(--muted-foreground)]/5 px-3 py-2">
+        <div className="space-y-1.5 rounded-md bg-[color-mix(in_srgb,var(--muted-foreground)_5%,transparent)] px-3 py-2">
           <NumberSlider
             label={t("Sub-topics")}
             value={value.manual_subtopics ?? 3}

@@ -16,10 +16,10 @@ export function PasswordCard({ onChanged }: { onChanged?: () => void }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const field =
-    "h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)]";
+    "h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)]";
   return (
     <form
-      className="mt-4 space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm"
+      className="space-y-3 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6"
       onSubmit={(event) => {
         event.preventDefault();
         if (next !== confirm) {
@@ -40,7 +40,7 @@ export function PasswordCard({ onChanged }: { onChanged?: () => void }) {
           .finally(() => setBusy(false));
       }}
     >
-      <h2 className="text-sm font-semibold text-[var(--foreground)]">{t("Change password")}</h2>
+      <h2 className="text-[16px] font-semibold text-[var(--foreground)]">{t("Change password")}</h2>
       <input
         type="password"
         autoComplete="current-password"
@@ -72,12 +72,12 @@ export function PasswordCard({ onChanged }: { onChanged?: () => void }) {
       <button
         type="submit"
         disabled={busy || !current || next.length < 8 || !confirm}
-        className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+        className="rounded-full bg-[var(--primary)] px-4 py-2 text-[13.5px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
       >
         {t("Change password")}
       </button>
       {message && (
-        <p role={message.ok ? "status" : "alert"} className={`text-sm ${message.ok ? "text-[var(--muted-foreground)]" : "text-red-600"}`}>
+        <p role={message.ok ? "status" : "alert"} className={`text-sm ${message.ok ? "text-[var(--muted-foreground)]" : "text-[var(--destructive)]"}`}>
           {message.text}
         </p>
       )}

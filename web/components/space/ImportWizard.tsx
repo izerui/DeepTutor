@@ -266,7 +266,7 @@ export default function ImportWizard({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={SOURCE_LABEL[scan.source]}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-[var(--primary)]/15"
+                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
                 />
                 <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
                   {unit === "dates"
@@ -305,7 +305,7 @@ function IntroView() {
   return (
     <div className="space-y-5">
       <div className="flex items-start gap-3.5">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border)]/60 bg-[var(--card)] text-[var(--foreground)] shadow-sm">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--foreground)] shadow-sm">
           <FolderInput size={16} strokeWidth={1.6} />
         </span>
         <div className="min-w-0 space-y-1">
@@ -323,7 +323,7 @@ function IntroView() {
       </div>
 
       {!supported ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-3 text-[12px] leading-relaxed text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/20 dark:text-amber-300">
+        <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-3 text-[12px] leading-relaxed text-amber-800">
           <AlertTriangle className="mt-px h-4 w-4 shrink-0" />
           <span>
             {t(
@@ -332,7 +332,7 @@ function IntroView() {
           </span>
         </div>
       ) : (
-        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--muted)]/40 px-3.5 py-3 text-[12px] leading-relaxed text-[var(--foreground)]/85">
+        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3.5 py-3 text-[12px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]">
           <Eye className="mt-px h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
           <span>
             {t(
@@ -375,7 +375,7 @@ function ImportingView({
             : t("Almost there.")
         }
       />
-      <div className="mx-auto h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-[var(--muted)]/60">
+      <div className="mx-auto h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
         <div
           className="h-full rounded-full bg-[var(--primary)] transition-[width] duration-200"
           style={{ width: `${Math.max(6, pct)}%` }}
@@ -394,7 +394,7 @@ function DoneView({
   return (
     <CenteredStatus
       icon={
-        <CheckCircle2 className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+        <CheckCircle2 className="h-6 w-6 text-emerald-600" />
       }
       title={t("Imported {{count}} conversations", { count: result.imported })}
       subtitle={
@@ -427,7 +427,7 @@ function ErrorView({ code }: { code: ImportScanErrorCode | "generic" }) {
   return (
     <CenteredStatus
       icon={
-        <AlertTriangle className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+        <AlertTriangle className="h-6 w-6 text-amber-600" />
       }
       title={t("Couldn't import")}
       subtitle={message}
@@ -446,7 +446,7 @@ function CenteredStatus({
 }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border)]/60 bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm">
+      <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm">
         {icon}
       </span>
       <div className="space-y-1">

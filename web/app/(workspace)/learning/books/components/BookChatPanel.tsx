@@ -16,13 +16,14 @@ import type {
 import {
   FileText,
   Loader2,
-  MessageSquare,
   Paperclip,
-  Send,
+  ArrowUp,
+  RotateCcw,
   X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import AssistantResponse from "@/components/common/AssistantResponse";
+import { TutorFace } from "@/components/common/TutorFace";
 import {
   AskUserOptions,
   extractMessageSegments,
@@ -83,6 +84,27 @@ export interface BookChatPanelProps {
   onBookChanged?: () => Promise<void> | void;
   initialSessionId?: string | null;
   onSessionResolved?: (sessionId: string) => void;
+}
+
+/**
+ * Conversations the reader cleared. The book still names the old session as
+ * this page's chat until a new message replaces it, so without this list a
+ * cleared conversation would come back on the next visit.
+ */
+const CLEARED_KEY = "deeptutor.bookChat.cleared";
+
+function clearedSessions(): string[] {
+  try {
+    const parsed = JSON.parse(browserStorage.readRaw("local", CLEARED_KEY) || "[]");
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === "string") : [];
+  } catch {
+    return [];
+  }
+}
+
+function rememberCleared(sessionId: string) {
+  const next = [sessionId, ...clearedSessions().filter((id) => id !== sessionId)];
+  browserStorage.writeRaw("local", CLEARED_KEY, JSON.stringify(next.slice(0, 50)));
 }
 
 function attachmentTypeFor(file: File): PendingAttachment["type"] | null {
@@ -224,7 +246,9 @@ export default function BookChatPanel({
     retryTimersRef.current.clear();
     clientRef.current?.disconnect();
     clientRef.current = null;
-    sessionIdRef.current = initialSessionId || null;
+    const cleared =
+      Boolean(initialSessionId) && clearedSessions().includes(initialSessionId!);
+    sessionIdRef.current = cleared ? null : initialSessionId || null;
     shouldAutoScrollRef.current = true;
     turnIdRef.current = null;
     replyCommandRef.current = null;
@@ -234,7 +258,7 @@ export default function BookChatPanel({
     setAttachmentError(null);
     setBusy(false);
 
-    if (!open || !initialSessionId) return;
+    if (!open || !initialSessionId || cleared) return;
     void getSession(initialSessionId)
       .then((session) => {
         if (cancelled) return;
@@ -400,6 +424,25 @@ export default function BookChatPanel({
     retryTimersRef.current.add(timer);
   }
 
+  /**
+   * Start this page's conversation over. The old one is not deleted — it
+   * stays in the chat history — it just stops being the page's chat.
+   */
+  function clearConversation() {
+    if (busy) return;
+    retryTimersRef.current.forEach((timer) => clearTimeout(timer));
+    retryTimersRef.current.clear();
+    clientRef.current?.disconnect();
+    clientRef.current = null;
+    if (sessionIdRef.current) rememberCleared(sessionIdRef.current);
+    sessionIdRef.current = null;
+    turnIdRef.current = null;
+    replyCommandRef.current = null;
+    setMessages([]);
+    setAttachments([]);
+    setAttachmentError(null);
+  }
+
   function beginResize(event: ReactPointerEvent<HTMLDivElement>) {
     event.preventDefault();
     event.currentTarget.setPointerCapture(event.pointerId);
@@ -517,7 +560,7 @@ export default function BookChatPanel({
 
   return (
     <aside
-      className="relative flex h-full shrink-0 flex-col border-l border-[var(--border)] bg-[var(--card)]/40 backdrop-blur"
+      className="relative my-4 mr-4 ml-1 flex h-[calc(100%-2rem)] max-w-[calc(100%-2rem)] shrink-0 flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)]"
       style={{ width }}
     >
       <div className="absolute inset-y-0 left-0 z-10 flex w-2">
@@ -552,25 +595,37 @@ export default function BookChatPanel({
                 setWidth(event.key === "Home" ? 300 : 720);
               }
             }}
-            className="h-full w-2 cursor-col-resize touch-none bg-transparent transition-colors hover:bg-[var(--primary)]/30 focus-visible:bg-[var(--primary)]/30 focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+            className="h-full w-2 cursor-col-resize touch-none bg-transparent transition-colors hover:bg-[color-mix(in_srgb,var(--primary)_30%,transparent)] focus-visible:bg-[color-mix(in_srgb,var(--primary)_30%,transparent)] focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
           />
         </Tooltip>
       </div>
-      <header className="flex items-center justify-between border-b border-[var(--border)] px-4 py-3">
-        <div className="min-w-0">
-          <div className="flex items-center gap-2 text-sm font-medium text-[var(--foreground)]">
-            <MessageSquare className="h-4 w-4 text-[var(--primary)]" />
+      <header className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
+        <TutorFace kind="reader" size={32} />
+        <div className="min-w-0 flex-1">
+          <div className="truncate text-[14.5px] font-semibold text-[var(--foreground)]">
             {t("Page Chat")}
           </div>
           {page?.title && (
-            <div className="mt-1 truncate text-[11px] text-[var(--muted-foreground)]">
+            <div className="truncate text-[12.5px] text-[var(--muted-foreground)]">
               {t("Context")}: {page.title}
             </div>
           )}
         </div>
+        <Tooltip label={t("Clear conversation")}>
+          <button
+            type="button"
+            onClick={clearConversation}
+            disabled={busy || messages.length === 0}
+            aria-label={t("Clear conversation")}
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent"
+          >
+            <RotateCcw className="h-4 w-4" />
+          </button>
+        </Tooltip>
         <button
           onClick={onClose}
-          className="rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+          aria-label={t("Close")}
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -580,43 +635,48 @@ export default function BookChatPanel({
         ref={scrollerRef}
         data-chat-scroll-root="true"
         onScroll={handleScroll}
-        className="flex-1 overflow-y-auto px-4 py-3"
+        className="flex-1 overflow-y-auto px-4 py-4"
         style={{ overflowAnchor: "none" }}
       >
           {book && page && book.can_edit !== false && onBookChanged && <BookEditReview key={`${book.id}:${page.id}`} bookId={book.id} pageId={page.id} revision={book.revision || 1} refreshKey={busy} onChanged={onBookChanged} />}
         {messages.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)]/50 p-4 text-xs leading-5 text-[var(--muted-foreground)]">
+          <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-4 text-[13.5px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Ask a question about this page. The current chapter content is sent to the assistant automatically.",
             )}
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {messages.map((m, i) => (
               <div
                 key={i}
                 className={
-                  m.role === "user" ? "flex justify-end" : "flex justify-start"
+                  m.role === "user"
+                    ? "flex justify-end"
+                    : "flex justify-start gap-2.5"
                 }
               >
+                {m.role === "assistant" && (
+                  <span className="mt-0.5 shrink-0">
+                    <TutorFace kind="reader" size={26} />
+                  </span>
+                )}
                 <div
                   className={
                     m.role === "user"
-                      ? "max-w-[82%] rounded-2xl rounded-tr-sm bg-[var(--primary)] px-3 py-2 text-sm text-[var(--primary-foreground)] shadow-sm"
-                      : "max-w-[88%] rounded-2xl rounded-tl-sm bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] shadow-sm"
+                      ? "max-w-[85%] rounded-2xl bg-[var(--bubble-user)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
+                      : "min-w-0 flex-1 text-[14px] leading-relaxed text-[var(--foreground)]"
                   }
                 >
                   {m.role === "user" && (
-                    <div className="mb-1 text-right text-[10px] font-medium uppercase tracking-wide opacity-75">
-                      {t("You")}
-                    </div>
+                    <div className="sr-only">{t("You")}</div>
                   )}
                   {m.attachments?.length ? (
                     <div className="mb-2 flex flex-wrap justify-end gap-1.5">
                       {m.attachments.map((attachment, idx) => (
                         <span
                           key={`${attachment.filename || idx}-${idx}`}
-                          className="inline-flex max-w-full items-center gap-1 rounded-lg bg-black/10 px-2 py-1 text-[10px]"
+                          className="inline-flex max-w-full items-center gap-1 rounded-lg bg-[var(--card)] px-2 py-1 text-[12px]"
                         >
                           <FileText className="h-3 w-3 shrink-0" />
                           <span className="truncate">
@@ -649,7 +709,7 @@ export default function BookChatPanel({
           e.preventDefault();
           void send();
         }}
-        className="border-t border-[var(--border)] p-3"
+        className="px-3.5 pb-3.5 pt-1"
       >
         <input
           ref={fileInputRef}
@@ -666,7 +726,7 @@ export default function BookChatPanel({
             {attachments.map((attachment, index) => (
               <span
                 key={`${attachment.filename}-${index}`}
-                className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[11px] text-[var(--foreground)]"
+                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] text-[var(--foreground)]"
               >
                 <FileText className="h-3 w-3 shrink-0 text-[var(--muted-foreground)]" />
                 <span className="truncate">{attachment.filename}</span>
@@ -684,24 +744,14 @@ export default function BookChatPanel({
           </div>
         )}
         {attachmentError && (
-          <div className="mb-2 text-[11px] text-red-500">{attachmentError}</div>
+          <div className="mb-2 text-[12px] text-[var(--destructive)]">{attachmentError}</div>
         )}
-        <div className="flex items-end gap-2 rounded-2xl border border-[var(--border)] bg-[var(--background)] px-2 py-2 focus-within:border-[var(--primary)]/50 focus-within:ring-2 focus-within:ring-[var(--primary)]/10">
-          <Tooltip label={t("Attach files")}>
-            <button
-              type="button"
-              onClick={() => fileInputRef.current?.click()}
-              className="mb-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-              aria-label={t("Attach files")}
-            >
-              <Paperclip className="h-4 w-4" />
-            </button>
-          </Tooltip>
+        <div className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-2.5 pb-2 pt-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] focus-within:border-[var(--ring)]">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder={t("Ask about this page…")}
-            rows={1}
+            rows={2}
             onPaste={handlePaste}
             onCompositionStart={onCompositionStart}
             onCompositionEnd={onCompositionEnd}
@@ -711,24 +761,50 @@ export default function BookChatPanel({
                 void send();
               }
             }}
-            className="max-h-32 min-h-8 flex-1 resize-none bg-transparent px-1 py-1.5 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
+            className="block max-h-32 min-h-12 w-full resize-none bg-transparent px-1 py-1.5 text-[14px] text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
           />
-          <button
-            type="submit"
-            disabled={
-              busy ||
-              (!input.trim() && attachments.length === 0) ||
-              !book ||
-              !page
-            }
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity disabled:opacity-50"
-          >
-            {busy ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
-            ) : (
-              <Send className="h-4 w-4" />
+          <div className="flex items-center gap-1.5">
+            <Tooltip label={t("Attach files")}>
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                aria-label={t("Attach files")}
+              >
+                <Paperclip className="h-4 w-4" />
+              </button>
+            </Tooltip>
+            {/* What every question here is about: the page is sent with it
+                (book_references), so it is shown where the question is
+                written rather than only named in the header. */}
+            {page && (
+              <span
+                className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-[var(--muted)] px-2.5 py-1 text-[12.5px] text-[var(--foreground)]"
+                title={t("This page is sent with every question")}
+              >
+                <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
+                <span className="sr-only">{t("Page reference")}: </span>
+                <span className="truncate">{page.title || t("Untitled chapter")}</span>
+              </span>
             )}
-          </button>
+            <button
+              type="submit"
+              disabled={
+                busy ||
+                (!input.trim() && attachments.length === 0) ||
+                !book ||
+                !page
+              }
+              aria-label={t("Send")}
+              className="ml-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity disabled:opacity-40"
+            >
+              {busy ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <ArrowUp className="h-4 w-4" />
+              )}
+            </button>
+          </div>
         </div>
       </form>
     </aside>

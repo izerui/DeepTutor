@@ -619,11 +619,11 @@ export function MasteryStudy({
           as a single "where am I" statement, and the ring + count are one
           unit rather than a ring on the left and its own number on the
           right saying the same thing twice. */}
-      <header className="flex h-[56px] shrink-0 items-center gap-1 border-b border-[var(--border)] bg-[var(--background)]/95 px-3 backdrop-blur sm:px-4">
+      <header className="flex h-[56px] shrink-0 items-center gap-1 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_95%,transparent)] px-3 backdrop-blur sm:px-4">
         <Tooltip label={t("Learning topics")} side="bottom">
           <Link
             href={masteryTopicRoute(pathId)}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
             aria-label={t("Learning topics")}
           >
             <ArrowLeft className="h-4 w-4" />
@@ -636,7 +636,7 @@ export function MasteryStudy({
           </h1>
           <span
             aria-hidden="true"
-            className="hidden shrink-0 text-[var(--muted-foreground)]/40 sm:inline"
+            className="hidden shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] sm:inline"
           >
             /
           </span>
@@ -665,7 +665,7 @@ export function MasteryStudy({
               type="button"
               onClick={() => setShowSaveModal(true)}
               disabled={!notebookSavePayload}
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
               aria-label={t("Save to Notebook")}
             >
               <BookmarkPlus className="h-4 w-4" />
@@ -674,7 +674,7 @@ export function MasteryStudy({
           <button
             type="button"
             onClick={() => setViewerOpen((open) => !open)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]/60 hover:text-[var(--foreground)]"
+            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
             aria-label={t("Activity")}
             aria-pressed={viewerOpen}
           >
@@ -695,7 +695,7 @@ export function MasteryStudy({
 
       <div className="flex min-h-0 flex-1">
         <aside
-          className={`hidden shrink-0 overflow-y-auto border-r border-[var(--border)] bg-[var(--card)]/30 transition-[width] duration-200 xl:block ${
+          className={`hidden shrink-0 overflow-y-auto border-r border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_30%,transparent)] transition-[width] duration-200 xl:block ${
             outlineOpen ? "w-[252px] px-5 py-5" : "w-9"
           }`}
         >
@@ -799,7 +799,7 @@ export function MasteryStudy({
                             type="button"
                             onClick={() => startFromPrompt(label)}
                             disabled={state.isStreaming || sessionLoading}
-                            className="group rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[var(--primary)]/35 disabled:opacity-50"
+                            className="group rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] disabled:opacity-50"
                           >
                             <Icon className="h-4 w-4 text-[var(--primary)]" />
                             <span className="mt-3 block text-xs font-medium leading-5 text-[var(--foreground)]">
@@ -818,7 +818,7 @@ export function MasteryStudy({
                       // kind of session, and nothing on this screen would
                       // otherwise tell the learner that — they would keep
                       // typing here and wonder why they were never taught.
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--primary)]/25 bg-[var(--primary)]/[0.06] px-4 py-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color-mix(in_srgb,var(--primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] px-4 py-3">
                         <div className="min-w-0">
                           <p className="text-[13px] font-medium text-[var(--foreground)]">
                             {t("Your outline is ready — {{count}} knowledge points", {

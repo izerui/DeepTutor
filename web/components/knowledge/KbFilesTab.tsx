@@ -18,6 +18,8 @@ import KbVisualCoverage from "./KbVisualCoverage";
 interface KbFilesTabProps {
   kb: KnowledgeBase;
   task?: TaskState;
+  /** A file to preview on arrival (opened from the Documents table). */
+  initialSelected?: KnowledgeBaseFile | null;
 }
 
 /**
@@ -26,10 +28,14 @@ interface KbFilesTabProps {
  * `/knowledge-bases`) and this file list can be collapsed to icon-only strips
  * to reclaim horizontal space for the actual preview content.
  */
-export default function KbFilesTab({ kb, task }: KbFilesTabProps) {
+export default function KbFilesTab({
+  kb,
+  task,
+  initialSelected = null,
+}: KbFilesTabProps) {
   const kbRef = knowledgeBaseRef(kb);
   const [selectedFile, setSelectedFile] = useState<KnowledgeBaseFile | null>(
-    null,
+    initialSelected,
   );
   const fileListPanel = useCollapsiblePanel("knowledge-file-list");
 

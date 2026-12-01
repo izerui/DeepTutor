@@ -185,7 +185,7 @@ export default function QuestionBankPicker({
       onClose={onClose}
       labelledBy="question-bank-picker-title"
       className="p-4 backdrop-blur-md"
-      backdropClass="bg-[var(--background)]/65"
+      backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
       <div className="surface-card w-full max-w-4xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
@@ -197,7 +197,7 @@ export default function QuestionBankPicker({
           onClose={onClose}
         />
 
-        <div className="bg-[var(--background)]/40 p-5">
+        <div className="bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-5">
           {/* Filter row */}
           <div className="mb-3 flex flex-wrap items-center gap-1">
             {FILTER_MODES.map(({ value, label }) => {
@@ -267,7 +267,7 @@ export default function QuestionBankPicker({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search questions by content")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[var(--primary)]/50 focus:ring-2 focus:ring-[var(--primary)]/15"
+                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
             <button
@@ -303,8 +303,8 @@ export default function QuestionBankPicker({
                       aria-pressed={selected}
                       className={`flex w-full items-start gap-3 px-4 py-3 text-left transition-colors ${
                         selected
-                          ? "bg-[var(--primary)]/8"
-                          : "hover:bg-[var(--muted)]/40"
+                          ? "bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
+                          : "hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                       }`}
                     >
                       <div
@@ -322,10 +322,10 @@ export default function QuestionBankPicker({
                             <span
                               className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium uppercase ${
                                 entry.difficulty === "hard"
-                                  ? "bg-red-50 text-red-600 dark:bg-red-950/30 dark:text-red-400"
+                                  ? "bg-red-50 text-red-600"
                                   : entry.difficulty === "medium"
-                                    ? "bg-amber-50 text-amber-600 dark:bg-amber-950/30 dark:text-amber-400"
-                                    : "bg-green-50 text-green-600 dark:bg-green-950/30 dark:text-green-400"
+                                    ? "bg-amber-50 text-amber-600"
+                                    : "bg-green-50 text-green-600"
                               }`}
                             >
                               {entry.difficulty}
@@ -355,7 +355,7 @@ export default function QuestionBankPicker({
                           {entry.question}
                         </p>
                         {provenanceLabel(entry) && (
-                          <div className="mt-1 truncate text-[11px] text-[var(--muted-foreground)]/85">
+                          <div className="mt-1 truncate text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
                             {provenanceLabel(entry)}
                           </div>
                         )}

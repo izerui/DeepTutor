@@ -1,14 +1,17 @@
 "use client";
 
-import { pageGridClass } from '@/components/layout/FeaturePage'
+import { pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
+import { TutorFace, faceForKey } from '@/components/common/TutorFace'
 import Tooltip from "@/shared/ui/Tooltip";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 import {
   Eye,
   Loader2,
   Lock,
+  MessageSquarePlus,
   Pencil,
   Plus,
   Sparkles,
@@ -17,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import SpaceSectionHeader from "@/components/space/SpaceSectionHeader";
+import { listCourses, type StudyCourse } from "@/lib/courses-api";
 import { isValidSkillName, slugifySkillName } from "@/lib/skill-slug";
 import {
   createPersona,
@@ -54,6 +58,27 @@ const PersonaMarkdown = dynamic(
   { ssr: false },
 );
 
+/**
+ * Opens chat in create mode aimed at a persona (`/chat?create=persona`), the
+ * same mode the composer's Create picker enters.
+ */
+export const DRAFT_PERSONA_IN_CHAT_HREF = "/chat?capability=&create=persona";
+
+/**
+ * Personas some subject uses as its default, keyed by persona name. There is
+ * no account-wide default persona: a subject's default is what a new
+ * conversation in that subject starts with, so that is what "in use" means.
+ */
+export function personaUsage(courses: StudyCourse[]): Map<string, string[]> {
+  const usage = new Map<string, string[]>();
+  for (const course of courses) {
+    const persona = course.default_persona?.trim();
+    if (!persona || course.status === "archived") continue;
+    usage.set(persona, [...(usage.get(persona) ?? []), course.name]);
+  }
+  return usage;
+}
+
 /** Drop the YAML frontmatter block so the viewer shows just the playbook. */
 function stripFrontmatter(md: string): string {
   const match = md.match(/^---\s*\n[\s\S]*?\n---\s*\n?/);
@@ -69,6 +94,21 @@ export default function PersonasSection() {
   const [editor, setEditor] = useState<PersonaEditorState | null>(null);
   const [viewer, setViewer] = useState<PersonaViewerState | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
+  const [courses, setCourses] = useState<StudyCourse[]>([]);
+  const usage = useMemo(() => personaUsage(courses), [courses]);
+
+  useEffect(() => {
+    let cancelled = false;
+    // Only feeds the "in use" mark; the page stands without it.
+    listCourses()
+      .then((next) => {
+        if (!cancelled) setCourses(next);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -247,23 +287,32 @@ export default function PersonasSection() {
           "Behavior presets that shape the assistant's tone and style. Apply one per chat turn from the composer.",
         )}
         meta={
-          <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+          <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
             {personas.length} {t("personas.count.suffix")}
           </span>
         }
         action={
-          <button
-            onClick={openCreate}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] shadow-sm transition-opacity hover:opacity-90"
-          >
-            <Plus size={13} strokeWidth={2} />
-            {t("New persona")}
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              href={DRAFT_PERSONA_IN_CHAT_HREF}
+              className={pageActionClass("secondary")}
+            >
+              <MessageSquarePlus size={14} strokeWidth={2} />
+              {t("Draft in chat")}
+            </Link>
+            <button
+              onClick={openCreate}
+              className={pageActionClass()}
+            >
+              <Plus size={14} strokeWidth={2} />
+              {t("New persona")}
+            </button>
+          </div>
         }
       />
 
       {errorMsg && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+        <div className="rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
           {errorMsg}
         </div>
       )}
@@ -273,28 +322,28 @@ export default function PersonasSection() {
           <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : personas.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/40 px-6 py-14 text-center">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--muted)]/60 text-[var(--muted-foreground)]">
+        <div className="rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--card)] px-6 py-14 text-center">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
             <Sparkles size={18} />
           </div>
           <p className="text-[14px] font-medium text-[var(--foreground)]">
             {t("No personas yet")}
           </p>
-          <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mx-auto mt-1 max-w-sm text-[14px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Create a persona to define a reusable behavior preset (e.g. a patient tutor, a blunt code reviewer).",
             )}
           </p>
           <button
             onClick={openCreate}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] shadow-sm transition-opacity hover:opacity-90"
+            className={`mt-4 ${pageActionClass()}`}
           >
-            <Plus size={13} strokeWidth={2} />
+            <Plus size={14} strokeWidth={2} />
             {t("Create your first persona")}
           </button>
         </div>
       ) : (
-        <ul className={pageGridClass(2)}>
+        <ul className={pageGridClass(3)}>
           {personas.map((persona) => {
             const readOnly = Boolean(persona.read_only);
             return (
@@ -311,31 +360,46 @@ export default function PersonasSection() {
                       void openView(persona);
                     }
                   }}
-                  className="group relative flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[var(--foreground)]/30 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)]/40"
+                  className="group relative flex h-full cursor-pointer flex-col rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5 transition-all hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[var(--border)]/60 bg-[var(--background)] text-[var(--muted-foreground)]">
-                        <UserRound size={13} strokeWidth={1.6} />
-                      </span>
-                      <div className="min-w-0">
+                    <div className="flex min-w-0 flex-1 items-start gap-3">
+                      <TutorFace kind={faceForKey(persona.name)} size={36} />
+                      <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate text-[14px] font-semibold tracking-tight text-[var(--foreground)]">
+                          <span className="truncate text-[15px] font-semibold text-[var(--foreground)]">
                             {persona.name}
                           </span>
                           {persona.source === "admin" ? (
-                            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
-                              {readOnly ? <Lock size={9} /> : null}
+                            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--secondary)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
+                              {readOnly ? <Lock size={11} /> : null}
                               {t("Preset")}
                             </span>
                           ) : null}
+                          {usage.has(persona.name) ? (
+                            <span
+                              title={t("Default persona of {{subjects}}", {
+                                subjects: usage.get(persona.name)!.join(", "),
+                              })}
+                              className="inline-flex shrink-0 items-center rounded-full bg-[var(--success-surface)] px-2 py-0.5 text-[12px] font-medium text-[var(--success-foreground)]"
+                            >
+                              {t("In use")}
+                            </span>
+                          ) : null}
                         </div>
+                        {usage.has(persona.name) ? (
+                          <p className="mt-1 truncate text-[12px] text-[var(--muted-foreground)]">
+                            {t("Default persona of {{subjects}}", {
+                              subjects: usage.get(persona.name)!.join(", "),
+                            })}
+                          </p>
+                        ) : null}
                         {persona.description ? (
-                          <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+                          <p className="mt-1.5 line-clamp-2 text-[14px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">
                             {persona.description}
                           </p>
                         ) : (
-                          <p className="mt-0.5 text-[12px] italic text-[var(--muted-foreground)]/60">
+                          <p className="mt-1.5 text-[14px] text-[var(--muted-foreground)]">
                             {t("No description.")}
                           </p>
                         )}
@@ -366,7 +430,7 @@ export default function PersonasSection() {
                               void handleDelete(persona.name);
                             }}
                             disabled={deleting === persona.name}
-                            className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-600 disabled:opacity-50 dark:hover:bg-red-950/30"
+                            className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)] disabled:opacity-50"
                             aria-label={t("Delete")}
                           >
                             {deleting === persona.name ? (
@@ -395,7 +459,7 @@ export default function PersonasSection() {
           onClick={() => setViewer(null)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3">
@@ -408,7 +472,7 @@ export default function PersonasSection() {
                   {viewer.name}
                 </h3>
                 {viewer.readOnly ? (
-                  <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--secondary)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                     <Lock size={9} />
                     {t("Preset")}
                   </span>
@@ -449,7 +513,7 @@ export default function PersonasSection() {
                   <Loader2 size={18} className="animate-spin" />
                 </div>
               ) : viewer.error ? (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12.5px] text-red-700 dark:border-red-900/40 dark:bg-red-950/20 dark:text-red-300">
+                <div className="rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
                   {viewer.error}
                 </div>
               ) : (
@@ -469,7 +533,7 @@ export default function PersonasSection() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] shadow-2xl">
+          <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
               <div className="flex items-center gap-2">
                 <UserRound
@@ -492,7 +556,7 @@ export default function PersonasSection() {
 
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
               <div>
-                <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+                <label className="mb-1 block text-[12px] font-medium text-[var(--muted-foreground)]">
                   {t("Name")}
                 </label>
                 <input
@@ -504,17 +568,17 @@ export default function PersonasSection() {
                     })
                   }
                   placeholder={t("e.g. patient-tutor")}
-                  className={`w-full rounded-lg border bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[var(--foreground)]/25 ${
+                  className={`w-full rounded-lg border bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] ${
                     editorNameInvalid
-                      ? "border-red-400 dark:border-red-600"
+                      ? "border-[var(--destructive)]"
                       : "border-[var(--border)]"
                   }`}
                 />
                 <p
-                  className={`mt-1 text-[11px] transition-colors ${
+                  className={`mt-1 text-[12px] transition-colors ${
                     editorNameInvalid
-                      ? "text-red-500 dark:text-red-400"
-                      : "text-[var(--muted-foreground)]/70"
+                      ? "text-[var(--destructive)]"
+                      : "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
                   }`}
                 >
                   {t("Lowercase letters, digits, and hyphens only.")}
@@ -522,7 +586,7 @@ export default function PersonasSection() {
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+                <label className="mb-1 block text-[12px] font-medium text-[var(--muted-foreground)]">
                   {t("Description")}
                 </label>
                 <input
@@ -531,12 +595,12 @@ export default function PersonasSection() {
                     setEditor({ ...editor, description: e.target.value })
                   }
                   placeholder={t("Short summary shown in the picker")}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[var(--foreground)]/25"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+                <label className="mb-1 block text-[12px] font-medium text-[var(--muted-foreground)]">
                   {t("Markdown body")}
                 </label>
                 <textarea
@@ -546,9 +610,9 @@ export default function PersonasSection() {
                   }
                   rows={14}
                   spellCheck={false}
-                  className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12px] leading-relaxed outline-none transition-colors focus:border-[var(--foreground)]/25"
+                  className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12px] leading-relaxed outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
                 />
-                <p className="mt-1 text-[11px] text-[var(--muted-foreground)]/70">
+                <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
                   {t(
                     "YAML frontmatter is optional and is auto-managed for name and description.",
                   )}
@@ -556,7 +620,7 @@ export default function PersonasSection() {
               </div>
 
               {editor.error && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300">
+                <div className="rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
                   {editor.error}
                 </div>
               )}
@@ -565,14 +629,14 @@ export default function PersonasSection() {
             <div className="flex items-center justify-end gap-2 border-t border-[var(--border)] px-5 py-3">
               <button
                 onClick={() => setEditor(null)}
-                className="rounded-md px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-1.5 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--secondary)]"
               >
                 {t("Cancel")}
               </button>
               <button
                 onClick={() => void handleSave()}
                 disabled={editor.saving}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--foreground)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {editor.saving && (
                   <Loader2 size={12} className="animate-spin" />

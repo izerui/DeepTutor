@@ -108,7 +108,7 @@ export default function DocxPreview({ url }: { url: string }) {
   return (
     <div
       ref={viewportRef}
-      className="relative h-full w-full overflow-auto bg-[var(--muted)]/30"
+      className="relative h-full w-full overflow-auto bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
     >
       {rendering && (
         <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">

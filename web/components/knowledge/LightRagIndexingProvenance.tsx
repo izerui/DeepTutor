@@ -65,7 +65,7 @@ export default function LightRagIndexingProvenance({
   ];
 
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[var(--muted)]/25 px-3 py-2.5">
+    <div className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-3 py-2.5">
       <div className="text-[12px] font-medium text-[var(--foreground)]">
         {title || t("Index configuration")}
       </div>

@@ -7,6 +7,7 @@ import {
   getPartnerChannelRuntime,
   type PartnerChannelRuntimeEntry,
 } from "@/lib/partners-api";
+import { channelSetupLabel } from "@/components/partners/channel-status";
 
 const REFRESH_MS = 2500;
 
@@ -50,31 +51,10 @@ export default function ChannelRuntimeStatus({
   }, [channel, enabled, partnerId]);
 
   const setup = entry?.setup;
-  const label = useMemo(() => {
-    switch (setup?.status) {
-      case "connected":
-        return t("Connected");
-      case "connecting":
-      case "starting":
-        return t("Connecting");
-      case "running":
-        return t("Listener running");
-      case "waiting_for_scan":
-        return t("Waiting for scan");
-      case "action_required":
-        return channel === "weixin"
-          ? t("Waiting for scan")
-          : t("Configuration required");
-      case "unavailable":
-        return t("Unavailable");
-      case "error":
-        return t("Connection failed");
-      case "disconnected":
-        return t("Not connected");
-      default:
-        return "";
-    }
-  }, [channel, setup?.status, t]);
+  const label = useMemo(
+    () => channelSetupLabel(setup?.status, channel, t),
+    [channel, setup?.status, t],
+  );
 
   if (!setup?.status || !label) return null;
 
@@ -87,7 +67,7 @@ export default function ChannelRuntimeStatus({
     <div
       className={`rounded-lg border px-3 py-2.5 text-[11px] ${
         isError
-          ? "border-red-500/35 bg-red-500/10 text-red-700 dark:text-red-300"
+          ? "border-red-500/35 bg-red-500/10 text-red-700"
           : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]"
       }`}
     >

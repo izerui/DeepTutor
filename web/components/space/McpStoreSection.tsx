@@ -120,7 +120,7 @@ export default function McpStoreSection() {
                 />
 
                 {mcp.editingKey === "" ? (
-                  <div className="rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40 px-5 py-5">
+                  <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-5 py-5">
                     <div className="mb-4 text-[13px] font-semibold text-[var(--foreground)]">
                       {t("Add a server by URL")}
                     </div>
@@ -154,7 +154,7 @@ export default function McpStoreSection() {
                       {t("Browse the store")}
                     </button>
                     {atCapacity && (
-                      <span className="text-[11.5px] text-amber-700 dark:text-amber-400">
+                      <span className="text-[11.5px] text-amber-700">
                         {t(
                           "You have reached your MCP server limit. Remove one first.",
                         )}
@@ -175,7 +175,7 @@ export default function McpStoreSection() {
                     toolbar's storage line. The file is per account. */}
                 <p className="text-[11.5px] text-[var(--muted-foreground)]">
                   {t("Saved to")}{" "}
-                  <span className="font-mono text-[var(--foreground)]/65">
+                  <span className="font-mono text-[color-mix(in_srgb,var(--foreground)_65%,transparent)]">
                     {"data/system/user-mcp/<your account>.json"}
                   </span>
                 </p>
@@ -234,7 +234,7 @@ function RejectedServers({
           >
             <AlertTriangle
               size={14}
-              className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
+              className="mt-0.5 shrink-0 text-amber-600"
             />
             <div className="min-w-0 flex-1">
               <span className="font-mono text-[13px] text-[var(--foreground)]">

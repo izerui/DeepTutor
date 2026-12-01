@@ -2,6 +2,7 @@
 
 import VisualizationViewer from "@/components/visualize/VisualizationViewer";
 import MarkdownRenderer from "@/components/common/MarkdownRenderer";
+import { MousePointerClick } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { Block } from "@/lib/book-types";
 import type { VisualizeResult } from "@/lib/visualize-types";
@@ -26,7 +27,7 @@ export default function InteractiveBlock({ block }: InteractiveBlockProps) {
 
   if (!content.trim()) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)]/40 p-4 text-xs italic text-[var(--muted-foreground)]">
+      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-4 text-xs italic text-[var(--muted-foreground)]">
         {t("(Interactive payload is empty)")}
       </div>
     );
@@ -68,11 +69,25 @@ export default function InteractiveBlock({ block }: InteractiveBlockProps) {
     },
   };
 
+  // An interactive page reads as one: a titled panel the reader is invited
+  // to play with, the generated figure, and its caption under it.
+  const title = (block.title || "").trim();
   return (
-    <figure className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm">
+    <figure className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4">
+      <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+        {title && (
+          <h3 className="font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">
+            {title}
+          </h3>
+        )}
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--success-surface)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--success-foreground)]">
+          <MousePointerClick className="h-3.5 w-3.5" aria-hidden="true" />
+          {t("Interactive — drag the controls")}
+        </span>
+      </div>
       <VisualizationViewer result={result} />
       {description && (
-        <figcaption className="mt-3 text-xs leading-snug text-[var(--muted-foreground)]">
+        <figcaption className="mt-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
           <MarkdownRenderer content={description} variant="default" />
         </figcaption>
       )}

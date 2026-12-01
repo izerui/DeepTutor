@@ -170,7 +170,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
       en: "Manage provider names, addresses, credentials, and connectivity.",
     },
     icon: KeyRound,
-    tile: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+    tile: "bg-sky-500/10 text-sky-600",
   },
   {
     key: "llm",
@@ -181,7 +181,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
       en: "Model names, context windows, capabilities, and connection tests.",
     },
     icon: Brain,
-    tile: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    tile: "bg-violet-500/10 text-violet-600",
     service: "llm",
   },
   {
@@ -193,7 +193,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
       en: "The model behind the calls DeepTutor makes on its own.",
     },
     icon: ListChecks,
-    tile: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
+    tile: "bg-cyan-500/10 text-cyan-600",
   },
   {
     key: "embedding",
@@ -204,7 +204,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
       en: "Embedding models, dimensions, and connection tests.",
     },
     icon: Database,
-    tile: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+    tile: "bg-emerald-500/10 text-emerald-600",
     service: "embedding",
   },
   {
@@ -213,7 +213,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
     label: { zh: "搜索", en: "Search" },
     blurb: { zh: "联网搜索供应商。", en: "Web search providers." },
     icon: Search,
-    tile: "bg-amber-500/10 text-amber-600 dark:text-amber-400",
+    tile: "bg-amber-500/10 text-amber-600",
     service: "search",
   },
   {
@@ -225,7 +225,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
       en: "Text-to-speech for reading replies aloud.",
     },
     icon: AudioLines,
-    tile: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+    tile: "bg-rose-500/10 text-rose-600",
     service: "tts",
   },
   {
@@ -237,7 +237,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
       en: "Speech-to-text for the composer microphone.",
     },
     icon: Mic,
-    tile: "bg-pink-500/10 text-pink-600 dark:text-pink-400",
+    tile: "bg-pink-500/10 text-pink-600",
     service: "stt",
   },
   {
@@ -249,7 +249,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
       en: "Text-to-image model for the chat imagegen tool.",
     },
     icon: ImageIcon,
-    tile: "bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
+    tile: "bg-fuchsia-500/10 text-fuchsia-600",
     service: "imagegen",
   },
   {
@@ -261,7 +261,7 @@ const MODEL_CHILDREN: SettingsLeaf[] = [
       en: "Text-to-video model for the chat videogen tool.",
     },
     icon: Clapperboard,
-    tile: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+    tile: "bg-indigo-500/10 text-indigo-600",
     service: "videogen",
   },
 ];
@@ -276,7 +276,7 @@ const CHAT_CHILDREN: SettingsLeaf[] = [
       en: "Native YouTube and local Invidious playback providers.",
     },
     icon: Clapperboard,
-    tile: "bg-red-500/10 text-red-600 dark:text-red-400",
+    tile: "bg-red-500/10 text-red-600",
     adminOnly: true,
   },
   {
@@ -288,7 +288,7 @@ const CHAT_CHILDREN: SettingsLeaf[] = [
       en: "Built-in tools the chat agent can invoke.",
     },
     icon: Wrench,
-    tile: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+    tile: "bg-orange-500/10 text-orange-600",
   },
   {
     key: "capabilities",
@@ -299,7 +299,7 @@ const CHAT_CHILDREN: SettingsLeaf[] = [
       en: "Per-capability LLM parameters and runtime knobs.",
     },
     icon: SlidersHorizontal,
-    tile: "bg-lime-500/10 text-lime-600 dark:text-lime-400",
+    tile: "bg-lime-500/10 text-lime-600",
   },
   {
     // Spec 2026-11-20: the generated explainer animations (not "Video
@@ -312,7 +312,7 @@ const CHAT_CHILDREN: SettingsLeaf[] = [
       en: "Who may use it, per-lesson budget, layout check and the Node.js runtime.",
     },
     icon: Film,
-    tile: "bg-fuchsia-500/10 text-fuchsia-600 dark:text-fuchsia-400",
+    tile: "bg-fuchsia-500/10 text-fuchsia-600",
     adminOnly: true,
   },
   {
@@ -324,7 +324,7 @@ const CHAT_CHILDREN: SettingsLeaf[] = [
       en: "How much history shapes the three lines under the composer.",
     },
     icon: Sparkles,
-    tile: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    tile: "bg-violet-500/10 text-violet-600",
   },
   {
     key: "attachments",
@@ -335,7 +335,7 @@ const CHAT_CHILDREN: SettingsLeaf[] = [
       en: "Upload caps and extraction budgets for chat attachments.",
     },
     icon: Paperclip,
-    tile: "bg-teal-500/10 text-teal-600 dark:text-teal-400",
+    tile: "bg-teal-500/10 text-teal-600",
     adminOnly: true,
   },
 ];
@@ -351,7 +351,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
     },
     // Brand glyph shares the lucide call signature (size/className).
     icon: ClaudeGlyph as unknown as LucideIcon,
-    tile: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+    tile: "bg-orange-500/10 text-orange-600",
     adminOnly: true,
   },
   {
@@ -363,7 +363,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Model, reasoning effort, and run params for the local Codex.",
     },
     icon: CodexGlyph as unknown as LucideIcon,
-    tile: "bg-blue-500/10 text-blue-600 dark:text-blue-400",
+    tile: "bg-blue-500/10 text-blue-600",
     adminOnly: true,
   },
   {
@@ -375,7 +375,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Model, reasoning effort, and permission mode for the local Grok CLI.",
     },
     icon: GrokGlyph as unknown as LucideIcon,
-    tile: "bg-zinc-500/10 text-zinc-700 dark:text-zinc-300",
+    tile: "bg-zinc-500/10 text-zinc-700",
     adminOnly: true,
   },
   {
@@ -388,7 +388,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Model and run params for the local Antigravity CLI.",
     },
     icon: GeminiGlyph as unknown as LucideIcon,
-    tile: "bg-sky-500/10 text-sky-600 dark:text-sky-400",
+    tile: "bg-sky-500/10 text-sky-600",
     adminOnly: true,
   },
   {
@@ -400,7 +400,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Model and run params for the local Kimi CLI.",
     },
     icon: KimiGlyph as unknown as LucideIcon,
-    tile: "bg-zinc-500/10 text-zinc-700 dark:text-zinc-300",
+    tile: "bg-zinc-500/10 text-zinc-700",
     adminOnly: true,
   },
   {
@@ -412,7 +412,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Model, reasoning effort, and run params for the local opencode.",
     },
     icon: OpencodeGlyph as unknown as LucideIcon,
-    tile: "bg-neutral-500/10 text-neutral-700 dark:text-neutral-300",
+    tile: "bg-neutral-500/10 text-neutral-700",
     adminOnly: true,
   },
   {
@@ -424,7 +424,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Model, reasoning effort, and run params for the local MiMo Code.",
     },
     icon: MimoGlyph as unknown as LucideIcon,
-    tile: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+    tile: "bg-orange-500/10 text-orange-600",
     adminOnly: true,
   },
   {
@@ -436,7 +436,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Model, reasoning effort, and run params for the local Hermes Agent.",
     },
     icon: HermesGlyph as unknown as LucideIcon,
-    tile: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    tile: "bg-violet-500/10 text-violet-600",
     adminOnly: true,
   },
   {
@@ -448,7 +448,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Call a remote Hermes Agent over HTTP with per-chat session continuity.",
     },
     icon: HermesGlyph as unknown as LucideIcon,
-    tile: "bg-violet-500/10 text-violet-600 dark:text-violet-400",
+    tile: "bg-violet-500/10 text-violet-600",
     adminOnly: true,
   },
   {
@@ -460,7 +460,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Gateway or local-mode run params for the local OpenClaw agent.",
     },
     icon: OpenClawGlyph as unknown as LucideIcon,
-    tile: "bg-red-500/10 text-red-600 dark:text-red-400",
+    tile: "bg-red-500/10 text-red-600",
     adminOnly: true,
   },
   {
@@ -472,7 +472,7 @@ const AGENT_CHILDREN: SettingsLeaf[] = [
       en: "Python SDK or headless CLI settings for DeepSeek Harness.",
     },
     icon: DeepSeekGlyph as unknown as LucideIcon,
-    tile: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+    tile: "bg-indigo-500/10 text-indigo-600",
     adminOnly: true,
   },
 ];

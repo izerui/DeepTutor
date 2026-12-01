@@ -19,7 +19,7 @@ function PlaybackToggle({
   onChange: (next: boolean) => void;
 }) {
   return (
-    <div className="flex items-start justify-between gap-6 rounded-xl border border-[var(--border)]/60 bg-[var(--card)]/40 px-5 py-4">
+    <div className="flex items-start justify-between gap-6 rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-5 py-4">
       <div className="min-w-0 flex-1">
         <div className="text-[13.5px] font-medium text-[var(--foreground)]">
           {label}

@@ -11,6 +11,8 @@ const fixture = vi.hoisted(() => ({
   deleteCourse: vi.fn(),
   listAllSessions: vi.fn(),
   push: vi.fn(),
+  streaming: false,
+  startNewConversation: vi.fn(),
 }));
 
 vi.mock("next/navigation", () => ({
@@ -25,6 +27,22 @@ vi.mock("@/lib/courses-api", async (importOriginal) => ({
   listCourses: (...args: unknown[]) => fixture.listCourses(...args),
   getCourseState: (...args: unknown[]) => fixture.getCourseState(...args),
   deleteCourse: (...args: unknown[]) => fixture.deleteCourse(...args),
+}));
+// The embedded course assistant runs on the chat runtime; these tests cover the
+// page around it, so the session hook and the panel are stood in for.
+vi.mock("@/hooks/useCourseStudySession", () => ({
+  COURSE_STUDY_CAPABILITY: "course_study",
+  useCourseStudySession: () => ({
+    ready: true,
+    error: null,
+    sessionId: null,
+    isStreaming: fixture.streaming,
+    messages: [],
+    startNewConversation: fixture.startNewConversation,
+  }),
+}));
+vi.mock("@/components/courses/CourseAssistantPanel", () => ({
+  default: ({ courseName }: { courseName: string }) => <section aria-label="Course assistant">{courseName}</section>,
 }));
 vi.mock("@/lib/session-api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/session-api")>()),
@@ -63,6 +81,7 @@ beforeEach(() => {
   fixture.getCourseState.mockImplementation(async () => null);
   fixture.deleteCourse.mockImplementation(async () => undefined);
   fixture.push.mockReset();
+  fixture.streaming = false;
 });
 
 it("shows a visible error and stays on the course page when deletion fails", async () => {
@@ -70,7 +89,7 @@ it("shows a visible error and stays on the course page when deletion fails", asy
     throw new Error("offline");
   });
   render(<CourseDetailPage />);
-  await screen.findByText("Linear Algebra");
+  await screen.findByRole("heading", { name: "Linear Algebra" });
 
   const dialog = await openDeleteDialog();
   fireEvent.click(
@@ -86,7 +105,7 @@ it("shows a visible error and stays on the course page when deletion fails", asy
 
 it("navigates back to the course list only after a successful deletion", async () => {
   render(<CourseDetailPage />);
-  await screen.findByText("Linear Algebra");
+  await screen.findByRole("heading", { name: "Linear Algebra" });
 
   const dialog = await openDeleteDialog();
   fireEvent.click(
@@ -98,4 +117,28 @@ it("navigates back to the course list only after a successful deletion", async (
   );
   expect(fixture.deleteCourse).toHaveBeenCalledWith("course-1");
   expect(screen.queryByRole("alert")).toBeNull();
+});
+
+it("lists the learner's subjects beside the course assistant", async () => {
+  fixture.listCourses.mockImplementation(async () => [
+    fixture.course!,
+    { ...makeCourse(), id: "course-2", name: "Calculus" },
+  ]);
+  render(<CourseDetailPage />);
+  await screen.findByRole("heading", { name: "Linear Algebra" });
+  const subjects = screen.getByRole("complementary", { name: "My subjects" });
+  expect(within(subjects).getByRole("link", { name: /Calculus/ })).toHaveAttribute("href", "/courses/course-2");
+  expect(within(subjects).getByRole("link", { name: /Linear Algebra/ })).toHaveAttribute("aria-current", "page");
+  expect(screen.getByRole("region", { name: "Course assistant" })).toBeInTheDocument();
+});
+
+it("re-reads the subject when an assistant turn settles", async () => {
+  fixture.streaming = true;
+  const view = render(<CourseDetailPage />);
+  await screen.findByRole("heading", { name: "Linear Algebra" });
+  const before = fixture.getCourseState.mock.calls.length;
+  fixture.streaming = false;
+  view.rerender(<CourseDetailPage />);
+  await waitFor(() => expect(fixture.getCourseState.mock.calls.length).toBeGreaterThan(before));
+  expect(fixture.getCourseState).toHaveBeenLastCalledWith("course-1", { force: true });
 });
