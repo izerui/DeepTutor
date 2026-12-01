@@ -14,7 +14,8 @@ export interface LLMOption extends LLMSelection {
   provider_label?: string;
   context_window?: number;
   reasoning_effort?: string;
-  supported_reasoning_efforts?: string[];
+  /** `null` from a granted model whose catalog entry has no live levels. */
+  supported_reasoning_efforts?: string[] | null;
   /** The model's own Settings declaration of reasoning support, when present. */
   declared_reasoning?: boolean;
   supports_vision?: boolean;

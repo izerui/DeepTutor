@@ -9,6 +9,9 @@ message:
                    knowledge point written to ``<stage>/kp.txt``.
 * ``NOTE-EDIT``  — reads the bound note and proposes an addition for review.
 * anything else  — a fixed three-step explanation.
+
+The recorded demos (scripts/demo) use plain Chinese phrasings instead, so
+the videos show ordinary requests; ``ALIASES`` maps them onto the triggers.
 """
 
 import json
@@ -32,6 +35,14 @@ def _text(message):
     return content if isinstance(content, str) else json.dumps(content, ensure_ascii=False)
 
 
+ALIASES = {
+    "为什么这里要令导数为 0": "QUOTE-CHECK",
+    "请出一道题考考我": "MQ-ASK",
+    "再用一道新题检测我": "MQ-RETEST",
+    "帮我在这一页末尾补一段": "NOTE-EDIT",
+}
+
+
 def plan(body):
     messages = body.get("messages") or []
     users = [m for m in messages if m.get("role") == "user"]
@@ -39,6 +50,7 @@ def plan(body):
         return ANSWER, None
     last = users[-1]
     text = _text(last)
+    text += "".join(f" {code}" for phrase, code in ALIASES.items() if phrase in text)
     if "QUOTE-CHECK" in text:
         return "收到引用：我会针对你引用的那一步解释。", None
     names = {(t.get("function") or t).get("name") for t in body.get("tools") or []}
@@ -51,13 +63,16 @@ def plan(body):
         ]
         if "note_read" not in called:
             return None, ("note_read", {})
+        zh = "帮我在这一页末尾补一段" in text  # the recorded demo asks in Chinese
         if "note_suggest" not in called:
             return None, ("note_suggest", {
                 "operation": "insert", "block_id": "",
-                "markdown": "An assistant addition, accepted by the learner.",
-                "explanation": "A proposed addition for review.",
+                "markdown": "判断极值：看导数在驻点两侧是否变号。" if zh
+                else "An assistant addition, accepted by the learner.",
+                "explanation": "补充判断极值的方法。" if zh else "A proposed addition for review.",
             })
-        return "Review the proposed addition.", None
+        return ("我在末尾提了一段补充，请查看后决定是否接受。" if zh
+                else "Review the proposed addition."), None
     retest = "MQ-RETEST" in text
     if ("MQ-ASK" in text or retest) and "mastery_quiz" in names:
         index = max(i for i, m in enumerate(messages) if m is last)
@@ -83,7 +98,7 @@ def plan(body):
 
 
 class Handler(BaseHTTPRequestHandler):
-    def log_message(self, *args):
+    def log_message(self, format, *args):  # noqa: A002 - base class parameter name
         pass
 
     def do_GET(self):
@@ -96,8 +111,12 @@ class Handler(BaseHTTPRequestHandler):
         self.wfile.write(json.dumps(payload, ensure_ascii=False).encode())
 
     def do_POST(self):
-        size = int(self.headers.get("Content-Length") or 0)
-        body = json.loads(self.rfile.read(size) or b"{}")
+        try:
+            size = int(self.headers.get("Content-Length") or 0)
+            body = json.loads(self.rfile.read(size) or b"{}")
+        except ValueError:
+            self.send_error(400, "Malformed request body")
+            return
         with LOG.open("a") as handle:
             handle.write(json.dumps({"path": self.path, "body": body}, ensure_ascii=False) + "\n")
         text, tool = plan(body)
@@ -124,6 +143,7 @@ class Handler(BaseHTTPRequestHandler):
                                    "function": {"name": name, "arguments": json.dumps(args, ensure_ascii=False)}}]})
             event({}, "tool_calls")
         else:
+            text = text or ""
             for start in range(0, len(text), 12):
                 event({"content": text[start : start + 12]})
             event({}, "stop")

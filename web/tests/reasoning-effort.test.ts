@@ -336,3 +336,15 @@ test("a restored xhigh override never reaches the wire once the model restricts 
   assert.equal(dropUnvalidatedReasoningEffort(plain, null), plain);
   assert.equal(dropUnvalidatedReasoningEffort(null, option), null);
 });
+
+test("a granted model without a published list falls back to the tables", () => {
+  // Learners' granted models arrive with `supported_reasoning_efforts: null`
+  // (the admin catalog had no live levels). That must read as "not
+  // published", not crash the composer's selector.
+  const granted = {
+    provider: "gemini",
+    model: "gemini-3.6-flash",
+    supported_reasoning_efforts: null,
+  };
+  assert.deepEqual(supportedReasoningEffortValues(granted), ["minimal", "low", "medium", "high"]);
+});

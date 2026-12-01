@@ -205,6 +205,12 @@ courses; extend the scenario when a new link in the loop is added. The dev
 frontend can drop the first send of a new mastery session (React strict mode);
 the scenario retries it, production does not need to.
 
+`bash scripts/demo/run.sh` uses the same stage to record the user-facing demos
+(Chinese UI, captions, cursor) into `docs/guide/demos/`: listing → review → join
+→ report, the learning loop, chat quotes and Little Tutor, favorites → notes →
+Anki → calendar. `DEMO_FLOWS=loop,chat` re-records some flows. Captions must only
+claim what the run verifies; regenerate after changing those screens.
+
 ## Production k3s Deployment (生产环境)
 
 Use these fixed entry points when the user asks to inspect the deployed service:
