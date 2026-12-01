@@ -9,7 +9,7 @@
 }
 
 .dt-page-title {
-  font-size: 27px;
+  font-size: 28px;
 }
 
 .dt-page-action,
@@ -18,7 +18,7 @@
 [data-page-actions] > div > button,
 [data-page-actions] > div > a {
   min-height: 44px;
-  font-size: 12.5px;
+  font-size: 13.5px;
   font-weight: 500;
   line-height: 18px;
 }
@@ -43,7 +43,7 @@
 }
 
 @container feature-page (min-width: 640px) {
-  .dt-page-title { font-size: 30px; }
+  .dt-page-title { font-size: 32px; }
   .dt-page-header {
     flex-direction: row;
     align-items: flex-end;
@@ -53,7 +53,7 @@
   [data-page-actions] > button,
   [data-page-actions] > a,
   [data-page-actions] > div > button,
-  [data-page-actions] > div > a { min-height: 36px; }
+  [data-page-actions] > div > a { min-height: 38px; }
 }
 
 @container feature-page (min-width: 800px) {
@@ -71,204 +71,59 @@
 
 @layer base {
   /* ────────────────────────────────────────────────────────────────────────
-     Theme palettes — four families:
-       • Default (.theme-snow) → pure-white neutral greys, blue accent
-       • Cream (:root) and Dark (.dark) → warm family, terracotta accent
-       • Glass (.theme-glass) → translucent purple on near-black
-     Tokens that every theme must publish:
+     Theme palette — a single warm-paper theme (2026-12 redesign). There is
+     no dark / alternate palette and no theme switching: every page renders
+     these tokens.
+     Tokens every component may rely on:
        --background, --foreground, --card / --popover (+ their -foreground),
        --primary (+ -foreground), --secondary, --muted (+ -foreground),
        --accent (+ -foreground), --destructive (+ -foreground),
        --border, --input, --ring,
        --overlay   → scrim color for modal backdrops / picker shells
-                     (replaces hardcoded bg-black/40 in components)
    ──────────────────────────────────────────────────────────────────────── */
 
-  /* Cream — near-white warm canvas. Reads as off-white at first glance;
-     the warm tint only surfaces on filled blocks (selected nav, panels)
-     and against the terracotta primary. Inspired by Claude's chrome:
-     keep bg essentially white, save the visible warmth for accents. */
+  /* Warm paper — warm grey-white canvas, white cards, near-black ink.
+     The primary action is a black pill; completion uses a muted green. */
   :root {
     color-scheme: light;
-    --background: #fdfcf9;
-    --foreground: #1c1816;
+    --background: #f7f6f2;
+    --foreground: #1b1b1a;
     --card: #ffffff;
-    --card-foreground: #1c1816;
+    --card-foreground: #1b1b1a;
     --popover: #ffffff;
-    --popover-foreground: #1c1816;
-    --primary: #b0501e;
+    --popover-foreground: #1b1b1a;
+    --primary: #1c1c1c;
     --primary-foreground: #ffffff;
-    --secondary: #f5f2ea;
-    --secondary-foreground: #1c1816;
-    --muted: #f1ede2;
-    --muted-foreground: #6d645a;
-    --accent: #ece7d8;
-    --accent-foreground: #1c1816;
-    --destructive: #c53a2c;
+    --secondary: #efeee8;
+    --secondary-foreground: #1b1b1a;
+    --muted: #eceae3;
+    --muted-foreground: #6b6860;
+    --accent: #e9e7e0;
+    --accent-foreground: #1b1b1a;
+    --destructive: #b4442f;
     --destructive-foreground: #ffffff;
-    --border: #e6decc;
-    --input: #e6decc;
-    --ring: #b0501e;
-    --overlay: rgba(28, 24, 22, 0.42);
-    --success: #237a4b;
-    --success-foreground: #14532d;
-    --success-surface: #ecf8f0;
-    --warning: #a15c00;
-    --warning-foreground: #713f12;
-    --warning-surface: #fff7df;
-    --info: #2563eb;
-    --info-foreground: #1e3a8a;
-    --info-surface: #eff6ff;
+    --border: #e6e3db;
+    --input: #e6e3db;
+    --ring: #8a857a;
+    --overlay: rgba(27, 27, 26, 0.28);
+    --success: #3f7a57;
+    --success-foreground: #2c5c40;
+    --success-surface: #e8efe9;
+    --warning: #b7791f;
+    --warning-foreground: #85570f;
+    --warning-surface: #fbf1de;
+    --info: #3e6a8a;
+    --info-foreground: #24455e;
+    --info-surface: #eaf0f4;
     --surface-raised: #ffffff;
-    --shadow-raised: 0 16px 40px rgba(69, 49, 31, 0.12);
-  }
-
-  /* Dark — warm near-black, same terracotta family as Cream. */
-  .dark {
-    color-scheme: dark;
-    --background: #1a1918;
-    --foreground: #e8e4de;
-    --card: #242220;
-    --card-foreground: #e8e4de;
-    --popover: #242220;
-    --popover-foreground: #e8e4de;
-    --primary: #d4734b;
-    --primary-foreground: #1a1918;
-    --secondary: #2a2725;
-    --secondary-foreground: #e8e4de;
-    --muted: #2a2725;
-    --muted-foreground: #9b9590;
-    --accent: #302d2a;
-    --accent-foreground: #e8e4de;
-    --destructive: #d44a3c;
-    --destructive-foreground: #ffffff;
-    --border: #3a3634;
-    --input: #3a3634;
-    --ring: #d4734b;
-    --overlay: rgba(0, 0, 0, 0.6);
-    --success: #5fd08a;
-    --success-foreground: #bbf7d0;
-    --success-surface: #173424;
-    --warning: #f2b84b;
-    --warning-foreground: #fde68a;
-    --warning-surface: #3a2c16;
-    --info: #7ba7ff;
-    --info-foreground: #bfdbfe;
-    --info-surface: #172641;
-    --surface-raised: #2a2826;
-    --shadow-raised: 0 16px 44px rgba(0, 0, 0, 0.32);
-  }
-
-  /* Default — pure-white neutral canvas (theme id "snow" kept for stored
-     preferences). No tint anywhere: flat #fff bg, plain grey surfaces and
-     borders. The only chroma is the blue primary on interactive accents,
-     in the spirit of Codex/ChatGPT chrome. */
-  .theme-snow {
-    color-scheme: light;
-    --background: #ffffff;
-    --foreground: #0d0d0d;
-    --card: #ffffff;
-    --card-foreground: #0d0d0d;
-    --popover: #ffffff;
-    --popover-foreground: #0d0d0d;
-    --primary: #2563eb;
-    --primary-foreground: #ffffff;
-    --secondary: #f7f7f7;
-    --secondary-foreground: #0d0d0d;
-    --muted: #f2f2f2;
-    --muted-foreground: #6e6e6e;
-    --accent: #ececec;
-    --accent-foreground: #0d0d0d;
-    --destructive: #d92d20;
-    --destructive-foreground: #ffffff;
-    --border: #e5e5e5;
-    --input: #e5e5e5;
-    --ring: #2563eb;
-    --overlay: rgba(0, 0, 0, 0.4);
-    --success: #16794b;
-    --success-foreground: #14532d;
-    --success-surface: #ecfdf3;
-    --warning: #a15c00;
-    --warning-foreground: #713f12;
-    --warning-surface: #fffaeb;
-    --info: #2563eb;
-    --info-foreground: #1e3a8a;
-    --info-surface: #eff6ff;
-    --surface-raised: #ffffff;
-    --shadow-raised: 0 16px 40px rgba(13, 13, 13, 0.12);
-  }
-
-  /* Glass — translucent purple panels on near-black. Slightly brighter
-     primary so the accent reads against the radial gradient. */
-  .theme-glass {
-    color-scheme: dark;
-    --background: #0e0d1a;
-    --foreground: #ffffff;
-    --card: rgba(255, 255, 255, 0.06);
-    --card-foreground: #ffffff;
-    --popover: rgba(24, 22, 36, 0.92);
-    --popover-foreground: #ffffff;
-    --primary: #a855f7;
-    --primary-foreground: #ffffff;
-    --secondary: rgba(255, 255, 255, 0.04);
-    --secondary-foreground: #eeeeee;
-    --muted: rgba(255, 255, 255, 0.06);
-    --muted-foreground: #b5b5c7;
-    --accent: rgba(255, 255, 255, 0.12);
-    --accent-foreground: #ffffff;
-    --destructive: #f07178;
-    --destructive-foreground: #ffffff;
-    --border: rgba(255, 255, 255, 0.12);
-    --input: rgba(255, 255, 255, 0.06);
-    --ring: #a855f7;
-    --overlay: rgba(0, 0, 0, 0.55);
-    --success: #68dfa0;
-    --success-foreground: #bbf7d0;
-    --success-surface: rgba(34, 197, 94, 0.14);
-    --warning: #f7c65a;
-    --warning-foreground: #fde68a;
-    --warning-surface: rgba(245, 158, 11, 0.16);
-    --info: #9ab7ff;
-    --info-foreground: #dbeafe;
-    --info-surface: rgba(59, 130, 246, 0.16);
-    --surface-raised: rgba(35, 32, 51, 0.96);
-    --shadow-raised: 0 18px 48px rgba(0, 0, 0, 0.42);
-  }
-
-  .theme-glass body {
-    background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #0d0d1a 100%);
-    background-attachment: fixed;
-  }
-
-  .theme-glass .surface-card {
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-  }
-
-  @media (min-width: 768px) {
-    .theme-glass .surface-card {
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-    }
-  }
-
-  .theme-glass .btn-primary {
-    background: linear-gradient(45deg, #9d50bb, #6e48aa);
-    box-shadow: 0 0 15px rgba(157, 80, 187, 0.4);
-    border: none;
-    transition: all 0.3s ease;
-  }
-
-  .theme-glass .btn-primary:hover {
-    box-shadow: 0 0 25px rgba(157, 80, 187, 0.6);
-    transform: translateY(-1px);
+    --shadow-raised: 0 16px 40px rgba(40, 35, 25, 0.12);
+    /* The learner's own chat messages: a quiet sage tint. */
+    --bubble-user: #e5ebe5;
   }
 
   /* Collection folder tints (Immersive Reading). These are user-picked
      category colours rather than theme accents, so they sit outside the
-     palettes: one set for light canvases, a softer one for dark ones. */
+     palette. */
   :root {
     --folder-default: #a8a29e;
     --folder-blue: #4f86f7;
@@ -281,18 +136,6 @@
     --folder-slate: #6b7a90;
   }
 
-  .dark,
-  .theme-glass {
-    --folder-default: #8a847f;
-    --folder-blue: #5b8def;
-    --folder-teal: #2aa79c;
-    --folder-green: #4aa35f;
-    --folder-amber: #d69a2d;
-    --folder-orange: #dd7a45;
-    --folder-rose: #d65f7f;
-    --folder-violet: #8b72e6;
-    --folder-slate: #74839a;
-  }
 
   * {
     @apply border-[color:var(--border)];
@@ -694,13 +537,8 @@
 /* ─── Highlight / Mark ─── */
 .prose mark {
   @apply rounded px-1 py-0.5;
-  background: #fef08a;
-  color: #422006;
-}
-
-.dark .prose mark {
-  background: #854d0e;
-  color: #fef9c3;
+  background: #fbe7bd;
+  color: #3b2a0a;
 }
 
 /* ─── Subscript / Superscript ─── */

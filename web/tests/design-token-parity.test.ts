@@ -7,7 +7,9 @@ const css = fs.readFileSync(
   path.resolve(process.cwd(), "app/globals.css"),
   "utf8",
 );
-const selectors = [":root", ".dark", ".theme-snow", ".theme-glass"];
+// Single warm-paper palette: only :root publishes tokens.
+const selectors = [":root"];
+const retiredPalettes = [".dark", ".theme-snow", ".theme-glass"];
 const requiredTokens = [
   "--background",
   "--foreground",
@@ -25,7 +27,18 @@ const requiredTokens = [
   "--shadow-raised",
 ];
 
-test("every visual theme publishes the complete semantic token contract", () => {
+test("no retired palette blocks remain", () => {
+  for (const selector of retiredPalettes) {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    assert.doesNotMatch(
+      css,
+      new RegExp(`(^|[\\s,}])${escaped}\\s*[{,]`, "m"),
+      `retired palette ${selector} is still defined`,
+    );
+  }
+});
+
+test("the palette publishes the complete semantic token contract", () => {
   for (const selector of selectors) {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     const block =

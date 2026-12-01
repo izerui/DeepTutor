@@ -193,7 +193,7 @@ export default function StarterSuggestions({
           if (!rows.length) return null;
           return (
             <details key={group} name="chat-starter-group" className="max-w-full text-sm open:basis-full">
-              <summary className="cursor-pointer rounded-md bg-muted px-3 py-1.5">{t(`starters.${group}`)}</summary>
+              <summary className="cursor-pointer rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 transition-colors hover:border-[var(--ring)]">{t(`starters.${group}`)}</summary>
               <ul className="py-1">
                 {rows.map(({ label, prompt }, index) => (
                   <li key={index}>

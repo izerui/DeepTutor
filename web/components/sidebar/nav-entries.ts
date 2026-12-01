@@ -1,5 +1,13 @@
-import { LEARNING_HUB } from '@/lib/learning-routes'
 import {
+  BOOKS_HOME,
+  LEARNING_HUB,
+  PRACTICE_HOME,
+  READING_HOME,
+  WATCHING_HOME,
+} from '@/lib/learning-routes'
+import {
+  BookMarked,
+  BookOpen,
   Bot,
   CalendarDays,
   ClipboardCheck,
@@ -8,6 +16,7 @@ import {
   HeartHandshake,
   House,
   LayoutGrid,
+  Library,
   ListTodo,
   MessagesSquare,
   PenLine,
@@ -114,4 +123,59 @@ export const NAV_BY_HREF = new Map(
 
 export function isNavActive(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
+}
+
+/* ────────────────────────────────────────────────────────────────────────
+   Top navigation (2026-12 redesign). Desktop shows a fixed bar: six primary
+   destinations and a "More" menu for the rest. It is not user-arrangeable.
+   The mobile drawer keeps the sidebar list above.
+   ──────────────────────────────────────────────────────────────────────── */
+
+export interface TopNavEntry {
+  href: string
+  label: string
+  icon: LucideIcon
+  requires?: Capability
+  /** Extra route prefixes that count as this entry. */
+  also?: string[]
+  /** Route prefixes that belong to another entry even though they match. */
+  except?: string[]
+}
+
+export const TOP_NAV: TopNavEntry[] = [
+  { href: '/start', label: 'Home', icon: House },
+  { href: '/chat', label: 'Chat', icon: MessagesSquare, requires: 'llm' },
+  {
+    href: LEARNING_HUB,
+    label: 'Learning',
+    icon: GraduationCap,
+    also: ['/courses'],
+    except: [READING_HOME, WATCHING_HOME, PRACTICE_HOME, BOOKS_HOME],
+  },
+  { href: READING_HOME, label: 'Reading', icon: BookOpen, also: [WATCHING_HOME] },
+  { href: PRACTICE_HOME, label: 'Practice', icon: ClipboardCheck },
+  { href: '/market', label: 'Learning market', icon: Store },
+]
+
+export const MORE_NAV: TopNavEntry[] = [
+  { href: '/partners', label: 'Partners', icon: HeartHandshake, requires: 'llm' },
+  { href: '/co-writer', label: 'Note', icon: PenLine, also: ['/notebooks'] },
+  { href: '/knowledge-bases', label: 'Knowledge Bases', icon: Library },
+  { href: BOOKS_HOME, label: 'Books', icon: BookMarked },
+  { href: '/tasks', label: 'My courses', icon: ClipboardCheck },
+  { href: '/practice-sets', label: 'Practice sets', icon: ClipboardList },
+  { href: '/calendar', label: 'Calendar', icon: CalendarDays },
+  { href: '/kanban', label: 'Task Board', icon: ListTodo },
+  { href: '/space', label: 'Learning Space', icon: LayoutGrid, also: ['/memory'] },
+  { href: '/agents', label: 'My Agents', icon: Bot },
+]
+
+function matchesPrefix(pathname: string, prefix: string) {
+  return pathname === prefix || pathname.startsWith(`${prefix}/`)
+}
+
+export function isTopNavActive(pathname: string, entry: TopNavEntry) {
+  if (entry.except?.some(prefix => matchesPrefix(pathname, prefix))) return false
+  if (entry.href === '/start' && pathname === '/') return true
+  return [entry.href, ...(entry.also ?? [])].some(prefix => matchesPrefix(pathname, prefix))
 }

@@ -13,9 +13,11 @@ import {
 
 interface VersionBadgeProps {
   onNavigate?: MouseEventHandler<HTMLAnchorElement>;
+  /** Show the status text next to the dot (menus); the rail shows only the dot. */
+  withLabel?: boolean;
 }
 
-export function VersionBadge({ onNavigate }: VersionBadgeProps) {
+export function VersionBadge({ onNavigate, withLabel = false }: VersionBadgeProps) {
   const { t } = useTranslation();
   const [status, setStatus] = useState<AppUpdateStatus | null>(null);
   const [error, setError] = useState("");
@@ -62,6 +64,23 @@ export function VersionBadge({ onNavigate }: VersionBadgeProps) {
               dot: "bg-[color-mix(in_srgb,var(--muted-foreground)_35%,transparent)]",
               label: status ? t("Not checked yet") : t("Checking..."),
             };
+
+  if (withLabel) {
+    return (
+      <Link
+        href="/settings/about"
+        prefetch={false}
+        onClick={onNavigate}
+        className="flex min-h-8 items-center gap-2 rounded-md px-2.5 py-1.5 text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+      >
+        <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${state.dot}`} />
+        <span className="min-w-0 truncate">
+          {status?.current_version ? `v${status.current_version} · ` : ""}
+          {state.label}
+        </span>
+      </Link>
+    );
+  }
 
   return (
     <Tooltip label={state.label as string} side="right">

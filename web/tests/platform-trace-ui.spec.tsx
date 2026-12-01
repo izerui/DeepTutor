@@ -35,6 +35,9 @@ vi.mock("@/lib/tasks-api", async () => ({
   ...(await vi.importActual<typeof import("@/lib/tasks-api")>("@/lib/tasks-api")),
   ...tasks,
 }));
+vi.mock("@/lib/practice-api", () => ({
+  getPracticeSummary: () => Promise.resolve({ due: 0, open_mistakes: 0 }),
+}));
 vi.mock("@/lib/admin-api", () => admin);
 vi.mock("@/lib/workbench-api", () => ({
   ...workbench,
@@ -241,7 +244,7 @@ it("shows a learner what they joined, under neutral wording", async () => {
   render(<LearnerHome />);
   expect(await screen.findByTestId("home-joined")).toBeTruthy();
   expect(screen.getByRole("heading", { name: "From my courses" })).toBeTruthy();
-  expect(screen.getByText("Lessons from your courses, what is new in the market, and what you are learning yourself.")).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "What do you want to learn today?" })).toBeTruthy();
 });
 
 // ── #7 ──

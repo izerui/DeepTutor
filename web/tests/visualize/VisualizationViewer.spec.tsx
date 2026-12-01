@@ -502,7 +502,7 @@ it("renders html in a sandboxed iframe and opens it in a new tab", () => {
   );
 });
 
-it("themes the html widget canvas with the resolved palette (#2600)", () => {
+it("keeps the html widget canvas light on the single palette (#2600)", () => {
   const rendered = render(
     <VisualizationViewer
       result={canvasResult({
@@ -523,21 +523,13 @@ it("themes the html widget canvas with the resolved palette (#2600)", () => {
     '<meta name="color-scheme" content="light">',
   );
 
-  // the app resolves to Dark: the host re-prepares and the canvas follows
-  act(() => themeFixture.set("dark"));
-  expect(iframe.getAttribute("srcdoc")).toContain(
-    '<meta name="color-scheme" content="dark">',
-  );
-
-  // Glass is dark too; Snow flips back to light
-  act(() => themeFixture.set("glass"));
-  expect(iframe.getAttribute("srcdoc")).toContain(
-    '<meta name="color-scheme" content="dark">',
-  );
-  act(() => themeFixture.set("snow"));
-  expect(iframe.getAttribute("srcdoc")).toContain(
-    '<meta name="color-scheme" content="light">',
-  );
+  // legacy palette ids from older builds no longer darken the canvas
+  for (const legacy of ["dark", "glass", "snow"] as const) {
+    act(() => themeFixture.set(legacy));
+    expect(iframe.getAttribute("srcdoc")).toContain(
+      '<meta name="color-scheme" content="light">',
+    );
+  }
   rendered.unmount();
 
   // a widget that declares its own scheme is never overridden

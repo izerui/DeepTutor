@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { SidebarShell } from "@/components/sidebar/SidebarShell";
 import * as sessionApi from "@/lib/session-api";
 import { registerWorkspaceNavigator } from "@/lib/workspace-scope";
@@ -36,14 +36,22 @@ vi.mock("@/context/AppShellContext", () => ({
 vi.mock("@/components/layout/AppShell", () => ({
   useSidebarDrawer: () => ({ close: fixture.close }),
 }));
+// Desktop renders only the conversation column (the top navigation owns the
+// modules); the full navigation list lives in the phone drawer.
+const device = vi.hoisted(() => ({ isMobile: false }));
 vi.mock("@/hooks/useDevice", () => ({
-  useDevice: () => ({ isMobile: false }),
+  useDevice: () => ({ isMobile: device.isMobile }),
 }));
+
+afterEach(() => {
+  device.isMobile = false;
+});
 vi.mock("@/components/sidebar/VersionBadge", () => ({
   VersionBadge: () => null,
 }));
 
 it("loads conversation history while navigation remains usable, then preserves session actions", async () => {
+  device.isMobile = true;
   const onSelect = vi.fn();
   const onRename = vi.fn();
   const onOrganize = vi.fn();
@@ -106,7 +114,36 @@ it("loads conversation history while navigation remains usable, then preserves s
   expect(onRename).toHaveBeenCalledWith("session-1", "Renamed session");
 });
 
+it("on desktop shows only the conversation column, with New chat and no module links", async () => {
+  render(
+    <SidebarShell
+      showSessions
+      sessions={[
+        {
+          id: "session-1",
+          session_id: "session-1",
+          title: "Desktop session",
+          created_at: 1,
+          updated_at: 1,
+          message_count: 1,
+          last_message: "Hello",
+        },
+      ]}
+      onSelectSession={vi.fn()}
+      onRenameSession={vi.fn()}
+      onDeleteSession={vi.fn()}
+      onOrganizeSession={vi.fn()}
+    />,
+  );
+  expect(await screen.findByText("Desktop session")).toBeInTheDocument();
+  expect(screen.getByRole("link", { name: "New chat" })).toHaveAttribute("href", "/chat");
+  expect(screen.queryByRole("link", { name: "Home" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Partners" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Settings" })).toBeNull();
+});
+
 it("keeps Home pinned even when a previous layout folded it into More", () => {
+  device.isMobile = true;
   localStorage.setItem(
     "deeptutor.sidebar.navLayout",
     JSON.stringify({

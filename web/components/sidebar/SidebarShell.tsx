@@ -14,7 +14,7 @@ import {
   type CSSProperties,
 } from "react";
 import { useAppShell } from "@/context/AppShellContext";
-import { PanelLeftClose, PanelLeftOpen, Search } from "lucide-react";
+import { PanelLeftClose, PanelLeftOpen, Plus, Search } from "lucide-react";
 import { sessionRoute } from "@/lib/mastery-session";
 import { searchAllSessions, sessionWorkspaceId } from "@/lib/session-api";
 import { useTranslation } from "react-i18next";
@@ -186,6 +186,152 @@ export function SidebarShell({
       !session.preferences?.archived && !session.preferences?.parent_session_id,
   );
 
+  const sessionSection =
+showSessions &&
+        onSelectSession &&
+        onRenameSession &&
+        onDeleteSession ? (
+          <section className="mt-3 px-2 pt-0.5">
+            <label className="mb-2 flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground focus-within:bg-background">
+              <Search size={14} aria-hidden="true" />
+              <input type="search" maxLength={200} aria-label={t("Search conversations...")}
+                placeholder={t("Search conversations...")} value={query}
+                onChange={event => setQuery(event.target.value)}
+                className="min-w-0 flex-1 bg-transparent text-xs" />
+            </label>
+            {!onOrganizeSession && <div className="mb-2 px-2 text-xs text-[var(--muted-foreground)]">{t("Recent")}</div>}
+            {loadingSessions ? (
+              <SessionList
+                sessions={[]}
+                activeSessionId={activeSessionId}
+                loading
+                onSelect={onSelectSession}
+                onRename={onRenameSession}
+                onDelete={onDeleteSession}
+                compact
+              />
+            ) : keyword ? (
+              <SessionSearchResults key={keyword} keyword={keyword} sessions={sessions} onOpen={href => {
+                drawer?.close();
+                navigateTask(href, router.push);
+              }} />
+            ) : onOrganizeSession ? (
+              <OrganizedSessionList
+                sessions={visibleSessions}
+                // Course grouping temporarily hidden pending further product
+                // work; passing [] keeps the list flat without touching the
+                // course data callers still fetch.
+                courses={[]}
+                workspaces={workspaces}
+                groupWorkspaces
+                onNewWorkspaceChat={onNewWorkspaceChat}
+                masteryTopics={masteryTopics}
+                readingCollections={readingCollections}
+                activeSessionId={activeSessionId}
+                liveSessionIds={liveSessionIds}
+                manualOrder={sessionOrder}
+                onReorder={handleReorderSessions}
+                onResetOrder={handleResetSessionOrder}
+                scrollRef={recentsScrollRef}
+                onSelect={(sessionId) => {
+                  drawer?.close();
+                  return onSelectSession(sessionId);
+                }}
+                onRename={onRenameSession}
+                onDelete={onDeleteSession}
+                onOrganize={onOrganizeSession}
+              />
+            ) : (
+              <SessionList
+                sessions={visibleSessions}
+                activeSessionId={activeSessionId}
+                onSelect={(sessionId) => {
+                  drawer?.close();
+                  return onSelectSession(sessionId);
+                }}
+                onRename={onRenameSession}
+                onDelete={onDeleteSession}
+                compact
+              />
+            )}
+          </section>
+        ) : null;
+
+  /* ---- Desktop: the top navigation owns the modules, so the column only
+     carries conversations (rendered on chat routes by AppShell). ---- */
+  if (!isMobile) {
+    if (collapsed) {
+      return (
+        <aside className="flex h-full w-[52px] shrink-0 flex-col items-center gap-1 border-r border-[var(--border)] bg-[var(--background)] py-3">
+          <button
+            onClick={() => setCollapsed(false)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+            aria-label={t("Expand sidebar")}
+          >
+            <PanelLeftOpen size={16} />
+          </button>
+          <Tooltip label={t("New chat") as string} side="right">
+            <Link
+              href="/chat"
+              prefetch={false}
+              onClick={handleHomeClick}
+              aria-label={t("New chat") as string}
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+            >
+              <Plus size={16} strokeWidth={2} />
+            </Link>
+          </Tooltip>
+        </aside>
+      );
+    }
+    return (
+      <aside
+        style={{ "--sidebar-width": `${resize.width}px` } as CSSProperties}
+        className="relative flex h-full w-[var(--sidebar-width)] max-w-[45vw] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--background)]"
+      >
+        <div className="flex h-[56px] shrink-0 items-center gap-2 px-3">
+          <Link
+            href="/chat"
+            prefetch={false}
+            onClick={handleHomeClick}
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-[13.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+          >
+            <Plus size={15} strokeWidth={2} />
+            {t("New chat")}
+          </Link>
+          <button
+            onClick={() => setCollapsed(true)}
+            className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+            aria-label={t("Collapse sidebar")}
+          >
+            <PanelLeftClose size={15} />
+          </button>
+        </div>
+        <div
+          ref={recentsScrollRef}
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2"
+        >
+          {sessionSection}
+        </div>
+        <div
+          role="separator"
+          aria-label={t("Resize sidebar")}
+          aria-orientation="vertical"
+          aria-valuemin={resize.min}
+          aria-valuemax={resize.max}
+          aria-valuenow={resize.width}
+          tabIndex={0}
+          {...resize.handleProps}
+          className="group/resize absolute inset-y-0 -right-1 z-30 w-2 touch-none cursor-col-resize outline-none"
+        >
+          <div
+            className={`mx-auto h-full w-0.5 transition-colors group-hover/resize:bg-[var(--ring)] group-focus-visible/resize:bg-[var(--ring)] ${resize.resizing ? "bg-[var(--ring)]" : "bg-transparent"}`}
+          />
+        </div>
+      </aside>
+    );
+  }
+
   /* ---- Collapsed state ---- */
   if (collapsed) {
     return (
@@ -305,75 +451,7 @@ export function SidebarShell({
         />
 
         {/* Conversation history follows the module entries in the same scroller. */}
-        {showSessions &&
-        onSelectSession &&
-        onRenameSession &&
-        onDeleteSession ? (
-          <section className="mt-3 px-2 pt-0.5">
-            <label className="mb-2 flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground focus-within:bg-background">
-              <Search size={14} aria-hidden="true" />
-              <input type="search" maxLength={200} aria-label={t("Search conversations...")}
-                placeholder={t("Search conversations...")} value={query}
-                onChange={event => setQuery(event.target.value)}
-                className="min-w-0 flex-1 bg-transparent text-xs" />
-            </label>
-            {!onOrganizeSession && <div className="mb-2 px-2 text-xs text-[var(--muted-foreground)]">{t("Recent")}</div>}
-            {loadingSessions ? (
-              <SessionList
-                sessions={[]}
-                activeSessionId={activeSessionId}
-                loading
-                onSelect={onSelectSession}
-                onRename={onRenameSession}
-                onDelete={onDeleteSession}
-                compact
-              />
-            ) : keyword ? (
-              <SessionSearchResults key={keyword} keyword={keyword} sessions={sessions} onOpen={href => {
-                drawer?.close();
-                navigateTask(href, router.push);
-              }} />
-            ) : onOrganizeSession ? (
-              <OrganizedSessionList
-                sessions={visibleSessions}
-                // Course grouping temporarily hidden pending further product
-                // work; passing [] keeps the list flat without touching the
-                // course data callers still fetch.
-                courses={[]}
-                workspaces={workspaces}
-                groupWorkspaces
-                onNewWorkspaceChat={onNewWorkspaceChat}
-                masteryTopics={masteryTopics}
-                readingCollections={readingCollections}
-                activeSessionId={activeSessionId}
-                liveSessionIds={liveSessionIds}
-                manualOrder={sessionOrder}
-                onReorder={handleReorderSessions}
-                onResetOrder={handleResetSessionOrder}
-                scrollRef={recentsScrollRef}
-                onSelect={(sessionId) => {
-                  drawer?.close();
-                  return onSelectSession(sessionId);
-                }}
-                onRename={onRenameSession}
-                onDelete={onDeleteSession}
-                onOrganize={onOrganizeSession}
-              />
-            ) : (
-              <SessionList
-                sessions={visibleSessions}
-                activeSessionId={activeSessionId}
-                onSelect={(sessionId) => {
-                  drawer?.close();
-                  return onSelectSession(sessionId);
-                }}
-                onRename={onRenameSession}
-                onDelete={onDeleteSession}
-                compact
-              />
-            )}
-          </section>
-        ) : null}
+        {sessionSection}
       </div>
 
       {/* Secondary nav + footer */}

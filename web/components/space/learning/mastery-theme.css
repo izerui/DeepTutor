@@ -87,11 +87,6 @@
   }
 }
 
-.dark .mastery-map-card:hover,
-.theme-glass .mastery-map-card:hover {
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
-}
-
 /* ─── "Just cleared this gate" ─────────────────────────────────────────
    The moment a knowledge point flips to mastered, its row in the study
    outline replays that transition instead of silently already being in the

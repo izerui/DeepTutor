@@ -245,17 +245,19 @@ it("stages language and appearance without changing browser preferences until Ap
     await settings.updateLanguage("zh");
     await settings.updateCodeBlockShowLineNumbers(true);
   });
-  expect(settings.theme).toBe("dark");
+  // single palette: a requested legacy theme stages as "light"
+  expect(settings.theme).toBe("light");
   expect(settings.language).toBe("zh");
   expect(settings.codeBlockShowLineNumbers).toBe(true);
   expect(mocks.theme).not.toHaveBeenCalled();
   expect(writes("/api/settings/ui")).toHaveLength(0);
   await act(() => settings.discardDraft());
-  expect(settings.theme).toBe("snow");
+  // single palette: the server's legacy "snow" normalizes to "light"
+  expect(settings.theme).toBe("light");
+  // asking for another palette is a no-op, so nothing is left to apply
   await act(() => settings.updateTheme("dark"));
-  await act(() => settings.applyCatalog());
-  expect(mocks.theme).toHaveBeenCalledWith("dark");
-  expect(resources.ui.theme).toBe("dark");
+  expect(settings.theme).toBe("light");
+  expect(settings.draftState).toBe("clean");
 });
 
 it("removes pending state when an edit is reverted", async () => {

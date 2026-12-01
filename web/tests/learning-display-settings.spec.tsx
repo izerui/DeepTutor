@@ -122,7 +122,7 @@ it('previews locally and preserves Save Draft, Discard, Apply and reset', async 
     fireEvent.click(screen.getByRole('button', { name: 'Reset learning text' }))
     expect(settings.contentFontScale).toBe(100)
     expect(settings.contentLineSpacing).toBe('normal')
-    expect(settings.theme).toBe('system')
+    expect(settings.theme).toBe('light')
     expect(applied).not.toHaveBeenCalled()
     await act(async () => {
       await settings.applyCatalog()

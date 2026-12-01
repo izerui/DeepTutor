@@ -14,6 +14,7 @@ import { usePathname } from "next/navigation";
 import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useDevice } from "@/hooks/useDevice";
+import TopNav from "@/components/layout/TopNav";
 import type { ReactNode } from "react";
 
 /* Lets the sidebar dismiss the drawer after a nav click without every layout
@@ -37,8 +38,9 @@ interface AppShellProps {
  *
  * Two layouts, picked by width:
  *
- *   >= 768px  sidebar and content are siblings in a flex row — unchanged from
- *             what this app has always rendered.
+ *   >= 768px  a fixed top navigation bar (TopNav) over the content. The
+ *             sidebar is reduced to a conversation column and only shown on
+ *             chat routes; every other page gets the full width.
  *   <  768px  the sidebar leaves the flow entirely and becomes an overlay
  *             drawer behind a scrim, with a compact top bar owning the toggle.
  *             A 220px fixed column against a 390px viewport leaves 170px of
@@ -55,6 +57,10 @@ export default function AppShell({ sidebar, children }: AppShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const close = useCallback(() => setDrawerOpen(false), []);
+  // Desktop shows the conversation column only where conversations are the
+  // page's subject; the top navigation covers every other destination.
+  const showConversationColumn =
+    pathname === "/chat" || pathname.startsWith("/chat/");
 
   // Any route change hands the screen back to the content. Compared during
   // render rather than in an effect (same pattern as SessionViewerPanel's
@@ -78,7 +84,11 @@ export default function AppShell({ sidebar, children }: AppShellProps) {
     <SidebarDrawerContext.Provider value={{ close }}>
       {/* dvh, not vh: iOS Safari's 100vh includes the retracted address bar, so
           a vh-sized shell pushes the composer under it. */}
-      <div className="flex h-dvh overflow-hidden">
+      <div className="flex h-dvh flex-col overflow-hidden">
+        <div className="shrink-0 max-md:hidden">
+          <TopNav />
+        </div>
+        <div className="flex min-h-0 flex-1 overflow-hidden">
         {drawerOpen ? (
           <div
             onClick={close}
@@ -95,7 +105,7 @@ export default function AppShell({ sidebar, children }: AppShellProps) {
           inert={isMobile && !drawerOpen ? true : undefined}
           className={`max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:shadow-xl max-md:transition-transform max-md:duration-200 max-md:ease-out ${
             drawerOpen ? "max-md:translate-x-0" : "max-md:-translate-x-full"
-          }`}
+          } ${showConversationColumn ? "md:flex" : "md:hidden"}`}
         >
           {sidebar}
         </div>
@@ -131,6 +141,7 @@ export default function AppShell({ sidebar, children }: AppShellProps) {
 
           <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
         </main>
+        </div>
       </div>
     </SidebarDrawerContext.Provider>
   );

@@ -14,7 +14,6 @@ import type { CodeBlockThemeId } from "@/components/common/code-block-themes";
 import { CODE_BLOCK_THEME_OPTIONS } from "@/components/common/code-block-themes";
 import { Toggle } from "@/components/settings/Toggle";
 import { useUiSettings } from "@/features/settings/store";
-import { ThemePreviewCard } from "@/components/settings/ThemePreviewCard";
 import {
   SettingRow,
   SettingSection,
@@ -46,7 +45,6 @@ const RichCodeBlockPreview = dynamic(
 export default function AppearanceSettingsPage() {
   const { t } = useTranslation();
   const {
-    theme,
     contentFontScale,
     contentLineSpacing,
     updateContentFontScale,
@@ -55,7 +53,6 @@ export default function AppearanceSettingsPage() {
     codeBlockTheme,
     codeBlockShowLineNumbers,
     codeBlockWrapLongLines,
-    updateTheme,
     updateCodeBlockTheme,
     updateCodeBlockShowLineNumbers,
     updateCodeBlockWrapLongLines,
@@ -77,48 +74,9 @@ export default function AppearanceSettingsPage() {
       <SettingsPageHeader
         title={t("Appearance")}
         description={t(
-          "Customize the visual theme, learning text, and code blocks. Apply changes using the bar below.",
+          "Adjust learning text and code blocks. Apply changes using the bar below.",
         )}
       />
-
-      <SettingSection
-        title={t("Theme")}
-        description={t(
-          "Pick the colour palette and interface style. Each tile previews the theme it applies.",
-        )}
-      >
-        <div className="py-3.5">
-          {/* Order is intentional: System (follow the OS; the default for
-              a new browser) → Default (pure-white neutral; theme id "snow"
-              kept for stored preferences) → warm-light Cream → warm-dark
-              Dark → cool-dark Glass. */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-            {(
-              [
-                { id: "system", label: t("System") },
-                { id: "snow", label: t("Default") },
-                { id: "light", label: t("Cream") },
-                { id: "dark", label: t("Dark") },
-                { id: "glass", label: t("Glass") },
-              ] as const
-            ).map(({ id, label }) => (
-              <ThemePreviewCard
-                key={id}
-                theme={id}
-                label={label}
-                selected={theme === id}
-                onSelect={updateTheme}
-              />
-            ))}
-          </div>
-          <p className="mt-4 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]/80">
-            {t("System follows the device's light or dark appearance.")}{" "}
-            {t(
-              "Default is a clean pure-white theme with a blue accent. Cream is warm and paper-like with a terracotta accent. Dark keeps Cream's warmth on near-black. Glass adds translucent purple panels on a deep gradient.",
-            )}
-          </p>
-        </div>
-      </SettingSection>
 
       <SettingSection
         title={t("Learning text")}

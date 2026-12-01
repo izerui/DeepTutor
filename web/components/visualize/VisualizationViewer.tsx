@@ -122,13 +122,12 @@ function ChartJsRenderer({ config }: { config: string }) {
 }
 
 /**
- * The widget canvas follows the app's resolved palette: Dark and Glass are
- * dark canvases, everything else is light. Re-preparing on a resolved-theme
- * change rewrites the srcdoc, which reloads the widget — the whole app just
- * re-themed, so that is the expected moment to re-render it (#2600).
+ * The app has a single light palette, so widgets always get a light canvas.
+ * Kept as a function so the widget color-scheme plumbing (#2600) stays in one
+ * place if a palette is ever added again.
  */
-function colorSchemeForTheme(theme: Theme): WidgetColorScheme {
-  return theme === "dark" || theme === "glass" ? "dark" : "light";
+function colorSchemeForTheme(_theme: Theme): WidgetColorScheme {
+  return "light";
 }
 
 function HtmlRenderer({ html }: { html: string }) {

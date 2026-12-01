@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 
 const { api, notes, t } = vi.hoisted(() => ({
@@ -9,6 +9,9 @@ const { api, notes, t } = vi.hoisted(() => ({
 }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t }) }));
 vi.mock("@/lib/tasks-api", () => api);
+vi.mock("@/lib/practice-api", () => ({
+  getPracticeSummary: () => Promise.resolve({ due: 2, open_mistakes: 1 }),
+}));
 vi.mock("@/lib/workbench-api", () => ({
   getMyAiUsage: vi.fn(() => Promise.resolve(null)),
   getWorkbench: vi.fn(() => Promise.resolve({ role: "learner", sent: [] })),
@@ -73,9 +76,14 @@ it("keeps what authors assigned apart from the learner's own learning", async ()
   });
   render(<LearnerHome />);
   expect(await screen.findByRole("heading", { name: "From my courses" })).toBeTruthy();
-  expect(screen.getByText("Essay")).toBeTruthy();
+  expect(within(screen.getByRole("region", { name: "From my courses" })).getByText("Essay")).toBeTruthy();
+  // "What to do today" leads with due reviews and wrong answers, then the open lesson and the path.
+  const today = within(screen.getByTestId("home-today"));
+  expect(await today.findByText(/reviews due/)).toBeTruthy();
+  expect(today.getByText("Essay")).toBeTruthy();
+  expect(today.getByText("My algebra")).toBeTruthy();
   expect(screen.getByRole("heading", { name: "New in the market" })).toBeTruthy();
   expect(screen.getByRole("link", { name: /School handbook/ }).getAttribute("href")).toBe("/market/item?kind=book&id=b1");
   expect(screen.getByRole("heading", { name: "What I am learning" })).toBeTruthy();
-  expect(screen.getByText("My algebra")).toBeTruthy();
+  expect(within(screen.getByRole("region", { name: "What I am learning" })).getByText("My algebra")).toBeTruthy();
 });

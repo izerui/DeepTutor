@@ -58,7 +58,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
 
   return (
     <div
-      className="fixed inset-0 flex h-dvh overflow-hidden bg-[var(--background)]"
+      className="fixed inset-x-0 bottom-0 top-0 flex overflow-hidden bg-[var(--background)] max-md:h-dvh md:top-[60px]"
       data-settings-shell
     >
       <aside className="hidden w-[248px] shrink-0 flex-col border-r border-border/60 bg-[color-mix(in_srgb,var(--muted)_25%,var(--background))] md:flex">

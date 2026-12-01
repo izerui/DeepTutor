@@ -90,14 +90,14 @@ beforeEach(() => {
   document.documentElement.className = "";
 });
 
-it("shows a stored palette after settings fail to load, instead of the system placeholder", async () => {
+it("shows the single palette after settings fail to load, even with a legacy stored value", async () => {
   localStorage.setItem(THEME_STORAGE_KEY, "glass");
   installFetch(false, "system");
 
   await ready();
 
   expect(settings.settingsError).toBeTruthy();
-  expect(settings.theme).toBe("glass");
+  expect(settings.theme).toBe("light");
 });
 
 it("does not apply the placeholder system theme when a later UI change is saved", async () => {
@@ -139,12 +139,12 @@ it("does not persist system when nothing is stored and settings fail to load", a
   expect(body).not.toHaveProperty("theme");
 });
 
-it("still sends the server theme after settings load", async () => {
+it("normalizes a legacy server theme to the single palette on save", async () => {
   localStorage.setItem(THEME_STORAGE_KEY, "glass");
   installFetch(true, "dark");
   await ready();
 
-  expect(settings.theme).toBe("dark");
+  expect(settings.theme).toBe("light");
   await act(async () => {
     await settings.updateLanguage("zh");
   });
@@ -153,12 +153,13 @@ it("still sends the server theme after settings load", async () => {
   });
 
   const body = JSON.parse(String((uiPuts()[0][1] as RequestInit).body));
-  expect(body.theme).toBe("dark");
+  expect(body.theme).toBe("light");
   expect(body.language).toBe("zh");
-  expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+  expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+  expect(document.documentElement.classList.contains("dark")).toBe(false);
 });
 
-it("includes the confirmed theme in a failed-load draft after retry", async () => {
+it("includes the single palette in a failed-load draft after retry", async () => {
   localStorage.setItem(THEME_STORAGE_KEY, "glass");
   document.documentElement.classList.add("dark", "theme-glass");
   installFetch(false, "system");
@@ -174,19 +175,17 @@ it("includes the confirmed theme in a failed-load draft after retry", async () =
     await settings.reloadSettings();
   });
 
-  expect(settings.theme).toBe("snow");
-  expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("glass");
-  expect(document.documentElement.classList.contains("theme-glass")).toBe(true);
+  expect(settings.theme).toBe("light");
 
   await act(async () => {
     await settings.applyCatalog();
   });
 
-  expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("snow");
-  expect(document.documentElement.classList.contains("theme-snow")).toBe(true);
-  expect(document.documentElement.classList.contains("dark")).toBe(false);
-  expect(document.documentElement.classList.contains("theme-glass")).toBe(false);
+  expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+  for (const legacy of ["dark", "theme-glass", "theme-snow"]) {
+    expect(document.documentElement.classList.contains(legacy)).toBe(false);
+  }
   const body = JSON.parse(String((uiPuts()[0][1] as RequestInit).body));
   expect(body.language).toBe("zh");
-  expect(body.theme).toBe("snow");
+  expect(body.theme).toBe("light");
 });

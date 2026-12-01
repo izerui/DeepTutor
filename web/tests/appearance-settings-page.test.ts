@@ -54,17 +54,18 @@ test("settings source contract: model output language offers the extended regist
   assert.notEqual(responseHandler, -1);
 });
 
-test("appearance source contract: code blocks section follows the theme section", () => {
+test("appearance source contract: no theme picker, learning text before code blocks", () => {
   const source = readAppearancePage();
 
-  const themeIndex = source.indexOf('title={t("Theme")}');
+  const learningIndex = source.indexOf('title={t("Learning text")}');
   const codeBlocksIndex = source.indexOf('title={t("Code blocks")}');
 
-  assert.notEqual(themeIndex, -1, "Theme section should exist");
+  assert.equal(source.indexOf('title={t("Theme")}'), -1, "Theme section was removed");
+  assert.notEqual(learningIndex, -1, "Learning text section should exist");
   assert.notEqual(codeBlocksIndex, -1, "Code blocks section should exist");
   assert.ok(
-    codeBlocksIndex > themeIndex,
-    "Code blocks section should come after Theme",
+    codeBlocksIndex > learningIndex,
+    "Code blocks section should come after Learning text",
   );
 });
 

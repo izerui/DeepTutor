@@ -111,7 +111,14 @@ export function notificationText(item: AppNotification, t: Translate): string {
  * In-app notifications (spec 2026-11-03 batch 1 §5): unread count, a list,
  * all read at once. Opening one goes where it points; that page checks access.
  */
-export function NotificationBell({ collapsed = false }: { collapsed?: boolean }) {
+export function NotificationBell({
+  collapsed = false,
+  placement,
+}: {
+  collapsed?: boolean;
+  /** "below" opens the panel under the bell (top navigation bar). */
+  placement?: "below";
+}) {
   const { t } = useTranslation();
   const router = useRouter();
   const [unread, setUnread] = useState(0);
@@ -178,7 +185,11 @@ export function NotificationBell({ collapsed = false }: { collapsed?: boolean })
           role="dialog"
           aria-label={t("Notifications")}
           className={`absolute z-50 w-80 max-w-[85vw] rounded-xl border border-[var(--border)] bg-[var(--popover)] p-2 shadow-xl ${
-            collapsed ? "bottom-0 left-full ml-2" : "bottom-full left-0 mb-2"
+            placement === "below"
+              ? "right-0 top-full mt-2"
+              : collapsed
+                ? "bottom-0 left-full ml-2"
+                : "bottom-full left-0 mb-2"
           }`}
         >
           <div className="flex items-center justify-between px-2 py-1">

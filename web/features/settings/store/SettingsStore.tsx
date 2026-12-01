@@ -831,7 +831,9 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         publishLearningDisplay(loadedDisplay, displayOwner);
       }
       serverThemeLoadedRef.current = true;
-      setTheme(loadedTheme);
+      // Single palette: legacy server values ("dark", "glass", …) normalize to
+      // "light" so the next save rewrites them.
+      setTheme("light");
       setLanguage(payload.ui.language);
       const loadedResponseLanguage =
         payload.ui.response_language ?? payload.ui.language;
@@ -912,7 +914,7 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
         typeof pendingUi === "object" &&
         !("theme" in pendingUi)
       ) {
-        await stageUiRef.current({ theme: loadedTheme });
+        await stageUiRef.current({ theme: "light" });
       }
       if (!isCurrent()) return;
       settingsLoaded = true;
@@ -999,8 +1001,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   );
   const applyUi = useCallback((ui: Partial<UiSettings>) => {
     if (serverThemeLoadedRef.current && ui.theme) {
-      setTheme(ui.theme);
-      applyThemePreference(ui.theme);
+      setTheme("light");
+      applyThemePreference("light");
     }
     if (ui.language) {
       setLanguage(ui.language);
@@ -1043,7 +1045,8 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
   }, [liveUi, registerExtension],
   );
   stageUiRef.current = stageUi;
-  const updateTheme = useCallback(async (theme: UiSettings["theme"]) => stageUi({ theme }), [stageUi],
+  // Single palette: any requested theme stages "light".
+  const updateTheme = useCallback(async (_theme: UiSettings["theme"]) => stageUi({ theme: "light" }), [stageUi],
   );
   const updateLanguage = useCallback(async (language: UiSettings["language"]) => stageUi({ language }), [stageUi],
   );

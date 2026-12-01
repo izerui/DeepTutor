@@ -9,6 +9,8 @@ import { MyListings } from "@/components/catalog/MyListings";
 import { SourceBadge } from "@/components/common/SourceBadge";
 import { LearnerLessonDetail } from "@/components/tasks/LearnerLessonDetail";
 import { AiUsageNote } from "./AiUsage";
+import HomeHero from "./HomeHero";
+import HomeToday from "./HomeToday";
 import { authorTaskHref, isContentKey } from "./task-links";
 import { formatWhen, KIND_LABEL, STATE_LABEL, STATE_TONE } from "@/components/tasks/task-format";
 import { authorLabel, itemHref, kindLabel, studyHref } from "@/components/catalog/catalog-format";
@@ -28,7 +30,9 @@ import { getWorkbench, type Workbench } from "@/lib/workbench-api";
 
 type HomeMarketItem = Pick<CatalogEntry, "kind" | "id" | "title" | "author" | "author_role">;
 
-const card = "rounded-xl border border-[var(--border)] p-3 text-left transition-colors hover:border-[var(--ring)]";
+const card =
+  "rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-left transition-shadow hover:shadow-[0_10px_30px_rgba(60,50,30,0.08)]";
+const sectionTitle = "font-serif text-[22px] font-bold text-[var(--foreground)]";
 
 function TaskCard({ task, onOpen, selected }: { task: AssignedTask; onOpen: () => void; selected: boolean }) {
   const { t } = useTranslation();
@@ -62,7 +66,7 @@ export function HomeAnnouncements({ items }: { items: HomeAnnouncement[] }) {
   if (!items.length) return null;
   return (
     <section aria-labelledby="home-announcements" className="space-y-2">
-      <h2 id="home-announcements" className="text-[13px] font-semibold">{t("Announcements")}</h2>
+      <h2 id="home-announcements" className={sectionTitle}>{t("Announcements")}</h2>
       <ul className="space-y-2">
         {items.map((item) => {
           const title = item.item_title || item.class_name || "";
@@ -93,7 +97,7 @@ export function JoinedSection({ items }: { items: JoinedItem[] }) {
   return (
     <section aria-labelledby="home-joined" className="space-y-3" data-testid="home-joined">
       <div className="flex items-center justify-between">
-        <h2 id="home-joined" className="text-[13px] font-semibold">{t("What I joined")}</h2>
+        <h2 id="home-joined" className={sectionTitle}>{t("What I joined")}</h2>
         <Link href="/market" className="text-[12.5px] text-[var(--primary)] hover:underline">{t("Learning market")}</Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -132,7 +136,7 @@ export function SentOut() {
   const sent = board.sent ?? [];
   return (
     <section aria-labelledby="wb-sent" className="space-y-2" data-testid="home-sent">
-      <h2 id="wb-sent" className="text-[13px] font-semibold">{t("What I sent out")}</h2>
+      <h2 id="wb-sent" className={sectionTitle}>{t("What I sent out")}</h2>
       {sent.length === 0 ? (
         <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nothing published yet.")}</p>
       ) : (
@@ -168,7 +172,7 @@ function MarketCards({ id, title, items }: { id: string; title: string; items: H
   return (
     <section aria-labelledby={id} className="space-y-3" data-testid={id}>
       <div className="flex items-center justify-between">
-        <h2 id={id} className="text-[13px] font-semibold">{title}</h2>
+        <h2 id={id} className={sectionTitle}>{title}</h2>
         <Link href="/market" className="text-[12.5px] text-[var(--primary)] hover:underline">{t("Learning market")}</Link>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -257,18 +261,9 @@ export default function LearnerHome() {
       .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-6 py-8">
-      <header className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h1 className="font-serif text-[27px] text-[var(--foreground)]">{t("Home")}</h1>
-          <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">
-            {t("Lessons from your courses, what is new in the market, and what you are learning yourself.")}
-          </p>
-        </div>
-        <Link href="/chat" className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-[13px]">
-          {t("Start a conversation")}
-        </Link>
-      </header>
+    <div>
+      <HomeHero />
+      <div className="mx-auto max-w-6xl space-y-10 px-6 pb-16">
       {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
       <AiUsageNote />
       {selected && (
@@ -285,9 +280,10 @@ export default function LearnerHome() {
         <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />
       ) : (
         <>
+          <HomeToday assigned={home.assigned} mine={home.mine} />
           <HomeAnnouncements items={home.announcements ?? []} />
           <section aria-labelledby="home-assigned" className="space-y-3">
-            <h2 id="home-assigned" className="text-[13px] font-semibold">{t("From my courses")}</h2>
+            <h2 id="home-assigned" className={sectionTitle}>{t("From my courses")}</h2>
             {home.assigned.length === 0 ? (
               <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nothing to do right now.")}</p>
             ) : (
@@ -322,7 +318,7 @@ export default function LearnerHome() {
 
           <section aria-labelledby="home-mine" className="space-y-3">
             <div className="flex items-center justify-between">
-              <h2 id="home-mine" className="text-[13px] font-semibold">{t("What I am learning")}</h2>
+              <h2 id="home-mine" className={sectionTitle}>{t("What I am learning")}</h2>
               <Link href={MASTERY_HOME} className="text-[12.5px] text-[var(--primary)] hover:underline">
                 {t("New Mastery Path")}
               </Link>
@@ -350,6 +346,7 @@ export default function LearnerHome() {
           </section>
         </>
       )}
+      </div>
     </div>
   );
 }
