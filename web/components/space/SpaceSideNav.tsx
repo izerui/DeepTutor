@@ -29,7 +29,7 @@ export default function SpaceSideNav({ className = "" }: { className?: string })
     [capabilityAvailable, isAdmin],
   );
   const itemClass = (active: boolean) =>
-    `flex h-10 w-full items-center gap-2.5 rounded-xl border px-3 text-left text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+    `flex h-10 w-full items-center gap-2.5 rounded-lg border px-3 text-left text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
       active
         ? "border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)]"
         : "border-transparent text-[color-mix(in_srgb,var(--foreground)_80%,transparent)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"

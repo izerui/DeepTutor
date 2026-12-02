@@ -28,7 +28,7 @@ import { MAX_TAG_LENGTH } from "./TagInput";
 import { pickName, resetTaxonomyCache } from "./useTaxonomy";
 
 const NAME_MAX = 40;
-const small = "rounded-lg border border-[var(--border)] px-2 py-1 text-[12px] hover:bg-[var(--muted)] disabled:opacity-40";
+const small = "rounded-sm border border-[var(--border)] px-2 py-1 text-[12px] hover:bg-[var(--muted)] disabled:opacity-40";
 
 type Run = (work: () => Promise<AdminTaxonomy>) => Promise<boolean>;
 
@@ -74,7 +74,7 @@ function OtherNameInputs({
   return (
     <div className="flex basis-full flex-wrap items-center gap-2">
       {OTHER_LANGUAGES.map(({ code, label }) => (
-        <label key={code} className="inline-flex items-center gap-1 text-[11.5px] text-[var(--muted-foreground)]">
+        <label key={code} className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)]">
           {label}
           <input className={`${inputClass} w-36`} value={value[code]} maxLength={NAME_MAX} lang={code}
             aria-label={labelOf(label)} onChange={(e) => onChange({ ...value, [code]: e.target.value })} />
@@ -115,7 +115,7 @@ function NodeRow({
   const changed = zh.trim() !== node.names.zh || en.trim() !== node.names.en || othersChanged;
   return (
     <div
-      className={`flex flex-wrap items-center gap-2 rounded-lg border border-[var(--border)] px-2 py-1.5 text-[12.5px] ${node.hidden ? "opacity-60" : ""}`}
+      className={`flex flex-wrap items-center gap-2 rounded-sm border border-[var(--border)] px-2 py-1.5 text-[12.5px] ${node.hidden ? "opacity-60" : ""}`}
       style={{ marginLeft: depth * 20 }}
       data-testid={`node-${node.id}`}
     >
@@ -150,9 +150,9 @@ function NodeRow({
         onClick={() => void run(() => moveTaxonomyNode(node.id, "down"))}>
         <ArrowDown size={12} />
       </button>
-      <span className="text-[11.5px] text-[var(--muted-foreground)]">{t("In use: {{count}}", { count: node.in_use })}</span>
+      <span className="text-[12px] text-[var(--muted-foreground)]">{t("In use: {{count}}", { count: node.in_use })}</span>
       {node.custom ? (
-        <button type="button" className={`${small} text-red-600`}
+        <button type="button" className={`${small} text-destructive`}
           aria-label={t("Delete {{name}}", { name: label })}
           onClick={() => {
             if (window.confirm(t("Delete “{{name}}”?", { name: label }))) void run(() => deleteTaxonomyNode(node.id));
@@ -160,7 +160,7 @@ function NodeRow({
           {t("Delete")}
         </button>
       ) : (
-        <span className="text-[11px] text-[var(--muted-foreground)]">{t("Built in")}</span>
+        <span className="text-[12px] text-[var(--muted-foreground)]">{t("Built in")}</span>
       )}
       {showOthers && (
         <OtherNameInputs value={others} onChange={setOthers}
@@ -263,13 +263,13 @@ export function TaxonomyAdmin() {
           {t("Hidden entries are not offered in the market filters or when listing; content that uses them keeps them. Built-in entries can only be hidden.")}
         </p>
       </div>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       {!tree ? (
-        !error && <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />
+        !error && <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
       ) : (
         <fieldset disabled={busy} className="space-y-3">
           {tree.stages.map((stage, si) => (
-            <div key={stage.id} className="space-y-1.5 rounded-xl border border-[var(--border)] p-2">
+            <div key={stage.id} className="space-y-1.5 rounded-lg border border-[var(--border)] p-2">
               <NodeRow node={stage} index={si} count={tree.stages.length} run={run} depth={0} />
               {stage.subjects.map((subject, ji) => (
                 <div key={subject.id} className="space-y-1.5">
@@ -328,9 +328,9 @@ export function TagAdmin() {
   return (
     <section aria-labelledby="catalog-tags" className="space-y-3">
       <h2 id="catalog-tags" className="text-[14px] font-semibold">{t("Tags")}</h2>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       {!data ? (
-        !error && <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />
+        !error && <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
       ) : (
         <fieldset disabled={busy} className="space-y-4">
           {data.tags.length === 0 ? (
@@ -371,7 +371,7 @@ export function TagAdmin() {
               aria-label={t("Tag to keep")} onChange={(e) => setTo(e.target.value)} />
             <button type="submit" className={primaryClass} disabled={!ready}>{t("Merge")}</button>
           </form>
-          <p className="text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {t("Every listing's tag is replaced, and the tag is replaced whenever someone enters it later.")}
           </p>
           <div className="space-y-1.5">
@@ -379,11 +379,11 @@ export function TagAdmin() {
             {data.merges.length === 0 ? (
               <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No merges yet.")}</p>
             ) : (
-              <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+              <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
                 {data.merges.map((m) => (
                   <li key={m.from} className="flex flex-wrap items-center gap-2 p-2 text-[12.5px]">
                     <span>#{m.from} → #{m.to}</span>
-                    <span className="text-[11px] text-[var(--muted-foreground)]">{formatDay(m.at)}</span>
+                    <span className="text-[12px] text-[var(--muted-foreground)]">{formatDay(m.at)}</span>
                     <button type="button" className={`${small} ml-auto`}
                       aria-label={t("Undo merging {{tag}}", { tag: m.from })}
                       onClick={() => void run(() => unmergeTag(m.from))}>
@@ -393,7 +393,7 @@ export function TagAdmin() {
                 ))}
               </ul>
             )}
-            <p className="text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="text-[12px] text-[var(--muted-foreground)]">
               {t("Undoing stops future replacement; tags already changed stay.")}
             </p>
           </div>

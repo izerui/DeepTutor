@@ -20,7 +20,7 @@ const primaryButton =
   "inline-flex h-8 items-center rounded-full bg-[var(--primary)] px-3.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50";
 const ghostButton =
   "inline-flex h-8 items-center rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--secondary)]";
-const tag = "rounded-full bg-[var(--muted)] px-2 py-0.5 text-[11.5px] text-[var(--muted-foreground)]";
+const tag = "rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]";
 
 function MarketTile({ entry, onJoined }: { entry: HomeMarketEntry; onJoined: () => void }) {
   const { t } = useTranslation();
@@ -54,10 +54,10 @@ function MarketTile({ entry, onJoined }: { entry: HomeMarketEntry; onJoined: () 
   };
 
   return (
-    <div className="flex min-w-0 flex-col gap-2.5 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(60,50,30,0.08)]" data-testid="home-market-card">
+    <div className="flex min-w-0 flex-col gap-2.5 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(60,50,30,0.08)]" data-testid="home-market-card">
       <div className="flex items-start justify-between gap-2">
         <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={44} />
-        <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[11.5px] text-[var(--muted-foreground)]">{kindLabel(entry.kind, t)}</span>
+        <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">{kindLabel(entry.kind, t)}</span>
       </div>
       <Link href={itemHref(entry.kind, entry.id)} className="line-clamp-2 font-serif text-[18px] font-bold leading-snug text-[var(--foreground)] hover:underline">
         {entry.title}
@@ -76,7 +76,7 @@ function MarketTile({ entry, onJoined }: { entry: HomeMarketEntry; onJoined: () 
         )}
         <Link href={itemHref(entry.kind, entry.id)} className={ghostButton}>{t("Details")}</Link>
       </div>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </div>
   );
 }
@@ -134,12 +134,12 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-[18px] border border-dashed border-[var(--border)] px-6 py-10 text-center" data-testid="home-market-empty">
+        <div className="rounded-3xl border border-dashed border-[var(--border)] px-6 py-10 text-center" data-testid="home-market-empty">
           <p className="text-[14px] text-[var(--muted-foreground)]">{t("Nothing new in the learning market yet.")}</p>
           <Link href="/market" className={`${ghostButton} mt-3`}>{t("Go to the learning market")}</Link>
         </div>
       ) : shown.length === 0 ? (
-        <p className="rounded-[18px] border border-dashed border-[var(--border)] px-6 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
+        <p className="rounded-3xl border border-dashed border-[var(--border)] px-6 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
           {t("Nothing of this kind yet.")}
         </p>
       ) : (

@@ -79,7 +79,7 @@ export default function AddToNote({
     <div className={className}>
       {pages === null ? (
         <button
-          className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 hover:bg-[var(--secondary)]"
+          className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 hover:bg-[var(--secondary)]"
           onClick={() => {
             void listNotes()
               .then(r => setPages(r.documents))
@@ -93,7 +93,7 @@ export default function AddToNote({
         <div className="flex flex-wrap items-center gap-2">
           <select
             aria-label={t('Target page')}
-            className="max-w-64 rounded bg-[var(--secondary)] p-2"
+            className="max-w-64 rounded-xs bg-[var(--secondary)] p-2"
             value={target}
             onChange={e => {
               setTarget(e.target.value)
@@ -108,7 +108,7 @@ export default function AddToNote({
             ))}
           </select>
           <button
-            className="rounded px-2 py-1.5 hover:bg-[var(--secondary)]"
+            className="rounded-xs px-2 py-1.5 hover:bg-[var(--secondary)]"
             disabled={busy || saved || !markdown.trim()}
             onClick={() => void save()}
           >
@@ -117,7 +117,7 @@ export default function AddToNote({
           {saved && target && (
             <Link
               href={scopedUrl(`/co-writer/${target}`)}
-              className="rounded px-2 py-1.5 text-[var(--primary)] hover:underline"
+              className="rounded-xs px-2 py-1.5 text-[var(--primary)] hover:underline"
             >
               {t('Open note')}
             </Link>

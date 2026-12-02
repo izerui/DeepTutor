@@ -30,16 +30,16 @@ test("simple-markdown-renderer: compatibility fallback documents settings bounda
 test("rich-markdown-renderer: enableCode=false keeps multiline code as static readable fallback", () => {
   assert.match(richRendererSource, /if \(isMultiline && enableCode\)/);
   assert.match(richRendererSource, /if \(isMultiline\)/);
-  assert.match(richRendererSource, /bg-\[\#1f2937\]/);
-  assert.match(richRendererSource, /text-\[\#e5e7eb\]/);
+  assert.match(richRendererSource, /bg-\[var\(--surface-dark\)\]/);
+  assert.match(richRendererSource, /text-\[var\(--on-dark\)\]/);
   assert.doesNotMatch(richRendererSource, /showLineNumbers=/);
   assert.doesNotMatch(richRendererSource, /wrapLongLines=/);
 });
 
 test("simple-markdown-renderer: multiline code remains a static compatibility block", () => {
   assert.match(simpleRendererSource, /raw\.includes\("\\n"\)/);
-  assert.match(simpleRendererSource, /bg-\[\#1f2937\]/);
-  assert.match(simpleRendererSource, /text-\[\#e5e7eb\]/);
+  assert.match(simpleRendererSource, /bg-\[var\(--surface-dark\)\]/);
+  assert.match(simpleRendererSource, /text-\[var\(--on-dark\)\]/);
   assert.doesNotMatch(simpleRendererSource, /code-block-themes/);
   assert.doesNotMatch(simpleRendererSource, /showLineNumbers=/);
   assert.doesNotMatch(simpleRendererSource, /wrapLongLines=/);

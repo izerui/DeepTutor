@@ -29,7 +29,7 @@ export function CourseUnavailable() {
       </p>
       <Link
         href={scopedUrl(MASTERY_HOME)}
-        className="mt-5 rounded text-sm font-medium text-[var(--primary)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+        className="mt-5 rounded-xs text-sm font-medium text-[var(--primary)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
       >
         {t('Back to topics')}
       </Link>

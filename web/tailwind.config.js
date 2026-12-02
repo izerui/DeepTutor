@@ -25,14 +25,26 @@ module.exports = {
     './lib/reading-age-presentation.ts',
   ],
   theme: {
+    // Radius tiers are named and sized exactly as DESIGN.md `rounded:`.
+    // There is no bare `rounded`: pick a tier. Pills use `rounded-full`.
+    borderRadius: {
+      none: '0px',
+      xxs: '3px',
+      xs: '5px',
+      sm: '8px',
+      md: '10px',
+      lg: '12px',
+      xl: '14px',
+      '2xl': '16px',
+      '3xl': '18px',
+      '4xl': '22px',
+      full: '9999px',
+    },
     extend: {
       fontFamily: {
-        // Geist and Lora are Latin-only. Without an explicit CJK face after
-        // them, Chinese fell through to the browser's generic `serif`/`sans`,
-        // which differs per machine and per OS — a serif heading rendered its
-        // Latin in Lora and its Chinese in whatever the browser happened to
-        // pick. Naming the CJK faces makes both scripts deterministic and
-        // pairs a Latin serif with a proper 宋体 rather than a stray fallback.
+        // Sans: Inter Tight (bundled, Latin-only) then the CJK faces, so both
+        // scripts are deterministic. Serif: 思源宋体 (bundled, covers Latin and
+        // Simplified Chinese) via --font-serif; see app/layout.tsx and DESIGN.md.
         sans: [
           'var(--font-sans)',
           'PingFang SC',
@@ -46,7 +58,6 @@ module.exports = {
           'var(--font-serif)',
           'Songti SC',
           'STSong',
-          'Noto Serif SC',
           'Source Han Serif SC',
           'SimSun',
           'Georgia',
@@ -70,6 +81,9 @@ module.exports = {
         destructive: {
           DEFAULT: alpha('--destructive'),
           foreground: alpha('--destructive-foreground'),
+          soft: alpha('--error-soft'),
+          line: alpha('--error-line'),
+          text: alpha('--error-text'),
         },
         muted: {
           DEFAULT: alpha('--muted'),
@@ -91,16 +105,30 @@ module.exports = {
           DEFAULT: alpha('--success'),
           foreground: alpha('--success-foreground'),
           surface: alpha('--success-surface'),
+          line: alpha('--success-line'),
         },
         warning: {
           DEFAULT: alpha('--warning'),
           foreground: alpha('--warning-foreground'),
           surface: alpha('--warning-surface'),
+          line: alpha('--warning-line'),
         },
-        info: {
-          DEFAULT: alpha('--info'),
-          foreground: alpha('--info-foreground'),
-          surface: alpha('--info-surface'),
+        ink: {
+          secondary: alpha('--ink-secondary'),
+          tag: alpha('--ink-tag'),
+          faint: alpha('--faint'),
+        },
+        well: alpha('--surface-well'),
+        highlight: {
+          yellow: alpha('--highlight-yellow'),
+          green: alpha('--highlight-green'),
+          blue: alpha('--highlight-blue'),
+          pink: alpha('--highlight-pink'),
+          violet: alpha('--highlight-violet'),
+          coral: alpha('--highlight-coral'),
+          mint: alpha('--highlight-mint'),
+          camel: alpha('--highlight-camel'),
+          oat: alpha('--highlight-oat'),
         },
       },
       backgroundImage: {

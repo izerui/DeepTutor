@@ -102,7 +102,7 @@ export default function AddVideoLessonToBook({
 
   if (added) {
     return (
-      <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted-foreground)]" role="status">
+      <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]" role="status">
         <Check size={12} className="text-[var(--primary)]" />
         <span>{t("Added to “{{book}}”", { book: added.book.title || added.book.id })}</span>
         <Link
@@ -120,7 +120,7 @@ export default function AddVideoLessonToBook({
       <button
         type="button"
         onClick={openPicker}
-        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+        className="inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
       >
         <BookPlus size={12} />
         {t("Add to book")}
@@ -129,11 +129,11 @@ export default function AddVideoLessonToBook({
   }
 
   const selectClass =
-    "w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12px] text-[var(--foreground)]";
+    "w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12px] text-[var(--foreground)]";
 
   return (
     <div
-      className="space-y-2 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3"
+      className="space-y-2 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3"
       data-testid="add-video-lesson-to-book"
     >
       <div className="flex items-center justify-between gap-2">
@@ -144,23 +144,23 @@ export default function AddVideoLessonToBook({
           type="button"
           onClick={() => setOpen(false)}
           aria-label={t("Close")}
-          className="rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+          className="rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
         >
           <X size={12} />
         </button>
       </div>
-      <p className="text-[11px] leading-snug text-[var(--muted-foreground)]">
+      <p className="text-[12px] leading-snug text-[var(--muted-foreground)]">
         {t("Everyone who can read the book can play it.")}
       </p>
       {books === null ? (
         <Loader2 size={14} className="animate-spin text-[var(--muted-foreground)]" />
       ) : books.length === 0 ? (
-        <p className="text-[11px] text-[var(--muted-foreground)]">
+        <p className="text-[12px] text-[var(--muted-foreground)]">
           {t("You have no book with chapters to add it to.")}
         </p>
       ) : (
         <>
-          <label className="block space-y-1 text-[11px] text-[var(--muted-foreground)]">
+          <label className="block space-y-1 text-[12px] text-[var(--muted-foreground)]">
             <span>{t("Book")}</span>
             <select
               className={selectClass}
@@ -176,7 +176,7 @@ export default function AddVideoLessonToBook({
             </select>
           </label>
           {selectedBook ? (
-            <label className="block space-y-1 text-[11px] text-[var(--muted-foreground)]">
+            <label className="block space-y-1 text-[12px] text-[var(--muted-foreground)]">
               <span>{t("Chapter")}</span>
               {pages === null ? (
                 <Loader2 size={14} className="animate-spin" />
@@ -199,7 +199,7 @@ export default function AddVideoLessonToBook({
             type="button"
             onClick={() => void submit()}
             disabled={!selectedBook || !pageId || busy}
-            className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] px-3 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-3 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
           >
             {busy ? <Loader2 size={12} className="animate-spin" /> : <BookPlus size={12} />}
             {t("Add")}
@@ -207,7 +207,7 @@ export default function AddVideoLessonToBook({
         </>
       )}
       {error ? (
-        <p className="text-[11px] text-rose-600" role="alert">
+        <p className="text-[12px] text-destructive" role="alert">
           {error}
         </p>
       ) : null}

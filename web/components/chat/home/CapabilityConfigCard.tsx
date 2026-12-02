@@ -66,7 +66,7 @@ function CapabilityConfigCardInner({
   const hasErrors = !!validationErrors?.length;
 
   return (
-    <section className="overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--border)_55%,transparent)] bg-[var(--card)] shadow-[0_1px_2px_color-mix(in_srgb,var(--foreground)_5%,transparent),0_4px_14px_color-mix(in_srgb,var(--foreground)_5%,transparent)]">
+    <section className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--border)_55%,transparent)] bg-[var(--card)] shadow-[0_1px_2px_color-mix(in_srgb,var(--foreground)_5%,transparent),0_4px_14px_color-mix(in_srgb,var(--foreground)_5%,transparent)]">
       <header className="flex items-center gap-2 border-b border-[color-mix(in_srgb,var(--border)_35%,transparent)] px-3.5 py-2.5">
         <Icon
           size={13}
@@ -77,12 +77,12 @@ function CapabilityConfigCardInner({
           {t(label)}
         </span>
         {confirmed ? (
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] px-2 py-[2px] text-[10px] font-semibold text-[var(--primary)]">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] px-2 py-[2px] text-[12px] font-semibold text-[var(--primary)]">
             <Check size={10} strokeWidth={2.5} />
             {t("Confirmed")}
           </span>
         ) : (
-          <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] px-1.5 py-[1px] text-[10px] font-semibold text-[var(--muted-foreground)]">
+          <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] px-1.5 py-[1px] text-[12px] font-semibold text-[var(--muted-foreground)]">
             {t("Required")}
           </span>
         )}
@@ -90,14 +90,14 @@ function CapabilityConfigCardInner({
       {/* The form body provided by the parent (a bare ConfigPanel). */}
       <div>{children}</div>
       {hasErrors ? (
-        <ul className="space-y-0.5 border-t border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_8%,transparent)] px-3.5 py-2 text-[11px] text-[var(--destructive)]">
+        <ul className="space-y-0.5 border-t border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_8%,transparent)] px-3.5 py-2 text-[12px] text-[var(--destructive)]">
           {validationErrors!.map((err, i) => (
             <li key={i}>• {err}</li>
           ))}
         </ul>
       ) : null}
       <footer className="flex items-center justify-between gap-2 border-t border-[color-mix(in_srgb,var(--border)_35%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3.5 py-2">
-        <span className="min-w-0 flex-1 truncate text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
+        <span className="min-w-0 flex-1 truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
           {confirmed
             ? t("Edit any field to update settings.")
             : t("Confirm settings to enable sending.")}
@@ -106,13 +106,13 @@ function CapabilityConfigCardInner({
           type="button"
           onClick={onConfirm}
           disabled={confirmed || !canConfirm}
-          className={`shrink-0 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-[background-color,box-shadow,opacity] disabled:cursor-not-allowed ${
+          className={`shrink-0 rounded-xs px-2.5 py-1 text-[12px] font-semibold transition-[background-color,box-shadow,opacity] disabled:cursor-not-allowed ${
             confirmed
               ? "bg-transparent text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]"
               : "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_2px_6px_color-mix(in_srgb,var(--primary)_28%,transparent)] hover:shadow-[0_4px_10px_color-mix(in_srgb,var(--primary)_40%,transparent)] disabled:bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] disabled:text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] disabled:shadow-none"
           }`}
         >
-          {confirmed ? t("Confirmed") : t("Confirm")}
+          {confirmed ? t("Confirmed") : t("Use these settings")}
         </button>
       </footer>
     </section>

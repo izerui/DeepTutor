@@ -98,7 +98,7 @@ export function PracticeSession({
           <button
             type="button"
             onClick={onClose}
-            className="mt-6 rounded-xl bg-primary px-5 py-2.5 text-sm text-primary-foreground"
+            className="mt-6 rounded-lg bg-primary px-5 py-2.5 text-sm text-primary-foreground"
           >
             {backLabel ?? t('Back to practice')}
           </button>
@@ -263,7 +263,7 @@ function PracticeTurn({
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-8">
       {error && (
-        <div role="alert" className="mb-4 rounded-lg bg-destructive/5 p-3 text-sm text-destructive">
+        <div role="alert" className="mb-4 rounded-sm bg-destructive/5 p-3 text-sm text-destructive">
           <p>{error}</p>
           {(conflict || !entry) && (
             <button type="button" onClick={reset} className="mt-2 underline">
@@ -376,7 +376,7 @@ function PracticeTurn({
                 maxLength={20000}
                 rows={5}
                 placeholder={t('Try recalling the answer before revealing it.')}
-                className="mt-2 block w-full resize-y rounded-xl border border-border bg-background p-3 font-normal outline-none focus:border-primary"
+                className="mt-2 block w-full resize-y rounded-lg border border-border bg-background p-3 font-normal outline-none focus:border-primary"
               />
             </label>
           )}

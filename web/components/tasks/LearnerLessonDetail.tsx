@@ -30,12 +30,12 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
   };
 
   return (
-    <article className="space-y-3 rounded-xl border border-[var(--border)] p-4" data-testid="learner-lesson-detail">
+    <article className="space-y-3 rounded-lg border border-[var(--border)] p-4" data-testid="learner-lesson-detail">
       <header className="space-y-1.5">
         <div className="flex flex-wrap items-center gap-1.5">
           <SourceBadge provenance={task.provenance} />
-          <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[11px]">{t(KIND_LABEL[task.kind])}</span>
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${STATE_TONE[task.state]}`}>
+          <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px]">{t(KIND_LABEL[task.kind])}</span>
+          <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>
             {t(STATE_LABEL[task.state])}
           </span>
         </div>
@@ -61,7 +61,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
         </p>
       )}
       {href && !closed && (
-        <Link href={href} className="inline-flex rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)]">
+        <Link href={href} className="inline-flex rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)]">
           {task.target_title ? t("Open “{{title}}”", { title: task.target_title }) : t("Open")}
         </Link>
       )}
@@ -70,12 +70,12 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
           type="button"
           disabled={busy}
           onClick={() => void run(() => markTaskDone(task.key))}
-          className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
+          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
         >
           {t("Mark as done")}
         </button>
       )}
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </article>
   );
 }

@@ -45,7 +45,7 @@ function Section({
   action?: React.ReactNode;
 }) {
   return (
-    <section className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5">
+    <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h3 className="text-[15px] font-semibold text-[var(--foreground)]">
@@ -357,7 +357,7 @@ export default function PartnerConfigure({
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
             />
           </div>
           <div>
@@ -367,7 +367,7 @@ export default function PartnerConfigure({
             <PartnerReplyLanguageSelect
               value={language}
               onChange={setLanguage}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
             />
           </div>
           <div className="sm:col-span-2">
@@ -377,7 +377,7 @@ export default function PartnerConfigure({
             <input
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
             />
           </div>
           <div className="sm:col-span-2 mt-1">
@@ -527,7 +527,7 @@ export default function PartnerConfigure({
           }
         >
           {showAssetPicker && (
-            <div className="mb-4 rounded-xl border border-dashed border-[var(--border)] p-3.5">
+            <div className="mb-4 rounded-lg border border-dashed border-[var(--border)] p-3.5">
               <AssetPicker
                 value={pendingAssets}
                 onChange={setPendingAssets}
@@ -576,7 +576,7 @@ export default function PartnerConfigure({
                       </span>
                     </span>
                     {row.notice && (
-                      <span className="mt-0.5 block break-words text-[11px] text-[var(--warning-foreground)]">
+                      <span className="mt-0.5 block break-words text-[12px] text-[var(--warning-foreground)]">
                         {row.notice}
                       </span>
                     )}
@@ -584,7 +584,7 @@ export default function PartnerConfigure({
                   <button
                     type="button"
                     onClick={() => void removeAsset(row.type, row.id)}
-                    className="shrink-0 rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
+                    className="shrink-0 rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
                     aria-label={t("Remove")}
                   >
                     <Trash2 className="h-3.5 w-3.5" />

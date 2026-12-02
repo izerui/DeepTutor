@@ -170,7 +170,7 @@ export default function CourseResources({
           <h2 className="font-serif text-[16px] font-semibold text-[var(--foreground)]">
             {t("Materials")}
           </h2>
-          <p className="mt-0.5 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Everything this subject studies with. Conversations here start with these already in hand.",
             )}
@@ -179,7 +179,7 @@ export default function CourseResources({
         <button
           type="button"
           onClick={() => setPicking((open) => !open)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
         >
           <Plus size={13} />
           {t("Add")}
@@ -187,7 +187,7 @@ export default function CourseResources({
       </div>
 
       {resources.length === 0 ? (
-        <p className="mt-3 rounded-xl border border-dashed border-[var(--border)] px-3 py-4 text-center text-[11.5px] text-[var(--muted-foreground)]">
+        <p className="mt-3 rounded-lg border border-dashed border-[var(--border)] px-3 py-4 text-center text-[12px] text-[var(--muted-foreground)]">
           {t(
             "Nothing attached yet. Add a textbook or knowledge base and this subject starts knowing what it is about.",
           )}
@@ -199,7 +199,7 @@ export default function CourseResources({
             return (
               <li
                 key={resource.id}
-                className="group flex items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
+                className="group flex items-center gap-2.5 rounded-lg px-2.5 py-2 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
               >
                 <Icon
                   size={14}
@@ -212,7 +212,7 @@ export default function CourseResources({
                     <Link href={`/tasks?course=${encodeURIComponent(resource.ref_id)}`}
                       className="truncate text-[12.5px] text-[var(--foreground)] hover:underline">
                       {resource.label}
-                      <span className="ml-1.5 text-[10.5px] text-[var(--muted-foreground)]">
+                      <span className="ml-1.5 text-[12px] text-[var(--muted-foreground)]">
                         {t("{{done}} / {{total}} done", { done: Number(resource.detail.done ?? 0), total: Number(resource.detail.total ?? 0) })}
                       </span>
                     </Link>
@@ -240,21 +240,21 @@ export default function CourseResources({
                       <span
                         role="note"
                         tabIndex={0}
-                        className="shrink-0 cursor-help text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]"
+                        className="shrink-0 cursor-help text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]"
                       >
                         · {t("Unavailable")}
                       </span>
                     </Tooltip>
                   ) : null}
                 </span>
-                <span className="shrink-0 text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                <span className="shrink-0 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                   {kindNames[resource.kind]}
                 </span>
                 <button
                   type="button"
                   onClick={() => void onDetach(resource.id)}
                   aria-label={t("Remove from subject")}
-                  className="shrink-0 rounded-md p-1 text-[var(--muted-foreground)] opacity-0 transition-opacity hover:text-[var(--destructive)] focus-visible:opacity-100 group-hover:opacity-100"
+                  className="shrink-0 rounded-xs p-1 text-[var(--muted-foreground)] opacity-0 transition-opacity hover:text-[var(--destructive)] focus-visible:opacity-100 group-hover:opacity-100"
                 >
                   <X size={13} />
                 </button>
@@ -265,15 +265,15 @@ export default function CourseResources({
       )}
 
       {picking ? (
-        <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+        <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
           {loadingCandidates ? (
-            <p className="text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="text-[12px] text-[var(--muted-foreground)]">
               {t("Loading")}
             </p>
           ) : (
             <div className="space-y-3">
               {candidateCount === 0 ? (
-                <p className="text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+                <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                   {t(
                     "Nothing made yet to attach. Start one below and it joins this subject as soon as it exists.",
                   )}
@@ -284,7 +284,7 @@ export default function CourseResources({
                 if (rows.length === 0) return null;
                 return (
                   <div key={kind}>
-                    <p className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                    <p className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                       {kindNames[kind] ?? kind}
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -299,7 +299,7 @@ export default function CourseResources({
                             onClick={() =>
                               void attach(kind, row.ref_id, row.label)
                             }
-                            className="max-w-[220px] truncate rounded-lg border border-[var(--border)] px-2 py-1 text-[11.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:opacity-40"
+                            className="max-w-[220px] truncate rounded-sm border border-[var(--border)] px-2 py-1 text-[12px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:opacity-40"
                           >
                             {already ? `✓ ${row.label}` : row.label}
                           </button>
@@ -311,7 +311,7 @@ export default function CourseResources({
               })}
 
               <div className="border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] pt-3">
-                <p className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                <p className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                   {t("Start something new")}
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -321,7 +321,7 @@ export default function CourseResources({
                       <Link
                         key={route.kind}
                         href={route.href(courseId)}
-                        className="inline-flex max-w-[220px] items-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] px-2 py-1 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--ring)] hover:text-[var(--foreground)]"
+                        className="inline-flex max-w-[220px] items-center gap-1.5 rounded-sm border border-dashed border-[var(--border)] px-2 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--ring)] hover:text-[var(--foreground)]"
                       >
                         <Icon
                           size={12}

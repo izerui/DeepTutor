@@ -44,7 +44,7 @@ export default function NoteResult({ payload }: { payload: Record<string, unknow
               // Generated assets use authenticated/scoped API URLs, not Next's image proxy.
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                className="h-auto max-w-full rounded-md"
+                className="h-auto max-w-full rounded-xs"
                 src={apiUrl(url)}
                 alt={String(item.title || item.filename || '')}
               />

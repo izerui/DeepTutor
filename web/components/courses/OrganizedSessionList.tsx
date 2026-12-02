@@ -291,7 +291,7 @@ export default function OrganizedSessionList({
 
   if (entries.length === 0) {
     return (
-      <div className="px-3 py-2 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
+      <div className="px-3 py-2 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
         {emptyLabel ?? t("No conversations yet")}
       </div>
     );
@@ -322,7 +322,7 @@ export default function OrganizedSessionList({
               void onSelect(session.session_id);
             }
           }}
-          className={`group/session flex min-w-0 items-center gap-1.5 rounded-lg py-1.5 pr-1 transition-colors ${
+          className={`group/session flex min-w-0 items-center gap-1.5 rounded-sm py-1.5 pr-1 transition-colors ${
             child ? "ml-4 border-l border-[color-mix(in_srgb,var(--border)_60%,transparent)] pl-2" : "pl-1.5"
           } ${
             active
@@ -338,7 +338,7 @@ export default function OrganizedSessionList({
                 event.stopPropagation();
                 toggleChildren(session.session_id);
               }}
-              className="rounded p-0.5 hover:bg-[var(--muted)]"
+              className="rounded-xs p-0.5 hover:bg-[var(--muted)]"
               aria-label={
                 expanded ? t("Hide tutor threads") : t("Show tutor threads")
               }
@@ -361,7 +361,7 @@ export default function OrganizedSessionList({
             className={child ? "opacity-65" : "opacity-80"}
           />
           {child ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] px-1.5 py-0.5 text-[9px] font-medium text-[var(--muted-foreground)]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
               {session.preferences?.session_kind === "quiz_followup" ? (
                 <>
                   <MessageSquarePlus size={9} strokeWidth={1.8} />
@@ -376,7 +376,7 @@ export default function OrganizedSessionList({
             </span>
           ) : null}
           {child && session.preferences?.tutor_source_deleted ? (
-            <span className="shrink-0 text-[9px] text-[var(--muted-foreground)]">
+            <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
               {t("Original message deleted")}
             </span>
           ) : null}
@@ -393,7 +393,7 @@ export default function OrganizedSessionList({
                 if (event.key === "Enter") void commitEdit();
                 if (event.key === "Escape") setEditingId(null);
               }}
-              className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 text-[12px] outline-none focus:border-[var(--ring)]"
+              className="min-w-0 flex-1 rounded-xs border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 text-[12px] outline-none focus:border-[var(--ring)]"
             />
           ) : (
             <Tooltip
@@ -412,7 +412,7 @@ export default function OrganizedSessionList({
           )}
           {pinned ? <Pin size={10} className="shrink-0 opacity-55" /> : null}
           {children.length > 0 && !expanded ? (
-            <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 text-[9px] tabular-nums">
+            <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 text-[12px] tabular-nums">
               {children.length}
             </span>
           ) : null}
@@ -435,7 +435,7 @@ export default function OrganizedSessionList({
               );
               setOpenMenuId(session.session_id);
             }}
-            className={`rounded p-1 hover:bg-[var(--muted)] ${
+            className={`rounded-xs p-1 hover:bg-[var(--muted)] ${
               menuOpen
                 ? "opacity-100"
                 : "opacity-0 group-hover/session:opacity-100 focus:opacity-100"
@@ -462,7 +462,7 @@ export default function OrganizedSessionList({
                     : undefined,
                   transformOrigin: menuPosition.openUpward ? "bottom" : "top",
                 }}
-                className="fixed z-[100] w-60 overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--popover)] p-2 text-[12px] shadow-xl"
+                className="fixed z-[100] w-60 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--popover)] p-2 text-[12px] shadow-xl"
               >
                 <MenuButton
                   icon={editing ? Check : Pencil}
@@ -512,7 +512,7 @@ export default function OrganizedSessionList({
                 {courses.length > 0 ? (
                   <>
                     <div className="my-1 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)]" />
-                    <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
+                    <div className="px-2 py-1 text-[12px] font-medium uppercase tracking-wide text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
                       {t("Move to subject")}
                     </div>
                     <MenuButton
@@ -550,7 +550,7 @@ export default function OrganizedSessionList({
                 {(sessionWorkspaceId(session) || workspaces.some((workspace) => workspace.kind === "workspace" && !workspace.archived)) ? (
                   <>
                     <div className="my-1 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)]" />
-                    <div className="px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
+                    <div className="px-2 py-1 text-[12px] font-medium uppercase tracking-wide text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
                       {t("Move to workspace")}
                     </div>
                     <MenuButton
@@ -638,7 +638,7 @@ export default function OrganizedSessionList({
         data-session-id={session.session_id}
         {...handlers}
         style={style}
-        className={`rounded-lg ${
+        className={`rounded-sm ${
           dragging
             ? "bg-background/85 shadow-lg ring-1 ring-border/70"
             : ""
@@ -681,7 +681,7 @@ export default function OrganizedSessionList({
         style={sortable ? style : undefined}
         className={`${recent ? "pt-5" : "pt-1.5"} first:pt-0 ${
           dragging
-            ? "rounded-lg bg-background/85 shadow-lg ring-1 ring-border/70"
+            ? "rounded-sm bg-background/85 shadow-lg ring-1 ring-border/70"
             : ""
         }`}
       >
@@ -702,7 +702,7 @@ export default function OrganizedSessionList({
           // had it a hair smaller than a caption and uppercase, which shouted
           // in a list of 12.5px rows and did nothing whatsoever to the CJK
           // titles most of these groups actually carry.
-          className="group/heading flex w-full min-w-0 items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-background/40 hover:text-[var(--foreground)]"
+          className="group/heading flex w-full min-w-0 items-center gap-1.5 rounded-sm px-1.5 py-1 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-background/40 hover:text-[var(--foreground)]"
         >
           {!recent && <GroupMark entry={entry} />}
           <span className="min-w-0 truncate">{recent ? t("Recent") : entry.label}</span>
@@ -720,14 +720,14 @@ export default function OrganizedSessionList({
           {/* Only while folded. An open group has its conversations on screen;
               counting them for the reader is a number that says nothing. */}
           {collapsed ? (
-            <span className="shrink-0 text-[10.5px] tabular-nums opacity-50">
+            <span className="shrink-0 text-[12px] tabular-nums opacity-50">
               {entry.rows.length}
             </span>
           ) : null}
         </button>
         {entry.workspaceId && onNewWorkspaceChat && workspaces.some(workspace =>
           workspace.workspace_id === entry.workspaceId && !workspace.archived && workspace.status === "ready") && (
-          <button type="button" className="shrink-0 rounded p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] sm:opacity-0 group-hover/workspace-heading:opacity-100 focus-visible:opacity-100"
+          <button type="button" className="shrink-0 rounded-xs p-1 text-[var(--muted-foreground)] hover:text-[var(--foreground)] sm:opacity-0 group-hover/workspace-heading:opacity-100 focus-visible:opacity-100"
             aria-label={t("New chat in {{name}}", { name: entry.label })}
             onClick={() => onNewWorkspaceChat(entry.workspaceId!)}><Plus size={13} /></button>
         )}
@@ -817,7 +817,7 @@ function MenuButton({
       role="menuitem"
       disabled={disabled}
       onClick={onClick}
-      className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${
+      className={`flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${
         danger ? "text-[var(--destructive)]" : "text-[var(--foreground)]"
       }`}
     >

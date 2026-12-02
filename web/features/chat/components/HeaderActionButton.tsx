@@ -44,7 +44,7 @@ const HeaderActionButton = forwardRef<
         aria-pressed={opensMenu ? undefined : active}
         aria-haspopup={opensMenu ? "menu" : undefined}
         aria-expanded={opensMenu ? menuOpen : undefined}
-        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-[background-color,color,transform] duration-150 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 ${
+        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm transition-[background-color,color,transform] duration-150 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 ${
           menuOpen ? FILLED_OPEN : active ? FILLED_ACTIVE : IDLE
         }`}
       >

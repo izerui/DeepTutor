@@ -166,7 +166,7 @@ export default function ChannelOnboardingPanel({
             aria-live="polite"
             className={`inline-flex items-center gap-1.5 text-[12px] ${
               session?.status === "applied"
-                ? "text-emerald-600"
+                ? "text-success"
                 : "text-[var(--muted-foreground)]"
             }`}
           >
@@ -184,7 +184,7 @@ export default function ChannelOnboardingPanel({
       </div>
 
       {channel === "wecom" && (
-        <p className="flex items-start gap-2 rounded-md bg-amber-500/10 px-2.5 py-2 text-[11px] leading-5 text-amber-700">
+        <p className="flex items-start gap-2 rounded-xs bg-warning-surface px-2.5 py-2 text-[12px] leading-5 text-warning-foreground">
           <TriangleAlert className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           {t(
             "WeCom will allow every user who can reach this bot. Restrict allowed senders after setup if needed.",
@@ -198,7 +198,7 @@ export default function ChannelOnboardingPanel({
           <img
             src={session.qr_data_url}
             alt={t("Authorization QR code")}
-            className="h-[168px] w-[168px] shrink-0 rounded-md border border-[var(--border)] bg-white p-2"
+            className="h-[168px] w-[168px] shrink-0 rounded-xs border border-[var(--border)] bg-white p-2"
           />
           <a
             href={session.fallback_url}
@@ -223,7 +223,7 @@ export default function ChannelOnboardingPanel({
       ) : null}
 
       {error && (
-        <p className="text-[12px] text-red-600">{error}</p>
+        <p className="text-[12px] text-destructive">{error}</p>
       )}
 
       <div className="flex flex-wrap items-center gap-2">
@@ -234,7 +234,7 @@ export default function ChannelOnboardingPanel({
                 type="button"
                 onClick={() => void applySession(session.session_id)}
                 disabled={busy}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
               >
                 {busy ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -248,7 +248,7 @@ export default function ChannelOnboardingPanel({
               type="button"
               onClick={() => void cancel()}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] disabled:opacity-40"
             >
               <X className="h-3.5 w-3.5" />
               {t("Cancel")}
@@ -259,7 +259,7 @@ export default function ChannelOnboardingPanel({
             type="button"
             onClick={() => void start()}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {busy ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

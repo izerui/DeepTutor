@@ -87,7 +87,7 @@ export default function NotebookRecordActions({
           aria-expanded={open}
           aria-label={t("Record actions")}
           onClick={() => (open ? close() : setOpen(true))}
-          className={`inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:bg-[var(--muted)] focus-visible:text-[var(--foreground)] focus-visible:outline-none disabled:opacity-30 ${
+          className={`inline-flex h-7 w-7 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:bg-[var(--muted)] focus-visible:text-[var(--foreground)] focus-visible:outline-none disabled:opacity-30 ${
             open
               ? "bg-[var(--muted)] text-[var(--foreground)] opacity-100"
               : "opacity-0 group-hover/row:opacity-100 group-focus-within/row:opacity-100"
@@ -100,7 +100,7 @@ export default function NotebookRecordActions({
       {open && (
         <div
           role="menu"
-          className="animate-pop-in absolute right-0 top-full z-50 mt-1 w-[min(240px,calc(100vw-32px))] origin-top-right overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md"
+          className="animate-pop-in absolute right-0 top-full z-50 mt-1 w-[min(240px,calc(100vw-32px))] origin-top-right overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md"
         >
           {panel === "root" ? (
             <div className="p-1">
@@ -144,7 +144,7 @@ export default function NotebookRecordActions({
               <button
                 type="button"
                 onClick={() => setPanel("root")}
-                className="mb-0.5 flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
+                className="mb-0.5 flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
               >
                 <ArrowLeft size={12} />
                 {panel === "move" ? t("Move to") : t("Copy to")}
@@ -162,17 +162,17 @@ export default function NotebookRecordActions({
                         panel === "move" ? "move" : "copy",
                       );
                     }}
-                    className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"
+                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"
                   >
                     <span
                       aria-hidden
                       className="h-2 w-2 shrink-0 rounded-full"
-                      style={{ backgroundColor: notebook.color || "#6366F1" }}
+                      style={{ backgroundColor: notebook.color || "#6366F1" /* design:user-palette */ }}
                     />
                     <span className="min-w-0 flex-1 truncate">
                       {notebook.name}
                     </span>
-                    <span className="shrink-0 text-[10.5px] tabular-nums text-[var(--muted-foreground)]">
+                    <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                       {notebook.record_count ?? 0}
                     </span>
                   </button>
@@ -204,7 +204,7 @@ function MenuItem({
       type="button"
       role="menuitem"
       onClick={onClick}
-      className={`flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left text-[12.5px] transition-colors ${
+      className={`flex w-full items-center gap-2.5 rounded-sm px-2 py-1.5 text-left text-[12.5px] transition-colors ${
         tone === "danger"
           ? "text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
           : "text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"

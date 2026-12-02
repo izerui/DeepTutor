@@ -36,35 +36,35 @@ export function primaryReadingActionRank(key: string): number {
 }
 
 const baseButton =
-  "inline-flex min-w-[88px] flex-1 items-center justify-center gap-1.5 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-600 focus-visible:ring-offset-2 disabled:opacity-50";
+  "inline-flex min-w-[88px] flex-1 items-center justify-center gap-1.5 border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 disabled:opacity-50";
 
 const adultButton =
-  "h-8 rounded-lg border-[var(--border)] bg-[var(--card)] px-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]";
+  "h-8 rounded-sm border-[var(--border)] bg-[var(--card)] px-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]";
 
 const learnerButtons: Record<Exclude<ReadingAgeMode, "default">, string> = {
   early:
-    "min-h-14 min-w-[112px] w-max flex-none flex-col gap-0.5 rounded-[20px] border-2 px-3 py-1 text-xs font-bold leading-tight max-sm:min-w-0 max-sm:w-0 max-sm:flex-1 max-sm:px-1 motion-safe:animate-[dt-reading-button-enter_220ms_ease-out_both] motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5",
+    "min-h-14 min-w-[112px] w-max flex-none flex-col gap-0.5 rounded-3xl border-2 px-3 py-1 text-xs font-bold leading-tight max-sm:min-w-0 max-sm:w-0 max-sm:flex-1 max-sm:px-1 motion-safe:animate-[dt-reading-button-enter_220ms_ease-out_both] motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:translate-y-0.5",
   young:
     "min-h-12 min-w-[100px] w-max flex-none rounded-2xl border-2 px-3 text-sm font-semibold max-sm:min-w-0 max-sm:w-0 max-sm:flex-1 max-sm:flex-col max-sm:gap-0.5 max-sm:px-1 motion-safe:transition-transform motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[.98]",
   older:
-    "min-h-11 w-max flex-none rounded-xl border px-3 text-sm font-medium max-sm:min-w-0 max-sm:w-0 max-sm:flex-1 max-sm:flex-col max-sm:gap-0.5 max-sm:px-1 motion-safe:transition-transform motion-safe:active:scale-[.99]",
+    "min-h-11 w-max flex-none rounded-lg border px-3 text-sm font-medium max-sm:min-w-0 max-sm:w-0 max-sm:flex-1 max-sm:flex-col max-sm:gap-0.5 max-sm:px-1 motion-safe:transition-transform motion-safe:active:scale-[.99]",
 };
 
 const tones: Record<Exclude<ReadingAgeMode, "default">, Record<string, string>> = {
   early: {
-    "read_aloud:read": "border-emerald-300 bg-emerald-100 text-emerald-950 hover:bg-emerald-200",
-    "vocabulary:explain": "border-amber-300 bg-amber-100 text-amber-950 hover:bg-amber-200",
-    "quiz:start": "border-sky-300 bg-sky-100 text-sky-950 hover:bg-sky-200",
+    "read_aloud:read": "border-highlight-green bg-highlight-green/30 text-foreground hover:bg-highlight-green/50",
+    "vocabulary:explain": "border-highlight-yellow bg-highlight-yellow/30 text-foreground hover:bg-highlight-yellow/50",
+    "quiz:start": "border-highlight-violet bg-highlight-violet/30 text-foreground hover:bg-highlight-violet/50",
   },
   young: {
-    "read_aloud:read": "border-emerald-200 bg-emerald-50 text-emerald-950 hover:bg-emerald-100",
-    "vocabulary:explain": "border-amber-200 bg-amber-50 text-amber-950 hover:bg-amber-100",
-    "quiz:start": "border-sky-200 bg-sky-50 text-sky-950 hover:bg-sky-100",
+    "read_aloud:read": "border-highlight-green bg-highlight-green/30 text-foreground hover:bg-highlight-green/50",
+    "vocabulary:explain": "border-highlight-yellow bg-highlight-yellow/30 text-foreground hover:bg-highlight-yellow/50",
+    "quiz:start": "border-highlight-violet bg-highlight-violet/30 text-foreground hover:bg-highlight-violet/50",
   },
   older: {
-    "read_aloud:read": "border-emerald-200 bg-emerald-50 text-emerald-950 hover:bg-emerald-100",
-    "vocabulary:explain": "border-amber-200 bg-amber-50 text-amber-950 hover:bg-amber-100",
-    "quiz:start": "border-sky-200 bg-sky-50 text-sky-950 hover:bg-sky-100",
+    "read_aloud:read": "border-highlight-green bg-highlight-green/30 text-foreground hover:bg-highlight-green/50",
+    "vocabulary:explain": "border-highlight-yellow bg-highlight-yellow/30 text-foreground hover:bg-highlight-yellow/50",
+    "quiz:start": "border-highlight-violet bg-highlight-violet/30 text-foreground hover:bg-highlight-violet/50",
   },
 };
 

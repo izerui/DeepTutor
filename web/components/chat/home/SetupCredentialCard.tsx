@@ -37,7 +37,7 @@ export const SetupCredentialCard = memo(function SetupCredentialCard({
           <div className="text-[13px] font-medium leading-snug text-[var(--foreground)]">
             {t("This step needs credentials")}
           </div>
-          <div className="mt-0.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+          <div className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {data.reason ||
               t(
                 "Enter the key on the settings page — never in chat, so it stays out of the conversation.",
@@ -46,7 +46,7 @@ export const SetupCredentialCard = memo(function SetupCredentialCard({
           <button
             type="button"
             onClick={() => router.push(data.settingsPath)}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)]"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)]"
           >
             {t("Open settings")}
             <span aria-hidden>→</span>

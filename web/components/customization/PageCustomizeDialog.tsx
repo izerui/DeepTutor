@@ -18,9 +18,9 @@ import type { CapabilityDef } from '@/features/capabilities/presentation'
 import { LEARNING_LINKS, LEARNING_SURFACES } from '@/components/learning/surfaces'
 
 const inputClass =
-  'w-full rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none transition-shadow focus:border-ring focus:ring-2 focus:ring-ring/15'
+  'w-full rounded-sm border border-border bg-background px-3 py-2 text-sm outline-none transition-shadow focus:border-ring focus:ring-2 focus:ring-ring/15'
 const actionClass =
-  'inline-flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
+  'inline-flex items-center justify-center gap-2 rounded-sm px-3 py-2 text-xs font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring disabled:opacity-50'
 
 export function ChoiceRow({
   label,
@@ -39,7 +39,7 @@ export function ChoiceRow({
       role="switch"
       aria-checked={checked}
       onClick={onChange}
-      className="flex w-full cursor-pointer items-center gap-4 rounded-xl border border-border p-3.5 text-left transition-colors hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+      className="flex w-full cursor-pointer items-center gap-4 rounded-lg border border-border p-3.5 text-left transition-colors hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
     >
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium">{label}</span>
@@ -151,7 +151,7 @@ export default function PageCustomizeDialog({
       {(error || loadError) && (
         <div
           role="alert"
-          className="mb-4 rounded-lg bg-destructive/10 p-3 text-sm text-destructive"
+          className="mb-4 rounded-sm bg-destructive/10 p-3 text-sm text-destructive"
         >
           {t('customize.saveError')}
           {loadError && (
@@ -170,7 +170,7 @@ export default function PageCustomizeDialog({
           {page === 'chat' ? (
             <>
               <div
-                className="mb-5 flex gap-1 rounded-xl bg-muted/60 p-1"
+                className="mb-5 flex gap-1 rounded-lg bg-muted/60 p-1"
                 role="group"
                 aria-label={t('customize.sections')}
               >
@@ -180,7 +180,7 @@ export default function PageCustomizeDialog({
                     type="button"
                     aria-pressed={tab === item}
                     onClick={() => setTab(item)}
-                    className={`flex-1 rounded-lg px-3 py-2 text-sm transition-colors ${tab === item ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+                    className={`flex-1 rounded-sm px-3 py-2 text-sm transition-colors ${tab === item ? 'bg-background text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
                   >
                     {t(`customize.${item}`)}
                   </button>
@@ -266,7 +266,7 @@ export default function PageCustomizeDialog({
                     {prompts.map((row, index) => (
                       <div
                         key={`${group}-${index}`}
-                        className="rounded-xl border border-border bg-muted/15 p-3"
+                        className="rounded-lg border border-border bg-muted/15 p-3"
                       >
                         <div className="mb-2 flex items-start gap-2">
                           <label className="min-w-0 flex-1">
@@ -291,7 +291,7 @@ export default function PageCustomizeDialog({
                             type="button"
                             aria-label={`${t('customize.removePrompt')} ${index + 1}`}
                             onClick={() => updatePrompts(prompts.filter((_, i) => i !== index))}
-                            className="mt-6 rounded-lg p-2 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
+                            className="mt-6 rounded-sm p-2 text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
                           >
                             <Trash2 size={16} />
                           </button>
@@ -318,7 +318,7 @@ export default function PageCustomizeDialog({
                       </div>
                     ))}
                     {!prompts.length && (
-                      <p className="rounded-xl border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+                      <p className="rounded-lg border border-dashed border-border p-6 text-center text-sm text-muted-foreground">
                         {t('customize.emptyPrompts')}
                       </p>
                     )}

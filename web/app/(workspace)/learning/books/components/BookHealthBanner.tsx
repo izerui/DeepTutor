@@ -199,7 +199,7 @@ export default function BookHealthBanner({
   };
 
   return (
-    <div className="mx-6 mt-4 rounded-xl border border-amber-300/60 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-sm">
+    <div className="mx-6 mt-4 rounded-lg border border-warning-line/60 bg-warning-surface px-4 py-3 text-sm text-warning-foreground shadow-sm">
       <div className="flex items-start gap-3">
         <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
         <div className="flex-1 space-y-1.5">
@@ -259,7 +259,7 @@ export default function BookHealthBanner({
                 {kbDrift?.new_kbs?.length ? (
                   <>
                     {t("Newly added")}:{" "}
-                    <code className="rounded bg-white/40 px-1 text-[11px]">
+                    <code className="rounded-xs bg-white/40 px-1 text-[12px]">
                       {kbDrift.new_kbs.map(kbLabel).join(", ")}
                     </code>
                     .{" "}
@@ -268,7 +268,7 @@ export default function BookHealthBanner({
                 {kbDrift?.changed_kbs?.length ? (
                   <>
                     {t("Updated")}:{" "}
-                    <code className="rounded bg-white/40 px-1 text-[11px]">
+                    <code className="rounded-xs bg-white/40 px-1 text-[12px]">
                       {kbDrift.changed_kbs.map(kbLabel).join(", ")}
                     </code>
                     .{" "}
@@ -277,7 +277,7 @@ export default function BookHealthBanner({
                 {kbDrift?.removed_kbs?.length ? (
                   <>
                     {t("Removed")}:{" "}
-                    <code className="rounded bg-white/40 px-1 text-[11px]">
+                    <code className="rounded-xs bg-white/40 px-1 text-[12px]">
                       {kbDrift.removed_kbs.map(kbLabel).join(", ")}
                     </code>
                     .{" "}
@@ -302,7 +302,7 @@ export default function BookHealthBanner({
                   {onRecompile && kbDrift.stale_page_ids[0] && (
                     <button
                       onClick={() => onRecompile(kbDrift.stale_page_ids![0])}
-                      className="ml-1 inline-flex items-center gap-1 rounded border border-current px-1.5 py-0.5 text-xs hover:bg-white/40"
+                      className="ml-1 inline-flex items-center gap-1 rounded-xs border border-current px-1.5 py-0.5 text-xs hover:bg-white/40"
                     >
                       <RefreshCcw className="h-3 w-3" />{" "}
                       {t("Recompile first stale page")}
@@ -315,7 +315,7 @@ export default function BookHealthBanner({
           {hasUnavailable && (
             <div>
               {t("No longer available")}:{" "}
-              <code className="rounded bg-white/40 px-1 text-[11px]">
+              <code className="rounded-xs bg-white/40 px-1 text-[12px]">
                 {unavailableKbs.map(kbLabel).join(", ")}
               </code>
               .
@@ -362,7 +362,7 @@ export default function BookHealthBanner({
               <button
                 onClick={() => acknowledge()}
                 disabled={busy}
-                className="whitespace-nowrap rounded-md border border-current px-2 py-1 text-xs font-medium hover:bg-white/40 disabled:opacity-60"
+                className="whitespace-nowrap rounded-xs border border-current px-2 py-1 text-xs font-medium hover:bg-white/40 disabled:opacity-60"
               >
                 {busy ? "…" : t("Mark as seen")}
               </button>
@@ -375,7 +375,7 @@ export default function BookHealthBanner({
               <button
                 onClick={() => acknowledge(true)}
                 disabled={busy}
-                className="whitespace-nowrap rounded-md border border-current px-2 py-1 text-xs font-medium hover:bg-white/40 disabled:opacity-60"
+                className="whitespace-nowrap rounded-xs border border-current px-2 py-1 text-xs font-medium hover:bg-white/40 disabled:opacity-60"
               >
                 {t("Mark as seen anyway")}
               </button>
@@ -383,13 +383,13 @@ export default function BookHealthBanner({
           )}
           <button
             onClick={() => setDismissed(true)}
-            className="rounded p-1 text-amber-700 hover:bg-white/40"
+            className="rounded-xs p-1 text-warning-foreground hover:bg-white/40"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
         {acknowledgeError && (
-          <div className="text-xs font-medium text-red-700">
+          <div className="text-xs font-medium text-destructive-text">
             {acknowledgeError}
           </div>
         )}

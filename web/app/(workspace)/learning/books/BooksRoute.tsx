@@ -1340,7 +1340,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
               />
               )}
               {detail?.book.source === 'shared' && (
-                <div className="mx-6 mt-3 rounded-xl border border-[color-mix(in_srgb,var(--info)_30%,transparent)] bg-[var(--info-surface)] px-3.5 py-2 text-[13px] text-[var(--info-foreground)]">
+                <div className="mx-6 mt-3 rounded-lg border border-[var(--inset-border)] bg-[var(--inset)] px-3.5 py-2 text-[13px] text-[var(--foreground)]">
                   {canEditBook
                     ? t(
                         'Shared book: content edits affect everyone who can access it. Reading progress and captures remain private to you.'

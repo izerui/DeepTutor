@@ -189,7 +189,7 @@ const SPACE_CATEGORIES: Record<string, SpaceCategoryDef> = {
 export const ACTIVITY_LABEL =
   "px-1.5 pb-1.5 text-[12px] font-medium text-[var(--muted-foreground)]";
 export const ACTIVITY_TILE =
-  "rounded-xl bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]";
+  "rounded-lg bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]";
 export const ACTIVITY_ROW_HOVER =
   "hover:bg-[color-mix(in_srgb,var(--muted)_95%,transparent)]";
 
@@ -332,10 +332,10 @@ export function ActivityBody({
               {tools.map((tool) => (
                 <li
                   key={tool.name}
-                  className="flex min-h-8 items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-[12px] text-[var(--foreground)]"
+                  className="flex min-h-8 items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-[12px] text-[var(--foreground)]"
                 >
                   <span className="truncate font-medium">{tool.name}</span>
-                  <span className="shrink-0 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+                  <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                     ×{tool.count}
                   </span>
                 </li>
@@ -354,7 +354,7 @@ export function ActivityBody({
               {knowledgeBases.map((kb) => (
                 <li
                   key={kb}
-                  className="min-h-8 truncate rounded-lg px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)]"
+                  className="min-h-8 truncate rounded-sm px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)]"
                 >
                   {kb}
                 </li>
@@ -442,7 +442,7 @@ function SectionCard({
           {title}
         </h3>
         {count !== undefined && count > 0 ? (
-          <span className="shrink-0 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+          <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
             {count}
           </span>
         ) : null}
@@ -467,17 +467,17 @@ function SpaceSubsection({
     <div>
       <Link
         href={category.href}
-        className={`group flex min-h-8 items-center gap-2 rounded-lg px-2.5 py-1 transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
+        className={`group flex min-h-8 items-center gap-2 rounded-sm px-2.5 py-1 transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
       >
         <Icon
           size={12}
           strokeWidth={1.8}
           className="shrink-0 text-[var(--muted-foreground)]"
         />
-        <span className="flex-1 truncate text-[11.5px] font-medium text-[var(--foreground)] transition-colors group-hover:text-[var(--primary)]">
+        <span className="flex-1 truncate text-[12px] font-medium text-[var(--foreground)] transition-colors group-hover:text-[var(--primary)]">
           {t(category.label)}
         </span>
-        <span className="text-[11px] tabular-nums text-[var(--muted-foreground)]">
+        <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">
           {count}
         </span>
         <ExternalLink
@@ -500,12 +500,12 @@ function SpaceItemRow({
   subtitle?: string;
 }) {
   return (
-    <li className="flex min-h-7 items-center gap-2 rounded-md px-2 py-1 text-[11.5px]">
+    <li className="flex min-h-7 items-center gap-2 rounded-xs px-2 py-1 text-[12px]">
       <span className="block min-w-0 flex-1 truncate font-medium text-[var(--foreground)]">
         {title}
       </span>
       {subtitle ? (
-        <span className="shrink-0 text-[10px] text-[var(--muted-foreground)]">
+        <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
           {subtitle}
         </span>
       ) : null}
@@ -541,9 +541,9 @@ function AttachmentRow({
         <button
           type="button"
           onClick={onOpen}
-          className={`group flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
+          className={`group flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
         >
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--card)]">
+        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm bg-[var(--card)]">
           <Icon
             size={13}
             strokeWidth={1.6}
@@ -554,7 +554,7 @@ function AttachmentRow({
           <span className="block truncate text-[12px] font-medium text-[var(--foreground)]">
             {filename}
           </span>
-          <span className="block truncate text-[10.5px] text-[var(--muted-foreground)]">
+          <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
             {detail}
           </span>
         </span>

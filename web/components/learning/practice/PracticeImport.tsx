@@ -74,7 +74,7 @@ export function PracticeImport({
           onClick={onClose}
           disabled={busy}
           aria-label={t("Close import")}
-          className="rounded-lg p-2 hover:bg-muted disabled:opacity-50"
+          className="rounded-sm p-2 hover:bg-muted disabled:opacity-50"
         >
           <X size={17} />
         </button>
@@ -95,7 +95,7 @@ export function PracticeImport({
               setPreview(null);
               setFilename("");
             }}
-            className="rounded-lg border border-border bg-background p-2"
+            className="rounded-sm border border-border bg-background p-2"
           >
             <option value="bank">{t("Question Bank")}</option>
             <option value="mistakes">{t("Mistakes")}</option>
@@ -108,14 +108,14 @@ export function PracticeImport({
             onClick={() => {
               void downloadPracticeTemplate(format).catch(err => setError(String(err)));
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-xs hover:bg-muted"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-border px-3 py-2 text-xs hover:bg-muted"
           >
             <Download size={14} />
             {t("Download {{format}} template", { format: format.toUpperCase() })}
           </button>
         ))}
       </div>
-      <label className="mt-4 block rounded-xl border border-dashed border-border bg-muted/20 p-5 text-sm">
+      <label className="mt-4 block rounded-lg border border-dashed border-border bg-muted/20 p-5 text-sm">
         <span className="mb-2 block font-medium">{t("Choose a question file")}</span>
         <input
           key={target}
@@ -126,7 +126,7 @@ export function PracticeImport({
             void select(event.target.files?.[0]);
             event.target.value = "";
           }}
-          className="block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-primary/10 file:px-3 file:py-2 file:text-primary"
+          className="block w-full text-sm file:mr-3 file:rounded-sm file:border-0 file:bg-primary/10 file:px-3 file:py-2 file:text-primary"
         />
         <span className="mt-2 block text-xs text-muted-foreground">
           {t(
@@ -157,7 +157,7 @@ export function PracticeImport({
           {preview.errors.length > 0 && (
             <div
               role="alert"
-              className="max-h-40 overflow-auto rounded-lg bg-destructive/5 p-3 text-sm text-destructive"
+              className="max-h-40 overflow-auto rounded-sm bg-destructive/5 p-3 text-sm text-destructive"
             >
               <p className="mb-2 font-medium">
                 {t("Nothing has been imported. Fix these rows and select the file again.")}
@@ -169,7 +169,7 @@ export function PracticeImport({
               ))}
             </div>
           )}
-          <ol className="divide-y divide-border rounded-lg border border-border px-3">
+          <ol className="divide-y divide-border rounded-sm border border-border px-3">
             {preview.samples.map((question, index) => (
               <li key={index} className="py-3 text-sm">
                 <p className="line-clamp-2">{question.question}</p>
@@ -189,7 +189,7 @@ export function PracticeImport({
             type="button"
             disabled={busy || !preview.token}
             onClick={() => void commit()}
-            className="rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-40"
+            className="rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-40"
           >
             {t("Confirm import")}
           </button>

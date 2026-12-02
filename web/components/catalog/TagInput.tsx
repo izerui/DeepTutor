@@ -46,7 +46,7 @@ export function TagInput({
           </span>
         ))}
         <input
-          className="h-8 min-w-[10rem] flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px] outline-none focus:border-[var(--ring)]"
+          className="h-8 min-w-[10rem] flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px] outline-none focus:border-[var(--ring)]"
           value={draft}
           maxLength={MAX_TAG_LENGTH}
           disabled={disabled || full}
@@ -64,7 +64,7 @@ export function TagInput({
           }}
         />
       </div>
-      <p className="text-[11px] text-[var(--muted-foreground)]">{t("Up to 8 tags, each at most 20 characters.")}</p>
+      <p className="text-[12px] text-[var(--muted-foreground)]">{t("Up to 8 tags, each at most 20 characters.")}</p>
     </div>
   );
 }

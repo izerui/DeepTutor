@@ -15,6 +15,6 @@ export function AdminGate({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!loading && !allowed) router.replace("/start");
   }, [allowed, loading, router]);
-  if (loading || !allowed) return <div aria-busy="true" className="m-8 h-40 flex-1 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (loading || !allowed) return <div aria-busy="true" className="m-8 h-40 flex-1 animate-pulse rounded-lg bg-[var(--muted)]" />;
   return <>{children}</>;
 }

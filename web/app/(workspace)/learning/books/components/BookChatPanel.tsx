@@ -560,7 +560,7 @@ export default function BookChatPanel({
 
   return (
     <aside
-      className="relative my-4 mr-4 ml-1 flex h-[calc(100%-2rem)] max-w-[calc(100%-2rem)] shrink-0 flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)]"
+      className="relative my-4 mr-4 ml-1 flex h-[calc(100%-2rem)] max-w-[calc(100%-2rem)] shrink-0 flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)]"
       style={{ width }}
     >
       <div className="absolute inset-y-0 left-0 z-10 flex w-2">
@@ -602,7 +602,7 @@ export default function BookChatPanel({
       <header className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
         <TutorFace kind="reader" size={32} />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[14.5px] font-semibold text-[var(--foreground)]">
+          <div className="truncate text-[15px] font-semibold text-[var(--foreground)]">
             {t("Page Chat")}
           </div>
           {page?.title && (
@@ -676,7 +676,7 @@ export default function BookChatPanel({
                       {m.attachments.map((attachment, idx) => (
                         <span
                           key={`${attachment.filename || idx}-${idx}`}
-                          className="inline-flex max-w-full items-center gap-1 rounded-lg bg-[var(--card)] px-2 py-1 text-[12px]"
+                          className="inline-flex max-w-full items-center gap-1 rounded-sm bg-[var(--card)] px-2 py-1 text-[12px]"
                         >
                           <FileText className="h-3 w-3 shrink-0" />
                           <span className="truncate">
@@ -746,7 +746,7 @@ export default function BookChatPanel({
         {attachmentError && (
           <div className="mb-2 text-[12px] text-[var(--destructive)]">{attachmentError}</div>
         )}
-        <div className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-2.5 pb-2 pt-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] focus-within:border-[var(--ring)]">
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] px-2.5 pb-2 pt-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] focus-within:border-[var(--ring)]">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}

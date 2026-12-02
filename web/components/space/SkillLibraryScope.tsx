@@ -29,7 +29,7 @@ export function SkillLibraryScope() {
       <label className="flex flex-wrap items-center gap-3 text-sm">
         {t('Skill library')}
         <select
-          className="max-w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2"
+          className="max-w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2"
           value={scope}
           onChange={event => {
             const url = new URL(window.location.href)

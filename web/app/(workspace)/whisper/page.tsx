@@ -316,7 +316,7 @@ export default function WhisperPage() {
             <Ear className="h-4 w-4 text-[var(--primary)]" aria-hidden />
             {t("Whisper")}
           </div>
-          <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
             {t("Dual-seat supervision · seat switch (not split-screen)")}
             {dtSessionId ? (
               <span className="ml-2 font-mono opacity-70">
@@ -332,14 +332,14 @@ export default function WhisperPage() {
             type="button"
             onClick={handleNewRoom}
             disabled={!canNewRoom}
-            className="rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--ring)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-sm border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--ring)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t("New room")}
           </button>
           <div
             role="tablist"
             aria-label={t("Seat")}
-            className="inline-flex rounded-xl border border-[var(--border)] bg-[var(--background)] p-0.5"
+            className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5"
           >
             {(["visitor", "trainee"] as const).map((value) => {
               const active = seat === value;
@@ -350,7 +350,7 @@ export default function WhisperPage() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => switchSeat(value)}
-                  className={`rounded-[10px] px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
+                  className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
                     active
                       ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
                       : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -362,7 +362,7 @@ export default function WhisperPage() {
             })}
           </div>
           {!connected && (
-            <span className="inline-flex items-center gap-1 text-[11px] text-[var(--muted-foreground)]">
+            <span className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)]">
               <Loader2 className="h-3 w-3 animate-spin" />
               {everConnected ? t("Reconnecting…") : t("Connecting…")}
             </span>
@@ -373,7 +373,7 @@ export default function WhisperPage() {
       {(crisisHit || roomClosed) && (
         <div
           role="status"
-          className="border-b border-amber-500/30 bg-amber-500/10 px-4 py-2 text-xs text-amber-800"
+          className="border-b border-warning-line bg-warning-surface px-4 py-2 text-xs text-warning-foreground"
         >
           {crisisHit
             ? t("Crisis redirect detected. Sending is disabled for this room.")

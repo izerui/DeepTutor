@@ -17,6 +17,7 @@ const PAGE_ICONS = [
 
 /** Quiet paper tones first, then soft gradients. Stored as CSS backgrounds. */
 const PAGE_COVERS = [
+  // design:user-palette-start（用户自己挑的颜色，保留原有取值）
   '#e6e4dc',
   '#dce5dd',
   '#dce3eb',
@@ -27,6 +28,7 @@ const PAGE_COVERS = [
   'linear-gradient(120deg, #f1dfd2 0%, #e5dcef 100%)',
   'linear-gradient(120deg, #d9e8dc 0%, #e8efcf 100%)',
   'linear-gradient(120deg, #dfe6f3 0%, #f1e4ec 100%)',
+  // design:user-palette-end
 ]
 
 function Picker({

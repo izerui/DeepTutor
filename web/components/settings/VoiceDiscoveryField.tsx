@@ -134,7 +134,7 @@ function VoiceLookup({
   const listed = result?.voices.some(v => v.id === value)
   return (
     <section
-      className="space-y-3 rounded-xl border border-[var(--border)] p-4"
+      className="space-y-3 rounded-lg border border-[var(--border)] p-4"
       aria-label={t('Voice')}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">

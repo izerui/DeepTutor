@@ -98,7 +98,7 @@ export default function NotebookRecordDetail({
           type="button"
           aria-label={t('Close')}
           onClick={onClose}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+          className="inline-flex h-7 w-7 items-center justify-center rounded-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         >
           <X size={15} />
         </button>
@@ -107,7 +107,7 @@ export default function NotebookRecordDetail({
         {failure && (
           <p
             role="alert"
-            className="mb-3 rounded-lg bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]"
+            className="mb-3 rounded-sm bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]"
           >
             {failure}
           </p>
@@ -117,7 +117,7 @@ export default function NotebookRecordDetail({
           <input
             value={title}
             onChange={event => setTitle(event.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+            className="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
           />
         </label>
         <label className="mt-4 block text-[13px] text-[var(--muted-foreground)]">
@@ -126,7 +126,7 @@ export default function NotebookRecordDetail({
             value={summary}
             rows={3}
             onChange={event => setSummary(event.target.value)}
-            className="mt-1.5 w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] leading-6 text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+            className="mt-1.5 w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] leading-6 text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
           />
         </label>
         <p className="mt-4 flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)]">
@@ -134,7 +134,7 @@ export default function NotebookRecordDetail({
           <Lock size={12} aria-hidden />
           <span>{t('Read-only')}</span>
         </p>
-        <div className="mt-1.5 max-h-[420px] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[14px]">
+        <div className="mt-1.5 max-h-[420px] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[14px]">
           <NotebookFavoriteContent
             type={record.type}
             markdown={record.output || ''}

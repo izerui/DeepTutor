@@ -27,9 +27,9 @@ const VARIANT_STYLES: Record<
   },
   summary: {
     icon: BookmarkCheck,
-    rule: "border-[var(--info)]",
+    rule: "border-[var(--ink-tag)]",
     tint: "bg-[var(--background)] text-[var(--foreground)]",
-    accent: "text-[var(--info-foreground)]",
+    accent: "text-[var(--ink-tag)]",
   },
   tip: {
     icon: Sparkles,
@@ -51,7 +51,7 @@ export default function CalloutBlock({ block }: CalloutBlockProps) {
   const Icon = style.icon;
   return (
     <aside
-      className={`relative flex gap-3 rounded-lg border-l-[3px] ${style.rule} ${style.tint} py-3 pl-4 pr-4`}
+      className={`relative flex gap-3 rounded-sm border-l-[3px] ${style.rule} ${style.tint} py-3 pl-4 pr-4`}
     >
       <Icon className={`mt-[3px] h-4 w-4 shrink-0 ${style.accent}`} />
       <div className="min-w-0 space-y-1">

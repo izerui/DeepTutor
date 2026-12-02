@@ -273,9 +273,9 @@ export default function NewPartnerPage() {
           <ArrowLeft className="h-4 w-4" />
           {t("Partners")}
         </Link>
-        <h1 className={`${PAGE_TITLE_CLASS} mb-5 text-[27px] sm:text-[30px]`}>{t("New partner")}</h1>
+        <h1 className={`${PAGE_TITLE_CLASS} mb-5 text-[28px] sm:text-[30px]`}>{t("New partner")}</h1>
 
-        <div className="rounded-[18px] border border-[var(--border)] bg-[var(--card)]">
+        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)]">
         {/* Step indicator */}
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-[var(--border)] px-5 py-4 sm:px-7">
           {steps.map(({ key, label }, index) => {
@@ -342,7 +342,7 @@ export default function NewPartnerPage() {
           {step === "identity" && (
             <div className="space-y-5">
               {copiedFrom ? (
-                <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--secondary)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--foreground)]">
+                <div className="flex items-start gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--foreground)]">
                   <Copy className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
                   <span>
                     {t(
@@ -364,7 +364,7 @@ export default function NewPartnerPage() {
                   }}
                   placeholder={t("e.g. Ada")}
                   autoFocus
-                  className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
+                  className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
                 />
               </div>
               <div>
@@ -375,7 +375,7 @@ export default function NewPartnerPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder={t("What is this partner for?")}
-                  className="w-full rounded-xl border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
+                  className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
                 />
               </div>
               <div>
@@ -391,7 +391,7 @@ export default function NewPartnerPage() {
                 <PartnerReplyLanguageSelect
                   value={language}
                   onChange={setLanguage}
-                  className="w-48 rounded-xl border border-[var(--border)] bg-transparent px-3 py-2 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
+                  className="w-48 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
                 />
               </div>
             </div>
@@ -529,7 +529,7 @@ export default function NewPartnerPage() {
                 )}
               </p>
               {error && (
-                <p className="rounded-lg border border-[var(--destructive)] bg-[var(--secondary)] px-3 py-2 text-[13px] text-[var(--destructive)]">
+                <p className="rounded-sm border border-[var(--destructive)] bg-[var(--secondary)] px-3 py-2 text-[13px] text-[var(--destructive)]">
                   {error}
                 </p>
               )}

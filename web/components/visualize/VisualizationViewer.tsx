@@ -103,11 +103,11 @@ function ChartJsRenderer({ config }: { config: string }) {
 
   if (error) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-        <p className="text-sm font-medium text-red-600">
+      <div className="rounded-sm border border-destructive-line bg-destructive-soft p-4">
+        <p className="text-sm font-medium text-destructive">
           {t("Chart rendering error")}
         </p>
-        <pre className="mt-2 whitespace-pre-wrap text-xs text-red-500">
+        <pre className="mt-2 whitespace-pre-wrap text-xs text-destructive">
           {error}
         </pre>
       </div>
@@ -199,7 +199,7 @@ function HtmlRenderer({ html }: { html: string }) {
       <button
         type="button"
         onClick={handleOpenInNewTab}
-        className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-2 py-1 text-[10px] font-medium text-[var(--muted-foreground)] backdrop-blur transition-colors hover:text-[var(--foreground)]"
+        className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] backdrop-blur transition-colors hover:text-[var(--foreground)]"
       >
         <ExternalLink size={10} strokeWidth={1.8} />
         {t("Open in new tab")}
@@ -208,7 +208,7 @@ function HtmlRenderer({ html }: { html: string }) {
         ref={iframeRef}
         title={t("HTML visualization")}
         sandbox="allow-scripts"
-        className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)]"
+        className="w-full rounded-sm border border-[var(--border)] bg-[var(--card)]"
         style={{ minHeight: 320, height }}
       />
     </div>
@@ -255,7 +255,7 @@ function PluginIframeRenderer({ result }: { result: VisualizeCanvasResult }) {
 
   if (!entryUrl) {
     return (
-      <div className="p-4 text-sm text-red-600">
+      <div className="p-4 text-sm text-destructive">
         {t("Visualizer renderer is unavailable")}
       </div>
     );
@@ -267,7 +267,7 @@ function PluginIframeRenderer({ result }: { result: VisualizeCanvasResult }) {
       src={entryUrl}
       title={result.presentation.title || result.renderer.id}
       sandbox="allow-scripts"
-      className="w-full rounded-lg border-0 bg-[var(--card)]"
+      className="w-full rounded-sm border-0 bg-[var(--card)]"
       style={{ minHeight: 320, height }}
       onLoad={() => {
         iframeRef.current?.contentWindow?.postMessage(
@@ -402,11 +402,11 @@ function SvgFigure({ svg }: { svg: string }) {
 
   if (!looksSvg || !safe) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 p-4">
-        <p className="text-sm font-medium text-red-600">
+      <div className="rounded-sm border border-destructive-line bg-destructive-soft p-4">
+        <p className="text-sm font-medium text-destructive">
           {t("SVG rendering error")}
         </p>
-        <pre className="mt-2 whitespace-pre-wrap text-xs text-red-500">
+        <pre className="mt-2 whitespace-pre-wrap text-xs text-destructive">
           {looksSvg
             ? t("SVG could not be safely rendered")
             : t("Invalid SVG: does not start with <svg")}
@@ -507,7 +507,7 @@ function CanvasVisualization({ result }: { result: VisualizeCanvasResult }) {
     );
   }
   return (
-    <div className="p-4 text-sm text-red-600">
+    <div className="p-4 text-sm text-destructive">
       {t("No native renderer is registered for {{renderer}}.", {
         renderer: renderer || result.render_type,
       })}
@@ -588,15 +588,15 @@ export default function VisualizationViewer({
         className={`relative ${
           result.renderer.target === "iframe" ||
           result.renderer.native_renderer === "html"
-            ? "overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)]"
-            : "overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] p-4"
+            ? "overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]"
+            : "overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)] p-4"
         }`}
       >
         {supportsFullscreen && (
           <button
             type="button"
             onClick={() => setFullscreen(true)}
-            className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-2 py-1 text-[10px] font-medium text-[var(--muted-foreground)] backdrop-blur transition-colors hover:text-[var(--foreground)]"
+            className="absolute right-2 top-2 z-10 inline-flex items-center gap-1 rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] backdrop-blur transition-colors hover:text-[var(--foreground)]"
           >
             <Maximize2 size={10} strokeWidth={1.8} />
             {t("Fullscreen")}
@@ -610,7 +610,7 @@ export default function VisualizationViewer({
         <button
           type="button"
           onClick={() => setShowCode((prev) => !prev)}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           <Code2 size={12} strokeWidth={1.8} />
           {showCode ? t("Hide code") : t("Show code")}
@@ -619,7 +619,7 @@ export default function VisualizationViewer({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           {copied ? (
             <Check size={12} strokeWidth={1.8} />
@@ -629,7 +629,7 @@ export default function VisualizationViewer({
           {copied ? t("Copied") : t("Copy code")}
         </button>
 
-        <span className="ml-auto text-[10px] uppercase tracking-wider text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
+        <span className="ml-auto text-[12px] uppercase tracking-wider text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
           {visualizationLabel(result)}
         </span>
       </div>
@@ -638,11 +638,11 @@ export default function VisualizationViewer({
           markdown renderers so a "Show code" toggle inside a chart message
           looks identical to a fenced code block in the assistant response. */}
       {showCode && (
-        <div className="md-code-block overflow-hidden rounded-xl border border-[var(--border)] bg-[#1f2937]">
-          <div className="border-b border-white/10 px-3 py-2 text-[11px] font-medium uppercase tracking-wider text-[#9ca3af]">
+        <div className="md-code-block overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-dark)]">
+          <div className="border-b border-white/10 px-3 py-2 text-[12px] font-medium uppercase tracking-wider text-[var(--code-comment)]">
             {result.code.language}
           </div>
-          <pre className="max-h-80 overflow-auto p-4 text-[13px] leading-relaxed text-[#e5e7eb]">
+          <pre className="max-h-80 overflow-auto p-4 text-[13px] leading-relaxed text-[var(--on-dark)]">
             <code>{result.code.content}</code>
           </pre>
         </div>
@@ -650,7 +650,7 @@ export default function VisualizationViewer({
 
       {/* Review notes */}
       {result.review.changed && result.review.review_notes && (
-        <p className="text-[11px] text-[var(--muted-foreground)]">
+        <p className="text-[12px] text-[var(--muted-foreground)]">
           {t("Review")}: {result.review.review_notes}
         </p>
       )}
@@ -676,7 +676,7 @@ export default function VisualizationViewer({
                   e.stopPropagation();
                   setFullscreen(false);
                 }}
-                className="inline-flex items-center gap-1 rounded-md bg-white/10 px-2.5 py-1.5 text-[11px] font-medium text-white transition-colors hover:bg-white/20"
+                className="inline-flex items-center gap-1 rounded-xs bg-white/10 px-2.5 py-1.5 text-[12px] font-medium text-white transition-colors hover:bg-white/20"
               >
                 <X size={12} strokeWidth={1.8} />
                 {t("Close")}
@@ -685,7 +685,7 @@ export default function VisualizationViewer({
             {/* m-auto (not items-center/justify-center) so oversized content
                 stays scrollable from its start edge instead of clipping. */}
             <div
-              className="flex flex-1 overflow-auto rounded-xl bg-[var(--card)] p-6 shadow-2xl"
+              className="flex flex-1 overflow-auto rounded-lg bg-[var(--card)] p-6 shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="dt-viz-fullscreen m-auto w-full max-w-[1600px]">

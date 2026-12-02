@@ -567,9 +567,9 @@ export function TextUnitView({
       className="flex h-full flex-col"
       style={
         readerTheme === "sepia"
-          ? { background: "#f4ecd8", color: "#473c2c" }
+          ? { background: "#f4ecd8", color: "#473c2c" } // design:user-palette（阅读器纸色）
           : readerTheme === "night"
-            ? { background: "#16181d", color: "#e8e5df" }
+            ? { background: "#16181d", color: "#e8e5df" } // design:user-palette（阅读器纸色）
             // A desk, not a page — the page is the article below, the same
             // relationship a scrolled PDF already has between its grey field
             // and the white sheets on it. Sepia and Night are whole-surface
@@ -639,7 +639,7 @@ export function TextUnitView({
             // the mastery cards draw themselves with.
             className={`mx-auto leading-[1.75] selection:bg-[color-mix(in_srgb,var(--primary)_20%,transparent)] ${
               paperSheet
-                ? "relative rounded-lg border border-[var(--border)] bg-[var(--card)] px-6 pb-12 pt-10 shadow-[0_10px_30px_rgba(60,50,30,0.07)] before:pointer-events-none before:absolute before:right-5 before:top-4 before:font-sans before:text-[12px] before:tabular-nums before:text-[var(--muted-foreground)] before:content-[attr(data-page-label)] sm:px-14 sm:pt-12 "
+                ? "relative rounded-sm border border-[var(--border)] bg-[var(--card)] px-6 pb-12 pt-10 shadow-[0_10px_30px_rgba(60,50,30,0.07)] before:pointer-events-none before:absolute before:right-5 before:top-4 before:font-sans before:text-[12px] before:tabular-nums before:text-[var(--muted-foreground)] before:content-[attr(data-page-label)] sm:px-14 sm:pt-12 "
                 : ""
             }${isWebMarkdown ? "" : "whitespace-pre-wrap "}${
               serif ? "font-serif" : "font-sans"
@@ -701,9 +701,9 @@ export function TextUnitView({
                       src={materialMediaUrl(materialId, item.name)}
                       alt={item.name}
                       loading="lazy"
-                      className="max-h-[70vh] w-auto max-w-full rounded-lg border border-[var(--border)]"
+                      className="max-h-[70vh] w-auto max-w-full rounded-sm border border-[var(--border)]"
                     />
-                    <figcaption className="mt-1.5 text-center text-[10.5px] text-[var(--muted-foreground)]">
+                    <figcaption className="mt-1.5 text-center text-[12px] text-[var(--muted-foreground)]">
                       {item.name}
                     </figcaption>
                   </figure>
@@ -766,7 +766,7 @@ function TextWithHeadings({
             src={materialMediaUrl(materialId, item.name)}
             alt={item.name}
             loading="lazy"
-            className="max-h-[70vh] w-auto max-w-full rounded-lg border border-[var(--border)]"
+            className="max-h-[70vh] w-auto max-w-full rounded-sm border border-[var(--border)]"
           />
         </figure>
       );

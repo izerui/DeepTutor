@@ -53,7 +53,7 @@ export function CardAction({
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className="inline-flex items-center gap-1 rounded-lg border border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-40"
+      className="inline-flex items-center gap-1 rounded-sm border border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-40"
     >
       {children}
     </button>
@@ -79,7 +79,7 @@ export function AddCard({
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-[86px] items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border)] text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_30%,transparent)] hover:text-[var(--foreground)]"
+      className="flex min-h-[86px] items-center justify-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_30%,transparent)] hover:text-[var(--foreground)]"
     >
       <Plus className="h-3.5 w-3.5" />
       {label}
@@ -113,7 +113,7 @@ function CardShell({
 }) {
   return (
     <div
-      className={`group relative flex min-h-[86px] flex-col justify-between gap-2 rounded-xl border p-3 transition-[background-color,border-color,transform] duration-150 ${
+      className={`group relative flex min-h-[86px] flex-col justify-between gap-2 rounded-lg border p-3 transition-[background-color,border-color,transform] duration-150 ${
         editing
           ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_6%,var(--card))] ring-1 ring-[var(--primary)]"
           : expanded
@@ -192,7 +192,7 @@ function NameRow({
             onRenameCancel();
           }
         }}
-        className="w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 text-[13px] font-medium text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+        className="w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 text-[13px] font-medium text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
       />
     );
   }
@@ -218,7 +218,7 @@ function NameRow({
             event.stopPropagation();
             onToggleExpand();
           }}
-          className="-mr-1 -mt-0.5 shrink-0 rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+          className="-mr-1 -mt-0.5 shrink-0 rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
         >
           <ChevronDown
             className={`h-3.5 w-3.5 transition-transform ${expanded ? "rotate-180" : ""}`}
@@ -246,11 +246,11 @@ export function UseRow({
   const { t } = useTranslation();
   return (
     <div className="flex items-end justify-between gap-2">
-      <span className="min-w-0 truncate text-[11px] text-[var(--muted-foreground)]">
+      <span className="min-w-0 truncate text-[12px] text-[var(--muted-foreground)]">
         {detail}
       </span>
       {inUse ? (
-        <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-medium text-[var(--foreground)]">
+        <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-[var(--foreground)]">
           <Check className="h-3 w-3" />
           {selectedLabel ?? t("Selected")}
         </span>
@@ -261,7 +261,7 @@ export function UseRow({
             event.stopPropagation();
             onUse();
           }}
-          className="shrink-0 rounded-md px-1 text-[11px] text-[var(--muted-foreground)] underline-offset-2 transition-colors hover:text-[var(--foreground)] hover:underline"
+          className="shrink-0 rounded-xs px-1 text-[12px] text-[var(--muted-foreground)] underline-offset-2 transition-colors hover:text-[var(--foreground)] hover:underline"
         >
           {selectLabel ?? t("Select")}
         </button>
@@ -438,7 +438,7 @@ export function ModelCard({
         expandLabel={t("Edit model")}
         status={
           expanded ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-[var(--primary)] px-2 py-0.5 text-[10px] font-medium text-[var(--primary-foreground)]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-xs bg-[var(--primary)] px-2 py-0.5 text-[12px] font-medium text-[var(--primary-foreground)]">
               <PencilLine className="h-3 w-3" aria-hidden="true" />
               {t("Configuring")}
             </span>
@@ -446,7 +446,7 @@ export function ModelCard({
         }
       />
       <div className="flex min-w-0 items-center gap-2">
-        <p className="min-w-0 flex-1 truncate font-mono text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+        <p className="min-w-0 flex-1 truncate font-mono text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
           {model.model || t("No model id yet")}
         </p>
         <button
@@ -456,7 +456,7 @@ export function ModelCard({
             event.stopPropagation();
             onDelete();
           }}
-          className="shrink-0 rounded-md p-1 text-[color-mix(in_srgb,var(--muted-foreground)_0%,transparent)] transition-colors hover:bg-[var(--accent)] hover:text-red-500 focus-visible:text-red-500 group-hover:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] max-sm:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
+          className="shrink-0 rounded-xs p-1 text-[color-mix(in_srgb,var(--muted-foreground)_0%,transparent)] transition-colors hover:bg-[var(--accent)] hover:text-destructive focus-visible:text-destructive group-hover:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] max-sm:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
         >
           <Trash2 className="h-3 w-3" />
         </button>

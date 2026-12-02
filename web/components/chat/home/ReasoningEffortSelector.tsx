@@ -68,7 +68,7 @@ export default function ReasoningEffortSelector({
           onClick={() => setOpen((current) => !current)}
           aria-label={t("Reasoning effort")}
           aria-expanded={open}
-          className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+          className={`inline-flex h-8 shrink-0 items-center gap-1 rounded-sm px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
             disabled
               ? "cursor-not-allowed text-[var(--border)]"
               : open
@@ -84,7 +84,7 @@ export default function ReasoningEffortSelector({
       </Tooltip>
 
       {open && !disabled && (
-        <div className="absolute right-0 bottom-full z-50 mb-1.5 w-[min(220px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md">
+        <div className="absolute right-0 bottom-full z-50 mb-1.5 w-[min(220px,calc(100vw-32px))] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md">
           {options.map((item) => {
             const isSelected = item.value === selected;
             return (

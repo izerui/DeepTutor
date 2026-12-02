@@ -475,7 +475,7 @@ export function ReadingCompanion({
   return (
     <aside
       aria-label={t("Reading companion")}
-      className={`${styles.companion} absolute inset-y-0 right-0 z-30 flex w-[min(420px,100%)] min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--card)] shadow-[-18px_0_42px_rgba(0,0,0,.12)] xl:static xl:w-auto xl:shadow-none xl:my-4 xl:ml-2 xl:mr-4 xl:rounded-[18px] xl:border xl:border-[var(--border)]`}
+      className={`${styles.companion} absolute inset-y-0 right-0 z-30 flex w-[min(420px,100%)] min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--card)] shadow-[-18px_0_42px_rgba(0,0,0,.12)] xl:static xl:w-auto xl:shadow-none xl:my-4 xl:ml-2 xl:mr-4 xl:rounded-3xl xl:border xl:border-[var(--border)]`}
     >
       {/* Names the column and says what it answers from. Its actions live on
           the workspace bar (new conversation, quiz) or in the workspace ⋯
@@ -484,7 +484,7 @@ export function ReadingCompanion({
       <header className="flex shrink-0 items-center gap-3 border-b border-[var(--border)] px-4 py-3">
         <TutorFace kind="reader" size={32} />
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[14.5px] font-semibold text-[var(--foreground)]">
+          <p className="truncate text-[15px] font-semibold text-[var(--foreground)]">
             {t("Reading companion")}
           </p>
           <p className="truncate text-[12.5px] text-[var(--muted-foreground)]">
@@ -552,7 +552,7 @@ export function ReadingCompanion({
                     closeTurns();
                     jumpToTurn(entry.key);
                   }}
-                  className="flex w-full items-start gap-2 rounded-md px-2.5 py-2 text-left transition hover:bg-[var(--muted)]"
+                  className="flex w-full items-start gap-2 rounded-xs px-2.5 py-2 text-left transition hover:bg-[var(--muted)]"
                 >
                   <span className="mt-[1px] shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                     {entry.ordinal}

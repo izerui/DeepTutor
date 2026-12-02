@@ -2599,7 +2599,7 @@ export default function ChatWorkspace() {
                   <Tooltip label={activeWorkspace.path} side="bottom">
                     <Link
                       href="/settings/workspace"
-                      className="inline-flex shrink-0 items-center gap-1 rounded-lg px-1.5 py-1 text-[12.5px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
+                      className="inline-flex shrink-0 items-center gap-1 rounded-sm px-1.5 py-1 text-[12.5px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
                     >
                       <FolderOpen size={13} strokeWidth={1.7} />
                       <span className="max-w-[140px] truncate">
@@ -2624,7 +2624,7 @@ export default function ChatWorkspace() {
                     onKeyDown={handleSessionTitleKeyDown}
                     disabled={sessionTitleSaving}
                     aria-label={t("Session title")}
-                    className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 font-serif text-[17px] font-semibold tracking-[-0.01em] text-[var(--foreground)] shadow-sm outline-none transition focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_20%,transparent)] disabled:opacity-60"
+                    className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 font-serif text-[17px] font-semibold tracking-[-0.01em] text-[var(--foreground)] shadow-sm outline-none transition focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_20%,transparent)] disabled:opacity-60"
                     maxLength={100}
                   />
                 ) : (
@@ -2639,7 +2639,7 @@ export default function ChatWorkspace() {
                       type="button"
                       onClick={startSessionTitleEdit}
                       disabled={!canRenameSession}
-                      className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-xl px-2 py-1 text-left font-serif text-[17px] font-semibold tracking-[-0.01em] text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] disabled:cursor-default disabled:hover:bg-transparent"
+                      className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-lg px-2 py-1 text-left font-serif text-[17px] font-semibold tracking-[-0.01em] text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] disabled:cursor-default disabled:hover:bg-transparent"
                     >
                       <span className="truncate">{displaySessionTitle}</span>
                       {canRenameSession ? (
@@ -2712,7 +2712,7 @@ export default function ChatWorkspace() {
                         </span>
                       ))}
                     </div>
-                    <h1 className="text-center font-serif text-[40px] font-bold leading-[1.15] tracking-[-0.01em] text-[var(--foreground)]">
+                    <h1 className="text-center font-serif text-[44px] font-bold leading-[1.15] tracking-[-0.01em] text-[var(--foreground)]">
                       {t(welcomeGreeting)}
                     </h1>
                   </div>
@@ -2834,7 +2834,7 @@ export default function ChatWorkspace() {
                       role="toolbar"
                       aria-label={t("Selected text")}
                       onPointerDown={(event) => event.preventDefault()}
-                      className="fixed z-[45] inline-flex h-[38px] items-stretch overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--foreground)] text-[var(--background)] shadow-lg"
+                      className="fixed z-[45] inline-flex h-[38px] items-stretch overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--foreground)] text-[var(--background)] shadow-lg"
                       style={{
                         left: selectionTutorPrompt.left,
                         top: selectionTutorPrompt.top,
@@ -2894,7 +2894,7 @@ export default function ChatWorkspace() {
                   data-submission-error="true"
                   className="mx-auto w-full max-w-[960px] px-6 pb-1"
                 >
-                  <div className="flex w-full items-center gap-2 rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2">
+                  <div className="flex w-full items-center gap-2 rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2">
                     <AlertCircle
                       className="h-4 w-4 shrink-0 text-[var(--destructive)]"
                       aria-hidden="true"
@@ -2924,7 +2924,7 @@ export default function ChatWorkspace() {
                       <button
                         type="button"
                         onClick={handleResendMessage}
-                        className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-[var(--foreground)] hover:bg-[var(--muted)]"
+                        className="shrink-0 rounded-xs px-2 py-1 text-[12px] font-medium text-[var(--foreground)] hover:bg-[var(--muted)]"
                       >
                         {t("Resend")}
                       </button>
@@ -3274,7 +3274,7 @@ function HeaderActionButton({
         disabled={disabled}
         aria-label={label}
         aria-pressed={active}
-        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-[background-color,color,transform] duration-150 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 ${
+        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm transition-[background-color,color,transform] duration-150 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 ${
           active
             ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
             : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)] disabled:hover:bg-transparent disabled:hover:text-[var(--muted-foreground)]"

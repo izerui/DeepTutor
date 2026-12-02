@@ -182,7 +182,7 @@ export default function KnowledgeBaseDetail({
           {onCreate && <button
             type="button"
             onClick={onCreate}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
           >
             {t("Create your first knowledge base")}
           </button>}
@@ -409,7 +409,7 @@ export default function KnowledgeBaseDetail({
                     kbName={knowledgeBaseRef(kb)}
                     readOnly={kb.read_only}
                     defaultOpen
-                    className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-[13px] leading-relaxed"
+                    className="rounded-3xl border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-[13px] leading-relaxed"
                   />
                 </div>
               )}
@@ -483,7 +483,7 @@ export default function KnowledgeBaseDetail({
                   ].map(([value, label]) => (
                     <div
                       key={String(label)}
-                      className="flex min-w-0 flex-col-reverse rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-4 py-3"
+                      className="flex min-w-0 flex-col-reverse rounded-3xl border border-[var(--border)] bg-[var(--card)] px-4 py-3"
                     >
                       <dt className="text-[12px] text-[var(--muted-foreground)]">
                         {label}

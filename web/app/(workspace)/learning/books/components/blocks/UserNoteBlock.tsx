@@ -71,7 +71,7 @@ export default function UserNoteBlock({
       <StickyNote className="mt-[3px] h-4 w-4 shrink-0 text-[var(--primary)]" />
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex items-center justify-between gap-2">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
             {t("Your note")}
           </div>
           {editable && !editing && (
@@ -80,7 +80,7 @@ export default function UserNoteBlock({
                 type="button"
                 onClick={() => setEditing(true)}
                 aria-label={t("Edit note")}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-0 transition-opacity hover:bg-[var(--background)] hover:text-[var(--foreground)] group-hover/note:opacity-100 focus-visible:opacity-100"
+                className="inline-flex h-6 w-6 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-0 transition-opacity hover:bg-[var(--background)] hover:text-[var(--foreground)] group-hover/note:opacity-100 focus-visible:opacity-100"
               >
                 <Pencil className="h-3 w-3" />
               </button>
@@ -108,14 +108,14 @@ export default function UserNoteBlock({
               }}
               rows={4}
               placeholder={t("Markdown supported. ⌘/Ctrl + Enter to save.")}
-              className="w-full resize-y rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+              className="w-full resize-y rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
             />
             <div className="flex items-center justify-end gap-1.5">
               <button
                 type="button"
                 onClick={cancel}
                 disabled={saving}
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xs border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
               >
                 <X className="h-3 w-3" />
                 {t("Cancel")}
@@ -124,7 +124,7 @@ export default function UserNoteBlock({
                 type="button"
                 onClick={() => void commit()}
                 disabled={saving}
-                className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] px-2 py-0.5 text-[11px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2 py-0.5 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
               >
                 {saving ? (
                   <Loader2 className="h-3 w-3 animate-spin" />

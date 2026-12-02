@@ -171,11 +171,11 @@ export default function FileDropZone({
         onDragOver={handleOver}
         onDrop={handleDrop}
         disabled={disabled}
-        className={`group flex w-full flex-col items-center justify-center gap-2 rounded-lg border border-dashed text-center transition-colors ${padding} ${
+        className={`group flex w-full flex-col items-center justify-center gap-2 rounded-sm border border-dashed text-center transition-colors ${padding} ${
           dropState.active
             ? dropState.invalid
-              ? "border-amber-400 bg-amber-50/60"
-              : "border-sky-400 bg-sky-50/60"
+              ? "border-warning bg-warning-surface/60"
+              : "border-[var(--ring)] bg-[var(--inset)]"
             : "border-[var(--border)] bg-[var(--background)] hover:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
         } ${disabled ? "cursor-not-allowed opacity-50" : ""}`}
       >
@@ -196,7 +196,7 @@ export default function FileDropZone({
                     })
                 : t("Choose files...")}
           </div>
-          <p className="text-[11px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {dropState.active
               ? dropState.draggedCount > 0
                 ? t("{{count}} files detected", {
@@ -214,14 +214,14 @@ export default function FileDropZone({
         <button
           type="button"
           onClick={() => dirInputRef.current?.click()}
-          className="text-[11px] font-medium text-[var(--muted-foreground)] underline-offset-2 transition-colors hover:text-[var(--foreground)] hover:underline"
+          className="text-[12px] font-medium text-[var(--muted-foreground)] underline-offset-2 transition-colors hover:text-[var(--foreground)] hover:underline"
         >
           {t("Or upload a folder (one-time import)")}
         </button>
       )}
 
       {!hidePolicyHint && (
-        <p className="text-[11px] text-[var(--muted-foreground)]">
+        <p className="text-[12px] text-[var(--muted-foreground)]">
           {uploadPolicy.extensions.length} {t("types")} ·{" "}
           {t("Maximum file size: {{size}}", {
             size: formatFileSize(uploadPolicy.max_file_size_bytes),
@@ -285,17 +285,17 @@ function SelectionSummary({
     <div
       className={`rounded-2xl border p-3 ${
         hasIssues
-          ? "border-amber-200 bg-amber-50/80"
-          : "border-emerald-200 bg-emerald-50/70"
+          ? "border-warning-line bg-warning-surface/80"
+          : "border-success-line bg-success-surface/70"
       }`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="flex items-center gap-2 text-[13px] font-medium text-[var(--foreground)]">
             {hasIssues ? (
-              <AlertTriangle className="h-4 w-4 text-amber-600" />
+              <AlertTriangle className="h-4 w-4 text-warning-foreground" />
             ) : (
-              <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <CheckCircle2 className="h-4 w-4 text-success" />
             )}
             {hasIssues
               ? t("{{ready}} ready, {{skip}} will be skipped", {
@@ -304,7 +304,7 @@ function SelectionSummary({
                 })
               : t("{{count}} files ready", { count: readyCount })}
           </div>
-          <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+          <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
             {hasIssues
               ? t("Unsupported files are skipped; the rest will be indexed.")
               : t("Ready to upload")}{" "}
@@ -314,7 +314,7 @@ function SelectionSummary({
         <button
           type="button"
           onClick={onClear}
-          className="rounded-md border border-[var(--border)] px-2 py-1 text-[11px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+          className="rounded-xs border border-[var(--border)] px-2 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--background)] hover:text-[var(--foreground)]"
         >
           {t("Clear selection")}
         </button>
@@ -324,17 +324,17 @@ function SelectionSummary({
         {selection.items.map((item) => (
           <div
             key={item.id}
-            className={`flex items-start gap-3 rounded-xl border px-3 py-2.5 ${
+            className={`flex items-start gap-3 rounded-lg border px-3 py-2.5 ${
               item.valid
                 ? "border-white/60 bg-white/70"
-                : "border-amber-200/80 bg-amber-100/60"
+                : "border-warning-line/80 bg-warning-surface/60"
             }`}
           >
             <div
-              className={`mt-0.5 rounded-lg p-2 ${
+              className={`mt-0.5 rounded-sm p-2 ${
                 item.valid
-                  ? "bg-emerald-100 text-emerald-700"
-                  : "bg-amber-100 text-amber-700"
+                  ? "bg-success-surface text-success-foreground"
+                  : "bg-warning-surface text-warning-foreground"
               }`}
             >
               <FileText className="h-3.5 w-3.5" />
@@ -343,21 +343,21 @@ function SelectionSummary({
               <div className="truncate text-[12px] font-medium text-[var(--foreground)]">
                 {item.file.name}
               </div>
-              <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              <div className="mt-1 flex flex-wrap items-center gap-2 text-[12px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                 <span>{item.extension}</span>
                 <span>{item.sizeLabel}</span>
                 <span
                   className={`rounded-full px-2 py-0.5 normal-case tracking-normal ${
                     item.valid
-                      ? "bg-emerald-100 text-emerald-700"
-                      : "bg-amber-100 text-amber-700"
+                      ? "bg-success-surface text-success-foreground"
+                      : "bg-warning-surface text-warning-foreground"
                   }`}
                 >
                   {item.valid ? t("Supported") : t("Needs attention")}
                 </span>
               </div>
               {item.error && (
-                <p className="mt-1.5 text-[11px] leading-relaxed text-amber-700">
+                <p className="mt-1.5 text-[12px] leading-relaxed text-warning-foreground">
                   {item.error}
                 </p>
               )}
@@ -367,7 +367,7 @@ function SelectionSummary({
                 type="button"
                 onClick={() => onRemove(item.id)}
                 aria-label={t("Remove")}
-                className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--background)] hover:text-[var(--foreground)]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>

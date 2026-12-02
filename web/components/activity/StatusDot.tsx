@@ -24,10 +24,9 @@ export function StatusDot({
   state: ActivityState;
   className?: string;
 }) {
-  // Running is blue rather than `--primary`. Primary is the brand hue and
-  // shifts per theme (warm orange on dark, violet on glass); "in flight"
-  // should be the same signal colour everywhere, and has to stay clearly
-  // apart from the amber and red states — warm orange beside red does not.
+  // Running is solid ink: DESIGN.md has no info blue, and amber already means
+  // "awaiting you", so "in flight" is told apart by being the darkest dot
+  // (plus its pulse) rather than by another hue.
   //
   // Alpha rides on `opacity-*`, never on Tailwind's `/NN` colour modifier:
   // against an arbitrary `var()` colour that modifier compiles to nothing and
@@ -38,7 +37,7 @@ export function StatusDot({
       : state === "awaiting"
         ? "bg-[var(--warning)]"
         : state === "running"
-          ? "bg-blue-600"
+          ? "bg-[var(--foreground)]"
           : "bg-[var(--muted-foreground)] opacity-40 group-hover/row:opacity-70";
 
   return (

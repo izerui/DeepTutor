@@ -5,8 +5,8 @@ import { useTranslation } from "react-i18next";
 import { provenanceLabel, type Provenance } from "@/lib/provenance";
 
 const TONE: Record<Provenance["kind"], string> = {
-  shared: "bg-sky-500/10 text-sky-700",
-  school: "bg-violet-500/10 text-violet-700",
+  shared: "bg-well text-ink-tag",
+  school: "bg-well text-ink-tag",
   own: "bg-[var(--muted)] text-[var(--muted-foreground)]",
 };
 
@@ -17,7 +17,7 @@ export function SourceBadge({ provenance, className = "" }: { provenance?: Prove
   return (
     <span
       data-provenance={kind}
-      className={`inline-flex max-w-full items-center truncate rounded-full px-2 py-0.5 text-[11px] font-medium ${TONE[kind]} ${className}`}
+      className={`inline-flex max-w-full items-center truncate rounded-full px-2 py-0.5 text-[12px] font-medium ${TONE[kind]} ${className}`}
     >
       {provenanceLabel(provenance, t)}
     </span>

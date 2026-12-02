@@ -12,8 +12,8 @@ const MONOSPACE =
   'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
 
 const PLAIN_LANGS = new Set(["", "text", "txt", "plain", "plaintext", "none"]);
-const DEFAULT_CODE_BLOCK_BACKGROUND = "#1f2937";
-const DEFAULT_CODE_BLOCK_FOREGROUND = "#e5e7eb";
+const DEFAULT_CODE_BLOCK_BACKGROUND = "#1F1E1C";
+const DEFAULT_CODE_BLOCK_FOREGROUND = "#EAE6DC";
 
 function getCodeBlockThemeForeground(
   style: Record<string, React.CSSProperties>,
@@ -53,14 +53,14 @@ export default function RichCodeBlock({
 
   return (
     <div
-      className={`md-code-block overflow-hidden rounded-xl border border-[var(--border)] ${
+      className={`md-code-block overflow-hidden rounded-lg border border-[var(--border)] ${
         className || ""
       }`}
       style={{ backgroundColor, color: textColor }}
     >
       {!isPlain ? (
         <div
-          className="border-b border-[var(--border)] px-3 py-2 text-[11px] font-medium uppercase tracking-wider"
+          className="border-b border-[var(--border)] px-3 py-2 text-[12px] font-medium uppercase tracking-wider"
           style={{ color: textColor, opacity: 0.8 }}
         >
           {normalizedLang}

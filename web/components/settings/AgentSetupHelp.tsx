@@ -34,7 +34,7 @@ export default function AgentSetupHelp() {
             setCopyState("idle");
             setOpen(true);
           }}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-[13px] font-medium hover:bg-[var(--muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] px-3 py-2 text-[13px] font-medium hover:bg-[var(--muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
         >
           <Bot size={16} aria-hidden="true" />
           {t("settings.agentSetup.title")}
@@ -54,7 +54,7 @@ export default function AgentSetupHelp() {
               type="button"
               onClick={() => void copy()}
               disabled={copyState === "copying"}
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--foreground)] px-4 py-2 text-sm font-medium text-[var(--background)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--foreground)] px-4 py-2 text-sm font-medium text-[var(--background)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
             >
               {copyState === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
               {t("settings.agentSetup.copy")}
@@ -72,7 +72,7 @@ export default function AgentSetupHelp() {
             aria-label={t("settings.agentSetup.title")}
             value={prompt}
             onFocus={(event) => event.currentTarget.select()}
-            className="h-72 w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-sm leading-relaxed text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
+            className="h-72 w-full resize-y rounded-sm border border-[var(--border)] bg-[var(--background)] p-3 text-sm leading-relaxed text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--ring)]"
           />
         </div>
       </Modal>

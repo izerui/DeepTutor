@@ -142,7 +142,7 @@ export default function PersonaSelector({
           aria-label={t("Select persona")}
           aria-expanded={open}
           {...lingerProps}
-          className={`inline-flex h-8 shrink-0 items-center rounded-lg px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+          className={`inline-flex h-8 shrink-0 items-center rounded-sm px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
             open
               ? "bg-[var(--muted)] text-[var(--foreground)]"
               : value
@@ -172,11 +172,11 @@ export default function PersonaSelector({
           className={
             embedded
               ? "w-full"
-              : `absolute right-0 z-50 ${menuPlacementClass} w-[min(280px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`
+              : `absolute right-0 z-50 ${menuPlacementClass} w-[min(280px,calc(100vw-32px))] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`
           }
         >
           <div className="border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] p-2">
-            <div className="flex items-center gap-1.5 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] px-2 py-1">
+            <div className="flex items-center gap-1.5 rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] px-2 py-1">
               <Search
                 size={12}
                 strokeWidth={1.7}
@@ -221,7 +221,7 @@ export default function PersonaSelector({
                   <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--foreground)]">
                     {defaultLabel}
                   </div>
-                  <div className="truncate text-[11px] leading-snug text-[var(--muted-foreground)]">
+                  <div className="truncate text-[12px] leading-snug text-[var(--muted-foreground)]">
                     {t("No persona — the assistant's standard behavior")}
                   </div>
                 </div>
@@ -262,13 +262,13 @@ export default function PersonaSelector({
                         {persona.name}
                       </span>
                       {persona.source === "admin" && (
-                        <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-px text-[9px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+                        <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-px text-[12px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                           {t("Preset")}
                         </span>
                       )}
                     </div>
                     {persona.description ? (
-                      <div className="truncate text-[11px] leading-snug text-[var(--muted-foreground)]">
+                      <div className="truncate text-[12px] leading-snug text-[var(--muted-foreground)]">
                         {persona.description}
                       </div>
                     ) : null}

@@ -52,7 +52,7 @@ function SettledRing({
   state: ActivityState;
   tone: MarkTone;
 }) {
-  // Solid and blue for work that produced something, hollow and grey for
+  // Solid and ink-dark for work that produced something, hollow and grey for
   // work that has not started. Same element, same diameter — only the fill
   // and the hue change, so moving between them animates rather than
   // flickering one shape out for another of the same size.
@@ -64,7 +64,7 @@ function SettledRing({
       : state === "awaiting"
         ? "text-[var(--warning)] opacity-100"
         : tone === "accent"
-          ? "text-blue-600 opacity-100"
+          ? "text-[var(--foreground)] opacity-100"
           : "text-[var(--muted-foreground)] opacity-45 group-hover/mark:opacity-75";
   return (
     <svg

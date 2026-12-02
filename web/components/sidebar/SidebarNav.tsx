@@ -229,7 +229,7 @@ export function SidebarNav({
               aria-label={t("More")}
               aria-haspopup="menu"
               aria-expanded={Boolean(railMenu)}
-              className={`flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-150 ${
+              className={`flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-150 ${
                 railMenu
                   ? "bg-[var(--accent)] text-[var(--foreground)]"
                   : "text-foreground/60 hover:bg-background/60 hover:text-[var(--foreground)]"
@@ -255,7 +255,7 @@ export function SidebarNav({
                     <span
                       key={href}
                       aria-disabled
-                      className="flex cursor-not-allowed items-center gap-2 rounded-lg px-2 py-1.5 text-muted-foreground/45"
+                      className="flex cursor-not-allowed items-center gap-2 rounded-sm px-2 py-1.5 text-muted-foreground/45"
                     >
                       <Icon size={14} strokeWidth={1.6} />
                       <span className="min-w-0 flex-1 truncate">
@@ -274,7 +274,7 @@ export function SidebarNav({
                         else onNavigate(event);
                       }}
                       role="menuitem"
-                      className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+                      className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
                     >
                       <Icon size={14} strokeWidth={1.6} />
                       <span className="min-w-0 flex-1 truncate">
@@ -312,14 +312,14 @@ export function SidebarNav({
       </Fragment>
     );
     const rowClass =
-      "flex min-h-8 items-center gap-2 rounded-md py-1.5 pl-2.5 pr-7 text-[13px] transition-colors";
+      "flex min-h-8 items-center gap-2 rounded-xs py-1.5 pl-2.5 pr-7 text-[13px] transition-colors";
 
     return (
       <div
         {...handlers}
         key={href}
         style={style as CSSProperties}
-        className={`group/nav relative rounded-md ${
+        className={`group/nav relative rounded-xs ${
           dragging
             ? "bg-[var(--secondary)] shadow-lg ring-1 ring-border/70"
             : ""
@@ -382,7 +382,7 @@ export function SidebarNav({
             // hover here — no surface tint, unlike the feature rows above — so
             // the heading stays a step below them instead of reading as a
             // ninth row.
-            className="group/more flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+            className="group/more flex w-full items-center gap-2 rounded-xs px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
           >
             <span className="flex w-[15px] shrink-0 items-center justify-center">
               <ChevronDown
@@ -398,7 +398,7 @@ export function SidebarNav({
                 "how much is hidden", a question the open group answers itself. */}
             <span
               aria-hidden={moreExpanded}
-              className={`${EASE_CLASS} shrink-0 text-[10.5px] tabular-nums transition-all ${
+              className={`${EASE_CLASS} shrink-0 text-[12px] tabular-nums transition-all ${
                 moreExpanded
                   ? "scale-75 opacity-0"
                   : "opacity-45 group-hover/more:opacity-70"
@@ -489,7 +489,7 @@ export function SidebarHome({
     </>
   );
   const className =
-    "flex min-h-8 items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] transition-colors";
+    "flex min-h-8 items-center gap-2 rounded-xs px-2.5 py-1.5 text-[13px] transition-colors";
   return (
     <div className="shrink-0 px-2 pb-1 pt-1">
       <Link
@@ -567,7 +567,7 @@ function RailRow({
         <div
           aria-label={`${label} — ${lockedTooltip}`}
           aria-disabled
-          className="relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-xl text-muted-foreground/40"
+          className="relative flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-lg text-muted-foreground/40"
         >
           <Icon size={18} strokeWidth={1.6} />
           <Lock
@@ -587,7 +587,7 @@ function RailRow({
         prefetch={false}
         onClick={href === "/chat" ? onHomeClick : undefined}
         aria-label={label}
-        className={`relative flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-150 ${
+        className={`relative flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-150 ${
           active
             ? "bg-[var(--accent)] text-[var(--foreground)] shadow-sm"
             : "text-foreground/85 hover:bg-background/60 hover:text-[var(--foreground)]"
@@ -622,7 +622,7 @@ function FloatingPanel({
         transform: position.openUpward ? "translateY(-100%)" : undefined,
         transformOrigin: position.openUpward ? "bottom" : "top",
       }}
-      className="fixed z-[100] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[12px] shadow-xl"
+      className="fixed z-[100] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[12px] shadow-xl"
     >
       <div style={{ width: MENU_WIDTH - 12 }}>{children}</div>
     </div>
@@ -643,7 +643,7 @@ function MenuRow({
       type="button"
       role="menuitem"
       onClick={onClick}
-      className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+      className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
     >
       <Icon size={13} strokeWidth={1.7} className="shrink-0" />
       <span className="min-w-0 flex-1 truncate">{label}</span>

@@ -47,7 +47,7 @@ const BK_DRAFT_CH = [
   .bk-wrap{max-width:var(--page-max);margin:0 auto;padding:34px 40px 90px}
   .bk-hero{display:flex;align-items:flex-end;gap:16px;margin-bottom:26px}
   .bk-hero h1{font-family:var(--serif);font-size:38px;line-height:1.15;margin:0 0 6px}
-  .bk-cover{position:relative;border-radius:6px 12px 12px 6px;padding:16px 14px 14px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 rgba(0,0,0,.08),0 6px 16px rgba(60,50,30,.10);overflow:hidden;color:#1B1B1A}
+  .bk-cover{position:relative;border-radius:5px 12px 12px 5px;padding:16px 14px 14px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 rgba(0,0,0,.08),0 6px 16px rgba(60,50,30,.10);overflow:hidden;color:#1B1B1A}
   .bk-cover .t{font-family:var(--serif);font-weight:700;line-height:1.3}
   .bk-cover .s{font-size:12px;color:rgba(27,27,26,.72)}
   .bk-cover svg.dec{position:absolute;right:-10px;bottom:-10px;opacity:.35}
@@ -64,7 +64,7 @@ const BK_DRAFT_CH = [
   .bk-st{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--sub)}
   .bk-st.ok{color:var(--ok)}.bk-st.bad{color:var(--bad)}.bk-st.run{color:var(--warnt)}
   .bk-vis{display:inline-flex;background:#ECEAE3;border-radius:14px;padding:2px}
-  .bk-vis button{height:24px;padding:0 10px;border-radius:12px;font-size:12px;color:var(--sub);display:inline-flex;align-items:center;gap:4px}
+  .bk-vis button{height:24px;padding:0 10px;border-radius:999px;font-size:12px;color:var(--sub);display:inline-flex;align-items:center;gap:4px}
   .bk-vis button.on{background:#fff;color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
   .bk-foot{display:flex;align-items:center;gap:8px;margin-top:auto}
   .bk-foot .btn{flex:1}
@@ -72,7 +72,7 @@ const BK_DRAFT_CH = [
   .bk-dots:hover{background:#fff}
   .bk-menu{position:absolute;top:56px;right:22px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(40,35,25,.12);padding:6px;width:150px}
   .bk-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;font-size:13.5px;text-align:left}
-  .bk-menu button:hover{background:#F4F2EC}
+  .bk-menu button:hover{background:#F3F1EB}
   .bk-menu .dg{color:var(--bad)}
   .bk-new{border:1.5px dashed #C9C4B8;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--sub);min-height:340px;width:100%}
   .bk-new:hover{border-color:#9C978B;color:var(--ink);background:var(--inset)}
@@ -101,17 +101,17 @@ const BK_DRAFT_CH = [
   .bk-ch .goal input{flex:1;border:1px solid var(--line2);border-radius:8px;padding:5px 8px;outline:none;background:var(--inset);font-size:13.5px}
   .bk-ch .goal input:focus{border-color:#9C978B;background:#fff}
   .bk-ty{display:flex;gap:6px;flex-wrap:wrap}
-  .bk-ty button{height:26px;padding:0 10px;border-radius:13px;border:1px solid var(--line);font-size:12.5px;color:var(--sub);background:#fff}
+  .bk-ty button{height:26px;padding:0 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--sub);background:#fff}
   .bk-ty button.on{background:var(--ink);border-color:var(--ink);color:#fff}
   .bk-ty button:disabled{cursor:default;opacity:.75}
   .bk-ch .tools{display:flex;gap:2px}
   .bk-ch .tools button{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--sub)}
-  .bk-ch .tools button:hover{background:#F0EEE8;color:var(--ink)}
+  .bk-ch .tools button:hover{background:#EFEEE8;color:var(--ink)}
   .bk-ch .tools button.dis{opacity:.35;pointer-events:none}
   .bk-chs{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);margin-top:10px}
   .bk-chs.ok{color:var(--ok)}.bk-chs.run{color:var(--warnt)}
   .bk-chs .prog{width:140px}
-  .bk-ch.gen{background:#FFFBF1;border-color:#EBD7AE}
+  .bk-ch.gen{background:#FFF9EC;border-color:#EBD7AE}
   .bk-side{position:sticky;top:0;display:flex;flex-direction:column;gap:14px}
   .bk-side .card{padding:18px 20px}
   .bk-kv{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line2);font-size:13.5px}
@@ -122,7 +122,7 @@ const BK_DRAFT_CH = [
 })();
 
 function bkCover(b, extra = "") {
-  const c = (AV[b.k] || {}).c || "#DDD7CA";
+  const c = (AV[b.k] || {}).c || "#E6E1D6";
   return `<div class="bk-cover" style="background:${c}">${extra}<div class="t">${b.n}</div><div class="s">${b.sub || "陈一诺 编"}</div>
     <svg class="dec" width="110" height="110" viewBox="0 0 110 110" fill="none" stroke="#1B1B1A" stroke-width="1.5"><path d="M10 100L100 10M30 100l70-70M10 80l70-70"/><circle cx="70" cy="70" r="26"/></svg></div>`;
 }
@@ -385,7 +385,7 @@ Object.assign(HANDLERS, {
   "bk-confirm": (b) => {
     const t = document.getElementById("bk-ptitle").value.trim() || BK.plan.title;
     b.classList.add("dis");
-    b.innerHTML = '<span class="spin" style="border-color:#8A877F;border-top-color:#fff"></span>正在生成主线…';
+    b.innerHTML = '<span class="spin" style="border-color:#8A867C;border-top-color:#fff"></span>正在生成主线…';
     setTimeout(() => {
       closeModal();
       BK.view = "spine"; BK.spineTitle = t; BK.step = 3;

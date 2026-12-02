@@ -54,7 +54,7 @@ export const ADMIN_ITEMS: AdminItem[] = [
 function PendingBadge({ count }: { count: number | null }) {
   if (!count) return null;
   return (
-    <span className="ml-auto rounded-full bg-[var(--primary)] px-1.5 text-[11px] font-semibold text-[var(--primary-foreground)]" data-testid="pending-count">
+    <span className="ml-auto rounded-full bg-[var(--primary)] px-1.5 text-[12px] font-semibold text-[var(--primary-foreground)]" data-testid="pending-count">
       {count}
     </span>
   );
@@ -75,7 +75,7 @@ export function AdminSidebar() {
           return (
             <Link key={item.href} href={item.href} prefetch={false}
               aria-current={active ? "page" : undefined}
-              className={`flex items-center gap-2.5 rounded-xl px-3 py-2 text-[14px] transition-colors ${
+              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] transition-colors ${
                 active ? "bg-[var(--accent)] font-semibold text-[var(--foreground)]" : "text-[var(--foreground)] hover:bg-[var(--secondary)]"
               }`}>
               <Icon size={16} strokeWidth={1.7} className="shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />

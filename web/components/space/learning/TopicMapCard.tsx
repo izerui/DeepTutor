@@ -37,7 +37,7 @@ export function TopicMapCard({
   // The card is a box rather than a link so a footer may carry buttons
   // (interactive content cannot nest inside a link).
   return (
-    <div className="mastery-map-card group overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
+    <div className="mastery-map-card group overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
       <Link
         href={href ?? masteryTopicRoute(topic.path_id, topic.content_workspace_id)}
         aria-label={t('Open {{name}}, {{mastered}} of {{total}} knowledge points complete', {
@@ -45,7 +45,7 @@ export function TopicMapCard({
           mastered,
           total,
         })}
-        className={`block ${footer ? 'rounded-t-xl' : 'rounded-xl'} focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]`}
+        className={`block ${footer ? 'rounded-t-lg' : 'rounded-lg'} focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]`}
       >
         <div className="flex items-center gap-2 px-4 pt-3">
           <WorkspaceLabel row={topic} />
@@ -60,7 +60,7 @@ export function TopicMapCard({
             progress={progress}
           />
         </div>
-        <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--border)] px-4 py-3 text-[11px] text-[var(--muted-foreground)]">
+        <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-[var(--border)] px-4 py-3 text-[12px] text-[var(--muted-foreground)]">
           <span>{t('{{count}} modules', { count: map.modules.length })}</span>
           <span>
             {mastered}/{total} {t('knowledge points')}

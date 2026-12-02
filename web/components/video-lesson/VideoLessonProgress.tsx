@@ -59,7 +59,7 @@ export default function VideoLessonProgress({
         })}
       </ol>
       {progress.message ? (
-        <p className="mt-2 text-[11px] text-[var(--muted-foreground)]">
+        <p className="mt-2 text-[12px] text-[var(--muted-foreground)]">
           {progress.message}
         </p>
       ) : null}

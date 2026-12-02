@@ -227,7 +227,7 @@ export function WatchingBrowser({
             }}
           >
             <input
-              className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3"
+              className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-4 py-3"
               aria-label={t('Search videos or paste a video link')}
               placeholder={t('Search videos or paste a video link')}
               value={input}
@@ -324,7 +324,7 @@ export function WatchingBrowser({
                           )
                       }}
                     >
-                      <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl bg-[var(--muted)]">
+                      <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-[var(--muted)]">
                         {thumbnail ? (
                           <img
                             src={thumbnail}
@@ -337,7 +337,7 @@ export function WatchingBrowser({
                           <Play size={28} />
                         )}
                         {!isPlaylist && (
-                          <span className="absolute bottom-2 right-2 rounded bg-black/75 px-1.5 py-0.5 text-xs text-white">
+                          <span className="absolute bottom-2 right-2 rounded-xs bg-black/75 px-1.5 py-0.5 text-xs text-white">
                             {Math.floor((item.lengthSeconds || 0) / 60)}:
                             {String((item.lengthSeconds || 0) % 60).padStart(2, '0')}
                           </span>

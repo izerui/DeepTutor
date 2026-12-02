@@ -1330,7 +1330,6 @@
   "Animator settings": "Animator settings",
   "Visualize settings": "Visualize settings",
   "Research settings": "Research settings",
-  "Confirm": "Confirm",
   "Confirmed": "Confirmed",
   "Edit any field to update settings.": "Edit any field to update settings.",
   "Confirm settings to enable sending.": "Confirm settings to enable sending.",
@@ -6902,5 +6901,6 @@
   "Filter by kind": "Filter by kind",
   "Search courses, books and practice sets": "Search courses, books and practice sets",
   "Nothing new in the learning market yet.": "Nothing new in the learning market yet.",
-  "Nothing of this kind yet.": "Nothing of this kind yet."
+  "Nothing of this kind yet.": "Nothing of this kind yet.",
+  "Use these settings": "Use these settings"
 }

@@ -35,7 +35,7 @@ function SourcePage({ page }: { page: Page }) {
   // 403 in a path's context) is a failed image like anywhere else.
   const closed =
     state.kind === "error" && state.status === 403 && state.code === AUTHOR_PATH_UNAVAILABLE_CODE;
-  return <figure className="my-3 rounded-lg border border-[var(--border)] p-2">
+  return <figure className="my-3 rounded-sm border border-[var(--border)] p-2">
     <figcaption className="mb-2 break-words text-xs text-[var(--muted-foreground)]">{page.title}</figcaption>
     {url ? <div className="h-96 w-full"><ImagePreview url={url} filename={page.title} /></div>
       : <p role="status" className="text-sm">{closed ? t(COURSE_UNAVAILABLE_KEY) : state.kind === "error" ? t("Failed to load image.") : t("Loading...")}</p>}

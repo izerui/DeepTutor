@@ -92,7 +92,7 @@ export default function KbHistoryTab({
   const timeline = kbServerTimeline(kb, t);
   return (
     <div className="space-y-6">
-      <section className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-5 py-4">
+      <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] px-5 py-4">
         {timeline.length === 0 ? (
           <p className="text-[14px] text-[var(--muted-foreground)]">
             {t("No changes recorded yet.")}
@@ -126,7 +126,7 @@ export default function KbHistoryTab({
         {history.length > 0 ? (
           <KbUpdateHistory entries={history} onClear={onClearHistory} />
         ) : (
-          <p className="rounded-[18px] border border-dashed border-[var(--border)] px-4 py-5 text-center text-[13px] text-[var(--muted-foreground)]">
+          <p className="rounded-3xl border border-dashed border-[var(--border)] px-4 py-5 text-center text-[13px] text-[var(--muted-foreground)]">
             {t("No uploads or rebuilds from this browser yet.")}
           </p>
         )}

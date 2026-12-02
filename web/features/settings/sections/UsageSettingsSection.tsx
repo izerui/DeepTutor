@@ -61,13 +61,13 @@ export default function UsageSettingsSection() {
         description={t('Model usage across conversations, personalized learning, and background tasks.')}
       />
       <div className="mb-6 flex items-center justify-between gap-3">
-        <div className="inline-flex items-center gap-3 rounded-lg border border-[var(--border)] px-1 py-1">
+        <div className="inline-flex items-center gap-3 rounded-sm border border-[var(--border)] px-1 py-1">
           <button
             type="button"
             aria-label={t('Previous year')}
             disabled={year <= 1970}
             onClick={() => changeYear(year - 1)}
-            className="rounded-md p-1.5 hover:bg-[var(--muted)] disabled:opacity-30"
+            className="rounded-xs p-1.5 hover:bg-[var(--muted)] disabled:opacity-30"
           >
             <ChevronLeft size={15} />
           </button>
@@ -77,7 +77,7 @@ export default function UsageSettingsSection() {
             aria-label={t('Next year')}
             disabled={year >= currentYear}
             onClick={() => changeYear(year + 1)}
-            className="rounded-md p-1.5 hover:bg-[var(--muted)] disabled:opacity-30"
+            className="rounded-xs p-1.5 hover:bg-[var(--muted)] disabled:opacity-30"
           >
             <ChevronRight size={15} />
           </button>
@@ -87,7 +87,7 @@ export default function UsageSettingsSection() {
           aria-label={t('Refresh usage')}
           disabled={loading}
           onClick={() => setRevision(value => value + 1)}
-          className="rounded-lg p-2 text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-40"
+          className="rounded-sm p-2 text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-40"
         >
           <RefreshCw size={15} className={loading ? 'animate-spin' : ''} />
         </button>
@@ -95,7 +95,7 @@ export default function UsageSettingsSection() {
       {error && (
         <div
           role="alert"
-          className="mb-5 flex items-center justify-between rounded-lg bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-xs text-[var(--destructive)]"
+          className="mb-5 flex items-center justify-between rounded-sm bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-xs text-[var(--destructive)]"
         >
           <span>
             {t('Unable to load usage statistics.')}
@@ -148,10 +148,10 @@ export default function UsageSettingsSection() {
               </span>
             </div>
             {models.length ? (
-              <div className="overflow-x-auto rounded-xl border border-[var(--border)]">
+              <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
                 <table className="w-full min-w-[720px] text-xs tabular-nums">
                   <thead>
-                    <tr className="border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] text-[11px] text-[var(--muted-foreground)]">
+                    <tr className="border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] text-[12px] text-[var(--muted-foreground)]">
                       {[
                         t('Model'),
                         t('Total tokens'),
@@ -184,7 +184,7 @@ export default function UsageSettingsSection() {
                         >
                           <span className="block">{model.model}</span>
                           {model.provider && (
-                            <span className="mt-1 block text-[10px] font-normal text-[var(--muted-foreground)]">
+                            <span className="mt-1 block text-[12px] font-normal text-[var(--muted-foreground)]">
                               {model.provider}
                             </span>
                           )}
@@ -212,7 +212,7 @@ export default function UsageSettingsSection() {
                 </table>
               </div>
             ) : (
-              <div className="rounded-xl border border-dashed border-[var(--border)] px-5 py-10 text-center text-sm text-[var(--muted-foreground)]">
+              <div className="rounded-lg border border-dashed border-[var(--border)] px-5 py-10 text-center text-sm text-[var(--muted-foreground)]">
                 {t('No recorded model usage for this year.')}
               </div>
             )}

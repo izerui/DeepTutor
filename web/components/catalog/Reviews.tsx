@@ -22,7 +22,7 @@ import { catalogError, formatDay } from "./catalog-format";
 import { ReportForm } from "./ReportForm";
 
 const textareaClass =
-  "min-h-16 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2 text-[13px] outline-none focus:border-[var(--ring)]";
+  "min-h-16 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2 text-[13px] outline-none focus:border-[var(--ring)]";
 
 /** An average rounded to one decimal: 4.25 → "4.3". */
 export const formatRating = (value: number) => (Math.round(value * 10) / 10).toFixed(1);
@@ -32,7 +32,7 @@ export function Stars({ value, size = 13 }: { value: number; size?: number }) {
   const { t } = useTranslation();
   const filled = Math.round(value);
   return (
-    <span className="inline-flex items-center text-amber-500" role="img" aria-label={t("{{rating}} out of 5 stars", { rating: formatRating(value) })}>
+    <span className="inline-flex items-center text-warning" role="img" aria-label={t("{{rating}} out of 5 stars", { rating: formatRating(value) })}>
       {[1, 2, 3, 4, 5].map((n) => (
         <Star key={n} size={size} aria-hidden fill={n <= filled ? "currentColor" : "none"} className={n <= filled ? "" : "text-[var(--muted-foreground)]"} />
       ))}
@@ -47,7 +47,7 @@ function StarPicker({ value, onChange }: { value: number; onChange: (stars: numb
     <div role="radiogroup" aria-label={t("Stars")} className="inline-flex items-center gap-0.5">
       {[1, 2, 3, 4, 5].map((n) => (
         <button key={n} type="button" role="radio" aria-checked={value === n} aria-label={t("{{count}} of 5 stars", { count: n })}
-          className="rounded p-0.5 text-amber-500 hover:bg-[var(--muted)]" onClick={() => onChange(n)}>
+          className="rounded-xs p-0.5 text-warning hover:bg-[var(--muted)]" onClick={() => onChange(n)}>
           <Star size={18} aria-hidden fill={n <= value ? "currentColor" : "none"} className={n <= value ? "" : "text-[var(--muted-foreground)]"} />
         </button>
       ))}
@@ -71,7 +71,7 @@ function ReviewForm({
   const [stars, setStars] = useState(mine?.stars ?? 0);
   const [text, setText] = useState(mine?.text ?? "");
   return (
-    <form className="space-y-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3" data-testid="review-form"
+    <form className="space-y-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3" data-testid="review-form"
       onSubmit={(e) => {
         e.preventDefault();
         if (stars >= 1) onSave(stars, text.trim());
@@ -83,7 +83,7 @@ function ReviewForm({
       <div className="flex flex-wrap items-center gap-2">
         <button type="submit" className={primaryClass} disabled={busy || stars < 1}>{t("Save review")}</button>
         {onCancel && <button type="button" className={actionClass} onClick={onCancel}>{t("Cancel")}</button>}
-        <span className="ml-auto text-[11px] text-[var(--muted-foreground)]">{text.length} / {REVIEW_TEXT_MAX}</span>
+        <span className="ml-auto text-[12px] text-[var(--muted-foreground)]">{text.length} / {REVIEW_TEXT_MAX}</span>
       </div>
     </form>
   );
@@ -102,7 +102,7 @@ function ReplyForm({ initial, busy, onSave, onCancel }: { initial: string; busy:
           {text.trim() || !initial ? t("Save reply") : t("Remove reply")}
         </button>
         <button type="button" className={actionClass} onClick={onCancel}>{t("Cancel")}</button>
-        <span className="ml-auto text-[11px] text-[var(--muted-foreground)]">{text.length} / {REVIEW_REPLY_MAX}</span>
+        <span className="ml-auto text-[12px] text-[var(--muted-foreground)]">{text.length} / {REVIEW_REPLY_MAX}</span>
       </div>
     </form>
   );
@@ -179,7 +179,7 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
   }, [loaded]);
 
   if (!data) {
-    return error ? <p role="alert" className="text-[12px] text-red-600">{error}</p> : null;
+    return error ? <p role="alert" className="text-[12px] text-destructive">{error}</p> : null;
   }
   const mine = data.mine;
   const showForm = data.can_review && (!mine || editing);
@@ -198,7 +198,7 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
           <span className="text-[12.5px] text-[var(--muted-foreground)]">{t("No reviews yet.")}</span>
         )}
       </div>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
 
       {showForm && (
         <ReviewForm key={mine?.updated_at ?? "new"} mine={mine} busy={busy}
@@ -207,7 +207,7 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
       )}
 
       {data.reviews.length > 0 && (
-        <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+        <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
           {data.reviews.map((review) => (
             <li key={review.user_id} className="space-y-1 p-3 text-[13px]" data-testid="review">
               <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
@@ -226,7 +226,7 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
                     </button>
                   )}
                   {review.can_delete && (
-                    <button type="button" className="text-red-600 hover:underline" disabled={busy}
+                    <button type="button" className="text-destructive hover:underline" disabled={busy}
                       aria-label={review.mine ? t("Delete my review") : t("Delete the review by {{name}}", { name: review.author || t("Learner") })}
                       onClick={() => {
                         if (!window.confirm(review.mine ? t("Delete your review?") : t("Delete this review?"))) return;
@@ -248,8 +248,8 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
               </div>
               {review.text && <p className="whitespace-pre-line">{review.text}</p>}
               {review.reply && replying !== review.user_id && (
-                <div className="mt-1 rounded-lg bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] p-2 text-[12.5px]" data-testid="review-reply">
-                  <p className="text-[11.5px] font-medium text-[var(--muted-foreground)]">{t("Author's reply")}</p>
+                <div className="mt-1 rounded-sm bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] p-2 text-[12.5px]" data-testid="review-reply">
+                  <p className="text-[12px] font-medium text-[var(--muted-foreground)]">{t("Author's reply")}</p>
                   <p className="whitespace-pre-line">{review.reply}</p>
                 </div>
               )}

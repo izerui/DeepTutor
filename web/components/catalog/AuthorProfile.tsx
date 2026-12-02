@@ -14,8 +14,8 @@ import { ItemCard } from "./ItemCard";
 import { formatRating } from "./Reviews";
 import { useTaxonomy } from "./useTaxonomy";
 
-const stat = "min-w-[9rem] rounded-xl border border-[var(--border)] px-3 py-2";
-const statLabel = "text-[11.5px] text-[var(--muted-foreground)]";
+const stat = "min-w-[9rem] rounded-lg border border-[var(--border)] px-3 py-2";
+const statLabel = "text-[12px] text-[var(--muted-foreground)]";
 const statValue = "mt-0.5 text-[14px] font-medium text-[var(--foreground)]";
 
 /** An author's page (§5.1): their name, their items, ratings and learners, their items by kind. */
@@ -48,9 +48,9 @@ export default function AuthorProfile() {
       <div>
         {back}
         {error || !id ? (
-          <p role="alert" className="text-[13px] text-red-600">{error || t("Not found.")}</p>
+          <p role="alert" className="text-[13px] text-destructive">{error || t("Not found.")}</p>
         ) : (
-          <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />
+          <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
         )}
       </div>
     );
@@ -72,7 +72,7 @@ export default function AuthorProfile() {
           <dd className={`${statValue} inline-flex items-center gap-1`}>
             {author.rating != null && author.rating_count > 0 ? (
               <>
-                <Star size={14} aria-hidden className="text-amber-500" fill="currentColor" />
+                <Star size={14} aria-hidden className="text-warning" fill="currentColor" />
                 {t("{{rating}} ({{count}} reviews)", { rating: formatRating(author.rating), count: author.rating_count })}
               </>
             ) : (

@@ -74,7 +74,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
             aria-label={t('Settings sections')}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
-            className="rounded-md p-2 hover:bg-accent"
+            className="rounded-xs p-2 hover:bg-accent"
           >
             <Menu size={20} />
           </button>
@@ -125,7 +125,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
               type="button"
               disabled={saving}
               onClick={() => setLeaving(false)}
-              className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm"
+              className="rounded-sm border border-[var(--border)] px-3 py-2 text-sm"
             >
               {t('Keep editing')}
             </button>
@@ -138,7 +138,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
                 if (saved) returnToApp()
                 else setLeaveFailed(true)
               }}
-              className="rounded-lg bg-[var(--foreground)] px-3 py-2 text-sm text-[var(--background)] disabled:opacity-40"
+              className="rounded-sm bg-[var(--foreground)] px-3 py-2 text-sm text-[var(--background)] disabled:opacity-40"
             >
               {t('Save draft and return')}
             </button>

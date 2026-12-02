@@ -97,7 +97,7 @@ export function SelectionSpeechToolbar({ rootRef }: { rootRef: RefObject<HTMLDiv
       role="toolbar"
       aria-label={t('Selected text')}
       onPointerDown={event => event.preventDefault()}
-      className="fixed z-[70] size-10 rounded-xl bg-[var(--foreground)] text-[var(--background)] shadow-lg"
+      className="fixed z-[70] size-10 rounded-lg bg-[var(--foreground)] text-[var(--background)] shadow-lg"
       style={{ left: passage.left, top: passage.top }}
     >
       <PlayAudioButton
@@ -105,7 +105,7 @@ export function SelectionSpeechToolbar({ rootRef }: { rootRef: RefObject<HTMLDiv
         content={passage.text}
         autoPlayFresh={false}
         selection
-        className="inline-flex size-10 items-center justify-center rounded-xl transition hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+        className="inline-flex size-10 items-center justify-center rounded-lg transition hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
       />
     </div>,
     document.body

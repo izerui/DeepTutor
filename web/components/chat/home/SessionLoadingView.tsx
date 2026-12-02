@@ -51,7 +51,7 @@ export default function SessionLoadingView({
           type="button"
           aria-label={t("Cancel")}
           onClick={onCancel}
-          className="absolute end-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+          className="absolute end-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         >
           <X className="h-4 w-4" />
         </button>
@@ -84,7 +84,7 @@ export default function SessionLoadingView({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] transition hover:bg-[var(--muted)]"
+          className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] transition hover:bg-[var(--muted)]"
         >
           <RotateCw className="h-3.5 w-3.5" />
           {t("Retry")}

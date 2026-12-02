@@ -274,7 +274,7 @@ PAGES.space = {
     const N = Object.fromEntries(SP_GRAPH.nodes.map((n) => [n.id, n]));
     return `<svg viewBox="0 0 710 440" width="100%" style="display:block">
       ${SP_GRAPH.edges.map((e) => { const a = N[e[0]], b = N[e[1]]; const on = SP.node === e[0] || SP.node === e[1]; return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${on ? "#6B6860" : "#D9D5CB"}" stroke-width="${on ? 2 : 1.5}"/>`; }).join("")}
-      ${SP_GRAPH.nodes.map((n) => `<g class="sp-gn ${SP.node === n.id ? "on" : ""}" data-a="sp-node" data-id="${n.id}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="${n.r + (SP.node === n.id ? 4 : 0)}" fill="${n.c}" stroke="${SP.node === n.id ? "#1B1B1A" : n.st || "rgba(0,0,0,.12)"}" stroke-width="${SP.node === n.id ? 2.5 : 1.5}"/><text x="${n.x}" y="${n.y + n.r + 18}" text-anchor="middle" font-size="13" fill="#2E2C28" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="PingFang SC, sans-serif" font-weight="${n.id === "me" || SP.node === n.id ? 600 : 400}">${n.t}</text>${n.id === "me" ? `<text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="15" fill="#fff" font-weight="600" font-family="PingFang SC, sans-serif">诺</text>` : ""}</g>`).join("")}
+      ${SP_GRAPH.nodes.map((n) => `<g class="sp-gn ${SP.node === n.id ? "on" : ""}" data-a="sp-node" data-id="${n.id}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="${n.r + (SP.node === n.id ? 4 : 0)}" fill="${n.c}" stroke="${SP.node === n.id ? "#1B1B1A" : n.st || "rgba(0,0,0,.12)"}" stroke-width="${SP.node === n.id ? 2.5 : 1.5}"/><text x="${n.x}" y="${n.y + n.r + 18}" text-anchor="middle" font-size="13" fill="#3C3A35" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="PingFang SC, sans-serif" font-weight="${n.id === "me" || SP.node === n.id ? 600 : 400}">${n.t}</text>${n.id === "me" ? `<text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="15" fill="#fff" font-weight="600" font-family="PingFang SC, sans-serif">诺</text>` : ""}</g>`).join("")}
       <g font-size="12" fill="#6B6860" font-family="PingFang SC, sans-serif"><circle cx="20" cy="20" r="6" fill="#F7D9CC"/><text x="32" y="24">知识点</text><circle cx="92" cy="20" r="6" fill="#F8E7E2" stroke="#B4442F"/><text x="104" y="24">易错规律</text><circle cx="176" cy="20" r="6" fill="#E8EFE9"/><text x="188" y="24">学习偏好</text></g>
     </svg>`;
   },
@@ -320,10 +320,10 @@ PAGES.space = {
 .sp-prev{border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:280px;background:var(--inset);line-height:1.8}
 .sp-prev h3{font-family:var(--serif);margin:0 0 8px;font-size:20px}.sp-prev p{margin:0 0 6px}
 .inp.err{border-color:var(--bad);box-shadow:0 0 0 3px var(--badbg)}
-.inp:disabled,.ta:disabled{background:#F4F2EC;color:#4D4A43}
+.inp:disabled,.ta:disabled{background:#F3F1EB;color:#4D4A43}
 .sp-sw{position:relative;display:inline-flex;align-items:center;cursor:pointer}
 .sp-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.sp-sw i{width:36px;height:20px;border-radius:10px;background:#D9D5CB;position:relative;transition:background .2s}
+.sp-sw i{width:36px;height:20px;border-radius:999px;background:#D9D5CB;position:relative;transition:background .2s}
 .sp-sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .sp-sw input:checked+i{background:var(--ok)}.sp-sw input:checked+i::after{transform:translateX(16px)}
 .sp-sw input:disabled+i{opacity:.45}
@@ -361,7 +361,7 @@ Object.assign(HANDLERS, {
       SP.jgen = false;
       const b = document.querySelector("[data-a=sp-jgen]"); if (b) b.disabled = false;
       const s = document.getElementById("sp-jsum");
-      if (s) s.innerHTML = `<div class="card sp-day rise" style="border-color:#D3E2D6;background:#F3F7F3"><div class="row"><b class="serif" style="font-size:18px">本周小结 · 11 月 25 日–12 月 1 日</b><span class="tag ok" style="margin-left:auto">刚生成</span></div><ul><li>学习 14.6 小时，答题 152 道，正确率从 64% 升到 71%</li><li>掌握 3 个知识点：两个重要极限、无穷小的比较、求导法则</li><li>反复出现的问题：隐函数求导漏乘 y′（已写进记忆 L3）</li><li>下周建议：先过第 6 关，再开微分中值定理；英语保持每天 2 篇</li></ul></div>`;
+      if (s) s.innerHTML = `<div class="card sp-day rise" style="border-color:#CFE0D3;background:#F3F7F3"><div class="row"><b class="serif" style="font-size:18px">本周小结 · 11 月 25 日–12 月 1 日</b><span class="tag ok" style="margin-left:auto">刚生成</span></div><ul><li>学习 14.6 小时，答题 152 道，正确率从 64% 升到 71%</li><li>掌握 3 个知识点：两个重要极限、无穷小的比较、求导法则</li><li>反复出现的问题：隐函数求导漏乘 y′（已写进记忆 L3）</li><li>下周建议：先过第 6 关，再开微分中值定理；英语保持每天 2 篇</li></ul></div>`;
     }, 1500);
   },
   "sp-pnew": () => { SP.pedit = "new"; SP.ptab = "edit"; PAGES.space.main(); document.getElementById("sp-pn").focus(); },

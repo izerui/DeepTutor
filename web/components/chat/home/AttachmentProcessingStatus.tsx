@@ -38,10 +38,10 @@ function phaseLabel(
 
 function PhaseIcon({ phase }: { phase: AttachmentProcessingPhase }) {
   if (phase === "completed") {
-    return <CheckCircle2 className="h-3.5 w-3.5 text-green-600" />;
+    return <CheckCircle2 className="h-3.5 w-3.5 text-success" />;
   }
   if (phase === "failed" || phase === "fallback") {
-    return <TriangleAlert className="h-3.5 w-3.5 text-amber-600" />;
+    return <TriangleAlert className="h-3.5 w-3.5 text-warning-foreground" />;
   }
   return (
     <LoaderCircle className="h-3.5 w-3.5 animate-spin text-[var(--primary)]" />
@@ -61,14 +61,14 @@ export default function AttachmentProcessingStatus({
       role="status"
       aria-live="polite"
       aria-label={t("Attachment processing")}
-      className="mx-3 mb-2 space-y-1 rounded-xl border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2"
+      className="mx-3 mb-2 space-y-1 rounded-lg border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2"
     >
       {items.map((item) => {
         const hasDetails =
           (item.phase === "failed" || item.phase === "fallback") &&
           item.detail;
         return (
-          <div key={item.attachmentId} className="text-[11px]">
+          <div key={item.attachmentId} className="text-[12px]">
             <div className="flex min-w-0 items-center gap-2">
               <span className="shrink-0" aria-hidden="true">
                 <PhaseIcon phase={item.phase} />

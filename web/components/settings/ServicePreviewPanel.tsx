@@ -202,7 +202,7 @@ function Preview({ service, profile, model }: Props) {
               type="file"
               accept=".wav,.mp3,.m4a,.webm,.ogg,.flac,audio/*"
               disabled={running}
-              className={`${inputClass} file:mr-3 file:rounded-md file:border-0 file:px-3 file:py-1.5 file:text-xs`}
+              className={`${inputClass} file:mr-3 file:rounded-xs file:border-0 file:px-3 file:py-1.5 file:text-xs`}
               onChange={e => {
                 clearResult()
                 const next = e.target.files?.[0] || null
@@ -285,7 +285,7 @@ function Preview({ service, profile, model }: Props) {
         <p
           role="status"
           aria-live="polite"
-          className={`text-xs leading-relaxed ${['failed', 'timeout', 'invalidAudio'].includes(state) ? 'text-red-600' : 'text-[var(--muted-foreground)]'}`}
+          className={`text-xs leading-relaxed ${['failed', 'timeout', 'invalidAudio'].includes(state) ? 'text-destructive' : 'text-[var(--muted-foreground)]'}`}
         >
           {t(`settings.servicePreview.status.${message}`)}
         </p>
@@ -296,7 +296,7 @@ function Preview({ service, profile, model }: Props) {
         </p>
       )}
       {result && !empty && (
-        <div className="space-y-3 rounded-lg bg-[var(--background)] p-3">
+        <div className="space-y-3 rounded-sm bg-[var(--background)] p-3">
           {result.text && (
             <p className="whitespace-pre-wrap break-words text-sm leading-relaxed">{result.text}</p>
           )}
@@ -325,7 +325,7 @@ function Preview({ service, profile, model }: Props) {
             <img
               src={result.url}
               alt={text}
-              className="max-h-96 w-full rounded-lg object-contain"
+              className="max-h-96 w-full rounded-sm object-contain"
             />
           )}
           {result.kind === 'video' && result.url && (
@@ -334,7 +334,7 @@ function Preview({ service, profile, model }: Props) {
               preload="metadata"
               src={result.url}
               aria-label={text}
-              className="max-h-96 w-full rounded-lg"
+              className="max-h-96 w-full rounded-sm"
             />
           )}
           {result.url && (

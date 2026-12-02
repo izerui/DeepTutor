@@ -45,7 +45,7 @@ export default function OfficeTextPreview({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-start gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-5 py-2.5 text-[11px] text-[var(--muted-foreground)]">
+      <div className="flex items-start gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-5 py-2.5 text-[12px] text-[var(--muted-foreground)]">
         <Info size={13} strokeWidth={1.6} className="mt-px shrink-0" />
         <p>
           {t(

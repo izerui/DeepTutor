@@ -39,7 +39,7 @@ export function LearnerProfileCard({ profile, authorPath }: { profile: LearnerPr
     : [];
 
   return (
-    <section className="flex min-h-0 shrink-0 flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] lg:max-h-[46%]">
+    <section className="flex min-h-0 shrink-0 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] lg:max-h-[46%]">
       <div className="flex shrink-0 items-center gap-2 border-b border-[var(--border)] bg-[var(--secondary)] px-4 py-2.5">
         <UserRound className="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
         <h2 className="text-[12px] font-semibold text-[var(--foreground)]">
@@ -58,7 +58,7 @@ export function LearnerProfileCard({ profile, authorPath }: { profile: LearnerPr
         <dl className="min-h-0 flex-1 divide-y divide-[var(--border)] overflow-y-auto">
           {rows.map(([label, value]) => (
             <div key={label} className="px-4 py-2.5">
-              <dt className="text-[11px] text-[var(--muted-foreground)]">
+              <dt className="text-[12px] text-[var(--muted-foreground)]">
                 {label}
               </dt>
               <dd className="mt-0.5 text-[12px] leading-5 text-[var(--foreground)]">
@@ -66,7 +66,7 @@ export function LearnerProfileCard({ profile, authorPath }: { profile: LearnerPr
               </dd>
             </div>
           ))}
-          <p className="px-4 py-2.5 text-[11px] leading-4 text-[var(--muted-foreground)]">
+          <p className="px-4 py-2.5 text-[12px] leading-4 text-[var(--muted-foreground)]">
             {t("Tell the tutor in a session if any of this has changed.")}
           </p>
         </dl>

@@ -108,7 +108,7 @@ export function UsageFooter({ turn, session }: { turn: UsageSummary; session: Us
         aria-controls={id}
         aria-haspopup="dialog"
         onClick={() => setOpen(!open)}
-        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
+        className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--primary)]"
       >
         <Database size={12} aria-hidden="true" />
         <span>
@@ -129,7 +129,7 @@ export function UsageFooter({ turn, session }: { turn: UsageSummary; session: Us
             aria-label={t('Token usage and performance')}
             tabIndex={-1}
             style={position}
-            className="fixed z-[100] w-[272px] max-w-[calc(100vw-24px)] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--foreground)] shadow-lg outline-none"
+            className="fixed z-[100] w-[272px] max-w-[calc(100vw-24px)] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs text-[var(--foreground)] shadow-lg outline-none"
           >
             <div
               className="mb-3 flex items-center gap-1"
@@ -144,7 +144,7 @@ export function UsageFooter({ turn, session }: { turn: UsageSummary; session: Us
                   onClick={() => {
                     setScope(value)
                   }}
-                  className={`flex-1 rounded-md px-2 py-1 text-[11px] transition-colors ${scope === value ? 'bg-[var(--muted)] font-medium' : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]'}`}
+                  className={`flex-1 rounded-xs px-2 py-1 text-[12px] transition-colors ${scope === value ? 'bg-[var(--muted)] font-medium' : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]'}`}
                 >
                   {value === 'turn' ? t('This turn') : t('This session')}
                 </button>
@@ -156,7 +156,7 @@ export function UsageFooter({ turn, session }: { turn: UsageSummary; session: Us
                   setOpen(false)
                   anchor.current?.focus()
                 }}
-                className="ml-1 rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+                className="ml-1 rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
               >
                 <X size={13} />
               </button>
@@ -170,8 +170,8 @@ export function UsageFooter({ turn, session }: { turn: UsageSummary; session: Us
             <dl className="space-y-1.5">
               {rows.map(([label, value]) => (
                 <div key={label} className="flex items-baseline justify-between gap-4">
-                  <dt className="text-[11px] leading-4 text-[var(--muted-foreground)]">{label}</dt>
-                  <dd className="shrink-0 text-[11px] leading-4 font-medium tabular-nums">
+                  <dt className="text-[12px] leading-4 text-[var(--muted-foreground)]">{label}</dt>
+                  <dd className="shrink-0 text-[12px] leading-4 font-medium tabular-nums">
                     {value}
                   </dd>
                 </div>

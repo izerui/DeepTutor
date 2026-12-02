@@ -250,7 +250,7 @@ function AttachmentStrip({
           return (
             <div
               key={`${attachment.filename}-${index}`}
-              className="h-14 w-14 overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)]"
+              className="h-14 w-14 overflow-hidden rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)]"
               title={attachment.filename}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -269,10 +269,10 @@ function AttachmentStrip({
         return (
           <div
             key={`${attachment.filename}-${index}`}
-            className="flex max-w-[190px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_80%,transparent)] px-2 py-1.5"
+            className="flex max-w-[190px] items-center gap-2 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_80%,transparent)] px-2 py-1.5"
             title={attachment.filename}
           >
-            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
+            <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xs bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
               {attachment.filename ? (
                 <Icon size={15} strokeWidth={1.5} className={spec.tint} />
               ) : (
@@ -280,10 +280,10 @@ function AttachmentStrip({
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[11px] font-medium text-[var(--foreground)]">
+              <div className="truncate text-[12px] font-medium text-[var(--foreground)]">
                 {attachment.filename}
               </div>
-              <div className="truncate text-[9px] uppercase text-[var(--muted-foreground)]">
+              <div className="truncate text-[12px] uppercase text-[var(--muted-foreground)]">
                 {sizeLabel ? `${spec.label} · ${sizeLabel}` : spec.label}
               </div>
             </div>
@@ -1195,7 +1195,7 @@ export default function PartnerChat({
             <button
               type="button"
               onClick={() => setHistoryRetry((value) => value + 1)}
-              className="rounded-md border border-[var(--border)] px-2 py-1 text-[var(--foreground)]"
+              className="rounded-xs border border-[var(--border)] px-2 py-1 text-[var(--foreground)]"
             >
               {t("Retry")}
             </button>
@@ -1228,7 +1228,7 @@ export default function PartnerChat({
                 type="button"
                 onClick={() => void loadOlder()}
                 disabled={loadingOlder}
-                className="self-center rounded-md border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-50"
+                className="self-center rounded-xs border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-50"
               >
                 {loadingOlder ? t("Loading...") : t("Load older messages")}
               </button>
@@ -1369,7 +1369,7 @@ export default function PartnerChat({
         {paused ? (
           <div className="mb-2">{pausedNotice}</div>
         ) : !connected ? (
-          <p className="mb-1 text-center text-[11px] text-[var(--muted-foreground)]">
+          <p className="mb-1 text-center text-[12px] text-[var(--muted-foreground)]">
             {t("Connecting…")}
           </p>
         ) : null}

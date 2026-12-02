@@ -104,7 +104,7 @@ export function FolderDialog({
         aria-modal="true"
         aria-labelledby={headingId}
         onSubmit={submit}
-        className="w-full max-w-[380px] rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg"
+        className="w-full max-w-[380px] rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg"
       >
         <h2 id={headingId} className="font-serif text-[17px] font-semibold">
           {collection ? t("Edit collection") : t("New collection")}
@@ -124,12 +124,12 @@ export function FolderDialog({
             maxLength={300}
             placeholder={t("Untitled collection")}
             aria-label={t("Collection name")}
-            className="h-9 min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-[13px] outline-none transition placeholder:text-[var(--muted-foreground)] focus:border-[var(--ring)]"
+            className="h-9 min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 text-[13px] outline-none transition placeholder:text-[var(--muted-foreground)] focus:border-[var(--ring)]"
           />
         </div>
 
         <fieldset className="mt-4">
-          <legend className="text-[11.5px] font-medium text-[var(--muted-foreground)]">
+          <legend className="text-[12px] font-medium text-[var(--muted-foreground)]">
             {t("Color")}
           </legend>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -158,14 +158,14 @@ export function FolderDialog({
 
         {askWorkspace && (
           <label className="mt-4 block">
-            <span className="text-[11.5px] font-medium text-[var(--muted-foreground)]">
+            <span className="text-[12px] font-medium text-[var(--muted-foreground)]">
               {t("Workspace")}
             </span>
             <select
               value={destination}
               onChange={(event) => setDestination(event.target.value)}
               aria-label={t("Workspace")}
-              className="mt-2 h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 text-[13px] outline-none focus:border-[var(--ring)]"
+              className="mt-2 h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 text-[13px] outline-none focus:border-[var(--ring)]"
             >
               {destinations.map((row) => (
                 <option key={row.id} value={row.id}>
@@ -173,7 +173,7 @@ export function FolderDialog({
                 </option>
               ))}
             </select>
-            <span className="mt-1.5 block text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+            <span className="mt-1.5 block text-[12px] leading-relaxed text-[var(--muted-foreground)]">
               {t(
                 "The collection's files and reading conversations are kept in this workspace.",
               )}
@@ -182,7 +182,7 @@ export function FolderDialog({
         )}
 
         {error && (
-          <p role="alert" className="mt-3 text-[11px] text-[var(--destructive)]">
+          <p role="alert" className="mt-3 text-[12px] text-[var(--destructive)]">
             {error}
           </p>
         )}
@@ -191,14 +191,14 @@ export function FolderDialog({
           <button
             type="button"
             onClick={onClose}
-            className="h-8 rounded-lg px-3 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+            className="h-8 rounded-sm px-3 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
           >
             {t("Cancel")}
           </button>
           <button
             type="submit"
             disabled={working}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-[12px] font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[12px] font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:opacity-50"
           >
             {working && <Loader2 size={12} className="animate-spin" />}
             {collection ? t("Save") : t("Create")}

@@ -138,9 +138,9 @@ export function ListingPanel({
   if (loading || hidden) return null;
   if (!listing || !fields) {
     return error ? (
-      <p role="alert" className="text-[12px] text-red-600">{error}</p>
+      <p role="alert" className="text-[12px] text-destructive">{error}</p>
     ) : (
-      <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />
+      <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
     );
   }
 
@@ -182,13 +182,13 @@ export function ListingPanel({
       : privateItem && action === "relist" ? t("Make public and put back") : actionLabel(action, isAdmin, t);
 
   return (
-    <section aria-labelledby={`listing-${kind}-${itemId}`} className="space-y-3 rounded-xl border border-[var(--border)] p-3" data-testid="listing-panel">
+    <section aria-labelledby={`listing-${kind}-${itemId}`} className="space-y-3 rounded-lg border border-[var(--border)] p-3" data-testid="listing-panel">
       <div className="flex flex-wrap items-center gap-2">
         <h3 id={`listing-${kind}-${itemId}`} className="text-[13px] font-semibold">{t("Learning market")}</h3>
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${STATUS_TONE[listing.status] ?? ""}`} data-testid="listing-status">
+        <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[listing.status] ?? ""}`} data-testid="listing-status">
           {statusLabel(listing.status, t)}
         </span>
-        <span className="text-[11.5px] text-[var(--muted-foreground)]">
+        <span className="text-[12px] text-[var(--muted-foreground)]">
           {t("{{count}} learners", { count: listing.learners ?? 0 })}
         </span>
         {listing.status === "listed" && (
@@ -197,11 +197,11 @@ export function ListingPanel({
           </Link>
         )}
       </div>
-      <p className="text-[11.5px] text-[var(--muted-foreground)]">
+      <p className="text-[12px] text-[var(--muted-foreground)]">
         {t("Nobody receives it until they join from the learning market.")}
       </p>
       {showReason && (
-        <p role="note" className="rounded-lg bg-red-500/10 p-2 text-[12px] text-red-700">
+        <p role="note" className="rounded-sm bg-destructive-soft p-2 text-[12px] text-destructive-text">
           {listing.status === "rejected"
             ? t("Not approved: {{reason}}", { reason: listing.reason })
             : t("Taken out of the market by the platform: {{reason}}", { reason: listing.reason })}
@@ -216,10 +216,10 @@ export function ListingPanel({
         </label>
         <label className="block space-y-1">
           <span className="text-[12.5px] font-medium">{t("Introduction")}</span>
-          <textarea className="min-h-20 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2 text-[13px] outline-none focus:border-[var(--ring)]"
+          <textarea className="min-h-20 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2 text-[13px] outline-none focus:border-[var(--ring)]"
             value={fields.summary} maxLength={SUMMARY_MAX}
             onChange={(e) => setFields({ ...fields, summary: e.target.value })} />
-          <span className="block text-right text-[11px] text-[var(--muted-foreground)]">{fields.summary.length} / {SUMMARY_MAX}</span>
+          <span className="block text-right text-[12px] text-[var(--muted-foreground)]">{fields.summary.length} / {SUMMARY_MAX}</span>
         </label>
         {taxonomy ? (
           <TaxonomyPicker
@@ -228,7 +228,7 @@ export function ListingPanel({
             onChange={(next) => setFields({ ...fields, ...next })}
           />
         ) : taxonomyError ? (
-          <p role="alert" className="text-[12px] text-red-600">{taxonomyError}</p>
+          <p role="alert" className="text-[12px] text-destructive">{taxonomyError}</p>
         ) : null}
         <div className="space-y-1">
           <span className="text-[12.5px] font-medium">{t("Tags")}</span>
@@ -240,7 +240,7 @@ export function ListingPanel({
         <p className="text-[12px] text-[var(--muted-foreground)]">
           {t("It is still private. It becomes public when you submit; only people who join it can read it.")}
         </p>
-      ) : listing.not_ready && <p className="text-[12px] text-amber-700">{serverMessage(listing.not_ready, t)}</p>}
+      ) : listing.not_ready && <p className="text-[12px] text-warning-foreground">{serverMessage(listing.not_ready, t)}</p>}
       {(!listing.not_ready || privateItem) && missing && buttons.includes("submit") && (
         <p className="text-[12px] text-[var(--muted-foreground)]">{missing}</p>
       )}
@@ -259,7 +259,7 @@ export function ListingPanel({
           </button>
         ))}
       </div>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       {notice && <p role="status" className="text-[12px] text-[var(--muted-foreground)]">{notice}</p>}
     </section>
   );

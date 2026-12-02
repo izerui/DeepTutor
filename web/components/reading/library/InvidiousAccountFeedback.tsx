@@ -16,7 +16,7 @@ export default function InvidiousAccountFeedback() {
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   }, [params]);
   if (!message || dismissed) return null;
-  return <div role={result === "connected" ? "status" : "alert"} className="mb-4 flex items-center gap-3 rounded-lg border border-border p-3 text-sm">
+  return <div role={result === "connected" ? "status" : "alert"} className="mb-4 flex items-center gap-3 rounded-sm border border-border p-3 text-sm">
     <span className="flex-1">{t(message)}</span>
     <button type="button" onClick={() => setDismissed(true)}>{t("Dismiss")}</button>
   </div>;

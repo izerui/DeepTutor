@@ -65,19 +65,19 @@ export default function LightRagIndexingProvenance({
   ];
 
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-3 py-2.5">
+    <div className="rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-3 py-2.5">
       <div className="text-[12px] font-medium text-[var(--foreground)]">
         {title || t("Index configuration")}
       </div>
       {resolved.policy === "legacy_unpinned" && (
-        <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+        <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
           {t(
             "The historical indexing model is unknown. Queries remain available, but incremental uploads require a full rebuild.",
           )}
         </p>
       )}
       <dl
-        className={`mt-2 gap-1 text-[11px] ${compact ? "flex flex-wrap gap-x-4" : "grid"}`}
+        className={`mt-2 gap-1 text-[12px] ${compact ? "flex flex-wrap gap-x-4" : "grid"}`}
       >
         {rows.map(([label, value]) => (
           <div key={label} className="flex gap-2">

@@ -94,7 +94,7 @@ export default function PartnerSourcesStrip({
   return (
     <div
       data-testid="partner-sources"
-      className="mt-2 flex flex-col gap-1 rounded-xl border border-[var(--border)] bg-[var(--secondary)] px-3 py-2 text-[12.5px] text-[var(--muted-foreground)]"
+      className="mt-2 flex flex-col gap-1 rounded-lg border border-[var(--border)] bg-[var(--secondary)] px-3 py-2 text-[12.5px] text-[var(--muted-foreground)]"
     >
       {shown.map((group) => (
         <div key={`${group.kind}:${group.label}:${group.detail}:${group.url}`} className="flex min-w-0 items-center gap-1.5">

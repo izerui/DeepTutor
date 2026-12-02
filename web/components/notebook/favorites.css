@@ -175,7 +175,7 @@
 }
 .dt-fav-rail-label {
   padding: 14px 10px 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--muted-foreground);
 }
@@ -257,7 +257,7 @@
   margin-top: 6px;
   flex-shrink: 0;
   border-radius: 999px;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 650;
   font-variant-numeric: tabular-nums;
   color: var(--primary-foreground, #fff);
@@ -294,7 +294,7 @@
 .dt-fav-meta {
   display: block;
   margin-top: 5px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: color-mix(in srgb, var(--muted-foreground) 85%, transparent);
 }
 .dt-fav-preview-toggle {
@@ -495,7 +495,7 @@
 .dt-note-favorite-kind {
   display: block;
   overflow: hidden;
-  font-size: 11.5px;
+  font-size: 12px;
   line-height: 1.4;
   color: var(--muted-foreground);
   text-overflow: ellipsis;
@@ -625,7 +625,7 @@
 }
 .dt-fav-turn-role {
   margin-bottom: 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--muted-foreground);
 }
@@ -806,7 +806,7 @@
 .dt-fav-card-title {
   display: -webkit-box;
   overflow: hidden;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--foreground);
@@ -816,7 +816,7 @@
 .dt-fav-card-sub {
   display: block;
   margin-top: 2px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--muted-foreground);
 }
@@ -860,7 +860,7 @@
 }
 .dt-fav-card-more {
   padding-left: 28px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .dt-fav-card-edit {
@@ -908,7 +908,7 @@
 }
 .dt-fav-home-empty-title {
   margin-top: 6px;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   color: var(--foreground);
 }
@@ -1050,7 +1050,7 @@
 .dt-fav-record-title {
   display: block;
   overflow: hidden;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.45;
   color: var(--foreground);
@@ -1075,7 +1075,7 @@
   align-items: center;
   gap: 4px;
   margin-top: 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: color-mix(in srgb, var(--muted-foreground) 90%, transparent);
 }

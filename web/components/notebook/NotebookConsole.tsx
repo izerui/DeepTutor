@@ -46,7 +46,7 @@ function useWideLayout(): boolean {
   return wide
 }
 
-const SWATCHES = ['#6366F1', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#64748B']
+const SWATCHES = ['#6366F1', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#64748B'] // design:user-palette
 
 /** The course this visit is scoped to, resolved by the route. */
 export interface NotebookCourseScope {
@@ -360,7 +360,7 @@ export default function NotebookConsole({
                 onClick={() => setCreating(v => !v)}
                 aria-label={t('New notebook')}
                 aria-expanded={creating}
-                className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <Plus size={15} />
               </button>
@@ -368,7 +368,7 @@ export default function NotebookConsole({
           </div>
 
           {creating && (
-            <div className="flex flex-col gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
+            <div className="flex flex-col gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] p-2">
               <input
                 autoFocus
                 value={newName}
@@ -378,7 +378,7 @@ export default function NotebookConsole({
                   if (e.key === 'Escape') setCreating(false)
                 }}
                 placeholder={t('Notebook name')}
-                className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
               <input
                 value={newDescription}
@@ -388,21 +388,21 @@ export default function NotebookConsole({
                   if (e.key === 'Escape') setCreating(false)
                 }}
                 placeholder={t('Description (optional)')}
-                className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
               <div className="flex gap-1.5">
                 <button
                   type="button"
                   onClick={() => void handleCreate()}
                   disabled={!newName.trim()}
-                  className="flex-1 rounded-md bg-[var(--primary)] px-2 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                  className="flex-1 rounded-xs bg-[var(--primary)] px-2 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
                 >
                   {t('Create')}
                 </button>
                 <button
                   type="button"
                   onClick={() => setCreating(false)}
-                  className="rounded-md border border-[var(--border)] px-2 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  className="rounded-xs border border-[var(--border)] px-2 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 >
                   {t('Cancel')}
                 </button>
@@ -411,7 +411,7 @@ export default function NotebookConsole({
           )}
 
           {courseScope ? (
-            <div className="flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] py-1 pl-2 pr-1 text-[11px] text-[var(--muted-foreground)]">
+            <div className="flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--card)] py-1 pl-2 pr-1 text-[12px] text-[var(--muted-foreground)]">
               <School size={11} strokeWidth={1.8} className="shrink-0" />
               <Link
                 href={scopedUrl(`/courses/${courseScope.id}`)}
@@ -422,7 +422,7 @@ export default function NotebookConsole({
               <Link
                 href={scopedUrl('/notebooks')}
                 aria-label={t('Show every notebook')}
-                className="shrink-0 rounded p-0.5 transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="shrink-0 rounded-xs p-0.5 transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <X size={11} />
               </Link>
@@ -439,7 +439,7 @@ export default function NotebookConsole({
                 value={notebookQuery}
                 onChange={e => setNotebookQuery(e.target.value)}
                 placeholder={t('Filter notebooks')}
-                className="w-full rounded-md border border-[var(--border)] bg-[var(--background)] py-1.5 pl-7 pr-2 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                className="w-full rounded-xs border border-[var(--border)] bg-[var(--background)] py-1.5 pl-7 pr-2 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
             </div>
           )}
@@ -453,7 +453,7 @@ export default function NotebookConsole({
                 <form
                   key={notebook.id}
                   aria-label={t('Edit notebook')}
-                  className="mb-0.5 flex flex-col gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] p-2"
+                  className="mb-0.5 flex flex-col gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] p-2"
                   onSubmit={event => {
                     event.preventDefault()
                     void saveMeta()
@@ -468,7 +468,7 @@ export default function NotebookConsole({
                       if (e.key === 'Escape') setEditingNotebookId(null)
                     }}
                     placeholder={t('Notebook name')}
-                    className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                    className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                   />
                   <input
                     aria-label={t('Description (optional)')}
@@ -478,7 +478,7 @@ export default function NotebookConsole({
                       if (e.key === 'Escape') setEditingNotebookId(null)
                     }}
                     placeholder={t('Description (optional)')}
-                    className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                    className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                   />
                   <div className="flex items-center gap-1.5">
                     <div className="flex items-center gap-1">
@@ -500,14 +500,14 @@ export default function NotebookConsole({
                     <button
                       type="button"
                       onClick={() => setEditingNotebookId(null)}
-                      className="ml-auto rounded-md border border-[var(--border)] px-2 py-1 text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                      className="ml-auto rounded-xs border border-[var(--border)] px-2 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                     >
                       {t('Cancel')}
                     </button>
                     <button
                       type="submit"
                       disabled={!metaName.trim()}
-                      className="rounded-md bg-[var(--primary)] px-2 py-1 text-[11px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                      className="rounded-xs bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
                     >
                       {t('Save')}
                     </button>
@@ -519,7 +519,7 @@ export default function NotebookConsole({
             return (
               <div
                 key={notebook.id}
-                className={`group/nb relative mb-0.5 flex w-full items-start gap-2 rounded-xl border py-2 pl-3 pr-2 text-left transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+                className={`group/nb relative mb-0.5 flex w-full items-start gap-2 rounded-lg border py-2 pl-3 pr-2 text-left transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
                   active ? 'border-[var(--border)] bg-[var(--card)]' : 'border-transparent hover:bg-[var(--secondary)]'
                 }`}
               >
@@ -528,7 +528,7 @@ export default function NotebookConsole({
                 <span
                   aria-hidden
                   className="mt-[7px] h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: notebook.color || '#6366F1' }}
+                  style={{ backgroundColor: notebook.color || '#6366F1' /* design:user-palette */ }}
                 />
                 <button
                   type="button"
@@ -566,7 +566,7 @@ export default function NotebookConsole({
                     type="button"
                     aria-label={t('Edit notebook')}
                     onClick={() => beginNotebookEdit(notebook)}
-                    className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-60 transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] hover:bg-[var(--muted)] hover:text-[var(--foreground)] hover:opacity-100 focus-visible:bg-[var(--muted)] focus-visible:text-[var(--foreground)] focus-visible:opacity-100 focus-visible:outline-none"
+                    className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-60 transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] hover:bg-[var(--muted)] hover:text-[var(--foreground)] hover:opacity-100 focus-visible:bg-[var(--muted)] focus-visible:text-[var(--foreground)] focus-visible:opacity-100 focus-visible:outline-none"
                   >
                     <Pencil size={12} />
                   </button>
@@ -611,7 +611,7 @@ export default function NotebookConsole({
               <button
                 type="button"
                 onClick={() => void library.reload()}
-                className="rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
+                className="rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
               >
                 {t('Retry')}
               </button>
@@ -651,7 +651,7 @@ export default function NotebookConsole({
                 <span
                   aria-hidden
                   className="h-3 w-3 shrink-0 self-start rounded-full mt-3"
-                  style={{ backgroundColor: selected?.color || '#6366F1' }}
+                  style={{ backgroundColor: selected?.color || '#6366F1' /* design:user-palette */ }}
                 />
                 <div className="min-w-[60%] flex-1 md:min-w-0">
                   <h2 className="truncate font-serif text-[28px] font-bold leading-tight text-[var(--foreground)]">
@@ -708,7 +708,7 @@ export default function NotebookConsole({
                     <div
                       key={record.id}
                       ref={record.id === initialRecordId ? sourceRef : undefined}
-                      className={`overflow-hidden rounded-[14px] border bg-[var(--card)] transition-colors hover:border-[var(--ring)] ${
+                      className={`overflow-hidden rounded-xl border bg-[var(--card)] transition-colors hover:border-[var(--ring)] ${
                         wide && expandedRecordId === record.id
                           ? 'border-[var(--foreground)] ring-1 ring-[var(--foreground)]'
                           : 'border-[var(--border)]'
@@ -834,7 +834,7 @@ function ConsoleNotice({
       className="flex h-full flex-col items-center justify-center gap-2.5 px-6 py-16 text-center"
     >
       <span
-        className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+        className={`flex h-9 w-9 items-center justify-center rounded-lg ${
           tone === 'error'
             ? 'bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] text-[var(--destructive)]'
             : 'bg-[var(--muted)] text-[var(--muted-foreground)]'

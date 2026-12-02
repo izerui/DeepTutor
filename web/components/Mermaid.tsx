@@ -28,12 +28,12 @@ function themeVariablesFromCss() {
   // surface in every theme (light, dark, snow, glass).
   return {
     primaryColor: cssVar("--card", "#ffffff"),
-    primaryTextColor: cssVar("--foreground", "#1f1d1b"),
-    primaryBorderColor: cssVar("--border", "#dbd4c8"),
-    lineColor: cssVar("--muted-foreground", "#6b655f"),
-    secondaryColor: cssVar("--muted", "#ece7dd"),
-    tertiaryColor: cssVar("--background", "#faf9f6"),
-    textColor: cssVar("--foreground", "#1f1d1b"),
+    primaryTextColor: cssVar("--foreground", "#1B1B1A"),
+    primaryBorderColor: cssVar("--border", "#E6E3DB"),
+    lineColor: cssVar("--muted-foreground", "#6B6860"),
+    secondaryColor: cssVar("--muted", "#ECEAE3"),
+    tertiaryColor: cssVar("--background", "#F7F6F2"),
+    textColor: cssVar("--foreground", "#1B1B1A"),
     mainBkg: cssVar("--card", "#ffffff"),
   };
 }
@@ -141,17 +141,17 @@ export const Mermaid: React.FC<MermaidProps> = ({ chart, className = "" }) => {
   if (error) {
     return (
       <div
-        className={`my-4 p-4 bg-red-50 border border-red-200 rounded-lg ${className}`}
+        className={`my-4 p-4 bg-destructive-soft border border-destructive-line rounded-sm ${className}`}
       >
-        <p className="text-red-600 text-sm font-medium mb-2">
+        <p className="text-destructive text-sm font-medium mb-2">
           {t("Diagram rendering error")}
         </p>
-        <pre className="text-xs text-red-500 whitespace-pre-wrap">{error}</pre>
+        <pre className="text-xs text-destructive whitespace-pre-wrap">{error}</pre>
         <details className="mt-2">
           <summary className="text-xs text-[var(--muted-foreground)] cursor-pointer">
             {t("Show source")}
           </summary>
-          <pre className="mt-2 p-2 bg-[var(--muted)] rounded text-xs overflow-x-auto text-[var(--foreground)]">
+          <pre className="mt-2 p-2 bg-[var(--muted)] rounded-xs text-xs overflow-x-auto text-[var(--foreground)]">
             {chart}
           </pre>
         </details>
@@ -162,7 +162,7 @@ export const Mermaid: React.FC<MermaidProps> = ({ chart, className = "" }) => {
   if (!stable && !svg) {
     return (
       <div
-        className={`my-4 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-4 py-3 text-sm text-[var(--muted-foreground)] ${className}`}
+        className={`my-4 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-4 py-3 text-sm text-[var(--muted-foreground)] ${className}`}
       >
         {t("Rendering diagram...")}
       </div>

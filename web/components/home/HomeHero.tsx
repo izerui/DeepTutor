@@ -57,7 +57,7 @@ export default function HomeHero() {
           </span>
         ))}
       </div>
-      <h1 className="mt-5 font-serif text-[40px] font-bold leading-tight text-[var(--foreground)] md:text-[48px]">
+      <h1 className="mt-5 font-serif text-[36px] font-bold leading-tight text-[var(--foreground)] md:text-[52px]">
         {t("What do you want to learn today?")}
       </h1>
       <p className="mt-2 text-[16px] text-[var(--muted-foreground)]">
@@ -65,7 +65,7 @@ export default function HomeHero() {
       </p>
       <form
         onSubmit={submit}
-        className="mt-6 w-full max-w-[760px] rounded-[22px] border border-[var(--border)] bg-[var(--card)] px-5 pb-3 pt-4 text-left shadow-[0_8px_30px_rgba(60,50,30,0.05)]"
+        className="mt-6 w-full max-w-[760px] rounded-4xl border border-[var(--border)] bg-[var(--card)] px-5 pb-3 pt-4 text-left shadow-[0_8px_30px_rgba(60,50,30,0.05)]"
       >
         <label htmlFor="home-ask" className="sr-only">
           {t("What do you want to learn today?")}

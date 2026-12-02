@@ -25,7 +25,7 @@ import {
 import { catalogError, itemHref, kindLabel } from "./catalog-format";
 
 const cell = "px-2 py-1.5 text-left text-[12.5px]";
-const selectClass = "h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2";
+const selectClass = "h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2";
 
 function when(seconds: number | null | undefined, never: string): string {
   return seconds ? new Date(seconds * 1000).toLocaleDateString() : never;
@@ -113,9 +113,9 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
     </Link>
   );
   if (error && !report) {
-    return <div className="space-y-4">{back}<p role="alert" className="text-[13px] text-red-600">{error}</p></div>;
+    return <div className="space-y-4">{back}<p role="alert" className="text-[13px] text-destructive">{error}</p></div>;
   }
-  if (!report) return <div className="space-y-4">{back}<div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" /></div>;
+  if (!report) return <div className="space-y-4">{back}<div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" /></div>;
 
   const isCourse = report.kind === "course";
   const setTitles = new Map<string, string>();
@@ -144,14 +144,14 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
         </label>
         <DownloadButton download={() => downloadReport(kind, itemId, days)} label={t("Export CSV")} />
       </div>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
 
       {report.learners.length === 0 ? (
         <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nobody has joined it yet.")}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px]">
-            <thead className="text-[11.5px] text-[var(--muted-foreground)]">
+            <thead className="text-[12px] text-[var(--muted-foreground)]">
               <tr>
                 <th className={cell}>{t("Learner")}</th>
                 <th className={cell}>{t("Last studied")}</th>
@@ -191,11 +191,11 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
         </div>
       )}
       {report.learners.length > 0 && (
-        <p className="text-[11.5px] text-[var(--muted-foreground)]">
+        <p className="text-[12px] text-[var(--muted-foreground)]">
           {isCourse ? t("Only what happened in this course is shown.") : t("Only what happened in this path is shown.")}
         </p>
       )}
-      <p className="text-[11.5px] text-[var(--muted-foreground)]">
+      <p className="text-[12px] text-[var(--muted-foreground)]">
         {t("Reports show progress numbers only. Learners' conversations and notes stay private.")}
       </p>
 
@@ -206,9 +206,9 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
       ))}
 
       {isCourse && report.practice_sets.length > 0 && (
-        <section aria-labelledby="report-sets" className="space-y-2 rounded-xl border border-[var(--border)] p-3">
+        <section aria-labelledby="report-sets" className="space-y-2 rounded-lg border border-[var(--border)] p-3">
           <h2 id="report-sets" className="text-[13px] font-semibold">{t("Practice sets in this course")}</h2>
-          <p className="text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {t("Open a practice set's results to see the questions most got wrong.")}
           </p>
           <ul className="space-y-1 text-[12.5px]">
@@ -245,12 +245,12 @@ function PathPoints({ kind, itemId, templateId, title }: { kind: ReportKind; ite
   }, [kind, itemId, templateId, t]);
 
   return (
-    <section aria-label={t("Knowledge points of {{title}}", { title })} className="space-y-2 rounded-xl border border-[var(--border)] p-3"
+    <section aria-label={t("Knowledge points of {{title}}", { title })} className="space-y-2 rounded-lg border border-[var(--border)] p-3"
       data-testid="report-path-points">
       <h2 className="text-[13px] font-semibold">{t("Knowledge points of {{title}}", { title })}</h2>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       {!data ? (
-        !error && <div aria-busy="true" className="h-12 animate-pulse rounded-lg bg-[var(--muted)]" />
+        !error && <div aria-busy="true" className="h-12 animate-pulse rounded-sm bg-[var(--muted)]" />
       ) : data.points.length === 0 ? (
         <p className="text-[12px] text-[var(--muted-foreground)]">{t("No learner has started it yet.")}</p>
       ) : (
@@ -259,7 +259,7 @@ function PathPoints({ kind, itemId, templateId, title }: { kind: ReportKind; ite
             <li key={point.id} className="flex flex-wrap items-center gap-2">
               <span className="min-w-0 flex-1 truncate">{point.name}</span>
               <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted)]">
-                <span className="block h-full bg-emerald-500"
+                <span className="block h-full bg-success"
                   style={{ width: `${point.students ? Math.round((100 * point.mastered) / point.students) : 0}%` }} />
               </span>
               <span className="tabular-nums text-[var(--muted-foreground)]">
@@ -289,11 +289,11 @@ function LearnerDetailView({ kind, itemId, userId }: { kind: ReportKind; itemId:
     };
   }, [kind, itemId, userId, t]);
 
-  if (error) return <p role="alert" className="text-[12px] text-red-600">{error}</p>;
-  if (!detail) return <div aria-busy="true" className="h-20 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
+  if (!detail) return <div aria-busy="true" className="h-20 animate-pulse rounded-lg bg-[var(--muted)]" />;
   return (
     <section aria-label={t("Details of {{name}}", { name: detail.username })}
-      className="space-y-3 rounded-xl border border-[var(--border)] p-3" data-testid="learner-detail">
+      className="space-y-3 rounded-lg border border-[var(--border)] p-3" data-testid="learner-detail">
       <h2 className="text-[13px] font-semibold text-[var(--foreground)]">{detail.username}</h2>
       {detail.tasks && (
         <p className="text-[12.5px] text-[var(--muted-foreground)]">
@@ -322,7 +322,7 @@ function LearnerDetailView({ kind, itemId, userId }: { kind: ReportKind; itemId:
         <div key={path.template_id} className="space-y-1.5">
           <p className="text-[12.5px] font-medium text-[var(--foreground)]">
             {path.title}
-            <span className="ml-2 text-[11.5px] font-normal text-[var(--muted-foreground)]">
+            <span className="ml-2 text-[12px] font-normal text-[var(--muted-foreground)]">
               {t("{{correct}} correct · {{partial}} partial · {{incorrect}} wrong", { ...path.attempts })}
             </span>
           </p>
@@ -332,13 +332,13 @@ function LearnerDetailView({ kind, itemId, userId }: { kind: ReportKind; itemId:
                 <div className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 truncate text-[var(--foreground)]">{kp.name}</span>
                   <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted)]">
-                    <span className={`block h-full ${kp.mastered ? "bg-emerald-500" : "bg-[var(--primary)]"}`}
+                    <span className={`block h-full ${kp.mastered ? "bg-success" : "bg-[var(--primary)]"}`}
                       style={{ width: `${Math.round(kp.mastery * 100)}%` }} />
                   </span>
                   <span className="w-9 text-right tabular-nums text-[var(--muted-foreground)]">{Math.round(kp.mastery * 100)}%</span>
                 </div>
                 {(kp.answers ?? 0) > 0 && (
-                  <p className="text-[11px] text-[var(--muted-foreground)]">
+                  <p className="text-[12px] text-[var(--muted-foreground)]">
                     {t("{{answers}} answers, {{wrong}} wrong", { answers: kp.answers, wrong: kp.wrong ?? 0 })}
                     {kp.stuck_days != null && ` · ${t("stuck for {{days}} days", { days: kp.stuck_days })}`}
                   </p>

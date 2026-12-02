@@ -375,7 +375,7 @@ export function ModelsWorkspace({
   return (
     <div className="space-y-5">
       {!sources.length && (
-        <div className="rounded-xl border border-[var(--border)] p-5 text-sm">
+        <div className="rounded-lg border border-[var(--border)] p-5 text-sm">
           <p>{t("Add a provider before adding models.")}</p>
           <Link
             href="/settings/connections"
@@ -474,7 +474,7 @@ export function ModelsWorkspace({
                     </span>
                     {isDefault && (
                       <span
-                        className="inline-flex shrink-0 items-center gap-0.5 text-[11px] text-[var(--primary)]"
+                        className="inline-flex shrink-0 items-center gap-0.5 text-[12px] text-[var(--primary)]"
                       >
                         <Check size={13} />
                         {t(row.service === "search" ? "settings.serviceConfig.defaultSearch" : "Default model")}
@@ -491,7 +491,7 @@ export function ModelsWorkspace({
                     )}
                   </span>
                   {(page === "voice" || page === "multimodal" || row.service === "task") && (
-                    <span className="mt-1.5 ml-[23px] inline-flex rounded-md bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] px-1.5 py-0.5 text-[11px] text-[var(--muted-foreground)]">
+                    <span className="mt-1.5 ml-[23px] inline-flex rounded-xs bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)]">
                       {t(SERVICE_TITLES[row.service])}
                     </span>
                   )}
@@ -1098,7 +1098,7 @@ function ModelParameters({
                       managed ||
                       !(model.context_window || model.context_window_tokens)
                     }
-                    className="rounded text-[13px] text-[var(--muted-foreground)] underline underline-offset-4 transition-colors hover:text-[var(--foreground)] disabled:opacity-40 disabled:hover:text-[var(--muted-foreground)]"
+                    className="rounded-xs text-[13px] text-[var(--muted-foreground)] underline underline-offset-4 transition-colors hover:text-[var(--foreground)] disabled:opacity-40 disabled:hover:text-[var(--muted-foreground)]"
                   >
                     {t("Use default")}
                   </button>
@@ -1155,7 +1155,7 @@ function ModelParameters({
             </div>
           </div>
           <details className={`p-3.5 ${subPanelClass}`}>
-            <summary className="cursor-pointer select-none rounded text-[13px] font-medium marker:text-[var(--muted-foreground)]">
+            <summary className="cursor-pointer select-none rounded-xs text-[13px] font-medium marker:text-[var(--muted-foreground)]">
               {t("Model capabilities")}
             </summary>
             <div className="mt-3 grid gap-3 sm:grid-cols-2">

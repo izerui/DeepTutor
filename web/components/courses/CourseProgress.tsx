@@ -152,16 +152,16 @@ function Tile({
   return (
     <Link
       href={href}
-      className="group rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+      className="group rounded-lg border border-[var(--border)] bg-[var(--card)] p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
     >
       <div className="flex items-center gap-2 text-[var(--muted-foreground)]">
         <Icon size={14} strokeWidth={1.7} />
-        <span className="text-[11.5px]">{label}</span>
+        <span className="text-[12px]">{label}</span>
       </div>
       <p className="mt-2 font-serif text-[20px] font-semibold leading-none text-[var(--foreground)]">
         {value}
       </p>
-      <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
         {detail}
       </p>
     </Link>

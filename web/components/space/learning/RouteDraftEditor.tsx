@@ -124,12 +124,12 @@ export function RouteDraftEditor({
             }
             maxLength={500}
             rows={compact ? 2 : 3}
-            className="mt-2 w-full resize-none rounded-lg border border-[var(--input)] bg-[var(--background)] px-3 py-2.5 text-sm leading-5 outline-none focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_15%,transparent)]"
+            className="mt-2 w-full resize-none rounded-sm border border-[var(--input)] bg-[var(--background)] px-3 py-2.5 text-sm leading-5 outline-none focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_15%,transparent)]"
           />
         </label>
       )}
       {issues.some((issue) => issue.code === "no_regions") && (
-        <p role="alert" className="mt-4 text-xs font-medium text-red-600">
+        <p role="alert" className="mt-4 text-xs font-medium text-destructive">
           {t("Keep at least one module.")}
         </p>
       )}
@@ -140,14 +140,14 @@ export function RouteDraftEditor({
           return (
             <div
               key={module.id}
-              className={`rounded-lg border bg-[var(--background)] p-3.5 ${
+              className={`rounded-sm border bg-[var(--background)] p-3.5 ${
                 blankRegion || emptyRegion
-                  ? "border-red-500/45"
+                  ? "border-destructive-line"
                   : "border-[var(--border)]"
               }`}
             >
               <div className="flex items-center gap-2">
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[11px] font-semibold text-[var(--primary)]">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[12px] font-semibold text-[var(--primary)]">
                   {moduleIndex + 1}
                 </span>
                 <input
@@ -161,7 +161,7 @@ export function RouteDraftEditor({
                     })
                   }
                   maxLength={200}
-                  className="h-9 min-w-0 flex-1 rounded-lg border border-transparent bg-transparent px-2 text-sm font-semibold outline-none hover:border-[var(--border)] focus:border-[var(--ring)] aria-[invalid=true]:border-red-500/50"
+                  className="h-9 min-w-0 flex-1 rounded-sm border border-transparent bg-transparent px-2 text-sm font-semibold outline-none hover:border-[var(--border)] focus:border-[var(--ring)] aria-[invalid=true]:border-destructive-line"
                 />
                 <OrderButtons
                   index={moduleIndex}
@@ -183,13 +183,13 @@ export function RouteDraftEditor({
                   aria-label={t("Remove module “{{name}}”", {
                     name: module.name || moduleIndex + 1,
                   })}
-                  className="rounded-lg p-2 text-[var(--muted-foreground)] hover:bg-red-500/10 hover:text-red-600 disabled:opacity-30"
+                  className="rounded-sm p-2 text-[var(--muted-foreground)] hover:bg-destructive-soft hover:text-destructive disabled:opacity-30"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
               </div>
               {blankRegion && (
-                <p className="ml-8 mt-1 text-[11px] text-red-600">
+                <p className="ml-8 mt-1 text-[12px] text-destructive">
                   {t("Module name cannot be blank.")}
                 </p>
               )}
@@ -227,7 +227,7 @@ export function RouteDraftEditor({
                           });
                         }}
                         maxLength={200}
-                        className="h-8 min-w-[12rem] flex-1 rounded-lg border border-transparent bg-transparent px-2 text-xs outline-none hover:border-[var(--border)] focus:border-[var(--ring)] aria-[invalid=true]:border-red-500/50"
+                        className="h-8 min-w-[12rem] flex-1 rounded-sm border border-transparent bg-transparent px-2 text-xs outline-none hover:border-[var(--border)] focus:border-[var(--ring)] aria-[invalid=true]:border-destructive-line"
                       />
                       <select
                         aria-label={t("Type for “{{name}}”", {
@@ -245,7 +245,7 @@ export function RouteDraftEditor({
                             knowledge_points: knowledgePoints,
                           });
                         }}
-                        className="h-8 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 text-[11px] text-[var(--muted-foreground)] outline-none"
+                        className="h-8 rounded-sm border border-[var(--border)] bg-[var(--card)] px-2 text-[12px] text-[var(--muted-foreground)] outline-none"
                       >
                         <option value="concept">{t("Concept")}</option>
                         <option value="memory">{t("Memory")}</option>
@@ -286,12 +286,12 @@ export function RouteDraftEditor({
                         aria-label={t("Remove “{{name}}”", {
                           name: point.name || pointIndex + 1,
                         })}
-                        className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:text-red-600 disabled:opacity-25"
+                        className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:text-destructive disabled:opacity-25"
                       >
                         <X className="h-3 w-3" />
                       </button>
                       {blankWaypoint && (
-                        <p className="w-full pl-4 text-[11px] text-red-600">
+                        <p className="w-full pl-4 text-[12px] text-destructive">
                           {t("Knowledge point name cannot be blank.")}
                         </p>
                       )}
@@ -299,7 +299,7 @@ export function RouteDraftEditor({
                   );
                 })}
                 {emptyRegion && (
-                  <p role="alert" className="text-[11px] text-red-600">
+                  <p role="alert" className="text-[12px] text-destructive">
                     {t("Every module needs at least one knowledge point.")}
                   </p>
                 )}
@@ -319,7 +319,7 @@ export function RouteDraftEditor({
                       ],
                     })
                   }
-                  className="mt-1 inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
+                  className="mt-1 inline-flex items-center gap-1.5 rounded-sm px-2 py-1.5 text-xs text-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_6%,transparent)]"
                 >
                   <Plus className="h-3 w-3" />
                   {t("Add knowledge point")}
@@ -333,7 +333,7 @@ export function RouteDraftEditor({
         <button
           type="button"
           onClick={addModule}
-          className="mt-3 inline-flex h-9 items-center gap-2 rounded-xl border border-dashed border-[var(--border)] px-3 text-xs text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] hover:text-[var(--foreground)]"
+          className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg border border-dashed border-[var(--border)] px-3 text-xs text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] hover:text-[var(--foreground)]"
         >
           <Plus className="h-3.5 w-3.5" />
           {t("Add module")}
@@ -357,7 +357,7 @@ function OrderButtons({
   onMove: (index: number) => void;
 }) {
   return (
-    <span className="inline-flex shrink-0 rounded-lg border border-[var(--border)] bg-[var(--card)]">
+    <span className="inline-flex shrink-0 rounded-sm border border-[var(--border)] bg-[var(--card)]">
       <button
         type="button"
         onClick={() => onMove(index - 1)}

@@ -17,7 +17,7 @@ export function SettingsLoadStatusBanner() {
 
   if (settingsLoading) {
     return (
-      <div className="mt-3 flex items-center gap-2 rounded-md border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-2 text-sm text-[var(--foreground-soft)]">
+      <div className="mt-3 flex items-center gap-2 rounded-xs border border-[var(--border)] bg-[var(--surface-soft)] px-3 py-2 text-sm text-[var(--foreground-soft)]">
         <Loader2 className="h-4 w-4 animate-spin" />
         {t("Loading settings...")}
       </div>
@@ -38,7 +38,7 @@ export function SettingsLoadStatusBanner() {
   return (
     <div
       role="alert"
-      className="mt-3 flex items-start gap-3 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900"
+      className="mt-3 flex items-start gap-3 rounded-xs border border-warning-line bg-warning-surface px-3 py-2 text-sm text-warning-foreground"
     >
       <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="min-w-0 flex-1">
@@ -56,7 +56,7 @@ export function SettingsLoadStatusBanner() {
         type="button"
         onClick={handleRetry}
         disabled={retrying}
-        className="inline-flex items-center gap-1 rounded-md border border-amber-300 bg-amber-100 px-2 py-1 text-xs font-medium text-amber-900 hover:bg-amber-200 disabled:opacity-60"
+        className="inline-flex items-center gap-1 rounded-xs border border-warning-line bg-warning-surface px-2 py-1 text-xs font-medium text-warning-foreground hover:bg-warning-surface disabled:opacity-60"
       >
         <RefreshCw className={retrying ? "h-3 w-3 animate-spin" : "h-3 w-3"} />
         {t("Retry")}

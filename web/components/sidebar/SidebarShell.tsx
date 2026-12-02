@@ -52,7 +52,7 @@ const OrganizedSessionList = dynamic(
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="h-4 w-3/4 animate-pulse rounded bg-muted/40"
+            className="h-4 w-3/4 animate-pulse rounded-xs bg-muted/40"
           />
         ))}
       </div>
@@ -192,7 +192,7 @@ showSessions &&
         onRenameSession &&
         onDeleteSession ? (
           <section className="mt-3 px-2 pt-0.5">
-            <label className="mb-2 flex items-center gap-2 rounded-md px-2 py-1 text-muted-foreground focus-within:bg-background">
+            <label className="mb-2 flex items-center gap-2 rounded-xs px-2 py-1 text-muted-foreground focus-within:bg-background">
               <Search size={14} aria-hidden="true" />
               <input type="search" maxLength={200} aria-label={t("Search conversations...")}
                 placeholder={t("Search conversations...")} value={query}
@@ -265,7 +265,7 @@ showSessions &&
         <aside className="flex h-full w-[52px] shrink-0 flex-col items-center gap-1 border-r border-[var(--border)] bg-[var(--background)] py-3">
           <button
             onClick={() => setCollapsed(false)}
-            className="flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+            className="flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
             aria-label={t("Expand sidebar")}
           >
             <PanelLeftOpen size={16} />
@@ -301,7 +301,7 @@ showSessions &&
           </Link>
           <button
             onClick={() => setCollapsed(true)}
-            className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+            className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
             aria-label={t("Collapse sidebar")}
           >
             <PanelLeftClose size={15} />
@@ -349,12 +349,12 @@ showSessions &&
               alt="DeepTutor"
               width={22}
               height={22}
-              className="h-[22px] w-[22px] rounded-md"
+              className="h-[22px] w-[22px] rounded-xs"
             />
           </Link>
           <button
             onClick={() => setCollapsed(false)}
-            className="absolute inset-0 flex items-center justify-center rounded-lg text-[var(--muted-foreground)] opacity-0 transition-all duration-150 hover:bg-background/60 hover:text-[var(--foreground)] group-hover/sb:opacity-100"
+            className="absolute inset-0 flex items-center justify-center rounded-sm text-[var(--muted-foreground)] opacity-0 transition-all duration-150 hover:bg-background/60 hover:text-[var(--foreground)] group-hover/sb:opacity-100"
             aria-label={t("Expand sidebar")}
           >
             <PanelLeftOpen size={16} />
@@ -381,7 +381,7 @@ showSessions &&
                   href={item.href}
                   prefetch={false}
                   aria-label={t(item.label) as string}
-                  className={`relative flex h-9 w-9 items-center justify-center rounded-xl transition-all duration-150 ${
+                  className={`relative flex h-9 w-9 items-center justify-center rounded-lg transition-all duration-150 ${
                     active
                       ? "bg-[var(--accent)] text-[var(--foreground)] shadow-sm"
                       : "text-foreground/85 hover:bg-background/60 hover:text-[var(--foreground)]"
@@ -429,7 +429,7 @@ showSessions &&
             top-bar toggle already own "make this go away". */}
         <button
           onClick={() => setCollapsed(true)}
-          className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] max-md:hidden"
+          className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] max-md:hidden"
           aria-label={t("Collapse sidebar")}
         >
           <PanelLeftClose size={15} />
@@ -466,7 +466,7 @@ showSessions &&
                 href={item.href}
                 prefetch={false}
                 onClick={closeDrawerOnNav}
-                className={`flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${
+                className={`flex min-h-8 min-w-0 flex-1 items-center gap-2 rounded-xs px-2.5 py-1.5 text-[13px] transition-colors ${
                   active
                     ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
                     : "text-foreground/85 hover:bg-background/60 hover:text-[var(--foreground)]"
@@ -552,7 +552,7 @@ function SessionSearchResults({ keyword, sessions, onOpen }: {
         event.preventDefault();
         onOpen(href);
       }}
-      className="block rounded-md px-2 py-1 hover:bg-background">
+      className="block rounded-xs px-2 py-1 hover:bg-background">
       <span className="block truncate text-[13px]">{title}</span>
       {detail && <span className="block truncate text-xs text-muted-foreground">{detail}</span>}
     </Link>

@@ -139,7 +139,7 @@ export default function SoulPicker({
 
   return (
     <div className="space-y-4">
-      <div className="flex w-fit gap-1 rounded-xl bg-[var(--muted)] p-1">
+      <div className="flex w-fit gap-1 rounded-lg bg-[var(--muted)] p-1">
         {tabs.map(({ key, label, icon: Icon }) => (
           <button
             key={key}
@@ -149,7 +149,7 @@ export default function SoulPicker({
               if (key === "custom")
                 onChange({ source: "custom", content: value.content ?? "" });
             }}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] transition-all duration-150 ${
+            className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-[13px] transition-all duration-150 ${
               tab === key
                 ? "bg-[var(--background)] font-medium text-[var(--foreground)] shadow-sm"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -239,13 +239,13 @@ export default function SoulPicker({
             value={saveName}
             onChange={(e) => setSaveName(e.target.value)}
             placeholder={t("Template name")}
-            className="w-48 rounded-lg border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none transition-colors focus:border-[var(--ring)]"
+            className="w-48 rounded-sm border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none transition-colors focus:border-[var(--ring)]"
           />
           <button
             type="button"
             onClick={() => void saveToLibrary()}
             disabled={saving || !saveName.trim()}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] transition-all duration-150 hover:border-[var(--ring)] active:scale-[0.98] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] transition-all duration-150 hover:border-[var(--ring)] active:scale-[0.98] disabled:opacity-40"
           >
             {saving ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

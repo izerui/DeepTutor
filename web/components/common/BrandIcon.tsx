@@ -37,7 +37,7 @@ export default function BrandIcon({
 }) {
   const icon = brandIconFor(namespace, id);
   const box =
-    size === "lg" ? "h-11 w-11 text-[14px]" : "mt-0.5 h-7 w-7 text-[10.5px]";
+    size === "lg" ? "h-11 w-11 text-[14px]" : "mt-0.5 h-7 w-7 text-[12px]";
   const glyph = size === "lg" ? 20 : 14;
 
   return (
@@ -45,7 +45,7 @@ export default function BrandIcon({
       // The name is already adjacent in every current caller, so the mark is
       // decorative and announcing it again would just double every row.
       aria-hidden
-      className={`flex shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] font-semibold tracking-tight text-[var(--muted-foreground)] ${box} ${className}`}
+      className={`flex shrink-0 items-center justify-center rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] font-semibold tracking-tight text-[var(--muted-foreground)] ${box} ${className}`}
     >
       {icon ? (
         <svg
@@ -75,7 +75,7 @@ export function TrademarkNote({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
   return (
     <p
-      className={`text-[11px] leading-relaxed text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] ${className}`}
+      className={`text-[12px] leading-relaxed text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] ${className}`}
     >
       {t(
         "Product names and logos are trademarks of their respective owners, shown for identification only.",

@@ -35,7 +35,7 @@ export default function PracticeSetsHub() {
   const params = useSearchParams();
   const setParam = params?.get("set") ?? null;
 
-  if (loading) return <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (loading) return <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   return (
     <div className="space-y-6">
       <header>
@@ -78,7 +78,7 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
     };
   }, [tab, setParam]);
 
-  if (tab === null) return <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (tab === null) return <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />;
   const tabClass = segmentTabClass;
   const choose = (next: "mine" | "joined") => {
     setOpenSet(null);
@@ -159,7 +159,7 @@ function AuthorView({ initialSet, courseParam }: { initialSet: string | null; co
         </form>
         {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
         {sets === null ? (
-          <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />
+          <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
         ) : sets.length === 0 ? (
           <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No practice sets yet.")}</p>
         ) : (
@@ -169,12 +169,12 @@ function AuthorView({ initialSet, courseParam }: { initialSet: string | null; co
                 <button
                   type="button"
                   onClick={() => setSelected(set.id)}
-                  className={`w-full rounded-lg px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${
+                  className={`w-full rounded-sm px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${
                     selected === set.id ? "bg-[var(--muted)]" : ""
                   }`}
                 >
                   <span className="block truncate font-medium text-[var(--foreground)]">{set.title}</span>
-                  <span className="text-[11.5px] text-[var(--muted-foreground)]">
+                  <span className="text-[12px] text-[var(--muted-foreground)]">
                     {t(statusLabel[set.status])}
                     {set.current_revision > 0 && ` · v${set.current_revision}`}
                     {set.submitted_students ? ` · ${t("{{count}} submitted", { count: set.submitted_students })}` : ""}
@@ -192,7 +192,7 @@ function AuthorView({ initialSet, courseParam }: { initialSet: string | null; co
             // Follow-ups §3: ``&course=`` (from a course's report) goes with that set, so it can be added to the course.
             courseId={courseParam && selected === initialSet ? courseParam : null} />
         ) : (
-          <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
+          <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
             <ClipboardList size={16} className="mr-2" />
             {t("Pick a practice set or create one.")}
           </div>
@@ -222,10 +222,10 @@ function WithdrawSection() {
       {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
       <ul className="space-y-1">
         {(sets ?? []).map((set) => (
-          <li key={set.id} className="flex items-center gap-2 rounded-lg px-3 py-2 text-[13px]">
+          <li key={set.id} className="flex items-center gap-2 rounded-sm px-3 py-2 text-[13px]">
             <span className="min-w-0 flex-1">
               <span className="block truncate font-medium text-[var(--foreground)]">{set.title}</span>
-              <span className="text-[11.5px] text-[var(--muted-foreground)]">{set.owner}</span>
+              <span className="text-[12px] text-[var(--muted-foreground)]">{set.owner}</span>
             </span>
             <button
               type="button"
@@ -275,11 +275,11 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
     );
   }
   if (error) return <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>;
-  if (sets === null) return <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (sets === null) return <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />;
   if (sets.length === 0) {
     // Polish batch §4: an empty list leads to the market.
     return (
-      <div className="space-y-2 rounded-xl border border-dashed border-[var(--border)] p-6 text-center" data-testid="joined-sets-empty">
+      <div className="space-y-2 rounded-lg border border-dashed border-[var(--border)] p-6 text-center" data-testid="joined-sets-empty">
         <p className="text-[13px] text-[var(--muted-foreground)]">
           {t("Practice sets you join from the learning market appear here.")}
         </p>
@@ -290,7 +290,7 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {sets.map((set) => (
-        <li key={set.id} className="space-y-1.5 rounded-xl border border-[var(--border)] p-4">
+        <li key={set.id} className="space-y-1.5 rounded-lg border border-[var(--border)] p-4">
           <p className="text-[14px] font-medium text-[var(--foreground)]">{set.title}</p>
           <p className="flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
             <SourceBadge provenance={set.provenance ?? { kind: "shared", name: set.teacher }} />

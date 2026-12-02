@@ -84,7 +84,7 @@ export default function McpServerIssues({
       {issues.map((server) => (
         <div
           key={server.name}
-          className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-xl border border-[var(--border)] px-3 py-2"
+          className="flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-lg border border-[var(--border)] px-3 py-2"
         >
           <Plug className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
           <span className="text-[13px] font-semibold text-[var(--foreground)]">

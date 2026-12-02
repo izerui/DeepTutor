@@ -136,10 +136,10 @@ function JsonObjectField({
           }
         }}
         rows={4}
-        className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono text-[13px] outline-none focus:border-[var(--ring)]"
+        className="w-full rounded-sm border border-[var(--border)] bg-transparent px-3 py-2 font-mono text-[13px] outline-none focus:border-[var(--ring)]"
       />
       {invalid && (
-        <p className="mt-1 text-[11px] text-amber-600">
+        <p className="mt-1 text-[12px] text-warning-foreground">
           {t("Invalid JSON — value not applied.")}
         </p>
       )}
@@ -187,7 +187,7 @@ export function SchemaField({
         <span>
           {label}
           {description && (
-            <span className="ml-1 text-[11px] text-[var(--muted-foreground)]">
+            <span className="ml-1 text-[12px] text-[var(--muted-foreground)]">
               — {description}
             </span>
           )}
@@ -204,7 +204,7 @@ export function SchemaField({
         <select
           value={String(value ?? "")}
           onChange={(e) => onChange(e.target.value)}
-          className="rounded-lg border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none focus:border-[var(--ring)]"
+          className="rounded-sm border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none focus:border-[var(--ring)]"
         >
           {enumValues.map((opt) => (
             <option key={String(opt)} value={String(opt)}>
@@ -236,7 +236,7 @@ export function SchemaField({
             )
           }
           rows={Math.max(3, Math.min(8, lines.length + 1))}
-          className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono text-[13px] outline-none focus:border-[var(--ring)]"
+          className="w-full rounded-sm border border-[var(--border)] bg-transparent px-3 py-2 font-mono text-[13px] outline-none focus:border-[var(--ring)]"
         />
       </div>
     );
@@ -249,12 +249,12 @@ export function SchemaField({
       unknown
     >;
     return (
-      <fieldset className="rounded-lg border border-[var(--border)] px-3 py-2.5 space-y-2.5">
+      <fieldset className="rounded-sm border border-[var(--border)] px-3 py-2.5 space-y-2.5">
         <legend className="px-1 text-[12px] font-medium text-[var(--muted-foreground)]">
           {label}
         </legend>
         {description && (
-          <p className="text-[11px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {description}
           </p>
         )}
@@ -303,7 +303,7 @@ export function SchemaField({
                 v.type === "integer" ? parseInt(raw, 10) : parseFloat(raw),
               );
           }}
-          className="w-40 rounded-lg border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none focus:border-[var(--ring)]"
+          className="w-40 rounded-sm border border-[var(--border)] bg-transparent px-3 py-1.5 text-[13px] outline-none focus:border-[var(--ring)]"
         />
       </div>
     );
@@ -327,7 +327,7 @@ export function SchemaField({
             // `Optional[str]` default and avoids "" sneaking past validators).
             onChange(next === "" && isNullable(schema) ? null : next);
           }}
-          className={`w-full rounded-lg border border-[var(--border)] bg-transparent py-2 pl-3 ${isSecret ? "pr-10 font-mono" : "pr-3"} text-[13px] outline-none focus:border-[var(--ring)]`}
+          className={`w-full rounded-sm border border-[var(--border)] bg-transparent py-2 pl-3 ${isSecret ? "pr-10 font-mono" : "pr-3"} text-[13px] outline-none focus:border-[var(--ring)]`}
         />
         {isSecret && (
           <span className="absolute right-1 top-1/2 -translate-y-1/2">
@@ -335,7 +335,7 @@ export function SchemaField({
               <button
                 type="button"
                 onClick={() => toggleSecret(path)}
-                className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                 aria-label={reveal ? t("Hide secret") : t("Show secret")}
               >
                 {reveal ? (

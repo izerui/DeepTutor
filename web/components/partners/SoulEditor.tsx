@@ -34,15 +34,15 @@ export default function SoulEditor({
   ];
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] transition-colors focus-within:border-[var(--ring)]">
+    <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)] transition-colors focus-within:border-[var(--ring)]">
       <div className="flex items-center justify-between border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] py-1.5 pl-4 pr-1.5">
-        <span className="font-mono text-[11px] tracking-wide text-[var(--muted-foreground)]">
+        <span className="font-mono text-[12px] tracking-wide text-[var(--muted-foreground)]">
           SOUL.md
         </span>
-        <div className="relative grid grid-cols-2 rounded-lg bg-[var(--muted)] p-0.5">
+        <div className="relative grid grid-cols-2 rounded-sm bg-[var(--muted)] p-0.5">
           <span
             aria-hidden
-            className={`pointer-events-none absolute bottom-0.5 left-0.5 top-0.5 w-[calc(50%-2px)] rounded-[6px] bg-[var(--background)] shadow-sm transition-transform duration-200 ease-out ${
+            className={`pointer-events-none absolute bottom-0.5 left-0.5 top-0.5 w-[calc(50%-2px)] rounded-xs bg-[var(--background)] shadow-sm transition-transform duration-200 ease-out ${
               mode === "preview" ? "translate-x-full" : ""
             }`}
           />
@@ -53,7 +53,7 @@ export default function SoulEditor({
               onClick={() => setMode(key)}
               onMouseDown={(e) => e.preventDefault()}
               aria-pressed={mode === key}
-              className={`relative z-[1] inline-flex items-center justify-center gap-1.5 rounded-[6px] px-3 py-1 text-[12px] transition-colors duration-200 ${
+              className={`relative z-[1] inline-flex items-center justify-center gap-1.5 rounded-xs px-3 py-1 text-[12px] transition-colors duration-200 ${
                 mode === key
                   ? "font-medium text-[var(--foreground)]"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"

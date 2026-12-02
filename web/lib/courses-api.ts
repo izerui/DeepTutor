@@ -154,12 +154,14 @@ export interface CourseState {
 }
 
 export const DEFAULT_COURSE_COLORS = [
+  // design:user-palette-start（用户自己挑的颜色，保留原有取值）
   "#C65D2E",
   "#3F6F8F",
   "#4F7655",
   "#8A6543",
   "#705B8E",
   "#A04F5F",
+  // design:user-palette-end
 ];
 
 async function expectJson<T>(response: Response): Promise<T> {

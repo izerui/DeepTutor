@@ -81,9 +81,9 @@ function ImportForm({ source, service, existingModels, onImport, input }: Props 
             <button type="button" className={registryButton} disabled={!selected.length}
               onClick={() => setPicked([])}>{t("settings.modelImport.clear")}</button>
           </div>
-          <div className="max-h-60 overflow-y-auto rounded-lg border border-[var(--border)] p-2">
+          <div className="max-h-60 overflow-y-auto rounded-sm border border-[var(--border)] p-2">
             {filtered.map((id) => (
-              <label key={id} className="flex items-center gap-2 rounded-md px-2 py-2 text-[13px] hover:bg-[var(--accent)]">
+              <label key={id} className="flex items-center gap-2 rounded-xs px-2 py-2 text-[13px] hover:bg-[var(--accent)]">
                 <input type="checkbox" disabled={existing.has(id)}
                   checked={existing.has(id) || selected.includes(id)}
                   onChange={(event) => setPicked(event.target.checked ? [...selected, id] : selected.filter((value) => value !== id))} />

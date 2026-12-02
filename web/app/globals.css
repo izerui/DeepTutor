@@ -124,7 +124,7 @@
     --destructive-foreground: #ffffff;
     --border: #e6e3db;
     --input: #e6e3db;
-    --ring: #8a857a;
+    --ring: #9c978b;
     --overlay: rgba(27, 27, 26, 0.28);
     --success: #3f7a57;
     --success-foreground: #2c5c40;
@@ -132,13 +132,36 @@
     --warning: #b7791f;
     --warning-foreground: #85570f;
     --warning-surface: #fbf1de;
-    --info: #3e6a8a;
-    --info-foreground: #24455e;
-    --info-surface: #eaf0f4;
+    --success-line: #cfe0d3;
+    --warning-line: #e7c78c;
+    --error-soft: #f8e7e2;
+    --error-line: #ebc5bb;
+    --error-text: #8a3523;
+    /* Text tiers between --foreground and --muted-foreground, and the neutral
+       icon well (DESIGN.md colors: ink-secondary, ink-tag, surface-well). */
+    --ink-secondary: #3c3a35;
+    --ink-tag: #4d4a43;
+    --faint: #8a867c;
+    --surface-well: #f1efea;
+    --surface-hover: #efede7;
+    /* AI just changed it (DESIGN.md colors.fresh-*). */
+    --fresh: #fff6e3;
+    /* Dark surfaces: code blocks, the reader's selection bar (DESIGN.md colors.surface-dark…). */
+    --surface-dark: #1f1e1c;
+    --surface-dark-raised: #2a2926;
+    --surface-dark-hover: #3a3833;
+    --on-dark: #eae6dc;
+    --on-dark-strong: #f2efe7;
+    --code-comment: #a29d90;
+    --fresh-tag: #fbe7bd;
+    --fresh-text: #7a4f0c;
+    /* 思源宋体 is bundled (app/fonts/noto-serif-sc.css); it covers Latin and
+       Simplified Chinese, so it leads the serif stack. */
+    --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong';
     --surface-raised: #ffffff;
     --shadow-raised: 0 16px 40px rgba(40, 35, 25, 0.12);
     /* The learner's own chat messages: a quiet sage tint. */
-    --bubble-user: #e5ebe5;
+    --bubble-user: #e2e9e3;
   }
 
   /* --page-max steps (DESIGN.md §7): 1180 → 1360 from 1600px → 1520 from 2200px. */
@@ -149,19 +172,28 @@
     :root { --page-max: 1520px; }
   }
 
-  /* Collection folder tints (Immersive Reading). These are user-picked
-     category colours rather than theme accents, so they sit outside the
-     palette. */
+  /* User-picked colours: collection folders, highlighters, category marks.
+     They tell things apart and never mean a state (DESIGN.md colors.highlight,
+     the same swatches as the prototype's 资料组 picker). */
   :root {
-    --folder-default: #a8a29e;
-    --folder-blue: #4f86f7;
-    --folder-teal: #1fb5a8;
-    --folder-green: #43b05c;
-    --folder-amber: #eaa221;
-    --folder-orange: #f07b3f;
-    --folder-rose: #e8577a;
-    --folder-violet: #8e6cf0;
-    --folder-slate: #6b7a90;
+    --highlight-yellow: #f6d77a;
+    --highlight-green: #a9d3b0;
+    --highlight-blue: #a9c6ec;
+    --highlight-pink: #f2b1c4;
+    --highlight-violet: #c9b8ee;
+    --highlight-coral: #f2b49b;
+    --highlight-mint: #b8dcd6;
+    --highlight-camel: #e3c59d;
+    --highlight-oat: #dad3c4;
+    --folder-default: var(--highlight-oat);
+    --folder-blue: var(--highlight-blue);
+    --folder-teal: var(--highlight-mint);
+    --folder-green: var(--highlight-green);
+    --folder-amber: var(--highlight-yellow);
+    --folder-orange: var(--highlight-coral);
+    --folder-rose: var(--highlight-pink);
+    --folder-violet: var(--highlight-violet);
+    --folder-slate: var(--highlight-camel);
   }
 
 
@@ -339,7 +371,6 @@
 .prose:lang(ja),
 .font-serif:lang(ja) {
   font-family:
-    var(--font-serif),
     'Hiragino Mincho ProN',
     'Yu Mincho',
     'Noto Serif JP',
@@ -372,7 +403,6 @@
 .prose:lang(ko),
 .font-serif:lang(ko) {
   font-family:
-    var(--font-serif),
     'Nanum Myeongjo',
     'Batang',
     'Noto Serif KR',
@@ -406,7 +436,6 @@
 .font-serif:lang(zh-Hant),
 .font-serif:lang(zh-TW) {
   font-family:
-    var(--font-serif),
     'Songti TC',
     'Noto Serif TC',
     'PMingLiU',
@@ -437,13 +466,13 @@
 }
 
 .prose pre {
-  @apply rounded-lg p-4 overflow-x-auto my-4;
-  background: #292524;
-  color: #d6d3d1;
+  @apply rounded-sm p-4 overflow-x-auto my-4;
+  background: var(--surface-dark);
+  color: var(--on-dark);
 }
 
 .prose code:not(.md-code-block__code):not(.md-inline-code) {
-  @apply px-1.5 py-0.5 rounded text-sm font-mono;
+  @apply px-1.5 py-0.5 rounded-xs text-sm font-mono;
   background: var(--muted);
   color: var(--foreground);
 }
@@ -453,7 +482,7 @@
 }
 
 .md-renderer .md-inline-code {
-  @apply px-1.5 py-0.5 rounded text-sm font-mono;
+  @apply px-1.5 py-0.5 rounded-xs text-sm font-mono;
   background: var(--muted);
   color: var(--foreground);
 }
@@ -463,14 +492,14 @@
 }
 
 /* Force light text on dark code blocks regardless of theme. The wrapper
-   .md-code-block always uses a fixed dark background (#1f2937 / #292524),
-   so we need to override .prose pre (color: #D6D3D1) and any inherited
+   .md-code-block always uses the dark surface (--surface-dark),
+   so we need to override .prose pre and any inherited
    --foreground from the prose wrapper that would otherwise render as
    near-black in the light theme. Specificity (0,2,1) beats .prose pre. */
 .md-renderer .md-code-block,
 .md-renderer .md-code-block pre,
 .md-renderer .md-code-block code {
-  color: #e5e7eb;
+  color: var(--on-dark);
 }
 
 .md-renderer .md-code-block pre,
@@ -564,9 +593,9 @@
 
 /* ─── Highlight / Mark ─── */
 .prose mark {
-  @apply rounded px-1 py-0.5;
-  background: #fbe7bd;
-  color: #3b2a0a;
+  @apply rounded-xs px-1 py-0.5;
+  background: var(--fresh-tag);
+  color: var(--foreground);
 }
 
 /* ─── Subscript / Superscript ─── */
@@ -589,7 +618,7 @@
 
 /* ─── Keyboard ─── */
 .prose kbd {
-  @apply inline-block rounded border px-1.5 py-0.5 font-mono text-[0.8em] font-medium leading-none;
+  @apply inline-block rounded-xs border px-1.5 py-0.5 font-mono text-[0.8em] font-medium leading-none;
   background: var(--muted);
   border-color: var(--border);
   color: var(--foreground);
@@ -674,7 +703,7 @@
 
 /* ─── Images ─── */
 .prose img {
-  @apply my-4 max-w-full h-auto rounded-lg;
+  @apply my-4 max-w-full h-auto rounded-sm;
 }
 
 .prose figure {
@@ -688,7 +717,7 @@
 
 /* ─── Details / Summary ─── */
 .prose details {
-  @apply my-4 rounded-lg border px-4 py-2;
+  @apply my-4 rounded-sm border px-4 py-2;
   background: var(--card);
   border-color: var(--border);
 }
@@ -1498,17 +1527,17 @@ a[href^="#dt-locator-"]:hover {
    here inverts its buttons and text without touching the components. The
    phone bottom sheet (.dt-reader-sheet) stays light. */
 .dt-reader-popover {
-  --popover: #22211f;
-  --popover-foreground: #f2efe7;
-  --foreground: #f2efe7;
+  --popover: var(--surface-dark);
+  --popover-foreground: var(--on-dark-strong);
+  --foreground: var(--on-dark-strong);
   --muted-foreground: #c9c4b8;
-  --muted: #3a3833;
-  --secondary: #2e2d2a;
-  --accent: #3a3833;
-  --accent-foreground: #f2efe7;
-  --card: #2e2d2a;
-  --border: #3a3833;
-  --input: #3a3833;
+  --muted: var(--surface-dark-hover);
+  --secondary: var(--surface-dark-raised);
+  --accent: var(--surface-dark-hover);
+  --accent-foreground: var(--on-dark-strong);
+  --card: var(--surface-dark-raised);
+  --border: var(--surface-dark-hover);
+  --input: var(--surface-dark-hover);
   --primary: #f7f6f2;
   --primary-foreground: #1b1b1a;
   --ring: #c9c4b8;

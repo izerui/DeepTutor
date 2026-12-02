@@ -79,7 +79,7 @@ export function ModelTestPanel({
               modelId: model?.id,
             })
           }
-          className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-medium hover:bg-[var(--accent)] disabled:opacity-40"
+          className="inline-flex min-h-9 items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 text-xs font-medium hover:bg-[var(--accent)] disabled:opacity-40"
         >
           {running ? <Loader2 size={15} className="animate-spin" /> : <FlaskConical size={15} />}
           {running ? t('Testing model…') : current ? t('Test again') : t('Test model')}
@@ -100,14 +100,14 @@ export function ModelTestPanel({
       </p>
       <div role="status" aria-live="polite">
         {result && !current && (
-          <p className="text-xs text-amber-700">
+          <p className="text-xs text-warning-foreground">
             {t('Settings changed since the last test. Test again to verify them.')}
           </p>
         )}
         {current && result && (
           <div className="space-y-2">
             <p
-              className={`flex items-start gap-2 text-sm ${result.state === 'success' ? 'text-emerald-700' : result.state === 'failed' ? 'text-red-600' : 'text-[var(--muted-foreground)]'}`}
+              className={`flex items-start gap-2 text-sm ${result.state === 'success' ? 'text-success-foreground' : result.state === 'failed' ? 'text-destructive' : 'text-[var(--muted-foreground)]'}`}
             >
               {result.state === 'success' ? (
                 <CheckCircle2 size={16} className="mt-0.5 shrink-0" />
@@ -126,7 +126,7 @@ export function ModelTestPanel({
               </p>
             )}
             {(context || dimension) && (
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-[var(--background)] p-3 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm bg-[var(--background)] p-3 text-xs">
                 <div>
                   <p className="font-medium">
                     {context
@@ -157,7 +157,7 @@ export function ModelTestPanel({
                     result.state !== 'success' ||
                     Boolean(profile.read_only || model?.managed_by)
                   }
-                  className="rounded-md border border-[var(--border)] px-2.5 py-1.5 disabled:opacity-50"
+                  className="rounded-xs border border-[var(--border)] px-2.5 py-1.5 disabled:opacity-50"
                 >
                   {context?.source === 'default'
                     ? t('Set context capacity manually')
@@ -175,7 +175,7 @@ export function ModelTestPanel({
           <summary className="cursor-pointer text-xs text-[var(--muted-foreground)]">
             {t('Test details')}
           </summary>
-          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-[var(--background)] p-3 font-mono text-[11px] leading-5">
+          <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap break-words rounded-sm bg-[var(--background)] p-3 font-mono text-[12px] leading-5">
             {result.logs}
           </pre>
         </details>

@@ -164,7 +164,7 @@ function StatusBadge({ status }: { status: ProviderConnectionStatus }) {
   const { t } = useTranslation();
   if (status === "ready") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700">
+      <span className="inline-flex items-center gap-1 rounded-full bg-success-surface px-2 py-0.5 text-[12px] font-medium text-success-foreground">
         <Check className="h-3 w-3" />
         {t("Ready")}
       </span>
@@ -172,20 +172,20 @@ function StatusBadge({ status }: { status: ProviderConnectionStatus }) {
   }
   if (status === "needs_key") {
     return (
-      <span className="inline-flex items-center rounded-full bg-amber-100 px-2 py-0.5 text-[10.5px] font-medium text-amber-700">
+      <span className="inline-flex items-center rounded-full bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground">
         {t("Needs key")}
       </span>
     );
   }
   if (status === "needs_setup") {
     return (
-      <span className="inline-flex items-center rounded-full bg-sky-100 px-2 py-0.5 text-[10.5px] font-medium text-sky-700">
+      <span className="inline-flex items-center rounded-full bg-[var(--inset)] px-2 py-0.5 text-[12px] font-medium text-ink-tag">
         {t("Needs setup")}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center rounded-full bg-[var(--muted)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+    <span className="inline-flex items-center rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
       {t("Not installed")}
     </span>
   );
@@ -203,7 +203,7 @@ function Section({
 }) {
   return (
     <section className="mt-7">
-      <h2 className="mb-3 flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+      <h2 className="mb-3 flex items-center gap-2 text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
         <Icon className="h-3.5 w-3.5" />
         {label}
       </h2>
@@ -216,7 +216,7 @@ function CopyableCommand({ command }: { command: string }) {
   const { t } = useTranslation();
   const [outcome, setOutcome] = useState<"idle" | "copied" | "failed">("idle");
   return (
-    <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2">
+    <div className="flex items-center justify-between gap-2 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2">
       <code className="truncate font-mono text-[12px] text-[var(--foreground)]">
         {command}
       </code>
@@ -233,7 +233,7 @@ function CopyableCommand({ command }: { command: string }) {
           );
           window.setTimeout(() => setOutcome("idle"), 1500);
         }}
-        className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+        className="inline-flex shrink-0 items-center gap-1 rounded-xs px-1.5 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
       >
         {outcome === "copied" ? (
           <Check className="h-3 w-3" />
@@ -280,10 +280,10 @@ function NumberField({
         value={value}
         disabled={disabled}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+        className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
       />
       {hint && (
-        <span className="text-[11px] text-[var(--muted-foreground)]">
+        <span className="text-[12px] text-[var(--muted-foreground)]">
           {hint}
         </span>
       )}
@@ -314,10 +314,10 @@ function TextField({
         value={value}
         maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+        className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
       />
       {hint && (
-        <span className="text-[11px] text-[var(--muted-foreground)]">
+        <span className="text-[12px] text-[var(--muted-foreground)]">
           {hint}
         </span>
       )}
@@ -366,7 +366,7 @@ function ModeSelector({
             key={mode}
             type="button"
             onClick={() => void pick(mode)}
-            className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition-colors ${
+            className={`flex flex-col gap-1 rounded-lg border p-3 text-left transition-colors ${
               active
                 ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                 : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -383,7 +383,7 @@ function ModeSelector({
               ) : null}
             </div>
             {desc && (
-              <span className="text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+              <span className="text-[12px] leading-snug text-[var(--muted-foreground)]">
                 {t(desc)}
               </span>
             )}
@@ -518,7 +518,7 @@ export function LlamaIndexForm({
                 key={p.id}
                 type="button"
                 onClick={() => set({ retrieval_profile: p.id })}
-                className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition-colors ${
+                className={`flex flex-col gap-1 rounded-lg border p-3 text-left transition-colors ${
                   active
                     ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                     : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -532,7 +532,7 @@ export function LlamaIndexForm({
                     <Check className="h-3.5 w-3.5 text-[var(--primary)]" />
                   )}
                 </div>
-                <span className="text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+                <span className="text-[12px] leading-snug text-[var(--muted-foreground)]">
                   {t(p.desc)}
                 </span>
               </button>
@@ -576,7 +576,7 @@ export function LlamaIndexForm({
           <span className="text-[12px] font-medium text-[var(--foreground)]">
             {t("Reranking")}
           </span>
-          <span className="text-[11px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("Applies on the next query")}
           </span>
         </div>
@@ -606,7 +606,7 @@ export function LlamaIndexForm({
           <span className="text-[12px] font-medium text-[var(--foreground)]">
             {t("Vector index")}
           </span>
-          <span className="text-[11px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("Applies on the next full re-index")}
           </span>
         </div>
@@ -618,7 +618,7 @@ export function LlamaIndexForm({
                 key={indexType.id}
                 type="button"
                 onClick={() => set({ vector_index_type: indexType.id })}
-                className={`flex flex-col gap-1 rounded-xl border p-3 text-left transition-colors ${
+                className={`flex flex-col gap-1 rounded-lg border p-3 text-left transition-colors ${
                   active
                     ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                     : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -632,7 +632,7 @@ export function LlamaIndexForm({
                     <Check className="h-3.5 w-3.5 text-[var(--primary)]" />
                   )}
                 </div>
-                <span className="text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+                <span className="text-[12px] leading-snug text-[var(--muted-foreground)]">
                   {t(indexType.desc)}
                 </span>
               </button>
@@ -672,7 +672,7 @@ export function LlamaIndexForm({
           <span className="text-[12px] font-medium text-[var(--foreground)]">
             {t("Chunking")}
           </span>
-          <span className="text-[11px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("Applies on the next re-index")}
           </span>
         </div>
@@ -700,7 +700,7 @@ export function LlamaIndexForm({
           <span className="text-[12px] font-medium text-[var(--foreground)]">
             {t("Image descriptions")}
           </span>
-          <span className="text-[11px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("Applies on the next image indexing run")}
           </span>
         </div>
@@ -727,7 +727,7 @@ export function LlamaIndexForm({
           type="button"
           onClick={() => void save()}
           disabled={!dirty || saving}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Save changes")}
@@ -795,7 +795,7 @@ export function ImaForm({
       </p>
 
       <div>
-        <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("Client ID")}
         </label>
         <input
@@ -804,12 +804,12 @@ export function ImaForm({
           disabled={saving}
           autoComplete="off"
           placeholder={t("Enter your IMA Client ID")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
       </div>
 
       <div>
-        <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("API key")}
         </label>
         <input
@@ -823,14 +823,14 @@ export function ImaForm({
               ? t("•••••••• (configured — leave blank to keep)")
               : t("Enter your IMA API key")
           }
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
         {keySet && (
           <button
             type="button"
             onClick={() => void persist({ api_key: "" })}
             disabled={saving}
-            className="mt-1.5 text-[11px] font-medium text-red-600 transition-colors hover:text-red-700 disabled:opacity-40"
+            className="mt-1.5 text-[12px] font-medium text-destructive transition-colors hover:text-destructive-text disabled:opacity-40"
           >
             {t("Remove stored key")}
           </button>
@@ -842,7 +842,7 @@ export function ImaForm({
           href="https://ima.qq.com/agent-interface"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           {t("Get an API key")}
           <ExternalLink className="h-3 w-3" />
@@ -856,7 +856,7 @@ export function ImaForm({
             })
           }
           disabled={saving}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Save changes")}
@@ -885,7 +885,7 @@ function ResponseTypeSelect({
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+        className="w-full cursor-pointer rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
       >
         {RESPONSE_TYPE_PRESETS.map((p) => (
           <option key={p} value={p}>
@@ -916,7 +916,7 @@ function ToggleField({
           {label}
         </span>
         {hint && (
-          <span className="text-[11px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {hint}
           </span>
         )}
@@ -958,7 +958,7 @@ function SaveButton({
         type="button"
         onClick={onSave}
         disabled={!dirty || saving || invalid}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
       >
         {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
         {t("Save changes")}
@@ -1136,7 +1136,7 @@ export function LightRagForm({
           <div className="text-[12px] font-medium text-[var(--foreground)]">
             {t("Indexing")}
           </div>
-          <div className="text-[11px] text-[var(--muted-foreground)]">
+          <div className="text-[12px] text-[var(--muted-foreground)]">
             {t("Applies the next time a knowledge base is built or rebuilt.")}
           </div>
         </div>
@@ -1258,7 +1258,7 @@ export function LightRagModelsForm({
         )}
       </p>
       {validationError && (
-        <p className="text-xs text-red-600">{t(validationError)}</p>
+        <p className="text-xs text-destructive">{t(validationError)}</p>
       )}
       <SaveButton
         dirty={dirty || (!form.role_models && roleModels !== null)}
@@ -1361,13 +1361,13 @@ function LightRagServerForm({
               setProbe(null);
             }}
             placeholder={t("LightRAG server URL placeholder")}
-            className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+            className="min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
           />
           <button
             type="button"
             onClick={() => void test()}
             disabled={!normalizedUrl || probing || saving}
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-2 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:opacity-40"
+            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-2 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:opacity-40"
           >
             {probing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1396,16 +1396,16 @@ function LightRagServerForm({
               ? t("Saved key · leave blank to keep")
               : t("Only if your server requires one")
           }
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
         />
       </label>
 
       {probe && (
         <div
-          className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-[11.5px] leading-relaxed ${
+          className={`flex items-start gap-2 rounded-sm border px-3 py-2 text-[12px] leading-relaxed ${
             probe.ok
-              ? "border-emerald-200 bg-emerald-50 text-emerald-700"
-              : "border-red-200 bg-red-50 text-red-700"
+              ? "border-success-line bg-success-surface text-success-foreground"
+              : "border-destructive-line bg-destructive-soft text-destructive-text"
           }`}
         >
           {probe.ok ? (
@@ -1422,7 +1422,7 @@ function LightRagServerForm({
       )}
 
       <div className="flex items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
-        <p className="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+        <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
           {t(
             "New knowledge bases inherit this connection. You can override it without changing the saved default.",
           )}
@@ -1431,7 +1431,7 @@ function LightRagServerForm({
           type="button"
           onClick={() => void save()}
           disabled={!dirty || !testedCurrentUrl || saving}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Save as default")}
@@ -1536,7 +1536,7 @@ function ModelsSection({
           </p>
           <Link
             href="/settings"
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)]"
           >
             {t("Open catalog")}
             <ExternalLink className="h-3 w-3" />
@@ -1589,7 +1589,7 @@ function ModelsSection({
                       const [pid, mid] = candidateKey.split("::");
                       void select(kind, pid, mid);
                     }}
-                    className="w-full cursor-pointer rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+                    className="w-full cursor-pointer rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
                   >
                     {entry!.options.map((o) => (
                       <option
@@ -1604,7 +1604,7 @@ function ModelsSection({
                 ) : (
                   <Link
                     href="/settings"
-                    className="inline-flex w-fit items-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+                    className="inline-flex w-fit items-center gap-1.5 rounded-sm border border-dashed border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
                   >
                     {t("No models configured — open catalog")}
                     <ExternalLink className="h-3 w-3" />
@@ -1617,7 +1617,7 @@ function ModelsSection({
                         type="button"
                         onClick={() => void testCandidate(kind, value)}
                         disabled={testingKind === kind || busyKind === kind}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:opacity-50"
                       >
                         {testingKind === kind ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1638,7 +1638,7 @@ function ModelsSection({
                             void select(kind, pid, mid);
                           }}
                           disabled={busyKind === kind}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-50"
                         >
                           {busyKind === kind ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1649,19 +1649,19 @@ function ModelsSection({
                         </button>
                       )}
                     </div>
-                    <p className="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                    <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                       {t(
                         "Runs one small structured-output request and may incur provider charges. The global active chat model changes only after you choose Use this model.",
                       )}
                     </p>
                     {visibleCompatibility && (
                       <div
-                        className={`flex items-start gap-2 rounded-lg border px-3 py-2 text-[11.5px] leading-relaxed ${
+                        className={`flex items-start gap-2 rounded-sm border px-3 py-2 text-[12px] leading-relaxed ${
                           visibleCompatibility.status === "compatible"
-                            ? "border-emerald-500/25 bg-emerald-500/5 text-emerald-700"
+                            ? "border-success-line bg-success-surface text-success-foreground"
                             : visibleCompatibility.status === "incompatible"
-                              ? "border-red-500/25 bg-red-500/5 text-red-700"
-                              : "border-amber-500/25 bg-amber-500/5 text-amber-700"
+                              ? "border-destructive-line bg-destructive-soft text-destructive-text"
+                              : "border-warning-line bg-warning-surface text-warning-foreground"
                         }`}
                       >
                         {visibleCompatibility.status === "compatible" ? (
@@ -1690,7 +1690,7 @@ function ModelsSection({
                   </div>
                 )}
                 {kind === "llm" && providerId === "lightrag" && (
-                  <span className="text-[11px] text-[var(--muted-foreground)]">
+                  <span className="text-[12px] text-[var(--muted-foreground)]">
                     {t(
                       "Multimodal documents need a vision-capable chat model.",
                     )}
@@ -1726,22 +1726,22 @@ function CheckRow({
   const { t } = useTranslation();
   const Icon = ok ? CheckCircle2 : optional ? CircleSlash : XCircle;
   const tone = ok
-    ? "text-emerald-600"
+    ? "text-success"
     : optional
       ? "text-[var(--muted-foreground)]"
-      : "text-red-600";
+      : "text-destructive";
   return (
     <li className="flex items-start gap-2">
       <Icon className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${tone}`} />
       <div className="min-w-0">
         <span className="text-[12px] text-[var(--foreground)]">{t(label)}</span>
         {optional && (
-          <span className="ml-1.5 text-[10px] text-[var(--muted-foreground)]">
+          <span className="ml-1.5 text-[12px] text-[var(--muted-foreground)]">
             ({t("optional")})
           </span>
         )}
         {detail && (
-          <div className="text-[11px] leading-snug text-[var(--muted-foreground)]">
+          <div className="text-[12px] leading-snug text-[var(--muted-foreground)]">
             {t(detail)}
           </div>
         )}
@@ -1783,10 +1783,10 @@ function EnvRequirements({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center justify-between rounded-lg py-1 text-left"
+        className="flex w-full items-center justify-between rounded-sm py-1 text-left"
         aria-expanded={open}
       >
-        <span className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <span className="flex items-center gap-2 text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           <ShieldCheck className="h-3.5 w-3.5" />
           {t("Requirements & environment")}
         </span>
@@ -1809,7 +1809,7 @@ function EnvRequirements({
               type="button"
               onClick={() => void runCheck()}
               disabled={checking}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:opacity-50"
             >
               {checking ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1820,10 +1820,10 @@ function EnvRequirements({
             </button>
             {report && (
               <span
-                className={`inline-flex items-center gap-1 text-[11.5px] font-medium ${
+                className={`inline-flex items-center gap-1 text-[12px] font-medium ${
                   report.ok
-                    ? "text-emerald-600"
-                    : "text-amber-600"
+                    ? "text-success"
+                    : "text-warning-foreground"
                 }`}
               >
                 {report.ok ? t("Ready to use") : t("Not ready")}
@@ -1880,7 +1880,7 @@ export default function EngineDetail({
         <button
           type="button"
           onClick={onBack}
-          className="mb-3 inline-flex items-center gap-1 text-[11.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="mb-3 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t("Knowledge Center")}
@@ -1930,7 +1930,7 @@ export default function EngineDetail({
         {/* Retrieval modes (graphrag / lightrag) */}
         {hasModes && (
           <Section label={t("Retrieval mode")} icon={Workflow}>
-            <p className="-mt-1 mb-3 text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+            <p className="-mt-1 mb-3 text-[12px] leading-snug text-[var(--muted-foreground)]">
               {t(
                 "The default for new searches. A knowledge base can still override it per-KB.",
               )}
@@ -2011,7 +2011,7 @@ export default function EngineDetail({
                       <span
                         className={`inline-block h-1.5 w-1.5 shrink-0 rounded-full ${
                           ready
-                            ? "bg-emerald-500"
+                            ? "bg-success"
                             : "bg-[var(--muted-foreground)]"
                         }`}
                       />
@@ -2020,7 +2020,7 @@ export default function EngineDetail({
                       </span>
                     </div>
                     {docs !== null && (
-                      <span className="shrink-0 text-[11px] text-[var(--muted-foreground)]">
+                      <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                         {docs} {t("docs")}
                       </span>
                     )}

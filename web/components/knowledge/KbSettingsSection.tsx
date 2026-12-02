@@ -171,12 +171,12 @@ export default function KbSettingsSection({
           <div className="text-[13px] font-medium text-[var(--foreground)]">
             {t("Overview")}
           </div>
-          <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
             {t("Read-only metadata. Use the actions below to manage this KB.")}
           </p>
         </div>
 
-        <dl className="grid gap-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 sm:grid-cols-2">
+        <dl className="grid gap-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3 sm:grid-cols-2">
           <Field label={t("RAG provider")}>{provider}</Field>
           {!pageIndexProvider && (
             <Field label={t("Embedding")}>{embeddingLabel}</Field>
@@ -189,14 +189,14 @@ export default function KbSettingsSection({
           {isMarginNote
             ? meta.db_path && (
                 <Field label={t("Synced store")} className="sm:col-span-2">
-                  <span className="font-mono text-[10.5px] text-[var(--muted-foreground)]">
+                  <span className="font-mono text-[12px] text-[var(--muted-foreground)]">
                     {meta.db_path}
                   </span>
                 </Field>
               )
             : kb.path && (
                 <Field label={t("On-disk path")} className="sm:col-span-2">
-                  <span className="font-mono text-[10.5px] text-[var(--muted-foreground)]">
+                  <span className="font-mono text-[12px] text-[var(--muted-foreground)]">
                     {kb.path}
                   </span>
                 </Field>
@@ -204,17 +204,17 @@ export default function KbSettingsSection({
         </dl>
       </section>
 
-      {(kb.is_default || (canWrite && kb.can_set_default && onSetDefault)) && <section className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+      {(kb.is_default || (canWrite && kb.can_set_default && onSetDefault)) && <section className="space-y-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
         <div>
           <div className="text-[12.5px] font-medium text-[var(--foreground)]">
             {t("Default knowledge base")}
           </div>
-          <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
             {t("The default KB is selected automatically in chat & partners.")}
           </p>
         </div>
         {kb.is_default ? (
-          <span className="inline-flex items-center gap-1.5 rounded-md bg-amber-100 px-2.5 py-1 text-[12px] font-medium text-amber-700">
+          <span className="inline-flex items-center gap-1.5 rounded-xs bg-warning-surface px-2.5 py-1 text-[12px] font-medium text-warning-foreground">
             <Star className="h-3 w-3" fill="currentColor" />
             {t("Currently default")}
           </span>
@@ -222,7 +222,7 @@ export default function KbSettingsSection({
           <button
             type="button"
             onClick={() => void onSetDefault?.()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+            className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
           >
             <Star className="h-3 w-3" />
             {t("Set as default")}
@@ -232,12 +232,12 @@ export default function KbSettingsSection({
 
       {/* Spec 2026-10-29 D4: moving between workspaces is for administrators. */}
       {canWrite && onMove && sourceWorkspaceId !== null && isAdmin && (
-        <section className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+        <section className="space-y-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
           <div>
             <div className="text-[12.5px] font-medium text-[var(--foreground)]">
               {t("Move knowledge base")}
             </div>
-            <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
               {t("Move this knowledge base with its documents, settings, and indexes. Existing workspace assignments are updated.")}
             </p>
           </div>
@@ -248,7 +248,7 @@ export default function KbSettingsSection({
               setMovePreview(null);
             }}
             disabled={moveBusy}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px]"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px]"
           >
             <option value="" disabled={sourceWorkspaceId === ""}>{t("Account library")}</option>
             {workspaces
@@ -261,25 +261,25 @@ export default function KbSettingsSection({
             type="button"
             disabled={moveBusy || targetWorkspaceId === sourceWorkspaceId}
             onClick={() => void reviewMove()}
-            className="rounded-md border border-[var(--border)] px-2.5 py-1 text-[12px] disabled:opacity-50"
+            className="rounded-xs border border-[var(--border)] px-2.5 py-1 text-[12px] disabled:opacity-50"
           >
             {t("Review move")}
           </button>
           {movePreview && (
-            <div className="space-y-2 text-[11.5px] text-[var(--muted-foreground)]">
+            <div className="space-y-2 text-[12px] text-[var(--muted-foreground)]">
               <p>{t("{{count}} files · {{bytes}} bytes", { count: movePreview.files, bytes: movePreview.bytes })}</p>
               {movePreview.assignments.length > 0 && (
                 <p>{t("Assignments updated: {{names}}", { names: movePreview.assignments.map((row) => row.display_name).join(", ") })}</p>
               )}
               {movePreview.blockers.map((blocker) => (
-                <p key={blocker} role="alert" className="text-red-600">{blocker}</p>
+                <p key={blocker} role="alert" className="text-destructive">{blocker}</p>
               ))}
               {movePreview.blockers.length === 0 && (
                 <button
                   type="button"
                   disabled={moveBusy}
                   onClick={() => void commitMove()}
-                  className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] px-2.5 py-1 text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-white disabled:opacity-50"
                 >
                   <ArrowRight className="h-3 w-3" />
                   {t("Move knowledge base")}
@@ -287,7 +287,7 @@ export default function KbSettingsSection({
               )}
             </div>
           )}
-          {moveError && <p role="alert" className="text-[11.5px] text-red-600">{moveError}</p>}
+          {moveError && <p role="alert" className="text-[12px] text-destructive">{moveError}</p>}
         </section>
       )}
 
@@ -303,7 +303,7 @@ export default function KbSettingsSection({
             onClick={() =>
               kb.visibility === "public" ? void changeVisibility("private") : setPublishing(true)
             }
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] px-2.5 py-1 text-xs disabled:opacity-50">
+            className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] px-2.5 py-1 text-xs disabled:opacity-50">
             {kb.visibility === "public" ? <Lock className="h-3 w-3" /> : <Globe className="h-3 w-3" />}
             {kb.visibility === "public" ? t("Make private") : t("Make public")}
           </button>
@@ -318,7 +318,7 @@ export default function KbSettingsSection({
                 type="button"
                 disabled={visibilityBusy}
                 onClick={() => void changeVisibility("public")}
-                className="rounded-md bg-[var(--primary)] px-2.5 py-1 text-xs text-[var(--primary-foreground)] disabled:opacity-50"
+                className="rounded-xs bg-[var(--primary)] px-2.5 py-1 text-xs text-[var(--primary-foreground)] disabled:opacity-50"
               >
                 {t("Make public")}
               </button>
@@ -326,7 +326,7 @@ export default function KbSettingsSection({
                 type="button"
                 disabled={visibilityBusy}
                 onClick={() => setPublishing(false)}
-                className="rounded-md border border-[var(--border)] px-2.5 py-1 text-xs"
+                className="rounded-xs border border-[var(--border)] px-2.5 py-1 text-xs"
               >
                 {t("Cancel")}
               </button>
@@ -349,15 +349,15 @@ export default function KbSettingsSection({
               {references.other_references.total > 0 && <p className="mt-1">{describeOtherReferences(references.other_references, t)}</p>}
             </>}
         </div>}
-        {visibilityError && <p role="alert" className="text-xs text-red-600">{visibilityError}</p>}
+        {visibilityError && <p role="alert" className="text-xs text-destructive">{visibilityError}</p>}
       </section>}
 
-      {(canWrite || canRetire) && onDelete && <section className="space-y-3 rounded-lg border border-red-200 bg-red-50/40 p-3">
+      {(canWrite || canRetire) && onDelete && <section className="space-y-3 rounded-sm border border-destructive-line bg-destructive-soft/40 p-3">
         <div>
-          <div className="text-[12.5px] font-medium text-red-700">
+          <div className="text-[12.5px] font-medium text-destructive-text">
             {t("Danger zone")}
           </div>
-          <p className="mt-0.5 text-[11.5px] text-red-700/80">
+          <p className="mt-0.5 text-[12px] text-destructive-text/80">
             {isMarginNote
               ? t(
                   "Deleting this library removes its synced objects and unpairs every device. Nothing in MarginNote 4 itself is touched.",
@@ -370,7 +370,7 @@ export default function KbSettingsSection({
         <button
           type="button"
           onClick={() => void onDelete()}
-          className="inline-flex items-center gap-1.5 rounded-md border border-red-300 bg-red-50 px-2.5 py-1 text-[12px] font-medium text-red-700 transition-colors hover:bg-red-100"
+          className="inline-flex items-center gap-1.5 rounded-xs border border-destructive-line bg-destructive-soft px-2.5 py-1 text-[12px] font-medium text-destructive-text transition-colors hover:bg-destructive-soft"
         >
           <Trash2 className="h-3 w-3" />
           {t("Delete knowledge base")}
@@ -391,7 +391,7 @@ function Field({
 }) {
   return (
     <div className={className}>
-      <dt className="text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
+      <dt className="text-[12px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
         {label}
       </dt>
       <dd className="mt-1 text-[12.5px] text-[var(--foreground)]">

@@ -367,7 +367,7 @@ export function ReaderImageLightbox({
         <div
           role="toolbar"
           aria-label={t("Zoom level")}
-          className="pointer-events-auto flex items-center gap-0.5 rounded-xl bg-white/10 px-1.5 py-1 text-white backdrop-blur"
+          className="pointer-events-auto flex items-center gap-0.5 rounded-lg bg-white/10 px-1.5 py-1 text-white backdrop-blur"
         >
           {hasNeighbours && (
             <>

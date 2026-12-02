@@ -230,7 +230,7 @@ export default function PartnerChannels({
 
   if (!schemaCatalog || detailError) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-8 text-amber-700">
+      <div className="flex flex-col items-center gap-3 rounded-lg border border-warning-line bg-warning-surface px-4 py-8 text-warning-foreground">
         <p className="text-[13px]">{t("Could not load this section.")}</p>
         <button
           type="button"
@@ -238,7 +238,7 @@ export default function PartnerChannels({
             if (!schemaCatalog) void loadCatalog();
             if (detailError) void loadDetail();
           }}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-current px-3 py-1.5 text-[12px] font-medium"
+          className="inline-flex items-center gap-1.5 rounded-sm border border-current px-3 py-1.5 text-[12px] font-medium"
         >
           <RefreshCw className="h-3.5 w-3.5" />
           {t("Retry")}
@@ -264,7 +264,7 @@ export default function PartnerChannels({
   return (
     <div className="space-y-4">
       {reloadError && (
-        <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700">
+        <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
           <strong className="font-medium">
             {t("Channel listeners failed to restart:")}
           </strong>{" "}
@@ -280,7 +280,7 @@ export default function PartnerChannels({
           type="button"
           onClick={() => void save()}
           disabled={saving}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
         >
           {saving ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -293,7 +293,7 @@ export default function PartnerChannels({
 
       {/* Channel master-detail */}
       <div className="grid grid-cols-1 gap-4 md:grid-cols-[240px_1fr]">
-        <aside className="h-fit rounded-xl border border-[var(--border)] p-2">
+        <aside className="h-fit rounded-lg border border-[var(--border)] p-2">
           <ul className="space-y-0.5">
             {channelEntries.map(([name, entry]) => {
               const cfg = channels[name] as Record<string, unknown> | undefined;
@@ -314,7 +314,7 @@ export default function PartnerChannels({
                   <button
                     type="button"
                     onClick={() => setActiveChannel(name)}
-                    className={`group flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-[13px] transition-colors ${
+                    className={`group flex w-full items-center gap-2 rounded-xs px-2.5 py-1.5 text-left text-[13px] transition-colors ${
                       isActive
                         ? "bg-[var(--muted)] font-medium text-[var(--foreground)]"
                         : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -337,7 +337,7 @@ export default function PartnerChannels({
           </ul>
         </aside>
 
-        <section className="rounded-xl border border-[var(--border)] p-4 space-y-3">
+        <section className="rounded-lg border border-[var(--border)] p-4 space-y-3">
           {!activeEntry ? (
             <p className="text-[13px] text-[var(--muted-foreground)]">
               {t("Select a channel.")}
@@ -349,12 +349,12 @@ export default function PartnerChannels({
                   <ChannelIcon name={activeEntry.name} size={18} />
                   {activeEntry.display_name}
                 </h3>
-                <code className="text-[11px] text-[var(--muted-foreground)]">
+                <code className="text-[12px] text-[var(--muted-foreground)]">
                   {activeEntry.name}
                 </code>
               </div>
               {activeEntry.available === false || !activeEntry.json_schema ? (
-                <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700">
+                <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
                   <strong className="font-medium">
                     {t("This channel is not available on the server.")}
                   </strong>{" "}
@@ -385,14 +385,14 @@ export default function PartnerChannels({
                   {activeValue.enabled === true &&
                     Array.isArray(activeValue.allow_from) &&
                     activeValue.allow_from.length === 0 && (
-                      <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-[11px] text-amber-700">
+                      <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
                         {t(
                           "Add at least one allowed sender before starting this channel.",
                         )}
                       </div>
                     )}
                   {(activeEntry.json_schema as JsonSchema).description && (
-                    <p className="text-[11px] text-[var(--muted-foreground)]">
+                    <p className="text-[12px] text-[var(--muted-foreground)]">
                       {(activeEntry.json_schema as JsonSchema).description}
                     </p>
                   )}

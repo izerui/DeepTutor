@@ -623,7 +623,7 @@ export function MasteryStudy({
         <Tooltip label={t("Learning topics")} side="bottom">
           <Link
             href={masteryTopicRoute(pathId)}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
             aria-label={t("Learning topics")}
           >
             <ArrowLeft className="h-4 w-4" />
@@ -631,7 +631,7 @@ export function MasteryStudy({
         </Tooltip>
 
         <div className="ml-1.5 flex min-w-0 flex-1 items-baseline gap-2">
-          <h1 className="shrink-0 truncate text-[14.5px] font-semibold tracking-[-0.01em] text-[var(--foreground)]">
+          <h1 className="shrink-0 truncate text-[15px] font-semibold tracking-[-0.01em] text-[var(--foreground)]">
             {displayName}
           </h1>
           <span
@@ -665,7 +665,7 @@ export function MasteryStudy({
               type="button"
               onClick={() => setShowSaveModal(true)}
               disabled={!notebookSavePayload}
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
               aria-label={t("Save to Notebook")}
             >
               <BookmarkPlus className="h-4 w-4" />
@@ -674,7 +674,7 @@ export function MasteryStudy({
           <button
             type="button"
             onClick={() => setViewerOpen((open) => !open)}
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
+            className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
             aria-label={t("Activity")}
             aria-pressed={viewerOpen}
           >
@@ -745,7 +745,7 @@ export function MasteryStudy({
                     someone scrolled halfway down, not by someone looking at a
                     blank screen. */}
                 {MODE_PRESENTATION[sessionMode].noteKey && (
-                  <p className="mb-6 rounded-lg border border-[var(--border)] bg-[var(--secondary)] px-3.5 py-2.5 text-[12px] leading-5 text-[var(--muted-foreground)]">
+                  <p className="mb-6 rounded-sm border border-[var(--border)] bg-[var(--secondary)] px-3.5 py-2.5 text-[12px] leading-5 text-[var(--muted-foreground)]">
                     {t(MODE_PRESENTATION[sessionMode].noteKey)}
                   </p>
                 )}
@@ -755,8 +755,8 @@ export function MasteryStudy({
                     {t("Reopening this session…")}
                   </div>
                 ) : sessionError ? (
-                  <div className="mx-auto mt-20 max-w-md rounded-xl border border-red-500/20 bg-red-500/5 p-6 text-center">
-                    <MessageCircle className="mx-auto h-8 w-8 text-red-500/60" />
+                  <div className="mx-auto mt-20 max-w-md rounded-lg border border-destructive-line bg-destructive-soft p-6 text-center">
+                    <MessageCircle className="mx-auto h-8 w-8 text-destructive/60" />
                     <h2 className="mt-3 text-sm font-semibold">
                       {t("The session did not open")}
                     </h2>
@@ -765,7 +765,7 @@ export function MasteryStudy({
                     </p>
                     <Link
                       href={masterySessionsRoute(pathId)}
-                      className="mt-4 inline-flex rounded-xl bg-[var(--primary)] px-3 py-2 text-xs font-medium text-[var(--primary-foreground)]"
+                      className="mt-4 inline-flex rounded-lg bg-[var(--primary)] px-3 py-2 text-xs font-medium text-[var(--primary-foreground)]"
                     >
                       {t("Start a new session")}
                     </Link>
@@ -799,7 +799,7 @@ export function MasteryStudy({
                             type="button"
                             onClick={() => startFromPrompt(label)}
                             disabled={state.isStreaming || sessionLoading}
-                            className="group rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] disabled:opacity-50"
+                            className="group rounded-sm border border-[var(--border)] bg-[var(--card)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] disabled:opacity-50"
                           >
                             <Icon className="h-4 w-4 text-[var(--primary)]" />
                             <span className="mt-3 block text-xs font-medium leading-5 text-[var(--foreground)]">
@@ -818,7 +818,7 @@ export function MasteryStudy({
                       // kind of session, and nothing on this screen would
                       // otherwise tell the learner that — they would keep
                       // typing here and wonder why they were never taught.
-                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color-mix(in_srgb,var(--primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] px-4 py-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[color-mix(in_srgb,var(--primary)_25%,transparent)] bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] px-4 py-3">
                         <div className="min-w-0">
                           <p className="text-[13px] font-medium text-[var(--foreground)]">
                             {t("Your outline is ready — {{count}} knowledge points", {
@@ -833,7 +833,7 @@ export function MasteryStudy({
                         </div>
                         <Link
                           href={masterySessionRoute(pathId, "study", courseId)}
-                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
                         >
                           {t("Start learning")}
                           <ArrowRight className="h-3.5 w-3.5" />

@@ -234,14 +234,14 @@ export default function FilePreviewDrawer({
         <>
           {/* Header */}
           <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[var(--card)] px-4 py-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xs bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
               <HeaderIcon size={18} strokeWidth={1.5} className={spec.tint} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-[13px] font-medium text-[var(--foreground)]">
                 {filename}
               </div>
-              <div className="truncate text-[10px] uppercase tracking-wide text-[var(--muted-foreground)]">
+              <div className="truncate text-[12px] uppercase tracking-wide text-[var(--muted-foreground)]">
                 {sizeLabel ? `${spec.label} · ${sizeLabel}` : spec.label}
               </div>
             </div>
@@ -253,7 +253,7 @@ export default function FilePreviewDrawer({
                   onClick={() => void handleOpenInReading()}
                   disabled={openingInReader}
                   aria-label={t("Open in Immersive Reading")}
-                  className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 text-[10px] font-semibold text-[var(--primary)] transition hover:bg-[color-mix(in_srgb,var(--primary)_15%,transparent)] disabled:opacity-50"
+                  className="mr-1 inline-flex h-8 items-center gap-1.5 rounded-sm bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 text-[12px] font-semibold text-[var(--primary)] transition hover:bg-[color-mix(in_srgb,var(--primary)_15%,transparent)] disabled:opacity-50"
                 >
                   {openingInReader ? (
                     <Loader2 size={12} className="animate-spin" />
@@ -271,7 +271,7 @@ export default function FilePreviewDrawer({
                   href={downloadUrl}
                   download={filename}
                   aria-label={t("Download")}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                 >
                   <Download size={14} strokeWidth={1.7} />
                 </a>
@@ -283,13 +283,13 @@ export default function FilePreviewDrawer({
                   type="button"
                   onClick={handleCopy}
                   aria-label={t("Copy link")}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                 >
                   {copied ? (
                     <Check
                       size={14}
                       strokeWidth={1.7}
-                      className="text-emerald-500"
+                      className="text-success"
                     />
                   ) : (
                     <Copy size={14} strokeWidth={1.7} />
@@ -303,7 +303,7 @@ export default function FilePreviewDrawer({
                 type="button"
                 onClick={onClose}
                 aria-label={t("Close")}
-                className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <X size={15} strokeWidth={1.8} />
               </button>
@@ -311,7 +311,7 @@ export default function FilePreviewDrawer({
           </div>
 
           {readerError && (
-            <div className="border-b border-[color-mix(in_srgb,var(--destructive)_20%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_6%,transparent)] px-4 py-2 text-[10.5px] text-[var(--destructive)]">
+            <div className="border-b border-[color-mix(in_srgb,var(--destructive)_20%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_6%,transparent)] px-4 py-2 text-[12px] text-[var(--destructive)]">
               {readerError}
             </div>
           )}

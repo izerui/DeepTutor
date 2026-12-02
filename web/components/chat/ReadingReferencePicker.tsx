@@ -328,7 +328,7 @@ export default function ReadingReferencePicker({
         {error ? (
           <div
             role="alert"
-            className="border-b border-amber-500/20 bg-amber-500/8 px-5 py-2.5 text-sm text-amber-700"
+            className="border-b border-warning-line bg-warning-surface px-5 py-2.5 text-sm text-warning-foreground"
           >
             {error}
           </div>
@@ -342,7 +342,7 @@ export default function ReadingReferencePicker({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search reading materials")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
             <div className="min-h-[130px] flex-1 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] md:min-h-0">
@@ -378,12 +378,12 @@ export default function ReadingReferencePicker({
                           <span className="block truncate text-[13px] font-medium text-[var(--foreground)]">
                             {material.title || material.filename}
                           </span>
-                          <span className="mt-0.5 block text-[11px] text-[var(--muted-foreground)]">
+                          <span className="mt-0.5 block text-[12px] text-[var(--muted-foreground)]">
                             {material.unit_count} {t("sections")}
                           </span>
                         </span>
                         {count > 0 ? (
-                          <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-px text-[9px] font-semibold text-[var(--primary)]">
+                          <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-px text-[12px] font-semibold text-[var(--primary)]">
                             {count}
                           </span>
                         ) : null}
@@ -423,7 +423,7 @@ export default function ReadingReferencePicker({
                   <button
                     type="button"
                     onClick={toggleAllActive}
-                    className="shrink-0 rounded-xl border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+                    className="shrink-0 rounded-lg border border-[var(--border)] px-3 py-2 text-xs font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
                   >
                     {allActiveSelected ? t("Clear material") : t("Select all")}
                   </button>
@@ -449,7 +449,7 @@ export default function ReadingReferencePicker({
                         }`}
                       >
                         <span
-                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                             checked
                               ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                               : "border-[var(--border)] text-transparent"
@@ -461,7 +461,7 @@ export default function ReadingReferencePicker({
                           <span className="block text-[13px] font-medium text-[var(--foreground)]">
                             {unit.title}
                           </span>
-                          <span className="mt-0.5 block text-[11px] text-[var(--muted-foreground)]">
+                          <span className="mt-0.5 block text-[12px] text-[var(--muted-foreground)]">
                             {t("{{unit}} {{locator}}", {
                               unit: t(activeMaterial.unit),
                               locator: unit.locator,
@@ -492,7 +492,7 @@ export default function ReadingReferencePicker({
                 setSelected([]);
                 setError(null);
               }}
-              className="rounded-xl border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             >
               {t("Clear")}
             </button>
@@ -502,7 +502,7 @@ export default function ReadingReferencePicker({
                 onApply(selected);
                 onClose();
               }}
-              className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               {t("Apply")}
             </button>

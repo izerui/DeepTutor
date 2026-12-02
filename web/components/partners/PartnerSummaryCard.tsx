@@ -83,7 +83,7 @@ function Row({
 }) {
   return (
     <div className="flex gap-3 border-b border-[var(--border)] py-3.5 last:border-b-0">
-      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--secondary)] text-[var(--muted-foreground)]">
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-[var(--secondary)] text-[var(--muted-foreground)]">
         <Icon className="h-3.5 w-3.5" />
       </span>
       <div className="min-w-0 flex-1">
@@ -158,7 +158,7 @@ export default function PartnerSummaryCard({
   return (
     <aside
       aria-label={t("Configure")}
-      className="hidden w-[300px] shrink-0 overflow-y-auto rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-5 py-5 xl:block"
+      className="hidden w-[300px] shrink-0 overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--card)] px-5 py-5 xl:block"
     >
       <PartnerAvatar
         name={partner.name}

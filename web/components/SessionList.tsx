@@ -100,7 +100,7 @@ export default function SessionList({
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="h-4 w-3/4 animate-pulse rounded bg-muted/40"
+              className="h-4 w-3/4 animate-pulse rounded-xs bg-muted/40"
             />
           ))}
         </div>
@@ -111,7 +111,7 @@ export default function SessionList({
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="h-10 animate-pulse rounded-md bg-muted/60"
+            className="h-10 animate-pulse rounded-xs bg-muted/60"
           />
         ))}
       </div>
@@ -121,13 +121,13 @@ export default function SessionList({
   if (sessions.length === 0) {
     if (compact) {
       return (
-        <div className="px-3 py-4 text-center text-[11px] text-muted-foreground/70">
+        <div className="px-3 py-4 text-center text-[12px] text-muted-foreground/70">
           {t("No conversations yet")}
         </div>
       );
     }
     return (
-      <div className="px-3 py-4 text-center text-[11px] text-muted-foreground/70">
+      <div className="px-3 py-4 text-center text-[12px] text-muted-foreground/70">
         {t("No conversations yet")}
       </div>
     );
@@ -152,7 +152,7 @@ export default function SessionList({
               }}
               role="button"
               tabIndex={0}
-              className={`group flex items-center gap-2 rounded-lg px-2.5 py-1.5 transition-colors ${
+              className={`group flex items-center gap-2 rounded-sm px-2.5 py-1.5 transition-colors ${
                 active
                   ? "bg-background/50 text-[var(--foreground)]"
                   : "text-[var(--foreground)] hover:bg-background/40"
@@ -181,7 +181,7 @@ export default function SessionList({
                     }
                   }}
                   onClick={(event) => event.stopPropagation()}
-                  className="min-w-0 flex-1 rounded border border-[var(--border)] bg-[var(--background)] px-1.5 py-px text-[12px] text-[var(--foreground)] outline-none focus:ring-1 focus:ring-primary/40"
+                  className="min-w-0 flex-1 rounded-xs border border-[var(--border)] bg-[var(--background)] px-1.5 py-px text-[12px] text-[var(--foreground)] outline-none focus:ring-1 focus:ring-primary/40"
                 />
               ) : isPlaceholderSessionTitle(session.title) ? (
                 <span
@@ -203,7 +203,7 @@ export default function SessionList({
                       event.stopPropagation();
                       void commitEdit();
                     }}
-                    className="rounded p-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                    className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                     aria-label={t("Save title")}
                   >
                     <Check size={10} />
@@ -214,7 +214,7 @@ export default function SessionList({
                       event.stopPropagation();
                       startEdit(session);
                     }}
-                    className="rounded p-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                    className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                     aria-label={t("Rename chat")}
                   >
                     <Pencil size={10} />
@@ -225,7 +225,7 @@ export default function SessionList({
                     event.stopPropagation();
                     void onDelete(session.session_id);
                   }}
-                  className="rounded p-0.5 text-[var(--muted-foreground)] hover:text-[var(--destructive)]"
+                  className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:text-[var(--destructive)]"
                   aria-label={t("Delete chat")}
                 >
                   <Trash2 size={10} />
@@ -243,10 +243,10 @@ export default function SessionList({
     <div className="space-y-4">
       {grouped.map(([key, items]) => (
         <div key={key}>
-          <div className="mb-1.5 px-2 text-[11px] font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">
+          <div className="mb-1.5 px-2 text-[12px] font-semibold uppercase tracking-widest text-[var(--muted-foreground)]">
             {groupLabels[key]}
           </div>
-          <div className="divide-y divide-border/45 overflow-hidden rounded-lg border border-border/45 bg-card/50">
+          <div className="divide-y divide-border/45 overflow-hidden rounded-sm border border-border/45 bg-card/50">
             {items.map((session) => {
               const active = activeSessionId === session.session_id;
               const isEditing = editingId === session.session_id;
@@ -289,7 +289,7 @@ export default function SessionList({
                             }
                           }}
                           onClick={(event) => event.stopPropagation()}
-                          className="w-full rounded border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-[12px] text-[var(--foreground)] outline-none focus:ring-1 focus:ring-primary/40"
+                          className="w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-[12px] text-[var(--foreground)] outline-none focus:ring-1 focus:ring-primary/40"
                         />
                       ) : (
                         <div className="flex items-center">
@@ -313,7 +313,7 @@ export default function SessionList({
                         </div>
                       )}
                       {!isEditing && (
-                        <div className="mt-0.5 line-clamp-1 text-[11px] leading-tight text-[var(--muted-foreground)]">
+                        <div className="mt-0.5 line-clamp-1 text-[12px] leading-tight text-[var(--muted-foreground)]">
                           {truncateText(
                             normalizeMessageContent(session.last_message),
                             120,
@@ -332,7 +332,7 @@ export default function SessionList({
                             event.stopPropagation();
                             void commitEdit();
                           }}
-                          className="rounded p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                          className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
                           aria-label={t("Save title")}
                         >
                           <Check size={12} />
@@ -343,7 +343,7 @@ export default function SessionList({
                             event.stopPropagation();
                             startEdit(session);
                           }}
-                          className="rounded p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                          className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
                           aria-label={t("Rename chat")}
                         >
                           <Pencil size={11} />
@@ -354,7 +354,7 @@ export default function SessionList({
                           event.stopPropagation();
                           void onDelete(session.session_id);
                         }}
-                        className="rounded p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--destructive)]"
+                        className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--destructive)]"
                         aria-label={t("Delete chat")}
                       >
                         <Trash2 size={11} />

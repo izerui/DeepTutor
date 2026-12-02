@@ -106,7 +106,7 @@ export default function HomeToday({
   return (
     <section
       aria-labelledby="home-today"
-      className="rounded-[24px] bg-[var(--secondary)] px-6 py-8 md:px-10"
+      className="rounded-4xl bg-[var(--secondary)] px-6 py-8 md:px-10"
       data-testid="home-today"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -146,7 +146,7 @@ export default function HomeToday({
               >
                 <TutorFace kind={row.face} size={36} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14.5px] font-medium text-[var(--foreground)]">{row.title}</span>
+                  <span className="block truncate text-[15px] font-medium text-[var(--foreground)]">{row.title}</span>
                   <span className={`block truncate text-[12.5px] ${toneText[row.tone]}`}>{row.detail}</span>
                 </span>
                 <ChevronRight size={16} className="text-[var(--muted-foreground)]" aria-hidden="true" />

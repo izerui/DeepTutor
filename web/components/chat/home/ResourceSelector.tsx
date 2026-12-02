@@ -107,7 +107,7 @@ export default function ResourceSelector({
           }
           aria-expanded={open}
           {...lingerProps}
-          className={`inline-flex h-8 shrink-0 items-center rounded-lg px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+          className={`inline-flex h-8 shrink-0 items-center rounded-sm px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
             open
               ? "bg-[var(--muted)] text-[var(--foreground)]"
               : count > 0
@@ -137,7 +137,7 @@ export default function ResourceSelector({
           className={
             embedded
               ? "w-full"
-              : `dt-popup-up absolute right-0 z-50 ${menuPlacementClass} w-[min(300px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`
+              : `dt-popup-up absolute right-0 z-50 ${menuPlacementClass} w-[min(300px,calc(100vw-32px))] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`
           }
         >
           {searchable && (
@@ -208,7 +208,7 @@ export default function ResourceSelector({
                         {option.name}
                       </span>
                       {secondary ? (
-                        <span className="mt-0.5 block truncate text-[11px] text-[var(--muted-foreground)]">
+                        <span className="mt-0.5 block truncate text-[12px] text-[var(--muted-foreground)]">
                           {secondary}
                         </span>
                       ) : null}

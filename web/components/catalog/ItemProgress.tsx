@@ -38,7 +38,7 @@ export function ProgressLine({ progress }: { progress: ItemProgress }) {
       <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--muted-foreground)]">
         <span>{progressText(progress, t)}</span>
         {progress.finished && (
-          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700" data-testid="item-finished">
+          <span className="rounded-full bg-success-surface px-2 py-0.5 text-[12px] font-medium text-success-foreground" data-testid="item-finished">
             {t("Finished")}
           </span>
         )}
@@ -57,7 +57,7 @@ export function ProgressLine({ progress }: { progress: ItemProgress }) {
 export function FinishedBanner({ title, onRate, onLater }: { title: string; onRate: () => void; onLater: () => void }) {
   const { t } = useTranslation();
   return (
-    <div role="status" className="flex flex-wrap items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-[13px]" data-testid="finished-banner">
+    <div role="status" className="flex flex-wrap items-center gap-2 rounded-lg border border-success-line bg-success-surface p-3 text-[13px]" data-testid="finished-banner">
       <span className="min-w-0 flex-1">{t("You finished “{{title}}”. How was it?", { title })}</span>
       <button type="button" className={primaryClass} onClick={onRate}>{t("Rate it")}</button>
       <button type="button" className={actionClass} onClick={onLater}>{t("Later")}</button>
@@ -77,7 +77,7 @@ export function StatsCard({ item, stats }: { item: CatalogItemDetail; stats: Ite
     [t("Unanswered reviews"), stats.unanswered],
   ];
   return (
-    <section aria-labelledby="item-stats" className="space-y-2 rounded-xl border border-[var(--border)] p-3" data-testid="item-stats">
+    <section aria-labelledby="item-stats" className="space-y-2 rounded-lg border border-[var(--border)] p-3" data-testid="item-stats">
       <div className="flex flex-wrap items-center gap-2">
         <h2 id="item-stats" className="text-[13px] font-semibold">{t("Numbers")}</h2>
         {item.kind === "practice_set" && (
@@ -89,7 +89,7 @@ export function StatsCard({ item, stats }: { item: CatalogItemDetail; stats: Ite
       <dl className="grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3">
         {rows.map(([label, value]) => (
           <div key={label}>
-            <dt className="text-[11.5px] text-[var(--muted-foreground)]">{label}</dt>
+            <dt className="text-[12px] text-[var(--muted-foreground)]">{label}</dt>
             <dd className="text-[15px] font-semibold tabular-nums">{value}</dd>
           </div>
         ))}

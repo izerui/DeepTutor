@@ -9,7 +9,7 @@ import type { AuthorTemplate } from '@/lib/teaching-api'
 import { unpublishableReason } from './teaching'
 
 const BUTTON =
-  'inline-flex h-8 items-center gap-1 rounded-md border border-[var(--border)] px-2 font-medium text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]'
+  'inline-flex h-8 items-center gap-1 rounded-xs border border-[var(--border)] px-2 font-medium text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]'
 
 function TemplateStatus({ template }: { template: AuthorTemplate }) {
   const { t } = useTranslation()
@@ -22,7 +22,7 @@ function TemplateStatus({ template }: { template: AuthorTemplate }) {
         </span>
       )}
       {template.materials_unavailable.length > 0 && (
-        <span className="text-amber-600">{t('Some course materials are unavailable')}</span>
+        <span className="text-warning-foreground">{t('Some course materials are unavailable')}</span>
       )}
     </>
   )
@@ -49,7 +49,7 @@ export function AuthorCardActions({
   const published = Boolean(template && template.current_revision > 0)
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] px-4 py-2.5 text-[11px]">
+    <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] px-4 py-2.5 text-[12px]">
       {template && <TemplateStatus template={template} />}
       <span className="ml-auto flex flex-wrap gap-1.5">
         <button
@@ -94,7 +94,7 @@ export function UnlistedAuthorTemplates({
       <h2 id="unlisted-author-paths" className="text-sm font-semibold">
         {t("Other authors' paths")}
       </h2>
-      <ul className="mt-3 divide-y divide-[var(--border)] rounded-xl border border-[var(--border)] bg-[var(--card)]">
+      <ul className="mt-3 divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--card)]">
         {templates.map(template => {
           const reason = unpublishableReason(template)
           return (
@@ -111,7 +111,7 @@ export function UnlistedAuthorTemplates({
                     </span>
                   )}
                 </div>
-                <div className="mt-1 flex flex-wrap gap-x-2 text-[11px]">
+                <div className="mt-1 flex flex-wrap gap-x-2 text-[12px]">
                   <TemplateStatus template={template} />
                 </div>
                 <p className="mt-1 text-[var(--muted-foreground)]">

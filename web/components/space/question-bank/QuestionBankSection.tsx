@@ -25,8 +25,8 @@ function EmptyState({
   hint: string;
 }) {
   return (
-    <div className="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border)] text-center">
-      <div className="mb-3 rounded-xl bg-[var(--muted)] p-2.5 text-[var(--muted-foreground)]">
+    <div className="flex min-h-[300px] flex-col items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-center">
+      <div className="mb-3 rounded-lg bg-[var(--muted)] p-2.5 text-[var(--muted-foreground)]">
         <Icon size={18} />
       </div>
       <p className="text-[14px] font-medium text-[var(--foreground)]">{title}</p>
@@ -103,11 +103,11 @@ export default function QuestionBankSection({
           )}
           meta={
             <>
-              <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+              <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                 {bank.stats.total} {t("questions.count.suffix")}
               </span>
               {courseId ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] py-0.5 pl-2 pr-1 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] py-0.5 pl-2 pr-1 text-[12px] font-medium text-[var(--muted-foreground)]">
                   <Link
                     href={`/courses/${courseId}`}
                     className="inline-flex items-center gap-1 transition-colors hover:text-[var(--foreground)]"
@@ -153,7 +153,7 @@ export default function QuestionBankSection({
               onClick={() =>
                 onPractice(selectedIds.length ? selectedIds : bank.items.map(item => item.id))
               }
-              className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm font-medium hover:bg-[var(--muted)] disabled:opacity-40"
+              className="rounded-sm border border-[var(--border)] px-3 py-2 text-sm font-medium hover:bg-[var(--muted)] disabled:opacity-40"
             >
               {selectedIds.length
                 ? t("Practice selected ({{count}})", { count: selectedIds.length })
@@ -198,8 +198,8 @@ export default function QuestionBankSection({
           <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : bank.error ? (
-        <div className="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-dashed border-red-300 text-center">
-          <div className="mb-3 rounded-xl bg-red-50 p-2.5 text-red-500">
+        <div className="flex min-h-[300px] flex-col items-center justify-center rounded-lg border border-dashed border-destructive-line text-center">
+          <div className="mb-3 rounded-lg bg-destructive-soft p-2.5 text-destructive">
             <AlertTriangle size={18} />
           </div>
           <p className="text-[14px] font-medium text-[var(--foreground)]">
@@ -209,7 +209,7 @@ export default function QuestionBankSection({
           <button
             type="button"
             onClick={() => void bank.refresh()}
-            className="mt-3 rounded-lg bg-[var(--primary)] px-4 py-1.5 text-[12px] font-medium text-white"
+            className="mt-3 rounded-sm bg-[var(--primary)] px-4 py-1.5 text-[12px] font-medium text-white"
           >
             {t("Retry")}
           </button>
@@ -286,7 +286,7 @@ export default function QuestionBankSection({
                 type="button"
                 disabled={bank.page === 0 || bank.refreshing}
                 onClick={() => bank.setPage(bank.page - 1)}
-                className="rounded-lg border border-[var(--border)] px-3 py-2 disabled:opacity-40"
+                className="rounded-sm border border-[var(--border)] px-3 py-2 disabled:opacity-40"
               >
                 {t("Previous page")}
               </button>
@@ -300,7 +300,7 @@ export default function QuestionBankSection({
                 type="button"
                 disabled={(bank.page + 1) * 60 >= bank.total || bank.refreshing}
                 onClick={() => bank.setPage(bank.page + 1)}
-                className="rounded-lg border border-[var(--border)] px-3 py-2 disabled:opacity-40"
+                className="rounded-sm border border-[var(--border)] px-3 py-2 disabled:opacity-40"
               >
                 {t("Next page")}
               </button>

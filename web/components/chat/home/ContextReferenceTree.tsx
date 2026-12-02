@@ -54,7 +54,7 @@ function ElbowMark({
       fill="none"
       className={`mt-[3.5px] shrink-0 self-start text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)] ${flip}`}
     >
-      {/* vertical arm from the box edge, rounded corner, horizontal arm */}
+      {/* vertical arm from the box edge, rounded-xs corner, horizontal arm */}
       <path
         d="M2 11 V6 Q2 3 5 3 H11"
         stroke="currentColor"
@@ -137,7 +137,7 @@ export default memo(function ContextReferenceTree({
                 src={item.thumbnailUrl}
                 alt=""
                 aria-hidden
-                className="h-4 w-4 shrink-0 rounded-[4px] border border-[color-mix(in_srgb,var(--border)_60%,transparent)] object-cover"
+                className="h-4 w-4 shrink-0 rounded-xs border border-[color-mix(in_srgb,var(--border)_60%,transparent)] object-cover"
               />
             ) : (
               <item.icon
@@ -163,7 +163,7 @@ export default memo(function ContextReferenceTree({
               <button
                 type="button"
                 onClick={item.onClick}
-                className={`flex min-w-0 items-center gap-1.5 rounded-md text-left transition-colors hover:text-[var(--foreground)] [&>span]:hover:text-[var(--foreground)] ${rowDirClass}`}
+                className={`flex min-w-0 items-center gap-1.5 rounded-xs text-left transition-colors hover:text-[var(--foreground)] [&>span]:hover:text-[var(--foreground)] ${rowDirClass}`}
               >
                 {Inner}
               </button>
@@ -175,7 +175,7 @@ export default memo(function ContextReferenceTree({
                 type="button"
                 onClick={item.onRemove}
                 aria-label={t("Remove")}
-                className="shrink-0 rounded p-0.5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] opacity-0 transition-opacity hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover/ref:opacity-100"
+                className="shrink-0 rounded-xs p-0.5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] opacity-0 transition-opacity hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover/ref:opacity-100"
               >
                 <X size={11} strokeWidth={2} />
               </button>
@@ -190,7 +190,7 @@ export default memo(function ContextReferenceTree({
       type="button"
       onClick={() => setExpanded((prev) => !prev)}
       aria-expanded={expanded}
-      className={`flex items-center gap-1.5 rounded-md text-[12px] font-medium leading-[1.6] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] transition-colors hover:text-[var(--foreground)] ${rowDirClass}`}
+      className={`flex items-center gap-1.5 rounded-xs text-[12px] font-medium leading-[1.6] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] transition-colors hover:text-[var(--foreground)] ${rowDirClass}`}
     >
       <FoldMark visible={!expanded} />
       <span>

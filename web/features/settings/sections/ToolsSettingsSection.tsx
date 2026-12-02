@@ -270,7 +270,7 @@ export default function ToolsSettingsPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("Search tools")}
             aria-label={t("Search tools")}
-            className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-10 pr-10 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_20%,transparent)]"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-10 pr-10 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_20%,transparent)]"
             spellCheck={false}
           />
           {query && (
@@ -280,7 +280,7 @@ export default function ToolsSettingsPage() {
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label={t("Clear")}
-                  className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_30%,transparent)]"
+                  className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_30%,transparent)]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -291,7 +291,7 @@ export default function ToolsSettingsPage() {
       </div>
 
       {error && (
-        <div className="rounded-xl border border-red-500/40 bg-red-500/5 px-4 py-3 text-[12px] text-red-500">
+        <div className="rounded-lg border border-destructive-line bg-destructive-soft px-4 py-3 text-[12px] text-destructive">
           {t("Failed to load tools")}: {error}
         </div>
       )}
@@ -306,7 +306,7 @@ export default function ToolsSettingsPage() {
       )}
 
       {filteredSections && query.trim() && filteredSections.length === 0 && (
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-8 text-center text-[12.5px] text-[var(--muted-foreground)]">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-8 text-center text-[12.5px] text-[var(--muted-foreground)]">
           {t("No tools match “{{query}}”.", { query: query.trim() })}
         </div>
       )}
@@ -323,11 +323,11 @@ export default function ToolsSettingsPage() {
                     <h2 className="text-[14px] font-semibold tracking-tight text-[var(--foreground)]">
                       {section.label}
                     </h2>
-                    <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+                    <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
                       {section.hint}
                     </p>
                   </div>
-                  <span className="shrink-0 text-[11px] text-[var(--muted-foreground)]">
+                  <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                     {list.length}
                   </span>
                 </header>
@@ -392,19 +392,19 @@ export default function ToolsSettingsPage() {
                                   {tool.name}
                                 </span>
                                 {tool.aliases.length > 0 && (
-                                  <span className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                                  <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                                     {tool.aliases.join(" · ")}
                                   </span>
                                 )}
                                 {isComingSoon && (
-                                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+                                  <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
                                     {language === "zh"
                                       ? "敬请期待"
                                       : t("Coming soon")}
                                   </span>
                                 )}
                                 {availability && !isComingSoon && (
-                                  <span className="inline-flex items-center rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-700">
+                                  <span className="inline-flex items-center rounded-full border border-warning-line bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground">
                                     {availability.badge}
                                   </span>
                                 )}
@@ -419,7 +419,7 @@ export default function ToolsSettingsPage() {
                                 {hints.short_description || tool.description}
                               </p>
                               {availability && !isComingSoon && (
-                                <p className="mt-1 text-[11.5px] leading-relaxed text-amber-700">
+                                <p className="mt-1 text-[12px] leading-relaxed text-warning-foreground">
                                   {availability.detail}{" "}
                                   {/* Service pages are admin-only (spec 2026-11-06). */}
                                   {availability.href && !access.hideAdminOnly && (
@@ -481,7 +481,7 @@ export default function ToolsSettingsPage() {
                                 <span
                                   role="note"
                                   tabIndex={0}
-                                  className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[10.5px] text-[var(--muted-foreground)]"
+                                  className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]"
                                 >
                                   <Lock className="h-3 w-3" />
                                   {t("Always on")}
@@ -516,7 +516,7 @@ export default function ToolsSettingsPage() {
                             )}
                             {tool.parameters.length > 0 && (
                               <div>
-                                <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                                <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                                   {t("Parameters")}
                                 </div>
                                 <ul className="space-y-1.5">
@@ -528,7 +528,7 @@ export default function ToolsSettingsPage() {
                                       <span className="font-mono text-[12px] text-[var(--foreground)]">
                                         {p.name}
                                       </span>
-                                      <span className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                                      <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                                         {p.type}
                                         {p.required
                                           ? ""
@@ -604,7 +604,7 @@ function Field({
 }) {
   return (
     <div>
-      <div className="mb-1 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+      <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
         {label}
       </div>
       <p

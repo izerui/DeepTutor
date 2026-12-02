@@ -47,7 +47,7 @@ function ChipGroup({
         <Icon className="h-4 w-4" />
         {title}
         {selected.length > 0 && (
-          <span className="rounded-full bg-[var(--secondary)] px-1.5 text-[11px] font-medium text-[var(--primary)]">
+          <span className="rounded-full bg-[var(--secondary)] px-1.5 text-[12px] font-medium text-[var(--primary)]">
             {selected.length}
           </span>
         )}

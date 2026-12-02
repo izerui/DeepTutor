@@ -155,7 +155,7 @@ export function PdfZoomControls({
             focusAt(rows.length - 1);
           }
         }}
-        className="pointer-events-auto relative flex items-center gap-0.5 rounded-xl border border-[var(--border)] bg-[var(--background)] px-1.5 py-1 text-[var(--foreground)] shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
+        className="pointer-events-auto relative flex items-center gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-1.5 py-1 text-[var(--foreground)] shadow-[0_8px_24px_rgba(0,0,0,0.12)]"
       >
         <PreferenceButton
           label={t("Zoom out")}
@@ -175,7 +175,7 @@ export function PdfZoomControls({
           // many updates and must not interrupt whatever is being read.
           aria-live="polite"
           aria-atomic="true"
-          className="h-7 min-w-[58px] rounded-lg px-2 text-[12px] tabular-nums transition hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)]"
+          className="h-7 min-w-[58px] rounded-sm px-2 text-[12px] tabular-nums transition hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)]"
         >
           {preference.mode === "text"
             ? t("Fit text")
@@ -200,7 +200,7 @@ export function PdfZoomControls({
             role="menu"
             aria-label={t("Zoom level")}
             ref={menuRef}
-            className="absolute bottom-full left-1/2 mb-2 min-w-[132px] -translate-x-1/2 rounded-xl border border-[var(--border)] bg-[var(--background)] p-1.5 shadow-xl"
+            className="absolute bottom-full left-1/2 mb-2 min-w-[132px] -translate-x-1/2 rounded-lg border border-[var(--border)] bg-[var(--background)] p-1.5 shadow-xl"
           >
             {(
               [
@@ -220,7 +220,7 @@ export function PdfZoomControls({
                   onSelect({ mode: row.mode });
                   setOpen(false);
                 }}
-                className="flex h-8 w-full items-center rounded-lg px-2.5 text-left text-[12px] hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)]"
+                className="flex h-8 w-full items-center rounded-sm px-2.5 text-left text-[12px] hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)]"
               >
                 {row.label}
               </button>
@@ -241,7 +241,7 @@ export function PdfZoomControls({
                   onSelect({ mode: "fixed", scale });
                   setOpen(false);
                 }}
-                className="flex h-8 w-full items-center rounded-lg px-2.5 text-left text-[12px] tabular-nums hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)]"
+                className="flex h-8 w-full items-center rounded-sm px-2.5 text-left text-[12px] tabular-nums hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)]"
               >
                 {`${percentFor(scale)}%`}
               </button>

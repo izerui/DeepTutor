@@ -68,7 +68,7 @@ export function PassStandardControl({
           {t("Pass standard")}
         </span>
         {locked ? (
-          <span className="rounded-md bg-[var(--muted)] px-2 py-0.5 font-medium text-[var(--foreground)]">
+          <span className="rounded-xs bg-[var(--muted)] px-2 py-0.5 font-medium text-[var(--foreground)]">
             {t(selected.label)}
             <span className="ml-1.5 font-normal text-[var(--muted-foreground)]">· {t("Set by its author")}</span>
           </span>
@@ -76,7 +76,7 @@ export function PassStandardControl({
           <div
             role="radiogroup"
             aria-labelledby="pass-standard-label"
-            className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--card)] p-0.5"
+            className="inline-flex rounded-sm border border-[var(--border)] bg-[var(--card)] p-0.5"
           >
             {STANDARDS.map((item) => (
               <button
@@ -86,7 +86,7 @@ export function PassStandardControl({
                 aria-checked={item.value === current}
                 disabled={busy}
                 onClick={() => void choose(item.value)}
-                className={`h-7 rounded-md px-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60 ${
+                className={`h-7 rounded-xs px-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60 ${
                   item.value === current
                     ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -99,14 +99,14 @@ export function PassStandardControl({
         )}
         {busy && <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin text-[var(--muted-foreground)]" />}
       </div>
-      <p className="text-[11.5px] text-[var(--muted-foreground)]">
+      <p className="text-[12px] text-[var(--muted-foreground)]">
         {t(selected.hint)} {t(selected.explain)}
         {!locked && (
           <> {t("If you published this path, learners get the new standard with your next update.")}</>
         )}
       </p>
       {error && (
-        <p role="alert" className="text-[11.5px] text-red-600">
+        <p role="alert" className="text-[12px] text-destructive">
           {error}
         </p>
       )}

@@ -63,7 +63,7 @@ export function CollectionSwitcher({
   }, [open]);
 
   const rowClass =
-    "flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-[13.5px] text-[var(--foreground)] transition hover:bg-[var(--muted)]";
+    "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-[var(--foreground)] transition hover:bg-[var(--muted)]";
 
   return (
     <div ref={rootRef} className="relative min-w-0 flex-1">

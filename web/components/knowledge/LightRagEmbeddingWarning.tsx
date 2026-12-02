@@ -13,7 +13,7 @@ export default function LightRagEmbeddingWarning({
     return null;
   const meta = kb.metadata;
   return (
-    <span className="mt-2 block rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-[12px] text-amber-700">
+    <span className="mt-2 block rounded-sm border border-warning-line bg-warning-surface/80 px-3 py-2 text-[12px] text-warning-foreground">
       {t(
         "The current embedding configuration does not match this index. Restore the original configuration or rebuild with the current embedding before querying or adding documents.",
       )}

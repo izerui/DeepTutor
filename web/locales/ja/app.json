@@ -1329,7 +1329,6 @@
   "Animator settings": "アニメーターの設定",
   "Visualize settings": "可視化の設定",
   "Research settings": "リサーチの設定",
-  "Confirm": "確定",
   "Confirmed": "確定済み",
   "Edit any field to update settings.": "いずれかの項目を編集すると設定が更新されます。",
   "Confirm settings to enable sending.": "設定を確定すると送信できます。",
@@ -6879,5 +6878,6 @@
   "Filter by kind": "種類で絞り込む",
   "Search courses, books and practice sets": "コース・書籍・問題集を検索",
   "Nothing new in the learning market yet.": "学習マーケットにはまだ新着がありません。",
-  "Nothing of this kind yet.": "この種類はまだありません。"
+  "Nothing of this kind yet.": "この種類はまだありません。",
+  "Use these settings": "この設定を使う"
 }

@@ -23,6 +23,6 @@ export default function AdminCatalogPage() {
       setAllowed(true);
     });
   }, [router]);
-  if (!allowed) return <div aria-busy="true" className="m-8 h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (!allowed) return <div aria-busy="true" className="m-8 h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   return <CatalogAdmin />;
 }

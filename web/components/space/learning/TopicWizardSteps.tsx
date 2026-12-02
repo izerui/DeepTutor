@@ -90,7 +90,7 @@ export function GoalStep({
           placeholder={t(
             'I want to build geometric intuition for vector spaces and transformations, then solve eigenvalue problems independently.'
           )}
-          className="mt-2 w-full resize-none rounded-lg border border-[var(--input)] bg-[var(--background)] px-3.5 py-3 text-sm leading-6 outline-none transition focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_15%,transparent)]"
+          className="mt-2 w-full resize-none rounded-sm border border-[var(--input)] bg-[var(--background)] px-3.5 py-3 text-sm leading-6 outline-none transition focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_15%,transparent)]"
         />
       </label>
       <fieldset className="mt-5">
@@ -103,7 +103,7 @@ export function GoalStep({
               onClick={() => onEmoji(value)}
               aria-pressed={emoji === value}
               aria-label={t('Choose goal emblem {{emblem}}', { emblem: value })}
-              className={`flex h-10 w-10 items-center justify-center rounded-xl border transition ${
+              className={`flex h-10 w-10 items-center justify-center rounded-lg border transition ${
                 emoji === value
                   ? 'border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]'
                   : 'border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]'
@@ -204,7 +204,7 @@ export function SourcesStep({
           placeholder={t('Search materials')}
           value={search}
           onChange={event => setSearch(event.target.value)}
-          className="h-9 min-w-40 flex-1 rounded-lg border border-border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-primary/20"
+          className="h-9 min-w-40 flex-1 rounded-sm border border-border bg-background px-3 text-sm outline-none focus:ring-2 focus:ring-primary/20"
         />
       </div>
       <div
@@ -286,7 +286,7 @@ export function SourcesStep({
           />
         )}
         {tab === 'questionSets' && library.questionPage && (library.questionPage.hasMore || library.questionPage.loading) && (
-          <button type="button" disabled={library.questionPage.loading} onClick={library.questionPage.more} className="mt-3 rounded-lg border px-3 py-2 text-sm">{t(library.questionPage.loading ? 'Loading...' : 'Load more')}</button>
+          <button type="button" disabled={library.questionPage.loading} onClick={library.questionPage.more} className="mt-3 rounded-sm border px-3 py-2 text-sm">{t(library.questionPage.loading ? 'Loading...' : 'Load more')}</button>
         )}
       </div>
     </div>
@@ -329,7 +329,7 @@ function SourceRow({
       aria-pressed={selectable ? active : undefined}
       disabled={disabled || !item.available}
       className={`flex min-h-16 w-full items-center gap-3 border p-3 text-left transition disabled:cursor-not-allowed disabled:opacity-55 ${
-        bare ? 'border-transparent' : 'rounded-xl'
+        bare ? 'border-transparent' : 'rounded-lg'
       } ${
         active
           ? `bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] ${bare ? '' : 'border-[var(--primary)]'}`
@@ -338,7 +338,7 @@ function SourceRow({
     >
       {selectable && (
         <span
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-md border ${
+          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border ${
             active
               ? 'border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]'
               : 'border-[var(--input)]'
@@ -469,7 +469,7 @@ function SourceSection({
         <p className="mb-2 text-xs leading-5 text-[var(--muted-foreground)]">{hint}</p>
       )}
       {items.length === 0 ? (
-        <div className="rounded-xl border border-dashed border-[var(--border)] px-3 py-4 text-xs text-[var(--muted-foreground)]">
+        <div className="rounded-lg border border-dashed border-[var(--border)] px-3 py-4 text-xs text-[var(--muted-foreground)]">
           {empty}
         </div>
       ) : expandable ? (
@@ -485,7 +485,7 @@ function SourceSection({
             return (
               <div
                 key={item.key}
-                className={`overflow-hidden rounded-xl border transition-colors ${
+                className={`overflow-hidden rounded-lg border transition-colors ${
                   selected.has(item.key) ? 'border-[var(--primary)]' : 'border-[var(--border)]'
                 }`}
               >

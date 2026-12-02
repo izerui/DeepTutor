@@ -189,14 +189,14 @@ export default function BookCreator({
             {formCollapsed && (
               <div className="mt-1 flex flex-wrap items-center gap-1.5">
                 {summaryChips.length === 0 ? (
-                  <span className="text-[11px] text-[var(--muted-foreground)]">
+                  <span className="text-[12px] text-[var(--muted-foreground)]">
                     {t('No knowledge sources selected')}
                   </span>
                 ) : (
                   summaryChips.map((chip, i) => (
                     <span
                       key={i}
-                      className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[11px] font-medium text-[var(--primary)]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[12px] font-medium text-[var(--primary)]"
                     >
                       <chip.icon className="h-3 w-3" />
                       {chip.label}
@@ -206,7 +206,7 @@ export default function BookCreator({
               </div>
             )}
           </div>
-          <span className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--muted-foreground)]">
+          <span className="inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[12px] text-[var(--muted-foreground)]">
             {formCollapsed ? (
               <>
                 <Pencil className="h-3 w-3" />
@@ -231,7 +231,7 @@ export default function BookCreator({
                 placeholder={t(
                   'e.g. Build intuition for transformer attention with derivations and exercises.'
                 )}
-                className="mt-1.5 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                className="mt-1.5 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
             </label>
 
@@ -260,7 +260,7 @@ export default function BookCreator({
                     onChange={e => {
                       setLanguage(e.target.value)
                     }}
-                    className="ml-1 rounded-md border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 text-xs text-[var(--foreground)]"
+                    className="ml-1 rounded-xs border border-[var(--border)] bg-[var(--background)] px-1.5 py-0.5 text-xs text-[var(--foreground)]"
                   >
                     {BOOK_LANGUAGES.map(option => (
                       <option key={option.code} value={option.code}>
@@ -272,7 +272,7 @@ export default function BookCreator({
 
                 <div className="flex items-center gap-1.5 text-xs text-[var(--muted-foreground)]">
                   {t('Depth')}
-                  <div className="inline-flex overflow-hidden rounded-md border border-[var(--border)] text-[11px]">
+                  <div className="inline-flex overflow-hidden rounded-xs border border-[var(--border)] text-[12px]">
                     {DEPTH_OPTIONS.map(option => (
                       <Tooltip key={option.value} label={t(option.hint)}>
                         <button
@@ -295,7 +295,7 @@ export default function BookCreator({
               <button
                 onClick={handleCreate}
                 disabled={loading || preparing || !intent.trim()}
-                className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -329,7 +329,7 @@ export default function BookCreator({
                 editProposal ? onConfirmProposal(editProposal) : onConfirmProposal(currentProposal)
               }
               disabled={confirmLoading}
-              className="inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
             >
               {confirmLoading && <Loader2 className="h-4 w-4 animate-spin" />}
               {t('Confirm proposal & build spine')}
@@ -375,7 +375,7 @@ function ProposalForm({
         <input
           value={proposal.title}
           onChange={e => update({ title: e.target.value })}
-          className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
+          className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
         />
       </label>
       <label className="block sm:col-span-2">
@@ -386,7 +386,7 @@ function ProposalForm({
           value={proposal.description}
           onChange={e => update({ description: e.target.value })}
           rows={3}
-          className="mt-1 w-full resize-none rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
+          className="mt-1 w-full resize-none rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
         />
       </label>
       <label className="block">
@@ -396,7 +396,7 @@ function ProposalForm({
         <input
           value={proposal.scope}
           onChange={e => update({ scope: e.target.value })}
-          className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
+          className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
         />
       </label>
       <label className="block">
@@ -406,7 +406,7 @@ function ProposalForm({
         <input
           value={proposal.target_level}
           onChange={e => update({ target_level: e.target.value })}
-          className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
+          className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
         />
       </label>
       <label className="block">
@@ -419,7 +419,7 @@ function ProposalForm({
           max={12}
           value={proposal.estimated_chapters}
           onChange={e => update({ estimated_chapters: Number(e.target.value) || 0 })}
-          className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
+          className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-sm text-[var(--foreground)]"
         />
       </label>
       <div className="block sm:col-span-2">
@@ -435,7 +435,7 @@ function ProposalForm({
             effectiveKbs.map(kb => (
               <span
                 key={kb}
-                className="inline-flex items-center rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2.5 py-0.5 text-[11px] text-[var(--foreground)]"
+                className="inline-flex items-center rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2.5 py-0.5 text-[12px] text-[var(--foreground)]"
               >
                 {kb}
               </span>

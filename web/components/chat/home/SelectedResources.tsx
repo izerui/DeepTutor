@@ -51,7 +51,7 @@ export default function SelectedResources({
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: reduced ? 1 : 0.96 }}
                 transition={{ duration: reduced ? 0 : 0.14 }}
-                className="inline-flex max-w-[240px] items-center gap-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] px-2 py-1 text-[11px]"
+                className="inline-flex max-w-[240px] items-center gap-1 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] px-2 py-1 text-[12px]"
               >
                 <button
                   type="button"
@@ -64,7 +64,7 @@ export default function SelectedResources({
                     <img
                       src={item.thumbnailUrl}
                       alt=""
-                      className="h-4 w-4 rounded object-cover"
+                      className="h-4 w-4 rounded-xs object-cover"
                     />
                   ) : (
                     <item.icon
@@ -83,7 +83,7 @@ export default function SelectedResources({
                     {repeat ? (
                       <Pin size={11} aria-hidden="true" />
                     ) : (
-                      <span className="text-[10px]">{t("This turn only")}</span>
+                      <span className="text-[12px]">{t("This turn only")}</span>
                     )}
                   </span>
                 </Tooltip>
@@ -93,7 +93,7 @@ export default function SelectedResources({
                       type="button"
                       aria-label={`${t("Remove")} ${item.label}`}
                       onClick={item.onRemove}
-                      className="rounded p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                      className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                     >
                       <X size={12} />
                     </button>
@@ -107,7 +107,7 @@ export default function SelectedResources({
           <button
             type="button"
             onClick={() => setExpanded(!expanded)}
-            className="rounded-lg px-2 text-[11px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+            className="rounded-sm px-2 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
           >
             {expanded ? t("Collapse") : `+${items.length - 4}`}
           </button>
@@ -116,7 +116,7 @@ export default function SelectedResources({
           <button
             type="button"
             onClick={() => setEditFiles(!editFiles)}
-            className="rounded-lg px-2 text-[11px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+            className="rounded-sm px-2 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
           >
             {t("Attachment options")}
           </button>

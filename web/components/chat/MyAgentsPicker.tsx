@@ -365,13 +365,13 @@ export default function MyAgentsPicker({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search conversations by title or last message")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
             <button
               onClick={() => setSelectedIds([])}
               disabled={!selectedIds.length}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+              className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
             >
               {t("Clear")}
             </button>
@@ -440,7 +440,7 @@ export default function MyAgentsPicker({
                             {group.label}
                           </span>
                         </button>
-                        <span className="shrink-0 text-[11px] text-[var(--muted-foreground)]">
+                        <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                           {selectedInGroup > 0
                             ? `${selectedInGroup}/${ids.length}`
                             : t("{{count}} chats", { count: ids.length })}
@@ -466,7 +466,7 @@ export default function MyAgentsPicker({
                                   className="flex min-w-0 flex-1 items-start gap-3 py-3 pl-10 pr-2 text-left"
                                 >
                                   <div
-                                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-all ${
+                                    className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-all ${
                                       selected
                                         ? "scale-105 border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                                         : "border-[var(--border)] text-transparent"
@@ -488,7 +488,7 @@ export default function MyAgentsPicker({
                                         )}
                                       </p>
                                     ) : null}
-                                    <div className="mt-2 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
+                                    <div className="mt-2 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
                                       {row.messageCount} {t("messages")}
                                     </div>
                                   </div>
@@ -498,7 +498,7 @@ export default function MyAgentsPicker({
                                     type="button"
                                     onClick={() => void openPreview(row)}
                                     aria-label={t("Preview")}
-                                    className="mr-3 mt-3 shrink-0 rounded-lg border border-transparent p-1.5 text-[var(--muted-foreground)] opacity-0 transition-all hover:border-[var(--border)] hover:text-[var(--foreground)] focus:opacity-100 group-hover/row:opacity-100"
+                                    className="mr-3 mt-3 shrink-0 rounded-sm border border-transparent p-1.5 text-[var(--muted-foreground)] opacity-0 transition-all hover:border-[var(--border)] hover:text-[var(--foreground)] focus:opacity-100 group-hover/row:opacity-100"
                                   >
                                     <Eye size={15} />
                                   </button>
@@ -528,7 +528,7 @@ export default function MyAgentsPicker({
             <button
               onClick={handleApply}
               disabled={!selectedIds.length}
-              className="btn-primary rounded-xl bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Use Selected ({{n}})", { n: selectedIds.length })}
             </button>
@@ -556,7 +556,7 @@ function TriCheck({
         onClick();
       }}
       aria-label={label}
-      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+      className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
         state === "none"
           ? "border-[var(--border)] bg-transparent hover:border-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
           : "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
@@ -595,7 +595,7 @@ function PreviewPane({
           type="button"
           onClick={onBack}
           aria-label={t("Back")}
-          className="shrink-0 rounded-lg p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+          className="shrink-0 rounded-sm p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         >
           <ArrowLeft size={16} />
         </button>
@@ -603,14 +603,14 @@ function PreviewPane({
           <div className="truncate text-[13px] font-semibold text-[var(--foreground)]">
             {displaySessionTitle(row.title, placeholderLabel)}
           </div>
-          <div className="text-[11px] text-[var(--muted-foreground)]">
+          <div className="text-[12px] text-[var(--muted-foreground)]">
             {row.messageCount || visible.length} {t("messages")}
           </div>
         </div>
         <button
           type="button"
           onClick={onToggleSelect}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
+          className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
             selected
               ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
               : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -629,10 +629,10 @@ function PreviewPane({
         <div className="space-y-3 px-4 py-4">
           {visible.map((m) => (
             <div key={m.id}>
-              <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+              <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
                 {m.role === "user" ? t("You") : t("Assistant")}
               </div>
-              <div className="whitespace-pre-wrap break-words rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--foreground)]">
+              <div className="whitespace-pre-wrap break-words rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--foreground)]">
                 {m.content}
               </div>
             </div>
@@ -671,7 +671,7 @@ function Chip({
       <span className="truncate">{label}</span>
       {typeof count === "number" ? (
         <span
-          className={`rounded-full px-1.5 text-[10px] font-semibold ${
+          className={`rounded-full px-1.5 text-[12px] font-semibold ${
             active
               ? "bg-[color-mix(in_srgb,var(--primary-foreground)_20%,transparent)]"
               : "bg-[var(--muted)] text-[var(--muted-foreground)]"

@@ -31,16 +31,16 @@ import {
 
 /** Colored text, not a filled pill: 26 green badges is a wall, not a report. */
 const STATE_TONES: Record<ReadinessState, string> = {
-  enabled_verified: "text-emerald-600",
+  enabled_verified: "text-success",
   available_disabled: "text-[var(--muted-foreground)]",
   unavailable: "text-[var(--muted-foreground)] opacity-60",
-  misconfigured: "text-amber-600",
+  misconfigured: "text-warning-foreground",
   not_selected: "text-[var(--muted-foreground)] opacity-60",
 };
 
 const SEVERITY_TONES: Record<ReadinessSeverity, string> = {
-  blocker: "text-amber-700",
-  warning: "text-amber-600",
+  blocker: "text-warning-foreground",
+  warning: "text-warning-foreground",
   suggestion: "text-[var(--muted-foreground)]",
 };
 
@@ -248,7 +248,7 @@ export default function SettingsReadinessPanel({
           onClick={() => void refresh()}
           disabled={loading || !enabled}
           aria-label={t("readiness.refresh")}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
         >
           {loading ? (
             <Loader2 className="h-3 w-3 animate-spin" />
@@ -261,7 +261,7 @@ export default function SettingsReadinessPanel({
 
       <div className="border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)]">
         {error && (
-          <p role="alert" className="py-3 text-[12.5px] text-amber-600">
+          <p role="alert" className="py-3 text-[12.5px] text-warning-foreground">
             {t("readiness.error")}
           </p>
         )}
@@ -283,7 +283,7 @@ export default function SettingsReadinessPanel({
             </h3>
             {attention.length === 0 ? (
               <p className="flex items-center gap-2 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-2.5 text-[12.5px] text-[var(--muted-foreground)]">
-                <Check className="h-3.5 w-3.5 text-emerald-500" />
+                <Check className="h-3.5 w-3.5 text-success" />
                 {t("readiness.attention.none")}
               </p>
             ) : (
@@ -309,7 +309,7 @@ export default function SettingsReadinessPanel({
                     {item.href && enabled && (
                       <Link
                         href={item.href}
-                        className="inline-flex items-center gap-1 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+                        className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
                       >
                         {t("readiness.attention.open")}
                         <ArrowUpRight className="h-3 w-3" />
@@ -359,7 +359,7 @@ function ReadinessGroup({
           {t(`readiness.section.${section}`)}
         </h3>
         {ready > 0 && (
-          <span className="text-[11px] text-[var(--muted-foreground)] opacity-70">
+          <span className="text-[12px] text-[var(--muted-foreground)] opacity-70">
             {t("readiness.group.ready", { n: ready })}
           </span>
         )}
@@ -373,7 +373,7 @@ function ReadinessGroup({
         // Optional capabilities nobody turned on: one line away, never in the
         // way. Native disclosure — no state, no animation, keyboard-operable.
         <details className="group">
-          <summary className="cursor-pointer list-none py-2 text-[11.5px] text-[var(--muted-foreground)] transition-colors marker:content-none hover:text-[var(--foreground)]">
+          <summary className="cursor-pointer list-none py-2 text-[12px] text-[var(--muted-foreground)] transition-colors marker:content-none hover:text-[var(--foreground)]">
             {t("readiness.group.folded", { n: folded.length })}
           </summary>
           <ul className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] pb-1">
@@ -409,7 +409,7 @@ function ReadinessRow({ row }: { row: PanelRow }) {
           </span>
         )}
         {detail && (
-          <span className="text-[11.5px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {detail}
           </span>
         )}
@@ -418,13 +418,13 @@ function ReadinessRow({ row }: { row: PanelRow }) {
         {row.model && (
           <span className="flex min-w-0 items-center gap-1.5">
             {row.provider && <ProviderIcon provider={row.provider} size={12} />}
-            <span className="truncate font-mono text-[11px] text-[var(--muted-foreground)]">
+            <span className="truncate font-mono text-[12px] text-[var(--muted-foreground)]">
               {row.model}
             </span>
           </span>
         )}
         <span
-          className={`shrink-0 text-[11px] ${
+          className={`shrink-0 text-[12px] ${
             severity ? SEVERITY_TONES[severity] : STATE_TONES[row.state]
           }`}
         >

@@ -243,7 +243,7 @@ export default function BookReferencePicker({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search books")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
@@ -273,12 +273,12 @@ export default function BookReferencePicker({
                           <span className="block truncate text-[13px] font-medium text-[var(--foreground)]">
                             {book.title || t("Untitled book")}
                           </span>
-                          <span className="mt-0.5 block text-[11px] text-[var(--muted-foreground)]">
+                          <span className="mt-0.5 block text-[12px] text-[var(--muted-foreground)]">
                             {book.page_count || 0} {t("chapters")}
                           </span>
                         </span>
                         {selectedPages > 0 && (
-                          <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-px text-[9px] font-semibold text-[var(--primary)]">
+                          <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-px text-[12px] font-semibold text-[var(--primary)]">
                             {selectedPages}
                           </span>
                         )}
@@ -336,7 +336,7 @@ export default function BookReferencePicker({
                         }`}
                       >
                         <span
-                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                          className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                             allSelected
                               ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                               : "border-[var(--border)] text-transparent"
@@ -351,7 +351,7 @@ export default function BookReferencePicker({
                               firstPage?.title ||
                               t("Unassigned pages")}
                           </span>
-                          <span className="text-[11px] text-[var(--muted-foreground)]">
+                          <span className="text-[12px] text-[var(--muted-foreground)]">
                             {pages.length} {t("pages")}
                           </span>
                           {!showPageRows &&
@@ -381,7 +381,7 @@ export default function BookReferencePicker({
                                 }`}
                               >
                                 <span
-                                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                                  className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                                     checked
                                       ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                                       : "border-[var(--border)] text-transparent"
@@ -421,7 +421,7 @@ export default function BookReferencePicker({
           <div className="flex items-center gap-2">
             <button
               onClick={() => setSelected([])}
-              className="rounded-xl border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="rounded-lg border border-[var(--border)] px-4 py-2 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             >
               {t("Clear")}
             </button>
@@ -430,7 +430,7 @@ export default function BookReferencePicker({
                 onApply(selected);
                 onClose();
               }}
-              className="rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               {t("Apply")}
             </button>

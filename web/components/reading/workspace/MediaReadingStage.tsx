@@ -547,8 +547,8 @@ export function MediaReadingStage({
     <div className="flex h-full min-h-0 flex-col">
       <div className="flex h-10 shrink-0 items-center justify-between border-b border-[var(--border)] bg-[var(--background)] px-3">
         <div className="min-w-0">
-          <p className="truncate text-[10.5px] font-semibold">{title}</p>
-          <p className="truncate text-[10.5px] text-[var(--muted-foreground)]">
+          <p className="truncate text-[12px] font-semibold">{title}</p>
+          <p className="truncate text-[12px] text-[var(--muted-foreground)]">
             {provider} · {activeRef?.title || t("Transcript")}
           </p>
         </div>
@@ -560,7 +560,7 @@ export function MediaReadingStage({
               isFullscreen ? t("Exit fullscreen") : t("Enter fullscreen")
             }
             aria-pressed={isFullscreen}
-            className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--primary)]"
+            className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--primary)]"
           >
             {isFullscreen ? <Minimize2 size={11} /> : <Maximize2 size={11} />}
           </button>
@@ -569,7 +569,7 @@ export function MediaReadingStage({
               href={officialUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[10px] text-[var(--primary)] hover:underline"
+              className="inline-flex items-center gap-1 text-[12px] text-[var(--primary)] hover:underline"
             >
               {t("Open official")}
               <ExternalLink size={9} />
@@ -593,7 +593,7 @@ export function MediaReadingStage({
                 type="button"
                 onClick={toggleFullscreen}
                 aria-label={t("Exit fullscreen")}
-                className="absolute right-3 top-3 z-10 rounded-md bg-black/60 p-2 text-white hover:bg-black/80"
+                className="absolute right-3 top-3 z-10 rounded-xs bg-black/60 p-2 text-white hover:bg-black/80"
               >
                 <Minimize2 size={13} />
               </button>
@@ -602,7 +602,7 @@ export function MediaReadingStage({
               <div
                 className={`relative aspect-video w-full overflow-hidden bg-black shadow-[0_18px_50px_rgba(0,0,0,.18)] ${
                   isFullscreen
-                    ? "mx-auto max-h-[calc(100vh-136px)] max-w-full rounded-lg"
+                    ? "mx-auto max-h-[calc(100vh-136px)] max-w-full rounded-sm"
                     : "rounded-2xl"
                 }`}
               >
@@ -619,7 +619,7 @@ export function MediaReadingStage({
               <div
                 className={`relative aspect-video w-full overflow-hidden bg-black shadow-[0_18px_50px_rgba(0,0,0,.18)] ${
                   isFullscreen
-                    ? "mx-auto max-h-[calc(100vh-136px)] max-w-full rounded-lg"
+                    ? "mx-auto max-h-[calc(100vh-136px)] max-w-full rounded-sm"
                     : "rounded-2xl"
                 }`}
               >
@@ -660,14 +660,14 @@ export function MediaReadingStage({
                 src={rawMaterialUrl(material.material_id)}
                 onError={handleUnplayable}
                 className={`aspect-video w-full bg-black object-contain shadow-[0_18px_50px_rgba(0,0,0,.18)] ${
-                  isFullscreen ? "rounded-lg" : "rounded-2xl"
+                  isFullscreen ? "rounded-sm" : "rounded-2xl"
                 }`}
               />
             )}
 
             <div
               aria-live="polite"
-              className="grid shrink-0 grid-cols-1 gap-1 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[11.5px] leading-[1.55]"
+              className="grid shrink-0 grid-cols-1 gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[12px] leading-[1.55]"
             >
               {[activeCue, nextCue].map((row, index) =>
                 row ? (
@@ -676,13 +676,13 @@ export function MediaReadingStage({
                     type="button"
                     data-testid={`media-caption-${index === 0 ? "current" : "next"}`}
                     onClick={() => selectCue(row)}
-                    className={`flex min-w-0 items-baseline gap-2 rounded-md px-1 py-0.5 text-left ${
+                    className={`flex min-w-0 items-baseline gap-2 rounded-xs px-1 py-0.5 text-left ${
                       index === 0
                         ? "font-medium text-[var(--foreground)]"
                         : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
                     }`}
                   >
-                    <span className="w-9 shrink-0 text-right text-[10px] tabular-nums text-[var(--muted-foreground)]">
+                    <span className="w-9 shrink-0 text-right text-[12px] tabular-nums text-[var(--muted-foreground)]">
                       {formatMediaTime(
                         timeFromSourceHref(row.sourceHref) || 0,
                       )}
@@ -699,7 +699,7 @@ export function MediaReadingStage({
           </div>
 
           {(playerError || transcriptUnavailable) && (
-            <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[10.5px] leading-relaxed text-[var(--muted-foreground)]">
+            <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
               {playerError ||
                 (chaptersOnly
                   ? t(
@@ -722,19 +722,19 @@ export function MediaReadingStage({
             </div>
           )}
 
-          <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3">
+          <div className="mt-4 flex items-center justify-between rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3">
             <div className="min-w-0">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
+              <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
                 {t("Current passage")}
               </p>
-              <p className="mt-1 truncate text-[11px] text-[var(--muted-foreground)]">
+              <p className="mt-1 truncate text-[12px] text-[var(--muted-foreground)]">
                 {activeRef?.title || t("Beginning")}
               </p>
               {/* Say it once, here, where the claim is made. A player that
                   cannot report its position leaves this label frozen, which
                   reads as a broken feature rather than a platform limit. */}
               {untrackedPlayback && (
-                <p className="mt-1 text-[10.5px] leading-relaxed text-[var(--muted-foreground)]">
+                <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                   {t(
                     "This player does not report playback position, so the passage follows the controls below rather than the video.",
                   )}
@@ -749,7 +749,7 @@ export function MediaReadingStage({
                 disabled={!activeCue}
                 aria-label={t("Add segment note")}
 
-                className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--primary)] disabled:opacity-40"
+                className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--primary)] disabled:opacity-40"
               >
                 <StickyNote size={12} />
               </button>
@@ -758,7 +758,7 @@ export function MediaReadingStage({
                 type="button"
                 onClick={() => onLocatorChange(Math.max(1, activeLocator - 1))}
                 disabled={activeLocator <= 1}
-                className="rounded-lg px-2 py-1 text-[10.5px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-30"
+                className="rounded-sm px-2 py-1 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-30"
               >
                 {t("Previous")}
               </button>
@@ -768,17 +768,17 @@ export function MediaReadingStage({
                   onLocatorChange(Math.min(refs.length, activeLocator + 1))
                 }
                 disabled={activeLocator >= refs.length}
-                className="rounded-lg px-2 py-1 text-[10.5px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-30"
+                className="rounded-sm px-2 py-1 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-30"
               >
                 {t("Next")}
               </button>
             </div>
           </div>
 
-          <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+          <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--card)]">
             {noteEditorOpen && (
               <div className="border-b border-[var(--border)] p-3">
-                <label className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
+                <label className="block text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                   {editingNoteId ? t("Edit note") : t("New note")}
                 </label>
                 <textarea
@@ -792,14 +792,14 @@ export function MediaReadingStage({
                     }
                   }}
                   rows={3}
-                  className="mt-2 w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--background)] p-2 text-[11.5px] leading-relaxed outline-none focus:border-[var(--primary)]"
+                  className="mt-2 w-full resize-y rounded-sm border border-[var(--border)] bg-[var(--background)] p-2 text-[12px] leading-relaxed outline-none focus:border-[var(--primary)]"
                 />
                 {noteError && <p role="alert" className="mt-2 text-xs text-destructive">{noteError}</p>}
                 <div className="mt-2 flex justify-end gap-1">
                   <button
                     type="button"
                     onClick={cancelNote}
-                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[10.5px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+                    className="inline-flex items-center gap-1 rounded-sm px-2 py-1 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
                   >
                     <X size={11} />
                     {t("Cancel")}
@@ -809,7 +809,7 @@ export function MediaReadingStage({
                     onClick={saveNote}
                     disabled={!noteDraft.trim() || noteSaving}
                     data-testid="media-note-save"
-                    className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] px-2 py-1 text-[10.5px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
                   >
                     <StickyNote size={11} />
                     {t("Save note")}
@@ -831,11 +831,11 @@ export function MediaReadingStage({
                     <div className="min-w-0 flex-1">
                       <p
                         data-testid="media-note-body"
-                        className="text-[11.5px] leading-relaxed"
+                        className="text-[12px] leading-relaxed"
                       >
                         {annotation.note}
                       </p>
-                      <p className="mt-1 line-clamp-2 text-[10px] text-[var(--muted-foreground)]">
+                      <p className="mt-1 line-clamp-2 text-[12px] text-[var(--muted-foreground)]">
                         {annotation.quote}
                       </p>
                     </div>
@@ -846,7 +846,7 @@ export function MediaReadingStage({
                         onClick={() => editNote(annotation)}
                         aria-label={t("Edit note")}
 
-                        className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--primary)]"
+                        className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--primary)]"
                       >
                         <Pencil size={11} />
                       </button>
@@ -857,7 +857,7 @@ export function MediaReadingStage({
                         onClick={() => void removeMark(annotation)}
                         aria-label={t("Delete note")}
 
-                        className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
+                        className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
                       >
                         <Trash2 size={11} />
                       </button>
@@ -872,7 +872,7 @@ export function MediaReadingStage({
                   type="button"
                   onClick={startNote}
                   disabled={!activeCue}
-                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40"
+                  className="flex w-full items-center gap-2 px-3 py-2 text-left text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40"
                 >
                   <StickyNote size={12} />
                   {t("Add a note for this segment")}
@@ -881,7 +881,7 @@ export function MediaReadingStage({
             )}
           </div>
 
-          <div className="mt-4 rounded-xl border border-[var(--border)] bg-[var(--card)]">
+          <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--card)]">
             <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border)] px-3 py-2">
               <label className="relative min-w-[180px] flex-1">
                 <span className="sr-only">{t("Search transcript")}</span>
@@ -912,13 +912,13 @@ export function MediaReadingStage({
                       moveTranscriptMatch(event.shiftKey ? -1 : 1);
                     }
                   }}
-                  className="h-8 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] pl-8 pr-2 text-[10.5px] outline-none"
+                  className="h-8 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] pl-8 pr-2 text-[12px] outline-none"
                 />
               </label>
               {!!normalizedTranscriptQuery && (
                 <span
                   aria-live="polite"
-                  className="text-[10px] tabular-nums text-[var(--muted-foreground)]"
+                  className="text-[12px] tabular-nums text-[var(--muted-foreground)]"
                 >
                   {t("{{count}} transcript matches", {
                     count: transcriptMatches.length,
@@ -931,7 +931,7 @@ export function MediaReadingStage({
                   disabled={!transcriptMatches.length}
                   aria-label={t("Previous transcript match")}
                   onClick={() => moveTranscriptMatch(-1)}
-                  className="rounded-md border border-[var(--border)] p-1.5 text-[var(--muted-foreground)] disabled:opacity-40"
+                  className="rounded-xs border border-[var(--border)] p-1.5 text-[var(--muted-foreground)] disabled:opacity-40"
                 >
                   <ChevronUp size={11} />
                 </button>
@@ -940,7 +940,7 @@ export function MediaReadingStage({
                   disabled={!transcriptMatches.length}
                   aria-label={t("Next transcript match")}
                   onClick={() => moveTranscriptMatch(1)}
-                  className="rounded-md border border-[var(--border)] p-1.5 text-[var(--muted-foreground)] disabled:opacity-40"
+                  className="rounded-xs border border-[var(--border)] p-1.5 text-[var(--muted-foreground)] disabled:opacity-40"
                 >
                   <ChevronDown size={11} />
                 </button>
@@ -951,7 +951,7 @@ export function MediaReadingStage({
                   }
                   disabled={Boolean(normalizedTranscriptQuery)}
                   aria-pressed={followTranscript}
-                  className={`inline-flex items-center gap-1 rounded-lg border px-2 py-1.5 text-[10px] font-medium disabled:cursor-not-allowed disabled:opacity-40 ${
+                  className={`inline-flex items-center gap-1 rounded-sm border px-2 py-1.5 text-[12px] font-medium disabled:cursor-not-allowed disabled:opacity-40 ${
                     followTranscript
                       ? "border-[var(--primary)] text-[var(--primary)]"
                       : "border-[var(--border)] text-[var(--muted-foreground)]"
@@ -982,17 +982,17 @@ export function MediaReadingStage({
               }}
             >
               {transcriptUnavailable ? (
-                <p className="p-3 text-[10.5px] text-[var(--muted-foreground)]">
+                <p className="p-3 text-[12px] text-[var(--muted-foreground)]">
                   {chaptersOnly
                     ? t("Only chapter markers are available for this video.")
                     : t("No transcript cues available.")}
                 </p>
               ) : normalizedTranscriptQuery && transcriptMatches.length === 0 ? (
-                <p className="p-3 text-[10.5px] text-[var(--muted-foreground)]">
+                <p className="p-3 text-[12px] text-[var(--muted-foreground)]">
                   {t("No transcript matches.")}
                 </p>
               ) : transcript.length === 0 ? (
-                <p className="p-3 text-[10.5px] text-[var(--muted-foreground)]">
+                <p className="p-3 text-[12px] text-[var(--muted-foreground)]">
                   {t("No transcript cues available.")}
                 </p>
               ) : (
@@ -1013,7 +1013,7 @@ export function MediaReadingStage({
                           setFollowTranscript(false);
                           selectCue(row);
                         }}
-                        className={`flex w-full items-baseline gap-2 rounded-md px-2 py-1 text-left text-[10.5px] ${
+                        className={`flex w-full items-baseline gap-2 rounded-xs px-2 py-1 text-left text-[12px] ${
                           active
                             ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
                             : selectedMatch
@@ -1021,7 +1021,7 @@ export function MediaReadingStage({
                               : "text-[var(--foreground)] hover:bg-[var(--muted)]"
                         }`}
                       >
-                        <span className="w-9 shrink-0 text-right text-[10px] tabular-nums text-[var(--muted-foreground)]">
+                        <span className="w-9 shrink-0 text-right text-[12px] tabular-nums text-[var(--muted-foreground)]">
                           {row.title}
                         </span>
                         <span className="line-clamp-2 min-w-0 leading-[1.5]">

@@ -240,7 +240,7 @@ export default memo(function ChatSpaceMenu({
       className={
         variant === "resources"
           ? "w-full py-1"
-          : `rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md ${
+          : `rounded-lg border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md ${
               compact ? "w-[280px] py-1.5" : "w-64 p-2"
             }`
       }
@@ -291,7 +291,7 @@ export default memo(function ChatSpaceMenu({
                 } ${
                   compact
                     ? "px-3 py-2 text-[12px]"
-                    : "rounded-xl px-3 py-2.5 text-[13px]"
+                    : "rounded-lg px-3 py-2.5 text-[13px]"
                 }`}
               >
                 <Icon
@@ -304,13 +304,13 @@ export default memo(function ChatSpaceMenu({
                     {t(label)}
                   </span>
                   {!compact && (
-                    <span className="mt-0.5 block truncate text-[11px] text-[var(--muted-foreground)]">
+                    <span className="mt-0.5 block truncate text-[12px] text-[var(--muted-foreground)]">
                       {t(description)}
                     </span>
                   )}
                 </span>
                 {count > 0 && (
-                  <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-px text-[9px] font-semibold text-[var(--primary)]">
+                  <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-px text-[12px] font-semibold text-[var(--primary)]">
                     {count}
                   </span>
                 )}

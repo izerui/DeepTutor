@@ -121,7 +121,7 @@ export default function SettingsOverview() {
           <Link
             key={item.href}
             href={item.href}
-            className="group flex items-center justify-between gap-5 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-4 last:border-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+            className="group flex items-center justify-between gap-5 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-4 last:border-0 rounded-xxs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
           >
             <div>
               <div className="text-[14px] font-medium">{item.title}</div>
@@ -142,7 +142,7 @@ export default function SettingsOverview() {
           { href: "/settings/search", title: t("Web search"), description: t("Connect a search service to find information on the web.") },
           { href: "/settings/task-models", title: t("Background task models"), description: t("Choose models for automatic tasks such as titles and suggestions.") },
         ].map(item => (
-          <Link key={item.href} href={item.href} className="flex items-center justify-between gap-5 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-4 last:border-0 rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ring)]">
+          <Link key={item.href} href={item.href} className="flex items-center justify-between gap-5 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-4 last:border-0 rounded-xxs focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ring)]">
             <div>
               <div className="text-[14px] font-medium">{item.title}</div>
               <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">{item.description}</p>

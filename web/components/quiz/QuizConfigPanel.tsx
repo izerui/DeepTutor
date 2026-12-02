@@ -50,12 +50,12 @@ const TYPE_ACCENT: Record<
   NormalizedQuizQuestionType,
   { fill: string; dot: string }
 > = {
-  choice: { fill: "bg-orange-500", dot: "bg-orange-500" },
-  concept: { fill: "bg-emerald-500", dot: "bg-emerald-500" },
-  fill_in_blank: { fill: "bg-sky-500", dot: "bg-sky-500" },
-  short_answer: { fill: "bg-violet-500", dot: "bg-violet-500" },
-  written: { fill: "bg-rose-500", dot: "bg-rose-500" },
-  coding: { fill: "bg-slate-500", dot: "bg-slate-500" },
+  choice: { fill: "bg-highlight-coral", dot: "bg-highlight-coral" },
+  concept: { fill: "bg-highlight-green", dot: "bg-highlight-green" },
+  fill_in_blank: { fill: "bg-highlight-blue", dot: "bg-highlight-blue" },
+  short_answer: { fill: "bg-highlight-violet", dot: "bg-highlight-violet" },
+  written: { fill: "bg-highlight-pink", dot: "bg-highlight-pink" },
+  coding: { fill: "bg-highlight-oat", dot: "bg-highlight-oat" },
 };
 
 /**
@@ -167,13 +167,13 @@ export default memo(function QuizConfigPanel({
 
   const body = (
     <>
-      <div className="grid w-full grid-cols-2 gap-1 rounded-lg border border-[color-mix(in_srgb,var(--border)_25%,transparent)] p-0.5">
+      <div className="grid w-full grid-cols-2 gap-1 rounded-sm border border-[color-mix(in_srgb,var(--border)_25%,transparent)] p-0.5">
         {(["custom", "mimic"] as const).map((m) => (
           <button
             key={m}
             type="button"
             onClick={() => setMode(m)}
-            className={`flex h-[26px] items-center justify-center rounded-md text-[11px] font-medium transition-all ${
+            className={`flex h-[26px] items-center justify-center rounded-xs text-[12px] font-medium transition-all ${
               value.mode === m
                 ? "bg-[var(--muted)] text-[var(--foreground)] shadow-sm"
                 : "text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] hover:text-[var(--muted-foreground)]"
@@ -225,8 +225,8 @@ export default memo(function QuizConfigPanel({
           </div>
 
           {showRatioBar && (
-            <div className="rounded-lg border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-2.5">
-              <div className="mb-1.5 flex items-center justify-between text-[10px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+            <div className="rounded-sm border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-2.5">
+              <div className="mb-1.5 flex items-center justify-between text-[12px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
                 <span>{t("Type Mix")}</span>
                 <span className="tabular-nums">
                   {totalCount}/{value.num_questions}
@@ -238,7 +238,7 @@ export default memo(function QuizConfigPanel({
                 total={value.num_questions}
                 onChange={handleCountsChange}
               />
-              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[var(--muted-foreground)]">
+              <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[12px] text-[var(--muted-foreground)]">
                 {value.question_types.map((qt) => {
                   const count = value.per_type_counts[qt] ?? 0;
                   return (
@@ -263,7 +263,7 @@ export default memo(function QuizConfigPanel({
         <div className="flex flex-wrap items-end gap-x-3 gap-y-2">
           <Field label={t("Paper")} width="min-w-[180px] flex-[1.3]">
             {uploadedPdf ? (
-              <div className="flex h-[30px] items-center gap-2 rounded-lg border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] px-2.5 text-[12px]">
+              <div className="flex h-[30px] items-center gap-2 rounded-sm border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] px-2.5 text-[12px]">
                 <FileText
                   size={12}
                   className="shrink-0 text-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
@@ -282,7 +282,7 @@ export default memo(function QuizConfigPanel({
               </div>
             ) : (
               <label
-                className={`flex h-[30px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-dashed px-2.5 text-[12px] transition-colors ${
+                className={`flex h-[30px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-dashed px-2.5 text-[12px] transition-colors ${
                   dragOver
                     ? "border-[color-mix(in_srgb,var(--primary)_35%,transparent)] text-[var(--primary)]"
                     : "border-[color-mix(in_srgb,var(--border)_35%,transparent)] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] hover:border-[color-mix(in_srgb,var(--border)_55%,transparent)] hover:text-[var(--foreground)]"
@@ -532,7 +532,7 @@ function TypeMultiSelect({ value, onChange }: TypeMultiSelectProps) {
               maxHeight: 260,
               zIndex: 1000,
             }}
-            className="overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] py-1 shadow-lg"
+            className="overflow-y-auto rounded-sm border border-[var(--border)] bg-[var(--card)] py-1 shadow-lg"
           >
             <DropdownRow
               label={t("Auto")}
@@ -598,7 +598,7 @@ function DropdownRow({
       className="flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-[12px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
     >
       <span
-        className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-sm border ${
+        className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-xxs border ${
           active
             ? "border-[var(--primary)] bg-[var(--primary)] text-white"
             : "border-[var(--border)] bg-transparent"
@@ -723,7 +723,7 @@ function DraggableRatioBar({
   return (
     <div
       ref={barRef}
-      className="relative flex h-9 w-full select-none overflow-hidden rounded-md bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
+      className="relative flex h-9 w-full select-none overflow-hidden rounded-xs bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
     >
       {types.map((qt) => {
         const count = counts[qt] ?? 0;

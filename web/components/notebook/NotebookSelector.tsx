@@ -64,7 +64,7 @@ export default function NotebookSelector({
         {selectedRecords.size > 0 && (
           <button
             onClick={onClearAll}
-            className="rounded-md px-2 py-1 text-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
+            className="rounded-xs px-2 py-1 text-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
           >
             {t("Clear")} ({selectedRecords.size})
           </button>
@@ -80,7 +80,7 @@ export default function NotebookSelector({
           <div className="flex flex-col items-center gap-2 px-4 py-10 text-center text-sm text-[var(--muted-foreground)]">
             <NotebookPen className="h-5 w-5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]" />
             <span>{t("No notebooks with records found")}</span>
-            <span className="text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+            <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
               {t("Save a chat result first to populate a notebook.")}
             </span>
           </div>
@@ -97,7 +97,7 @@ export default function NotebookSelector({
               return (
                 <div
                   key={notebook.id}
-                  className="overflow-hidden rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)]"
+                  className="overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)]"
                 >
                   {/* Notebook Header */}
                   <button
@@ -119,7 +119,7 @@ export default function NotebookSelector({
                     <span className="flex-1 truncate text-[13px] font-medium text-[var(--foreground)]">
                       {notebook.name}
                     </span>
-                    <span className="text-[11px] tabular-nums text-[var(--muted-foreground)]">
+                    <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">
                       {selectedFromThis > 0 && (
                         <span className="font-medium text-[var(--primary)]">
                           {selectedFromThis}/
@@ -142,7 +142,7 @@ export default function NotebookSelector({
                         </div>
                       ) : (
                         <>
-                          <div className="mb-2 flex gap-3 text-[11px]">
+                          <div className="mb-2 flex gap-3 text-[12px]">
                             <button
                               onClick={(e) => {
                                 e.stopPropagation();
@@ -176,7 +176,7 @@ export default function NotebookSelector({
                                       notebook.name,
                                     );
                                   }}
-                                  className={`cursor-pointer rounded-lg border p-2.5 transition-all ${
+                                  className={`cursor-pointer rounded-sm border p-2.5 transition-all ${
                                     isSelected
                                       ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
                                       : "border-transparent hover:border-[var(--border)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
@@ -184,7 +184,7 @@ export default function NotebookSelector({
                                 >
                                   <div className="flex items-start gap-2">
                                     <div
-                                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                                      className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                                         isSelected
                                           ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                                           : "border-[var(--border)]"
@@ -197,7 +197,7 @@ export default function NotebookSelector({
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-center gap-2">
                                         <span
-                                          className={`shrink-0 rounded border px-1.5 py-0.5 text-[10px] font-bold uppercase ${getTypeColor(record.type)}`}
+                                          className={`shrink-0 rounded-xs border px-1.5 py-0.5 text-[12px] font-bold uppercase ${getTypeColor(record.type)}`}
                                         >
                                           {record.type}
                                         </span>
@@ -206,7 +206,7 @@ export default function NotebookSelector({
                                         </span>
                                       </div>
                                       {record.summary && (
-                                        <p className="mt-1.5 line-clamp-2 text-[11px] leading-5 text-[var(--muted-foreground)]">
+                                        <p className="mt-1.5 line-clamp-2 text-[12px] leading-5 text-[var(--muted-foreground)]">
                                           {record.summary}
                                         </p>
                                       )}
@@ -232,7 +232,7 @@ export default function NotebookSelector({
         <button
           onClick={onCreateSession}
           disabled={isLoading || selectedRecords.size === 0}
-          className="btn-primary flex w-full items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn-primary flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isLoading ? (
             <>

@@ -82,7 +82,7 @@ const CourseHandoff = memo(function CourseHandoff({
           <div className="text-[13px] font-medium leading-snug text-[var(--foreground)]">
             {data.reason || t("Worth doing next")}
           </div>
-          <div className="mt-0.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+          <div className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {data.label ? `${place} · ${data.label}` : place}
             {/* No resource named means this course has none of that kind yet.
                 Saying so beats letting the learner click through expecting the
@@ -97,14 +97,14 @@ const CourseHandoff = memo(function CourseHandoff({
 
           {data.prompt && acceptsPrompt ? (
             <label className="mt-3 block">
-              <span className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+              <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                 {t("Opens with")}
               </span>
               <textarea
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 rows={2}
-                className="mt-1 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-[12px] leading-relaxed text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ring)]"
+                className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-[12px] leading-relaxed text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ring)]"
               />
             </label>
           ) : null}
@@ -112,7 +112,7 @@ const CourseHandoff = memo(function CourseHandoff({
           <button
             type="button"
             onClick={go}
-            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)]"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)]"
           >
             {place}
             <span aria-hidden>→</span>

@@ -66,7 +66,7 @@ export function RuntimeHealthCard({
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-3">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+          <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-muted text-muted-foreground">
             <ServerCog aria-hidden className="h-5 w-5" />
           </span>
           <div>
@@ -145,7 +145,7 @@ export function RuntimeHealthCard({
 function Metric({ label, value }: { label: string; value: string }) {
   return (
     <div className="min-w-0">
-      <dt className="text-[11px] font-medium text-muted-foreground">{label}</dt>
+      <dt className="text-[12px] font-medium text-muted-foreground">{label}</dt>
       <dd
         className="mt-1 truncate text-sm font-semibold text-foreground"
         title={value}

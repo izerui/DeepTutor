@@ -1331,7 +1331,6 @@
   "Animator settings": "Impostazioni delle animazioni",
   "Visualize settings": "Impostazioni di visualizzazione",
   "Research settings": "Impostazioni di ricerca",
-  "Confirm": "Conferma",
   "Confirmed": "Confermato",
   "Edit any field to update settings.": "Modifica qualsiasi campo per aggiornare le impostazioni.",
   "Confirm settings to enable sending.": "Conferma le impostazioni per abilitare l'invio.",
@@ -6925,5 +6924,6 @@
   "Filter by kind": "Filtra per tipo",
   "Search courses, books and practice sets": "Cerca corsi, libri e serie di esercizi",
   "Nothing new in the learning market yet.": "Ancora nessuna novità nel mercato dell'apprendimento.",
-  "Nothing of this kind yet.": "Ancora niente di questo tipo."
+  "Nothing of this kind yet.": "Ancora niente di questo tipo.",
+  "Use these settings": "Usa queste impostazioni"
 }

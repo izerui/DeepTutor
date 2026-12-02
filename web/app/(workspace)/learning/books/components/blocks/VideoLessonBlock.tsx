@@ -45,7 +45,7 @@ export default function VideoLessonBlock({ block }: VideoLessonBlockProps) {
           href={src}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+          className="inline-flex shrink-0 items-center gap-1 rounded-xs px-2 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         >
           <ExternalLink size={12} />
           {t("Open in new tab")}
@@ -59,10 +59,10 @@ export default function VideoLessonBlock({ block }: VideoLessonBlockProps) {
         allowFullScreen
         referrerPolicy="no-referrer"
         loading="lazy"
-        className="aspect-video w-full rounded-xl border border-[var(--border)] bg-[#fdfcf9]"
+        className="aspect-video w-full rounded-lg border border-[var(--border)] bg-[var(--inset)]"
       />
       {Number.isFinite(duration) && duration > 0 ? (
-        <div className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+        <div className="flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
           <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2 py-0.5">
             <Timer size={12} />
             {t("{{seconds}} s", { seconds: duration })}

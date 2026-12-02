@@ -51,7 +51,7 @@ export default function TaskPanelSection({
   }
   function rows(cards: TaskCard[], allowUnlink: boolean) {
     return cards.map(card => (
-      <div key={card.id} className="space-y-1 rounded-xl bg-[var(--muted)] p-3">
+      <div key={card.id} className="space-y-1 rounded-lg bg-[var(--muted)] p-3">
         <div className="flex items-start gap-2">
           <span
             className="mt-1.5 h-2 w-2 shrink-0 rounded-full"
@@ -68,7 +68,7 @@ export default function TaskPanelSection({
                 if (sessionId) void save(() => linkSessionTasks(sessionId, workspaceId, next))
                 else onDraftChange?.(next)
               }}
-              className="rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+              className="rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
             >
               <X size={14} />
             </button>
@@ -86,7 +86,7 @@ export default function TaskPanelSection({
           onChange={event =>
             void save(() => updateTaskCard(card.id, { status: event.target.value as TaskStatus }))
           }
-          className="rounded-md bg-[var(--card)] px-2 py-1 text-xs"
+          className="rounded-xs bg-[var(--card)] px-2 py-1 text-xs"
         >
           {(['todo', 'doing', 'done'] as const).map(status => (
             <option key={status} value={status}>

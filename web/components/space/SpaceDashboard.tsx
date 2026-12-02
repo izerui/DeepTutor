@@ -110,7 +110,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Review and reopen previous conversations.",
         },
         unit: { zh: "段对话", en: "conversations" },
-        tile: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
+        tile: "bg-[var(--inset)] text-[var(--ink-tag)]",
         load: async () => (await listSessions(200, 0, { force: true })).length,
       },
       {
@@ -157,7 +157,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Manage knowledge bases and retrieval engines.",
         },
         unit: { zh: "个知识库", en: "knowledge bases" },
-        tile: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
+        tile: "bg-[var(--inset)] text-[var(--ink-tag)]",
         load: async () => (await listKnowledgeBases({ library: true })).length,
       },
     ],
@@ -188,7 +188,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Capability playbooks the model reads on demand.",
         },
         unit: { zh: "个技能", en: "skills" },
-        tile: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
+        tile: "bg-[var(--inset)] text-[var(--ink-tag)]",
         load: async () => (await listSkills()).length,
       },
       {
@@ -202,7 +202,7 @@ const GROUPS: DashboardGroup[] = [
           en: "Connect hosted MCP services and bring their tools into chat.",
         },
         unit: { zh: "个服务", en: "services" },
-        tile: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
+        tile: "bg-[var(--inset)] text-[var(--ink-tag)]",
         // The account's own servers only: the deployment's are shown on the page
         // but are not this reader's to count.
         load: async () =>
@@ -430,12 +430,12 @@ function DashboardCard({
   return (
     <Link
       href={item.key === "journal" ? scopedUrl(item.href) : item.href}
-      className="group relative flex flex-col rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+      className="group relative flex flex-col rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 transition-all duration-150 hover:-translate-y-0.5 hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
     >
       <div className="flex items-start gap-3">
         <span
           aria-hidden
-          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${item.tile}`}
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${item.tile}`}
         >
           <Icon size={18} strokeWidth={1.7} />
         </span>
@@ -458,7 +458,7 @@ function DashboardCard({
                   </span>
                 </>
               ) : (
-                <span className="my-[3px] h-3.5 w-12 animate-pulse rounded bg-[var(--muted)]" />
+                <span className="my-[3px] h-3.5 w-12 animate-pulse rounded-xs bg-[var(--muted)]" />
               )}
             </div>
           ) : null}

@@ -96,7 +96,7 @@ export function PathTitle({
               type="button"
               onClick={() => setEditing(true)}
               aria-label={t("Rename")}
-              className="shrink-0 cursor-pointer rounded-lg p-1.5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+              className="shrink-0 cursor-pointer rounded-sm p-1.5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
             >
               <Pencil className="h-4 w-4" />
             </button>
@@ -124,7 +124,7 @@ export function PathTitle({
         maxLength={200}
         aria-label={t("Topic name")}
         placeholder={t("What is this path called?")}
-        className={`min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-1 outline-none focus:border-[var(--primary)] disabled:opacity-60 ${TITLE_TYPE}`}
+        className={`min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1 outline-none focus:border-[var(--primary)] disabled:opacity-60 ${TITLE_TYPE}`}
       />
       {/* mousedown, not click: blur fires first and would commit-then-cancel. */}
       <Tooltip label={t("Save")}>
@@ -135,7 +135,7 @@ export function PathTitle({
             void commit();
           }}
           aria-label={t("Save")}
-          className="shrink-0 cursor-pointer rounded-lg p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+          className="shrink-0 cursor-pointer rounded-sm p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
         >
           <Check className="h-4 w-4" />
         </button>
@@ -148,7 +148,7 @@ export function PathTitle({
             cancel();
           }}
           aria-label={t("Cancel")}
-          className="shrink-0 cursor-pointer rounded-lg p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+          className="shrink-0 cursor-pointer rounded-sm p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
         >
           <X className="h-4 w-4" />
         </button>

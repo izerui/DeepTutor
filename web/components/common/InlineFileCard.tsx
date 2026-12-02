@@ -518,7 +518,7 @@ export function InlineFileCard({
     <button
       type="button"
       onClick={ctx?.onOpen ? () => ctx.onOpen?.(attachment) : undefined}
-      className="inline-flex max-w-full items-center gap-1 align-baseline rounded-md px-1 py-0.5 font-medium text-[var(--primary)] underline decoration-[color-mix(in_srgb,var(--primary)_40%,transparent)] underline-offset-2 transition-colors hover:bg-[color-mix(in_srgb,var(--primary)_5%,transparent)] hover:decoration-[var(--primary)]"
+      className="inline-flex max-w-full items-center gap-1 align-baseline rounded-xs px-1 py-0.5 font-medium text-[var(--primary)] underline decoration-[color-mix(in_srgb,var(--primary)_40%,transparent)] underline-offset-2 transition-colors hover:bg-[color-mix(in_srgb,var(--primary)_5%,transparent)] hover:decoration-[var(--primary)]"
     >
       <Icon className={`h-[14px] w-[14px] shrink-0 ${spec.tint}`} />
       <span className="truncate">{filename}</span>

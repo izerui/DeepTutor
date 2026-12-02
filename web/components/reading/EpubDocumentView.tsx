@@ -126,9 +126,9 @@ function applyEpubDisplayPreferences(
     : "ui-sans-serif, system-ui, -apple-system, 'PingFang SC', sans-serif";
   const paper =
     preferences.readerTheme === "sepia"
-      ? { background: "#f4ecd8", color: "#473c2c" }
+      ? { background: "#f4ecd8", color: "#473c2c" } // design:user-palette（阅读器纸色）
       : preferences.readerTheme === "night"
-        ? { background: "#16181d", color: "#e8e5df" }
+        ? { background: "#16181d", color: "#e8e5df" } // design:user-palette（阅读器纸色）
         : null;
 
   // The theme stylesheet is replaced on each preference change. EPUB
@@ -688,9 +688,9 @@ export function EpubDocumentView({
 
   const surface =
     preferences.readerTheme === "sepia"
-      ? { background: "#f4ecd8", color: "#473c2c" }
+      ? { background: "#f4ecd8", color: "#473c2c" } // design:user-palette（阅读器纸色）
       : preferences.readerTheme === "night"
-        ? { background: "#16181d", color: "#e8e5df" }
+        ? { background: "#16181d", color: "#e8e5df" } // design:user-palette（阅读器纸色）
         : { background: "var(--background)" };
 
   return (

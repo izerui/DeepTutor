@@ -27,7 +27,7 @@ export default function LearningJournalPanel() {
     return () => controller.abort();
   }, [workspace, revision]);
 
-  const card = "rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 text-[14px] leading-relaxed";
+  const card = "rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 text-[14px] leading-relaxed";
   return (
     <section className="space-y-5">
       <SpaceSectionHeader title={t("Learning journal")} description={t("Your tutor's mission, handoff and confirmed learning records.")}

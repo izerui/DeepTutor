@@ -17,7 +17,7 @@ import { usePageCustomization } from '@/context/PageCustomizationContext'
 
 const FOCUSABLE = 'a[href], input:not([disabled]), select:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"])'
 const tileClass = (accent: string) =>
-  `flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] ${accent}`
+  `flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accent}`
 const titleClass = 'text-[16px] font-semibold tracking-[-0.02em]'
 
 /** The whole card owns the shared transform; child layout projection keeps text undistorted. */
@@ -80,7 +80,7 @@ export function LearningWays() {
                     aria-haspopup="dialog"
                     aria-expanded={opened}
                     aria-controls={opened ? `${id}-panel` : undefined}
-                    className="relative flex h-full min-h-[196px] w-full flex-col items-start rounded-[20px] p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    className="relative flex h-full min-h-[196px] w-full flex-col items-start rounded-3xl p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
                     <span className="mb-5 flex w-full items-center justify-between">
                       <motion.span
@@ -236,7 +236,7 @@ function WayPanel({
         <motion.div
           layout="position"
           transition={spring}
-          className="relative min-h-0 overflow-y-auto overscroll-contain rounded-t-[28px] px-6 pt-7 sm:px-8 sm:pt-8"
+          className="relative min-h-0 overflow-y-auto overscroll-contain rounded-t-4xl px-6 pt-7 sm:px-8 sm:pt-8"
         >
           <div className="flex items-center gap-3.5 pr-9">
             <motion.span
@@ -311,13 +311,13 @@ function WayPanel({
           <button
             type="button"
             onClick={close}
-            className="rounded-xl px-4 py-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
+            className="rounded-lg px-4 py-2.5 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring"
           >
             {t('Go back')}
           </button>
           <Link
             href={surface.href}
-            className="group flex items-center gap-3 rounded-xl bg-primary px-5 py-2.5 text-[13px] font-medium text-primary-foreground shadow-sm transition hover:brightness-110 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transform-none"
+            className="group flex items-center gap-3 rounded-lg bg-primary px-5 py-2.5 text-[13px] font-medium text-primary-foreground shadow-sm transition hover:brightness-110 active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transform-none"
           >
             {t('Start')}
             <ArrowRight

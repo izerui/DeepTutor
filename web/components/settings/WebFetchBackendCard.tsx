@@ -139,7 +139,7 @@ export function WebFetchBackendCard() {
         </div>
       )}
       {!loading && error && (
-        <div className="my-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600">
+        <div className="my-4 rounded-lg border border-destructive-line bg-destructive-soft px-4 py-3 text-[13px] text-destructive">
           {error}
         </div>
       )}
@@ -167,7 +167,7 @@ export function WebFetchBackendCard() {
         />
       )}
       {!loading && payload && payload.effective.backend !== payload.settings.backend && (
-        <p className="mt-1 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+        <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
           {t("DEEPTUTOR_FETCH_BACKEND is overriding the saved choice for this deployment.")}
         </p>
       )}

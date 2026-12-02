@@ -201,7 +201,7 @@ export default function FaceEditor({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--ring)]"
+          className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--ring)]"
         >
           <ImagePlus className="h-3.5 w-3.5" />
           {hasImage ? t("Replace photo") : t("Upload photo or SVG")}
@@ -210,7 +210,7 @@ export default function FaceEditor({
           <button
             type="button"
             onClick={() => onChange({ ...value, avatar: "" })}
-            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            className="inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           >
             <X className="h-3.5 w-3.5" />
             {t("Remove")}

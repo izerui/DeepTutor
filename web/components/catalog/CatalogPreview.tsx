@@ -10,7 +10,7 @@ import type { TaskKind } from "@/lib/tasks-api";
 import { KIND_LABEL } from "@/components/tasks/task-format";
 
 
-const box = "rounded-xl border border-[var(--border)] p-3 text-[12.5px]";
+const box = "rounded-lg border border-[var(--border)] p-3 text-[12.5px]";
 
 /** The practice-set editor's names for question types (keys already translated). */
 const QUESTION_TYPE_LABELS: Record<string, string> = {
@@ -140,7 +140,7 @@ export function CatalogPreview({ kind, itemId, preview, full = false, canTry = f
                 )}
                 <p><span className="font-medium">{t("Answer")}: </span>{q.correct_answer}</p>
                 {q.explanation && <p className="text-[var(--muted-foreground)]">{q.explanation}</p>}
-                <p className="text-[11px] text-[var(--muted-foreground)]">{t("{{count}} points", { count: q.points })}</p>
+                <p className="text-[12px] text-[var(--muted-foreground)]">{t("{{count}} points", { count: q.points })}</p>
               </li>
             ))}
           </ol>

@@ -107,7 +107,7 @@ export function TopicAtlas({
           <button
             type="button"
             onClick={event => onCreate?.(event.currentTarget)}
-            className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--primary)] px-5 text-sm font-medium text-[var(--primary-foreground)]  transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-5 text-sm font-medium text-[var(--primary-foreground)]  transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             {t('New topic')}
@@ -119,8 +119,8 @@ export function TopicAtlas({
         {control}
       </div>
       {dueCount > 0 && (
-        <section className="mt-8 flex flex-col gap-3 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted-foreground)_7%,transparent)] px-4 py-3.5 text-sm text-[var(--foreground)] sm:flex-row sm:items-center">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] text-[var(--muted-foreground)]">
+        <section className="mt-8 flex flex-col gap-3 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted-foreground)_7%,transparent)] px-4 py-3.5 text-sm text-[var(--foreground)] sm:flex-row sm:items-center">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] text-[var(--muted-foreground)]">
             <Sparkles className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -157,7 +157,7 @@ export function TopicAtlas({
                 '',
                 firstDueTopic.content_workspace_id ?? ''
               )}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-xl bg-[var(--primary)] px-3.5 text-xs font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 "
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-xs font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 "
             >
               {t('Start review')}: {topicDisplayName(firstDueTopic, t)}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -193,7 +193,7 @@ export function TopicAtlas({
                     )}
                     badge={
                       <>
-                        <SourceBadge provenance={topicProvenance(topic)} className="text-[10px]" />
+                        <SourceBadge provenance={topicProvenance(topic)} className="text-[12px]" />
                         {/* Polish batch §1: out of the market by its author; still studied. */}
                         {topic.origin?.unlisted && <WithdrawnBadge unavailable={null} />}
                       </>
@@ -205,7 +205,7 @@ export function TopicAtlas({
                           <ReviewItLink kind="mastery_path" id={topic.origin.template_id} />
                         </div>
                       ) : topic.next.knowledge_point_name ? (
-                        <div className="border-t border-[var(--border)] px-4 py-2.5 text-[11px] text-[var(--muted-foreground)]">
+                        <div className="border-t border-[var(--border)] px-4 py-2.5 text-[12px] text-[var(--muted-foreground)]">
                           {t('Next: {{name}}', { name: topic.next.knowledge_point_name })}
                         </div>
                       ) : undefined
@@ -263,7 +263,7 @@ export function TopicAtlas({
               <button
                 type="button"
                 onClick={event => onCreate?.(event.currentTarget)}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm text-[var(--primary-foreground)]"
+                className="inline-flex h-9 items-center gap-2 rounded-sm bg-[var(--primary)] px-4 text-sm text-[var(--primary-foreground)]"
               >
                 <Plus size={14} />
                 {t('Chart the first map')}
@@ -279,7 +279,7 @@ export function TopicAtlas({
           </h2>
           <ul className={`mt-3 ${pageGridClass(3)}`}>
             {unavailableTopics.map(topic => (
-              <li key={topic.path_id} className="space-y-1.5 rounded-xl border border-[var(--border)] p-4" data-testid="unavailable-topic">
+              <li key={topic.path_id} className="space-y-1.5 rounded-lg border border-[var(--border)] p-4" data-testid="unavailable-topic">
                 <p className="flex flex-wrap items-center gap-2 text-sm font-medium text-[var(--foreground)]">
                   {topic.name}
                   <WithdrawnBadge unavailable={topic.unavailable} />

@@ -40,7 +40,7 @@ import {
 function MermaidLoading() {
   const { t } = useTranslation();
   return (
-    <div className="my-4 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-4 py-3 text-sm text-[var(--muted-foreground)]">
+    <div className="my-4 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-4 py-3 text-sm text-[var(--muted-foreground)]">
       {t("Rendering diagram...")}
     </div>
   );
@@ -224,7 +224,7 @@ export default function RichMarkdownRenderer({
     ),
     pre: ({ children }: any) => <div dir="ltr">{children}</div>,
     code: ({ node, children }: any) => (
-      <code className="rounded bg-[var(--muted)] px-1 py-0.5 font-mono text-[0.95em] text-[color-mix(in_srgb,var(--foreground)_90%,transparent)]">
+      <code className="rounded-xs bg-[var(--muted)] px-1 py-0.5 font-mono text-[0.95em] text-[color-mix(in_srgb,var(--foreground)_90%,transparent)]">
         {String(children).replace(/\n$/, "")}
       </code>
     ),
@@ -239,7 +239,7 @@ export default function RichMarkdownRenderer({
     li: ({ node, ...props }: any) => <li className="my-0.5 pl-0" {...props} />,
     table: ({ node, children, ...props }: any) =>
       hasRenderableChildren(children) ? (
-        <div className="my-1 overflow-x-auto rounded border border-[color-mix(in_srgb,var(--border)_50%,transparent)]">
+        <div className="my-1 overflow-x-auto rounded-xs border border-[color-mix(in_srgb,var(--border)_50%,transparent)]">
           <table className="min-w-full text-[inherit]" {...props}>
             {children}
           </table>
@@ -387,7 +387,7 @@ export default function RichMarkdownRenderer({
     table: ({ node, children, ...props }: any) =>
       hasRenderableChildren(children) ? (
         <div
-          className={`overflow-x-auto rounded-lg border border-[var(--border)] shadow-sm ${gap}`}
+          className={`overflow-x-auto rounded-sm border border-[var(--border)] shadow-sm ${gap}`}
           {...lineAttr(node)}
         >
           <table
@@ -504,10 +504,10 @@ export default function RichMarkdownRenderer({
         // silently applying syntax theme, line-number, or wrapping preferences.
         return (
           <div
-            className={`md-code-block ${gap} overflow-hidden rounded-xl border border-[var(--border)] bg-[#1f2937]`}
+            className={`md-code-block ${gap} overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-dark)]`}
             {...lineProps}
           >
-            <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-[#e5e7eb]">
+            <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-[var(--on-dark)]">
               <code className="md-code-block__code" {...props}>
                 {raw}
               </code>
@@ -519,7 +519,7 @@ export default function RichMarkdownRenderer({
       return (
         <code
           dir="ltr"
-          className="md-inline-code rounded bg-[var(--muted)] px-1.5 py-0.5 font-mono text-[0.875em] text-[var(--foreground)]"
+          className="md-inline-code rounded-xs bg-[var(--muted)] px-1.5 py-0.5 font-mono text-[0.875em] text-[var(--foreground)]"
           {...props}
         >
           {children}
@@ -609,7 +609,7 @@ export default function RichMarkdownRenderer({
     img: ({ node, src, alt, ...props }: any) => {
       if (!enableImages) return null;
       const attachmentName = parseAttachmentHref(src);
-      const className = `${gap} inline-block max-w-full rounded-lg border border-[var(--border)]`;
+      const className = `${gap} inline-block max-w-full rounded-sm border border-[var(--border)]`;
       if (attachmentName) {
         return (
           <InlineWorkspaceImage
@@ -650,7 +650,7 @@ export default function RichMarkdownRenderer({
           type="checkbox"
           checked={checked ?? false}
           readOnly
-          className="mr-2 h-4 w-4 rounded border-[var(--border)] align-middle accent-[var(--primary)]"
+          className="mr-2 h-4 w-4 rounded-xs border-[var(--border)] align-middle accent-[var(--primary)]"
           {...props}
         />
       ) : null,
@@ -663,7 +663,7 @@ export default function RichMarkdownRenderer({
     details: ({ node, children, ...props }: any) =>
       hasRenderableDetailsBody(children) ? (
         <details
-          className={`${gap} rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2`}
+          className={`${gap} rounded-sm border border-[var(--border)] bg-[var(--card)] px-4 py-2`}
           {...props}
         >
           {children}
@@ -694,7 +694,7 @@ export default function RichMarkdownRenderer({
   );
 
   const rootClasses = isTrace
-    ? "md-renderer max-w-none font-sans text-[11px] leading-[1.55] text-[var(--muted-foreground)]"
+    ? "md-renderer max-w-none font-sans text-[12px] leading-[1.55] text-[var(--muted-foreground)]"
     : variant === "prose"
       ? "md-renderer prose max-w-none font-serif"
       : "md-renderer prose prose-sm max-w-none font-serif";

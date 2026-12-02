@@ -25,7 +25,7 @@ export function RailSlot({
             type="button"
             onClick={onClear}
             aria-label={label}
-            className="-ml-1.5 mr-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-60 sm:opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover/rail:opacity-100"
+            className="-ml-1.5 mr-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-60 sm:opacity-0 transition-[opacity,background-color,color] duration-150 hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover/rail:opacity-100"
           >
             <X size={12} strokeWidth={2.2} />
           </button>

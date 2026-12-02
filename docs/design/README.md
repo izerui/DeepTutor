@@ -1,15 +1,20 @@
 # DeepTutor 前端设计
 
-前端改版的原型、设计记录和截图都放在这里。样式规则汇总在仓库根目录的 `DESIGN.md`。
+前端改版的原型和设计记录放在这里。设计规范是仓库根目录的 `DESIGN.md`（Google DESIGN.md 格式：开头是机器可读的设计参数，后面是说明）。
 
-**工作方式**：样式或布局要调整时，先改这里的原型，给用户看过确认，再落到 `web/`。
+**工作方式**：顺序是「原型 > DESIGN.md > 代码」。样式或布局要调整时，先改这里的原型，给用户看过确认，再同步 `DESIGN.md`，最后落到 `web/`。
+
+**检查**（在 `web/` 下运行）：
+- `npm run design:check`：原型里的每个颜色、字号、圆角都在 `DESIGN.md` 里；预览页参数没过期；代码的颜色变量和 `DESIGN.md` 一致；产品代码不写死色值、不用组件库彩色、不用小于 12px 的字；文案不写「暂无」「确定」。改了 `DESIGN.md` 的参数后用 `npm run design:check -- --write` 重新生成预览页。
+- `npm run design:lint`：Google 官方的 DESIGN.md 格式检查。
 
 ## 目录
 
 | 位置 | 内容 | 进 git |
 |---|---|---|
 | `prototype/` | 整版原型：目录页加 23 个产品页，入口 `prototype/index.html`，用浏览器直接打开 | 是 |
-| `prototype-overview/` | 早期总览版，8 屏，入口 `prototype-overview/index.html` | 是 |
+| `prototype/design-preview.html` | 设计规范预览：全部色板、字号、圆角和常用组件 | 是 |
+| `prototype-overview/` | 早期总览版（不参加规范检查），8 屏，入口 `prototype-overview/index.html` | 是 |
 | `records/` | 设计记录，见下表 | 是 |
 
 ### records/
@@ -26,7 +31,7 @@
 ## 原型怎么组织
 
 - 共用部分在 `prototype/assets/`：
-  - `base.css`：设计系统，包括颜色、背景层次、宽屏适配。
+  - `base.css`：设计系统，包括颜色、背景层次、宽屏适配。字体直接引用 `web/app/fonts/` 里打包的 Inter Tight 和思源宋体，和产品共用同一批文件。
   - `learn.css`：学习类页面共用的样式。
   - `icons.js`：图标和眼睛头像。
   - `shell.js`：导航、弹窗、抽屉、确认框、页面跳转。

@@ -46,11 +46,11 @@ export function statusLabel(status: ListingStatus | string, t: Translate): strin
 export const STATUS_TONE: Record<string, string> = {
   none: "bg-[var(--muted)] text-[var(--muted-foreground)]",
   draft: "bg-[var(--muted)] text-[var(--muted-foreground)]",
-  pending: "bg-amber-500/15 text-amber-700",
-  rejected: "bg-red-500/10 text-red-700",
-  listed: "bg-emerald-500/15 text-emerald-700",
+  pending: "bg-warning-surface text-warning-foreground",
+  rejected: "bg-destructive-soft text-destructive-text",
+  listed: "bg-success-surface text-success-foreground",
   unlisted: "bg-[var(--muted)] text-[var(--muted-foreground)]",
-  taken_down: "bg-red-500/10 text-red-700",
+  taken_down: "bg-destructive-soft text-destructive-text",
 };
 
 /** Who published it: the platform (an administrator), or its author by name. */

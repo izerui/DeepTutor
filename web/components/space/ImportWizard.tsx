@@ -257,7 +257,7 @@ export default function ImportWizard({
               <div>
                 <label
                   htmlFor="agent-name"
-                  className="mb-1.5 block text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]"
+                  className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]"
                 >
                   {t("Agent name")}
                 </label>
@@ -266,9 +266,9 @@ export default function ImportWizard({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={SOURCE_LABEL[scan.source]}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
                 />
-                <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                   {unit === "dates"
                     ? t(
                         "Pick the days to bring in. Refreshing later re-syncs these days and pulls in new conversations on them.",
@@ -305,7 +305,7 @@ function IntroView() {
   return (
     <div className="space-y-5">
       <div className="flex items-start gap-3.5">
-        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--foreground)] shadow-sm">
+        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--foreground)] shadow-sm">
           <FolderInput size={16} strokeWidth={1.6} />
         </span>
         <div className="min-w-0 space-y-1">
@@ -323,7 +323,7 @@ function IntroView() {
       </div>
 
       {!supported ? (
-        <div className="flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-3 text-[12px] leading-relaxed text-amber-800">
+        <div className="flex items-start gap-2.5 rounded-lg border border-warning-line bg-warning-surface/70 px-3.5 py-3 text-[12px] leading-relaxed text-warning-foreground">
           <AlertTriangle className="mt-px h-4 w-4 shrink-0" />
           <span>
             {t(
@@ -332,7 +332,7 @@ function IntroView() {
           </span>
         </div>
       ) : (
-        <div className="flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3.5 py-3 text-[12px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]">
+        <div className="flex items-start gap-2.5 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3.5 py-3 text-[12px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]">
           <Eye className="mt-px h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
           <span>
             {t(
@@ -394,7 +394,7 @@ function DoneView({
   return (
     <CenteredStatus
       icon={
-        <CheckCircle2 className="h-6 w-6 text-emerald-600" />
+        <CheckCircle2 className="h-6 w-6 text-success" />
       }
       title={t("Imported {{count}} conversations", { count: result.imported })}
       subtitle={
@@ -427,7 +427,7 @@ function ErrorView({ code }: { code: ImportScanErrorCode | "generic" }) {
   return (
     <CenteredStatus
       icon={
-        <AlertTriangle className="h-6 w-6 text-amber-600" />
+        <AlertTriangle className="h-6 w-6 text-warning-foreground" />
       }
       title={t("Couldn't import")}
       subtitle={message}

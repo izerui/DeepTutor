@@ -144,7 +144,7 @@ export default function PartnerSessionHistory({
                 type="button"
                 onClick={() => void openSession(session)}
                 disabled={Boolean(opening)}
-                className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors disabled:opacity-60 ${
+                className={`flex w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors disabled:opacity-60 ${
                   current
                     ? "border-[var(--ring)] bg-[var(--secondary)]"
                     : "border-[var(--border)] hover:bg-[var(--secondary)]"

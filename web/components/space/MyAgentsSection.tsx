@@ -329,14 +329,14 @@ export default function MyAgentsSection() {
           </div>
 
           {note && (
-            <p className="text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="text-[12px] text-[var(--muted-foreground)]">
               {note}
             </p>
           )}
 
           <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
             <div className="border-b border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-4 py-3">
-              <label className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--muted-foreground)] focus-within:border-[var(--ring)]">
+              <label className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--muted-foreground)] focus-within:border-[var(--ring)]">
                 <Search size={14} strokeWidth={1.7} />
                 <input
                   value={query}
@@ -450,7 +450,7 @@ function AgentCard({
           : "border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_50%,transparent)] hover:border-[var(--border)] hover:bg-[var(--card)]"
       }`}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] text-[var(--foreground)]">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] text-[var(--foreground)]">
         <glyph.Icon size={20} strokeWidth={1.6} />
       </span>
       <div className="min-w-0 flex-1">
@@ -465,11 +465,11 @@ function AgentCard({
             {agent.name}
           </div>
         )}
-        <div className="mt-0.5 truncate text-[11.5px] text-[var(--muted-foreground)]">
+        <div className="mt-0.5 truncate text-[12px] text-[var(--muted-foreground)]">
           {SOURCE_LABEL[agent.source]} · {scopeSummary(agent.scope, t)} ·{" "}
           {t("{{count}} conversations", { count })}
         </div>
-        <div className="mt-0.5 truncate text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+        <div className="mt-0.5 truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
           {agent.lastSyncAt
             ? t("Synced {{time}}", {
                 time: formatRelativeTime(agent.lastSyncAt / 1000, lang),
@@ -488,7 +488,7 @@ function AgentCard({
             }}
             disabled={refreshing}
             aria-label={t("Refresh history")}
-            className="rounded-lg border border-[color-mix(in_srgb,var(--border)_50%,transparent)] p-2 text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-50"
+            className="rounded-sm border border-[color-mix(in_srgb,var(--border)_50%,transparent)] p-2 text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-50"
           >
             {refreshing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -508,7 +508,7 @@ function AgentCard({
               aria-label={t("More")}
               aria-haspopup="menu"
               aria-expanded={menuOpen}
-              className="rounded-lg border border-[color-mix(in_srgb,var(--border)_50%,transparent)] p-2 text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)]"
+              className="rounded-sm border border-[color-mix(in_srgb,var(--border)_50%,transparent)] p-2 text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)]"
             >
               <MoreHorizontal className="h-3.5 w-3.5" />
             </button>
@@ -517,7 +517,7 @@ function AgentCard({
             <div
               role="menu"
               onClick={(e) => e.stopPropagation()}
-              className="animate-fade-in absolute right-0 top-full z-20 mt-1.5 w-44 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] p-1 shadow-[0_14px_44px_rgba(0,0,0,0.16)]"
+              className="animate-fade-in absolute right-0 top-full z-20 mt-1.5 w-44 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 shadow-[0_14px_44px_rgba(0,0,0,0.16)]"
             >
               <MenuItem
                 icon={<Pencil size={14} />}
@@ -576,7 +576,7 @@ function RenameInput({
         if (e.key === "Enter") onCommit(draft);
         else if (e.key === "Escape") onCancel();
       }}
-      className="w-full rounded-md border border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[var(--background)] px-1.5 py-0.5 text-[13.5px] font-semibold text-[var(--foreground)] outline-none ring-2 ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+      className="w-full rounded-xs border border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[var(--background)] px-1.5 py-0.5 text-[13.5px] font-semibold text-[var(--foreground)] outline-none ring-2 ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
     />
   );
 }
@@ -597,9 +597,9 @@ function MenuItem({
       type="button"
       role="menuitem"
       onClick={onClick}
-      className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] transition-colors ${
+      className={`flex w-full items-center gap-2.5 rounded-sm px-2.5 py-1.5 text-left text-[12.5px] transition-colors ${
         destructive
-          ? "text-red-600 hover:bg-red-50"
+          ? "text-destructive hover:bg-destructive-soft"
           : "text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
       }`}
     >
@@ -641,14 +641,14 @@ function UngroupedCard({
           : "border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] hover:bg-[var(--card)]"
       }`}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] text-[var(--muted-foreground)]">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] text-[var(--muted-foreground)]">
         <glyph.Icon size={20} strokeWidth={1.6} />
       </span>
       <div className="min-w-0 flex-1">
         <div className="truncate text-[13.5px] font-semibold tracking-tight text-[var(--foreground)]">
           {SOURCE_LABEL[source]}
         </div>
-        <div className="mt-0.5 truncate text-[11.5px] text-[var(--muted-foreground)]">
+        <div className="mt-0.5 truncate text-[12px] text-[var(--muted-foreground)]">
           {t("Ungrouped")} · {t("{{count}} conversations", { count })}
         </div>
       </div>
@@ -658,7 +658,7 @@ function UngroupedCard({
           event.stopPropagation();
           onReadd();
         }}
-        className="shrink-0 rounded-lg border border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)]"
+        className="shrink-0 rounded-sm border border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)]"
       >
         {t("Import conversations")}
       </button>
@@ -686,7 +686,7 @@ function EmptyState({ onAdd }: { onAdd: () => void }) {
       <button
         type="button"
         onClick={onAdd}
-        className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--foreground)] px-4 py-2 text-[12.5px] font-medium text-[var(--background)] shadow-sm transition-opacity hover:opacity-90"
+        className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--foreground)] px-4 py-2 text-[12.5px] font-medium text-[var(--background)] shadow-sm transition-opacity hover:opacity-90"
       >
         <Plus className="h-3.5 w-3.5" />
         {t("Import conversations")}

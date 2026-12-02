@@ -341,7 +341,7 @@ export default function ChatHistorySection({
         title={headerTitle}
         description={headerDescription}
         meta={
-          <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+          <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
             {sessions.length} {t("conversations")}
           </span>
         }
@@ -350,7 +350,7 @@ export default function ChatHistorySection({
             type="button"
             onClick={() => void reload(true)}
             disabled={loading || searchLoading}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-40"
           >
             {loading || searchLoading ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -477,7 +477,7 @@ export default function ChatHistorySection({
               {[0, 1, 2, 3].map((item) => (
                 <div
                   key={item}
-                  className="h-8 animate-pulse rounded bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
+                  className="h-8 animate-pulse rounded-xs bg-[color-mix(in_srgb,var(--muted)_45%,transparent)]"
                 />
               ))}
             </div>
@@ -487,7 +487,7 @@ export default function ChatHistorySection({
               <button
                 type="button"
                 onClick={() => setSearchVersion((version) => version + 1)}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
               >
                 <RefreshCw size={13} strokeWidth={1.8} />
                 {t("Retry")}

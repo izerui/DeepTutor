@@ -92,7 +92,7 @@ export default function GroupSessionPicker({
       <button
         type="button"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex h-8 max-w-[190px] items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 text-[11px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+        className="inline-flex h-8 max-w-[190px] items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
       >
         <MessagesSquare size={12} className="shrink-0" />
         <span className="hidden truncate sm:inline">{label}</span>
@@ -100,7 +100,7 @@ export default function GroupSessionPicker({
       </button>
 
       {open ? (
-        <div className="absolute right-0 z-40 mt-1.5 w-[290px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] py-1 shadow-xl">
+        <div className="absolute right-0 z-40 mt-1.5 w-[290px] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] py-1 shadow-xl">
           <button
             type="button"
             onClick={() => {
@@ -133,7 +133,7 @@ export default function GroupSessionPicker({
                           onSelect(item.session_key);
                           setOpen(false);
                         }}
-                        className="flex min-w-0 flex-1 items-center gap-2 rounded-lg px-2 py-2 text-left transition-colors hover:bg-[var(--muted)]"
+                        className="flex min-w-0 flex-1 items-center gap-2 rounded-sm px-2 py-2 text-left transition-colors hover:bg-[var(--muted)]"
                       >
                         <span className="w-3 shrink-0">
                           {active ? (
@@ -147,7 +147,7 @@ export default function GroupSessionPicker({
                           <span className="block truncate text-[12px] text-[var(--foreground)]">
                             {item.title || t("New discussion")}
                           </span>
-                          <span className="block text-[10px] text-[var(--muted-foreground)]">
+                          <span className="block text-[12px] text-[var(--muted-foreground)]">
                             {t("{{count}} messages", {
                               count: item.message_count,
                             })}
@@ -160,7 +160,7 @@ export default function GroupSessionPicker({
                           onClick={() => remove(item.session_key)}
                           disabled={busy === item.session_key}
                           aria-label={`${t("Delete")}: ${item.title || t("New discussion")}`}
-                          className="shrink-0 rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:text-red-500 disabled:opacity-40"
+                          className="shrink-0 rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:text-destructive disabled:opacity-40"
                         >
                           <Trash2 size={12} />
                         </button>

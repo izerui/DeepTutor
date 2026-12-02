@@ -268,7 +268,7 @@ export function SourceNavigator({
                 {bookmarks.map((row) => (
                   <div
                     key={row.bookmark_id}
-                    className={`group flex items-center gap-1 rounded-lg transition ${
+                    className={`group flex items-center gap-1 rounded-sm transition ${
                       activeLocator === row.locator
                         ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
                         : "text-[var(--foreground)] hover:bg-[var(--muted)]"
@@ -297,7 +297,7 @@ export function SourceNavigator({
                       type="button"
                       onClick={() => onRemoveBookmark(row.bookmark_id)}
                       aria-label={t("Remove this bookmark")}
-                      className="mr-1 shrink-0 rounded-md p-1 text-[var(--muted-foreground)] opacity-0 transition hover:bg-[var(--accent)] hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover:opacity-100"
+                      className="mr-1 shrink-0 rounded-xs p-1 text-[var(--muted-foreground)] opacity-0 transition hover:bg-[var(--accent)] hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover:opacity-100"
                     >
                       <Trash2 size={11} />
                     </button>
@@ -342,7 +342,7 @@ export function SourceNavigator({
                   return (
                     <li key={candidate.material_id} className="mb-1">
                       <div
-                        className={`flex items-center gap-1 rounded-xl border transition ${
+                        className={`flex items-center gap-1 rounded-lg border transition ${
                           active
                             ? "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
                             : "border-transparent text-[var(--foreground)] hover:bg-[var(--muted)]"
@@ -375,7 +375,7 @@ export function SourceNavigator({
                                 return next;
                               })
                             }
-                            className="mr-1 shrink-0 rounded-md p-1 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+                            className="mr-1 shrink-0 rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
                             aria-expanded={expanded}
                             aria-label={
                               expanded
@@ -394,7 +394,7 @@ export function SourceNavigator({
                           <button
                             type="button"
                             onClick={() => onRemoveMaterial(candidate)}
-                            className="mr-1 shrink-0 rounded-md p-1 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
+                            className="mr-1 shrink-0 rounded-xs p-1 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--destructive)]"
                             aria-label={t("Remove from collection")}
                           >
                             <X size={10} />
@@ -417,7 +417,7 @@ export function SourceNavigator({
                                       : undefined,
                                   )
                                 }
-                                className={`mb-0.5 flex w-full gap-2 rounded-lg px-2 py-2 text-left transition ${
+                                className={`mb-0.5 flex w-full gap-2 rounded-sm px-2 py-2 text-left transition ${
                                   activeLocator === row.locator
                                     ? "bg-[var(--accent)] text-[var(--foreground)]"
                                     : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
@@ -464,7 +464,7 @@ export function SourceNavigator({
                                         10 + (Math.min(heading.level, 4) - 1) * 10
                                       }px`,
                                     }}
-                                    className={`mb-0.5 block w-full truncate rounded-lg py-1.5 pr-2 text-left text-[13px] leading-[1.4] transition ${
+                                    className={`mb-0.5 block w-full truncate rounded-sm py-1.5 pr-2 text-left text-[13px] leading-[1.4] transition ${
                                       activeHeadingId === heading.id
                                         ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
                                         : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
@@ -599,7 +599,7 @@ export function WorkspaceOutlineBranch({
         return (
           <li key={key} className="mb-0.5 min-w-0">
             <div
-              className={`group flex items-center gap-1 rounded-lg transition ${
+              className={`group flex items-center gap-1 rounded-sm transition ${
                 active
                   ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
                   : "text-[var(--foreground)] hover:bg-[var(--muted)]"
@@ -622,7 +622,7 @@ export function WorkspaceOutlineBranch({
                   aria-label={
                     collapsed ? t("Expand section") : t("Collapse section")
                   }
-                  className="mr-1 shrink-0 rounded-md p-1 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+                  className="mr-1 shrink-0 rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
                 >
                   {collapsed ? <ChevronRight size={11} /> : <ChevronDown size={11} />}
                 </button>

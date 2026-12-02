@@ -42,13 +42,13 @@ const STATUS_STYLES: Record<BookStatus, { label: string; className: string; dot:
   },
   spine_ready: {
     label: 'Outline',
-    className: 'bg-[var(--info-surface)] text-[var(--info-foreground)]',
-    dot: 'bg-[var(--info)]',
+    className: 'bg-[var(--inset)] text-[var(--ink-tag)]',
+    dot: 'bg-[var(--muted-foreground)]',
   },
   compiling: {
     label: 'Compiling',
-    className: 'bg-[var(--info-surface)] text-[var(--info-foreground)]',
-    dot: 'bg-[var(--info)] animate-pulse',
+    className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]',
+    dot: 'bg-[var(--warning)] animate-pulse',
   },
   paused: {
     label: 'Paused',
@@ -68,7 +68,7 @@ const STATUS_STYLES: Record<BookStatus, { label: string; className: string; dot:
   archived: {
     label: 'Archived',
     className: 'bg-[var(--muted)] text-[var(--muted-foreground)]',
-    dot: 'bg-zinc-400',
+    dot: 'bg-[var(--muted-foreground)]',
   },
 }
 
@@ -167,7 +167,7 @@ export default function BookLibrary({
             value={query}
             onChange={event => setQuery(event.target.value)}
             placeholder={t('Search books')}
-            className="h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+            className="h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
           />
         </div>
       </div>
@@ -185,7 +185,7 @@ export default function BookLibrary({
             icon={<Loader2 size={14} />}
             label={t('In progress')}
             value={stats.inProgress}
-            accent="text-[var(--info)]"
+            accent="text-[var(--warning)]"
           />
           <StatCard icon={<Layers size={14} />} label={t('Chapters')} value={stats.chapters} />
         </div>
@@ -214,7 +214,7 @@ export default function BookLibrary({
             <EmptyState onNewBook={canCreate ? onNewBook : undefined} />
           )
         ) : filtered.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_30%,transparent)] px-6 py-12 text-center text-sm text-[var(--muted-foreground)]">
+          <div className="rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_30%,transparent)] px-6 py-12 text-center text-sm text-[var(--muted-foreground)]">
             {t('No books match “{{query}}”.', { query })}
           </div>
         ) : (
@@ -239,7 +239,7 @@ export default function BookLibrary({
                       onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')
                     }
                   }}
-                  className="group relative flex cursor-pointer flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] transition-all hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-md"
+                  className="group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] transition-all hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-md"
                 >
                   {/* No cover art.
                       A 112px band of gradient, radial glow, fake book-spine
@@ -258,7 +258,7 @@ export default function BookLibrary({
                       down in the facts row. */}
                   {(book.reading?.percent ?? 0) > 0 && (
                     <div
-                      className="h-[3px] w-full overflow-hidden rounded-t-xl bg-[var(--muted)]"
+                      className="h-[3px] w-full overflow-hidden rounded-t-lg bg-[var(--muted)]"
                       aria-hidden
                     >
                       <div
@@ -286,7 +286,7 @@ export default function BookLibrary({
                           // Permanently visible on touch, where there is no hover
                           // to reveal it — a control that only appears on hover
                           // does not exist on a phone.
-                          className={`rounded-md p-1.5 transition-colors ${
+                          className={`rounded-xs p-1.5 transition-colors ${
                             isPendingDelete
                               ? 'bg-[color-mix(in_srgb,var(--destructive)_12%,transparent)] text-[var(--destructive)]'
                               : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
@@ -416,7 +416,7 @@ function StatCard({
   accent?: string
 }) {
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)] px-4 py-3">
+    <div className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)] px-4 py-3">
       <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
         <span className={accent || 'text-[var(--muted-foreground)]'}>{icon}</span>
         {label}
@@ -442,7 +442,7 @@ function EmptyState({ onNewBook }: { onNewBook?: () => void }) {
           <button
             type="button"
             onClick={onNewBook}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 text-sm text-[var(--primary-foreground)]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 text-sm text-[var(--primary-foreground)]"
           >
             <Plus size={14} />
             {t('New book')}

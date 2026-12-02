@@ -76,7 +76,7 @@ export function ManagePathDialog({
         aria-labelledby="manage-path-title"
         aria-busy={busy}
         tabIndex={-1}
-        className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:max-h-[85vh]"
+        className="flex max-h-[90vh] w-full max-w-lg flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:max-h-[85vh]"
       >
         <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] p-4 sm:p-5">
           <div className="min-w-0">
@@ -94,7 +94,7 @@ export function ManagePathDialog({
             onClick={onClose}
             disabled={busy}
             aria-label={t("Close")}
-            className="rounded-lg p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"
+            className="rounded-sm p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"
           >
             <X aria-hidden className="h-4 w-4" />
           </button>
@@ -109,7 +109,7 @@ export function ManagePathDialog({
               {!isAdmin && (
               <Link
                 href={`/reports?kind=mastery_path&id=${encodeURIComponent(templateId)}`}
-                className="inline-flex h-8 items-center rounded-lg border border-[var(--border)] px-3 text-xs font-medium hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                className="inline-flex h-8 items-center rounded-sm border border-[var(--border)] px-3 text-xs font-medium hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
               >
                 {t("Learning report")}
               </Link>
@@ -125,7 +125,7 @@ export function ManagePathDialog({
           )}
 
           {error && (
-            <p role="alert" className="text-xs text-red-600">
+            <p role="alert" className="text-xs text-destructive">
               {t(error.key, error.values)}
             </p>
           )}
@@ -140,7 +140,7 @@ export function ManagePathDialog({
                 confirmTriggerRef.current = event.currentTarget;
                 setConfirming("delete");
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm text-red-600 hover:bg-red-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-sm px-3 text-sm text-destructive hover:bg-destructive-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
             >
               <Trash2 aria-hidden className="h-4 w-4" />
               {t("Delete published path")}
@@ -153,7 +153,7 @@ export function ManagePathDialog({
                 confirmTriggerRef.current = event.currentTarget;
                 setConfirming("archive");
               }}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm text-red-600 hover:bg-red-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
+              className="inline-flex h-9 items-center gap-1.5 rounded-sm px-3 text-sm text-destructive hover:bg-destructive-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
             >
               <Archive aria-hidden className="h-4 w-4" />
               {t("Archive")}
@@ -165,7 +165,7 @@ export function ManagePathDialog({
             type="button"
             onClick={onClose}
             disabled={busy}
-            className="h-9 rounded-lg px-3 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
+            className="h-9 rounded-sm px-3 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
           >
             {t("Close")}
           </button>

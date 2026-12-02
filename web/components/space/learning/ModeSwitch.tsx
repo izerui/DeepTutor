@@ -46,7 +46,7 @@ export function ModeSwitch({
     <div
       role="group"
       aria-label={t("Conversation mode")}
-      className={`flex items-center gap-0.5 rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] p-0.5 ${className}`}
+      className={`flex items-center gap-0.5 rounded-sm bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] p-0.5 ${className}`}
     >
       {modes.map((candidate) => {
         const active = candidate === mode;
@@ -64,7 +64,7 @@ export function ModeSwitch({
               onClick={() => !active && onSelect(candidate)}
               disabled={disabled || active}
               aria-pressed={active}
-              className={`flex h-7 items-center gap-1.5 rounded-md px-2 text-[12px] font-medium transition ${
+              className={`flex h-7 items-center gap-1.5 rounded-xs px-2 text-[12px] font-medium transition ${
                 active
                   ? "bg-[var(--background)] text-[var(--foreground)] shadow-sm"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:hover:text-[var(--muted-foreground)]"

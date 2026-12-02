@@ -41,7 +41,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
       <div className="space-y-1">
         <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
           {kindLabel(group.kind, t)}
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${STATUS_TONE[group.status] ?? ""}`}>{statusLabel(group.status, t)}</span>
+          <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[group.status] ?? ""}`}>{statusLabel(group.status, t)}</span>
           {(group.status === "listed" || group.status === "unlisted") && (
             <Link href={itemHref(group.kind, group.id)} className="text-[var(--primary)] hover:underline">{t("Open in the market")}</Link>
           )}
@@ -56,7 +56,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
       </div>
 
       {group.review && (
-        <blockquote className="rounded-lg border border-[var(--border)] p-3 text-[13px]" data-testid="flag-review">
+        <blockquote className="rounded-sm border border-[var(--border)] p-3 text-[13px]" data-testid="flag-review">
           <p className="text-[12px] text-[var(--muted-foreground)]">
             {group.review.author || t("Learner")}
             {group.review.stars ? ` · ${t("{{count}} of 5 stars", { count: group.review.stars })}` : ""}
@@ -80,8 +80,8 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
 
       <ul className="space-y-1.5 text-[12.5px]" aria-label={t("Reported content")}>
         {group.reports.map((report, index) => (
-          <li key={index} className="rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2">
-            <p className="text-[11.5px] text-[var(--muted-foreground)]">
+          <li key={index} className="rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2">
+            <p className="text-[12px] text-[var(--muted-foreground)]">
               {report.reporter || t("Learner")} · {flagReasonLabel(report.reason, t)} · {formatDay(report.created_at)}
             </p>
             {report.note && <p className="whitespace-pre-line">{report.note}</p>}
@@ -97,7 +97,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
               <textarea className={`${inputClass} h-20 py-2`} value={reason} maxLength={REASON_MAX}
                 onChange={(e) => setReason(e.target.value)} />
             </label>
-            {!trimmed && <p className="text-[11.5px] text-[var(--muted-foreground)]">{t("A reason is required; the author sees it.")}</p>}
+            {!trimmed && <p className="text-[12px] text-[var(--muted-foreground)]">{t("A reason is required; the author sees it.")}</p>}
             <div className="flex flex-wrap gap-2">
               <button type="button" className={primaryClass} disabled={!trimmed} onClick={() => void run("take_down", trimmed)}>
                 {t("Take down")}
@@ -119,9 +119,9 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
             <button type="button" className={actionClass} onClick={() => void run("dismiss")}>{t("Dismiss the reports")}</button>
           </div>
         )}
-        <p className="text-[11.5px] text-[var(--muted-foreground)]">{t("Whoever reported it is told what you decided.")}</p>
+        <p className="text-[12px] text-[var(--muted-foreground)]">{t("Whoever reported it is told what you decided.")}</p>
       </fieldset>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </div>
   );
 }
@@ -148,13 +148,13 @@ export function FlagQueue({ onChanged }: { onChanged?: () => void }) {
   return (
     <div className="flex flex-col gap-6 md:flex-row" data-testid="flag-queue">
       <div className="space-y-2 md:w-80 md:shrink-0">
-        {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+        {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
         {groups === null ? (
-          !error && <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />
+          !error && <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
         ) : groups.length === 0 ? (
           <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No open reports.")}</p>
         ) : (
-          <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]" aria-label={t("Reported content")}>
+          <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]" aria-label={t("Reported content")}>
             {groups.map((group) => {
               const key = keyOf(group);
               const on = key === selected;
@@ -165,11 +165,11 @@ export function FlagQueue({ onChanged }: { onChanged?: () => void }) {
                     onClick={() => setSelected(key)}>
                     <span className="flex items-center gap-1.5">
                       <span className="min-w-0 flex-1 truncate font-medium">{group.title}</span>
-                      <span className="shrink-0 rounded-full bg-red-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-red-700">
+                      <span className="shrink-0 rounded-full bg-destructive-soft px-1.5 py-0.5 text-[12px] font-medium text-destructive-text">
                         {group.count}
                       </span>
                     </span>
-                    <span className="block text-[11px] text-[var(--muted-foreground)]">
+                    <span className="block text-[12px] text-[var(--muted-foreground)]">
                       {kindLabel(group.kind, t)} · {group.target === "review" ? t("A review") : t("Content")}
                     </span>
                   </button>

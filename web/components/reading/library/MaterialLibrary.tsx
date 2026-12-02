@@ -144,7 +144,7 @@ export function MaterialLibraryPage() {
     >
       {creation.dialog}
       <div className="mt-5 flex flex-col gap-3 border-b border-[var(--border)] pb-3 sm:flex-row sm:items-center">
-        <label className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg border border-[var(--border)] px-2.5 sm:max-w-[330px]">
+        <label className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-sm border border-[var(--border)] px-2.5 sm:max-w-[330px]">
           <Search
             size={13}
             className="shrink-0 text-[var(--muted-foreground)]"
@@ -167,7 +167,7 @@ export function MaterialLibraryPage() {
         </label>
         <div className="flex items-center gap-2 sm:ml-auto">
           {picker}
-          <span className="text-[11px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("{{count}} materials", { count: tally.all })}
           </span>
         </div>
@@ -204,7 +204,7 @@ export function MaterialLibraryPage() {
       )}
 
       <div
-        className={`${GRID} mt-5 border-b border-[var(--border)] pb-2 text-[10.5px] text-[var(--muted-foreground)]`}
+        className={`${GRID} mt-5 border-b border-[var(--border)] pb-2 text-[12px] text-[var(--muted-foreground)]`}
       >
         <span />
         <span className="min-w-0">{t("reading.column.material")}</span>
@@ -311,7 +311,7 @@ function FilterChip({
     <button
       type="button"
       onClick={onClick}
-      className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] transition ${
+      className={`flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] transition ${
         active
           ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
           : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -385,7 +385,7 @@ function MaterialRow({
           type="button"
           onClick={open}
           aria-label={material.title}
-          className="flex size-8 items-center justify-center rounded-lg bg-[var(--muted)] text-[var(--muted-foreground)]"
+          className="flex size-8 items-center justify-center rounded-sm bg-[var(--muted)] text-[var(--muted-foreground)]"
         >
           {preparing ? (
             <Loader2 size={14} className="animate-spin" />
@@ -400,19 +400,19 @@ function MaterialRow({
               {material.title}
             </span>
             {preparing && (
-              <span className="shrink-0 rounded px-1.5 py-px text-[10px] text-[var(--primary)]">
+              <span className="shrink-0 rounded-xs px-1.5 py-px text-[12px] text-[var(--primary)]">
                 {material.progress}%
               </span>
             )}
             {failed && (
-              <span className="shrink-0 rounded px-1.5 py-px text-[10px] text-[var(--destructive)]">
+              <span className="shrink-0 rounded-xs px-1.5 py-px text-[12px] text-[var(--destructive)]">
                 {t("Failed")}
               </span>
             )}
             {quizStars > 0 && (
               <span
                 aria-label={t("Quiz stars: {{count}}", { count: quizStars })}
-                className="inline-flex shrink-0 items-center gap-0.5 text-[10px] font-semibold text-amber-600"
+                className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-semibold text-warning-foreground"
               >
                 <Star size={11} fill="currentColor" aria-hidden="true" />
                 <span aria-hidden="true" className="tabular-nums">
@@ -424,7 +424,7 @@ function MaterialRow({
           {/* Narrow screens lose the type and collection columns, so those
               facts lead the second line: they are short and certain, while the
               file name is the part that can afford to be cut. */}
-          <span className="mt-0.5 flex min-w-0 items-baseline gap-1 text-[10.5px] text-[var(--muted-foreground)]">
+          <span className="mt-0.5 flex min-w-0 items-baseline gap-1 text-[12px] text-[var(--muted-foreground)]">
             {!!typeTail && !failed && (
               <span className="shrink-0 lg:hidden">{typeTail} ·</span>
             )}
@@ -444,7 +444,7 @@ function MaterialRow({
           </span>
         </button>
 
-        <span className="hidden min-w-0 truncate text-[11px] text-[var(--muted-foreground)] lg:block">
+        <span className="hidden min-w-0 truncate text-[12px] text-[var(--muted-foreground)] lg:block">
           {[tag || t(sourceKindKey[material.source_kind]), duration || extent]
             .filter(Boolean)
             .join(" · ")}
@@ -460,7 +460,7 @@ function MaterialRow({
                 <Link
                   key={row.workspace_id}
                   href={readingFolderRoute(row.workspace_id, material.content_workspace_id ?? "")}
-                  className={`min-w-0 truncate rounded-full border border-[var(--border)] px-2 py-0.5 text-[10.5px] hover:border-[var(--primary)] hover:text-[var(--primary)] ${
+                  className={`min-w-0 truncate rounded-full border border-[var(--border)] px-2 py-0.5 text-[12px] hover:border-[var(--primary)] hover:text-[var(--primary)] ${
                     index === 0 ? "shrink" : "max-w-[96px] shrink-0"
                   }`}
                 >
@@ -468,7 +468,7 @@ function MaterialRow({
                 </Link>
               ))}
               {collections.length > 2 && (
-                <span className="shrink-0 text-[10.5px] text-[var(--muted-foreground)]">
+                <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                   +{collections.length - 2}
                 </span>
               )}
@@ -477,7 +477,7 @@ function MaterialRow({
             <button
               type="button"
               onClick={onAssign}
-              className="flex items-center gap-1 rounded-full border border-dashed border-[var(--border)] px-2 py-0.5 text-[10.5px] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
+              className="flex items-center gap-1 rounded-full border border-dashed border-[var(--border)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
             >
               <FolderPlus size={10} />
               {t("Add to a collection")}
@@ -485,7 +485,7 @@ function MaterialRow({
           )}
         </span>
 
-        <span className="text-right text-[10.5px] text-[var(--muted-foreground)]">
+        <span className="text-right text-[12px] text-[var(--muted-foreground)]">
           {failed ? (
             <button
               type="button"
@@ -507,18 +507,18 @@ function MaterialRow({
           type="button"
           onClick={onToggleMenu}
           aria-label={t("Material menu")}
-          className="flex size-7 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-100 transition hover:bg-[var(--muted)] sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
+          className="flex size-7 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-100 transition hover:bg-[var(--muted)] sm:opacity-0 sm:group-hover:opacity-100 sm:focus:opacity-100"
         >
           <MoreHorizontal size={14} />
         </button>
       </div>
 
       {menuOpen && (
-        <div className="absolute right-1 top-[calc(100%-8px)] z-10 w-44 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 text-[11.5px] shadow-md">
+        <div className="absolute right-1 top-[calc(100%-8px)] z-10 w-44 rounded-sm border border-[var(--border)] bg-[var(--card)] p-1 text-[12px] shadow-md">
           <button
             type="button"
             onClick={onAssign}
-            className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left hover:bg-[var(--muted)]"
+            className="flex w-full items-center gap-2 rounded-xs px-2.5 py-2 text-left hover:bg-[var(--muted)]"
           >
             <FolderPlus size={12} />
             {t("Add to a collection")}
@@ -526,7 +526,7 @@ function MaterialRow({
           <button
             type="button"
             onClick={onDelete}
-            className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[var(--destructive)] hover:bg-[var(--muted)]"
+            className="flex w-full items-center gap-2 rounded-xs px-2.5 py-2 text-left text-[var(--destructive)] hover:bg-[var(--muted)]"
           >
             <Trash2 size={12} />
             {t("Delete material")}
@@ -586,12 +586,12 @@ function AssignDialog({
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
-      <div className="flex max-h-[80vh] w-full max-w-md flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg">
+      <div className="flex max-h-[80vh] w-full max-w-md flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg">
         <div className="border-b border-[var(--border)] px-5 py-4">
           <h2 className="font-serif text-[17px] font-semibold">
             {t("Add to a collection")}
           </h2>
-          <p className="mt-1 truncate text-[11px] text-[var(--muted-foreground)]">
+          <p className="mt-1 truncate text-[12px] text-[var(--muted-foreground)]">
             {material.title}
           </p>
         </div>
@@ -620,13 +620,13 @@ function AssignDialog({
                     )
                     .finally(() => setWorking(""));
                 }}
-                className="flex w-full items-center gap-2.5 rounded-lg px-3 py-2.5 text-left hover:bg-[var(--muted)] disabled:opacity-60"
+                className="flex w-full items-center gap-2.5 rounded-sm px-3 py-2.5 text-left hover:bg-[var(--muted)] disabled:opacity-60"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block truncate font-serif text-[13px] font-semibold">
                     {collection.title}
                   </span>
-                  <span className="block truncate text-[10.5px] text-[var(--muted-foreground)]">
+                  <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
                     {t("{{count}} materials", {
                       count: collection.tabs.length,
                     })}
@@ -638,7 +638,7 @@ function AssignDialog({
               </button>
             ))
           ) : (
-            <p className="px-3 py-6 text-center text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="px-3 py-6 text-center text-[12px] text-[var(--muted-foreground)]">
               {collections.length
                 ? t("It is already in every collection you have.")
                 : t("You have no collections yet.")}
@@ -646,7 +646,7 @@ function AssignDialog({
           )}
         </div>
         {error && (
-          <p className="px-5 pb-1 text-[11px] text-[var(--destructive)]">
+          <p className="px-5 pb-1 text-[12px] text-[var(--destructive)]">
             {error}
           </p>
         )}
@@ -654,14 +654,14 @@ function AssignDialog({
           <button
             type="button"
             onClick={() => setCreating(true)}
-            className="text-[11.5px] font-semibold text-[var(--primary)]"
+            className="text-[12px] font-semibold text-[var(--primary)]"
           >
             {t("New collection…")}
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="h-8 rounded-lg px-3 text-[11.5px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+            className="h-8 rounded-sm px-3 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
           >
             {t("Cancel")}
           </button>
@@ -687,7 +687,7 @@ function DeleteMaterialDialog({
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
-      <div className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg">
+      <div className="w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg">
         <h2 className="font-serif text-[17px] font-semibold">
           {t("Delete material")}
         </h2>
@@ -705,13 +705,13 @@ function DeleteMaterialDialog({
               })}
         </p>
         {error && (
-          <p className="mt-3 text-[11px] text-[var(--destructive)]">{error}</p>
+          <p className="mt-3 text-[12px] text-[var(--destructive)]">{error}</p>
         )}
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="h-8 rounded-lg px-3 text-[11.5px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+            className="h-8 rounded-sm px-3 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
           >
             {t("Cancel")}
           </button>
@@ -732,7 +732,7 @@ function DeleteMaterialDialog({
                 )
                 .finally(() => setWorking(false));
             }}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--destructive)] px-3.5 text-[11.5px] font-semibold text-[var(--destructive-foreground)] disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--destructive)] px-3.5 text-[12px] font-semibold text-[var(--destructive-foreground)] disabled:opacity-50"
           >
             {working && <Loader2 size={12} className="animate-spin" />}
             {t("Delete")}

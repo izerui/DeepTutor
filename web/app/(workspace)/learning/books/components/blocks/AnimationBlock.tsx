@@ -62,7 +62,7 @@ export default function AnimationBlock({ block, bookId, pageId }: AnimationBlock
 
   return (
     <figure className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm">
-      <div className="relative overflow-hidden rounded-xl bg-black">
+      <div className="relative overflow-hidden rounded-lg bg-black">
         {isVideo ? (
           <video
             src={primary}
@@ -86,7 +86,7 @@ export default function AnimationBlock({ block, bookId, pageId }: AnimationBlock
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={t("Open in new tab")}
-                className="inline-flex items-center gap-1 rounded-md bg-black/40 px-2 py-1 text-[10px] font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/60 hover:text-white"
+                className="inline-flex items-center gap-1 rounded-xs bg-black/40 px-2 py-1 text-[12px] font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/60 hover:text-white"
               >
                 <ExternalLink size={11} strokeWidth={1.8} />
                 {t("Open")}
@@ -98,7 +98,7 @@ export default function AnimationBlock({ block, bookId, pageId }: AnimationBlock
                   href={primary}
                   download={filename || true}
                   aria-label={t("Download video")}
-                  className="inline-flex items-center gap-1 rounded-md bg-black/40 px-2 py-1 text-[10px] font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/60 hover:text-white"
+                  className="inline-flex items-center gap-1 rounded-xs bg-black/40 px-2 py-1 text-[12px] font-medium text-white/90 backdrop-blur-sm transition-colors hover:bg-black/60 hover:text-white"
                 >
                   <Download size={11} strokeWidth={1.8} />
                 </a>

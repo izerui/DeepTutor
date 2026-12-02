@@ -85,7 +85,7 @@ coStyle.textContent = `
 .co-scroll{flex:1;overflow:auto}
 .co-ls{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line2);width:100%;text-align:left}
 .co-ls:hover{background:var(--inset)}
-.co-ls.on{background:#F4F2EC;box-shadow:inset 3px 0 0 var(--ink)}
+.co-ls.on{background:#F3F1EB;box-shadow:inset 3px 0 0 var(--ink)}
 .co-ls .t{font-weight:500;line-height:1.35}
 .co-ls .s{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:5px;margin-top:2px}
 .co-no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none;border:1.5px solid #C9C4B8;color:#4D4A43}
@@ -100,16 +100,16 @@ coStyle.textContent = `
 .co-dt h2{font-family:var(--serif);font-size:24px;line-height:1.3;margin:10px 0 4px}
 .co-what{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--inset)}
 .co-what .ic{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#4D4A43;flex:none}
-.co-note{border-left:3px solid #E3BE7C;padding:4px 0 4px 14px;line-height:1.75;color:#2E2C28}
+.co-note{border-left:3px solid #E7C78C;padding:4px 0 4px 14px;line-height:1.75;color:#3C3A35}
 .co-h{font-size:13px;color:var(--sub);margin:20px 0 8px;display:flex;align-items:center;gap:8px}
-.co-bar{position:relative;height:10px;background:#ECEAE3;border-radius:5px;margin:28px 0 8px}
+.co-bar{position:relative;height:10px;background:#ECEAE3;border-radius:999px;margin:28px 0 8px}
 .co-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:5px}
 .co-bar b{position:absolute;top:-6px;width:2px;height:22px;background:var(--ink)}
 .co-bar b span{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;font-weight:600}
 .co-acts{display:flex;gap:10px;margin-top:22px;align-items:center}
 .co-banner{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 16px;margin:16px 16px 0;line-height:1.6}
 .co-banner.warn{background:var(--warnbg);color:var(--warnt)}
-.co-banner.info{background:#F2F1EC;color:#3C3A35}
+.co-banner.info{background:#F3F1EB;color:#3C3A35}
 .co-banner svg{margin-top:3px}
 .co-load{flex:1;display:grid;place-items:center;color:var(--sub)}
 .co-load>div{display:flex;align-items:center;gap:10px}
@@ -140,7 +140,7 @@ coStyle.textContent = `
 .co-pick input{accent-color:#1C1C1C;width:16px;height:16px}
 .co-pick.dis{color:var(--sub);cursor:not-allowed}
 .co-kp{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:13.5px;margin-bottom:9px}
-.co-kp .bar{height:10px;background:#ECEAE3;border-radius:5px;overflow:hidden}
+.co-kp .bar{height:10px;background:#ECEAE3;border-radius:999px;overflow:hidden}
 .co-kp .bar i{display:block;height:100%;background:#7FA88D;border-radius:5px}
 .co-chips{display:flex;flex-wrap:wrap;gap:6px}
 .co-mini{display:inline-flex;align-items:center;gap:6px}
@@ -459,7 +459,7 @@ Object.assign(HANDLERS, {
   "co-publish": (b) => {
     const c = coMine();
     if (!c.lessons.length) { toast("至少要有 1 个课时才能发布", false); return; }
-    b.innerHTML = `<span class="spin" style="border-color:#666;border-top-color:#fff"></span>发布中…`;
+    b.innerHTML = `<span class="spin" style="border-color:#6B6860;border-top-color:#fff"></span>发布中…`;
     b.classList.add("dis");
     setTimeout(() => {
       const was = c.status;

@@ -13,9 +13,9 @@ import {
 } from "@/lib/practice-api";
 
 const METRICS: { key: PracticeMetric; label: string; color: string }[] = [
-  { key: "questions", label: "New questions", color: "#4f70d9" },
-  { key: "mistakes", label: "New mistakes", color: "#d08732" },
-  { key: "reviews", label: "Review submissions", color: "#329080" },
+  { key: "questions", label: "New questions", color: "#6B6860" },
+  { key: "mistakes", label: "New mistakes", color: "#C9826F" },
+  { key: "reviews", label: "Review submissions", color: "#7FA88D" },
 ];
 const SOURCES: Record<string, string> = {
   mastery_path: "Mastery Path",
@@ -103,7 +103,7 @@ export function PracticeInsights({ courseId, revision, workspaceId }: { courseId
             aria-label={t("Statistics period")}
             value={days}
             onChange={e => setView("stats_days", e.target.value)}
-            className="h-9 rounded-lg border border-border bg-background px-2 text-xs"
+            className="h-9 rounded-sm border border-border bg-background px-2 text-xs"
           >
             {[7, 30, 90].map(value => (
               <option key={value} value={value}>
@@ -112,7 +112,7 @@ export function PracticeInsights({ courseId, revision, workspaceId }: { courseId
             ))}
           </select>
           <div
-            className="flex rounded-lg border border-border p-0.5"
+            className="flex rounded-sm border border-border p-0.5"
             role="group"
             aria-label={t("Chart style")}
           >
@@ -123,7 +123,7 @@ export function PracticeInsights({ courseId, revision, workspaceId }: { courseId
                   aria-pressed={style === value}
                   aria-label={t(value === "line" ? "Line chart" : "Bar chart")}
                   onClick={() => setView("stats_chart", value)}
-                  className={`rounded-md p-2 ${style === value ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}
+                  className={`rounded-xs p-2 ${style === value ? "bg-muted text-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
                   {value === "line" ? <ChartNoAxesCombined size={15} /> : <BarChart3 size={15} />}
                 </button>
@@ -141,7 +141,7 @@ export function PracticeInsights({ courseId, revision, workspaceId }: { courseId
             onClick={() => setView("stats_metric", item.key)}
             className={`relative min-w-0 px-2 pb-4 pt-2 text-left sm:px-3 ${metric.key === item.key ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
           >
-            <span className="flex items-center gap-1.5 text-[11px] sm:text-xs">
+            <span className="flex items-center gap-1.5 text-[12px] sm:text-xs">
               <span
                 className="h-1.5 w-1.5 shrink-0 rounded-full"
                 style={{ background: item.color }}
@@ -153,7 +153,7 @@ export function PracticeInsights({ courseId, revision, workspaceId }: { courseId
             </span>
             {metric.key === item.key && (
               <span
-                className="absolute inset-x-2 bottom-0 h-0.5 rounded-t"
+                className="absolute inset-x-2 bottom-0 h-0.5 rounded-t-xs"
                 style={{ background: item.color }}
               />
             )}
@@ -238,7 +238,7 @@ export function PracticeInsights({ courseId, revision, workspaceId }: { courseId
           {loading ? t("Loading…") : t("Statistics unavailable")}
         </div>
       )}
-      <div className="border-t border-border px-5 py-3 text-[11px] leading-relaxed text-muted-foreground">
+      <div className="border-t border-border px-5 py-3 text-[12px] leading-relaxed text-muted-foreground">
         {t(
           "New mistakes count each question once, on its first wrong day. Reviews count saved submissions. Deleted questions are excluded."
         )}
@@ -341,7 +341,7 @@ function DailyChart({
         tabIndex={0}
         role="group"
         aria-label={t("Daily chart. Use left and right arrows to inspect dates.")}
-        className="rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+        className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
         onKeyDown={event => {
           if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
             event.preventDefault();

@@ -37,7 +37,7 @@ import PageOutlineNav from "./PageOutlineNav";
  * surface immersive reading puts a document on. 78ch of text plus its margins.
  */
 const PAPER_CLASS =
-  "relative w-full max-w-[calc(78ch+6rem)] rounded-lg border border-[var(--border)] bg-[var(--card)] px-6 py-9 shadow-[0_10px_30px_rgba(60,50,30,0.07)] sm:px-12 sm:py-11";
+  "relative w-full max-w-[calc(78ch+6rem)] rounded-sm border border-[var(--border)] bg-[var(--card)] px-6 py-9 shadow-[0_10px_30px_rgba(60,50,30,0.07)] sm:px-12 sm:py-11";
 
 const INSERTABLE_TYPES: BlockType[] = [
   "text",
@@ -485,7 +485,7 @@ export default function PageReader({
             <h1
               className={[
                 "font-serif font-bold leading-tight tracking-[-0.01em] text-[var(--foreground)] transition-all duration-200",
-                headerCollapsed ? "truncate text-[15px]" : "text-[21px] sm:text-[24px]",
+                headerCollapsed ? "truncate text-[15px]" : "text-[20px] sm:text-[24px]",
               ].join(" ")}
               title={page.title || t("Untitled chapter")}
             >
@@ -645,7 +645,7 @@ export default function PageReader({
                         key={block.id}
                         className="flex flex-wrap items-center gap-2"
                       >
-                        <code className="rounded bg-[var(--card)] px-1.5 py-0.5">
+                        <code className="rounded-xs bg-[var(--card)] px-1.5 py-0.5">
                           {block.type}
                         </code>
                         <span>
@@ -736,7 +736,7 @@ export default function PageReader({
                             setInserting(false);
                           }
                         }}
-                        className="rounded-lg px-2.5 py-1.5 text-left text-[13px] text-[var(--foreground)] hover:bg-[var(--muted)]"
+                        className="rounded-sm px-2.5 py-1.5 text-left text-[13px] text-[var(--foreground)] hover:bg-[var(--muted)]"
                       >
                         {t(blockType)}
                       </button>
@@ -837,7 +837,7 @@ function NavButton({
         <button
           type="button"
           onClick={() => onNavigate(page.id)}
-          className={`group inline-flex w-full min-w-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-[13.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] ${
+          className={`group inline-flex w-full min-w-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] ${
             isNext ? "justify-end text-right" : "justify-start text-left"
           }`}
         >

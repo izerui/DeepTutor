@@ -76,13 +76,13 @@ export function shortLabel(block: Block, fallback: string): string {
 function statusDotClass(status: BlockStatus): string {
   switch (status) {
     case "ready":
-      return "bg-emerald-500";
+      return "bg-success";
     case "generating":
-      return "bg-amber-400 animate-pulse";
+      return "bg-warning animate-pulse";
     case "pending":
       return "bg-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]";
     case "error":
-      return "bg-rose-500";
+      return "bg-destructive";
     case "hidden":
       return "bg-[color-mix(in_srgb,var(--muted-foreground)_20%,transparent)]";
     default:
@@ -186,7 +186,7 @@ export default function PageOutlineNav({
       <div
         className={[
           "pointer-events-auto relative overflow-hidden border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_85%,transparent)] shadow-md backdrop-blur",
-          collapsed ? "w-6 rounded-l-md border-r-0" : "w-56 rounded-xl",
+          collapsed ? "w-6 rounded-l-xs border-r-0" : "w-56 rounded-lg",
         ].join(" ")}
         style={{
           transition: [
@@ -233,7 +233,7 @@ export default function PageOutlineNav({
                 type="button"
                 onClick={() => setOutlineCollapsed(true)}
                 aria-label={collapseTip}
-                className="rounded p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--background)] hover:text-[var(--foreground)]"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
@@ -257,7 +257,7 @@ export default function PageOutlineNav({
                     type="button"
                     onClick={() => handleJump(block.id)}
                     className={[
-                      "group flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left transition-colors duration-150",
+                      "group flex w-full items-center gap-2 rounded-xs px-2 py-1.5 text-left transition-colors duration-150",
                       isActive
                         ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--foreground)]"
                         : "text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]",
@@ -274,7 +274,7 @@ export default function PageOutlineNav({
                       {isLoading ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
                       ) : isError ? (
-                        <AlertCircle className="h-3.5 w-3.5 text-rose-500" />
+                        <AlertCircle className="h-3.5 w-3.5 text-destructive" />
                       ) : (
                         <Icon className="h-3.5 w-3.5" />
                       )}

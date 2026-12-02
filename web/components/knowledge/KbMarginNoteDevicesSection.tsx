@@ -122,14 +122,14 @@ export default function KbMarginNoteDevicesSection({
           <div className="text-[13px] font-medium text-[var(--foreground)]">
             {t("MarginNote 4 devices")}
           </div>
-          <p className="mt-0.5 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Pair a device to get a token, then paste it into the MarginNote 4 add-on. The add-on pushes notes, excerpts, cards and mindmap nodes into this library.",
             )}
           </p>
         </div>
 
-        <dl className="grid gap-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 sm:grid-cols-2">
+        <dl className="grid gap-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3 sm:grid-cols-2">
           <Field label={t("Synced objects")}>
             {status ? status.objects.toLocaleString() : "—"}
           </Field>
@@ -139,12 +139,12 @@ export default function KbMarginNoteDevicesSection({
         </dl>
       </section>
 
-      <section className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+      <section className="space-y-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
         <div>
           <div className="text-[12.5px] font-medium text-[var(--foreground)]">
             {t("Pair a device")}
           </div>
-          <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
             {t("A name only helps you tell your devices apart later.")}
           </p>
         </div>
@@ -154,13 +154,13 @@ export default function KbMarginNoteDevicesSection({
             onChange={(event) => setDeviceName(event.target.value)}
             disabled={pairing}
             placeholder={t("My iPad")}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           <button
             type="button"
             onClick={() => void handlePair()}
             disabled={pairing}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {pairing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -172,19 +172,19 @@ export default function KbMarginNoteDevicesSection({
         </div>
 
         {issued && (
-          <div className="space-y-2 rounded-lg border border-amber-300 bg-amber-50 p-3">
-            <div className="flex items-center gap-1.5 text-[12px] font-medium text-amber-800">
+          <div className="space-y-2 rounded-sm border border-warning-line bg-warning-surface p-3">
+            <div className="flex items-center gap-1.5 text-[12px] font-medium text-warning-foreground">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
               {t("Copy this now — it is not shown again.")}
             </div>
             <div className="flex items-center gap-2">
-              <code className="min-w-0 flex-1 select-all break-all rounded-md bg-[var(--background)] px-2 py-1.5 font-mono text-[11px] text-[var(--foreground)]">
+              <code className="min-w-0 flex-1 select-all break-all rounded-xs bg-[var(--background)] px-2 py-1.5 font-mono text-[12px] text-[var(--foreground)]">
                 {issued.device_id}:{issued.token}
               </code>
               <button
                 type="button"
                 onClick={() => void handleCopy()}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
               >
                 {copied ? (
                   <Check className="h-3 w-3" />
@@ -199,7 +199,7 @@ export default function KbMarginNoteDevicesSection({
       </section>
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+        <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
           {error}
         </div>
       )}
@@ -214,11 +214,11 @@ export default function KbMarginNoteDevicesSection({
             {t("Loading…")}
           </div>
         ) : devices.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[var(--border)] px-3 py-6 text-center text-[12px] text-[var(--muted-foreground)]">
+          <div className="rounded-sm border border-dashed border-[var(--border)] px-3 py-6 text-center text-[12px] text-[var(--muted-foreground)]">
             {t("No devices paired yet.")}
           </div>
         ) : (
-          <ul className="divide-y divide-[var(--border)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <ul className="divide-y divide-[var(--border)] overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--background)]">
             {devices.map((device) => (
               <li
                 key={device.device_id}
@@ -231,12 +231,12 @@ export default function KbMarginNoteDevicesSection({
                       {device.device_name || t("Unnamed device")}
                     </span>
                     {!device.active && (
-                      <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+                      <span className="inline-flex shrink-0 items-center rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                         {t("Revoked")}
                       </span>
                     )}
                   </div>
-                  <div className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+                  <div className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
                     {device.device_kind} · {t("Last seen")}{" "}
                     {formatKnowledgeTimestamp(device.last_seen) || "—"}
                   </div>
@@ -245,7 +245,7 @@ export default function KbMarginNoteDevicesSection({
                   <button
                     type="button"
                     onClick={() => void handleRevoke(device.device_id)}
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-[12px] font-medium text-red-700 transition-colors hover:bg-red-100"
+                    className="inline-flex shrink-0 items-center gap-1.5 rounded-xs border border-destructive-line bg-destructive-soft px-2.5 py-1 text-[12px] font-medium text-destructive-text transition-colors hover:bg-destructive-soft"
                   >
                     <Trash2 className="h-3 w-3" />
                     {t("Revoke")}
@@ -269,7 +269,7 @@ function Field({
 }) {
   return (
     <div>
-      <dt className="text-[10.5px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+      <dt className="text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
         {label}
       </dt>
       <dd className="mt-0.5 text-[12.5px] text-[var(--foreground)]">

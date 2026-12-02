@@ -36,13 +36,13 @@ export function ConfirmDialog({
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-description"
         tabIndex={-1}
-        className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-2xl outline-none"
+        className="w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-2xl outline-none"
       >
         <div className="flex items-start gap-3">
           <span
-            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-sm ${
               destructive
-                ? "bg-red-500/10 text-red-600"
+                ? "bg-destructive-soft text-destructive"
                 : "bg-[color-mix(in_srgb,var(--muted-foreground)_10%,transparent)] text-[var(--muted-foreground)]"
             }`}
           >
@@ -64,7 +64,7 @@ export function ConfirmDialog({
             onClick={onClose}
             disabled={busy}
             aria-label={cancelLabel}
-            className="rounded-lg p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-40"
+            className="rounded-sm p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
@@ -74,7 +74,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onClose}
             disabled={busy}
-            className="h-10 rounded-xl px-4 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-50"
+            className="h-10 rounded-lg px-4 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-50"
           >
             {cancelLabel}
           </button>
@@ -83,9 +83,9 @@ export function ConfirmDialog({
             onClick={onConfirm}
             disabled={busy}
             data-modal-initial-focus
-            className={`inline-flex h-10 items-center gap-2 rounded-xl px-4 text-sm font-medium text-white disabled:opacity-50 ${
+            className={`inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-medium text-white disabled:opacity-50 ${
               destructive
-                ? "bg-red-600 hover:bg-red-700"
+                ? "bg-destructive hover:bg-destructive"
                 : "bg-[var(--primary)]"
             }`}
           >

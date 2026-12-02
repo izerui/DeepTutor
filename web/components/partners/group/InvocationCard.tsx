@@ -31,8 +31,8 @@ export default function InvocationCard({
   const { status } = invocation;
 
   return (
-    <div className="mt-2 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3.5 py-3">
-      <div className="flex items-center gap-1.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+    <div className="mt-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3.5 py-3">
+      <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
         <span>{invocation.requester_partner_name}</span>
         <ArrowRight size={10} className="shrink-0" />
         <span>{invocation.target_partner_name}</span>
@@ -49,7 +49,7 @@ export default function InvocationCard({
             type="button"
             onClick={onApprove}
             disabled={busy}
-            className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-2.5 text-[11px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex h-7 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-2.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {busy ? (
               <Loader2 size={11} className="animate-spin" />
@@ -62,13 +62,13 @@ export default function InvocationCard({
             type="button"
             onClick={onReject}
             disabled={busy}
-            className="inline-flex h-7 items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 text-[11px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
+            className="inline-flex h-7 items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
           >
             {t("Not now")}
           </button>
         </div>
       ) : (
-        <div className="mt-2 inline-flex items-center gap-1.5 text-[10.5px] text-[var(--muted-foreground)]">
+        <div className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
           {status === "approved" ? (
             <>
               <Loader2 size={11} className="animate-spin" />
@@ -82,7 +82,7 @@ export default function InvocationCard({
               {t("Discussed")}
             </>
           ) : status === "failed" ? (
-            <span className="text-red-500">
+            <span className="text-destructive">
               {invocation.error || t("Follow-up failed")}
             </span>
           ) : (

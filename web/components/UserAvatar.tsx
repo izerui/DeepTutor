@@ -69,7 +69,7 @@ export {
   fallbackAvatarFor,
 };
 
-const ADMIN_RING_COLOR = "#e0a83c";
+const ADMIN_RING_COLOR = "#E9B754";
 
 interface UserAvatarProps {
   username: string;
@@ -179,9 +179,9 @@ export function UserAvatar({
             bottom: -size / 14,
             width: Math.round(size * 0.38),
             height: Math.round(size * 0.38),
-            backgroundColor: "#f7ecd4",
+            backgroundColor: "#FBF1DE",
             border: "2px solid var(--background)",
-            color: "#8a5d0b",
+            color: "#85570F",
           }}
           aria-hidden
         >

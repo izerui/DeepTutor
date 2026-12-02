@@ -87,13 +87,13 @@ function UserBookPermissionEditor({ userId }: { userId: string }) {
           type="button"
           onClick={() => void save()}
           disabled={!dirty || saving}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] disabled:opacity-40"
         >
           {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Save className="h-3.5 w-3.5" aria-hidden="true" />}
           {t("Save")}
         </button>
       </div>
-      <label htmlFor={inputId} className="flex items-center gap-2 rounded-lg border border-[var(--border)] p-3 text-xs">
+      <label htmlFor={inputId} className="flex items-center gap-2 rounded-sm border border-[var(--border)] p-3 text-xs">
         <input
           id={inputId}
           type="checkbox"
@@ -107,15 +107,15 @@ function UserBookPermissionEditor({ userId }: { userId: string }) {
         {t("May create personal books")}
       </label>
       {error ? (
-        <p role="alert" className="mt-3 flex items-center gap-1.5 text-xs text-red-600">
+        <p role="alert" className="mt-3 flex items-center gap-1.5 text-xs text-destructive">
           <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" /> {error}
         </p>
       ) : savedNow ? (
-        <p role="status" className="mt-3 flex items-center gap-1.5 text-xs text-emerald-600">
+        <p role="status" className="mt-3 flex items-center gap-1.5 text-xs text-success">
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" /> {t("Saved")}
         </p>
       ) : dirty ? (
-        <p className="mt-3 text-xs text-amber-600">{t("Unsaved book permission changes")}</p>
+        <p className="mt-3 text-xs text-warning-foreground">{t("Unsaved book permission changes")}</p>
       ) : null}
     </section>
   );

@@ -51,7 +51,7 @@ export default function CourseAssistantPanel({
   return (
     <section
       aria-label={t("Course assistant") as string}
-      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--secondary)]"
+      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--secondary)]"
     >
       <header className="flex items-center gap-2.5 border-b border-[var(--border)] px-4 py-3">
         <TutorFace kind="tutor" size={30} />

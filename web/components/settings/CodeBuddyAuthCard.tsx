@@ -105,13 +105,13 @@ export function CodeBuddyAuthCard() {
             : "codebuddy.auth.failed";
 
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_20%,transparent)] p-4">
+    <div className="rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_20%,transparent)] p-4">
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[13px] font-medium text-[var(--foreground)]">
             {t("codebuddy.auth.title")}
           </p>
-          <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+          <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
             {t("codebuddy.auth.description")}
           </p>
         </div>
@@ -120,7 +120,7 @@ export function CodeBuddyAuthCard() {
             type="button"
             onClick={() => void refresh()}
             disabled={loading || working}
-            className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+            className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
             aria-label={t("codebuddy.auth.checkAgain")}
           >
             <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
@@ -136,7 +136,7 @@ export function CodeBuddyAuthCard() {
           </span>
         ) : status?.connection === "connected" ? (
           <>
-            <span className="inline-flex items-center gap-1.5 text-[12px] text-emerald-600">
+            <span className="inline-flex items-center gap-1.5 text-[12px] text-success">
               <CheckCircle2 className="h-3.5 w-3.5" />
               {status.user_label
                 ? t("codebuddy.auth.loggedInAs", { user: status.user_label })
@@ -146,7 +146,7 @@ export function CodeBuddyAuthCard() {
               type="button"
               onClick={() => void logout()}
               disabled={working}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[12px] hover:bg-[var(--muted)] disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-xs border border-[var(--border)] px-2.5 py-1.5 text-[12px] hover:bg-[var(--muted)] disabled:opacity-50"
             >
               {working ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -167,7 +167,7 @@ export function CodeBuddyAuthCard() {
                 href={status.authorize_url}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2.5 py-1.5 text-[12px] hover:bg-[var(--muted)]"
+                className="inline-flex items-center gap-1 rounded-xs border border-[var(--border)] px-2.5 py-1.5 text-[12px] hover:bg-[var(--muted)]"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 {t("codebuddy.auth.openAuthorization")}
@@ -177,7 +177,7 @@ export function CodeBuddyAuthCard() {
               type="button"
               onClick={() => void cancelLogin()}
               disabled={working}
-              className="inline-flex items-center gap-1 rounded-md px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+              className="inline-flex items-center gap-1 rounded-xs px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
             >
               <X className="h-3.5 w-3.5" />
               {t("codebuddy.auth.cancel")}
@@ -188,7 +188,7 @@ export function CodeBuddyAuthCard() {
             type="button"
             onClick={() => void startLogin()}
             disabled={working}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[var(--foreground)] px-3 py-1.5 text-[12px] text-[var(--background)] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--foreground)] px-3 py-1.5 text-[12px] text-[var(--background)] disabled:opacity-50"
           >
             {working ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -201,7 +201,7 @@ export function CodeBuddyAuthCard() {
       </div>
 
       {(requestError || status?.connection === "error") && (
-        <p className="mt-2 text-[11px] text-red-500">
+        <p className="mt-2 text-[12px] text-destructive">
           {requestError || t(errorKey)}
         </p>
       )}

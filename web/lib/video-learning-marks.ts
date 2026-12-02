@@ -8,9 +8,9 @@ import type {
 export const VIDEO_MARK_KINDS = ["key_point", "question", "review"] as const;
 
 export const VIDEO_MARK_COLORS: Record<VideoMarkKind, string> = {
-  key_point: "#b45309",
-  question: "#1d4ed8",
-  review: "#be123c",
+  key_point: "#B7791F",
+  question: "#4D4A43",
+  review: "#B4442F",
 };
 
 export function uniqueSortedIndexes(values: number[]): number[] {

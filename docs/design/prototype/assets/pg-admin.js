@@ -189,7 +189,7 @@ Object.assign(HANDLERS, {
         <div class="dsec"><h4>删除账号</h4><div class="muted" style="margin-bottom:8px">账号下的学习空间、对话和资料一并删除，不能恢复。</div><button class="btn sm danger" data-a="ad-del" data-u="${a[0]}" ${a[4] === "你自己" ? "disabled" : ""}>删除</button></div>
       </div>`);
   },
-  "ad-role": (b) => openModal(`<h3>${b.textContent}？</h3><p class="muted">${b.dataset.u} 的角色会立即改变，下次刷新页面生效。</p><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="ad-roleok">确定</button></div>`),
+  "ad-role": (b) => openModal(`<h3>${b.textContent}？</h3><p class="muted">${b.dataset.u} 的角色会立即改变，下次刷新页面生效。</p><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="ad-roleok">改角色</button></div>`),
   "ad-roleok": () => { closeModal(); toast("角色已更新"); },
   "ad-pw": (b) => { b.outerHTML = `<div class="keybox" style="margin:6px 0 0">k7Q-29fz-Wm4p<button class="ibtn" style="color:#fff;margin-left:auto" data-a="toast" data-m="已复制">${ic("copy", 14)}</button></div>`; },
   "ad-del": (b) => openModal(`<h3>删除 ${b.dataset.u}？</h3><p class="muted">账号下的学习空间、对话和资料会一并删除，不能恢复。</p><div class="fld"><label>输入用户名确认</label><input class="inp" placeholder="${b.dataset.u}"></div><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn danger" data-a="close">删除</button></div>`),
@@ -240,7 +240,7 @@ Object.assign(HANDLERS, {
     openModal(`<h3>处理举报</h3><p class="muted">《${r.n}》· ${r.why} · ${r.count} 人举报</p><div class="ad-quote" style="margin:10px 0 14px">${r.detail}</div>
       <div class="fld"><label>处理方式</label>${["下架内容，通知作者修改后重新提交", "保留上架，通知作者修正这处问题", "保留上架，在内容页标注“有学习者反馈问题”"].map((o, i) => `<label class="radio${i === 1 ? " on" : ""}" data-a="ad-radio"><span class="dot"></span><span>${o}</span></label>`).join("")}</div>
       <div class="fld"><label>给作者的说明</label><textarea class="ta" rows="2" placeholder="可选"></textarea></div>
-      <div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="ad-repokok" data-i="${b.dataset.i}">确定</button></div>`);
+      <div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="ad-repokok" data-i="${b.dataset.i}">按这个处理</button></div>`);
   },
   "ad-radio": (b) => b.parentElement.querySelectorAll(".radio").forEach((x) => x.classList.toggle("on", x === b)),
   "ad-repokok": (b) => {
@@ -329,8 +329,8 @@ const AD_CSS = `
 .ad-node{display:flex;align-items:center;gap:10px;min-height:50px;padding-right:12px;border-bottom:1px solid var(--line2)}
 .ad-node:last-child{border-bottom:0}
 .ad-node:hover{background:var(--inset)}
-.ad-node.ad-hid b{color:#8C887E}
-.ad-tw{width:22px;height:22px;display:grid;place-items:center;border-radius:6px;color:var(--sub);flex:none;transition:transform .15s}
+.ad-node.ad-hid b{color:#8A867C}
+.ad-tw{width:22px;height:22px;display:grid;place-items:center;border-radius:5px;color:var(--sub);flex:none;transition:transform .15s}
 button.ad-tw:hover{background:#EFEDE7}
 .ad-tw.open svg{transform:rotate(90deg)}
 .ad-ops{display:flex;align-items:center;gap:2px;width:228px;justify-content:flex-end;flex:none}
@@ -346,7 +346,7 @@ button.ad-tw:hover{background:#EFEDE7}
 .ad-rad{width:18px;height:18px;border-radius:50%;border:1.5px solid #B5B0A4;display:block}
 .ad-rad.on{border:5px solid var(--ink)}
 .ad-rad[disabled]{opacity:.4;cursor:not-allowed}
-.ad-dimrow td{color:#8C887E}
+.ad-dimrow td{color:#8A867C}
 .ad-setrow{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line2)}
 .ad-setrow:last-child{border-bottom:0}
 `;

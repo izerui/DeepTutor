@@ -60,7 +60,7 @@ export default function PartnerModelSelect({
 
   if (loading) {
     return (
-      <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] px-3.5 py-2.5 text-[13.5px] text-[var(--muted-foreground)]">
+      <div className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-3.5 py-2.5 text-[13.5px] text-[var(--muted-foreground)]">
         <Loader2 className="h-3.5 w-3.5 animate-spin" />
         {t("Loading models…")}
       </div>
@@ -107,7 +107,7 @@ export default function PartnerModelSelect({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
+        className={`flex w-full items-center gap-3 rounded-lg border px-3.5 py-2.5 text-left transition-colors ${
           open
             ? "border-[var(--ring)]"
             : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -118,7 +118,7 @@ export default function PartnerModelSelect({
             {currentTitle}
           </span>
           {currentSubtitle && (
-            <span className="block truncate text-[11.5px] text-[var(--muted-foreground)]">
+            <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
               {currentSubtitle}
             </span>
           )}
@@ -131,7 +131,7 @@ export default function PartnerModelSelect({
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 z-30 mt-1 max-h-[300px] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1 shadow-lg">
+        <div className="absolute left-0 right-0 z-30 mt-1 max-h-[300px] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1 shadow-lg">
           <DropdownRow
             title={noneLabel}
             subtitle={noneDetail}
@@ -181,7 +181,7 @@ function DropdownRow({
     <button
       type="button"
       onClick={onClick}
-      className={`flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors ${
+      className={`flex w-full items-center gap-3 rounded-sm px-2.5 py-2 text-left transition-colors ${
         selected ? "bg-[var(--secondary)]" : "hover:bg-[var(--muted)]"
       }`}
     >
@@ -190,13 +190,13 @@ function DropdownRow({
           {title}
         </span>
         {subtitle && (
-          <span className="block truncate text-[11.5px] text-[var(--muted-foreground)]">
+          <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
             {subtitle}
           </span>
         )}
       </span>
       {trailing && (
-        <span className="shrink-0 text-[11.5px] text-[var(--muted-foreground)]">
+        <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
           {trailing}
         </span>
       )}

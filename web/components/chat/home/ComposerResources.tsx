@@ -254,7 +254,7 @@ export default function ComposerResources({
         aria-expanded={open}
         aria-controls={id}
         onClick={() => (open ? close() : onOpenChange(true))}
-        className={`inline-flex h-8 items-center rounded-lg px-2 text-[14px] font-medium transition-colors hover:bg-[var(--muted)] ${configured ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
+        className={`inline-flex h-8 items-center rounded-sm px-2 text-[14px] font-medium transition-colors hover:bg-[var(--muted)] ${configured ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
       >
         <span className="relative shrink-0">
           <Layers size={16} strokeWidth={1.7} />
@@ -348,7 +348,7 @@ export default function ComposerResources({
                     type="button"
                     onClick={back}
                     aria-label={t("Back")}
-                    className="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-[var(--muted)]"
+                    className="flex h-8 w-8 items-center justify-center rounded-sm hover:bg-[var(--muted)]"
                   >
                     <ArrowLeft size={16} />
                   </button>
@@ -363,7 +363,7 @@ export default function ComposerResources({
                     triggerRef.current?.focus();
                   }}
                   aria-label={t("Close")}
-                  className="flex h-8 w-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+                  className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
                 >
                   <X size={16} />
                 </button>
@@ -384,7 +384,7 @@ export default function ComposerResources({
                           <button
                             type="button"
                             onClick={current.onClear}
-                            className="rounded-md px-2 py-1 hover:bg-[var(--muted)]"
+                            className="rounded-xs px-2 py-1 hover:bg-[var(--muted)]"
                           >
                             {current.resetLabel || t("Reset")}
                           </button>
@@ -434,7 +434,7 @@ export default function ComposerResources({
                             key={group}
                             className="border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] py-1"
                           >
-                            <h3 className="px-4 py-1 text-[11px] font-medium text-[var(--muted-foreground)]">
+                            <h3 className="px-4 py-1 text-[12px] font-medium text-[var(--muted-foreground)]">
                               {t(group)}
                             </h3>
                             {group === "Reference materials" &&
@@ -460,7 +460,7 @@ export default function ComposerResources({
                                   {item.label}
                                 </span>
                                 <span
-                                  className={`max-w-[120px] truncate rounded-md px-1.5 py-0.5 text-[11px] ${item.count > 0 ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] font-medium text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
+                                  className={`max-w-[120px] truncate rounded-xs px-1.5 py-0.5 text-[12px] ${item.count > 0 ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] font-medium text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
                                 >
                                   {item.summary ||
                                     (item.count

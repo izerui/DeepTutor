@@ -73,7 +73,7 @@ export default function InteractiveBlock({ block }: InteractiveBlockProps) {
   // to play with, the generated figure, and its caption under it.
   const title = (block.title || "").trim();
   return (
-    <figure className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4">
+    <figure className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4">
       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         {title && (
           <h3 className="font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">

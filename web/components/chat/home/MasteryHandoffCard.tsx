@@ -135,7 +135,7 @@ const MasteryHandoff = memo(function MasteryHandoff({
           <div className="text-[13px] font-medium leading-snug text-[var(--foreground)]">
             {headline}
           </div>
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             <span className="truncate">
               {data.path_name || t("Mastery Path")}
             </span>
@@ -144,14 +144,14 @@ const MasteryHandoff = memo(function MasteryHandoff({
                 <span aria-hidden>·</span>
                 {/* The lesson is the whole point of a request like "review
                     lesson one", so it is a chip rather than more grey prose. */}
-                <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-[1px] text-[10.5px] font-medium text-[color-mix(in_srgb,var(--primary)_75%,var(--foreground))]">
+                <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-[1px] text-[12px] font-medium text-[color-mix(in_srgb,var(--primary)_75%,var(--foreground))]">
                   {data.module_name}
                 </span>
               </>
             ) : null}
           </div>
           {stats.length ? (
-            <div className="mt-1.5 flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+            <div className="mt-1.5 flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
               <PathProgress
                 mastered={data.mastered}
                 objectives={data.objectives}
@@ -162,14 +162,14 @@ const MasteryHandoff = memo(function MasteryHandoff({
 
           {draft || data.opening_message ? (
             <label className="mt-3 block">
-              <span className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+              <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                 {t("Opens with")}
               </span>
               <textarea
                 value={draft}
                 onChange={(event) => setDraft(event.target.value)}
                 rows={2}
-                className="mt-1 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-[12px] leading-relaxed text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ring)]"
+                className="mt-1 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-2 text-[12px] leading-relaxed text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ring)]"
               />
             </label>
           ) : null}
@@ -178,7 +178,7 @@ const MasteryHandoff = memo(function MasteryHandoff({
             <button
               type="button"
               onClick={go}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
             >
               {resuming ? (
                 <RotateCcw size={12} strokeWidth={2} />
@@ -188,7 +188,7 @@ const MasteryHandoff = memo(function MasteryHandoff({
               {resuming ? t("Continue this session") : t("Begin a session")}
             </button>
             {resuming ? (
-              <span className="flex min-w-0 items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+              <span className="flex min-w-0 items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
                 {/* The same mark the sidebar and the trace use, so "there is a
                     question waiting in there" reads the same everywhere. */}
                 <ActivityMark
@@ -215,7 +215,7 @@ const MasteryHandoff = memo(function MasteryHandoff({
                 ) : null}
               </span>
             ) : (
-              <span className="text-[11px] text-[var(--muted-foreground)]">
+              <span className="text-[12px] text-[var(--muted-foreground)]">
                 {t("The path keeps all of its progress")}
               </span>
             )}

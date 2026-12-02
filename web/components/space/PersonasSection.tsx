@@ -312,7 +312,7 @@ export default function PersonasSection() {
       />
 
       {errorMsg && (
-        <div className="rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
+        <div className="rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
           {errorMsg}
         </div>
       )}
@@ -322,8 +322,8 @@ export default function PersonasSection() {
           <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : personas.length === 0 ? (
-        <div className="rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--card)] px-6 py-14 text-center">
-          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
+        <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--card)] px-6 py-14 text-center">
+          <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
             <Sparkles size={18} />
           </div>
           <p className="text-[14px] font-medium text-[var(--foreground)]">
@@ -360,7 +360,7 @@ export default function PersonasSection() {
                       void openView(persona);
                     }
                   }}
-                  className="group relative flex h-full cursor-pointer flex-col rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-5 transition-all hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                  className="group relative flex h-full cursor-pointer flex-col rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 transition-all hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -417,7 +417,7 @@ export default function PersonasSection() {
                               e.stopPropagation();
                               void openEdit(persona.name);
                             }}
-                            className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                            className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                             aria-label={t("Edit")}
                           >
                             <Pencil size={13} />
@@ -430,7 +430,7 @@ export default function PersonasSection() {
                               void handleDelete(persona.name);
                             }}
                             disabled={deleting === persona.name}
-                            className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)] disabled:opacity-50"
+                            className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)] disabled:opacity-50"
                             aria-label={t("Delete")}
                           >
                             {deleting === persona.name ? (
@@ -459,7 +459,7 @@ export default function PersonasSection() {
           onClick={() => setViewer(null)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3">
@@ -486,7 +486,7 @@ export default function PersonasSection() {
                       setViewer(null);
                       void openEdit(name);
                     }}
-                    className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                    className="inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
 
                   >
                     <Pencil size={12} />
@@ -495,7 +495,7 @@ export default function PersonasSection() {
                 )}
                 <button
                   onClick={() => setViewer(null)}
-                  className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                 >
                   <X size={14} />
                 </button>
@@ -513,7 +513,7 @@ export default function PersonasSection() {
                   <Loader2 size={18} className="animate-spin" />
                 </div>
               ) : viewer.error ? (
-                <div className="rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
+                <div className="rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
                   {viewer.error}
                 </div>
               ) : (
@@ -533,7 +533,7 @@ export default function PersonasSection() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)] shadow-2xl">
+          <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
               <div className="flex items-center gap-2">
                 <UserRound
@@ -548,7 +548,7 @@ export default function PersonasSection() {
               </div>
               <button
                 onClick={() => setEditor(null)}
-                className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <X size={14} />
               </button>
@@ -568,7 +568,7 @@ export default function PersonasSection() {
                     })
                   }
                   placeholder={t("e.g. patient-tutor")}
-                  className={`w-full rounded-lg border bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] ${
+                  className={`w-full rounded-sm border bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] ${
                     editorNameInvalid
                       ? "border-[var(--destructive)]"
                       : "border-[var(--border)]"
@@ -595,7 +595,7 @@ export default function PersonasSection() {
                     setEditor({ ...editor, description: e.target.value })
                   }
                   placeholder={t("Short summary shown in the picker")}
-                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+                  className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
                 />
               </div>
 
@@ -610,7 +610,7 @@ export default function PersonasSection() {
                   }
                   rows={14}
                   spellCheck={false}
-                  className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12px] leading-relaxed outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+                  className="w-full resize-y rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12px] leading-relaxed outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
                 />
                 <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
                   {t(
@@ -620,7 +620,7 @@ export default function PersonasSection() {
               </div>
 
               {editor.error && (
-                <div className="rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
+                <div className="rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2 text-[13px] text-[var(--destructive)]">
                   {editor.error}
                 </div>
               )}

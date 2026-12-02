@@ -130,7 +130,7 @@ export default function VideoLessonSettingsPage() {
         )}
       />
       {error ? (
-        <p className="mb-6 text-[13px] text-[var(--destructive,#b91c1c)]">{error}</p>
+        <p className="mb-6 text-[13px] text-[var(--destructive)]">{error}</p>
       ) : null}
 
       <SettingSection
@@ -214,7 +214,7 @@ export default function VideoLessonSettingsPage() {
                 type="button"
                 onClick={() => void refreshStatus()}
                 aria-label={t("Refresh status")}
-                className="rounded-md border border-[var(--border)] p-1 hover:bg-[var(--muted)]"
+                className="rounded-xs border border-[var(--border)] p-1 hover:bg-[var(--muted)]"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
               </button>
@@ -236,7 +236,7 @@ export default function VideoLessonSettingsPage() {
               type="button"
               disabled={installing || !status?.runtime.available || status.runtime.installed}
               onClick={() => void install()}
-              className="rounded-md border border-[var(--border)] px-3 py-1 text-[12px] hover:bg-[var(--muted)] disabled:opacity-50"
+              className="rounded-xs border border-[var(--border)] px-3 py-1 text-[12px] hover:bg-[var(--muted)] disabled:opacity-50"
             >
               {installing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -259,7 +259,7 @@ export default function VideoLessonSettingsPage() {
               onChange={(event) => patch({ npm_registry: event.target.value })}
               placeholder={DEFAULT_NPM_REGISTRY}
               aria-label={t("npm registry mirror")}
-              className="w-72 max-w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 font-mono text-[12px] outline-none focus:border-[var(--primary)]"
+              className="w-72 max-w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 font-mono text-[12px] outline-none focus:border-[var(--primary)]"
             />
           }
         />
@@ -270,7 +270,7 @@ export default function VideoLessonSettingsPage() {
 
 function StatusIcon({ ok }: { ok: boolean }) {
   return ok ? (
-    <CheckCircle2 className="h-4 w-4 text-emerald-600" aria-hidden />
+    <CheckCircle2 className="h-4 w-4 text-success" aria-hidden />
   ) : (
     <XCircle className="h-4 w-4 text-[var(--muted-foreground)]" aria-hidden />
   );
@@ -313,7 +313,7 @@ function NumberRow({
             const n = isFloat ? parseFloat(raw) : parseInt(raw, 10);
             if (!Number.isNaN(n)) onChange(n);
           }}
-          className="w-28 rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-right text-[12px] outline-none focus:border-[var(--primary)]"
+          className="w-28 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-right text-[12px] outline-none focus:border-[var(--primary)]"
         />
       }
     />

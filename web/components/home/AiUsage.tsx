@@ -16,7 +16,7 @@ export function AiUsageNote() {
   const low = usage.remaining_percent < 20;
   return (
     <p role="status" data-testid="ai-usage"
-      className={`text-[12px] ${low ? "text-amber-700" : "text-[var(--muted-foreground)]"}`}>
+      className={`text-[12px] ${low ? "text-warning-foreground" : "text-[var(--muted-foreground)]"}`}>
       {usage.remaining_percent === 0
         ? t("Today's AI usage is used up. Come back tomorrow.")
         : t("AI left today: {{percent}}%", { percent: usage.remaining_percent })}
@@ -39,7 +39,7 @@ export function AiLimitPicker({
   const preset = value === undefined ? "inherit" : AI_LIMIT_PRESETS.some((p) => p.tokens === value) ? String(value) : "custom";
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <select aria-label={t("Daily AI limit")} className="h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px]"
+      <select aria-label={t("Daily AI limit")} className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px]"
         value={preset}
         onChange={(e) => {
           const next = e.target.value;
@@ -54,7 +54,7 @@ export function AiLimitPicker({
       {preset === "custom" && (
         // Committed when the field is left, not at every keystroke.
         <input key={value} type="number" min={1000} max={100_000_000} step={1000} aria-label={t("Tokens per day")}
-          className="h-8 w-32 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px]"
+          className="h-8 w-32 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px]"
           defaultValue={value ?? ""}
           onBlur={(e) => {
             const next = Math.min(100_000_000, Math.max(1000, Number(e.target.value) || 1000));
@@ -76,7 +76,7 @@ export function AiLimitSetting() {
   }, []);
   if (saved === null) return null;
   return (
-    <section className="space-y-2 rounded-xl border border-[var(--border)] p-4" data-testid="ai-limit-setting">
+    <section className="space-y-2 rounded-lg border border-[var(--border)] p-4" data-testid="ai-limit-setting">
       <h2 className="text-[13px] font-semibold">{t("Learners' daily AI limit")}</h2>
       <p className="text-[12px] text-[var(--muted-foreground)]">
         {t("The default for every learner. A learner's own setting can change it. Course lessons can always be taken.")}
@@ -84,13 +84,13 @@ export function AiLimitSetting() {
       <div className="flex flex-wrap items-center gap-2">
         <AiLimitPicker value={value ?? 0} onChange={(v) => setValue(v ?? 0)} />
         <button type="button" disabled={value === saved}
-          className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12.5px] text-[var(--primary-foreground)] disabled:opacity-50"
+          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12.5px] text-[var(--primary-foreground)] disabled:opacity-50"
           onClick={() => void setSchoolAiLimit(value ?? 0).then((v) => { setSaved(v); setError(""); })
             .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)))}>
           {t("Save")}
         </button>
       </div>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </section>
   );
 }

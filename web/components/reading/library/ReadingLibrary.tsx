@@ -173,7 +173,7 @@ export function ReadingLibraryPage() {
     >
       <InvidiousAccountFeedback />
       <div className="mt-5 flex flex-col gap-3 border-b border-[var(--border)] pb-3 sm:flex-row sm:items-center">
-        <label className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-lg border border-[var(--border)] px-2.5 sm:max-w-[330px]">
+        <label className="flex h-8 min-w-0 flex-1 items-center gap-2 rounded-sm border border-[var(--border)] px-2.5 sm:max-w-[330px]">
           <Search
             size={13}
             className="shrink-0 text-[var(--muted-foreground)]"
@@ -196,10 +196,10 @@ export function ReadingLibraryPage() {
         </label>
         <div className="flex items-center gap-2 sm:ml-auto">
           {picker}
-          <span className="text-[11px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("{{count}} collections", { count: rows.length })}
           </span>
-          <div className="flex overflow-hidden rounded-md border border-[var(--border)]">
+          <div className="flex overflow-hidden rounded-xs border border-[var(--border)]">
             <SortButton
               label={t("Recent")}
               active={sort === "recent"}
@@ -245,7 +245,7 @@ export function ReadingLibraryPage() {
             aria-label={t("Workspace {{name}}", { name: group.name })}
             className="mt-6"
           >
-            <h2 className="flex items-center gap-1.5 px-1 text-[11.5px] font-medium text-[var(--muted-foreground)]">
+            <h2 className="flex items-center gap-1.5 px-1 text-[12px] font-medium text-[var(--muted-foreground)]">
               <FolderOpen size={13} strokeWidth={1.7} className="shrink-0" />
               <span className="truncate">{group.name}</span>
               <span className="tabular-nums opacity-70">{group.rows.length}</span>
@@ -279,9 +279,9 @@ export function ReadingLibraryPage() {
                   <button
                     type="button"
                     onClick={() => create(group.key)}
-                    className="flex h-full min-h-[128px] w-full flex-col items-center justify-center gap-2 rounded-xl text-[11.5px] text-[var(--muted-foreground)] transition hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+                    className="flex h-full min-h-[128px] w-full flex-col items-center justify-center gap-2 rounded-lg text-[12px] text-[var(--muted-foreground)] transition hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
                   >
-                    <span className="flex h-[50px] w-16 items-center justify-center rounded-lg border border-dashed border-[var(--border)]">
+                    <span className="flex h-[50px] w-16 items-center justify-center rounded-sm border border-dashed border-[var(--border)]">
                       <Plus size={16} />
                     </span>
                     {t("New collection here")}
@@ -343,7 +343,7 @@ function SortButton({
     <button
       type="button"
       onClick={onClick}
-      className={`px-2.5 py-1 text-[11px] transition ${
+      className={`px-2.5 py-1 text-[12px] transition ${
         active
           ? "bg-[var(--muted)] font-semibold text-[var(--foreground)]"
           : "text-[var(--muted-foreground)]"
@@ -381,7 +381,7 @@ function FolderTile({
     <li className="group relative">
       <Link
         href={readingFolderRoute(collection.workspace_id, contentWorkspace)}
-        className="flex h-full flex-col items-center rounded-xl px-2.5 pb-3 pt-4 text-center transition hover:bg-[var(--secondary)] focus-visible:bg-[var(--secondary)] focus-visible:outline-none"
+        className="flex h-full flex-col items-center rounded-lg px-2.5 pb-3 pt-4 text-center transition hover:bg-[var(--secondary)] focus-visible:bg-[var(--secondary)] focus-visible:outline-none"
       >
         <span className="relative">
           <FolderGlyph color={collection.color} files={files} size={64} />
@@ -396,7 +396,7 @@ function FolderTile({
         <span className="mt-2.5 line-clamp-2 max-w-full break-words text-[13px] font-medium leading-snug text-[var(--foreground)]">
           {collection.title}
         </span>
-        <span className="mt-0.5 max-w-full truncate text-[11px] text-[var(--muted-foreground)]">
+        <span className="mt-0.5 max-w-full truncate text-[12px] text-[var(--muted-foreground)]">
           {[
             files
               ? t("{{count}} files", { count: files })
@@ -412,7 +412,7 @@ function FolderTile({
         onClick={onToggleMenu}
         aria-label={t("Collection menu")}
         aria-expanded={menuOpen}
-        className="absolute right-1.5 top-1.5 flex size-7 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-100 transition hover:bg-[var(--muted)] sm:opacity-0 sm:focus:opacity-100 sm:group-hover:opacity-100 aria-expanded:opacity-100"
+        className="absolute right-1.5 top-1.5 flex size-7 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-100 transition hover:bg-[var(--muted)] sm:opacity-0 sm:focus:opacity-100 sm:group-hover:opacity-100 aria-expanded:opacity-100"
       >
         <MoreHorizontal size={14} />
       </button>
@@ -421,12 +421,12 @@ function FolderTile({
           <div className="fixed inset-0 z-10" onClick={onCloseMenu} />
           <div
             role="menu"
-            className="absolute right-1.5 top-9 z-20 w-44 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 text-[12px] shadow-md"
+            className="absolute right-1.5 top-9 z-20 w-44 rounded-sm border border-[var(--border)] bg-[var(--card)] p-1 text-[12px] shadow-md"
           >
             <Link
               role="menuitem"
               href={readingCollectionRoute(collection.workspace_id, contentWorkspace)}
-              className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left hover:bg-[var(--muted)]"
+              className="flex w-full items-center gap-2 rounded-xs px-2.5 py-2 text-left hover:bg-[var(--muted)]"
             >
               <BookOpen size={12} />
               {t("Start reading")}
@@ -435,7 +435,7 @@ function FolderTile({
               type="button"
               role="menuitem"
               onClick={onEdit}
-              className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left hover:bg-[var(--muted)]"
+              className="flex w-full items-center gap-2 rounded-xs px-2.5 py-2 text-left hover:bg-[var(--muted)]"
             >
               <Palette size={12} />
               {t("Rename or recolor")}
@@ -444,7 +444,7 @@ function FolderTile({
               type="button"
               role="menuitem"
               onClick={onDelete}
-              className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[var(--destructive)] hover:bg-[var(--muted)]"
+              className="flex w-full items-center gap-2 rounded-xs px-2.5 py-2 text-left text-[var(--destructive)] hover:bg-[var(--muted)]"
             >
               <Trash2 size={12} />
               {t("Delete collection")}
@@ -468,7 +468,7 @@ function UnsettledRow({
   const failed = material.status === "failed";
 
   return (
-    <div className="mt-3 flex items-center gap-3 rounded-lg border border-[var(--border)] px-3 py-2.5">
+    <div className="mt-3 flex items-center gap-3 rounded-sm border border-[var(--border)] px-3 py-2.5">
       {failed ? (
         <TriangleAlert
           size={13}
@@ -480,12 +480,12 @@ function UnsettledRow({
           className="shrink-0 animate-spin text-[var(--primary)]"
         />
       )}
-      <span className="min-w-0 flex-1 truncate text-[11.5px]">
+      <span className="min-w-0 flex-1 truncate text-[12px]">
         {failed
           ? t("{{title}} could not be prepared", { title: material.title })
           : t("Preparing {{title}}", { title: material.title })}
         {failed && readingFailureMessage(material, t) ? (
-          <span className="ml-1.5 text-[10.5px] text-[var(--muted-foreground)]">
+          <span className="ml-1.5 text-[12px] text-[var(--muted-foreground)]">
             {readingFailureMessage(material, t)}
           </span>
         ) : null}
@@ -498,7 +498,7 @@ function UnsettledRow({
               style={{ width: `${Math.max(4, material.progress)}%` }}
             />
           </span>
-          <span className="shrink-0 text-[10.5px] tabular-nums text-[var(--muted-foreground)]">
+          <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
             {material.progress}%
           </span>
         </>
@@ -514,7 +514,7 @@ function UnsettledRow({
               .catch(() => undefined)
               .finally(() => setRetrying(false));
           }}
-          className="shrink-0 text-[11px] font-semibold text-[var(--primary)] disabled:opacity-50"
+          className="shrink-0 text-[12px] font-semibold text-[var(--primary)] disabled:opacity-50"
         >
           {retrying ? t("Retrying…") : t("Retry")}
         </button>
@@ -545,7 +545,7 @@ function EmptyCollections({
           <button
             type="button"
             onClick={onCreate}
-            className="inline-flex h-8 items-center rounded-lg bg-[var(--primary)] px-3.5 text-xs font-semibold text-[var(--primary-foreground)]"
+            className="inline-flex h-8 items-center rounded-sm bg-[var(--primary)] px-3.5 text-xs font-semibold text-[var(--primary-foreground)]"
           >
             {t("New collection")}
           </button>
@@ -570,7 +570,7 @@ export function DeleteCollectionDialog({
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
-      <div className="w-full max-w-md rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg">
+      <div className="w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg">
         <h2 className="font-serif text-[17px] font-semibold">
           {t("Delete collection")}
         </h2>
@@ -584,13 +584,13 @@ export function DeleteCollectionDialog({
           )}
         </p>
         {error && (
-          <p className="mt-3 text-[11px] text-[var(--destructive)]">{error}</p>
+          <p className="mt-3 text-[12px] text-[var(--destructive)]">{error}</p>
         )}
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="h-8 rounded-lg px-3 text-[11.5px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+            className="h-8 rounded-sm px-3 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
           >
             {t("Cancel")}
           </button>
@@ -611,7 +611,7 @@ export function DeleteCollectionDialog({
                 )
                 .finally(() => setWorking(false));
             }}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[var(--destructive)] px-3.5 text-[11.5px] font-semibold text-[var(--destructive-foreground)] disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--destructive)] px-3.5 text-[12px] font-semibold text-[var(--destructive-foreground)] disabled:opacity-50"
           >
             {working && <Loader2 size={12} className="animate-spin" />}
             {t("Delete")}

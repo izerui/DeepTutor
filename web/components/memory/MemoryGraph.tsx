@@ -306,7 +306,7 @@ function Header({
       <div className="flex items-center gap-3">
         <Link
           href="/memory"
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]"
+          className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           {t("Memory")}
@@ -315,7 +315,7 @@ function Header({
           <h1 className="font-serif text-[16px] font-semibold tracking-tight text-[var(--foreground)]">
             {t("Memory graph")}
           </h1>
-          <p className="text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {t(
               "L3 synthesis at the centre, L2 facts in the middle ring, L1 traces on the outside.",
             )}
@@ -325,7 +325,7 @@ function Header({
       <button
         type="button"
         onClick={onRefresh}
-        className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] disabled:opacity-50"
+        className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] disabled:opacity-50"
         disabled={loading}
       >
         <RefreshCw
@@ -806,7 +806,7 @@ function Controls({
   const { t } = useTranslation();
   return (
     <div className="pointer-events-none absolute right-4 top-4 flex flex-col items-end gap-2">
-      <div className="pointer-events-auto inline-flex items-center overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] shadow-sm backdrop-blur">
+      <div className="pointer-events-auto inline-flex items-center overflow-hidden rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] shadow-sm backdrop-blur">
         <IconButton onClick={() => zoomBy(1.25)} title={t("Zoom in")}>
           <ZoomIn className="h-3.5 w-3.5" />
         </IconButton>
@@ -816,18 +816,18 @@ function Controls({
         <IconButton onClick={fit} title={t("Fit")}>
           <Maximize2 className="h-3.5 w-3.5" />
         </IconButton>
-        <span className="px-2 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+        <span className="px-2 text-[12px] tabular-nums text-[var(--muted-foreground)]">
           {(view.scale * 100).toFixed(0)}%
         </span>
       </div>
 
-      <div className="pointer-events-auto flex flex-col gap-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] p-1.5 shadow-sm backdrop-blur">
+      <div className="pointer-events-auto flex flex-col gap-1 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] p-1.5 shadow-sm backdrop-blur">
         {(["L3", "L2", "L1"] as const).map((layer) => (
           <button
             key={layer}
             type="button"
             onClick={() => setLayerOn({ ...layerOn, [layer]: !layerOn[layer] })}
-            className="group inline-flex items-center gap-2 rounded-md px-2 py-1 text-[11.5px] text-[var(--foreground)] transition hover:bg-[var(--muted)]"
+            className="group inline-flex items-center gap-2 rounded-xs px-2 py-1 text-[12px] text-[var(--foreground)] transition hover:bg-[var(--muted)]"
           >
             <span
               className="inline-block h-2 w-2 rounded-full"
@@ -891,7 +891,7 @@ function Legend({ graph }: { graph: MemoryGraph }) {
   }, [graph.nodes]);
 
   return (
-    <div className="pointer-events-none absolute bottom-4 left-4 max-w-md rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_92%,transparent)] p-3 text-[11.5px] shadow-sm backdrop-blur">
+    <div className="pointer-events-none absolute bottom-4 left-4 max-w-md rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_92%,transparent)] p-3 text-[12px] shadow-sm backdrop-blur">
       <div className="mb-2 flex items-center gap-3 text-[var(--muted-foreground)]">
         {(["L3", "L2", "L1"] as const).map((layer) => (
           <span key={layer} className="inline-flex items-center gap-1.5">
@@ -934,10 +934,10 @@ function HoverCard({ hover, view }: { hover: HoverState; view: ViewState }) {
   const meta = nodeMeta(node, t);
   return (
     <div
-      className="pointer-events-none fixed z-50 max-w-sm rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-[12px] shadow-lg"
+      className="pointer-events-none fixed z-50 max-w-sm rounded-sm border border-[var(--border)] bg-[var(--card)] p-3 text-[12px] shadow-lg"
       style={style}
     >
-      <div className="mb-1 flex items-center gap-2 text-[10.5px] uppercase tracking-wider text-[var(--muted-foreground)]">
+      <div className="mb-1 flex items-center gap-2 text-[12px] uppercase tracking-wider text-[var(--muted-foreground)]">
         <span
           className="inline-block h-2 w-2 rounded-full"
           style={{ background: LAYER_COLOR[node.layer] }}
@@ -955,7 +955,7 @@ function HoverCard({ hover, view }: { hover: HoverState; view: ViewState }) {
       <p className="leading-relaxed text-[var(--foreground)] line-clamp-6">
         {node.preview || node.label}
       </p>
-      <p className="mt-2 text-[10.5px] text-[var(--muted-foreground)]">
+      <p className="mt-2 text-[12px] text-[var(--muted-foreground)]">
         {t("Click to lock · open in workbench")}
       </p>
     </div>

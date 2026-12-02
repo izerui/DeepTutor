@@ -80,7 +80,7 @@ interface IndexingModelSelectorProps {
 
 export default function IndexingModelSelector({
   label = "Indexing model",
-  labelClassName = "text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]",
+  labelClassName = "text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]",
   description,
   showReasoningHint = true,
   defaultSelection,
@@ -140,7 +140,7 @@ export default function IndexingModelSelector({
   }
   if (error && options.length === 0) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+      <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
         {t(
           "The model catalog could not be loaded. Check model settings and try again.",
         )}
@@ -149,7 +149,7 @@ export default function IndexingModelSelector({
   }
   if (options.length === 0) {
     return (
-      <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-700">
+      <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
         {t("No indexing model is available. Configure an LLM model first.")}
       </div>
     );
@@ -162,7 +162,7 @@ export default function IndexingModelSelector({
           {t(label)}
         </span>
         {description && (
-          <span className="mb-1.5 block text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+          <span className="mb-1.5 block text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {t(description)}
           </span>
         )}
@@ -187,7 +187,7 @@ export default function IndexingModelSelector({
             );
             onChange(option ? selectionFromLLMOption(option) : null);
           }}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] disabled:opacity-50"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] disabled:opacity-50"
         >
           <option value="" disabled>
             {t("Select an indexing model")}
@@ -214,14 +214,14 @@ export default function IndexingModelSelector({
       </label>}
 
       {!reasoningOnly && defaultUnavailable && !selection && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-700">
+        <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
           {t(
             "The current LightRAG query model is unavailable here. Choose an accessible indexing model.",
           )}
         </div>
       )}
       {!reasoningOnly && defaultLoadError && !selection && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+        <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
           {t(
             "The LightRAG query-model setting could not be loaded. Choose an indexing model or try again.",
           )}
@@ -231,7 +231,7 @@ export default function IndexingModelSelector({
       {selected &&
         (reasoningOptions.length > 0 || selection?.reasoning_effort) && (
           <label className="block">
-            <span className="mb-1.5 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+            <span className="mb-1.5 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
               {t("Reasoning effort")}
             </span>
             <select
@@ -241,7 +241,7 @@ export default function IndexingModelSelector({
               onChange={(event) =>
                 onChange(selectionFromLLMOption(selected, event.target.value))
               }
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] disabled:opacity-50"
+              className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] disabled:opacity-50"
             >
               <option value="">
                 {inheritBaseReasoning !== undefined
@@ -266,7 +266,7 @@ export default function IndexingModelSelector({
                 ))}
             </select>
             {showReasoningHint && (
-              <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+              <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
                 {inheritBaseReasoning !== undefined
                   ? t("With no role override, reasoning follows the LightRAG base.")
                   : t(

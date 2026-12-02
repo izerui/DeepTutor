@@ -65,7 +65,7 @@ export function QuestionAnswer({
       disabled={disabled}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-[13px]"
+      className="h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 text-[13px]"
     />
   ) : (
     <textarea
@@ -74,7 +74,7 @@ export function QuestionAnswer({
       value={value}
       rows={question.question_type === "coding" ? 8 : 4}
       onChange={(e) => onChange(e.target.value)}
-      className={`w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-[13px] ${
+      className={`w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-3 text-[13px] ${
         question.question_type === "coding" ? "font-mono" : ""
       }`}
     />

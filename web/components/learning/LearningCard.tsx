@@ -25,7 +25,7 @@ export function LearningCardContent({
   const { i18n } = useTranslation()
   return (
     <>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--muted)] text-[var(--muted-foreground)]">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--muted)] text-[var(--muted-foreground)]">
         {icon}
       </span>
       <div className="min-w-0 flex-1">
@@ -39,7 +39,7 @@ export function LearningCardContent({
         {updatedAt !== undefined && Number.isFinite(updatedAt) && (
           <time
             dateTime={new Date(updatedAt * 1000).toISOString()}
-            className="text-[11px] text-[var(--muted-foreground)]"
+            className="text-[12px] text-[var(--muted-foreground)]"
           >
             {formatRelativeTime(updatedAt, i18n.language)}
           </time>
@@ -59,7 +59,7 @@ export function LearningCard({
     <Link
       href={href}
       onClick={onClick}
-      className="group flex min-w-0 items-center gap-3 rounded-xl bg-muted/45 p-4 transition hover:bg-muted/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      className="group flex min-w-0 items-center gap-3 rounded-lg bg-muted/45 p-4 transition hover:bg-muted/80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
     >
       <LearningCardContent {...content} />
     </Link>

@@ -169,7 +169,7 @@ export default function NoteLearningContent({
         />
       )}
       {preview?.error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {t(noteGenerationError(preview.error))}
         </p>
       )}
@@ -272,7 +272,7 @@ export default function NoteLearningContent({
           <Markdown content={markdown} />
         ) : null)}
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       )}

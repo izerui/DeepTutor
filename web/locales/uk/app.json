@@ -1290,7 +1290,6 @@
   "Animator settings": "Налаштування аніматора",
   "Visualize settings": "Налаштування візуалізації",
   "Research settings": "Налаштування дослідження",
-  "Confirm": "Підтвердити",
   "Confirmed": "Підтверджено",
   "Edit any field to update settings.": "Змініть будь-яке поле, щоб оновити налаштування.",
   "Confirm settings to enable sending.": "Підтвердьте налаштування, щоб увімкнути надсилання.",
@@ -6952,5 +6951,6 @@
   "Filter by kind": "Фільтр за типом",
   "Search courses, books and practice sets": "Шукати курси, книги й набори вправ",
   "Nothing new in the learning market yet.": "На навчальному ринку ще немає нового.",
-  "Nothing of this kind yet.": "Такого типу ще немає."
+  "Nothing of this kind yet.": "Такого типу ще немає.",
+  "Use these settings": "Використати ці налаштування"
 }

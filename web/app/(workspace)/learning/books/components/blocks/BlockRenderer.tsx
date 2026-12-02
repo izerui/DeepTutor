@@ -293,14 +293,14 @@ export default function BlockRenderer({
         </div>
       )}
       {hasActions && (
-        <div className="pointer-events-none absolute -top-3 right-2 z-10 flex translate-y-1 items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--card)] px-1 py-0.5 text-[var(--muted-foreground)] opacity-0 shadow-sm transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+        <div className="pointer-events-none absolute -top-3 right-2 z-10 flex translate-y-1 items-center gap-1 rounded-xs border border-[var(--border)] bg-[var(--card)] px-1 py-0.5 text-[var(--muted-foreground)] opacity-0 shadow-sm transition group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100">
           {onMove && (
             <>
               <Tooltip label={t("Move up")}>
                 <button
                   onClick={() => onMove(block, "up")}
                   aria-label={t("Move up")}
-                  className="pointer-events-auto rounded p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                  className="pointer-events-auto rounded-xs p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
                 >
                   <ArrowUp className="h-3.5 w-3.5" />
                 </button>
@@ -309,7 +309,7 @@ export default function BlockRenderer({
                 <button
                   onClick={() => onMove(block, "down")}
                   aria-label={t("Move down")}
-                  className="pointer-events-auto rounded p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                  className="pointer-events-auto rounded-xs p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
                 >
                   <ArrowDown className="h-3.5 w-3.5" />
                 </button>
@@ -323,13 +323,13 @@ export default function BlockRenderer({
                   onClick={() => setShowTypeMenu((v) => !v)}
                   aria-label={t("Change type")}
                   aria-expanded={showTypeMenu}
-                  className="rounded p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                  className="rounded-xs p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
                 >
                   <Replace className="h-3.5 w-3.5" />
                 </button>
               </Tooltip>
               {showTypeMenu && (
-                <div className="absolute right-0 top-full mt-1 max-h-60 w-44 overflow-y-auto rounded-md border border-[var(--border)] bg-[var(--card)] p-1 shadow-lg">
+                <div className="absolute right-0 top-full mt-1 max-h-60 w-44 overflow-y-auto rounded-xs border border-[var(--border)] bg-[var(--card)] p-1 shadow-lg">
                   {CHANGEABLE_TYPES.filter((type) => type !== block.type).map(
                     (type) => (
                       <button
@@ -338,7 +338,7 @@ export default function BlockRenderer({
                           setShowTypeMenu(false);
                           onChangeType(block, type);
                         }}
-                        className="block w-full rounded-lg px-2 py-1.5 text-left text-[13px] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                        className="block w-full rounded-sm px-2 py-1.5 text-left text-[13px] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                       >
                         {t(type)}
                       </button>
@@ -353,7 +353,7 @@ export default function BlockRenderer({
               <button
                 onClick={() => setEditingBody(true)}
                 aria-label={t("Edit text")}
-                className="pointer-events-auto rounded p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                className="pointer-events-auto rounded-xs p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)]"
               >
                 <Pencil className="h-3.5 w-3.5" />
               </button>
@@ -365,7 +365,7 @@ export default function BlockRenderer({
                 onClick={() => onRegenerate(block)}
                 disabled={regenerateDisabled}
                 aria-label={t("Regenerate")}
-                className="pointer-events-auto rounded p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
+                className="pointer-events-auto rounded-xs p-1 hover:bg-[var(--background)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {regenerating
                   ? <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -396,7 +396,7 @@ export default function BlockRenderer({
                     ? t("Click again to delete this block")
                     : t("Delete")
                 }
-                className={`pointer-events-auto rounded p-1 ${
+                className={`pointer-events-auto rounded-xs p-1 ${
                   confirmDelete
                     ? "bg-[color-mix(in_srgb,var(--destructive)_12%,transparent)] text-[var(--destructive)]"
                     : "hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)]"

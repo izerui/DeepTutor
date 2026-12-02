@@ -44,7 +44,7 @@ export default function FallbackPreview({
         <a
           href={url}
           download={filename}
-          className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--primary)]"
+          className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--primary)]"
         >
           <Download size={13} strokeWidth={1.7} />
           {t("Download")}

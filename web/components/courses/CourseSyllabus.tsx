@@ -119,7 +119,7 @@ export default function CourseSyllabus({
             <ListTree size={15} strokeWidth={1.7} />
             {t("Syllabus")}
           </h2>
-          <p className="mt-0.5 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {syllabus.total > 0
               ? t("{{covered}} of {{total}} units covered", {
                   covered: syllabus.covered,
@@ -133,7 +133,7 @@ export default function CourseSyllabus({
         <button
           type="button"
           onClick={() => setEditing((open) => !open)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[11.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
         >
           <Pencil size={12} />
           {editing ? t("Cancel") : syllabus.total > 0 ? t("Edit") : t("Add")}
@@ -164,21 +164,21 @@ export default function CourseSyllabus({
             placeholder={t(
               "One unit per line. Add keywords after a | so DeepTutor can tell which questions belong to it:\n\nProcesses and threads | context switch, scheduling\nVirtual memory | address translation, page replacement",
             )}
-            className="w-full resize-y rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 font-mono text-[12px] leading-relaxed text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ring)]"
+            className="w-full resize-y rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 font-mono text-[12px] leading-relaxed text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ring)]"
           />
           <div className="mt-2 flex justify-end">
             <button
               type="button"
               onClick={save}
               disabled={saving}
-              className="rounded-lg bg-[var(--foreground)] px-3 py-1.5 text-[11.5px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {saving ? t("Saving") : t("Save")}
             </button>
           </div>
         </div>
       ) : units.length === 0 ? (
-        <p className="mt-3 rounded-xl border border-dashed border-[var(--border)] px-3 py-4 text-center text-[11.5px] text-[var(--muted-foreground)]">
+        <p className="mt-3 rounded-lg border border-dashed border-[var(--border)] px-3 py-4 text-center text-[12px] text-[var(--muted-foreground)]">
           {t(
             "Paste the subject outline and every number on this page gains a denominator.",
           )}
@@ -190,7 +190,7 @@ export default function CourseSyllabus({
             return (
               <li key={unit.id}>
                 <label
-                  className={`flex cursor-pointer items-start gap-2.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${
+                  className={`flex cursor-pointer items-start gap-2.5 rounded-sm px-2 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${
                     isNext ? "bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]" : ""
                   }`}
                 >
@@ -204,7 +204,7 @@ export default function CourseSyllabus({
                   />
                   <span
                     aria-hidden
-                    className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                    className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                       unit.covered
                         ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                         : "border-[var(--border)]"
@@ -223,7 +223,7 @@ export default function CourseSyllabus({
                       {unit.position + 1}. {unit.title}
                     </span>
                     {unit.topics.length > 0 ? (
-                      <span className="mt-0.5 block truncate text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                      <span className="mt-0.5 block truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                         {unit.topics.join(" · ")}
                       </span>
                     ) : null}
@@ -235,7 +235,7 @@ export default function CourseSyllabus({
                       )}
                       side="top"
                     >
-                      <span className="mt-0.5 shrink-0 text-[10.5px] text-[var(--muted-foreground)]">
+                      <span className="mt-0.5 shrink-0 text-[12px] text-[var(--muted-foreground)]">
                         {t("{{count}} wrong", { count: unit.wrong_questions })}
                       </span>
                     </Tooltip>

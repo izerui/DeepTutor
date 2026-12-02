@@ -38,7 +38,7 @@ export const LEARNING_SURFACES: readonly LearningSurface[] = [
     ],
     unit: '{{count}} books',
     icon: BookOpen,
-    accent: 'bg-amber-500/10 text-amber-600',
+    accent: 'bg-well text-ink-tag',
   },
   {
     kind: 'mastery',
@@ -54,7 +54,7 @@ export const LEARNING_SURFACES: readonly LearningSurface[] = [
     ],
     unit: '{{count}} paths',
     icon: Route,
-    accent: 'bg-emerald-500/10 text-emerald-600',
+    accent: 'bg-well text-ink-tag',
   },
   {
     kind: 'practice',
@@ -69,7 +69,7 @@ export const LEARNING_SURFACES: readonly LearningSurface[] = [
     ],
     unit: '{{count}} questions',
     icon: ClipboardCheck,
-    accent: 'bg-sky-500/10 text-sky-600',
+    accent: 'bg-well text-ink-tag',
   },
   {
     kind: 'reading',
@@ -85,7 +85,7 @@ export const LEARNING_SURFACES: readonly LearningSurface[] = [
     ],
     unit: '{{count}} collections',
     icon: BookText,
-    accent: 'bg-sky-500/10 text-sky-600',
+    accent: 'bg-well text-ink-tag',
   },
 
 ] as const

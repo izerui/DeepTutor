@@ -74,13 +74,13 @@ export function WorkspaceResourcePicker({
         const items = catalog?.[key] ?? []
         const missing = (selected ?? []).filter(id => !items.some(item => item.id === id))
         return (
-          <fieldset key={key} className="rounded-lg border border-[var(--border)] p-3">
+          <fieldset key={key} className="rounded-sm border border-[var(--border)] p-3">
             <legend className="px-1 text-xs font-medium">{t(label)}</legend>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <select
                 aria-label={t('{{resource}} assignment mode', { resource: t(label) })}
                 value={selected === null ? 'inherit' : 'selected'}
-                className="max-w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-xs"
+                className="max-w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-xs"
                 onChange={event =>
                   onChange({ ...value, [key]: event.target.value === 'inherit' ? null : [] })
                 }
@@ -117,7 +117,7 @@ export function WorkspaceResourcePicker({
                   {items.map(item => (
                     <label
                       key={item.id}
-                      className="flex cursor-pointer items-start gap-2 rounded-md p-2 hover:bg-[var(--muted)]"
+                      className="flex cursor-pointer items-start gap-2 rounded-xs p-2 hover:bg-[var(--muted)]"
                     >
                       <input
                         className="mt-0.5"

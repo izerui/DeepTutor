@@ -85,7 +85,7 @@ export default function SimpleMarkdownRenderer({
     ),
     pre: ({ children }: any) => <div dir="ltr">{children}</div>,
     code: ({ node, children }: any) => (
-      <code className="rounded bg-[var(--muted)] px-1 py-0.5 font-mono text-[0.95em] text-[var(--foreground)]">
+      <code className="rounded-xs bg-[var(--muted)] px-1 py-0.5 font-mono text-[0.95em] text-[var(--foreground)]">
         {String(children).replace(/\n$/, "")}
       </code>
     ),
@@ -100,7 +100,7 @@ export default function SimpleMarkdownRenderer({
     li: ({ node, ...props }: any) => <li className="my-0.5 pl-0" {...props} />,
     table: ({ node, children, ...props }: any) =>
       hasRenderableChildren(children) ? (
-        <div className="my-1 overflow-x-auto rounded border border-[color-mix(in_srgb,var(--border)_50%,transparent)]">
+        <div className="my-1 overflow-x-auto rounded-xs border border-[color-mix(in_srgb,var(--border)_50%,transparent)]">
           <table className="min-w-full text-[inherit]" {...props}>
             {children}
           </table>
@@ -236,7 +236,7 @@ export default function SimpleMarkdownRenderer({
     table: ({ node, children, ...props }: any) =>
       hasRenderableChildren(children) ? (
         <div
-          className={`overflow-x-auto rounded-lg border border-[var(--border)] shadow-sm ${gap}`}
+          className={`overflow-x-auto rounded-sm border border-[var(--border)] shadow-sm ${gap}`}
         >
           <table
             className="min-w-full divide-y divide-[var(--border)] text-sm"
@@ -281,9 +281,9 @@ export default function SimpleMarkdownRenderer({
         // apply only through RichCodeBlock when rich code rendering is enabled.
         return (
           <div
-            className={`md-code-block ${gap} overflow-hidden rounded-xl border border-[var(--border)] bg-[#1f2937]`}
+            className={`md-code-block ${gap} overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-dark)]`}
           >
-            <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-[#e5e7eb]">
+            <pre className="overflow-x-auto p-4 text-sm leading-relaxed text-[var(--on-dark)]">
               <code className="md-code-block__code" {...props}>
                 {raw}
               </code>
@@ -295,7 +295,7 @@ export default function SimpleMarkdownRenderer({
       return (
         <code
           dir="ltr"
-          className="md-inline-code rounded bg-[var(--muted)] px-1.5 py-0.5 font-mono text-[0.875em] text-[var(--foreground)]"
+          className="md-inline-code rounded-xs bg-[var(--muted)] px-1.5 py-0.5 font-mono text-[0.875em] text-[var(--foreground)]"
           {...props}
         >
           {children}
@@ -382,7 +382,7 @@ export default function SimpleMarkdownRenderer({
     },
     img: ({ node, src, alt, ...props }: any) => {
       const attachmentName = parseAttachmentHref(src);
-      const className = `${gap} inline-block max-w-full rounded-lg border border-[var(--border)]`;
+      const className = `${gap} inline-block max-w-full rounded-sm border border-[var(--border)]`;
       if (attachmentName) {
         return (
           <InlineWorkspaceImage
@@ -417,7 +417,7 @@ export default function SimpleMarkdownRenderer({
           type="checkbox"
           checked={checked}
           readOnly
-          className="mr-2 h-4 w-4 rounded border-[var(--border)] align-middle accent-[var(--primary)]"
+          className="mr-2 h-4 w-4 rounded-xs border-[var(--border)] align-middle accent-[var(--primary)]"
           {...props}
         />
       ) : null,
@@ -430,7 +430,7 @@ export default function SimpleMarkdownRenderer({
     details: ({ node, children, ...props }: any) =>
       hasRenderableDetailsBody(children) ? (
         <details
-          className={`${gap} rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2`}
+          className={`${gap} rounded-sm border border-[var(--border)] bg-[var(--card)] px-4 py-2`}
           {...props}
         >
           {children}
@@ -470,7 +470,7 @@ export default function SimpleMarkdownRenderer({
   );
 
   const rootClasses = isTrace
-    ? "md-renderer max-w-none font-sans text-[11px] leading-[1.55] text-[var(--muted-foreground)]"
+    ? "md-renderer max-w-none font-sans text-[12px] leading-[1.55] text-[var(--muted-foreground)]"
     : variant === "prose"
       ? "md-renderer prose max-w-none font-serif"
       : "md-renderer prose prose-sm max-w-none font-serif";

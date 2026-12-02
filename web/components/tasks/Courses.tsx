@@ -94,7 +94,7 @@ export function CourseAuthorView({
         </form>
         {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
         {courses === null ? (
-          <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />
+          <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
         ) : courses.length === 0 ? (
           <p className="text-[12.5px] text-[var(--muted-foreground)]">
             {t("No courses yet. A course puts its lessons in order.")}
@@ -104,9 +104,9 @@ export function CourseAuthorView({
             {courses.map((course) => (
               <li key={course.id}>
                 <button type="button" onClick={() => { setSelected(course.id); setLesson(null); }}
-                  className={`w-full rounded-lg px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${selected === course.id ? "bg-[var(--muted)]" : ""}`}>
+                  className={`w-full rounded-sm px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${selected === course.id ? "bg-[var(--muted)]" : ""}`}>
                   <span className="block truncate font-medium text-[var(--foreground)]">{course.title}</span>
-                  <span className="text-[11.5px] text-[var(--muted-foreground)]">
+                  <span className="text-[12px] text-[var(--muted-foreground)]">
                     {t(STATUS_LABEL[course.status])} · {t("{{count}} lessons", { count: course.task_count })}
                   </span>
                 </button>
@@ -119,16 +119,16 @@ export function CourseAuthorView({
             <h2 id="lessons-in-no-course" className="px-1 text-[12.5px] font-semibold text-[var(--foreground)]">
               {t("Lessons in no course")}
             </h2>
-            <p className="px-1 text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="px-1 text-[12px] text-[var(--muted-foreground)]">
               {t("Add them to a course from the course editor, or open one to delete or withdraw it.")}
             </p>
             <ul className="space-y-1">
               {loose.map((task) => (
                 <li key={task.id}>
                   <button type="button" onClick={() => { setSelected(null); setLesson(task.id); }}
-                    className={`w-full rounded-lg px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${lesson === task.id ? "bg-[var(--muted)]" : ""}`}>
+                    className={`w-full rounded-sm px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${lesson === task.id ? "bg-[var(--muted)]" : ""}`}>
                     <span className="block truncate font-medium text-[var(--foreground)]">{task.title}</span>
-                    <span className="text-[11.5px] text-[var(--muted-foreground)]">
+                    <span className="text-[12px] text-[var(--muted-foreground)]">
                       {t(KIND_LABEL[task.kind])} · {t(STATUS_LABEL[task.status])}
                     </span>
                   </button>
@@ -154,14 +154,14 @@ export function CourseAuthorView({
             onOpenTask={setLesson} onDeleted={() => { setSelected(null); refresh(); }} />
         ) : courses !== null && courses.length === 0 ? (
           // Polish batch §4: nothing created yet: lead to making the first course.
-          <div className="flex h-40 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]" data-testid="created-courses-empty">
+          <div className="flex h-40 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]" data-testid="created-courses-empty">
             <p>{t("You have not created a course yet. Give it a title, then add lessons.")}</p>
             <button type="button" className={primaryClass} onClick={() => titleInput.current?.focus()}>
               {t("Create your first course")}
             </button>
           </div>
         ) : (
-          <div className="flex h-40 items-center justify-center rounded-xl border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
+          <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
             {t("Pick a course or create one.")}
           </div>
         )}
@@ -212,7 +212,7 @@ function CourseEditor({
     }
   };
 
-  if (!course) return error ? <p role="alert" className="text-[12px] text-red-600">{error}</p> : null;
+  if (!course) return error ? <p role="alert" className="text-[12px] text-destructive">{error}</p> : null;
   const editable = course.status !== "archived";
   const ids = course.tasks.map((task) => task.id);
   const move = (index: number, by: number) => {
@@ -224,7 +224,7 @@ function CourseEditor({
   const addable = mine.filter((task) => task.status !== "archived" && !ids.includes(task.id));
 
   return (
-    <fieldset disabled={busy} className="space-y-4 rounded-xl border border-[var(--border)] p-4" data-testid="course-editor">
+    <fieldset disabled={busy} className="space-y-4 rounded-lg border border-[var(--border)] p-4" data-testid="course-editor">
       <div className="space-y-1">
         <input aria-label={t("Course title")} className={`${inputClass} text-[15px] font-semibold`} defaultValue={course.title}
           disabled={!editable}
@@ -237,7 +237,7 @@ function CourseEditor({
 
       <div className="space-y-2">
         <h3 className="text-[13px] font-medium">{t("Lessons in order")}</h3>
-        <p className="text-[11.5px] text-[var(--muted-foreground)]">
+        <p className="text-[12px] text-[var(--muted-foreground)]">
           {t("The order is a suggestion; learners can take the lessons in any order.")}
         </p>
         {course.tasks.length === 0 ? (
@@ -245,17 +245,17 @@ function CourseEditor({
         ) : (
           <ol className="space-y-1">
             {course.tasks.map((task, index) => (
-              <li key={task.id} className="flex items-center gap-2 rounded-lg border border-[var(--border)] px-2 py-1.5 text-[12.5px]">
+              <li key={task.id} className="flex items-center gap-2 rounded-sm border border-[var(--border)] px-2 py-1.5 text-[12.5px]">
                 <span className="w-5 text-right tabular-nums text-[var(--muted-foreground)]">{index + 1}.</span>
                 <button type="button" className="min-w-0 flex-1 truncate text-left font-medium hover:underline" onClick={() => onOpenTask(task.id)}>
                   {task.title}
                 </button>
-                <span className="text-[11px] text-[var(--muted-foreground)]">
+                <span className="text-[12px] text-[var(--muted-foreground)]">
                   {t(KIND_LABEL[task.kind])} · {t(STATUS_LABEL[task.status])}
                 </span>
                 {/* Audit fix B §5: learners see this lesson closed until it asks for something else. */}
                 {task.target_archived && (
-                  <span className="rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-amber-700"
+                  <span className="rounded-full bg-warning-surface px-1.5 py-0.5 text-[12px] font-medium text-warning-foreground"
                     data-testid="lesson-target-archived">
                     {t("You archived what this lesson asks for; learners cannot open it.")}
                   </span>
@@ -279,7 +279,7 @@ function CourseEditor({
           </ol>
         )}
         {editable && (
-          <form className="flex flex-wrap items-center gap-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2" data-testid="course-new-task" onSubmit={(event) => {
+          <form className="flex flex-wrap items-center gap-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2" data-testid="course-new-task" onSubmit={(event) => {
             event.preventDefault();
             const name = newTitle.trim();
             setNewTitle("");
@@ -309,7 +309,7 @@ function CourseEditor({
 
       {course.status === "draft" && (
         <>
-          <p className="text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {t("Publishing also publishes its draft lessons. Nobody receives the course until they join from the learning market; list it here once it is published.")}
           </p>
         </>
@@ -347,7 +347,7 @@ function CourseEditor({
       </div>
       {/* Traceability #5: what an administrator holds goes to a learner. */}
       {isAdmin && <HandOverPanel handOver={(recipientId) => handOverCourse(course.id, recipientId)} onDone={onDeleted} />}
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </fieldset>
   );
 }
@@ -396,18 +396,18 @@ export function LearnerCourses({
       {courses.map((course) => {
         const done = course.tasks.filter((task) => task.state === "completed").length;
         return (
-          <div key={course.id} className="rounded-xl border border-[var(--border)] p-3" data-testid="learner-course">
+          <div key={course.id} className="rounded-lg border border-[var(--border)] p-3" data-testid="learner-course">
             <button type="button" className="flex w-full flex-wrap items-center gap-2 text-left" onClick={() => setOpen(open === course.id ? null : course.id)}>
               <span className="text-[14px] font-medium">{course.title}</span>
               <SourceBadge provenance={course.provenance} />
               {course.unavailable && (
-                <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)]" data-testid="course-unavailable">
+                <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]" data-testid="course-unavailable">
                   {t("Course no longer available")}
                 </span>
               )}
               {/* Polish batch §1: out of the market by its author; still studied. */}
               {!course.unavailable && course.unlisted && <WithdrawnBadge unavailable={null} />}
-              <span className="text-[11.5px] text-[var(--muted-foreground)]">
+              <span className="text-[12px] text-[var(--muted-foreground)]">
                 {t("{{done}} / {{total}} done", { done, total: course.tasks.length })}
               </span>
             </button>
@@ -431,13 +431,13 @@ export function LearnerCourses({
                 <ol className="space-y-1">
                   {course.tasks.map((task, index) => (
                     <li key={task.key}>
-                      <button type="button" className="flex w-full flex-wrap items-center gap-2 rounded-lg px-2 py-1 text-left text-[12.5px] hover:bg-[var(--muted)]"
+                      <button type="button" className="flex w-full flex-wrap items-center gap-2 rounded-sm px-2 py-1 text-left text-[12.5px] hover:bg-[var(--muted)]"
                         onClick={() => onOpenTask(task)}>
                         <span className="w-5 text-right tabular-nums text-[var(--muted-foreground)]">{index + 1}.</span>
-                        <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${STATE_TONE[task.state]}`}>{t(STATE_LABEL[task.state])}</span>
+                        <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>{t(STATE_LABEL[task.state])}</span>
                         <span className="font-medium">{task.title}</span>
                         {task.target_archived && (
-                          <span className="text-[11px] text-[var(--muted-foreground)]">{t("Archived by its author")}</span>
+                          <span className="text-[12px] text-[var(--muted-foreground)]">{t("Archived by its author")}</span>
                         )}
                       </button>
                     </li>
@@ -468,7 +468,7 @@ export function LearningCoursesLink() {
         {courses.map((course) => (
           <li key={course.id}>
             <Link href={`/tasks?course=${encodeURIComponent(course.id)}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2 text-[13px] hover:border-[var(--ring)]">
+              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-[13px] hover:border-[var(--ring)]">
               {course.title}
               <SourceBadge provenance={course.provenance} />
             </Link>

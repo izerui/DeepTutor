@@ -201,7 +201,7 @@ export default function CourseNextStep({
             type="button"
             onClick={take}
             disabled={going}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:opacity-60"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:opacity-60"
           >
             {going ? t("Opening") : step.action.label}
             <ArrowRight size={13} />

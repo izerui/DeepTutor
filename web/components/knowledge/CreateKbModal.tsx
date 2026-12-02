@@ -633,7 +633,7 @@ export default function CreateKbModal({
             type="button"
             onClick={handleClose}
             disabled={submitting}
-            className="rounded-md px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+            className="rounded-xs px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
           >
             {t("Cancel")}
           </button>
@@ -641,7 +641,7 @@ export default function CreateKbModal({
             type="button"
             onClick={() => void handleSubmit()}
             disabled={!canSubmit}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -665,7 +665,7 @@ export default function CreateKbModal({
         />
 
         <div>
-          <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+          <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("Knowledge base name")}
           </label>
           <input
@@ -675,10 +675,10 @@ export default function CreateKbModal({
             disabled={submitting}
             placeholder={t("e.g. project-papers")}
             aria-invalid={nameProblems.length > 0}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           {nameProblems.length > 0 && (
-            <p className="mt-1 text-[11px] text-[var(--destructive)]">
+            <p className="mt-1 text-[12px] text-[var(--destructive)]">
               {t(
                 "A knowledge base name cannot contain {{chars}} — these separate paths and URLs.",
                 { chars: nameProblems.join(" ") },
@@ -697,7 +697,7 @@ export default function CreateKbModal({
               value={storageWorkspaceId}
               onChange={(event) => setStorageWorkspaceId(event.target.value)}
               disabled={submitting}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)]"
+              className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)]"
             >
               <option value="">{t("Account library")}</option>
               {storageWorkspaces
@@ -708,7 +708,7 @@ export default function CreateKbModal({
                   </option>
                 ))}
             </select>
-            <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+            <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
               {t("Documents and indexes are stored in the selected workspace.")}
             </p>
           </div>
@@ -752,7 +752,7 @@ export default function CreateKbModal({
                       lightRagIndexingDefaults,
                       llmCatalog.options,
                     ))) ? (
-                  <p role="alert" className="text-[12px] text-red-600">
+                  <p role="alert" className="text-[12px] text-destructive">
                     {t(
                       "Configure valid LightRAG defaults in Settings before creating a knowledge base.",
                     )}
@@ -824,8 +824,8 @@ export default function CreateKbModal({
         )}
 
         {error && (
-          <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
-            <pre className="whitespace-pre-wrap break-words font-mono text-[11px] leading-relaxed">
+          <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
+            <pre className="whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed">
               {error}
             </pre>
           </div>
@@ -890,7 +890,7 @@ function ModeToggle({
               <Icon className="h-3.5 w-3.5" />
               {opt.label}
             </span>
-            <span className="text-[11px] leading-snug text-[var(--muted-foreground)]">
+            <span className="text-[12px] leading-snug text-[var(--muted-foreground)]">
               {opt.hint}
             </span>
           </button>
@@ -954,7 +954,7 @@ function NewModeFields({
   return (
     <>
       <div>
-        <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1.5 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("Index engine")}
         </label>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -983,18 +983,18 @@ function NewModeFields({
                       <span className="truncate">{p.name}</span>
                     </span>
                     {needsKey ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-warning-surface px-1.5 py-0.5 text-[12px] font-medium text-warning-foreground">
                         {t("Needs key")}
                       </span>
                     ) : unavailable ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                         {t("Not installed")}
                       </span>
                     ) : selected ? (
                       <Check className="h-3.5 w-3.5 text-[var(--primary)]" />
                     ) : null}
                   </div>
-                  <span className="text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+                  <span className="text-[12px] leading-snug text-[var(--muted-foreground)]">
                     {p.description}
                   </span>
                 </button>
@@ -1003,7 +1003,7 @@ function NewModeFields({
                     href="https://dash.pageindex.ai/api-keys"
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 px-1 text-[10.5px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                    className="inline-flex items-center gap-1 px-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   >
                     {t("PageIndex API plans")}
                     <ExternalLink className="h-3 w-3" />
@@ -1014,7 +1014,7 @@ function NewModeFields({
           })}
         </div>
         {providerUnavailable && (
-          <div className="mt-2 flex items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-800">
+          <div className="mt-2 flex items-center justify-between gap-2 rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
             <span className="flex items-center gap-1.5">
               <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
               {providerNeedsKey
@@ -1030,7 +1030,7 @@ function NewModeFields({
               <button
                 type="button"
                 onClick={() => onConfigureProvider(provider)}
-                className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-amber-900 underline-offset-2 hover:underline"
+                className="shrink-0 rounded-xs px-2 py-1 text-[12px] font-medium text-warning-foreground underline-offset-2 hover:underline"
               >
                 {t("Configure")}
               </button>
@@ -1040,13 +1040,13 @@ function NewModeFields({
       </div>
 
       {activeProvider && (
-        <div className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] p-3">
+        <div className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] p-3">
           <div className="flex items-start justify-between gap-3">
             <div>
               <div className="text-[12px] font-medium text-[var(--foreground)]">
                 {t("Engine defaults")}
               </div>
-              <p className="mt-0.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+              <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                 {t(
                   "This knowledge base starts with the saved engine configuration.",
                 )}
@@ -1056,7 +1056,7 @@ function NewModeFields({
               <button
                 type="button"
                 onClick={() => onConfigureProvider(provider)}
-                className="inline-flex shrink-0 items-center gap-1 text-[11.5px] font-medium text-[var(--primary)] hover:underline"
+                className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-[var(--primary)] hover:underline"
               >
                 {t("Edit defaults")}
                 <ChevronRight className="h-3 w-3" />
@@ -1068,7 +1068,7 @@ function NewModeFields({
               {engineDefaultSummary.map((item) => (
                 <span
                   key={item}
-                  className="rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[10.5px] text-[var(--muted-foreground)]"
+                  className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12px] text-[var(--muted-foreground)]"
                 >
                   {item}
                 </span>
@@ -1082,14 +1082,14 @@ function NewModeFields({
 
       {modeOptions.length > 0 && (
         <div>
-          <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+          <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("Retrieval mode")}
           </label>
           <select
             value={retrievalMode}
             onChange={(event) => setRetrievalMode(event.target.value)}
             disabled={submitting}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           >
             <option value="">
               {t("Use engine default: {{mode}}", {
@@ -1102,7 +1102,7 @@ function NewModeFields({
               </option>
             ))}
           </select>
-          <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+          <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
             {t(
               "This override applies only to this knowledge base; the engine default stays unchanged.",
             )}
@@ -1112,7 +1112,7 @@ function NewModeFields({
 
       {isPageIndexOSS && (
         <div>
-          <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+          <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("Index mode")}
             <span className="ml-2 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
               · {t("optional")}
@@ -1124,7 +1124,7 @@ function NewModeFields({
               setPageIndexMode(event.target.value as "" | "flash" | "standard")
             }
             disabled={submitting}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           >
             <option value="">
               {t("Default — Flash, summaries and full optimization")}
@@ -1132,7 +1132,7 @@ function NewModeFields({
             <option value="flash">{t("Flash")}</option>
             <option value="standard">{t("Standard")}</option>
           </select>
-          <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+          <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
             {t(
               "Uses the globally active LLM credential. Leaving this unset delegates to the PageIndex SDK default.",
             )}
@@ -1142,7 +1142,7 @@ function NewModeFields({
 
       {connectionForm ?? (
         <div>
-          <label className="mb-2 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+          <label className="mb-2 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("Initial documents")}
             <span className="ml-1 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
               ({t("optional")})
@@ -1164,7 +1164,7 @@ function NewModeFields({
             uploadPolicy={policyForProvider}
             disabled={submitting}
           />
-          <p className="mt-1.5 text-[11px] text-[var(--muted-foreground)]">
+          <p className="mt-1.5 text-[12px] text-[var(--muted-foreground)]">
             {t(
               "Skip for now — you can add GitHub sources or upload documents after creation.",
             )}
@@ -1203,7 +1203,7 @@ function LightRagServerFields({
   return (
     <div className="space-y-3">
       <div>
-        <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("Server URL")}
         </label>
         <div className="flex gap-2">
@@ -1212,13 +1212,13 @@ function LightRagServerFields({
             onChange={(event) => setServerUrl(event.target.value)}
             disabled={submitting}
             placeholder={EXAMPLE_SERVER_URL}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           <button
             type="button"
             onClick={onTest}
             disabled={submitting || probing || serverUrl.trim().length === 0}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {probing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1228,13 +1228,13 @@ function LightRagServerFields({
             {t("Test connection")}
           </button>
         </div>
-        <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+        <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
           {t(
             "The base URL of your running LightRAG server. Documents are indexed there — nothing is uploaded or copied.",
           )}
         </p>
         {usingSavedDefault && (
-          <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-emerald-700">
+          <p className="mt-1 inline-flex items-center gap-1 text-[12px] font-medium text-success-foreground">
             <Check className="h-3 w-3" />
             {t("Using saved engine default · editable for this KB")}
           </p>
@@ -1242,7 +1242,7 @@ function LightRagServerFields({
       </div>
 
       <div>
-        <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("API key")}
           <span className="ml-2 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
             · {t("optional")}
@@ -1255,12 +1255,12 @@ function LightRagServerFields({
           type="password"
           autoComplete="off"
           placeholder={t("Only if your server requires one")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
       </div>
 
       {hasSavedApiKey && !apiKey && usingSavedDefault && (
-        <p className="-mt-2 text-[11px] text-[var(--muted-foreground)]">
+        <p className="-mt-2 text-[12px] text-[var(--muted-foreground)]">
           {t(
             "The saved API key will be used. Enter a value only to override it.",
           )}
@@ -1281,7 +1281,7 @@ function ServerProbeVerdict({
 }) {
   if (!probe.ok) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+      <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
         <span className="flex items-center gap-1.5 font-medium">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           {t("Could not connect")}
@@ -1291,12 +1291,12 @@ function ServerProbeVerdict({
     );
   }
   return (
-    <div className="space-y-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
-      <div className="flex items-center gap-1.5 font-medium text-emerald-700">
+    <div className="space-y-1 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
+      <div className="flex items-center gap-1.5 font-medium text-success-foreground">
         <Check className="h-3.5 w-3.5 shrink-0" />
         {t("Connected to LightRAG server")}
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-[var(--muted-foreground)]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--muted-foreground)]">
         {probe.core_version && (
           <span>{t("Core {{version}}", { version: probe.core_version })}</span>
         )}
@@ -1343,7 +1343,7 @@ function WeKnoraFields({
   return (
     <div className="space-y-3">
       <div>
-        <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("Server URL")}
         </label>
         <div className="flex gap-2">
@@ -1352,13 +1352,13 @@ function WeKnoraFields({
             onChange={(event) => setServerUrl(event.target.value)}
             disabled={submitting}
             placeholder={EXAMPLE_SERVER_URL}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           <button
             type="button"
             onClick={onTest}
             disabled={testDisabled}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {probing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1368,7 +1368,7 @@ function WeKnoraFields({
             {t("Test connection")}
           </button>
         </div>
-        <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+        <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
           {t(
             "The base URL of your self-hosted WeKnora deployment. Documents remain there; DeepTutor only runs retrieval searches.",
           )}
@@ -1376,7 +1376,7 @@ function WeKnoraFields({
       </div>
 
       <div>
-        <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("WeKnora API key")}
         </label>
         <input
@@ -1386,12 +1386,12 @@ function WeKnoraFields({
           type="password"
           autoComplete="off"
           placeholder={t("Required to access your WeKnora knowledge base")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
       </div>
 
       <div>
-        <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("WeKnora knowledge base ID")}
         </label>
         <div className="relative">
@@ -1401,7 +1401,7 @@ function WeKnoraFields({
             onChange={(event) => setKnowledgeBaseId(event.target.value)}
             disabled={submitting}
             placeholder={t("WeKnora knowledge base ID")}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] py-2 pl-9 pr-3 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] py-2 pl-9 pr-3 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
         </div>
       </div>
@@ -1414,7 +1414,7 @@ function WeKnoraFields({
 function WeKnoraProbeVerdict({ probe, t }: { probe: WeKnoraProbe; t: TFn }) {
   if (!probe.ok) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+      <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
         <span className="flex items-center gap-1.5 font-medium">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           {t("Could not connect")}
@@ -1425,12 +1425,12 @@ function WeKnoraProbeVerdict({ probe, t }: { probe: WeKnoraProbe; t: TFn }) {
   }
 
   return (
-    <div className="space-y-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
-      <div className="flex items-center gap-1.5 font-medium text-emerald-700">
+    <div className="space-y-1 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
+      <div className="flex items-center gap-1.5 font-medium text-success-foreground">
         <Check className="h-3.5 w-3.5 shrink-0" />
         {t("Connected to WeKnora")}
       </div>
-      <div className="text-[11.5px] text-[var(--muted-foreground)]">
+      <div className="text-[12px] text-[var(--muted-foreground)]">
         {probe.knowledge_base_name
           ? t("Knowledge base {{name}}", {
               name: probe.knowledge_base_name,
@@ -1475,7 +1475,7 @@ function LinkModeFields({
   return (
     <>
       <div>
-        <label className="mb-1.5 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <label className="mb-1.5 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("Source")}
         </label>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -1511,16 +1511,16 @@ function LinkModeFields({
                     {selected ? (
                       <Check className="h-3.5 w-3.5 text-[var(--primary)]" />
                     ) : !enabled ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                         {t("Cloud index")}
                       </span>
                     ) : p.id === IMA_PROVIDER ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-1.5 py-0.5 text-[10px] font-medium text-sky-700">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-ink-tag">
                         {t("Read only")}
                       </span>
                     ) : null}
                   </div>
-                  <span className="text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+                  <span className="text-[12px] leading-snug text-[var(--muted-foreground)]">
                     {p.description}
                   </span>
                 </button>
@@ -1548,7 +1548,7 @@ function LinkModeFields({
                 <Check className="h-3.5 w-3.5 text-[var(--primary)]" />
               )}
             </div>
-            <span className="text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+            <span className="text-[12px] leading-snug text-[var(--muted-foreground)]">
               {t(
                 "Notes, excerpts and cards pushed in by the MarginNote 4 add-on.",
               )}
@@ -1560,7 +1560,7 @@ function LinkModeFields({
       {linkIsIma ? (
         connectionForm
       ) : linkIsMarginNote ? (
-        <p className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+        <p className="rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
           {t(
             "The library starts empty. Pair a device from its Devices tab, then enter the token in the MarginNote 4 add-on to start syncing.",
           )}
@@ -1568,7 +1568,7 @@ function LinkModeFields({
       ) : (
         <>
           <div>
-            <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+            <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
               {linkIsObsidian ? t("Vault path") : t("Folder path")}
             </label>
             <div className="flex gap-2">
@@ -1579,7 +1579,7 @@ function LinkModeFields({
                 placeholder={
                   linkIsObsidian ? EXAMPLE_VAULT_PATH : EXAMPLE_INDEX_PATH
                 }
-                className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+                className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
               />
               {!linkIsObsidian && (
                 <button
@@ -1588,7 +1588,7 @@ function LinkModeFields({
                   disabled={
                     submitting || probing || folderPath.trim().length === 0
                   }
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {probing ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1599,7 +1599,7 @@ function LinkModeFields({
                 </button>
               )}
             </div>
-            <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+            <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
               {linkIsObsidian
                 ? t("The absolute path to the vault folder on this machine.")
                 : t(
@@ -1618,7 +1618,7 @@ function LinkModeFields({
 function ProbeVerdict({ probe, t }: { probe: LinkedFolderProbe; t: TFn }) {
   if (!probe.ok) {
     return (
-      <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+      <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
         <span className="flex items-center gap-1.5 font-medium">
           <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
           {t("This folder can't be linked")}
@@ -1630,18 +1630,18 @@ function ProbeVerdict({ probe, t }: { probe: LinkedFolderProbe; t: TFn }) {
 
   const compatible = probe.embedding.compatible;
   return (
-    <div className="space-y-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
-      <div className="flex items-center gap-1.5 font-medium text-emerald-700">
+    <div className="space-y-2 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2.5 text-[12px]">
+      <div className="flex items-center gap-1.5 font-medium text-success-foreground">
         <Check className="h-3.5 w-3.5 shrink-0" />
         {t("Ready index found")}
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11.5px] text-[var(--muted-foreground)]">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--muted-foreground)]">
         {probe.version && <span className="font-mono">{probe.version}</span>}
         {probe.doc_count != null && (
           <span>{t("{{count}} documents", { count: probe.doc_count })}</span>
         )}
         {compatible === true && (
-          <span className="inline-flex items-center gap-1 text-emerald-700">
+          <span className="inline-flex items-center gap-1 text-success-foreground">
             <Check className="h-3 w-3" />
             {t("Embedding model matches")}
           </span>
@@ -1650,7 +1650,7 @@ function ProbeVerdict({ probe, t }: { probe: LinkedFolderProbe; t: TFn }) {
       {probe.warnings.map((warning, index) => (
         <p
           key={index}
-          className="flex items-start gap-1.5 leading-relaxed text-amber-700"
+          className="flex items-start gap-1.5 leading-relaxed text-warning-foreground"
         >
           <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
           <span>{warning}</span>

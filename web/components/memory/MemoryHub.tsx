@@ -104,7 +104,7 @@ export default function MemoryHub() {
           </button>
           <Link
             href="/settings#memory"
-            className="inline-flex items-center gap-1.5 rounded-md border border-transparent px-2.5 py-1 transition hover:bg-[var(--muted)]"
+            className="inline-flex items-center gap-1.5 rounded-xs border border-transparent px-2.5 py-1 transition hover:bg-[var(--muted)]"
           >
             {t("Memory settings")}
           </Link>
@@ -175,7 +175,7 @@ function GraphCallout() {
         }}
       />
       <div className="relative flex items-center gap-5">
-        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
+        <span className="grid h-12 w-12 shrink-0 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
           <Sparkles className="h-5 w-5" />
         </span>
         <div className="min-w-0 flex-1">
@@ -183,7 +183,7 @@ function GraphCallout() {
             <h3 className="text-[15px] font-semibold text-[var(--foreground)]">
               {t("Memory graph")}
             </h3>
-            <span className="rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)] px-2 py-0.5 text-[10.5px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+            <span className="rounded-full border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)] px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
               {t("New")}
             </span>
           </div>
@@ -224,10 +224,10 @@ function LayerCard({
       className="group flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition hover:-translate-y-[1px] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-sm"
     >
       <div className="flex items-start justify-between">
-        <span className="grid h-9 w-9 place-items-center rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
+        <span className="grid h-9 w-9 place-items-center rounded-sm bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
           <Icon className="h-4 w-4" />
         </span>
-        <span className="rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-[10.5px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <span className="rounded-full border border-[var(--border)] bg-[var(--background)] px-2 py-0.5 text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {tag}
         </span>
       </div>

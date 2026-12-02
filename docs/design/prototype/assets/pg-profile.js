@@ -257,20 +257,20 @@ const PF_CSS = `
 .pf-up{cursor:pointer}
 .pf-err{color:var(--bad);font-size:13px;min-height:0}
 .pf-err:empty{display:none}
-.pf-meter{height:5px;border-radius:3px;background:#ECEAE3;overflow:hidden;margin-top:4px}
+.pf-meter{height:5px;border-radius:999px;background:#ECEAE3;overflow:hidden;margin-top:4px}
 .pf-meter i{display:block;height:100%;width:0;transition:width .25s}
-.pf-danger{border-color:#EBD3CC}
+.pf-danger{border-color:#E7C9C0}
 .pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pf-st{background:var(--inset);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
 .pf-st .n{font-size:24px}
 .pf-st .n small{font-size:13px;margin-left:3px;font-family:var(--sans);font-weight:400;color:var(--sub)}
 .pf-subj{display:flex;align-items:center;gap:12px;padding:8px 0}
-.pf-bar{height:7px;border-radius:4px;background:#ECEAE3;overflow:hidden;margin-top:6px}
+.pf-bar{height:7px;border-radius:999px;background:#ECEAE3;overflow:hidden;margin-top:6px}
 .pf-bar i{display:block;height:100%;background:var(--ok)}
 .pf-pct{width:40px;text-align:right;font-weight:600}
 .pf-week{display:flex;align-items:flex-end;gap:12px;height:140px}
 .pf-wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
-.pf-wd i{display:block;width:100%;max-width:36px;background:#CADBCF;border-radius:6px 6px 2px 2px}
+.pf-wd i{display:block;width:100%;max-width:36px;background:#CADBCF;border-radius:5px 5px 3px 3px}
 .pf-wd i.now{background:var(--ok)}
 .pf-handoff{display:flex;gap:18px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--inset)}
 .pf-qr{border:1px solid var(--line);border-radius:10px;overflow:hidden;line-height:0;flex:none}

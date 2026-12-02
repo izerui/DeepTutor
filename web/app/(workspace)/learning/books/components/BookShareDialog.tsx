@@ -112,10 +112,10 @@ function SharingForm({ book, isAdmin, onClose, onChanged }: {
     onClose={onClose} closeLabel={t("Close")} busy={busy} size={makingPublic ? "md" : "lg"}
     footer={<>
       <button type="button" data-autofocus disabled={busy} onClick={onClose}
-        className="rounded-lg px-3 py-1.5 text-sm disabled:opacity-40">{t("Cancel")}</button>
+        className="rounded-sm px-3 py-1.5 text-sm disabled:opacity-40">{t("Cancel")}</button>
       <button type="button" disabled={busy || !sharing?.can_set_visibility || blocked}
         onClick={() => void confirm()}
-        className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-sm text-[var(--primary-foreground)] disabled:opacity-40">
+        className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-sm text-[var(--primary-foreground)] disabled:opacity-40">
         {makingPublic ? t("Make public") : impact ? t("Make it private anyway") : t("Make private")}
       </button>
     </>}>
@@ -132,18 +132,18 @@ function SharingForm({ book, isAdmin, onClose, onChanged }: {
           <span className="break-words">{kb.name}</span>
           <select aria-label={kb.name} disabled={busy} value={choices[kb.kb_id] ?? kb.default}
             onChange={event => setChoices(current => ({ ...current, [kb.kb_id]: event.target.value as BookKbChoice }))}
-            className="max-w-full rounded border border-[var(--border)] bg-[var(--card)] p-2 text-xs">
+            className="max-w-full rounded-xs border border-[var(--border)] bg-[var(--card)] p-2 text-xs">
             <option value="make_public">{t("Make public")}</option>
             <option value="reference_only">{t("Readable through this book")}</option>
           </select>
         </label>)}
       </fieldset>}
-      {makingPublic && issues.length > 0 && <ul className="space-y-1 text-amber-700">
+      {makingPublic && issues.length > 0 && <ul className="space-y-1 text-warning-foreground">
         {issues.map(issue => <li key={`${issue.ref}:${issue.kb_id}`}>{issue.name}: {t(ISSUE_MESSAGES[issue.code])}</li>)}
       </ul>}
       {makingPublic && !!sharing?.kbs.missing.length && <p>{t("Some knowledge bases of this book no longer exist: {{items}}", { items: sharing.kbs.missing.join(", ") })}</p>}
       {!makingPublic && otherReferences.total > 0 && !impact && <p>{describeOtherReferences(otherReferences, t)}</p>}
-      {!makingPublic && impact && <p role="alert" className="whitespace-pre-line text-amber-700">
+      {!makingPublic && impact && <p role="alert" className="whitespace-pre-line text-warning-foreground">
         {describeWithdrawalImpact(impact, t)}
       </p>}
       {isAdmin && makingPublic && issues.length > 0 && <label className="flex items-start gap-2">
@@ -155,7 +155,7 @@ function SharingForm({ book, isAdmin, onClose, onChanged }: {
         <ListingPanel kind="book" itemId={sharing.book_id} onChanged={onChanged}
           makePublic={makingPublic ? makePublicForListing : undefined} />
       )}
-      {error && <p role="alert" className="break-words text-red-600">{error}</p>}
+      {error && <p role="alert" className="break-words text-destructive">{error}</p>}
     </div>
   </Dialog>;
 }

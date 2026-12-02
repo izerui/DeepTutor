@@ -156,7 +156,7 @@ export default function LightRagRoleModelsEditor({
           }}
         />
         {baseOption && (
-          <p className="text-[11px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {t("Currently effective")}: {baseOption.provider_label || baseOption.profile_name} ·{" "}
             {baseOption.model_name} ·{" "}
             {models?.base.reasoning_effort || t("Auto")}
@@ -185,13 +185,13 @@ export default function LightRagRoleModelsEditor({
           return (
             <fieldset
               key={role}
-              className="space-y-3 rounded-lg border border-[var(--border)] p-3"
+              className="space-y-3 rounded-sm border border-[var(--border)] p-3"
               disabled={disabled}
             >
               <legend className="px-1 text-[12px] font-medium text-[var(--foreground)]">
                 {role.toUpperCase()}
               </legend>
-              <p className="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+              <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                 {t(ROLE_DESCRIPTIONS[role])}
               </p>
               <label className="block text-xs font-medium">
@@ -199,7 +199,7 @@ export default function LightRagRoleModelsEditor({
                 <select
                   aria-label={`${role.toUpperCase()} ${t("Model")}`}
                   value={selectionKey}
-                  className="mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2"
+                  className="mt-1 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2"
                   onChange={(event) => {
                     const next = event.target.value;
                     if (next === "disabled" || next === "inherit") {
@@ -302,7 +302,7 @@ export default function LightRagRoleModelsEditor({
                 />
               )}
               {effectiveOption && value.mode !== "disabled" && (
-                <p className="text-[11px] text-[var(--muted-foreground)]">
+                <p className="text-[12px] text-[var(--muted-foreground)]">
                   {t("Currently effective")}: {effectiveOption.provider_label || effectiveOption.profile_name} ·{" "}
                   {effectiveOption.model_name} ·{" "}
                   {effective?.reasoning_effort || t("Auto")}
@@ -316,12 +316,12 @@ export default function LightRagRoleModelsEditor({
                     option.model_id === effective?.model_id &&
                     option.supports_vision,
                 ) && (
-                  <p className="text-xs text-red-600">
+                  <p className="text-xs text-destructive">
                     {t("The selected VLM model does not support image inputs.")}
                   </p>
                 )}
               {value.mode !== "disabled" && (
-                <details className="rounded-lg border border-[var(--border)] px-3 py-2">
+                <details className="rounded-sm border border-[var(--border)] px-3 py-2">
                   <summary className="cursor-pointer text-xs font-medium">
                     {t("Advanced")}
                   </summary>
@@ -337,7 +337,7 @@ export default function LightRagRoleModelsEditor({
                       onChange={(event) =>
                         update({ max_async: Number(event.target.value) })
                       }
-                      className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--background)] p-2"
+                      className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] p-2"
                     />
                   </label>
                   <label className="text-xs">
@@ -351,7 +351,7 @@ export default function LightRagRoleModelsEditor({
                       onChange={(event) =>
                         update({ timeout: Number(event.target.value) })
                       }
-                      className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--background)] p-2"
+                      className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] p-2"
                     />
                   </label>
                   </div>

@@ -16,7 +16,7 @@
   "Manage library": "管理资源库",
   "Keeps existing access rules. Newly available resources are included automatically.": "沿用原有访问规则，无需逐项分配。知识库保留该空间原有的可用范围。",
   "Loading resources…": "正在加载资源…",
-  "No resources available. Add resources in Learning Space first.": "暂无可用资源，请先在学习空间添加。",
+  "No resources available. Add resources in Learning Space first.": "还没有可用的资源，先在学习空间里添加。",
   "Currently unavailable": "当前不可用",
   "Resource missing or access removed": "资源已不存在或访问权限已取消",
   "{{count}} resources selected": "已选择 {{count}} 项资源",

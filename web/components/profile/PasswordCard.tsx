@@ -16,10 +16,10 @@ export function PasswordCard({ onChanged }: { onChanged?: () => void }) {
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const field =
-    "h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)]";
+    "h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)]";
   return (
     <form
-      className="space-y-3 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6"
+      className="space-y-3 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
       onSubmit={(event) => {
         event.preventDefault();
         if (next !== confirm) {

@@ -18,7 +18,7 @@ import {
 
 const loading = () => (
   <div
-    className="min-h-48 animate-pulse rounded-xl bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
+    className="min-h-48 animate-pulse rounded-lg bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
     aria-busy="true"
   />
 );
@@ -264,7 +264,7 @@ export default function SettingsPageContent({ section }: { section: string }) {
               href={settingsAnchorHref(item.key)}
               scroll={false}
               aria-current={item.key === key ? "page" : undefined}
-              className={`rounded-lg px-3 py-2 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${item.key === key ? "bg-[var(--accent)] font-medium" : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]"}`}
+              className={`rounded-sm px-3 py-2 text-[13px] outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${item.key === key ? "bg-[var(--accent)] font-medium" : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--accent)_50%,transparent)]"}`}
             >
               {zh ? item.label.zh : t(item.label.en)}
             </Link>

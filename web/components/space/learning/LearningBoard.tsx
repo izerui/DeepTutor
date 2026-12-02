@@ -22,14 +22,14 @@ import { ObjectiveDetail } from "./ObjectiveDetail";
 import { formatRelative, knowledgeTypeLabel } from "./format";
 
 const STATUS_BORDER: Record<ObjectiveStatus, string> = {
-  mastered: "border-green-500/50",
-  learning: "border-yellow-500/50",
+  mastered: "border-success-line",
+  learning: "border-warning-line",
   new: "border-[var(--border)]",
 };
 
 const STATUS_ICON: Record<ObjectiveStatus, React.ReactNode> = {
-  mastered: <CircleCheck className="h-3.5 w-3.5 text-green-500" />,
-  learning: <CircleDot className="h-3.5 w-3.5 text-yellow-500" />,
+  mastered: <CircleCheck className="h-3.5 w-3.5 text-success" />,
+  learning: <CircleDot className="h-3.5 w-3.5 text-warning" />,
   new: <Circle className="h-3.5 w-3.5 text-[var(--muted-foreground)]" />,
 };
 
@@ -115,13 +115,13 @@ export function LearningBoard({
           {modules.map((module) => (
             <div
               key={module.id}
-              className="flex w-64 shrink-0 flex-col gap-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3"
+              className="flex w-64 shrink-0 flex-col gap-2 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3"
             >
               <div className="flex items-center justify-between gap-2">
                 <h3 className="min-w-0 truncate text-[13px] font-semibold text-[var(--foreground)]">
                   {module.name}
                 </h3>
-                <span className="shrink-0 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+                <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                   {module.mastered}/{module.total}
                 </span>
               </div>
@@ -134,7 +134,7 @@ export function LearningBoard({
                       type="button"
                       onClick={() => toggle(card.id)}
                       aria-expanded={open}
-                      className={`w-full rounded-lg border bg-[var(--card)] p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] ${STATUS_BORDER[card.status]}`}
+                      className={`w-full rounded-sm border bg-[var(--card)] p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] ${STATUS_BORDER[card.status]}`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <span className="text-[13px] leading-snug text-[var(--foreground)]">
@@ -142,7 +142,7 @@ export function LearningBoard({
                         </span>
                         {STATUS_ICON[card.status]}
                       </div>
-                      <div className="mt-2 flex items-center justify-between gap-2 text-[11px]">
+                      <div className="mt-2 flex items-center justify-between gap-2 text-[12px]">
                         <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[var(--muted-foreground)]">
                           {knowledgeTypeLabel(card.type, t)}
                         </span>
@@ -151,7 +151,7 @@ export function LearningBoard({
                         </span>
                       </div>
                       {card.next_review_at && (
-                        <div className="mt-1.5 flex items-center gap-1 text-[11px] text-[var(--muted-foreground)]">
+                        <div className="mt-1.5 flex items-center gap-1 text-[12px] text-[var(--muted-foreground)]">
                           <BookOpen className="h-3 w-3" />
                           {t("Review")} {formatRelative(card.next_review_at, zh)}
                         </div>
@@ -159,14 +159,14 @@ export function LearningBoard({
                     </button>
 
                     {open && (
-                      <div className="mt-2 rounded-lg border border-[var(--border)] bg-[var(--card)] p-3">
+                      <div className="mt-2 rounded-sm border border-[var(--border)] bg-[var(--card)] p-3">
                         {loaded && report ? (
                           <>
                             <ObjectiveDetail report={report} zh={zh} />
                             <button
                               type="button"
                               onClick={() => onStartTutoring(card.name)}
-                              className="mt-2 flex h-8 w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                              className="mt-2 flex h-8 w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
                             >
                               <MessageSquare className="h-3.5 w-3.5" />
                               {t("Start tutoring")}

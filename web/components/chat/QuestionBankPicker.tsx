@@ -209,7 +209,7 @@ export default function QuestionBankPicker({
                     setFilter(value);
                     setActiveCategoryId(null);
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-[12px] transition-colors ${
                     active
                       ? "bg-[var(--muted)] font-medium text-[var(--foreground)]"
                       : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -231,7 +231,7 @@ export default function QuestionBankPicker({
                     setActiveCategoryId(cat.id);
                     setFilter("all");
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] transition-colors ${
+                  className={`inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-[12px] transition-colors ${
                     active
                       ? "bg-[var(--muted)] font-medium text-[var(--foreground)]"
                       : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -249,7 +249,7 @@ export default function QuestionBankPicker({
               value={activeMaterialId}
               onChange={(event) => setActiveMaterialId(event.target.value)}
               aria-label={t("Material")}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] text-[var(--foreground)] outline-none sm:max-w-xs"
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] text-[var(--foreground)] outline-none sm:max-w-xs"
             >
               <option value="">{t("All Materials")}</option>
               {materials.map((material) => (
@@ -267,21 +267,21 @@ export default function QuestionBankPicker({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search questions by content")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
             <button
               type="button"
               onClick={selectVisible}
               disabled={loading || !filteredEntries.length || filteredEntries.every((entry) => selectedById.has(entry.id))}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Select all")} ({filteredEntries.length})
             </button>
             <button
               type="button"
               onClick={() => setSelectedById(new Map())}
-              className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             >
               {t("Clear")}
             </button>
@@ -308,7 +308,7 @@ export default function QuestionBankPicker({
                       }`}
                     >
                       <div
-                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                           selected
                             ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                             : "border-[var(--border)] text-transparent"
@@ -320,24 +320,24 @@ export default function QuestionBankPicker({
                         <div className="flex flex-wrap items-center gap-1.5">
                           {entry.difficulty && (
                             <span
-                              className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium uppercase ${
+                              className={`rounded-xs px-1.5 py-0.5 text-[12px] font-medium uppercase ${
                                 entry.difficulty === "hard"
-                                  ? "bg-red-50 text-red-600"
+                                  ? "bg-destructive-soft text-destructive"
                                   : entry.difficulty === "medium"
-                                    ? "bg-amber-50 text-amber-600"
-                                    : "bg-green-50 text-green-600"
+                                    ? "bg-warning-surface text-warning-foreground"
+                                    : "bg-success-surface text-success"
                               }`}
                             >
                               {entry.difficulty}
                             </span>
                           )}
                           {entry.question_type && (
-                            <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+                            <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                               {entry.question_type}
                             </span>
                           )}
                           <span
-                            className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                            className={`rounded-xs px-1.5 py-0.5 text-[12px] font-semibold ${
                               questionResultBadge(entry).className
                             }`}
                           >
@@ -355,7 +355,7 @@ export default function QuestionBankPicker({
                           {entry.question}
                         </p>
                         {provenanceLabel(entry) && (
-                          <div className="mt-1 truncate text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
+                          <div className="mt-1 truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
                             {provenanceLabel(entry)}
                           </div>
                         )}
@@ -383,7 +383,7 @@ export default function QuestionBankPicker({
               type="button"
               onClick={handleApply}
               disabled={!selectedById.size && !initialSelected.length}
-              className="btn-primary rounded-xl bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {selectedById.size
                 ? t("Use Selected Questions ({{n}})", { n: selectedById.size })

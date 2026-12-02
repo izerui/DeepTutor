@@ -49,9 +49,9 @@ const INSTALLATION_LABELS: Record<InstallMode, string> = {
 };
 
 function jobTone(status: UpdateJobStatus) {
-  if (status === "failed") return "text-red-600";
-  if (status === "succeeded") return "text-emerald-700";
-  return "text-sky-700";
+  if (status === "failed") return "text-destructive";
+  if (status === "succeeded") return "text-success-foreground";
+  return "text-[var(--warning-foreground)]";
 }
 
 export default function AboutSettingsPage() {
@@ -207,8 +207,8 @@ export default function AboutSettingsPage() {
         />
         <div className="relative flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <div className="mb-2 flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <div className="mb-2 flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--muted-foreground)]">
+              <span className="h-1.5 w-1.5 rounded-full bg-success" />
               {t("Running version")}
             </div>
             <div className="font-serif text-[38px] font-semibold leading-none tracking-[-0.035em] text-[var(--foreground)]">
@@ -221,7 +221,7 @@ export default function AboutSettingsPage() {
                 href={status.release.url}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
               >
                 {t("Release notes")}
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -255,7 +255,7 @@ export default function AboutSettingsPage() {
       </section>
 
       {error && (
-        <div className="mb-7 flex items-start gap-2 border-l-2 border-red-500/70 py-1 pl-3 text-[12.5px] leading-relaxed text-red-600">
+        <div className="mb-7 flex items-start gap-2 border-l-2 border-destructive/70 py-1 pl-3 text-[12.5px] leading-relaxed text-destructive">
           <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
@@ -326,14 +326,14 @@ export default function AboutSettingsPage() {
           }
           control={
             <div className="flex items-center gap-2">
-              {upToDate && <Check className="h-3.5 w-3.5 text-emerald-500" />}
+              {upToDate && <Check className="h-3.5 w-3.5 text-success" />}
               <CodeValue value={latestVersion ?? "—"} />
             </div>
           }
         />
 
         {status?.release?.migration_warning && (
-          <div className="flex items-start gap-2 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-3.5 text-[12.5px] leading-relaxed text-amber-700">
+          <div className="flex items-start gap-2 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-3.5 text-[12.5px] leading-relaxed text-warning-foreground">
             <CircleAlert className="mt-0.5 h-4 w-4 shrink-0" />
             {t(
               "This release mentions migrations or breaking changes. Read the release notes before updating.",
@@ -343,7 +343,7 @@ export default function AboutSettingsPage() {
 
         {status?.release?.excerpt && (
           <div className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-4">
-            <div className="mb-2 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
+            <div className="mb-2 text-[12px] font-medium uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
               {status.release.name || t("What changed")}
             </div>
             <p className="max-w-2xl whitespace-pre-line text-[12.5px] leading-6 text-[var(--muted-foreground)]">
@@ -361,7 +361,7 @@ export default function AboutSettingsPage() {
             <p className="mb-3 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
               {t(status.installation.reason)}
             </p>
-            <code className="block overflow-x-auto rounded-lg bg-[color-mix(in_srgb,var(--accent)_60%,transparent)] px-3 py-2 text-[11.5px] text-[var(--foreground)]">
+            <code className="block overflow-x-auto rounded-sm bg-[color-mix(in_srgb,var(--accent)_60%,transparent)] px-3 py-2 text-[12px] text-[var(--foreground)]">
               {status.installation.command}
             </code>
           </div>
@@ -385,7 +385,7 @@ export default function AboutSettingsPage() {
               {t(`updateJob.${job.status}`)}
             </div>
             {job.error && (
-              <p className="mt-2 text-[12px] text-red-600">
+              <p className="mt-2 text-[12px] text-destructive">
                 {job.error}
               </p>
             )}
@@ -428,7 +428,7 @@ export default function AboutSettingsPage() {
 
 function CodeValue({ value }: { value: string }) {
   return (
-    <code className="rounded-md bg-[color-mix(in_srgb,var(--accent)_60%,transparent)] px-2 py-1 text-[11.5px] tabular-nums text-[var(--foreground)]">
+    <code className="rounded-xs bg-[color-mix(in_srgb,var(--accent)_60%,transparent)] px-2 py-1 text-[12px] tabular-nums text-[var(--foreground)]">
       {value}
     </code>
   );

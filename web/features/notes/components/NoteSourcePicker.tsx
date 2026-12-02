@@ -74,7 +74,7 @@ export default function NoteSourcePicker({
   }
   return (
     <PickerShell open onClose={onClose} ariaLabel={t('Reference a source')}>
-      <div className="w-[min(540px,90vw)] rounded-xl bg-[var(--card)] p-4">
+      <div className="w-[min(540px,90vw)] rounded-lg bg-[var(--card)] p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="text-sm font-medium">{t('Reference a source')}</h2>
           <button className="dt-note-button" onClick={onClose}>
@@ -85,7 +85,7 @@ export default function NoteSourcePicker({
           autoFocus
           aria-label={t('Search sources')}
           placeholder={t('Search sources')}
-          className="mb-3 w-full rounded bg-[var(--secondary)] p-2 text-sm"
+          className="mb-3 w-full rounded-xs bg-[var(--secondary)] p-2 text-sm"
           value={query}
           onChange={e => setQuery(e.target.value)}
         />
@@ -97,7 +97,7 @@ export default function NoteSourcePicker({
               <button
                 key={row.key}
                 disabled={busy}
-                className="block w-full rounded px-2 py-2 text-left text-sm hover:bg-[var(--secondary)]"
+                className="block w-full rounded-xs px-2 py-2 text-left text-sm hover:bg-[var(--secondary)]"
                 onClick={() => void select(row)}
               >
                 <span>{row.label}</span>
@@ -116,7 +116,7 @@ export default function NoteSourcePicker({
           )}
         </div>
         {error && (
-          <p role="alert" className="text-sm text-red-600">
+          <p role="alert" className="text-sm text-destructive">
             {error}
           </p>
         )}

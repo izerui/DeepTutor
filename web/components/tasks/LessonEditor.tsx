@@ -171,7 +171,7 @@ export function LessonEditor({
     }
   };
 
-  if (!task) return error ? <p role="alert" className="text-[12px] text-red-600">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (!task) return error ? <p role="alert" className="text-[12px] text-destructive">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   const draft = task.status === "draft";
   const save = (fields: Parameters<typeof updateTask>[1]) => {
     setTask({ ...task, ...fields } as TaskDetail);
@@ -207,7 +207,7 @@ export function LessonEditor({
       ) : null}
 
       {draft && !task.course_id && (
-        <p className="text-[11.5px] text-[var(--muted-foreground)]">
+        <p className="text-[12px] text-[var(--muted-foreground)]">
           {t("This lesson is in no course. Add it to a course; it is published with the course.")}
         </p>
       )}
@@ -235,7 +235,7 @@ export function LessonEditor({
       {isAdmin && !task.course_id && (
         <HandOverPanel handOver={(recipientId) => handOverTask(task.id, recipientId)} onDone={onDeleted} />
       )}
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
 
       {!draft && <LearnersTable task={task} />}
     </fieldset>
@@ -250,12 +250,12 @@ function LearnersTable({ task }: { task: TaskDetail }) {
       {task.students.length === 0 ? (
         <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nobody has joined yet.")}</p>
       ) : (
-        <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+        <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
           {task.students.map((learner) => (
             <li key={learner.id} className="flex flex-wrap items-center gap-2 p-3 text-[13px]">
               <span className="font-medium">{learner.username}</span>
-              {!learner.in_scope && <span className="text-[11.5px] text-[var(--muted-foreground)]">{t("No longer has access")}</span>}
-              <span className="text-[11.5px] text-[var(--muted-foreground)]">
+              {!learner.in_scope && <span className="text-[12px] text-[var(--muted-foreground)]">{t("No longer has access")}</span>}
+              <span className="text-[12px] text-[var(--muted-foreground)]">
                 {learner.completed
                   ? learner.self_reported ? t("Done (self-reported)") : t("Done")
                   : t("Not done")}

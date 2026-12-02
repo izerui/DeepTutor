@@ -58,7 +58,7 @@ export default function McpServerList({
     // duplicate its heading while it is open.
     if (editingName !== null) return null;
     return (
-      <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--card)_30%,transparent)] px-6 py-14 text-center">
+      <div className="flex flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--card)_30%,transparent)] px-6 py-14 text-center">
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
           <Plug className="h-4 w-4 text-[var(--muted-foreground)]" />
         </div>
@@ -75,7 +75,7 @@ export default function McpServerList({
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)]">
+    <div className="overflow-hidden rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)]">
       {names.map((name, idx) => {
         const cfg = servers[name];
         const status = statusByName.get(name);

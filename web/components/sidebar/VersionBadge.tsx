@@ -47,9 +47,9 @@ export function VersionBadge({ onNavigate, withLabel = false }: VersionBadgeProp
 
 
   const state = error
-    ? { dot: "bg-red-500", label: t("Status check failed") }
+    ? { dot: "bg-destructive", label: t("Status check failed") }
     : status?.update_available
-      ? { dot: "bg-amber-500", label: t("Update available") }
+      ? { dot: "bg-warning", label: t("Update available") }
       : status?.release
         ? {
             dot: "bg-[color-mix(in_srgb,var(--muted-foreground)_35%,transparent)]",
@@ -71,7 +71,7 @@ export function VersionBadge({ onNavigate, withLabel = false }: VersionBadgeProp
         href="/settings/about"
         prefetch={false}
         onClick={onNavigate}
-        className="flex min-h-8 items-center gap-2 rounded-md px-2.5 py-1.5 text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+        className="flex min-h-8 items-center gap-2 rounded-xs px-2.5 py-1.5 text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
       >
         <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${state.dot}`} />
         <span className="min-w-0 truncate">
@@ -89,7 +89,7 @@ export function VersionBadge({ onNavigate, withLabel = false }: VersionBadgeProp
         prefetch={false}
         onClick={onNavigate}
         aria-label={state.label as string}
-        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-background/50 hover:text-[var(--foreground)]"
+        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-background/50 hover:text-[var(--foreground)]"
       >
         <span
           aria-hidden="true"

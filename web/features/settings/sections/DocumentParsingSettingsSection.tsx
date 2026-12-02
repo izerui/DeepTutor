@@ -133,7 +133,7 @@ export default function DocumentParsingSettingsPage() {
       )}
 
       {!loading && error && (
-        <div className="mb-5 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-[13px] text-red-600">
+        <div className="mb-5 rounded-lg border border-destructive-line bg-destructive-soft px-4 py-3 text-[13px] text-destructive">
           {error}
         </div>
       )}
@@ -169,7 +169,7 @@ export default function DocumentParsingSettingsPage() {
                     onClick={() =>
                       !active && putDocumentParsing({ engine: engine.id })
                     }
-                    className={`flex items-start justify-between gap-4 rounded-xl border px-4 py-3 text-left transition-colors disabled:opacity-60 ${
+                    className={`flex items-start justify-between gap-4 rounded-lg border px-4 py-3 text-left transition-colors disabled:opacity-60 ${
                       active
                         ? "border-[var(--foreground)] bg-[var(--card)]"
                         : "border-[var(--border)] hover:border-[color-mix(in_srgb,var(--foreground)_40%,transparent)]"
@@ -181,12 +181,12 @@ export default function DocumentParsingSettingsPage() {
                           {nameKey ? t(nameKey) : engine.name}
                         </span>
                         {active && (
-                          <span className="rounded-full bg-[var(--foreground)] px-2 py-0.5 text-[10px] font-medium text-[var(--background)]">
+                          <span className="rounded-full bg-[var(--foreground)] px-2 py-0.5 text-[12px] font-medium text-[var(--background)]">
                             {t("Active")}
                           </span>
                         )}
                         {!engine.available && (
-                          <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[10px] text-[var(--muted-foreground)]">
+                          <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">
                             {t("Not installed")}
                           </span>
                         )}
@@ -313,8 +313,8 @@ function ReadinessBadge({ readiness }: { readiness?: Readiness }) {
     <span
       className={`inline-flex items-center gap-1 text-[12px] ${
         readiness.ready
-          ? "text-emerald-600"
-          : "text-amber-600"
+          ? "text-success"
+          : "text-warning-foreground"
       }`}
     >
       {readiness.ready ? (
@@ -336,7 +336,7 @@ function ReadinessNotice({ readiness }: { readiness?: Readiness }) {
   if (!readiness) return null;
   if (readiness.ready) {
     return (
-      <div className="flex items-center gap-1.5 py-3.5 text-[12px] text-emerald-600">
+      <div className="flex items-center gap-1.5 py-3.5 text-[12px] text-success">
         <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
         {t("Ready to parse.")}
       </div>
@@ -344,7 +344,7 @@ function ReadinessNotice({ readiness }: { readiness?: Readiness }) {
   }
   return (
     <div className="py-3.5">
-      <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-[12px] leading-relaxed text-amber-700">
+      <div className="flex items-start gap-2 rounded-sm border border-warning-line bg-warning-surface px-3 py-2.5 text-[12px] leading-relaxed text-warning-foreground">
         <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         <span className="min-w-0">{t(readiness.message)}</span>
       </div>
@@ -460,7 +460,7 @@ function DoclingPanel({
                 )
           }
           control={
-            <div className="inline-flex rounded-lg border border-[var(--border)] p-0.5">
+            <div className="inline-flex rounded-sm border border-[var(--border)] p-0.5">
               {DOCLING_MODES.map((m) => (
                 <button
                   key={m}
@@ -472,7 +472,7 @@ function DoclingPanel({
                       setTestResult(null);
                     }
                   }}
-                  className={`rounded-md px-3 py-1 text-[12px] font-medium transition-colors disabled:opacity-40 ${
+                  className={`rounded-xs px-3 py-1 text-[12px] font-medium transition-colors disabled:opacity-40 ${
                     mode === m
                       ? "bg-[var(--foreground)] text-[var(--background)]"
                       : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -539,8 +539,8 @@ function DoclingPanel({
                   <span
                     className={`inline-flex max-w-[40vw] items-center gap-1 text-[12px] ${
                       testResult.ok
-                        ? "text-emerald-600"
-                        : "text-red-600"
+                        ? "text-success"
+                        : "text-destructive"
                     }`}
                   >
                     {testResult.ok ? (
@@ -555,7 +555,7 @@ function DoclingPanel({
                   type="button"
                   onClick={testConnection}
                   disabled={testing || busy}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-opacity hover:opacity-80 disabled:opacity-40"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-opacity hover:opacity-80 disabled:opacity-40"
                 >
                   {testing && <Loader2 className="h-3 w-3 animate-spin" />}
                   {t("Test")}
@@ -770,8 +770,8 @@ function TikaPanel({
               <span
                 className={`inline-flex max-w-[40vw] items-center gap-1 text-[12px] ${
                   testResult.ok
-                    ? "text-emerald-600"
-                    : "text-red-600"
+                    ? "text-success"
+                    : "text-destructive"
                 }`}
               >
                 {testResult.ok ? (
@@ -786,7 +786,7 @@ function TikaPanel({
               type="button"
               onClick={testConnection}
               disabled={testing || busy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-opacity hover:opacity-80 disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-opacity hover:opacity-80 disabled:opacity-40"
             >
               {testing && <Loader2 className="h-3 w-3 animate-spin" />}
               {t("Test")}
@@ -941,7 +941,7 @@ function PyMuPDF4LLMPanel({
                   const v = Number(e.target.value);
                   if (Number.isFinite(v)) onSave({ image_dpi: v });
                 }}
-                className="w-24 rounded-lg border border-[var(--border)] bg-transparent px-2 py-1 text-[12px] text-[var(--foreground)]"
+                className="w-24 rounded-sm border border-[var(--border)] bg-transparent px-2 py-1 text-[12px] text-[var(--foreground)]"
               />
             }
           />
@@ -1042,7 +1042,7 @@ function LiteParsePanel({
               const v = Number(e.target.value);
               if (Number.isFinite(v) && v >= 0) onSave({ max_pages: v });
             }}
-            className="w-24 rounded-lg border border-[var(--border)] bg-transparent px-2 py-1 text-[12px] text-[var(--foreground)]"
+            className="w-24 rounded-sm border border-[var(--border)] bg-transparent px-2 py-1 text-[12px] text-[var(--foreground)]"
           />
         }
       />
@@ -1176,10 +1176,10 @@ function JobLog({
       <div
         className={`mb-2 inline-flex items-center gap-1.5 text-[12px] ${
           job.state === "done"
-            ? "text-emerald-600"
+            ? "text-success"
             : job.state === "running"
               ? "text-[var(--muted-foreground)]"
-              : "text-red-600"
+              : "text-destructive"
         }`}
       >
         {job.state === "running" ? (
@@ -1196,7 +1196,7 @@ function JobLog({
             : job.message || job.state}
       </div>
       {job.lines.length > 0 && (
-        <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+        <pre className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] px-3 py-2 font-mono text-[12px] leading-relaxed text-[var(--muted-foreground)]">
           {job.lines.join("\n")}
         </pre>
       )}
@@ -1223,7 +1223,7 @@ function JobButton({
       <button
         type="button"
         onClick={onCancel}
-        className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-opacity hover:opacity-80"
+        className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-opacity hover:opacity-80"
       >
         {t("Cancel")}
       </button>
@@ -1234,7 +1234,7 @@ function JobButton({
       type="button"
       onClick={onStart}
       disabled={starting}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-80 disabled:opacity-40"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-80 disabled:opacity-40"
     >
       {starting ? (
         <Loader2 className="h-3 w-3 animate-spin" />

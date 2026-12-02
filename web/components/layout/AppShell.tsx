@@ -117,7 +117,7 @@ export default function AppShell({ sidebar, children }: AppShellProps) {
               onClick={() => setDrawerOpen(true)}
               aria-label={t("Open navigation")}
               aria-expanded={drawerOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
             >
               <Menu size={18} strokeWidth={1.7} />
             </button>

@@ -199,7 +199,7 @@ export default function StarterSuggestions({
                   <li key={index}>
                     <Tooltip label={prompt} side="top">
                     <button type="button" disabled={disabled} onClick={() => onPrefill(prompt)}
-                      className="w-full rounded-md px-3 py-2 text-left [overflow-wrap:anywhere] hover:bg-muted">
+                      className="w-full rounded-xs px-3 py-2 text-left [overflow-wrap:anywhere] hover:bg-muted">
                       {label}
                     </button>
                     </Tooltip>
@@ -220,7 +220,7 @@ export default function StarterSuggestions({
                   disabled={disabled}
                   onClick={() => onPick(item.prompt)}
                   aria-label={item.prompt}
-                  className="group/line flex max-w-full items-baseline gap-2 py-[5px] text-left font-serif text-[15.5px] leading-[1.45] tracking-[-0.005em] text-[color-mix(in_srgb,var(--foreground)_72%,transparent)] transition-colors duration-200 hover:text-[var(--primary)] focus-visible:text-[var(--primary)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
+                  className="group/line flex max-w-full items-baseline gap-2 py-[5px] text-left font-serif text-[15px] leading-[1.45] tracking-[-0.005em] text-[color-mix(in_srgb,var(--foreground)_72%,transparent)] transition-colors duration-200 hover:text-[var(--primary)] focus-visible:text-[var(--primary)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <span className="truncate">{item.label}</span>
                   {/* The arrow is the invitation: coloured at rest so the line
@@ -243,7 +243,7 @@ export default function StarterSuggestions({
           type="button"
           onClick={() => void generate()}
           disabled={view.kind === "working" || disabled}
-          className={`inline-flex items-center gap-1.5 text-[11.5px] transition-all duration-200 hover:text-[var(--foreground)] disabled:cursor-default ${
+          className={`inline-flex items-center gap-1.5 text-[12px] transition-all duration-200 hover:text-[var(--foreground)] disabled:cursor-default ${
             // While there are lines this is a quiet reroll that surfaces on
             // hover; with nothing to show it is the only way forward, so it
             // stays visible.
@@ -265,12 +265,12 @@ export default function StarterSuggestions({
         </button>
 
         {view.kind === "idle" && view.note === "error" && (
-          <span role="status" className="text-[11.5px] text-[var(--muted-foreground)]">
+          <span role="status" className="text-[12px] text-[var(--muted-foreground)]">
             {t("Suggestions could not be generated. Please try again.")}
           </span>
         )}
         {view.kind === "idle" && view.note === "no-material" && (
-          <span className="text-[11.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+          <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
             {t("Not enough history yet — have a conversation first.")}
           </span>
         )}

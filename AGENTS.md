@@ -192,6 +192,20 @@ of functionality already covered by `main`.
 
 能力的状态文案和提示词按语言放在 `deeptutor/capabilities/prompts/{en,zh}/` 或各能力目录的 `prompts/{en,zh}/` 下。
 
+## 前端设计规则
+
+**原型是界面设计的唯一源头**，根目录 `DESIGN.md` 是从原型整理出来的规范（Google DESIGN.md 格式：开头是机器可读的颜色、字号、圆角、间距、动效、组件参数，正文是用法、背景层次、宽屏、文案规则）。写界面代码时按它执行。
+优先级：原型 > `DESIGN.md` > 现有代码。所有界面改动按这个流程：
+
+1. 功能新增或修改，先在 `docs/design/prototype/` 里改原型（取值参照 `DESIGN.md`），给用户看过确认。
+2. 改动涉及颜色、字号、圆角、组件样式时，同步更新 `DESIGN.md` 和 `web/app/globals.css` 的颜色变量。
+3. 再改 `web/` 里的代码：颜色用 `globals.css` 的变量，不写裸色值，不用组件库的彩色（`red-600`、`amber-500`、`sky-500` 之类）；字号只用规范档位，最小 12px；只有一套暖纸色主题，不用蓝紫色表示信息或强调。
+4. `DESIGN.md` 与原型对不上时以原型为准修正 `DESIGN.md`；代码与 `DESIGN.md` 对不上时改代码。
+5. 界面文案按 `DESIGN.md`「Voice & Content Strategy」：空状态写「还没有…」，不写「暂无」；按钮写说明结果的动词短语，不写「确定」；新文字同时补齐 13 种语言（`web/locales/*/app.json`）。
+6. 改过原型或 `DESIGN.md` 后，在 `web/` 下跑 `npm run design:check`（原型的颜色、字号、圆角都在规范里，预览页参数没过期，代码颜色变量与规范一致，产品代码不写裸色值、不用组件库彩色、不用小于 12px 的字；改了参数加 `-- --write` 重新生成预览页）和 `npm run design:lint`（Google 官方格式与对比度检查；颜色未被组件引用、不可用按钮对比度、`motion` 未识别这几类提示是预期内的）。
+
+字体随仓库分发在 `web/app/fonts/`（Inter Tight、思源宋体，原型共用同一批文件），构建不连外网。规范预览页是 `docs/design/prototype/design-preview.html`；原型目录结构、工作流和设计记录见 `docs/design/README.md`。
+
 ## Learning Loop Acceptance
 
 `bash scripts/learning_e2e/run.sh` starts a throwaway stage (copied `deeptutor/`

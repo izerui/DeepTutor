@@ -96,7 +96,7 @@ export function AnnouncementsPanel({
             </label>
             <button type="submit" className={primaryClass} disabled={busy || !text.trim()}>{t("Post")}</button>
           </div>
-          <p className="text-[11px] text-[var(--muted-foreground)]">{t("Everyone who joined it is notified.")}</p>
+          <p className="text-[12px] text-[var(--muted-foreground)]">{t("Everyone who joined it is notified.")}</p>
         </form>
       )}
       {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
@@ -105,7 +105,7 @@ export function AnnouncementsPanel({
       ) : (
         <ul className="space-y-2">
           {(items ?? []).map((item) => (
-            <li key={item.id} className="rounded-lg border border-[var(--border)] p-2.5 text-[12.5px]">
+            <li key={item.id} className="rounded-sm border border-[var(--border)] p-2.5 text-[12.5px]">
               {editing?.id === item.id ? (
                 <form
                   className="space-y-2"
@@ -130,7 +130,7 @@ export function AnnouncementsPanel({
                   {item.text}
                 </p>
               )}
-              <p className="mt-1 flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+              <p className="mt-1 flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
                 {item.author || t("Former author")} · {when(item.created_at)}
                 {item.updated_at > item.created_at && ` · ${t("Edited")}`}
                 {item.can_edit && editing?.id !== item.id && (
@@ -146,7 +146,7 @@ export function AnnouncementsPanel({
                   </>
                 )}
                 {item.can_delete && (
-                  <button type="button" className="inline-flex items-center gap-0.5 text-red-600 hover:underline" disabled={busy}
+                  <button type="button" className="inline-flex items-center gap-0.5 text-destructive hover:underline" disabled={busy}
                     onClick={() => window.confirm(t("Delete this announcement?")) && void act(() => deleteItemAnnouncement(item.id))}>
                     <Trash2 size={11} aria-hidden />
                     {t("Delete")}

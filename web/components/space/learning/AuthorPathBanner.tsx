@@ -90,7 +90,7 @@ export function AuthorPathBanner({
             <Link
               key={book.ref}
               href={withMasteryTemplate(bookRoute(book.ref, null, ''), origin.template_id)}
-              className="rounded text-[var(--primary)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+              className="rounded-xs text-[var(--primary)] hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
             >
               {book.label}
             </Link>
@@ -100,7 +100,7 @@ export function AuthorPathBanner({
       {notice && (
         <div
           role="status"
-          className="flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-3 py-2.5 text-sm"
+          className="flex items-start gap-3 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-3 py-2.5 text-sm"
         >
           <Megaphone aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-[var(--primary)]" />
           <div className="min-w-0 flex-1">
@@ -112,7 +112,7 @@ export function AuthorPathBanner({
           <button
             type="button"
             onClick={dismiss}
-            className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded-md px-2 text-xs text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+            className="inline-flex min-h-7 shrink-0 items-center gap-1 rounded-xs px-2 text-xs text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
           >
             <X aria-hidden="true" className="h-3.5 w-3.5" />
             {t('Got it')}
@@ -122,9 +122,9 @@ export function AuthorPathBanner({
       {origin.materials_available === false && (
         <div
           role="alert"
-          className="flex items-start gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-sm"
+          className="flex items-start gap-3 rounded-sm border border-warning-line bg-warning-surface px-3 py-2.5 text-sm"
         >
-          <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+          <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning-foreground" />
           <div>
             <div className="font-medium">{t(MATERIALS_UNAVAILABLE_KEY)}</div>
             <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">

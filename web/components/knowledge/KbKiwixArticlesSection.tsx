@@ -59,26 +59,26 @@ export default function KbKiwixArticlesSection({ kb }: { kb: KnowledgeBase }) {
         <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
           {t("Search articles in this ZIM. DeepTutor retrieves matches for chat, Book, and Guided Learning without importing the archive.")}
         </p>
-        <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">{kb.metadata?.zim_name}</p>
+        <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">{kb.metadata?.zim_name}</p>
       </div>
       <form onSubmit={(event) => void search(event)} className="flex gap-2">
         <label className="sr-only" htmlFor="kiwix-article-query">{t("Search articles")}</label>
-        <input id="kiwix-article-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search articles")} className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px]" />
-        <button type="submit" disabled={!query.trim() || searching} className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] px-3 py-2 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-50">
+        <input id="kiwix-article-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search articles")} className="min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px]" />
+        <button type="submit" disabled={!query.trim() || searching} className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-3 py-2 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-50">
           {searching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}{t("Search")}
         </button>
       </form>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       {searched && results.length === 0 && <p className="text-[12px] text-[var(--muted-foreground)]">{t("No readable articles found.")}</p>}
-      <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+      <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
         {results.map((article) => (
           <li key={article.article_path} className="p-3">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[13px] font-medium">{article.title}</p>
-                <p className="mt-1 line-clamp-3 text-[11px] text-[var(--muted-foreground)]">{article.excerpt}</p>
+                <p className="mt-1 line-clamp-3 text-[12px] text-[var(--muted-foreground)]">{article.excerpt}</p>
               </div>
-              {!kb.read_only && <button type="button" disabled={!!openingPath} onClick={() => void openArticle(article)} className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium disabled:opacity-50">
+              {!kb.read_only && <button type="button" disabled={!!openingPath} onClick={() => void openArticle(article)} className="inline-flex shrink-0 items-center gap-1 rounded-sm border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium disabled:opacity-50">
                 {openingPath === article.article_path ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <BookOpen className="h-3.5 w-3.5" />}{t("Read article")}
               </button>}
             </div>

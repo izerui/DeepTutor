@@ -43,7 +43,7 @@ export default function QueuedMessages({
           <span className="line-clamp-2 min-w-0 flex-1 whitespace-pre-line text-[var(--foreground)]">
             {message.content}
           </span>
-          <span className="mt-px shrink-0 text-[11px] text-[var(--muted-foreground)]">
+          <span className="mt-px shrink-0 text-[12px] text-[var(--muted-foreground)]">
             {!isStreaming
               ? t("Sending…")
               : message.steerable
@@ -55,7 +55,7 @@ export default function QueuedMessages({
               type="button"
               aria-label={t("Remove from queue")}
               onClick={() => onWithdraw(message.id)}
-              className="-mr-1 inline-flex size-5 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-60 transition hover:bg-[var(--muted)] hover:text-[var(--foreground)] hover:opacity-100 group-hover:opacity-100"
+              className="-mr-1 inline-flex size-5 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-60 transition hover:bg-[var(--muted)] hover:text-[var(--foreground)] hover:opacity-100 group-hover:opacity-100"
             >
               <X size={12} />
             </button>

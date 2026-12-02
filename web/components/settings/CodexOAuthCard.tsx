@@ -326,7 +326,7 @@ export function CodexOAuthCard() {
       : messageKey;
 
   return (
-    <section className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] p-4">
+    <section className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] p-4">
       <div className="flex items-start gap-3">
         <ShieldCheck className="mt-0.5 h-5 w-5 text-[var(--primary)]" />
         <div className="min-w-0 flex-1">
@@ -342,7 +342,7 @@ export function CodexOAuthCard() {
               {t("codex.oauth.localOnly")}
             </p>
           )}
-          <p className="mt-1 text-xs text-amber-600">
+          <p className="mt-1 text-xs text-warning-foreground">
             {t("codex.oauth.experimental")}
           </p>
           {displayMessageKey && (
@@ -360,7 +360,7 @@ export function CodexOAuthCard() {
           {connected &&
             catalogEditable === false &&
             status.models.length > 0 && (
-              <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+              <div className="mt-4 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
                 <p className="text-sm font-medium">
                   {t("codex.oauth.reasoningTitle")}
                 </p>
@@ -379,7 +379,7 @@ export function CodexOAuthCard() {
                           {model.name}
                         </span>
                         <select
-                          className="h-9 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-60"
+                          className="h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 text-sm text-[var(--foreground)] outline-none focus:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-60"
                           value={model.model in efforts ? efforts[model.model] || "" : model.reasoning_effort || ""}
                           disabled={pending}
                           onChange={(event) =>
@@ -405,7 +405,7 @@ export function CodexOAuthCard() {
               </div>
             )}
           {remoteAccess && remoteGuidance && (
-            <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+            <div className="mt-4 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
               <p className="text-sm font-medium">
                 {t("codex.oauth.remoteTitle")}
               </p>
@@ -423,7 +423,7 @@ export function CodexOAuthCard() {
                   seconds: remoteGuidance.expires_in,
                 })}
               </p>
-              <pre className="mt-3 overflow-x-auto rounded-md bg-[var(--muted)] p-2 text-xs">
+              <pre className="mt-3 overflow-x-auto rounded-xs bg-[var(--muted)] p-2 text-xs">
                 <code>{sshCommand}</code>
               </pre>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -456,7 +456,7 @@ export function CodexOAuthCard() {
             </div>
           )}
           {remoteGuidance && (
-            <div className="mt-4 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+            <div className="mt-4 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
               <p className="text-sm font-medium">
                 {t("codex.oauth.callbackRecoveryTitle")}
               </p>
@@ -478,7 +478,7 @@ export function CodexOAuthCard() {
                 value={callbackUrl}
                 onChange={(event) => setCallbackUrl(event.target.value)}
                 placeholder={remoteGuidance.redirect_uri}
-                className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-1.5 text-xs"
+                className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2 py-1.5 text-xs"
               />
               <div className="mt-3">
                 <Button

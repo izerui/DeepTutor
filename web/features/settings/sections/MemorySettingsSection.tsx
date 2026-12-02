@@ -109,7 +109,7 @@ export default function MemorySettingsPage() {
 
   if (error)
     return (
-      <p role="alert" className="text-sm text-red-600">
+      <p role="alert" className="text-sm text-destructive">
         {t("Failed to load settings.")} {error}
       </p>
     );
@@ -330,7 +330,7 @@ function NumberRow({
             const n = isFloat ? parseFloat(raw) : parseInt(raw, 10);
             if (!Number.isNaN(n)) onChange(n);
           }}
-          className="w-24 rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-right text-[12px] outline-none focus:border-[var(--primary)]"
+          className="w-24 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-right text-[12px] outline-none focus:border-[var(--primary)]"
         />
       }
     />
@@ -386,14 +386,14 @@ function SelectRow({ label, help, value, options, onChange }: SelectRowProps) {
       title={label}
       description={help}
       control={
-        <div className="flex gap-0.5 rounded-lg bg-[var(--muted)] p-0.5">
+        <div className="flex gap-0.5 rounded-sm bg-[var(--muted)] p-0.5">
           {options.map((o) => (
             <button
               key={o.value}
               type="button"
               onClick={() => onChange(o.value)}
               className={
-                "rounded-md px-2.5 py-1 text-[12px] transition-all " +
+                "rounded-xs px-2.5 py-1 text-[12px] transition-all " +
                 (value === o.value
                   ? "bg-[var(--card)] font-medium text-[var(--foreground)] shadow-sm"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]")

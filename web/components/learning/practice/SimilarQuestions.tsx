@@ -27,13 +27,13 @@ export function SimilarQuestionsButton({
   return (
     <span className="flex flex-wrap items-center gap-1.5 text-sm" data-testid="similar-questions">
       <select aria-label={t("How many new questions")} value={count} onChange={(e) => setCount(Number(e.target.value))}
-        className="h-9 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2">
+        className="h-9 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2">
         {[3, 5, 10].map((n) => <option key={n} value={n}>{n}</option>)}
       </select>
       <button
         type="button"
         disabled={disabled || busy || ids.length === 0}
-        className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-2 font-medium hover:bg-[var(--muted)] disabled:opacity-40"
+        className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-2 font-medium hover:bg-[var(--muted)] disabled:opacity-40"
         onClick={() => {
           setBusy(true);
           setError("");
@@ -46,7 +46,7 @@ export function SimilarQuestionsButton({
         <Sparkles size={14} />
         {busy ? t("Generating…") : t("New questions like these")}
       </button>
-      {error && <span role="alert" className="text-[12px] text-red-600">{error}</span>}
+      {error && <span role="alert" className="text-[12px] text-destructive">{error}</span>}
     </span>
   );
 }

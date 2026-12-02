@@ -117,7 +117,7 @@ export default function XlsxPreview({ url }: { url: string }) {
           <tbody>
             {sheet.rows.map((cells, r) => (
               <tr key={r}>
-                <td className="sticky left-0 z-10 border border-[color-mix(in_srgb,var(--border)_50%,transparent)] bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] px-2 py-1 text-right text-[10px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                <td className="sticky left-0 z-10 border border-[color-mix(in_srgb,var(--border)_50%,transparent)] bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] px-2 py-1 text-right text-[12px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                   {r + 1}
                 </td>
                 {cells.map((cell, c) => (
@@ -138,7 +138,7 @@ export default function XlsxPreview({ url }: { url: string }) {
           </tbody>
         </table>
         {sheet.truncated ? (
-          <p className="px-3 py-2 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+          <p className="px-3 py-2 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
             {t("Large sheet — preview truncated. Download for the full file.")}
           </p>
         ) : null}
@@ -153,7 +153,7 @@ export default function XlsxPreview({ url }: { url: string }) {
                 type="button"
                 onClick={() => setActive(i)}
                 aria-label={s.name}
-                className={`shrink-0 rounded-md px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                className={`shrink-0 rounded-xs px-2.5 py-1 text-[12px] font-medium transition-colors ${
                   i === active
                     ? "bg-[var(--card)] text-[var(--foreground)] shadow-sm"
                     : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--card)_70%,transparent)] hover:text-[var(--foreground)]"

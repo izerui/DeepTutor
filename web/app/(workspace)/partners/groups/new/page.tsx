@@ -123,7 +123,7 @@ export default function NewPartnerGroupPage() {
                 ))}
               </div>
             ) : null}
-            <span className="text-[11px] text-[var(--muted-foreground)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               {selected.size < 2
                 ? t("Pick {{count}} more Partner(s)", {
                     count: 2 - selected.size,
@@ -144,13 +144,13 @@ export default function NewPartnerGroupPage() {
               value={emoji}
               onChange={(event) => setEmoji(event.target.value.slice(0, 4))}
               aria-label={t("Emoji")}
-              className="w-[64px] shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card)] px-2 py-2.5 text-center text-xl outline-none focus:border-[var(--ring)]"
+              className="w-[64px] shrink-0 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 py-2.5 text-center text-xl outline-none focus:border-[var(--ring)]"
             />
             <input
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder={t("Group name")}
-              className="min-w-0 flex-1 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+              className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
             />
           </div>
           <textarea
@@ -158,7 +158,7 @@ export default function NewPartnerGroupPage() {
             onChange={(event) => setDescription(event.target.value)}
             placeholder={t("What will this group help you learn or decide?")}
             rows={2}
-            className="mt-2 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+            className="mt-2 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
           />
           <div className="mt-3 flex items-center gap-2">
             {PARTNER_COLORS.map((preset) => (
@@ -184,7 +184,7 @@ export default function NewPartnerGroupPage() {
               {t("Members")}
             </h2>
             <span
-              className={`text-[11px] ${
+              className={`text-[12px] ${
                 selected.size >= 2
                   ? "text-[var(--foreground)]"
                   : "text-[var(--muted-foreground)]"
@@ -199,7 +199,7 @@ export default function NewPartnerGroupPage() {
               <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
             </div>
           ) : partners.length < 2 ? (
-            <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed border-[var(--border)] p-6 text-center">
+            <div className="flex flex-col items-center gap-3 rounded-lg border border-dashed border-[var(--border)] p-6 text-center">
               <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                 {t(
                   "A group needs at least two Partners. Create one more first.",
@@ -207,7 +207,7 @@ export default function NewPartnerGroupPage() {
               </p>
               <Link
                 href="/partners/new"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
               >
                 <Plus size={13} /> {t("New partner")}
               </Link>
@@ -221,7 +221,7 @@ export default function NewPartnerGroupPage() {
                     key={partner.partner_id}
                     type="button"
                     onClick={() => toggle(partner.partner_id)}
-                    className={`flex items-center gap-3 rounded-xl border p-3 text-left transition-colors ${
+                    className={`flex items-center gap-3 rounded-lg border p-3 text-left transition-colors ${
                       active
                         ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                         : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -239,7 +239,7 @@ export default function NewPartnerGroupPage() {
                         {partner.name}
                       </div>
                       {partner.description ? (
-                        <div className="truncate text-[10.5px] text-[var(--muted-foreground)]">
+                        <div className="truncate text-[12px] text-[var(--muted-foreground)]">
                           {partner.description}
                         </div>
                       ) : null}
@@ -269,14 +269,14 @@ export default function NewPartnerGroupPage() {
           )}
         />
 
-        {error ? <p className="text-[12px] text-red-500">{error}</p> : null}
+        {error ? <p className="text-[12px] text-destructive">{error}</p> : null}
 
         <div className="flex justify-end pb-8">
           <button
             type="button"
             onClick={submit}
             disabled={creating || !ready}
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {creating ? (
               <Loader2 size={14} className="animate-spin" />

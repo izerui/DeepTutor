@@ -238,7 +238,7 @@ export default function BookGenerationActivity({
             // A layer gets a layer's surface: staying readable over arbitrary
             // content is the one case where a border, a radius and a shadow
             // are doing work rather than decorating.
-            className="dt-detail-in mt-1 max-h-[min(60vh,460px)] w-full max-w-[32rem] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-lg"
+            className="dt-detail-in mt-1 max-h-[min(60vh,460px)] w-full max-w-[32rem] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 shadow-lg"
           >
             <ActivityStack alignUnderOrb={false}>
               {history.preparation.map((row) => (
@@ -327,7 +327,7 @@ function ControlButton({
       type="button"
       onClick={onClick}
       disabled={busy}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-xs px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
     >
       {busy ? <Loader2 className="h-3 w-3 animate-spin" /> : icon}
       {busy ? busyLabel : label}

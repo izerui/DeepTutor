@@ -173,14 +173,14 @@ export default function KbDocumentsSection({
         <div className="text-[13px] font-medium text-[var(--foreground)]">
           {t("Add documents")}
         </div>
-        <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+        <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
           {t(
             providerUsesEmbeddingMetadata(provider)
               ? "Drop files here to add them to this knowledge base. New files use its bound embedding model."
               : "Drop files here",
           )}
         </p>
-        <p className="mt-1 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+        <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
           {t(
             "Choosing a folder here is a one-time import. For a folder that stays in sync, use Linked folders.",
           )}
@@ -196,7 +196,7 @@ export default function KbDocumentsSection({
       )}
 
       {blockedReason && (
-        <div className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] text-amber-700">
+        <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
           {blockedReason}
         </div>
       )}
@@ -210,7 +210,7 @@ export default function KbDocumentsSection({
                 type="button"
                 onClick={handleRetry}
                 disabled={!canRetry || retrySubmitting}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-red-300 bg-red-100 px-2 py-1 text-[11.5px] font-medium text-red-800 transition-colors hover:bg-red-200 disabled:opacity-50"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-xs border border-destructive-line bg-destructive-soft px-2 py-1 text-[12px] font-medium text-destructive-text transition-colors hover:bg-destructive-soft disabled:opacity-50"
               >
                 {retrySubmitting || isRetryingHere ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
@@ -245,7 +245,7 @@ export default function KbDocumentsSection({
             value={destSubdir}
             onChange={(event) => setDestSubdir(event.target.value)}
             disabled={!canUpload || isUploadingHere}
-            className="min-w-0 flex-1 rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12px] text-[var(--foreground)] disabled:opacity-40"
+            className="min-w-0 flex-1 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12px] text-[var(--foreground)] disabled:opacity-40"
           >
             <option value="">{t("Knowledge base root")}</option>
             {folders.map((folder) => (
@@ -262,7 +262,7 @@ export default function KbDocumentsSection({
           type="button"
           onClick={handleSubmit}
           disabled={!canSubmit}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {submitting || isUploadingHere ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />

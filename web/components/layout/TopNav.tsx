@@ -221,7 +221,7 @@ export default function TopNav() {
                     active={active}
                     locked={isLocked(entry)}
                     lockedTooltip={lockedTooltip}
-                    className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-[14px] transition-colors ${
+                    className={`flex items-center gap-2.5 rounded-lg px-3 py-2.5 text-[14px] transition-colors ${
                       active
                         ? "bg-[var(--accent)] font-semibold text-[var(--foreground)]"
                         : "text-[var(--foreground)] hover:bg-[var(--secondary)]"
@@ -280,7 +280,7 @@ export default function TopNav() {
                         setWsOpen(false);
                         if (!current) void selectWorkspace(row.workspace_id, pathname);
                       }}
-                      className={`flex min-h-9 items-center gap-2 rounded-xl px-3 text-left text-[13.5px] transition-colors ${
+                      className={`flex min-h-9 items-center gap-2 rounded-lg px-3 text-left text-[13.5px] transition-colors ${
                         current ? "bg-[var(--accent)] font-semibold" : "hover:bg-[var(--secondary)]"
                       }`}
                     >
@@ -345,7 +345,7 @@ export default function TopNav() {
               <Link
                 href="/settings"
                 prefetch={false}
-                className={`flex min-h-8 items-center gap-2 rounded-md px-2.5 py-1.5 text-[13px] transition-colors ${
+                className={`flex min-h-8 items-center gap-2 rounded-xs px-2.5 py-1.5 text-[13px] transition-colors ${
                   settingsActive
                     ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
                     : "text-foreground/85 hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"

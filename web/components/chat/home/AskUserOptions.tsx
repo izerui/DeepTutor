@@ -1265,7 +1265,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
         : null;
 
   return (
-    <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]">
+    <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]">
       {payload.intro || totalQuestions === 0 ? (
         <div className="text-[12.5px] leading-snug text-[var(--muted-foreground)]">
           {payload.intro ? (
@@ -1278,7 +1278,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
       {status ? (
         <div
           className={
-            "mt-0.5 text-[11px] " +
+            "mt-0.5 text-[12px] " +
             (submitFailed
               ? "text-[var(--destructive)]"
               : "text-[var(--muted-foreground)]")
@@ -1300,7 +1300,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
                 onClick={() => setActiveIdx(idx)}
                 disabled={locked}
                 className={
-                  "flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[11.5px] font-medium transition-all " +
+                  "flex items-center gap-1.5 rounded-full border px-2 py-0.5 text-[12px] font-medium transition-all " +
                   (isActive
                     ? "border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)] text-[var(--foreground)]"
                     : "border-[var(--border)] bg-transparent text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] hover:text-[var(--foreground)]") +
@@ -1309,7 +1309,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
               >
                 <span
                   className={
-                    "flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] " +
+                    "flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[12px] " +
                     (answered
                       ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
                       : "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]")
@@ -1349,8 +1349,8 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
         // in the thread at roughly the height it will settle at instead of
         // pushing the conversation down as each option arrives.
         <div className="mt-2 flex flex-col gap-1.5" aria-hidden>
-          <div className="h-4 w-2/3 animate-pulse rounded bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]" />
-          <div className="h-9 w-full animate-pulse rounded-xl bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)]" />
+          <div className="h-4 w-2/3 animate-pulse rounded-xs bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)]" />
+          <div className="h-9 w-full animate-pulse rounded-lg bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)]" />
         </div>
       )}
 
@@ -1361,13 +1361,13 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
               type="button"
               onClick={() => setActiveIdx((idx) => Math.max(0, idx - 1))}
               disabled={locked}
-              className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-transparent px-2 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-xs border border-[var(--border)] bg-transparent px-2 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <ChevronLeft size={14} strokeWidth={2} />
               <span>{t("Previous question")}</span>
             </button>
           ) : (
-            <div className="text-[11.5px] text-[var(--muted-foreground)]">
+            <div className="text-[12px] text-[var(--muted-foreground)]">
               {/* Only a multi-question card needs telling how its parts add
                   up; a single question says it with the Skip control alone. */}
               {streaming || totalQuestions < 2
@@ -1387,7 +1387,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
               type="button"
               onClick={skipQuestion}
               disabled={locked}
-              className="rounded-md border border-[var(--border)] px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xs border border-[var(--border)] px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Skip")}
             </button>
@@ -1399,7 +1399,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
                 setActiveIdx((idx) => Math.min(totalQuestions - 1, idx + 1))
               }
               disabled={locked}
-              className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span>{t("Next question")}</span>
               <ChevronRight size={14} strokeWidth={2} />
@@ -1409,7 +1409,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
               type="button"
               onClick={handleSubmit}
               disabled={locked}
-              className="rounded-md bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {totalQuestions > 1 ? t("Submit answers") : t("Submit")}
             </button>
@@ -1471,7 +1471,7 @@ const QuestionBody = memo(function QuestionBody({
       >
         <InlineMarkdown content={question.prompt} />
         {question.multi_select ? (
-          <span className="ml-1.5 text-[11px] font-normal text-[var(--muted-foreground)]">
+          <span className="ml-1.5 text-[12px] font-normal text-[var(--muted-foreground)]">
             {t("Select all that apply.")}
           </span>
         ) : null}
@@ -1491,7 +1491,7 @@ const QuestionBody = memo(function QuestionBody({
                 disabled={locked}
                 aria-pressed={isPicked}
                 className={
-                  "group -mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2.5 rounded-lg px-1.5 py-1 text-left transition-colors " +
+                  "group -mx-1.5 flex w-[calc(100%+0.75rem)] items-start gap-2.5 rounded-sm px-1.5 py-1 text-left transition-colors " +
                   (isPicked
                     ? "bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]"
                     : locked
@@ -1502,7 +1502,7 @@ const QuestionBody = memo(function QuestionBody({
               >
                 <span
                   className={
-                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[12px] font-semibold tabular-nums transition-colors " +
+                    "flex h-6 w-6 shrink-0 items-center justify-center rounded-xs text-[12px] font-semibold tabular-nums transition-colors " +
                     (isPicked
                       ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
                       : "bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]")
@@ -1533,7 +1533,7 @@ const QuestionBody = memo(function QuestionBody({
         <div className={question.options.length > 0 ? "" : "mt-1.5"}>
           {customSelected ? (
             <div className="flex min-w-0 items-start gap-2.5 px-0 py-1">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--primary)] text-[var(--primary-foreground)]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--primary)] text-[var(--primary-foreground)]">
                 <Pencil size={13} strokeWidth={2} />
               </span>
               <textarea
@@ -1551,9 +1551,9 @@ const QuestionBody = memo(function QuestionBody({
               type="button"
               onClick={() => !locked && onSelectCustom()}
               disabled={locked}
-              className="group -mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2.5 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_3.5%,transparent)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="group -mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-2.5 rounded-sm px-1.5 py-1 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_3.5%,transparent)] disabled:cursor-not-allowed disabled:opacity-60"
             >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]">
                 <Pencil size={13} strokeWidth={2} />
               </span>
               <span className="truncate text-[14px] text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]">
@@ -1615,14 +1615,14 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
   return (
     <div
       data-testid="ask-user-answers"
-      className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]"
+      className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]"
     >
       {collapsible ? (
         <button
           type="button"
           onClick={toggleCollapsed}
           aria-expanded={!collapsed}
-          className={`-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-1.5 rounded-lg px-1.5 py-1 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_3.5%,transparent)] ${
+          className={`-mx-1.5 flex w-[calc(100%+0.75rem)] items-center gap-1.5 rounded-sm px-1.5 py-1 text-left transition-colors hover:bg-[color-mix(in_srgb,var(--foreground)_3.5%,transparent)] ${
             collapsed ? "" : "mb-2"
           }`}
         >
@@ -1636,7 +1636,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
             {t("Your answers")}
           </span>
           {collapsed && (
-            <span className="text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
+            <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
               · {answeredCount}/{payload.questions.length} {t("answered")}
             </span>
           )}

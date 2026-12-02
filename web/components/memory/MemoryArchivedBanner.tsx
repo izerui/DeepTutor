@@ -53,7 +53,7 @@ export default function MemoryArchivedBanner({
           type="button"
           onClick={dismiss}
           aria-label={t("Dismiss")}
-          className="absolute right-2 top-2 rounded-md p-1.5 text-[var(--muted-foreground)] transition hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+          className="absolute right-2 top-2 rounded-xs p-1.5 text-[var(--muted-foreground)] transition hover:bg-[var(--background)] hover:text-[var(--foreground)]"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -62,7 +62,7 @@ export default function MemoryArchivedBanner({
   }
 
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[12px]">
+    <div className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[12px]">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
@@ -88,7 +88,7 @@ export default function MemoryArchivedBanner({
             type="button"
             onClick={dismiss}
             aria-label={t("Dismiss")}
-            className="absolute right-2 top-2 rounded-md p-1 text-[var(--muted-foreground)] transition hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+            className="absolute right-2 top-2 rounded-xs p-1 text-[var(--muted-foreground)] transition hover:bg-[var(--background)] hover:text-[var(--foreground)]"
           >
             <X className="h-3 w-3" />
           </button>

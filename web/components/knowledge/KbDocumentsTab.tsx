@@ -152,7 +152,7 @@ export default function KbDocumentsTab({
           />
         </div>
       ) : (
-        <div className="min-h-0 flex-1 overflow-hidden rounded-[18px] border border-[var(--border)] bg-[var(--card)]">
+        <div className="min-h-0 flex-1 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)]">
           <KbFilesTab
             key={`${kbRef}/${opened?.name ?? ""}`}
             kb={kb}
@@ -338,7 +338,7 @@ function KbDocumentsTable({
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-[18px] border border-[var(--border)] bg-[var(--card)]">
+      <div className="overflow-x-auto rounded-3xl border border-[var(--border)] bg-[var(--card)]">
         <table className="w-full min-w-[620px] border-collapse">
           <thead>
             <tr className="border-b border-[var(--border)]">
@@ -379,7 +379,7 @@ function KbDocumentsTable({
                           type="button"
                           aria-expanded={!isCollapsed}
                           onClick={() => toggleFolder(folder)}
-                          className="inline-flex items-center gap-2 rounded-md px-2 py-1 text-[13.5px] font-semibold text-[var(--foreground)] hover:bg-[var(--secondary)]"
+                          className="inline-flex items-center gap-2 rounded-xs px-2 py-1 text-[13.5px] font-semibold text-[var(--foreground)] hover:bg-[var(--secondary)]"
                         >
                           {isCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                           <Folder className="h-4 w-4 text-[var(--muted-foreground)]" />

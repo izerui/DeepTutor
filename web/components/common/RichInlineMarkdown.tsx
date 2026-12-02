@@ -33,7 +33,7 @@ const COMPONENTS = {
     <strong>{children}</strong>
   ),
   code: ({ children }: { children?: React.ReactNode }) => (
-    <code className="rounded bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-1 py-px font-mono text-[0.92em]">
+    <code className="rounded-xs bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] px-1 py-px font-mono text-[0.92em]">
       {children}
     </code>
   ),

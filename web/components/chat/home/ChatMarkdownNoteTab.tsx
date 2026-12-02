@@ -70,7 +70,7 @@ function ConversationNote({ owner, sessionId }: { owner: string; sessionId: stri
       <button
         disabled={!owner || busy}
         onClick={() => void create()}
-        className="rounded-md bg-[var(--secondary)] px-3 py-2"
+        className="rounded-xs bg-[var(--secondary)] px-3 py-2"
       >
         {t(busy ? 'Creating…' : 'Create a note')}
       </button>

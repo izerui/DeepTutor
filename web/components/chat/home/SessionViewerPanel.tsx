@@ -972,7 +972,7 @@ const TAB_IDLE =
   "text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
 const TAB_FOCUS =
   "focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]";
-const HEADER_ICON = `inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] hover:text-[var(--foreground)] disabled:pointer-events-none disabled:opacity-40 ${TAB_FOCUS}`;
+const HEADER_ICON = `inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] hover:text-[var(--foreground)] disabled:pointer-events-none disabled:opacity-40 ${TAB_FOCUS}`;
 
 function TabBar({
   tabs,
@@ -1036,7 +1036,7 @@ function TabBar({
                 onClick={() => onSelect(tab.id)}
                 aria-pressed={active}
                 aria-label={tab.label}
-                className={`inline-flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-lg pl-2.5 pr-1 text-left ${TAB_FOCUS}`}
+                className={`inline-flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-sm pl-2.5 pr-1 text-left ${TAB_FOCUS}`}
               >
                 <Icon size={13} strokeWidth={1.8} className="shrink-0" />
                 <span className="truncate">{tab.label}</span>
@@ -1048,7 +1048,7 @@ function TabBar({
                     e.stopPropagation();
                     onCloseTab(tab.id);
                   }}
-                  className={`mr-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] transition-[opacity,background-color,color] hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] hover:text-[var(--foreground)] focus-visible:opacity-100 ${TAB_FOCUS} ${
+                  className={`mr-1 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] transition-[opacity,background-color,color] hover:bg-[color-mix(in_srgb,var(--foreground)_8%,transparent)] hover:text-[var(--foreground)] focus-visible:opacity-100 ${TAB_FOCUS} ${
                     active ? "opacity-70" : "opacity-0 group-hover:opacity-70"
                   }`}
                   aria-label={t("Close tab")}
@@ -1133,7 +1133,7 @@ function ActivityHome({
         <button
           type="button"
           onClick={onClose}
-          className="inline-flex h-9 items-center gap-2 rounded-lg px-2.5 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          className="inline-flex h-9 items-center gap-2 rounded-sm px-2.5 text-sm font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
           aria-label={t("Back to conversation")}
         >
           <ArrowLeft size={16} strokeWidth={1.8} />
@@ -1207,7 +1207,7 @@ function ActivityOpener({
             e.preventDefault();
             submitUrl();
           }}
-          className={`flex min-h-10 items-center gap-2.5 rounded-lg px-2.5 transition-colors ${ACTIVITY_ROW_HOVER} focus-within:bg-[var(--card)] focus-within:shadow-[0_0_0_1px_color-mix(in_srgb,var(--ring)_55%,transparent)]`}
+          className={`flex min-h-10 items-center gap-2.5 rounded-sm px-2.5 transition-colors ${ACTIVITY_ROW_HOVER} focus-within:bg-[var(--card)] focus-within:shadow-[0_0_0_1px_color-mix(in_srgb,var(--ring)_55%,transparent)]`}
         >
           <Globe
             size={15}
@@ -1227,7 +1227,7 @@ function ActivityOpener({
           <button
             type="submit"
             disabled={!urlInput.trim()}
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] transition-[opacity,background-color] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-50"
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--primary)] text-[var(--primary-foreground)] transition-[opacity,background-color] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-50"
             aria-label={t("Open URL")}
           >
             <ArrowRight size={13} strokeWidth={2} />
@@ -1236,7 +1236,7 @@ function ActivityOpener({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className={`group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
+          className={`group flex min-h-10 w-full items-center gap-2.5 rounded-sm px-2.5 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
         >
           <FileUp size={15} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-[var(--muted-foreground)]" />
           <span className="min-w-0 flex-1 truncate">{t("Open a local file")}</span>
@@ -1246,7 +1246,7 @@ function ActivityOpener({
           <button
             type="button"
             onClick={onOpenMarkdownNote}
-            className={`group flex min-h-10 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
+            className={`group flex min-h-10 w-full items-center gap-2.5 rounded-sm px-2.5 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
           >
             <NotebookPen size={15} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-[var(--muted-foreground)]" />
             <span className="min-w-0 flex-1 truncate">{t("Markdown note")}</span>
@@ -1444,7 +1444,7 @@ function WebTabBody({ url }: { url: string }) {
   return (
     <div className="flex h-full flex-col">
       <div className="flex shrink-0 items-center gap-2 border-b border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[var(--card)] px-4 py-2.5">
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--muted)_55%,transparent)]">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xs bg-[color-mix(in_srgb,var(--muted)_55%,transparent)]">
           <Globe
             size={14}
             strokeWidth={1.7}
@@ -1455,14 +1455,14 @@ function WebTabBody({ url }: { url: string }) {
           <div className="truncate text-[12.5px] font-semibold text-[var(--foreground)]">
             {host}
           </div>
-          <div className="truncate text-[10px] text-[var(--muted-foreground)]">
+          <div className="truncate text-[12px] text-[var(--muted-foreground)]">
             {url}
           </div>
         </div>
         <button
           type="button"
           onClick={openInBrowser}
-          className={`inline-flex shrink-0 items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+          className={`inline-flex shrink-0 items-center gap-1 rounded-xs px-2.5 py-1 text-[12px] font-semibold transition-colors ${
             blocked
               ? "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[color-mix(in_srgb,var(--primary)_90%,transparent)]"
               : "border border-[color-mix(in_srgb,var(--border)_55%,transparent)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] hover:text-[var(--primary)]"
@@ -1476,7 +1476,7 @@ function WebTabBody({ url }: { url: string }) {
       {/* Persistent info banner — explains the iframe limitation. Swaps to
           a louder warning once we suspect the site has refused to embed. */}
       <div
-        className={`flex shrink-0 items-start gap-2 border-b border-[color-mix(in_srgb,var(--border)_30%,transparent)] px-4 py-2 text-[11px] leading-snug ${
+        className={`flex shrink-0 items-start gap-2 border-b border-[color-mix(in_srgb,var(--border)_30%,transparent)] px-4 py-2 text-[12px] leading-snug ${
           blocked
             ? "bg-[color-mix(in_srgb,var(--primary)_8%,var(--card))] text-[var(--foreground)]"
             : "bg-[color-mix(in_srgb,var(--muted)_45%,var(--card))] text-[var(--muted-foreground)]"

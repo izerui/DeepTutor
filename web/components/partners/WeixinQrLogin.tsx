@@ -100,7 +100,7 @@ export default function WeixinQrLogin({
   };
 
   return (
-    <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3">
+    <div className="rounded-sm border border-[var(--border)] bg-[var(--card)] p-3">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 text-[12px] font-medium text-[var(--foreground)]">
           <QrCode className="h-3.5 w-3.5 text-[var(--primary)]" aria-hidden />
@@ -110,7 +110,7 @@ export default function WeixinQrLogin({
           type="button"
           onClick={() => void start()}
           disabled={busy}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--ring)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--ring)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {busy ? (
             <Loader2 className="h-3 w-3 animate-spin" aria-hidden />
@@ -121,14 +121,14 @@ export default function WeixinQrLogin({
         </button>
       </div>
 
-      <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
         {t(
           "Sign in with the WeChat account this partner should speak as. The bot token is saved on the server.",
         )}
       </p>
 
       {error && (
-        <p className="mt-2 text-[11px] text-red-600">
+        <p className="mt-2 text-[12px] text-destructive">
           {error}
         </p>
       )}
@@ -137,19 +137,19 @@ export default function WeixinQrLogin({
         <div className="mt-3 flex items-center gap-3">
           {svg && session.status !== "confirmed" ? (
             <div
-              className="h-[132px] w-[132px] shrink-0 rounded-md bg-white p-1.5 [&_svg]:h-full [&_svg]:w-full"
+              className="h-[132px] w-[132px] shrink-0 rounded-xs bg-white p-1.5 [&_svg]:h-full [&_svg]:w-full"
               // Server-rendered from the scan payload: a QR path, no scripting.
               dangerouslySetInnerHTML={{ __html: svg }}
               role="img"
               aria-label={t("WeChat login QR code")}
             />
           ) : null}
-          <div className="min-w-0 text-[11px] text-[var(--muted-foreground)]">
+          <div className="min-w-0 text-[12px] text-[var(--muted-foreground)]">
             <p>{statusLine()}</p>
             {/* Without the server-side `qrcode` library there is no image to
                 draw, so show the payload rather than an empty box. */}
             {!svg && session.scan_payload && session.status !== "confirmed" && (
-              <p className="mt-1 break-all font-mono text-[10px] opacity-80">
+              <p className="mt-1 break-all font-mono text-[12px] opacity-80">
                 {session.scan_payload}
               </p>
             )}

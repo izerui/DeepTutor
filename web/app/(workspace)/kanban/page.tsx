@@ -126,7 +126,7 @@ export default function KanbanPage() {
         />
 
         <form
-          className="mb-6 flex items-center gap-2 rounded-[18px] border border-border bg-card p-1.5 transition-[border-color,box-shadow] focus-within:border-primary/40 focus-within:ring-[3px] focus-within:ring-primary/5"
+          className="mb-6 flex items-center gap-2 rounded-3xl border border-border bg-card p-1.5 transition-[border-color,box-shadow] focus-within:border-primary/40 focus-within:ring-[3px] focus-within:ring-primary/5"
           onSubmit={event => {
             event.preventDefault()
             if (title.trim())
@@ -159,7 +159,7 @@ export default function KanbanPage() {
           </p>
         )}
         {(error || loadError) && (
-          <p role="alert" className="mb-5 rounded-xl bg-secondary p-3 text-sm text-destructive">
+          <p role="alert" className="mb-5 rounded-lg bg-secondary p-3 text-sm text-destructive">
             {t(error || 'kanban.loadError')}
             {!board && (
               <button
@@ -197,7 +197,7 @@ export default function KanbanPage() {
                 setDragged(null)
                 setDropTarget(null)
               }}
-              className={`min-h-[12rem] rounded-[18px] border p-3 transition-colors sm:p-3.5 lg:min-h-[24rem] ${dropTarget === column.id ? 'border-primary/35 bg-primary/5 ring-2 ring-primary/10' : column.id === 'archived' ? 'border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_55%,transparent)]' : 'border-transparent bg-[var(--secondary)]'}`}
+              className={`min-h-[12rem] rounded-3xl border p-3 transition-colors sm:p-3.5 lg:min-h-[24rem] ${dropTarget === column.id ? 'border-primary/35 bg-primary/5 ring-2 ring-primary/10' : column.id === 'archived' ? 'border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_55%,transparent)]' : 'border-transparent bg-[var(--secondary)]'}`}
             >
               <div className="mb-3 flex items-center justify-between px-1 py-1.5">
                 <div className="flex items-start gap-2.5">
@@ -243,7 +243,7 @@ export default function KanbanPage() {
                         setDragged(null)
                         setDropTarget(null)
                       }}
-                      className={`group/kanban-card rounded-[14px] border border-border px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow,opacity] hover:border-border hover:shadow-[0_2px_8px_rgba(0,0,0,0.045)] ${card.archived ? 'bg-[color-mix(in_srgb,var(--card)_80%,var(--background))]' : 'bg-card'} ${dragged === card.id ? 'opacity-45' : ''}`}
+                      className={`group/kanban-card rounded-xl border border-border px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow,opacity] hover:border-border hover:shadow-[0_2px_8px_rgba(0,0,0,0.045)] ${card.archived ? 'bg-[color-mix(in_srgb,var(--card)_80%,var(--background))]' : 'bg-card'} ${dragged === card.id ? 'opacity-45' : ''}`}
                     >
                       {editing === card.id ? (
                         <form
@@ -259,14 +259,14 @@ export default function KanbanPage() {
                         >
                           <input
                             aria-label={t('kanban.taskTitle')}
-                            className="w-full rounded-lg border border-border bg-background px-2.5 py-2 text-[13px] font-medium text-foreground focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/10"
+                            className="w-full rounded-sm border border-border bg-background px-2.5 py-2 text-[13px] font-medium text-foreground focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/10"
                             maxLength={160}
                             value={draftTitle}
                             onChange={event => setDraftTitle(event.target.value)}
                           />
                           <textarea
                             aria-label={t('kanban.taskNote')}
-                            className="mt-2 w-full resize-y rounded-lg border border-border bg-background px-2.5 py-2 text-[13px] leading-5 text-foreground focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/10"
+                            className="mt-2 w-full resize-y rounded-sm border border-border bg-background px-2.5 py-2 text-[13px] leading-5 text-foreground focus:border-primary/40 focus:outline-none focus:ring-2 focus:ring-primary/10"
                             placeholder={t('kanban.notePlaceholder')}
                             rows={3}
                             maxLength={2000}
@@ -356,12 +356,12 @@ export default function KanbanPage() {
                             </select>
                           </label>
                           {!card.archived && column.id !== 'done' && (
-                            <div className="pointer-events-none absolute -right-0.5 -top-0.5 flex items-center gap-0.5 rounded-r-md bg-gradient-to-l from-popover from-80% to-transparent pl-4 opacity-0 transition-opacity duration-150 group-hover/kanban-card:pointer-events-auto group-hover/kanban-card:opacity-100 group-has-[:focus-visible]/kanban-card:pointer-events-auto group-has-[:focus-visible]/kanban-card:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
+                            <div className="pointer-events-none absolute -right-0.5 -top-0.5 flex items-center gap-0.5 rounded-r-xs bg-gradient-to-l from-popover from-80% to-transparent pl-4 opacity-0 transition-opacity duration-150 group-hover/kanban-card:pointer-events-auto group-hover/kanban-card:opacity-100 group-has-[:focus-visible]/kanban-card:pointer-events-auto group-has-[:focus-visible]/kanban-card:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
                               <Tooltip label={t('kanban.archive')}>
                                 <button
                                   disabled={busy}
                                   aria-label={`${card.title}: ${t('kanban.archive')}`}
-                                  className="rounded-lg p-1.5 text-muted-foreground hover:bg-accent"
+                                  className="rounded-sm p-1.5 text-muted-foreground hover:bg-accent"
                                   onClick={() => move(card, 'archived')}
                                 >
                                   <Archive size={15} />
@@ -380,7 +380,7 @@ export default function KanbanPage() {
                     </article>
                   ))}
                 {board && count(column.id) === 0 && (
-                  <div className="flex min-h-28 flex-col items-center justify-center gap-2.5 rounded-[14px] border border-dashed border-border px-4 py-6 text-center">
+                  <div className="flex min-h-28 flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed border-border px-4 py-6 text-center">
                     <column.icon
                       aria-hidden
                       size={20}

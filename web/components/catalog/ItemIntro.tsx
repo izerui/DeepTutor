@@ -108,7 +108,7 @@ export default function ItemIntro() {
     return (
       <div>
         {back}
-        {error ? <p role="alert" className="text-[13px] text-red-600">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />}
+        {error ? <p role="alert" className="text-[13px] text-destructive">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />}
       </div>
     );
   }
@@ -126,7 +126,7 @@ export default function ItemIntro() {
         <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
           <span>{kindLabel(item.kind, t)}</span>
           {item.status !== "listed" && (
-            <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
+            <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
           )}
         </p>
         <h1 className={PAGE_TITLE_CLASS}>{item.title}</h1>
@@ -135,7 +135,7 @@ export default function ItemIntro() {
           <span className="inline-flex items-center gap-1"><Users size={12} aria-hidden />{t("{{count}} learners", { count: item.learners ?? 0 })}</span>
           {item.rating != null && (item.rating_count ?? 0) > 0 && (
             <span className="inline-flex items-center gap-1" data-testid="intro-rating">
-              <Star size={12} aria-hidden className="text-amber-500" fill="currentColor" />
+              <Star size={12} aria-hidden className="text-warning" fill="currentColor" />
               {t("{{rating}} ({{count}} reviews)", { rating: formatRating(item.rating), count: item.rating_count })}
             </span>
           )}
@@ -215,7 +215,7 @@ export default function ItemIntro() {
             <dt className="text-[var(--muted-foreground)]">{t("Tags")}</dt>
             <dd className="flex flex-wrap gap-1">
               {item.tags.map((tag) => (
-                <Link key={tag} href={`/market?tag=${encodeURIComponent(tag)}`} className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[11.5px] hover:underline">
+                <Link key={tag} href={`/market?tag=${encodeURIComponent(tag)}`} className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] hover:underline">
                   #{tag}
                 </Link>
               ))}

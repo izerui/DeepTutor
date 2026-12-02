@@ -260,7 +260,7 @@ export function PdfImageZoomOverlay({ doc, locator, box, onClose }: PdfImageZoom
             type="button"
             aria-label={t('Zoom out')}
             onClick={() => setZoom(current => Math.max(MIN_ZOOM, current / 1.3))}
-            className="inline-flex size-7 items-center justify-center rounded-lg transition hover:bg-white/15"
+            className="inline-flex size-7 items-center justify-center rounded-sm transition hover:bg-white/15"
           >
             <ZoomOut size={15} />
           </button>
@@ -270,7 +270,7 @@ export function PdfImageZoomOverlay({ doc, locator, box, onClose }: PdfImageZoom
             type="button"
             aria-label={t('Zoom in')}
             onClick={() => setZoom(current => Math.min(MAX_ZOOM, current * 1.3))}
-            className="inline-flex size-7 items-center justify-center rounded-lg transition hover:bg-white/15"
+            className="inline-flex size-7 items-center justify-center rounded-sm transition hover:bg-white/15"
           >
             <ZoomIn size={15} />
           </button>
@@ -283,7 +283,7 @@ export function PdfImageZoomOverlay({ doc, locator, box, onClose }: PdfImageZoom
               setZoom(1)
               setPan({ x: 0, y: 0 })
             }}
-            className="inline-flex size-7 items-center justify-center rounded-lg transition hover:bg-white/15"
+            className="inline-flex size-7 items-center justify-center rounded-sm transition hover:bg-white/15"
           >
             <RotateCcw size={15} />
           </button>
@@ -293,7 +293,7 @@ export function PdfImageZoomOverlay({ doc, locator, box, onClose }: PdfImageZoom
             type="button"
             aria-label={t('Close')}
             onClick={onClose}
-            className="inline-flex size-7 items-center justify-center rounded-lg transition hover:bg-white/15"
+            className="inline-flex size-7 items-center justify-center rounded-sm transition hover:bg-white/15"
           >
             <X size={15} />
           </button>
@@ -361,7 +361,7 @@ export function PdfImageZoomOverlay({ doc, locator, box, onClose }: PdfImageZoom
         )}
         <canvas
           ref={canvasRef}
-          className="rounded-[6px] bg-white shadow-2xl"
+          className="rounded-xs bg-white shadow-2xl"
           style={{
             display: status === 'ready' ? 'block' : 'none',
             transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,

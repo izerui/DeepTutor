@@ -159,7 +159,7 @@ export default function KbWebSourcesSection({
       <div className="flex flex-col items-center justify-center gap-2 py-10">
         {error ? (
           <>
-            <p className="text-[12px] text-red-600">
+            <p className="text-[12px] text-destructive">
               {error}
             </p>
             <button
@@ -169,7 +169,7 @@ export default function KbWebSourcesSection({
                 setLoading(true);
                 void refresh();
               }}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+              className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
             >
               <RefreshCw className="h-3 w-3" />
               {t("Retry")}
@@ -189,7 +189,7 @@ export default function KbWebSourcesSection({
           <div className="text-[13px] font-medium text-[var(--foreground)]">
             {t("Web Sources")}
           </div>
-          <p className="mt-0.5 text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
             {t(
               "Crawl a documentation website on demand with bounded depth and page limits.",
             )}
@@ -200,7 +200,7 @@ export default function KbWebSourcesSection({
             type="button"
             onClick={() => void handleSync()}
             disabled={syncing || sources.length === 0}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-50"
           >
             {syncing ? (
               <Loader2 className="h-3 w-3 animate-spin" />
@@ -212,7 +212,7 @@ export default function KbWebSourcesSection({
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
           >
             <Plus className="h-3 w-3" />
             {t("Add source")}
@@ -221,15 +221,15 @@ export default function KbWebSourcesSection({
       </div>
 
       {error && (
-        <div className="rounded-md border border-red-200 bg-red-50/60 p-2.5 text-[11.5px] text-red-700">
+        <div className="rounded-xs border border-destructive-line bg-destructive-soft/60 p-2.5 text-[12px] text-destructive-text">
           {error}
         </div>
       )}
 
       {showForm && (
-        <div className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+        <div className="space-y-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
           <label className="block">
-            <span className="mb-1 block text-[11px] font-medium text-[var(--muted-foreground)]">
+            <span className="mb-1 block text-[12px] font-medium text-[var(--muted-foreground)]">
               {t("Documentation URL")}
             </span>
             <input
@@ -237,11 +237,11 @@ export default function KbWebSourcesSection({
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder={t("https://docs.deeptutor.info/")}
-              className="w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+              className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
             />
           </label>
           <label className="block">
-            <span className="mb-1 block text-[11px] font-medium text-[var(--muted-foreground)]">
+            <span className="mb-1 block text-[12px] font-medium text-[var(--muted-foreground)]">
               {t("Max crawl depth")}
             </span>
             <input
@@ -250,7 +250,7 @@ export default function KbWebSourcesSection({
               max={5}
               value={maxDepth}
               onChange={(e) => setMaxDepth(Number(e.target.value) || 3)}
-              className="w-24 rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+              className="w-24 rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
             />
           </label>
           <div className="flex items-center gap-2">
@@ -258,7 +258,7 @@ export default function KbWebSourcesSection({
               type="button"
               onClick={() => void handleAdd()}
               disabled={submitting || !urlInput.trim()}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-3 w-3 animate-spin" />}
               {t("Add")}
@@ -266,7 +266,7 @@ export default function KbWebSourcesSection({
             <button
               type="button"
               onClick={() => setShowForm(false)}
-              className="rounded-md px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+              className="rounded-xs px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
             >
               {t("Cancel")}
             </button>
@@ -275,7 +275,7 @@ export default function KbWebSourcesSection({
       )}
 
       {sources.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[var(--border)] py-8 text-center">
+        <div className="rounded-sm border border-dashed border-[var(--border)] py-8 text-center">
           <Globe className="mx-auto mb-2 h-6 w-6 text-[var(--muted-foreground)]" />
           <p className="text-[12px] text-[var(--muted-foreground)]">
             {t('No web sources yet. Click "Add source" to crawl a doc site.')}
@@ -342,18 +342,18 @@ function WebSourceCard({
   const { t } = useTranslation();
   const statusColor =
     source.last_sync_status === "success"
-      ? "text-emerald-600"
+      ? "text-success"
       : source.last_sync_status === "error"
-        ? "text-red-600"
+        ? "text-destructive"
         : "text-[var(--muted-foreground)]";
   const lastSync = formatKnowledgeTimestamp(source.last_synced_at);
   const jobColor =
     job?.state === "running"
-      ? "text-blue-600"
+      ? "text-[var(--warning)]"
       : job?.state === "error" || job?.state === "interrupted"
-        ? "text-red-600"
+        ? "text-destructive"
         : job?.state === "cancelled"
-          ? "text-amber-600"
+          ? "text-warning-foreground"
           : "text-[var(--muted-foreground)]";
   const nextRun =
     job?.state === "pending" && job.next_run_at
@@ -361,7 +361,7 @@ function WebSourceCard({
       : "";
 
   return (
-    <div className="flex items-start justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-3">
+    <div className="flex items-start justify-between gap-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
@@ -369,7 +369,7 @@ function WebSourceCard({
             {source.url}
           </span>
         </div>
-        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-[var(--muted-foreground)]">
+        <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[12px] text-[var(--muted-foreground)]">
           <span>
             {t("Depth")}: {source.max_depth}
           </span>
@@ -383,7 +383,7 @@ function WebSourceCard({
           )}
           {source.bilingual_pairings && source.bilingual_pairings.length > 0 && (
             <span
-              className="font-medium text-emerald-600"
+              className="font-medium text-success"
               title={source.bilingual_pairings
                 .map(
                   (p) =>
@@ -408,7 +408,7 @@ function WebSourceCard({
           {job?.cancel_requested && <span>{t("Cancelling…")}</span>}
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-3">
-          <label className="inline-flex items-center gap-1.5 text-[11px]">
+          <label className="inline-flex items-center gap-1.5 text-[12px]">
             <input
               type="checkbox"
               checked={source.auto_sync_enabled}
@@ -420,7 +420,7 @@ function WebSourceCard({
             />
             {t("Automatic sync")}
           </label>
-          <label className="inline-flex items-center gap-1.5 text-[11px]">
+          <label className="inline-flex items-center gap-1.5 text-[12px]">
             <span>{t("Interval hours")}</span>
             <input
               type="number"
@@ -435,18 +435,18 @@ function WebSourceCard({
                   Number(event.target.value) || 24,
                 )
               }
-              className="w-16 rounded-md border border-[var(--border)] bg-[var(--card)] px-1.5 py-1 text-[11px] text-[var(--foreground)] outline-none focus:border-[var(--primary)] disabled:opacity-50"
+              className="w-16 rounded-xs border border-[var(--border)] bg-[var(--card)] px-1.5 py-1 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--primary)] disabled:opacity-50"
               aria-label={t("Interval hours")}
             />
           </label>
         </div>
         {source.last_sync_error && (
-          <p className="mt-1 text-[11px] text-red-600">
+          <p className="mt-1 text-[12px] text-destructive">
             {source.last_sync_error}
           </p>
         )}
         {job?.error && (
-          <p className="mt-1 text-[11px] text-red-600">
+          <p className="mt-1 text-[12px] text-destructive">
             {job.error}
           </p>
         )}
@@ -459,7 +459,7 @@ function WebSourceCard({
               onClick={onCancel}
               disabled={busy}
               aria-label={t("Cancel sync")}
-              className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-red-600 disabled:opacity-50"
+              className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-destructive disabled:opacity-50"
             >
               <Ban className="h-3.5 w-3.5" />
             </button>
@@ -471,7 +471,7 @@ function WebSourceCard({
               onClick={onRetry}
               disabled={busy || !source.enabled || !source.auto_sync_enabled}
               aria-label={t("Retry sync")}
-              className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-50"
+              className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-50"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -482,7 +482,7 @@ function WebSourceCard({
             type="button"
             onClick={onRemove}
             aria-label={t("Remove source")}
-            className="shrink-0 rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-red-600"
+            className="shrink-0 rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-destructive"
           >
             <Trash2 className="h-3.5 w-3.5" />
           </button>

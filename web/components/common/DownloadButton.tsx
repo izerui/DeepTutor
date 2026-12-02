@@ -37,7 +37,7 @@ export function DownloadButton({
         {icon && <Download className="h-3.5 w-3.5" aria-hidden />}
         {busy ? t("Downloading…") : label}
       </button>
-      {error && <span role="alert" className="text-[12px] text-red-600">{error}</span>}
+      {error && <span role="alert" className="text-[12px] text-destructive">{error}</span>}
     </>
   );
 }

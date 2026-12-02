@@ -102,7 +102,7 @@ export function channelBadge({
 
 export const CHANNEL_BADGE_CLASS: Record<ChannelBadgeTone, string> = {
   ok: "bg-[var(--success-surface)] text-[var(--success-foreground)]",
-  busy: "bg-[var(--info-surface)] text-[var(--info-foreground)]",
+  busy: "bg-[var(--warning-surface)] text-[var(--warning-foreground)]",
   warn: "bg-[var(--warning-surface)] text-[var(--warning-foreground)]",
   bad: "bg-[color-mix(in_srgb,var(--destructive)_12%,transparent)] text-[var(--destructive)]",
   off: "bg-[var(--secondary)] text-[var(--muted-foreground)]",

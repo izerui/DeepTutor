@@ -138,18 +138,18 @@ export function DimensionField({
             );
             onChangeDimension(String(closest));
           }}
-          className="text-[11px] text-[var(--muted-foreground)] underline-offset-2 hover:underline"
+          className="text-[12px] text-[var(--muted-foreground)] underline-offset-2 hover:underline"
         >
           {t("Use a supported value")}
         </button>
       )}
       {sourceInfo && (
         <div
-          className={`text-[11px] ${
+          className={`text-[12px] ${
             sourceInfo.tone === "warn"
-              ? "text-amber-600"
+              ? "text-warning-foreground"
               : sourceInfo.tone === "ok"
-                ? "text-emerald-600"
+                ? "text-success"
                 : "text-[var(--muted-foreground)]"
           }`}
         >
@@ -157,14 +157,14 @@ export function DimensionField({
         </div>
       )}
       {showDetectedBadge && (
-        <div className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+        <div className="flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
           <span>
             {t("Detected")}: <strong>{detected}d</strong>
           </span>
           <button
             type="button"
             onClick={() => onChangeDimension(String(detected))}
-            className="rounded-md border border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-1.5 py-0.5 text-[10px] text-[var(--foreground)] transition-colors hover:border-[var(--border)]"
+            className="rounded-xs border border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-1.5 py-0.5 text-[12px] text-[var(--foreground)] transition-colors hover:border-[var(--border)]"
             disabled={disabled}
           >
             {t("Use this")}

@@ -66,7 +66,7 @@ export default function ScopePicker({
   return (
     <div className="space-y-2.5">
       <div className="flex items-center justify-between gap-3">
-        <span className="text-[11.5px] text-[var(--muted-foreground)]">
+        <span className="text-[12px] text-[var(--muted-foreground)]">
           {unit === "dates"
             ? t("{{days}} days · {{sessions}} conversations", {
                 days: groups.length,
@@ -82,18 +82,18 @@ export default function ScopePicker({
             </span>
           ) : null}
         </span>
-        <div className="flex items-center gap-1 text-[11.5px] font-medium">
+        <div className="flex items-center gap-1 text-[12px] font-medium">
           <button
             type="button"
             onClick={onSelectAll}
-            className="rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
+            className="rounded-xs px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
           >
             {t("Select all")}
           </button>
           <button
             type="button"
             onClick={onClearAll}
-            className="rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
+            className="rounded-xs px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
           >
             {t("Clear")}
           </button>
@@ -107,7 +107,7 @@ export default function ScopePicker({
           return (
             <div
               key={group.key}
-              className={`overflow-hidden rounded-xl border transition-colors ${
+              className={`overflow-hidden rounded-lg border transition-colors ${
                 checked
                   ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]"
                   : "border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)]"
@@ -119,7 +119,7 @@ export default function ScopePicker({
                   onClick={() => onToggle(group.key)}
                   aria-label={t("Select")}
                   aria-pressed={checked}
-                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border transition-colors ${
+                  className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                     checked
                       ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                       : "border-[var(--border)] bg-transparent hover:border-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
@@ -154,13 +154,13 @@ export default function ScopePicker({
                         : group.label}
                     </span>
                     {group.sublabel ? (
-                      <span className="block truncate text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                      <span className="block truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                         {group.sublabel}
                       </span>
                     ) : null}
                   </span>
                 </button>
-                <span className="shrink-0 text-[10.5px] text-[var(--muted-foreground)]">
+                <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                   {t("{{count}} chats", { count: group.sessions.length })}
                 </span>
               </div>
@@ -175,7 +175,7 @@ export default function ScopePicker({
                       <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--muted-foreground)]">
                         {session.provisionalTitle || t("Untitled conversation")}
                       </span>
-                      <span className="shrink-0 text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                      <span className="shrink-0 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                         {formatRelativeTime(session.lastModified / 1000, lang)}
                       </span>
                     </li>

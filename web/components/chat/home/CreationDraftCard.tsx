@@ -131,7 +131,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
   };
 
   const fieldClass =
-    "w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12px] text-[var(--foreground)] outline-none transition focus:border-[var(--ring)]";
+    "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12px] text-[var(--foreground)] outline-none transition focus:border-[var(--ring)]";
 
   return (
     <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.05)]">
@@ -142,7 +142,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                 {t(def.draftHeaderKey)}
               </div>
               {!editingFields ? (
@@ -156,7 +156,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
                 <button
                   type="button"
                   onClick={() => setEditingFields((value) => !value)}
-                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]"
+                  className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]"
                 >
                   <Pencil size={12} /> {editingFields ? t("Done") : t("Edit")}
                 </button>
@@ -202,7 +202,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
                 <button
                   type="button"
                   onClick={() => setBodyExpanded((value) => !value)}
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  className="inline-flex items-center gap-1 text-[12px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 >
                   {bodyExpanded ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                   {bodyExpanded ? t("Collapse") : t("Expand")}
@@ -218,7 +218,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
               />
             ) : (
               <div
-                className={`prose-skill rounded-xl bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--foreground)] ${
+                className={`prose-skill rounded-lg bg-[color-mix(in_srgb,var(--foreground)_3%,transparent)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--foreground)] ${
                   bodyExpanded ? "" : CLAMP_CLASS
                 }`}
               >
@@ -229,7 +229,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
 
           {data.references.length > 0 ? (
             <div className="mt-3">
-              <div className="mb-1 text-[11px] font-medium text-[var(--muted-foreground)]">
+              <div className="mb-1 text-[12px] font-medium text-[var(--muted-foreground)]">
                 {t("References")}
               </div>
               <ul className="space-y-1">
@@ -242,14 +242,14 @@ export const CreationDraftCard = memo(function CreationDraftCard({
                           current === reference.path ? null : reference.path,
                         )
                       }
-                      className="inline-flex w-full items-center gap-1.5 rounded-lg px-1.5 py-1 text-left text-[11.5px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)]"
+                      className="inline-flex w-full items-center gap-1.5 rounded-sm px-1.5 py-1 text-left text-[12px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_5%,transparent)]"
                     >
                       <FileText size={12} className="shrink-0" />
                       <span className="min-w-0 flex-1 truncate font-mono">{reference.path}</span>
                       <span className="shrink-0 tabular-nums">{formatBytes(reference.size)}</span>
                     </button>
                     {openReference === reference.path && reference.content ? (
-                      <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] p-2.5 text-[10.5px] leading-relaxed text-[var(--muted-foreground)]">
+                      <pre className="mt-1 max-h-48 overflow-auto whitespace-pre-wrap rounded-sm bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] p-2.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                         {reference.content}
                       </pre>
                     ) : null}
@@ -260,14 +260,14 @@ export const CreationDraftCard = memo(function CreationDraftCard({
           ) : null}
 
           {error ? (
-            <p className="mt-3 text-[11px] text-red-500">{error}</p>
+            <p className="mt-3 text-[12px] text-destructive">{error}</p>
           ) : null}
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {saved ? (
               <Link
                 href={def.href}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[11.5px] font-medium text-[var(--background)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[12px] font-medium text-[var(--background)]"
               >
                 {t(def.manageLabelKey)}
               </Link>
@@ -276,7 +276,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
                 type="button"
                 disabled={saving || !name.trim() || !description.trim() || !content.trim()}
                 onClick={approve}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[11.5px] font-medium text-[var(--background)] transition disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[12px] font-medium text-[var(--background)] transition disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? <Loader2 size={13} className="animate-spin" /> : null}
                 {approval === "update"
@@ -284,7 +284,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
                   : t("composer.create.draft.approveCreate")}
               </button>
             )}
-            <span className="text-[10.5px] text-[var(--muted-foreground)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               {saved
                 ? saved.replaced
                   ? t("composer.create.draft.updatedAs", { name: saved.name })

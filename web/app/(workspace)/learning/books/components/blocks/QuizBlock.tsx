@@ -108,7 +108,7 @@ export default function QuizBlock({
       </div>
 
       {offerSupplement && (
-        <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border)] bg-[var(--background)] px-3 py-2">
+        <div className="mt-3 flex items-center justify-between gap-3 rounded-lg border border-dashed border-[var(--border)] bg-[var(--background)] px-3 py-2">
           <span className="text-[13px] text-[var(--muted-foreground)]">
             {t("Missed one? I can add a worked explanation and an easier set.")}
           </span>
@@ -198,7 +198,7 @@ function QuizQuestionCard({
   };
 
   return (
-    <div className="rounded-[14px] border border-[var(--border)] bg-[var(--card)] px-4 py-4 font-sans">
+    <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-4 font-sans">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-1 items-start gap-2">
           <span className="pt-0.5 text-[15px] font-semibold text-[var(--foreground)]">
@@ -232,7 +232,7 @@ function QuizQuestionCard({
               <button
                 key={key}
                 onClick={() => setSelected(upperKey)}
-                className={`flex w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-left text-[14px] transition-colors ${
+                className={`flex w-full items-center gap-2.5 rounded-lg border px-3 py-2 text-left text-[14px] transition-colors ${
                   isCorrect
                     ? "border-[color-mix(in_srgb,var(--success)_45%,transparent)] bg-[var(--success-surface)] text-[var(--success-foreground)]"
                     : isWrongPick
@@ -290,7 +290,7 @@ function QuizQuestionCard({
       </div>
 
       {revealed && correct && !isChoice && (
-        <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5">
+        <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5">
           <div className="mb-1 text-[12.5px] font-semibold text-[var(--muted-foreground)]">
             {t("Answer")}
           </div>
@@ -306,7 +306,7 @@ function QuizQuestionCard({
       {/* Written answers can only be graded by the reader. Without this they
           were invisible to progress entirely — practice chapters scored zero. */}
       {revealed && !isChoice && (
-        <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-[var(--background)] px-3 py-2">
+        <div className="mt-3 flex items-center justify-between gap-2 rounded-lg bg-[var(--background)] px-3 py-2">
           <span className="text-[13px] text-[var(--muted-foreground)]">
             {t("How did you do?")}
           </span>
@@ -328,7 +328,7 @@ function QuizQuestionCard({
       )}
 
       {revealed && question.explanation && (
-        <div className="mt-3 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5">
+        <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5">
           <MarkdownRenderer
             content={String(question.explanation)}
             variant="compact"

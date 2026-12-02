@@ -1330,7 +1330,6 @@
   "Animator settings": "Animatör ayarları",
   "Visualize settings": "Görselleştirme ayarları",
   "Research settings": "Araştırma ayarları",
-  "Confirm": "Onayla",
   "Confirmed": "Onaylandı",
   "Edit any field to update settings.": "Ayarları güncellemek için herhangi bir alanı düzenleyin.",
   "Confirm settings to enable sending.": "Göndermeyi etkinleştirmek için ayarları onaylayın.",
@@ -6902,5 +6901,6 @@
   "Filter by kind": "Türe göre filtrele",
   "Search courses, books and practice sets": "Kurs, kitap ve alıştırma seti ara",
   "Nothing new in the learning market yet.": "Öğrenme pazarında henüz yeni bir şey yok.",
-  "Nothing of this kind yet.": "Bu türde henüz bir şey yok."
+  "Nothing of this kind yet.": "Bu türde henüz bir şey yok.",
+  "Use these settings": "Bu ayarları kullan"
 }

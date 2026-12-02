@@ -155,7 +155,7 @@ export default function ArchivedChatsSettingsSection() {
               if (failed) throw new Error("Partial deletion");
             });
           }}
-          className="mb-6 inline-flex items-center gap-2 rounded-lg bg-red-500/10 px-3 py-2 text-[13px] font-medium text-red-600 hover:bg-red-500/15 disabled:opacity-40"
+          className="mb-6 inline-flex items-center gap-2 rounded-sm bg-destructive-soft px-3 py-2 text-[13px] font-medium text-destructive hover:bg-destructive-soft disabled:opacity-40"
         >
           {busy === "all" ? (
             <Loader2 size={15} className="animate-spin" />
@@ -166,7 +166,7 @@ export default function ArchivedChatsSettingsSection() {
         </button>
       </div>
       <div className="mb-6 flex flex-wrap gap-2">
-        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-[var(--border)] px-3 py-2">
+        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2">
           <Search
             size={16}
             className="shrink-0 text-[var(--muted-foreground)]"
@@ -185,7 +185,7 @@ export default function ArchivedChatsSettingsSection() {
             setKind(event.target.value as ArchiveKind | "all")
           }
           aria-label={t("Filter by conversation type")}
-          className="rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px]"
+          className="rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px]"
         >
           <option value="all">{t("All conversation types")}</option>
           <option value="chat">{t("Conversations")}</option>
@@ -198,14 +198,14 @@ export default function ArchivedChatsSettingsSection() {
             onClick={() => void refresh()}
             disabled={loading || !!busy}
             aria-label={t("Refresh")}
-            className="rounded-xl border border-[var(--border)] p-2.5 disabled:opacity-40"
+            className="rounded-lg border border-[var(--border)] p-2.5 disabled:opacity-40"
           >
             <RefreshCw size={16} />
           </button>
         </Tooltip>
       </div>
       {error && (
-        <p role="alert" className="mb-4 text-sm text-red-600">
+        <p role="alert" className="mb-4 text-sm text-destructive">
           {error}
         </p>
       )}

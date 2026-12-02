@@ -22,7 +22,7 @@ import { KIND_LABEL, STATE_LABEL, STATE_TONE } from "./task-format";
 export default function TasksHub() {
   const { t } = useTranslation();
   const { isAdmin, loading } = useAuthStatus();
-  if (loading) return <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (loading) return <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   return (
     <div className="space-y-6">
       <header>
@@ -124,17 +124,17 @@ function JoinedView() {
     (courses: AssignedCourse[]) => setInCourses(new Set(courses.flatMap((course) => course.tasks.map((task) => task.key)))),
     [],
   );
-  if (error) return <p role="alert" className="text-[12px] text-red-600">{error}</p>;
-  if (!tasks) return <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
+  if (!tasks) return <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   const loose = inCourses ? tasks.filter((task) => !inCourses.has(task.key)) : [];
   return (
     <div className="space-y-4">
-      {taskError && <p role="alert" className="text-[12px] text-red-600">{taskError}</p>}
+      {taskError && <p role="alert" className="text-[12px] text-destructive">{taskError}</p>}
       {selected && <LearnerLessonDetail key={selected.key} task={selected} onChanged={(next) => { setSelected(next); refresh(); setChanges((n) => n + 1); }} />}
       <LearnerCourses courseId={courseParam} openTaskKey={taskParam} onOpenTask={setSelected} reload={changes} onLoaded={onCourses} />
       {inCourses !== null && inCourses.size === 0 && loose.length === 0 && (
         // Polish batch §4: nothing joined yet: lead to the market.
-        <div className="space-y-2 rounded-xl border border-dashed border-[var(--border)] p-6 text-center" data-testid="learning-courses-empty">
+        <div className="space-y-2 rounded-lg border border-dashed border-[var(--border)] p-6 text-center" data-testid="learning-courses-empty">
           <p className="text-[13px] text-[var(--muted-foreground)]">{t("Courses you join from the learning market appear here.")}</p>
           <Link href="/market?kind=course" className={primaryClass}>{t("Find a course in the market")}</Link>
         </div>
@@ -142,13 +142,13 @@ function JoinedView() {
       {loose.length > 0 && (
         <section className="space-y-2" aria-label={t("Other lessons")}>
           <h2 className="text-[13px] font-semibold">{t("Other lessons")}</h2>
-          <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+          <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
             {loose.map((task) => (
               <li key={task.key}>
                 <button type="button" className="flex w-full flex-wrap items-center gap-2 p-3 text-left text-[13px]" onClick={() => setSelected(task)}>
-                  <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${STATE_TONE[task.state]}`}>{t(STATE_LABEL[task.state])}</span>
+                  <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>{t(STATE_LABEL[task.state])}</span>
                   <span className="font-medium">{task.title}</span>
-                  <span className="text-[11.5px] text-[var(--muted-foreground)]">{t(KIND_LABEL[task.kind])}</span>
+                  <span className="text-[12px] text-[var(--muted-foreground)]">{t(KIND_LABEL[task.kind])}</span>
                 </button>
               </li>
             ))}

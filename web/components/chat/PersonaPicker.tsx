@@ -124,7 +124,7 @@ export default function PersonaPicker({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={t("Search personas by name or description")}
-                className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+                className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function PersonaPicker({
                             {persona.name}
                           </span>
                           {persona.source === "admin" ? (
-                            <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+                            <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
                               {t("preset")}
                             </span>
                           ) : null}
@@ -195,7 +195,7 @@ export default function PersonaPicker({
             </div>
             <button
               onClick={handleApply}
-              className="btn-primary rounded-xl bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+              className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               {selected ? t("Use Persona") : t("Continue without persona")}
             </button>

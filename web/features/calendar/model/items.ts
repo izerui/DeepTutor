@@ -25,10 +25,12 @@ import {
  */
 
 export const LAYER_COLORS = {
+  // design:user-palette-start（用户自己挑的颜色，保留原有取值）
   review: '#0f8b6c',
   automation: '#8a5cc2',
 } as const
 export const DEFAULT_EVENT_COLOR = '#2f6fde'
+  // design:user-palette-end
 
 export type LayerId = 'tasks' | 'reviews' | 'automations' | 'footprints'
 export type LayerToggles = Record<LayerId, boolean>

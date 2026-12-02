@@ -78,7 +78,7 @@ export async function createNotebook(payload: {
     body: JSON.stringify({
       name: payload.name,
       description: payload.description ?? "",
-      color: payload.color ?? "#6366F1",
+      color: payload.color ?? "#6366F1", // design:user-palette
       icon: payload.icon ?? "book",
     }),
   });

@@ -25,7 +25,7 @@ export default function PartnerSelector({
       <button
         type="button"
         onClick={() => onSelect(null)}
-        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-sm hover:bg-[var(--muted)]"
+        className="flex w-full items-center justify-between rounded-sm px-3 py-2 text-sm hover:bg-[var(--muted)]"
       >
         {t('None')}
         {!selected && <Check size={14} />}
@@ -48,7 +48,7 @@ export default function PartnerSelector({
             key={partner.partner_id}
             onClick={() => onSelect(partner.partner_id)}
             aria-pressed={selected === partner.partner_id}
-            className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm hover:bg-[var(--muted)]"
+            className="flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-sm hover:bg-[var(--muted)]"
           >
             <PartnerAvatar
               name={partner.name}

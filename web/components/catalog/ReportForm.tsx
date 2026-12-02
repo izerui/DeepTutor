@@ -68,7 +68,7 @@ export function ReportForm({
 
   return (
     <form
-      className="space-y-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] p-3 text-[12.5px]"
+      className="space-y-2 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] p-3 text-[12.5px]"
       data-testid="report-form"
       onSubmit={(e) => {
         e.preventDefault();
@@ -93,7 +93,7 @@ export function ReportForm({
           placeholder={reason === "other" ? t("What is wrong?") : t("What is wrong? (optional)")}
           onChange={(e) => setNote(e.target.value)}
         />
-        <p className="text-[11.5px] text-[var(--muted-foreground)]">
+        <p className="text-[12px] text-[var(--muted-foreground)]">
           {t("An administrator looks at every report. Nothing is removed automatically.")}
         </p>
         <div className="flex flex-wrap gap-2">
@@ -101,7 +101,7 @@ export function ReportForm({
           <button type="button" className={actionClass} onClick={onCancel}>{t("Cancel")}</button>
         </div>
       </fieldset>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </form>
   );
 }

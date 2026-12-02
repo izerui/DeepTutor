@@ -97,7 +97,7 @@ function ActionCard({
     <article
       ref={ref}
       data-reading-action-card={card.status}
-      className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)]"
+      className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]"
     >
       <header className="flex items-center gap-2 px-3 pb-1 pt-2.5">
         <Sparkles size={12} className="shrink-0 text-[var(--primary)]" />
@@ -109,26 +109,26 @@ function ActionCard({
             type="button"
             onClick={onDismiss}
             aria-label={t("Dismiss")}
-            className="inline-flex size-6 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+            className="inline-flex size-6 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
           >
             <X size={12} />
           </button>
         </Tooltip>
       </header>
       {card.quote ? (
-        <blockquote className="mx-3 mt-1 line-clamp-3 border-l-2 border-[var(--primary)] pl-2.5 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+        <blockquote className="mx-3 mt-1 line-clamp-3 border-l-2 border-[var(--primary)] pl-2.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
           {card.quote}
         </blockquote>
       ) : null}
       <div className="px-3 pb-3 pt-2.5">
         {card.status === "running" ? (
           <div role="status" className="space-y-2">
-            <p className="flex items-center gap-1.5 text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
               <Loader2 size={12} className="animate-spin" />
               {t("Working on it…")}
             </p>
-            <div className="h-2 w-11/12 animate-pulse rounded bg-[var(--muted)]" />
-            <div className="h-2 w-8/12 animate-pulse rounded bg-[var(--muted)]" />
+            <div className="h-2 w-11/12 animate-pulse rounded-xs bg-[var(--muted)]" />
+            <div className="h-2 w-8/12 animate-pulse rounded-xs bg-[var(--muted)]" />
           </div>
         ) : card.status === "error" ? (
           <div className="flex items-start gap-2 text-[12px] text-[var(--destructive)]">
@@ -149,7 +149,7 @@ function ActionCard({
           />
         ) : null}
         {innerError ? (
-          <p className="mt-2 text-[11.5px] text-[var(--destructive)]">
+          <p className="mt-2 text-[12px] text-[var(--destructive)]">
             {innerError}
           </p>
         ) : null}
@@ -183,7 +183,7 @@ function CardButton({
     <button
       type="button"
       onClick={onClick}
-      className="inline-flex h-7 items-center gap-1.5 rounded-md px-2 text-[11.5px] font-medium text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+      className="inline-flex h-7 items-center gap-1.5 rounded-xs px-2 text-[12px] font-medium text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
     >
       <Icon size={12} />
       {label}

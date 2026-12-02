@@ -40,7 +40,7 @@ export function SessionCamp({
     // dozens of sessions. It takes whatever height is left in the column and
     // scrolls inside, so a long history can never push the rest of the
     // dashboard off screen.
-    <aside className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] lg:flex-1">
+    <aside className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] lg:flex-1">
       <div className="relative shrink-0 border-b border-[var(--border)] bg-[var(--secondary)] px-4 py-2.5">
         <div className="relative z-[1] flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-2">
@@ -51,7 +51,7 @@ export function SessionCamp({
               <button
                 type="button"
                 onClick={onRetry}
-                className="text-[11px] text-[var(--muted-foreground)] underline underline-offset-2 transition hover:text-[var(--foreground)]"
+                className="text-[12px] text-[var(--muted-foreground)] underline underline-offset-2 transition hover:text-[var(--foreground)]"
               >
                 {t("Could not refresh — retry")}
               </button>
@@ -60,7 +60,7 @@ export function SessionCamp({
           <button
             type="button"
             onClick={() => openStudy()}
-            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+            className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             aria-label={t("Start a new learning session")}
           >
             <Plus className="h-3.5 w-3.5" />
@@ -86,7 +86,7 @@ export function SessionCamp({
             <button
               type="button"
               onClick={() => openStudy()}
-              className="mt-4 inline-flex h-9 items-center gap-2 rounded-xl bg-[var(--primary)] px-3.5 text-xs font-medium text-[var(--primary-foreground)]"
+              className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-3.5 text-xs font-medium text-[var(--primary-foreground)]"
             >
               <Plus className="h-3.5 w-3.5" />
               {t("Begin learning")}
@@ -102,10 +102,10 @@ export function SessionCamp({
                   key={session.session_id}
                   type="button"
                   onClick={() => openStudy(session.session_id)}
-                  className="group flex w-full items-center gap-3 rounded-xl p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--accent)_70%,transparent)]"
+                  className="group flex w-full items-center gap-3 rounded-lg p-3 text-left transition hover:bg-[color-mix(in_srgb,var(--accent)_70%,transparent)]"
                 >
                   <span
-                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
                       running
                         ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
                         : "bg-[var(--muted)] text-[var(--muted-foreground)]"
@@ -121,13 +121,13 @@ export function SessionCamp({
                     <span className="block truncate text-sm font-medium text-[var(--foreground)]">
                       {session.title || t("Untitled session")}
                     </span>
-                    <span className="mt-0.5 block truncate text-[11px] text-[var(--muted-foreground)]">
+                    <span className="mt-0.5 block truncate text-[12px] text-[var(--muted-foreground)]">
                       {running
                         ? t("Tutor is responding")
                         : `${session.message_count} ${t("messages")} · ${formatRelative(session.updated_at, zh)}`}
                     </span>
                     {session.last_message && (
-                      <span className="mt-1 block truncate text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
+                      <span className="mt-1 block truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
                         {session.last_message}
                       </span>
                     )}
@@ -139,7 +139,7 @@ export function SessionCamp({
             <button
               type="button"
               onClick={() => openStudy()}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[var(--border)] py-2.5 text-xs font-medium text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-dashed border-[var(--border)] py-2.5 text-xs font-medium text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
             >
               <Plus className="h-3.5 w-3.5" />
               {t("Start from a fresh angle")}

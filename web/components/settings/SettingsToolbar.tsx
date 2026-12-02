@@ -40,7 +40,7 @@ export function SettingsToolbar() {
               ? t("Draft not applied yet")
               : t("Unsaved changes")}
           </p>
-          <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+          <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
             {toast || t("Applies pending changes across all settings pages.")}
           </p>
         </div>
@@ -49,7 +49,7 @@ export function SettingsToolbar() {
             type="button"
             onClick={discardDraft}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm px-3 py-2 text-xs text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-40"
           >
             <Undo2 size={14} />
             {t("Discard")}
@@ -59,7 +59,7 @@ export function SettingsToolbar() {
               type="button"
               onClick={() => void saveDraft()}
               disabled={busy || draftState !== "unsaved"}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-2 text-xs disabled:opacity-40"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-2 text-xs disabled:opacity-40"
             >
               {saving ? (
                 <Loader2 size={14} className="animate-spin" />
@@ -73,7 +73,7 @@ export function SettingsToolbar() {
             type="button"
             onClick={applyCatalog}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--foreground)] px-3 py-2 text-xs font-medium text-[var(--background)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--foreground)] px-3 py-2 text-xs font-medium text-[var(--background)] disabled:opacity-40"
           >
             {applying ? (
               <Loader2 size={14} className="animate-spin" />

@@ -95,7 +95,7 @@ export function ReviewHome() {
           <button
             type="button"
             onClick={creation.begin}
-            className="inline-flex h-9 items-center gap-2 rounded-lg border border-border px-3 text-sm hover:bg-muted"
+            className="inline-flex h-9 items-center gap-2 rounded-sm border border-border px-3 text-sm hover:bg-muted"
           >
             <FileUp size={15} />
             {t('Import questions')}
@@ -112,7 +112,7 @@ export function ReviewHome() {
         <div className="mt-7 space-y-6">
           {error && <LearningErrorState message={error} onRetry={() => void refresh()} />}
           {notice && (
-            <p role="status" className="flex items-center gap-2 text-sm text-emerald-600">
+            <p role="status" className="flex items-center gap-2 text-sm text-success">
               <Check size={16} />
               {notice}
             </p>
@@ -149,7 +149,7 @@ export function ReviewHome() {
                     setSummary(null)
                     setNotice('')
                   }}
-                  className="h-9 max-w-56 rounded-lg border border-border bg-background px-3 text-sm text-foreground"
+                  className="h-9 max-w-56 rounded-sm border border-border bg-background px-3 text-sm text-foreground"
                 >
                   <option value="*">{t('All workspaces')}</option>
                   <option value="">{t('Default workspace')}</option>
@@ -179,7 +179,7 @@ export function ReviewHome() {
                 type="button"
                 onClick={() => void start()}
                 disabled={starting || !summary?.due}
-                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-40"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition hover:opacity-90 disabled:opacity-40"
               >
                 {starting ? (
                   <Loader2 size={16} className="animate-spin" />
@@ -213,7 +213,7 @@ export function ReviewHome() {
               <ArrowRight size={13} />
             </Link>
           </div>
-          <details className="group rounded-xl border border-border">
+          <details className="group rounded-lg border border-border">
             <summary className="flex cursor-pointer list-none items-center justify-between px-5 py-4 text-sm font-medium">
               {t('Practice analytics')}
               <ChevronDown size={16} className="transition group-open:rotate-180" />

@@ -97,7 +97,7 @@ export default function VideoLearningSettingsPage() {
                     default_provider: provider,
                   }))
                 }
-                className={`rounded-xl border p-4 text-left ${settings.default_provider === provider ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)]"}`}
+                className={`rounded-lg border p-4 text-left ${settings.default_provider === provider ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)]"}`}
               >
                 <div className="flex items-center gap-2 font-medium">
                   <Icon className="h-5 w-5" />
@@ -112,7 +112,7 @@ export default function VideoLearningSettingsPage() {
             ))}
           </div>
 
-          <div className="space-y-4 rounded-xl border border-[var(--border)] p-5">
+          <div className="space-y-4 rounded-lg border border-[var(--border)] p-5">
             <h3 className="font-medium">{t("Invidious connection")}</h3>
             <label className="block text-sm">
               <span className="mb-1 block">{t("Backend API origin")}</span>
@@ -128,7 +128,7 @@ export default function VideoLearningSettingsPage() {
                   }))
                 }
                 placeholder={t("Invidious API URL")}
-                className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono"
+                className="w-full rounded-sm border border-[var(--border)] bg-transparent px-3 py-2 font-mono"
               />
             </label>
             <label className="block text-sm">
@@ -147,19 +147,19 @@ export default function VideoLearningSettingsPage() {
                   }))
                 }
                 placeholder={t("Defaults to the API origin")}
-                className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 font-mono"
+                className="w-full rounded-sm border border-[var(--border)] bg-transparent px-3 py-2 font-mono"
               />
             </label>
             <button
               type="button"
               onClick={() => void test()}
-              className="rounded-lg border border-[var(--border)] px-3 py-2 text-sm"
+              className="rounded-sm border border-[var(--border)] px-3 py-2 text-sm"
             >
               {t("Test connection")}
             </button>
           </div>
 
-          <label className="flex items-center justify-between gap-4 rounded-xl border border-[var(--border)] p-4 text-sm">
+          <label className="flex items-center justify-between gap-4 rounded-lg border border-[var(--border)] p-4 text-sm">
             <span>
               <strong>{t("YouTube transcript adapter")}</strong>
               <br />
@@ -181,7 +181,7 @@ export default function VideoLearningSettingsPage() {
                   },
                 }))
               }
-              className="rounded-lg border border-[var(--border)] bg-transparent px-3 py-2"
+              className="rounded-sm border border-[var(--border)] bg-transparent px-3 py-2"
             >
               <option value="youtube_transcript_api">
                 {t("youtube-transcript-api")}

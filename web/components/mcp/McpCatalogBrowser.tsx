@@ -245,7 +245,7 @@ export default function McpCatalogBrowser({
           value={queryDraft}
           onChange={(e) => setQueryDraft(e.target.value)}
           placeholder={t("Search MCP services…")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[var(--ring)]"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[var(--ring)]"
           spellCheck={false}
         />
       </div>
@@ -278,7 +278,7 @@ export default function McpCatalogBrowser({
       </div>
 
       {error && (
-        <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12.5px] text-amber-700">
+        <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12.5px] text-warning-foreground">
           {error}
         </div>
       )}
@@ -294,7 +294,7 @@ export default function McpCatalogBrowser({
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
-            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
+            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
               <Plug size={18} />
             </div>
             <p className="text-[14px] font-medium text-[var(--foreground)]">
@@ -321,7 +321,7 @@ export default function McpCatalogBrowser({
             ))}
           </ul>
           <div className="flex items-center justify-center gap-3 pt-1">
-            <span className="text-[11.5px] text-[var(--muted-foreground)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               {t("{{shown}} of {{total}} services", {
                 shown: list.entries.length,
                 total: list.total,
@@ -332,7 +332,7 @@ export default function McpCatalogBrowser({
                 type="button"
                 onClick={() => void loadMore()}
                 disabled={loadingMore}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-60"
+                className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-60"
               >
                 {loadingMore && <Loader2 className="h-3 w-3 animate-spin" />}
                 {t("Load more")}
@@ -374,7 +374,7 @@ function EntryCard({
             onOpen();
           }
         }}
-        className="group flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
+        className="group flex h-full cursor-pointer flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
       >
         <div className="flex items-start gap-2.5">
           <BrandIcon namespace="mcp" id={entry.id} name={entry.display_name} />
@@ -384,7 +384,7 @@ function EntryCard({
                 {entry.display_name}
               </span>
               {installed && (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-xs bg-success-surface px-1.5 py-0.5 text-[12px] font-medium text-success">
                   <CheckCircle2 size={9} />
                   {t("Installed")}
                 </span>
@@ -401,7 +401,7 @@ function EntryCard({
             <span className={chipClass}>{t("mcp.tier.registry")}</span>
           )}
           {entry.trust !== "verified" && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700">
+            <span className="inline-flex items-center gap-1 rounded-full border border-warning-line bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground">
               <ShieldAlert size={9} />
               {t("Unverified")}
             </span>
@@ -518,7 +518,7 @@ function EntryDetail({
               {entry.display_name}
             </h2>
             {installed && (
-              <span className="inline-flex items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600">
+              <span className="inline-flex items-center gap-1 rounded-xs bg-success-surface px-1.5 py-0.5 text-[12px] font-medium text-success">
                 <CheckCircle2 size={9} />
                 {t("Installed")}
               </span>
@@ -534,7 +534,7 @@ function EntryDetail({
             <span className={chipClass}>{t(`mcp.tier.${entry.tier}`)}</span>
             <span className={chipClass}>{entry.transport}</span>
             {entry.trust !== "verified" && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700">
+              <span className="inline-flex items-center gap-1 rounded-full border border-warning-line bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground">
                 <ShieldAlert size={9} />
                 {t("Unverified")}
               </span>
@@ -544,7 +544,7 @@ function EntryDetail({
       </div>
 
       {requires && (
-        <div className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3">
+        <div className="rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3">
           <div className={labelClass}>{t("Requirements")}</div>
           <p className="text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
             {requires}
@@ -579,7 +579,7 @@ function EntryDetail({
         </div>
       )}
 
-      <div className="space-y-4 rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-5 py-5">
+      <div className="space-y-4 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-5 py-5">
         <div>
           <label className={labelClass}>{t("Install as")}</label>
           <input
@@ -619,7 +619,7 @@ function EntryDetail({
         ))}
 
         {entry.fields.length > 0 && (
-          <p className="text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Credentials are stored apart from the server config and are never sent back to this page.",
             )}
@@ -627,13 +627,13 @@ function EntryDetail({
         )}
 
         {atCapacity && (
-          <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700">
+          <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
             {t("You have reached your MCP server limit. Remove one first.")}
           </div>
         )}
 
         {state?.kind === "error" && (
-          <div className="rounded-lg border border-red-500/40 bg-red-500/5 px-3 py-2 text-[12px] text-red-500">
+          <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive">
             {state.message}
           </div>
         )}
@@ -647,10 +647,10 @@ function EntryDetail({
 
         {probe && !probing && (
           <div
-            className={`rounded-lg border px-3 py-2 text-[12px] ${
+            className={`rounded-sm border px-3 py-2 text-[12px] ${
               probe.ok
-                ? "border-emerald-500/40 bg-emerald-500/5 text-emerald-600"
-                : "border-amber-500/30 bg-amber-500/10 text-amber-700"
+                ? "border-success-line bg-success-surface text-success"
+                : "border-warning-line bg-warning-surface text-warning-foreground"
             }`}
           >
             {probe.ok ? (
@@ -679,7 +679,7 @@ function EntryDetail({
               type="button"
               onClick={() => void probeServer(savedConfig, target)}
               disabled={probing || installing}
-              className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {probing && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {t("Test connection")}
@@ -694,7 +694,7 @@ function EntryDetail({
             disabled={
               installing || probing || !ready || (atCapacity && !savedConfig)
             }
-            className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {installing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -706,7 +706,7 @@ function EntryDetail({
             {installed ? t("Reinstall") : t("Install")}
           </button>
           {!ready && (
-            <span className="text-[11.5px] text-[var(--muted-foreground)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               {t("Fill in {{fields}} to continue", {
                 fields: missing.join(", "),
               })}

@@ -98,7 +98,7 @@ export function LearningProgressCard() {
   return (
     <section
       aria-labelledby="profile-progress-title"
-      className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6"
+      className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 id="profile-progress-title" className="text-[16px] font-semibold text-[var(--foreground)]">
@@ -112,7 +112,7 @@ export function LearningProgressCard() {
       {!stats ? (
         <p className="py-8 text-center text-sm text-[var(--muted-foreground)]">{t("Loading…")}</p>
       ) : failed ? (
-        <div role="alert" className="flex items-center justify-between gap-3 rounded-xl bg-[var(--secondary)] px-4 py-3 text-sm text-[var(--muted-foreground)]">
+        <div role="alert" className="flex items-center justify-between gap-3 rounded-lg bg-[var(--secondary)] px-4 py-3 text-sm text-[var(--muted-foreground)]">
           {t("Could not load your learning progress.")}
           <button type="button" onClick={() => void load()} className={pageActionClass("secondary")}>
             {t("Retry")}
@@ -124,7 +124,7 @@ export function LearningProgressCard() {
             {tiles.map((tile) => (
               <div
                 key={tile.label}
-                className="min-w-0 rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-3"
+                className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 py-3"
               >
                 <div className="font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">
                   {tile.value}
@@ -208,7 +208,7 @@ export function LearningProgressCard() {
                     >
                       <span className="text-[12px] text-[var(--muted-foreground)]">{day.reviews}</span>
                       <i
-                        className={`block w-full max-w-9 rounded-t-md rounded-b-sm ${
+                        className={`block w-full max-w-9 rounded-t-xs rounded-b-xxs ${
                           today ? "bg-[var(--success)]" : "bg-[color-mix(in_srgb,var(--success)_32%,var(--card))]"
                         }`}
                         style={{ height: `${Math.max(3, Math.round((day.reviews / peak) * 84))}px` }}

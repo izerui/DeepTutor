@@ -257,13 +257,13 @@ export default function HistorySessionPicker({
                   }}
                   maxLength={200}
                   placeholder={t("Search full conversation history")}
-                  className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+                  className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
                 />
               </div>
               {selectedIds.length > 0 && (
                 <button
                   onClick={() => setSelectedSessions({})}
-                  className="shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                 >
                   {t("Clear")}
                 </button>
@@ -293,7 +293,7 @@ export default function HistorySessionPicker({
                         }}
                         onMouseEnter={() => setActiveId(id)}
                         onFocus={() => setActiveId(id)}
-                        className={`group relative flex w-full items-start gap-2.5 rounded-xl px-2.5 py-2.5 text-left transition-colors ${
+                        className={`group relative flex w-full items-start gap-2.5 rounded-lg px-2.5 py-2.5 text-left transition-colors ${
                           active
                             ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
                             : selected
@@ -308,7 +308,7 @@ export default function HistorySessionPicker({
                           }`}
                         />
                         <span
-                          className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-[6px] border transition-colors ${
+                          className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-xs border transition-colors ${
                             selected
                               ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                               : "border-[var(--border)] text-transparent group-hover:border-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]"
@@ -323,12 +323,12 @@ export default function HistorySessionPicker({
                               placeholderLabel,
                             )}
                           </span>
-                          <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
+                          <span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
                             <MessageSquare size={11} strokeWidth={1.8} />
                             {session.message_count ?? 0} {t("messages")}
                           </span>
                           {searchResult && (
-                            <span className="mt-1 line-clamp-2 block text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                            <span className="mt-1 line-clamp-2 block text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                               {searchResult.match_excerpt}
                             </span>
                           )}
@@ -372,7 +372,7 @@ export default function HistorySessionPicker({
                             }
                           });
                       }}
-                      className="mx-2 my-2 rounded-lg px-3 py-2 text-[12px] font-medium text-[var(--primary)] transition hover:bg-[var(--muted)] disabled:opacity-50"
+                      className="mx-2 my-2 rounded-sm px-3 py-2 text-[12px] font-medium text-[var(--primary)] transition hover:bg-[var(--muted)] disabled:opacity-50"
                     >
                       {loadingMore ? t("Loading…") : t("Load more")}
                     </button>
@@ -398,7 +398,7 @@ export default function HistorySessionPicker({
                         placeholderLabel,
                       )}
                     </div>
-                    <div className="mt-0.5 flex items-center gap-2.5 text-[11px] text-[var(--muted-foreground)]">
+                    <div className="mt-0.5 flex items-center gap-2.5 text-[12px] text-[var(--muted-foreground)]">
                       <span>
                         {activeSession.message_count ?? 0} {t("messages")}
                       </span>
@@ -415,7 +415,7 @@ export default function HistorySessionPicker({
                     </div>
                   </div>
                   {selectedIds.includes(activeId!) && (
-                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
+                    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[12px] font-semibold text-[var(--primary)]">
                       <Check size={10} strokeWidth={3} />
                       {t("Selected")}
                     </span>
@@ -460,7 +460,7 @@ export default function HistorySessionPicker({
           <button
             onClick={handleApply}
             disabled={!selectedIds.length}
-            className="btn-primary rounded-xl bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t("Use Selected Sessions ({{n}})", { n: selectedIds.length })}
           </button>
@@ -529,11 +529,11 @@ function ConversationPreview({
               focusMessageId !== null &&
               focusMessageId !== undefined &&
               String(turn.id) === String(focusMessageId)
-                ? "rounded-xl bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] p-3 ring-1 ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]"
+                ? "rounded-lg bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] p-3 ring-1 ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]"
                 : undefined
             }
           >
-            <div className="mb-1 flex items-center gap-1.5 text-[11px] font-medium text-[var(--muted-foreground)]">
+            <div className="mb-1 flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
               {isUser ? (
                 <UserRound size={12} strokeWidth={1.9} />
               ) : (

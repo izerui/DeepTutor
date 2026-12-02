@@ -421,13 +421,13 @@ function SentMidTurn({ messages }: { messages: string[] }) {
   const { t } = useTranslation();
   return (
     <div data-sent-mid-turn="true" className="my-3 flex flex-col items-end gap-1">
-      <span className="pr-1 text-[11px] text-[var(--muted-foreground)]">
+      <span className="pr-1 text-[12px] text-[var(--muted-foreground)]">
         {t("You, while it worked")}
       </span>
       {messages.map((text, index) => (
         <div
           key={index}
-          className="max-w-[85%] whitespace-pre-wrap rounded-[16px] rounded-br-[5px] bg-[var(--bubble-user)] px-3.5 py-2 text-[13.5px] leading-relaxed text-[var(--foreground)]"
+          className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-xs bg-[var(--bubble-user)] px-3.5 py-2 text-[13.5px] leading-relaxed text-[var(--foreground)]"
         >
           {text}
         </div>
@@ -646,7 +646,7 @@ export function GeneratedFileCards({
               <button
                 type="button"
                 onClick={onOpen ? () => onOpen(a) : undefined}
-                className="group block w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] text-left shadow-sm transition hover:border-[var(--border)]"
+                className="group block w-full overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-left shadow-sm transition hover:border-[var(--border)]"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -661,12 +661,12 @@ export function GeneratedFileCards({
                       {a.title || humanizeFilename(filename)}
                     </span>
                     {caption ? (
-                      <span className="block truncate text-[11px] text-[var(--muted-foreground)]">
+                      <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
                         {caption}
                       </span>
                     ) : null}
                   </span>
-                  <span className="shrink-0 text-[11px] text-[var(--muted-foreground)] transition group-hover:text-[var(--foreground)]">
+                  <span className="shrink-0 text-[12px] text-[var(--muted-foreground)] transition group-hover:text-[var(--foreground)]">
                     {t("Open")}
                   </span>
                 </span>
@@ -680,7 +680,7 @@ export function GeneratedFileCards({
           return (
             <div
               key={key}
-              className="w-full max-w-[min(520px,90%)] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-sm"
+              className="w-full max-w-[min(520px,90%)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm"
             >
               <video
                 src={mediaSrc}
@@ -698,12 +698,12 @@ export function GeneratedFileCards({
                     {a.title || humanizeFilename(filename)}
                   </span>
                   {caption ? (
-                    <span className="block truncate text-[11px] text-[var(--muted-foreground)]">
+                    <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
                       {caption}
                     </span>
                   ) : null}
                 </span>
-                <span className="shrink-0 text-[11px] text-[var(--muted-foreground)]">
+                <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                   {t("Open")}
                 </span>
               </button>
@@ -722,21 +722,21 @@ export function GeneratedFileCards({
             <button
               type="button"
               onClick={onOpen ? () => onOpen(a) : undefined}
-              className="group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-left shadow-sm transition hover:border-[var(--border)] hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
+              className="group flex w-full items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-left shadow-sm transition hover:border-[var(--border)] hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--background)]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--background)]">
                 <Icon className={`h-[18px] w-[18px] ${spec.tint}`} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[13px] font-medium text-[var(--foreground)]">
                   {a.title || humanizeFilename(filename)}
                 </span>
-                <span className="block text-[11px] text-[var(--muted-foreground)]">
+                <span className="block text-[12px] text-[var(--muted-foreground)]">
                   {caption || spec.label}
                   {size ? ` · ${size}` : ""}
                 </span>
               </span>
-              <span className="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[11.5px] font-medium text-[var(--foreground)] transition group-hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
+              <span className="shrink-0 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition group-hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
                 {t("Open")}
               </span>
             </button>
@@ -1408,7 +1408,7 @@ export function RoughActionButton({
         onClick={onClick}
         disabled={disabled}
         aria-label={label}
-        className="inline-flex items-center justify-center rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-35"
+        className="inline-flex items-center justify-center rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-35"
       >
         <Icon size={15} strokeWidth={1.5} />
       </button>
@@ -1473,7 +1473,7 @@ export function CopyActionButton({
         onClick={handleClick}
         aria-live="polite"
         aria-label={label}
-        className={`inline-flex items-center justify-center rounded-md p-1 transition-colors ${
+        className={`inline-flex items-center justify-center rounded-xs p-1 transition-colors ${
           outcome === "copied"
             ? "text-[var(--primary)]"
             : outcome === "failed"
@@ -1508,13 +1508,13 @@ function BranchNavigator({
   const nextId =
     nextIdx < info.siblingIds.length ? info.siblingIds[nextIdx] : null;
   return (
-    <div className="inline-flex items-center gap-0.5 text-[10.5px] text-[var(--muted-foreground)]">
+    <div className="inline-flex items-center gap-0.5 text-[12px] text-[var(--muted-foreground)]">
       <button
         type="button"
         onClick={() => prevId !== null && onSwitch(prevId)}
         disabled={prevId === null}
         aria-label={t("Previous branch")}
-        className="rounded p-0.5 transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
+        className="rounded-xs p-0.5 transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
       >
         <ChevronLeft size={12} strokeWidth={1.8} />
       </button>
@@ -1526,7 +1526,7 @@ function BranchNavigator({
         onClick={() => nextId !== null && onSwitch(nextId)}
         disabled={nextId === null}
         aria-label={t("Next branch")}
-        className="rounded p-0.5 transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
+        className="rounded-xs p-0.5 transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-30"
       >
         <ChevronRight size={12} strokeWidth={1.8} />
       </button>
@@ -1547,7 +1547,7 @@ function DeleteTurnButton({ onDelete }: { onDelete: () => void }) {
     );
   }
   return (
-    <div className="inline-flex items-center gap-1.5 text-[11px]">
+    <div className="inline-flex items-center gap-1.5 text-[12px]">
       <span className="text-[var(--muted-foreground)]">
         {t("Delete this turn?")}
       </span>
@@ -1557,14 +1557,14 @@ function DeleteTurnButton({ onDelete }: { onDelete: () => void }) {
           onDelete();
           setConfirm(false);
         }}
-        className="rounded-md px-1.5 py-0.5 font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
+        className="rounded-xs px-1.5 py-0.5 font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
       >
         {t("Delete")}
       </button>
       <button
         type="button"
         onClick={() => setConfirm(false)}
-        className="rounded-md px-1.5 py-0.5 font-medium text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
+        className="rounded-xs px-1.5 py-0.5 font-medium text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
       >
         {t("Cancel")}
       </button>
@@ -1821,7 +1821,7 @@ export const UserMessage = memo(function UserMessage({
       >
         {showModeBadge && (
           <div className="flex justify-end pr-1">
-            <span className="text-[10px] tracking-wide text-[var(--muted-foreground)]">
+            <span className="text-[12px] tracking-wide text-[var(--muted-foreground)]">
               {t(getModeBadgeLabel(msg.capability))}
             </span>
           </div>
@@ -1854,7 +1854,7 @@ export const UserMessage = memo(function UserMessage({
               className="w-full resize-none border-0 bg-transparent text-[14px] leading-relaxed text-[var(--foreground)] outline-none focus:outline-none"
             />
             <div className="mt-1 flex items-center justify-between gap-2">
-              <span className="text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+              <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                 {t("Use the arrows below to switch between branches.")}
               </span>
               <div className="flex shrink-0 items-center gap-1.5">
@@ -1862,7 +1862,7 @@ export const UserMessage = memo(function UserMessage({
                   type="button"
                   onClick={cancelEdit}
                   disabled={submittingEdit}
-                  className="rounded-md px-2 py-0.5 text-[11px] font-medium text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
+                  className="rounded-xs px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                 >
                   {t("Cancel")}
                 </button>
@@ -1870,7 +1870,7 @@ export const UserMessage = memo(function UserMessage({
                   type="button"
                   onClick={submitEdit}
                   disabled={submittingEdit || !draft.trim() || (draft.trim() === msg.content && editQuotes.length === passages.length)}
-                  className="rounded-md bg-[var(--primary)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-xs bg-[var(--primary)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {t("Send")}
                 </button>
@@ -1881,7 +1881,7 @@ export const UserMessage = memo(function UserMessage({
         ) : (
           <div
             data-turn-bubble="true"
-            className="rounded-[16px] rounded-br-[5px] bg-[var(--bubble-user)] px-4 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
+            className="rounded-2xl rounded-br-xs bg-[var(--bubble-user)] px-4 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
           >
             {snap?.readingSelection ? (
               <ReadingPassageQuote
@@ -1906,7 +1906,7 @@ export const UserMessage = memo(function UserMessage({
         {!editing && msg.failedSubmission ? (
           <div
             data-unsent="true"
-            className="flex items-center gap-1 pr-1 text-[11px] font-medium text-[var(--destructive)]"
+            className="flex items-center gap-1 pr-1 text-[12px] font-medium text-[var(--destructive)]"
           >
             <AlertCircle className="h-3.5 w-3.5" aria-hidden="true" />
             {(() => {
@@ -1921,11 +1921,11 @@ export const UserMessage = memo(function UserMessage({
                 if (retrying || typeof msg.id !== "number") return;
                 setRetrying(true);
                 try { await onRetryFailedSubmission(msg.id); } finally { setRetrying(false); }
-              }} className="ml-2 rounded-md px-2 py-1 disabled:opacity-40">{t("Retry")}</button>
+              }} className="ml-2 rounded-xs px-2 py-1 disabled:opacity-40">{t("Retry")}</button>
             )}
             {onDiscardFailedSubmission && typeof msg.id === "number" && msg.id < 0 && (
               <button type="button" onClick={() => void discardDraft()} disabled={editDisabled || discarding}
-                className="ml-2 rounded-md px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:cursor-not-allowed disabled:opacity-40">
+                className="ml-2 rounded-xs px-2 py-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] disabled:cursor-not-allowed disabled:opacity-40">
                 {discarding ? t("Discarding…") : t("Discard unsent draft")}
               </button>
             )}
@@ -2389,7 +2389,7 @@ export const ChatMessageList = memo(function ChatMessageList({
                 <div
                   role="alert"
                   data-orphaned-failed-turn={orphanedFailure.turn_id}
-                  className="mt-3 flex w-full max-w-[min(520px,90%)] items-center gap-2 rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2"
+                  className="mt-3 flex w-full max-w-[min(520px,90%)] items-center gap-2 rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2"
                 >
                   <AlertCircle className="h-4 w-4 shrink-0 text-[var(--destructive)]" />
                   <span className="min-w-0 flex-1 text-[12px] leading-[1.5] text-[var(--foreground)]">
@@ -2407,7 +2407,7 @@ export const ChatMessageList = memo(function ChatMessageList({
                     <button
                       type="button"
                       onClick={onResendLastTurn}
-                      className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
+                      className="shrink-0 rounded-xs px-2 py-1 text-[12px] font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
                     >
                       {t("Retry")}
                     </button>
@@ -2512,7 +2512,7 @@ export const ChatMessageList = memo(function ChatMessageList({
               );
               if (!terminalError && !emptyResponse) return null;
               return (
-                <div role="alert" className="mt-3 flex w-full max-w-[min(520px,90%)] items-center gap-2 rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2">
+                <div role="alert" className="mt-3 flex w-full max-w-[min(520px,90%)] items-center gap-2 rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2">
                   <AlertCircle className="h-4 w-4 shrink-0 text-[var(--destructive)]" />
                   <span className="min-w-0 flex-1 text-[12px] leading-[1.5] text-[var(--foreground)]">
                     {(() => {
@@ -2530,7 +2530,7 @@ export const ChatMessageList = memo(function ChatMessageList({
                     <button
                       type="button"
                       onClick={() => onRegenerateMessage()}
-                      className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
+                      className="shrink-0 rounded-xs px-2 py-1 text-[12px] font-medium text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
                     >
                       {t("Retry")}
                     </button>
@@ -2539,7 +2539,7 @@ export const ChatMessageList = memo(function ChatMessageList({
                     <button
                       type="button"
                       onClick={() => onResendLastTurn?.()}
-                      className="shrink-0 rounded-md px-2 py-1 text-[11.5px] font-medium text-[var(--foreground)] hover:bg-[var(--muted)]"
+                      className="shrink-0 rounded-xs px-2 py-1 text-[12px] font-medium text-[var(--foreground)] hover:bg-[var(--muted)]"
                     >
                       {t("Resend")}
                     </button>
@@ -2570,7 +2570,7 @@ export const ChatMessageList = memo(function ChatMessageList({
                         {i === lastRenderedAssistantIndex && (
                           <select
                             aria-label={t("Playback speed")}
-                            className="rounded bg-transparent px-1 text-xs text-[var(--muted-foreground)]"
+                            className="rounded-xs bg-transparent px-1 text-xs text-[var(--muted-foreground)]"
                             value={voiceRate}
                             onChange={(event) => setVoiceRate(Number(event.target.value))}
                           >

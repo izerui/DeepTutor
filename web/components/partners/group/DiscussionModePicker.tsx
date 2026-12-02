@@ -97,7 +97,7 @@ export default function DiscussionModePicker({
               type="button"
               disabled={disabled}
               onClick={() => onChange(mode.name)}
-              className={`flex w-full items-start gap-2.5 rounded-xl border p-3 text-left transition-colors disabled:opacity-50 ${
+              className={`flex w-full items-start gap-2.5 rounded-lg border p-3 text-left transition-colors disabled:opacity-50 ${
                 active
                   ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                   : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -118,12 +118,12 @@ export default function DiscussionModePicker({
                     {copy.label}
                   </span>
                   {copy.cost ? (
-                    <span className="text-[10px] text-[var(--muted-foreground)]">
+                    <span className="text-[12px] text-[var(--muted-foreground)]">
                       {copy.cost}
                     </span>
                   ) : null}
                 </span>
-                <span className="mt-0.5 block text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                <span className="mt-0.5 block text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                   {copy.hint}
                 </span>
               </span>
@@ -132,7 +132,7 @@ export default function DiscussionModePicker({
         })}
       </div>
       {note ? (
-        <p className="mt-2 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+        <p className="mt-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
           {note}
         </p>
       ) : null}

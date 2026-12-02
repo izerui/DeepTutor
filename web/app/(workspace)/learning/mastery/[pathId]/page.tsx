@@ -490,24 +490,24 @@ export default function MasteryTopicPage() {
               <button
                 type="button"
                 onClick={(event) => openEditor(event.currentTarget)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
+                className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
               >
                 <PencilRuler className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">{t("Edit modules")}</span>
               </button>
             )}
             <details className="relative">
-              <summary className="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]">
+              <summary className="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]">
                 <MoreHorizontal className="h-4 w-4" />
                 <span className="sr-only">{t("More actions")}</span>
               </summary>
-              <div className="absolute right-0 z-20 mt-2 w-44 rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1.5 text-xs shadow-xl">
+              <div className="absolute right-0 z-20 mt-2 w-44 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-xs shadow-xl">
                 <button
                   type="button"
                   onClick={(event) =>
                     openConfirmation("reset", event.currentTarget)
                   }
-                  className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-[var(--accent)]"
+                  className="flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left hover:bg-[var(--accent)]"
                 >
                   <RotateCcw className="h-3.5 w-3.5" /> {t("Reset progress")}
                 </button>
@@ -517,7 +517,7 @@ export default function MasteryTopicPage() {
                     onClick={(event) =>
                       openConfirmation("delete", event.currentTarget)
                     }
-                    className="flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-red-600 hover:bg-red-500/10"
+                    className="flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left text-destructive hover:bg-destructive-soft"
                   >
                     <Trash2 className="h-3.5 w-3.5" /> {t("Delete topic")}
                   </button>
@@ -564,7 +564,7 @@ export default function MasteryTopicPage() {
                 {sourceLabels.map((source) => (
                   <span
                     key={source.id}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--muted)] px-2.5 py-1 text-[10px] text-[var(--muted-foreground)]"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--muted)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)]"
                   >
                     <BookOpen className="h-3 w-3" /> {source.label}
                   </span>
@@ -617,7 +617,7 @@ export default function MasteryTopicPage() {
             <button
               type="button"
               onClick={(event) => openEditor(event.currentTarget)}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
             >
               <PencilRuler className="h-4 w-4" />
               {t("Add modules")}
@@ -632,7 +632,7 @@ export default function MasteryTopicPage() {
                   type="button"
                   disabled={skipBusy}
                   onClick={() => void handleSkipPending()}
-                  className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-[13px] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] disabled:opacity-60"
+                  className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[13px] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] disabled:opacity-60"
                 >
                   {skipBusy ? t("Skipping…") : t("Skip this one")}
                 </button>
@@ -657,7 +657,7 @@ export default function MasteryTopicPage() {
                       ? masterySessionRoute(pathId, "review")
                       : masterySessionsRoute(pathId)
                 }
-                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
               >
                 {nextCta
                   ? zh
@@ -683,7 +683,7 @@ export default function MasteryTopicPage() {
             // tutor asks about the learner and designs one with them. Writing
             // modules by hand is still possible, but it is the fallback now,
             // not the instruction.
-            <section className="mastery-map-paper flex min-h-72 flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border)] p-8 text-center">
+            <section className="mastery-map-paper flex min-h-72 flex-col items-center justify-center rounded-lg border border-dashed border-[var(--border)] p-8 text-center">
               <PencilRuler className="h-9 w-9 text-[var(--mastery-route)]" />
               <h2 className="mt-4 text-lg font-semibold">
                 {t("No outline yet")}
@@ -701,7 +701,7 @@ export default function MasteryTopicPage() {
                   )
                 }
                 href={masterySessionRoute(pathId, "outline")}
-                className="mt-5 inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
               >
                 {t("Design the outline with the tutor")}
                 <ArrowRight className="h-4 w-4" />
@@ -709,7 +709,7 @@ export default function MasteryTopicPage() {
               <button
                 type="button"
                 onClick={(event) => openEditor(event.currentTarget)}
-                className="mt-3 inline-flex h-9 items-center gap-2 rounded-xl px-3 text-[13px] text-[var(--muted-foreground)] transition hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+                className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg px-3 text-[13px] text-[var(--muted-foreground)] transition hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
               >
                 <PencilRuler className="h-3.5 w-3.5" />
                 {t("Write the modules myself")}
@@ -725,7 +725,7 @@ export default function MasteryTopicPage() {
                 <h2 className="text-[12px] font-semibold text-[var(--foreground)]">
                   {t("Mastery outline")}
                 </h2>
-                <div className="flex items-center gap-0.5 rounded-lg bg-[var(--muted)] p-0.5">
+                <div className="flex items-center gap-0.5 rounded-sm bg-[var(--muted)] p-0.5">
                   {(
                     [
                       ["outline", List, t("Outline")],
@@ -737,7 +737,7 @@ export default function MasteryTopicPage() {
                       type="button"
                       onClick={() => setTopicView(value)}
                       aria-pressed={topicView === value}
-                      className={`flex h-8 items-center gap-1.5 rounded-md px-2.5 text-xs font-medium transition ${
+                      className={`flex h-8 items-center gap-1.5 rounded-xs px-2.5 text-xs font-medium transition ${
                         topicView === value
                           ? "bg-[var(--background)] text-[var(--foreground)] shadow-sm"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -785,11 +785,11 @@ export default function MasteryTopicPage() {
                   onStartTutoring={startBoardTutoring}
                 />
               ) : boardError ? (
-                <p className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-center text-sm text-[var(--muted-foreground)]">
+                <p className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-6 text-center text-sm text-[var(--muted-foreground)]">
                   {t("The learning board could not be loaded")}
                 </p>
               ) : (
-                <div className="flex min-h-40 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--card)]">
+                <div className="flex min-h-40 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)]">
                   <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
                 </div>
               )}

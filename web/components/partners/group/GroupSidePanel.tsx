@@ -137,7 +137,7 @@ export default function GroupSidePanel({
                   <div
                     key={`${round.turnId}:${seat.partnerId}`}
                     data-trace={`${round.turnId}:${seat.partnerId}`}
-                    className={`rounded-xl border p-2.5 transition-colors ${
+                    className={`rounded-lg border p-2.5 transition-colors ${
                       focused
                         ? "border-[var(--ring)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
                         : "border-[var(--border)]"
@@ -151,7 +151,7 @@ export default function GroupSidePanel({
                         image={member?.avatar}
                         size={18}
                       />
-                      <span className="truncate text-[11px] font-medium text-[var(--foreground)]">
+                      <span className="truncate text-[12px] font-medium text-[var(--foreground)]">
                         {name}
                       </span>
                       {(() => {
@@ -159,7 +159,7 @@ export default function GroupSidePanel({
                           ? t("Follow-up")
                           : labelFor(seat.message?.kind);
                         return label ? (
-                          <span className="shrink-0 text-[9.5px] text-[var(--muted-foreground)]">
+                          <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                             {label}
                           </span>
                         ) : null;
@@ -182,15 +182,15 @@ export default function GroupSidePanel({
           <Empty>{t("Nothing shared yet")}</Empty>
         ) : (
           <div className="space-y-2">
-            <p className="px-0.5 pb-1 text-[10px] leading-relaxed text-[var(--muted-foreground)]">
+            <p className="px-0.5 pb-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
               {t("Visible to every Partner in this group")}
             </p>
             {entries.map((entry) => (
               <div
                 key={entry.entry_id}
-                className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3"
+                className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3"
               >
-                <p className="whitespace-pre-wrap text-[11px] leading-relaxed text-[var(--foreground)]">
+                <p className="whitespace-pre-wrap text-[12px] leading-relaxed text-[var(--foreground)]">
                   {entry.content}
                 </p>
               </div>
@@ -215,7 +215,7 @@ function TabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-lg px-2.5 py-1.5 text-[11.5px] font-medium transition-colors ${
+      className={`rounded-sm px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
         active
           ? "bg-[var(--muted)] text-[var(--foreground)]"
           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -228,7 +228,7 @@ function TabButton({
 
 function Empty({ children }: { children: React.ReactNode }) {
   return (
-    <p className="py-10 text-center text-[11px] text-[var(--muted-foreground)]">
+    <p className="py-10 text-center text-[12px] text-[var(--muted-foreground)]">
       {children}
     </p>
   );

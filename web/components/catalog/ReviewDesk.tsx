@@ -100,7 +100,7 @@ export function ClassificationEditor({
     }
   };
   return (
-    <fieldset disabled={busy} className="space-y-3 rounded-xl border border-[var(--border)] p-3" data-testid="classification-editor">
+    <fieldset disabled={busy} className="space-y-3 rounded-lg border border-[var(--border)] p-3" data-testid="classification-editor">
       <legend className="px-1 text-[12.5px] font-medium">{t("Edit classification")}</legend>
       {taxonomy ? (
         <TaxonomyPicker
@@ -109,7 +109,7 @@ export function ClassificationEditor({
           onChange={(next) => setFields({ ...fields, ...next })}
         />
       ) : taxonomyError ? (
-        <p role="alert" className="text-[12px] text-red-600">{t(taxonomyError)}</p>
+        <p role="alert" className="text-[12px] text-destructive">{t(taxonomyError)}</p>
       ) : null}
       <div className="space-y-1">
         <span className="text-[12.5px] font-medium">{t("Tags")}</span>
@@ -119,7 +119,7 @@ export function ClassificationEditor({
         <button type="button" className={primaryClass} onClick={() => void save()}>{t("Save")}</button>
         <button type="button" className={actionClass} onClick={onCancel}>{t("Cancel")}</button>
       </div>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </fieldset>
   );
 }
@@ -174,7 +174,7 @@ export function ReviewDetail({
   };
 
   if (!item) {
-    return error ? <p role="alert" className="text-[12px] text-red-600">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+    return error ? <p role="alert" className="text-[12px] text-destructive">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   }
   const trimmed = reason.trim();
   const classification = classificationOf(item);
@@ -183,7 +183,7 @@ export function ReviewDetail({
       <div className="space-y-1">
         <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
           {kindLabel(item.kind, t)}
-          <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
+          <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
           {item.status === "listed" && <Link href={itemHref(item.kind, item.id)} className="text-[var(--primary)] hover:underline">{t("Open in the market")}</Link>}
         </p>
         <h2 className="text-[16px] font-semibold">{item.title}</h2>
@@ -243,7 +243,7 @@ export function ReviewDetail({
               <textarea className={`${inputClass} h-20 py-2`} value={reason} maxLength={REASON_MAX}
                 onChange={(e) => setReason(e.target.value)} />
             </label>
-            {!trimmed && <p className="text-[11.5px] text-[var(--muted-foreground)]">{t("A reason is required; the author sees it.")}</p>}
+            {!trimmed && <p className="text-[12px] text-[var(--muted-foreground)]">{t("A reason is required; the author sees it.")}</p>}
             <div className="flex flex-wrap gap-2">
               <button type="button" className={primaryClass} disabled={!trimmed}
                 onClick={() => void run(() => (deciding === "reject" ? rejectListing : takeDownListing)(item.kind, item.id, trimmed))}>
@@ -272,7 +272,7 @@ export function ReviewDetail({
           </div>
         )}
       </fieldset>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </div>
   );
 }
@@ -345,15 +345,15 @@ export default function ReviewDesk() {
                   {t("Only those needing classification")}
                 </label>
               )}
-              {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+              {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
               {rows === null ? (
-                !error && <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />
+                !error && <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
               ) : rows.length === 0 ? (
                 <p className="text-[12.5px] text-[var(--muted-foreground)]">
                   {tab === "pending" ? t("Nothing waits for review.") : t("Nothing found.")}
                 </p>
               ) : (
-                <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]" aria-label={t("Listings")}>
+                <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]" aria-label={t("Listings")}>
                   {rows.map((row) => {
                     const on = selected?.kind === row.kind && selected.id === row.id;
                     return (
@@ -364,13 +364,13 @@ export default function ReviewDesk() {
                           <span className="flex items-center gap-1.5">
                             <span className="min-w-0 flex-1 truncate font-medium">{row.title}</span>
                             {tab === "listed" && row.needs_classification && (
-                              <span className="shrink-0 rounded-full bg-amber-500/15 px-1.5 py-0.5 text-[10.5px] font-medium text-amber-700"
+                              <span className="shrink-0 rounded-full bg-warning-surface px-1.5 py-0.5 text-[12px] font-medium text-warning-foreground"
                                 data-testid="needs-classification">
                                 {t("Needs classification")}
                               </span>
                             )}
                           </span>
-                          <span className="block text-[11px] text-[var(--muted-foreground)]">
+                          <span className="block text-[12px] text-[var(--muted-foreground)]">
                             {kindLabel(row.kind, t)} · {authorLabel(row, t)}
                             {tab === "pending" && row.submitted_at ? ` · ${formatDay(row.submitted_at)}` : ""}
                             {tab === "listed" ? ` · ${statusLabel(row.status, t)}` : ""}

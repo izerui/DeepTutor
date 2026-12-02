@@ -158,7 +158,7 @@ export function ReviewTrail({
   };
 
   return (
-    <section className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] lg:max-h-[min(34vh,300px)] lg:shrink-0">
+    <section className="flex min-h-0 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] lg:max-h-[min(34vh,300px)] lg:shrink-0">
       <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--secondary)] px-4 py-2.5">
         <Tooltip label={t("Scheduled by your forgetting curve")} as="div" side="top">
           <h2
@@ -169,7 +169,7 @@ export function ReviewTrail({
           </h2>
         </Tooltip>
         <div className="flex min-w-0 flex-wrap items-center gap-2.5">
-          <label className="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+          <label className="flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
             <span>{t("Strategy")}</span>
             <select
               value={selectedStrategyId}
@@ -178,7 +178,7 @@ export function ReviewTrail({
                 onStrategyChange(event.target.value);
               }}
               disabled={strategyLoading || strategyBusy}
-              className="h-7 max-w-36 rounded-md border border-[var(--border)] bg-[var(--card)] px-1.5 text-[11px] font-medium text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
+              className="h-7 max-w-36 rounded-xs border border-[var(--border)] bg-[var(--card)] px-1.5 text-[12px] font-medium text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               <option value="">{t("Default")}</option>
               {strategyLoading && <option>{t("Loading…")}</option>}
@@ -205,19 +205,19 @@ export function ReviewTrail({
               disabled={strategyLoading}
               aria-pressed={editorOpen}
               aria-label={editorOpen ? t("Close strategy editor") : t("Edit strategy")}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-xs border border-[var(--border)] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               <PencilRuler className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
           </Tooltip>
-          <label className="flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+          <label className="flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
             <span>{t("Recall target")}</span>
             <select
               value={desiredRetention}
               onChange={(event) => onRetentionChange(Number(event.target.value))}
               disabled={retentionBusy}
               aria-describedby="review-retention-hint"
-              className="h-7 rounded-md border border-[var(--border)] bg-[var(--card)] px-1.5 text-[11px] font-medium tabular-nums text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
+              className="h-7 rounded-xs border border-[var(--border)] bg-[var(--card)] px-1.5 text-[12px] font-medium tabular-nums text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               {retentionTargets.map((target) => (
                 <option key={target} value={target}>
@@ -227,31 +227,31 @@ export function ReviewTrail({
             </select>
           </label>
           {(retentionBusy || strategyBusy) && (
-            <span className="inline-flex items-center gap-1 text-[11px] text-[var(--muted-foreground)]">
+            <span className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)]">
               <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
               <span className="sr-only">{t("Saving…")}</span>
             </span>
           )}
-          <span className="text-[11px] tabular-nums text-[var(--muted-foreground)]">
+          <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">
             {due.length} {t("due")}
           </span>
         </div>
       </div>
       {!editorOpen && strategies.every((strategy) => strategy.builtin) && (
-        <p className="shrink-0 px-4 pt-2 text-[10px] text-[var(--muted-foreground)]">
+        <p className="shrink-0 px-4 pt-2 text-[12px] text-[var(--muted-foreground)]">
           {t("No custom strategies yet")}
         </p>
       )}
       <p
         id="review-retention-hint"
-        className="shrink-0 px-4 pt-2 text-[10px] text-[var(--muted-foreground)]"
+        className="shrink-0 px-4 pt-2 text-[12px] text-[var(--muted-foreground)]"
       >
         {t("Higher targets schedule reviews sooner.")}
       </p>
       {strategyError && (
         <div
           role="alert"
-          className="flex items-center gap-2 px-4 pt-1 text-[11px] text-red-600"
+          className="flex items-center gap-2 px-4 pt-1 text-[12px] text-destructive"
         >
           <AlertCircle className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
           <span>{strategyError}</span>
@@ -268,7 +268,7 @@ export function ReviewTrail({
       {editorOpen && (
         <div className="max-h-36 shrink-0 overflow-y-auto border-b border-[var(--border)] px-4 py-3">
           <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-            <label className="text-[10px] font-medium text-[var(--muted-foreground)] sm:col-span-2 xl:col-span-4">
+            <label className="text-[12px] font-medium text-[var(--muted-foreground)] sm:col-span-2 xl:col-span-4">
               {t("Name")}
               <input
                 value={form.name}
@@ -278,13 +278,13 @@ export function ReviewTrail({
                     name: event.target.value,
                   }))
                 }
-                className="mt-1 h-7 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2 text-[11px] text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
+                className="mt-1 h-7 w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2 text-[12px] text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
               />
             </label>
             {INTERVAL_TYPES.map((type) => (
               <label
                 key={type}
-                className="text-[10px] font-medium capitalize text-[var(--muted-foreground)]"
+                className="text-[12px] font-medium capitalize text-[var(--muted-foreground)]"
               >
                 {t(type)} {t("rounds (days)")}
                 <input
@@ -298,7 +298,7 @@ export function ReviewTrail({
                       },
                     }))
                   }
-                  className="mt-1 h-7 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2 font-mono text-[11px] normal-case text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
+                  className="mt-1 h-7 w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2 font-mono text-[12px] normal-case text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
                 />
               </label>
             ))}
@@ -306,7 +306,7 @@ export function ReviewTrail({
           {formError && (
             <p
               role="alert"
-              className="mt-2 text-[11px] text-red-600"
+              className="mt-2 text-[12px] text-destructive"
             >
               {formError}
             </p>
@@ -316,7 +316,7 @@ export function ReviewTrail({
               type="button"
               onClick={() => void submitStrategy()}
               disabled={strategyBusy}
-              className="inline-flex h-7 items-center gap-1.5 rounded-md bg-[var(--primary)] px-2.5 text-[11px] font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
+              className="inline-flex h-7 items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 text-[12px] font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               <Check className="h-3 w-3" aria-hidden="true" />
               {editingCustom ? t("Save") : t("Save as custom")}
@@ -332,7 +332,7 @@ export function ReviewTrail({
                     ).then(() => setEditorOpen(false))
                   }
                   disabled={strategyBusy}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-xs border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
                 >
                   <Copy className="h-3 w-3" aria-hidden="true" />
                 </button>
@@ -348,7 +348,7 @@ export function ReviewTrail({
                     )
                   }
                   disabled={strategyBusy}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-md border border-red-200 text-red-600 hover:bg-red-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-red-500/40 disabled:opacity-60"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-xs border border-destructive-line text-destructive hover:bg-destructive-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-destructive/40 disabled:opacity-60"
                 >
                   <Trash2 className="h-3 w-3" aria-hidden="true" />
                 </button>
@@ -360,7 +360,7 @@ export function ReviewTrail({
       {retentionError && (
         <p
           role="alert"
-          className="shrink-0 px-4 pt-1 text-[11px] text-red-600"
+          className="shrink-0 px-4 pt-1 text-[12px] text-destructive"
         >
           {retentionError}
         </p>
@@ -377,7 +377,7 @@ export function ReviewTrail({
           {visible.map((review) => (
             <div
               key={review.id}
-              className="group flex items-center gap-2 rounded-lg px-2.5 py-2 transition hover:bg-[var(--muted)]"
+              className="group flex items-center gap-2 rounded-sm px-2.5 py-2 transition hover:bg-[var(--muted)]"
             >
               <Clock3
                 className={`h-3.5 w-3.5 shrink-0 ${review.due ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
@@ -390,7 +390,7 @@ export function ReviewTrail({
                 <span className="block truncate text-xs font-medium text-[var(--foreground)]">
                   {review.knowledge_point_name}
                 </span>
-                <span className="text-[10px] text-[var(--muted-foreground)]">
+                <span className="text-[12px] text-[var(--muted-foreground)]">
                   {review.due
                     ? t("Ready now")
                     : formatRelative(review.due_at, zh)}
@@ -400,12 +400,12 @@ export function ReviewTrail({
                     })}
                   </span>
                   {review.recent_failure && (
-                    <span className="ml-2 text-red-600">
+                    <span className="ml-2 text-destructive">
                       {t("recent failure")}
                     </span>
                   )}
                 </span>
-                <span className="block truncate text-[10px] text-[var(--muted-foreground)]">
+                <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
                   {review.reason}
                 </span>
               </button>
@@ -417,7 +417,7 @@ export function ReviewTrail({
                 onClick={() =>
                   onStartReview(review.knowledge_point_id, review.knowledge_point_name)
                 }
-                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
+                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] hover:bg-[var(--accent)] hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
               >
                 <Play className="h-3 w-3" />
               </button>
@@ -428,7 +428,7 @@ export function ReviewTrail({
             <button
               type="button"
               onClick={() => setExpanded((value) => !value)}
-              className="mt-1 w-full rounded-md px-2.5 py-2 text-left text-[11px] font-medium text-[var(--primary)] hover:bg-[var(--muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
+              className="mt-1 w-full rounded-xs px-2.5 py-2 text-left text-[12px] font-medium text-[var(--primary)] hover:bg-[var(--muted)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
             >
               {expanded
                 ? t("Show fewer")

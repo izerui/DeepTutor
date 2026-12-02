@@ -19,38 +19,38 @@ export type ContextBudget = {
 };
 
 /**
- * Mid-tone hues only. The swatches and the stacked bar sit on --popover,
- * which flips between near-white and near-black, so anything very light or
- * very dark vanishes in one of the two themes. Red is deliberately absent:
- * a segment being large is information, not an error.
+ * Identity hues from DESIGN.md (avatar and highlight palettes): each segment
+ * only needs to be told apart from its neighbours, never to signal a state.
+ * Red is deliberately absent: a segment being large is information, not an
+ * error.
  */
 const SEGMENT_COLORS: Record<string, string> = {
-  messages: "#6366f1",
-  system_prompt: "#0ea5e9",
-  system_tools: "#14b8a6",
-  mcp_tools: "#10b981",
-  tool_manifest: "#84cc16",
-  extended_tools: "#f59e0b",
-  persona_style: "#f97316",
-  partner_turn_policy: "#d946ef",
-  memory: "#a855f7",
-  learning_journal: "#3b82f6",
-  knowledge_base_note: "#8b5cf6",
-  skills: "#06b6d4",
-  sources: "#0891b2",
-  notebooks: "#e879a3",
-  workspace: "#65a30d",
-  workspace_instructions: "#0d9488",
-  capability: "#64748b",
+  messages: "#C8C2E8",
+  system_prompt: "#B9D0E8",
+  system_tools: "#B8DCD6",
+  mcp_tools: "#A9D3B0",
+  tool_manifest: "#C9DDBD",
+  extended_tools: "#F6D77A",
+  persona_style: "#F2B49B",
+  partner_turn_policy: "#F4B3C3",
+  memory: "#C9B8EE",
+  learning_journal: "#A9C6EC",
+  knowledge_base_note: "#E7D2AA",
+  skills: "#CADBCF",
+  sources: "#E3C59D",
+  notebooks: "#F2B1C4",
+  workspace: "#F2C6A0",
+  workspace_instructions: "#DAD3C4",
+  capability: "#E6E1D6",
 };
 
 const FALLBACK_COLORS = [
-  "#6366f1",
-  "#0ea5e9",
-  "#14b8a6",
-  "#f59e0b",
-  "#a855f7",
-  "#64748b",
+  "#C8C2E8",
+  "#B9D0E8",
+  "#B8DCD6",
+  "#F6D77A",
+  "#C9B8EE",
+  "#DAD3C4",
 ];
 
 function segmentColor(key: string): string {
@@ -143,18 +143,18 @@ function SegmentRow({
   return (
     <div className="flex items-center gap-2">
       <span
-        className={`h-2 w-2 shrink-0 rounded-[2px] ${
+        className={`h-2 w-2 shrink-0 rounded-xxs ${
           bordered ? "border border-[var(--border)]" : ""
         }`}
         style={{ backgroundColor: color }}
       />
-      <span className="min-w-0 flex-1 truncate text-[11.5px] text-[var(--foreground)]">
+      <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--foreground)]">
         {label}
       </span>
-      <span className="shrink-0 text-[11.5px] tabular-nums text-[var(--muted-foreground)]">
+      <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
         {formatTokens(tokens)}
       </span>
-      <span className="w-9 shrink-0 text-right text-[11px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+      <span className="w-9 shrink-0 text-right text-[12px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
         {formatPercent(share)}
       </span>
     </div>
@@ -237,11 +237,11 @@ export default function ContextBudgetChip({
         aria-label={t("contextBudget.chipAria", { percent: usedPercentLabel })}
         aria-expanded={open}
         aria-haspopup="dialog"
-        className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2 text-[14px] font-medium tabular-nums transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+        className={`inline-flex h-8 shrink-0 items-center gap-1.5 rounded-sm px-2 text-[14px] font-medium tabular-nums transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
           open
             ? "bg-[var(--muted)] text-[var(--foreground)]"
             : nearFull
-              ? "text-amber-500 hover:bg-amber-500/10"
+              ? "text-warning hover:bg-warning-surface"
               : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
         }`}
       >
@@ -254,15 +254,15 @@ export default function ContextBudgetChip({
           role="dialog"
           aria-label={t("contextBudget.title")}
           style={{ transformOrigin: "bottom right" }}
-          className="dt-popup-up absolute bottom-full right-0 z-50 mb-1.5 w-[min(300px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md"
+          className="dt-popup-up absolute bottom-full right-0 z-50 mb-1.5 w-[min(300px,calc(100vw-32px))] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md"
         >
           <div className="px-3 pb-2.5 pt-2.5">
             <div className="flex items-baseline justify-between gap-2">
-              <span className="shrink-0 text-[10.5px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+              <span className="shrink-0 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                 {t("contextBudget.title")}
               </span>
               {budget.model ? (
-                <span className="min-w-0 truncate text-[10.5px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                <span className="min-w-0 truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
                   {budget.model}
                   {budget.reasoning_effort ? (
                     <span className="text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
@@ -282,7 +282,7 @@ export default function ContextBudgetChip({
                 })}
               </span>
               {estimatedWindow ? (
-                <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-px text-[9px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+                <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-px text-[12px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
                   {t("contextBudget.estimated")}
                 </span>
               ) : null}
@@ -322,7 +322,7 @@ export default function ContextBudgetChip({
           </div>
 
           {hasNotes && (
-            <div className="space-y-1 border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-3 py-2 text-[10.5px] leading-[1.5] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+            <div className="space-y-1 border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-3 py-2 text-[12px] leading-[1.5] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
               {estimatedWindow && (
                 <p>{t("contextBudget.note.estimatedWindow")}</p>
               )}

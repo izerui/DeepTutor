@@ -30,7 +30,7 @@ export default function BookEditReview({ bookId, pageId, revision, refreshKey, o
   return <section aria-label={t("Proposed book edits")} className="space-y-3 border-t border-[var(--border)] p-3 text-sm">
     <h3 className="font-medium">{t("Proposed book edits")}</h3>
     {error && <p role="alert">{error}</p>}
-    {visible.map(edit => <details key={edit.id} className="rounded-lg border border-[var(--border)] p-2">
+    {visible.map(edit => <details key={edit.id} className="rounded-sm border border-[var(--border)] p-2">
       <summary className="cursor-pointer">{edit.edit.title || t("Book edit")}</summary>
       <pre className="my-2 max-h-64 overflow-auto whitespace-pre-wrap break-words text-xs">{edit.diff}</pre>
       {edit.source_turn_id && <p className="mb-2 text-xs text-[var(--muted-foreground)]">{t("Proposed from this book conversation")}</p>}

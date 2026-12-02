@@ -140,7 +140,7 @@ export default function AppearanceSettingsPage() {
           </div>
           <div
             data-testid="learning-text-preview"
-            className="learning-text space-y-3 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-4 font-serif [overflow-wrap:anywhere]"
+            className="learning-text space-y-3 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-4 font-serif [overflow-wrap:anywhere]"
             style={
               {
                 "--learning-text-base": "16px",
@@ -161,7 +161,7 @@ export default function AppearanceSettingsPage() {
           <button
             type="button"
             onClick={() => void resetLearningText()}
-            className="mt-4 rounded-md border border-[var(--border)] px-3 py-2 text-[13px] font-medium transition-colors hover:bg-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
+            className="mt-4 rounded-xs border border-[var(--border)] px-3 py-2 text-[13px] font-medium transition-colors hover:bg-[var(--muted)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]"
           >
             {t("Reset learning text")}
           </button>

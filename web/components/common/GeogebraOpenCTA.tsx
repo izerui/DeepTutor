@@ -58,13 +58,13 @@ export default function GeogebraOpenCTA({
         type="button"
         onClick={onClick}
         disabled={disabled}
-        className={`group flex w-full items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-left transition-colors ${
+        className={`group flex w-full items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-left transition-colors ${
           disabled
             ? "cursor-not-allowed opacity-60"
             : "hover:border-[color-mix(in_srgb,var(--primary)_60%,transparent)] hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
         }`}
       >
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
           <Compass size={18} strokeWidth={1.9} />
         </span>
         <span className="min-w-0 flex-1">

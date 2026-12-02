@@ -93,20 +93,20 @@ function AnswerBlock({
 }) {
   const toneClass =
     tone === "wrong"
-      ? "border-red-200/60 bg-red-50/40"
+      ? "border-destructive-line/60 bg-destructive-soft/40"
       : tone === "correct"
-        ? "border-green-200/60 bg-green-50/40"
+        ? "border-success-line/60 bg-success-surface/40"
         : "border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]";
   const labelClass =
     tone === "wrong"
-      ? "text-red-500"
+      ? "text-destructive"
       : tone === "correct"
-        ? "text-green-600"
+        ? "text-success"
         : "text-[var(--muted-foreground)]";
 
   return (
-    <div className={`rounded-lg border px-3 py-2 ${toneClass}`}>
-      <div className={`mb-1 text-[10.5px] font-medium uppercase tracking-wide ${labelClass}`}>
+    <div className={`rounded-sm border px-3 py-2 ${toneClass}`}>
+      <div className={`mb-1 text-[12px] font-medium uppercase tracking-wide ${labelClass}`}>
         {label}
       </div>
       <div className="text-[13px] text-[var(--foreground)]">
@@ -178,7 +178,7 @@ export default function QuestionCard({
 
   return (
     <li
-      className={`group rounded-xl border bg-[var(--card)] px-4 py-3.5 transition-all ${
+      className={`group rounded-lg border bg-[var(--card)] px-4 py-3.5 transition-all ${
         selected
           ? "border-[color-mix(in_srgb,var(--primary)_50%,transparent)] shadow-sm ring-1 ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]"
           : "border-[var(--border)] hover:border-[var(--border)] hover:shadow-sm"
@@ -198,47 +198,47 @@ export default function QuestionCard({
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
             <span
-              className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${badge.className}`}
+              className={`rounded-xs px-1.5 py-0.5 text-[12px] font-semibold ${badge.className}`}
             >
               {t(badge.label)}
             </span>
             {entry.difficulty && (
               <span
-                className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium uppercase ${
+                className={`rounded-xs px-1.5 py-0.5 text-[12px] font-medium uppercase ${
                   entry.difficulty === "hard"
-                    ? "bg-red-50 text-red-600"
+                    ? "bg-destructive-soft text-destructive"
                     : entry.difficulty === "medium"
-                      ? "bg-amber-50 text-amber-600"
-                      : "bg-green-50 text-green-600"
+                      ? "bg-warning-surface text-warning-foreground"
+                      : "bg-success-surface text-success"
                 }`}
               >
                 {entry.difficulty}
               </span>
             )}
             {entry.question_type && (
-              <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                 {t(QUESTION_TYPE_LABELS[entry.question_type] || entry.question_type)}
               </span>
             )}
-            <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+            <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
               {t(SOURCE_LABELS[entry.source] || "Unknown Source")}
             </span>
             {entry.assessment_type && ASSESSMENT_TYPE_LABELS[entry.assessment_type] ? (
-              <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                 {t(ASSESSMENT_TYPE_LABELS[entry.assessment_type])}
               </span>
             ) : null}
             {entry.score_trend && (
-              <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                 {t(TREND_LABELS[entry.score_trend] || "First Attempt")}
               </span>
             )}
             {showReviewState && (
               <span
-                className={`rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                className={`rounded-xs px-1.5 py-0.5 text-[12px] font-semibold ${
                   entry.resolved
-                    ? "bg-green-100 text-green-700"
-                    : "bg-amber-100 text-amber-700"
+                    ? "bg-success-surface text-success-foreground"
+                    : "bg-warning-surface text-warning-foreground"
                 }`}
               >
                 {entry.resolved ? t("Resolved") : t("Needs Review")}
@@ -262,7 +262,7 @@ export default function QuestionCard({
               onClick={onToggleBookmark}
               disabled={disabled}
               aria-label={entry.bookmarked ? t("Remove Bookmark") : t("Bookmark")}
-              className={`rounded-lg p-1.5 transition-colors disabled:opacity-40 ${
+              className={`rounded-sm p-1.5 transition-colors disabled:opacity-40 ${
                 entry.bookmarked
                   ? "text-[var(--primary)]"
                   : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
@@ -278,9 +278,9 @@ export default function QuestionCard({
                 onClick={onToggleResolved}
                 disabled={disabled}
                 aria-label={entry.resolved ? t("Reopen Review") : t("Mark Resolved")}
-                className={`rounded-lg p-1.5 transition-colors disabled:opacity-40 ${
+                className={`rounded-sm p-1.5 transition-colors disabled:opacity-40 ${
                   entry.resolved
-                    ? "text-green-600"
+                    ? "text-success"
                     : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
                 }`}
               >
@@ -298,7 +298,7 @@ export default function QuestionCard({
               onClick={onDelete}
               disabled={disabled}
               aria-label={t("Delete")}
-              className="rounded-lg p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-500 disabled:opacity-40"
+              className="rounded-sm p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-destructive-soft hover:text-destructive disabled:opacity-40"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
@@ -332,20 +332,20 @@ export default function QuestionCard({
               return (
                 <div
                   key={key}
-                  className={`flex items-start gap-2.5 rounded-lg border px-3 py-1.5 text-[13px] ${
+                  className={`flex items-start gap-2.5 rounded-sm border px-3 py-1.5 text-[13px] ${
                     isCorrectAnswer
-                      ? "border-green-200 bg-green-50/60"
+                      ? "border-success-line bg-success-surface/60"
                       : isWrongPick
-                        ? "border-red-200 bg-red-50/60"
+                        ? "border-destructive-line bg-destructive-soft/60"
                         : "border-transparent bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
                   }`}
                 >
                   <span
                     className={`mt-px shrink-0 font-semibold ${
                       isCorrectAnswer
-                        ? "text-green-600"
+                        ? "text-success"
                         : isWrongPick
-                          ? "text-red-600"
+                          ? "text-destructive"
                           : "text-[var(--muted-foreground)]"
                     }`}
                   >
@@ -367,12 +367,12 @@ export default function QuestionCard({
                     />
                   </div>
                   {isCorrectAnswer && (
-                    <span className="mt-px shrink-0 text-[10px] font-medium text-green-600">
+                    <span className="mt-px shrink-0 text-[12px] font-medium text-success">
                       ✓ {t("Correct")}
                     </span>
                   )}
                   {isWrongPick && (
-                    <span className="mt-px shrink-0 text-[10px] font-medium text-red-600">
+                    <span className="mt-px shrink-0 text-[12px] font-medium text-destructive">
                       ✗ {t("Your pick")}
                     </span>
                   )}
@@ -412,8 +412,8 @@ export default function QuestionCard({
           )}
 
           {entry.explanation && (
-            <div className="rounded-lg border border-blue-200/60 bg-blue-50/30 px-3 py-2">
-              <div className="mb-1 text-[10.5px] font-medium uppercase tracking-wide text-blue-600">
+            <div className="rounded-sm border border-[var(--inset-border)] bg-[var(--inset)] px-3 py-2">
+              <div className="mb-1 text-[12px] font-medium uppercase tracking-wide text-ink-tag">
                 {t("Explanation")}
               </div>
               <div className="text-[13px] leading-relaxed text-[var(--foreground)]">
@@ -437,12 +437,12 @@ export default function QuestionCard({
             />
           )}
         </details>
-        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[11px]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[12px]">
           <div className="flex flex-wrap items-center gap-1.5">
             {filed.map(category => (
               <span
                 key={category.id}
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] py-0.5 pl-2 pr-1 text-[var(--muted-foreground)]"
+                className="inline-flex items-center gap-1 rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] py-0.5 pl-2 pr-1 text-[var(--muted-foreground)]"
               >
                 {category.name}
                 <Tooltip label={t("Remove tag")}>
@@ -451,7 +451,7 @@ export default function QuestionCard({
                     onClick={() => void onUnfile(category.id)}
                     disabled={disabled}
                     aria-label={t("Remove tag")}
-                    className="rounded p-0.5 transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+                    className="rounded-xs p-0.5 transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
                   >
                     <X className="h-2.5 w-2.5" />
                   </button>
@@ -468,42 +468,42 @@ export default function QuestionCard({
                       )
                     : `/chat/${encodeURIComponent(entry.session_id)}`
                 }
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <ExternalLink size={10} />
                 {entry.session_title || t("Original Session")}
               </Link>
             )}
             {independentProvenance && (
-              <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
+              <span className="inline-flex items-center rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
                 {independentProvenance}
               </span>
             )}
             {entry.source === "book" && entry.material_id && (
               <Link
                 href={bookRoute(entry.material_id, entry.section_id)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <ExternalLink size={10} />
                 {entry.section_title || entry.material_title || t("Material")}
               </Link>
             )}
             {entry.source === "mastery_path" && entry.material_title && (
-              <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
+              <span className="inline-flex items-center rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
                 {entry.material_title}
                 {entry.section_title ? ` · ${entry.section_title}` : ""}
               </span>
             )}
             {entry.source === "immersive_reading" &&
               (entry.material_title || entry.section_title || entry.material_id) && (
-                <span className="inline-flex items-center rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
+                <span className="inline-flex items-center rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)]">
                   {entry.section_title || entry.material_title || entry.material_id}
                 </span>
               )}
             {entry.followup_session_id && (
               <Link
                 href={`/chat/${encodeURIComponent(entry.followup_session_id)}`}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <MessageSquare size={10} />
                 {t("Follow-up")}

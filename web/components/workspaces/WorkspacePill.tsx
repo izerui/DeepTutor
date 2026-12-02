@@ -102,7 +102,7 @@ export function WorkspacePill({
         <span
           {...triggerProps}
           tabIndex={collapsible ? 0 : undefined}
-          className="inline-flex h-8 min-w-0 shrink-0 items-center rounded-lg px-2 text-[13px] font-medium text-[var(--muted-foreground)]"
+          className="inline-flex h-8 min-w-0 shrink-0 items-center rounded-sm px-2 text-[13px] font-medium text-[var(--muted-foreground)]"
         >
           {workspaceId ? (
             <FolderOpen size={15} strokeWidth={1.7} className="shrink-0" />
@@ -130,7 +130,7 @@ export function WorkspacePill({
           aria-haspopup="menu"
           aria-expanded={open}
           aria-label={t(pickerLabel)}
-          className="inline-flex h-8 shrink-0 items-center rounded-lg px-2 text-[13px] font-medium text-[var(--muted-foreground)] transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)] active:scale-[0.97] disabled:opacity-50"
+          className="inline-flex h-8 shrink-0 items-center rounded-sm px-2 text-[13px] font-medium text-[var(--muted-foreground)] transition-[background-color,color,transform] duration-150 hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)] active:scale-[0.97] disabled:opacity-50"
         >
           {workspaceId ? (
             <FolderOpen size={15} strokeWidth={1.7} className="shrink-0" />
@@ -153,7 +153,7 @@ export function WorkspacePill({
           <span
             role="alert"
             tabIndex={0}
-            className="max-w-[180px] truncate text-[11.5px] text-[var(--destructive)]"
+            className="max-w-[180px] truncate text-[12px] text-[var(--destructive)]"
           >
             {error}
           </span>
@@ -164,11 +164,11 @@ export function WorkspacePill({
         <div
           ref={menuRef}
           role="menu"
-          className="dt-popup-up absolute bottom-full left-0 z-50 mb-1.5 w-[248px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md"
+          className="dt-popup-up absolute bottom-full left-0 z-50 mb-1.5 w-[248px] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md"
         >
           <div className="max-h-[280px] overflow-y-auto [&>span]:w-full">
             {selectable.length === 0 ? (
-              <p className="px-3 py-2.5 text-[11.5px] leading-relaxed text-[var(--muted-foreground)]">
+              <p className="px-3 py-2.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                 {t(
                   "Create a workspace to keep conversations and learning materials together.",
                 )}
@@ -241,11 +241,11 @@ export function WorkspacePill({
             }}>
               <label className="block text-xs">{t("Workspace name")}
                 <input autoFocus required maxLength={100} value={name} onChange={event => setName(event.target.value)}
-                  className="mt-1 w-full rounded border border-[var(--border)] bg-[var(--background)] p-2" />
+                  className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] p-2" />
               </label>
               {createError && <p role="alert" className="text-xs text-[var(--destructive)]">{createError}</p>}
               <div className="flex gap-3 text-xs">
-                <button type="submit" disabled={saving || !name.trim()} className="rounded bg-[var(--primary)] px-2 py-1 text-[var(--primary-foreground)] disabled:opacity-50">{t("Create workspace")}</button>
+                <button type="submit" disabled={saving || !name.trim()} className="rounded-xs bg-[var(--primary)] px-2 py-1 text-[var(--primary-foreground)] disabled:opacity-50">{t("Create workspace")}</button>
                 <button type="button" disabled={saving} onClick={() => setCreating(false)}>{t("Cancel")}</button>
               </div>
             </form>
@@ -254,7 +254,7 @@ export function WorkspacePill({
             <Link
               href="/settings/workspace"
               onClick={() => setOpen(false)}
-              className="min-w-0 flex-1 rounded-md px-1 py-1.5 text-[11.5px] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+              className="min-w-0 flex-1 rounded-xs px-1 py-1.5 text-[12px] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
             >
               {t("Manage workspaces")}
             </Link>
@@ -264,7 +264,7 @@ export function WorkspacePill({
                   type="button"
                   aria-label={t("New workspace")}
                   onClick={() => setCreating(true)}
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xs transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--ring)]"
                 >
                   <Plus size={15} strokeWidth={1.7} />
                 </button>

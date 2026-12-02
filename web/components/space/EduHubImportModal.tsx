@@ -174,7 +174,7 @@ export default function EduHubImportModal({
       onClick={onClose}
     >
       <div
-        className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)] shadow-2xl"
+        className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -193,7 +193,7 @@ export default function EduHubImportModal({
               href={`${webUrl}/skills`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="inline-flex items-center gap-1.5 rounded-xs px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             >
               <ExternalLink size={13} />
               {tr("在 EduHub 打开", "Open EduHub")}
@@ -201,7 +201,7 @@ export default function EduHubImportModal({
             <button
               onClick={onClose}
               aria-label={tr("关闭", "Close")}
-              className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             >
               <X size={16} />
             </button>
@@ -284,7 +284,7 @@ function ListView({
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder={tr("搜索技能名称或描述…", "Search skills…")}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)]"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)]"
           />
         </div>
       </div>
@@ -295,15 +295,15 @@ function ListView({
             <Loader2 size={20} className="animate-spin" />
           </div>
         ) : error ? (
-          <div className="mx-auto max-w-md rounded-lg border border-amber-500/20 bg-amber-500/10 px-4 py-3 text-center text-[12.5px] text-amber-700">
+          <div className="mx-auto max-w-md rounded-sm border border-warning-line bg-warning-surface px-4 py-3 text-center text-[12.5px] text-warning-foreground">
             <AlertTriangle size={16} className="mx-auto mb-1.5" />
             <p>{tr("无法连接 EduHub。", "Couldn't reach EduHub.")}</p>
-            <p className="mt-0.5 break-words text-[11.5px] opacity-80">
+            <p className="mt-0.5 break-words text-[12px] opacity-80">
               {error}
             </p>
             <button
               onClick={onRetry}
-              className="mt-2.5 inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
+              className="mt-2.5 inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)]"
             >
               <RefreshCw size={12} />
               {tr("重试", "Retry")}
@@ -364,10 +364,10 @@ function SkillCard({
             onOpen();
           }
         }}
-        className="group relative flex h-full cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
+        className="group relative flex h-full cursor-pointer flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
       >
         <div className="flex items-start gap-2.5">
-          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] text-[var(--muted-foreground)]">
+          <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--background)] text-[var(--muted-foreground)]">
             <Wand2 size={13} strokeWidth={1.6} />
           </span>
           <div className="min-w-0 flex-1">
@@ -376,7 +376,7 @@ function SkillCard({
                 {skill.name}
               </span>
               {installed ? (
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600">
+                <span className="inline-flex shrink-0 items-center gap-1 rounded-xs bg-success-surface px-1.5 py-0.5 text-[12px] font-medium text-success">
                   <CheckCircle2 size={9} />
                   {tr("已导入", "Installed")}
                 </span>
@@ -388,14 +388,14 @@ function SkillCard({
               </p>
             ) : (
               <p className="mt-0.5 text-[12px] italic text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
-                {tr("暂无描述。", "No description.")}
+                {tr("还没有描述。", "No description.")}
               </p>
             )}
           </div>
         </div>
 
         <div className="mt-3 flex items-center justify-between gap-2 pt-2">
-          <div className="flex min-w-0 items-center gap-2.5 text-[11px] text-[var(--muted-foreground)]">
+          <div className="flex min-w-0 items-center gap-2.5 text-[12px] text-[var(--muted-foreground)]">
             <span className="inline-flex items-center gap-1">
               <Download size={11} />
               {skill.downloads}
@@ -417,7 +417,7 @@ function SkillCard({
         </div>
 
         {state?.kind === "error" ? (
-          <p className="mt-2 line-clamp-2 text-[11px] text-amber-700">
+          <p className="mt-2 line-clamp-2 text-[12px] text-warning-foreground">
             {state.message}
           </p>
         ) : null}
@@ -458,7 +458,7 @@ function DetailView({
       <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-2.5">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+          className="inline-flex items-center gap-1.5 rounded-xs px-2 py-1 text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         >
           <ArrowLeft size={13} />
           {tr("返回", "Back")}
@@ -468,7 +468,7 @@ function DetailView({
             href={detail?.webUrl || `${webUrl}/skills/${skill.slug}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+            className="inline-flex items-center gap-1.5 rounded-xs px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
           >
             <ExternalLink size={13} />
             {tr("在 EduHub 查看", "View on EduHub")}
@@ -488,12 +488,12 @@ function DetailView({
             {skill.name}
           </h2>
           {version ? (
-            <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+            <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
               v{version}
             </span>
           ) : null}
         </div>
-        <div className="mb-4 flex flex-wrap items-center gap-3 text-[11.5px] text-[var(--muted-foreground)]">
+        <div className="mb-4 flex flex-wrap items-center gap-3 text-[12px] text-[var(--muted-foreground)]">
           <span className="inline-flex items-center gap-1">
             <Download size={12} />
             {t("{{count}} downloads", { count: skill.downloads })}
@@ -510,7 +510,7 @@ function DetailView({
             {detail.tags.map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]"
+                className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]"
               >
                 {tag}
               </span>
@@ -519,7 +519,7 @@ function DetailView({
         ) : null}
 
         {installState?.kind === "error" ? (
-          <div className="mb-4 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12px] text-amber-700">
+          <div className="mb-4 rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12px] text-warning-foreground">
             {t("Import failed: {{message}}", { message: installState.message })}
           </div>
         ) : null}
@@ -529,7 +529,7 @@ function DetailView({
             <Loader2 size={18} className="animate-spin" />
           </div>
         ) : error ? (
-          <div className="rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[12.5px] text-amber-700">
+          <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12.5px] text-warning-foreground">
             {error}
           </div>
         ) : detail ? (
@@ -557,7 +557,7 @@ function InstallButton({
 }) {
   if (state?.kind === "installing") {
     return (
-      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--muted)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
+      <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--muted)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
         <Loader2 size={12} className="animate-spin" />
         {tr("下载中…", "Downloading…")}
       </span>
@@ -578,7 +578,7 @@ function InstallButton({
         e.stopPropagation();
         onClick(installed);
       }}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] shadow-sm transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] shadow-sm transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
     >
       <Icon size={12} strokeWidth={2} />
       {label}

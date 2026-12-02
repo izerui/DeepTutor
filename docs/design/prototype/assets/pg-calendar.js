@@ -14,7 +14,7 @@ Object.assign(P, {
 const CA_TODAY = "2026-12-01";
 /* 日程种类：mine 我的日程（可改） / task 任务时间块（可改） / review 复习（只读） */  /* 课时开放层已按 2026-12-02 决定移除 */
 const CA_KIND = {
-  mine: { n: "我的日程", c: "#E7D2AA", t: "#6A4E17" },
+  mine: { n: "我的日程", c: "#E7D2AA", t: "#7A4F0C" },
   task: { n: "任务时间块", c: "#C8C2E8", t: "#463E7A" },
   review: { n: "到期复习", c: "#CADBCF", t: "#2C5C40", ro: "来自精通之路的复习计划" },
 };
@@ -336,7 +336,7 @@ Object.assign(HANDLERS, {
     <div class="muted small">想让手机日历自动更新？订阅链接 <span class="need-backend">需后端</span></div>
     <div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="ca-icsgo">${ic("download", 15)}导出</button></div>`),
   "ca-rad": (b) => b.parentElement.querySelectorAll(".radio").forEach((x) => x.classList.toggle("on", x === b)),
-  "ca-icsgo": (b) => { b.innerHTML = '<span class="spin" style="border-color:#555;border-top-color:#fff"></span>正在生成…'; setTimeout(() => { closeModal(); toast("已下载 deeptutor-日历-2026-12.ics（17 个日程）"); }, 900); },
+  "ca-icsgo": (b) => { b.innerHTML = '<span class="spin" style="border-color:#4D4A43;border-top-color:#fff"></span>正在生成…'; setTimeout(() => { closeModal(); toast("已下载 deeptutor-日历-2026-12.ics（17 个日程）"); }, 900); },
 
   /* 看板 */
   "ca-tnew": (b) => caTaskForm(null, b.dataset.col),
@@ -385,16 +385,16 @@ const CA_CSS = `
 .ca-mini{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;margin-top:6px}
 .ca-mg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
 .ca-mg>span{font-size:12px;color:var(--sub);padding:2px 0 4px}
-.ca-mc{position:relative;height:30px;border-radius:15px;font-size:13px}
+.ca-mc{position:relative;height:30px;border-radius:999px;font-size:13px}
 .ca-mc:hover{background:#F1EFEA}
-.ca-mc.out{color:#A9A497}
+.ca-mc.out{color:#A29D90}
 .ca-mc.sel{background:#ECEAE3;font-weight:600}
 .ca-mc.today{background:var(--btn);color:#fff;font-weight:600}
 .ca-mc i{position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ok)}
 .ca-mc.today i{background:#fff}
 .ca-flt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:13.5px}
 .ca-flt:hover{background:#EFEDE7}
-.ca-flt i{width:12px;height:12px;border-radius:4px;flex:none}
+.ca-flt i{width:12px;height:12px;border-radius:5px;flex:none}
 .ca-todaybox{margin-top:auto;border-top:1px solid var(--line);padding:12px 4px 0}
 .ca-tl{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:5px 4px;border-radius:8px;font-size:13px}
 .ca-tl:hover{background:#EFEDE7}
@@ -409,12 +409,12 @@ const CA_CSS = `
 .ca-mgrid{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr))}
 .ca-cell{border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);padding:6px 6px 4px;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden;cursor:pointer}
 .ca-cell:nth-child(7n){border-right:0}
-.ca-cell:hover{background:#FCFBF8}
+.ca-cell:hover{background:#FBFAF7}
 .ca-cell.out{background:var(--inset)}
-.ca-cell.out .ca-dn{color:#A9A497}
+.ca-cell.out .ca-dn{color:#A29D90}
 .ca-dn{font-size:12.5px;color:var(--sub);padding:0 2px 2px}
 .ca-cell.today .ca-dn span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--btn);color:#fff;font-weight:600}
-.ca-chip{display:flex;align-items:center;gap:5px;width:100%;min-width:0;text-align:left;font-size:12px;line-height:1.3;padding:3px 7px;border-radius:7px;background:color-mix(in srgb,var(--c) 45%,#fff);color:var(--t);border-left:3px solid var(--c)}
+.ca-chip{display:flex;align-items:center;gap:5px;width:100%;min-width:0;text-align:left;font-size:12px;line-height:1.3;padding:3px 7px;border-radius:8px;background:color-mix(in srgb,var(--c) 45%,#fff);color:var(--t);border-left:3px solid var(--c)}
 .ca-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .ca-chip b{font-weight:600;flex:none}
 .ca-chip.ro{background:#fff;border:1px dashed var(--c);border-left:3px solid var(--c)}
@@ -433,7 +433,7 @@ const CA_CSS = `
 .ca-hours{position:relative}
 .ca-hours span{position:absolute;right:8px;font-size:12px;color:var(--sub);transform:translateY(-50%)}
 .ca-wcol{position:relative;border-left:1px solid var(--line2);cursor:pointer}
-.ca-wcol.today{background:#FCFBF6}
+.ca-wcol.today{background:#FBFAF7}
 .ca-wcol>i{position:absolute;left:0;right:0;border-top:1px solid var(--line2)}
 .ca-blk{position:absolute;left:4px;right:4px;border-radius:8px;padding:3px 7px;text-align:left;font-size:12px;line-height:1.35;overflow:hidden;background:color-mix(in srgb,var(--c) 55%,#fff);color:var(--t);border-left:3px solid var(--c);display:flex;flex-direction:column;z-index:1}
 .ca-blk b{font-weight:600}
@@ -453,7 +453,7 @@ const CA_CSS = `
 .ca-li:hover{background:#F6F5F1}
 .ca-li>i{width:10px;height:10px;border-radius:50%;flex:none}
 .ca-lt{width:110px;flex:none;color:var(--sub);font-size:13px}
-.ca-li mark{background:#FBE7BD;border-radius:2px}
+.ca-li mark{background:#FBE7BD;border-radius:3px}
 .ca-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:90px 0;color:var(--sub);text-align:center}
 .ca-empty>div:first-of-type{color:var(--ink)}
 .ca-undo{display:inline-flex;align-items:center;gap:4px;margin-left:10px;color:#F6D77A;font-weight:600}
@@ -461,13 +461,13 @@ const CA_CSS = `
 .ca-kv{display:flex;gap:10px;align-items:flex-start;padding:5px 0;font-size:14px}
 .ca-kv svg{margin-top:3px;color:var(--sub)}
 .ca-board{padding:24px 30px}
-.ca-doing{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:19px;background:var(--warnbg);color:var(--warnt);font-size:13.5px}
+.ca-doing{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;background:var(--warnbg);color:var(--warnt);font-size:13.5px}
 .ca-doing b{font-family:var(--serif);font-size:18px}
-.ca-lsn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:15px;background:#EDF3FA;color:#264C73;font-size:13px;white-space:nowrap}
+.ca-lsn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:#F1EFEA;color:#4D4A43;font-size:13px;white-space:nowrap}
 .ca-lsn b{font-weight:600}
 .ca-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.8fr);gap:14px;align-items:start}
 .ca-col{background:#EFEEE8;border-radius:18px;padding:10px;min-height:calc(100vh - 290px)}
-.ca-col.arch{background:#F2F1EC;border:1px dashed var(--line)}
+.ca-col.arch{background:#F3F1EB;border:1px dashed var(--line)}
 .ca-ch{display:flex;align-items:center;gap:8px;padding:4px 6px 10px;height:38px}
 .ca-ch .ibtn{height:26px;padding:0 8px}
 .ca-ch b{font-weight:600;font-size:15px}
@@ -481,6 +481,6 @@ const CA_CSS = `
 .ca-cn{margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:12.5px}
 .ca-mv{display:flex;align-items:center;gap:4px;margin-top:8px;padding-top:6px;border-top:1px solid var(--line2)}
 .ca-mv .ibtn{height:28px;font-size:12.5px}
-.ca-cempty{padding:22px 12px;text-align:center;color:var(--sub);font-size:13px;border:1.5px dashed #D6D2C8;border-radius:12px}
+.ca-cempty{padding:22px 12px;text-align:center;color:var(--sub);font-size:13px;border:1.5px dashed #D9D5CB;border-radius:12px}
 .ca-blkbox{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--inset)}
 `;

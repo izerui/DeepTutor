@@ -320,7 +320,7 @@ export default function PartnerArchives({
             <h2 className="text-[13px] font-medium text-[var(--foreground)]">
               {t("Conversations")}
             </h2>
-            <p className="text-[11.5px] text-[var(--muted-foreground)]">
+            <p className="text-[12px] text-[var(--muted-foreground)]">
               {sessions.length
                 ? t("{{count}} session(s)", { count: sessions.length })
                 : t("No sessions")}
@@ -332,7 +332,7 @@ export default function PartnerArchives({
               onClick={() => void loadSessions()}
               disabled={loadingSessions}
               aria-label={t("Refresh")}
-              className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+              className="inline-flex h-7 w-7 items-center justify-center rounded-xs text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${loadingSessions ? "animate-spin" : ""}`}
@@ -347,7 +347,7 @@ export default function PartnerArchives({
               key={session.session_key}
               type="button"
               onClick={() => setSelectedKey(session.session_key)}
-              className={`w-full rounded-lg border px-3 py-2 text-left transition-colors ${
+              className={`w-full rounded-sm border px-3 py-2 text-left transition-colors ${
                 selectedKey === session.session_key
                   ? "border-[var(--ring)] bg-[var(--muted)]"
                   : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -365,16 +365,16 @@ export default function PartnerArchives({
                     session.archived ? t("Archived") : t("New conversation"),
                   )}
                 </span>
-                <span className="text-[11px] text-[var(--muted-foreground)]">
+                <span className="text-[12px] text-[var(--muted-foreground)]">
                   {session.message_count}
                 </span>
               </div>
               {session.last_message ? (
-                <p className="mt-1 line-clamp-2 text-[11.5px] leading-snug text-[var(--muted-foreground)]">
+                <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-[var(--muted-foreground)]">
                   {conversationPreview(session.last_message)}
                 </p>
               ) : null}
-              <div className="mt-1 flex items-center gap-2 text-[10.5px] text-[var(--muted-foreground)]">
+              <div className="mt-1 flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
                 <span className="flex items-center gap-1">
                   <Clock3 className="h-3 w-3" />
                   {formatTime(session.updated_at)}
@@ -401,7 +401,7 @@ export default function PartnerArchives({
             </button>
           ))}
           {!loadingSessions && sessions.length === 0 ? (
-            <div className="rounded-lg border border-dashed border-[var(--border)] px-3 py-8 text-center text-[12px] text-[var(--muted-foreground)]">
+            <div className="rounded-sm border border-dashed border-[var(--border)] px-3 py-8 text-center text-[12px] text-[var(--muted-foreground)]">
               {t("No conversations yet")}
             </div>
           ) : null}
@@ -422,20 +422,20 @@ export default function PartnerArchives({
                         : t("New conversation"),
                     )}
                   </h3>
-                  <p className="text-[11.5px] text-[var(--muted-foreground)]">
+                  <p className="text-[12px] text-[var(--muted-foreground)]">
                     {(selected.archived ? `${t("Archived")} · ` : "") +
                       formatTime(selected.updated_at)}
                   </p>
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="rounded-md bg-[var(--muted)] px-2 py-1 text-[11px] text-[var(--muted-foreground)]">
+                  <span className="rounded-xs bg-[var(--muted)] px-2 py-1 text-[12px] text-[var(--muted-foreground)]">
                     {t("{{count}} messages", { count: selected.message_count })}
                   </span>
                   <Tooltip label={t("Continue this conversation")}>
                     <button
                       type="button"
                       onClick={() => void handleResume(selected)}
-                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[11px] text-[var(--foreground)] hover:bg-[var(--muted)]"
+                      className="inline-flex items-center gap-1 rounded-xs border border-[var(--border)] px-2 py-1 text-[12px] text-[var(--foreground)] hover:bg-[var(--muted)]"
                     >
                       <RotateCcw className="h-3 w-3" />
                       {t("Continue")}
@@ -446,7 +446,7 @@ export default function PartnerArchives({
                       type="button"
                       onClick={() => void handleDelete(selected)}
                       aria-label={t("Delete conversation")}
-                      className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-red-500"
+                      className="inline-flex h-[26px] w-[26px] items-center justify-center rounded-xs text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-destructive"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>
@@ -461,7 +461,7 @@ export default function PartnerArchives({
                   type="button"
                   onClick={() => void loadOlder()}
                   disabled={loadingOlder}
-                  className="mx-auto block rounded-md border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-50"
+                  className="mx-auto block rounded-xs border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] disabled:opacity-50"
                 >
                   {loadingOlder ? t("Loading...") : t("Load older messages")}
                 </button>
@@ -486,7 +486,7 @@ export default function PartnerArchives({
                       }
                     >
                       <div
-                        className={`min-w-0 rounded-lg px-3 py-2 text-[13px] leading-relaxed ${
+                        className={`min-w-0 rounded-sm px-3 py-2 text-[13px] leading-relaxed ${
                           message.role === "user"
                             ? "max-w-[78%] whitespace-pre-wrap bg-[var(--secondary)] text-[var(--foreground)]"
                             : "max-w-full border border-[var(--border)] text-[var(--foreground)]"

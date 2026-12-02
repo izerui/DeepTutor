@@ -111,7 +111,7 @@ function DiscoveryForm({
           type="button"
           disabled={running || !input.base_url.trim()}
           onClick={() => void testConnection()}
-          className="inline-flex min-h-9 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-sm hover:bg-[var(--muted)] disabled:opacity-50"
+          className="inline-flex min-h-9 items-center gap-2 rounded-sm border border-[var(--border)] px-3 text-sm hover:bg-[var(--muted)] disabled:opacity-50"
         >
           {running ? (
             <Loader2 size={15} className="animate-spin" />
@@ -127,13 +127,13 @@ function DiscoveryForm({
         </span>
       </div>
       <div role="status" aria-live="polite" className="break-words text-sm">
-        {error && <p className="text-red-600">{error}</p>}
+        {error && <p className="text-destructive">{error}</p>}
         {result && (
           <p
             className={
               result.status === "connected"
-                ? "text-emerald-700"
-                : "text-amber-700"
+                ? "text-success-foreground"
+                : "text-warning-foreground"
             }
           >
             {result.status === "connected" && (
@@ -151,7 +151,7 @@ function DiscoveryForm({
         )}
       </div>
       {!!result?.models.length && (onPick || onPickMany) && (
-        <div className="space-y-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] p-3">
+        <div className="space-y-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_35%,transparent)] p-3">
           <div className="block text-sm font-medium">
             <label htmlFor={pickerId}>
               {t("Choose a model from this provider")}
@@ -169,7 +169,7 @@ function DiscoveryForm({
               <div className="mt-2 space-y-2">
                 <div
                   id={pickerId}
-                  className="max-h-52 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-1"
+                  className="max-h-52 overflow-y-auto rounded-sm border border-[var(--border)] bg-[var(--background)] p-1"
                   role="group"
                   aria-label={t("Choose a model from this provider")}
                 >
@@ -178,7 +178,7 @@ function DiscoveryForm({
                     return (
                       <label
                         key={model.id}
-                        className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-2 text-xs hover:bg-[var(--accent)]"
+                        className="flex cursor-pointer items-center gap-2 rounded-xs px-2 py-2 text-xs hover:bg-[var(--accent)]"
                       >
                         <input
                           type="checkbox"
@@ -218,7 +218,7 @@ function DiscoveryForm({
                     );
                     setPicked([]);
                   }}
-                  className="rounded-lg bg-[var(--foreground)] px-3 py-2 text-xs text-[var(--background)] disabled:opacity-40"
+                  className="rounded-sm bg-[var(--foreground)] px-3 py-2 text-xs text-[var(--background)] disabled:opacity-40"
                 >
                   {t("Add selected models")}
                 </button>

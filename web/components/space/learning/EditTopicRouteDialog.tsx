@@ -76,11 +76,11 @@ export function EditTopicRouteDialog({
         aria-modal="true"
         aria-labelledby="edit-route-title"
         tabIndex={-1}
-        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[26px] border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:rounded-xl"
+        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-4xl border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:rounded-lg"
       >
         <header className="flex items-start justify-between border-b border-[var(--border)] px-5 py-4 sm:px-7">
           <div>
-            <div className="text-[11px] font-medium text-[var(--primary)]">
+            <div className="text-[12px] font-medium text-[var(--primary)]">
               {t("Map workshop")}
             </div>
             <h2
@@ -95,13 +95,13 @@ export function EditTopicRouteDialog({
             onClick={onClose}
             disabled={busy}
             aria-label={t("Close")}
-            className="rounded-lg p-2 text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+            className="rounded-sm p-2 text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
           >
             <X className="h-4 w-4" />
           </button>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 sm:px-7">
-          <div className="mb-5 flex items-start gap-2.5 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted-foreground)_6%,transparent)] p-3 text-xs leading-5 text-[var(--muted-foreground)]">
+          <div className="mb-5 flex items-start gap-2.5 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted-foreground)_6%,transparent)] p-3 text-xs leading-5 text-[var(--muted-foreground)]">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
             {t(
               "Renaming preserves existing evidence. Removing a knowledge point also removes its mastery, review schedule, and manual override. Confirm the structure before saving.",
@@ -113,14 +113,14 @@ export function EditTopicRouteDialog({
             compact
             showDescription={false}
           />
-          {error && <p className="mt-4 text-xs text-red-600">{error}</p>}
+          {error && <p className="mt-4 text-xs text-destructive">{error}</p>}
         </div>
         <footer className="flex justify-end gap-2 border-t border-[var(--border)] px-5 py-4 sm:px-7">
           <button
             type="button"
             onClick={onClose}
             disabled={busy}
-            className="h-10 rounded-xl px-4 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+            className="h-10 rounded-lg px-4 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
           >
             {t("Cancel")}
           </button>
@@ -128,7 +128,7 @@ export function EditTopicRouteDialog({
             type="button"
             onClick={() => void save()}
             disabled={busy || !isRouteDraftValid(draft)}
-            className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" />

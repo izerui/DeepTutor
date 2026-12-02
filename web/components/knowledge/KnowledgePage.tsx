@@ -476,20 +476,20 @@ export default function KnowledgePage() {
   return (
     <div className="flex h-full flex-col bg-[var(--background)]">
       {error && (
-        <div className="flex items-center justify-between gap-3 border-b border-red-200 bg-red-50 px-4 py-2 text-[12.5px] text-red-700">
+        <div className="flex items-center justify-between gap-3 border-b border-destructive-line bg-destructive-soft px-4 py-2 text-[12.5px] text-destructive-text">
           <span className="truncate">{error}</span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => void refresh({ force: true })}
-              className="rounded-md border border-red-300 px-2 py-0.5 text-[11.5px] font-medium hover:bg-red-100"
+              className="rounded-xs border border-destructive-line px-2 py-0.5 text-[12px] font-medium hover:bg-destructive-soft"
             >
               {t("Retry")}
             </button>
             <button
               type="button"
               onClick={() => setError(null)}
-              className="rounded-md px-2 py-0.5 text-[11.5px] font-medium hover:bg-red-100"
+              className="rounded-xs px-2 py-0.5 text-[12px] font-medium hover:bg-destructive-soft"
             >
               {t("Dismiss")}
             </button>

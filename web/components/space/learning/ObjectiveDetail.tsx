@@ -90,14 +90,14 @@ export function ObjectiveDetail({
                     className="mt-0.5 h-3 w-3 shrink-0 text-[var(--muted-foreground)]"
                   />
                 ) : attempt.is_correct ? (
-                  <Check className="mt-0.5 h-3 w-3 shrink-0 text-green-500" />
+                  <Check className="mt-0.5 h-3 w-3 shrink-0 text-success" />
                 ) : (
-                  <X className="mt-0.5 h-3 w-3 shrink-0 text-red-500" />
+                  <X className="mt-0.5 h-3 w-3 shrink-0 text-destructive" />
                 )}
                 <div className={`min-w-0 ${attempt.voided ? "opacity-70" : ""}`}>
                   <div className="text-[var(--foreground)]">
                     {attempt.voided && (
-                      <span className="mr-1.5 rounded-full bg-[var(--muted)] px-1.5 py-px text-[10px] text-[var(--muted-foreground)]">
+                      <span className="mr-1.5 rounded-full bg-[var(--muted)] px-1.5 py-px text-[12px] text-[var(--muted-foreground)]">
                         {t(voidedAttemptLabel(attempt.void_reason))}
                       </span>
                     )}
@@ -156,7 +156,7 @@ export function ObjectiveDetail({
             {evidence.map((evidence, index) => (
               <li
                 key={`${evidence.timestamp}-${evidence.turn_id || index}`}
-                className="flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]"
+                className="flex items-center justify-between gap-2 text-[12px] text-[var(--muted-foreground)]"
               >
                 <span>
                   {t(evidence.result)} · {t(evidence.assessment_type)}
@@ -169,7 +169,7 @@ export function ObjectiveDetail({
             ))}
           </ul>
           {evidenceCount > evidence.length && (
-            <p className="mt-1 text-[10px] text-[var(--muted-foreground)]">
+            <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
               {t("Showing the latest 20 events")}
             </p>
           )}
@@ -222,7 +222,7 @@ function GateBar({ report }: { report: ObjectiveReport }) {
         <span
           className={
             report.mastered
-              ? "text-green-500"
+              ? "text-success"
               : "text-[var(--muted-foreground)]"
           }
         >
@@ -242,7 +242,7 @@ function GateBar({ report }: { report: ObjectiveReport }) {
         )}
       </div>
       {perfectButBelowGate && (
-        <p className="mt-1.5 text-[11px] leading-4 text-[var(--muted-foreground)]">
+        <p className="mt-1.5 text-[12px] leading-4 text-[var(--muted-foreground)]">
           {t(
             "Even with {{correct}}/{{total}} correct so far, mastery also weighs evidence volume, difficulty, and recent consistency. One more discriminating practice can raise it further.",
             { correct: report.correct_count, total: countedAttemptTotal(report) },
@@ -250,7 +250,7 @@ function GateBar({ report }: { report: ObjectiveReport }) {
         </p>
       )}
       {qualitative && !report.mastered && countedAttemptTotal(report) > 0 && (
-        <p className="mt-1.5 text-[11px] leading-4 text-[var(--muted-foreground)]">
+        <p className="mt-1.5 text-[12px] leading-4 text-[var(--muted-foreground)]">
           {t(
             "Practice questions do not open this gate — it opens when you explain the idea in your own words and your tutor records that. Your answers here still count as practice.",
           )}

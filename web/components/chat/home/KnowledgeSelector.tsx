@@ -85,7 +85,7 @@ export default function KnowledgeSelector({
           aria-label={t("Select knowledge bases")}
           aria-expanded={open}
           {...lingerProps}
-          className={`inline-flex h-8 shrink-0 items-center rounded-lg px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+          className={`inline-flex h-8 shrink-0 items-center rounded-sm px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
             open
               ? "bg-[var(--muted)] text-[var(--foreground)]"
               : count > 0
@@ -115,7 +115,7 @@ export default function KnowledgeSelector({
           className={
             embedded
               ? "w-full"
-              : `dt-popup-up absolute right-0 z-50 ${menuPlacementClass} w-[min(280px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`
+              : `dt-popup-up absolute right-0 z-50 ${menuPlacementClass} w-[min(280px,calc(100vw-32px))] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`
           }
         >
           {embedded && knowledgeBases.length > 0 && (
@@ -125,7 +125,7 @@ export default function KnowledgeSelector({
                 placeholder={t("Search")}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full rounded-lg bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-2 py-2 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]"
+                className="w-full rounded-sm bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-2 py-2 text-[13px] outline-none focus-visible:ring-1 focus-visible:ring-[var(--primary)]"
               />
             </div>
           )}

@@ -71,7 +71,7 @@ function ResolveInner() {
           <p className="text-[var(--foreground)]">{message}</p>
           <Link
             href="/memory"
-            className="inline-block rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-[12px] transition hover:bg-[var(--muted)]"
+            className="inline-block rounded-xs border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-[12px] transition hover:bg-[var(--muted)]"
           >
             {t("Back to memory")}
           </Link>

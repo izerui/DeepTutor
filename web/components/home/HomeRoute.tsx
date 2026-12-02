@@ -25,7 +25,7 @@ function AdminTaskRedirect({ task }: { task: string }) {
       alive = false;
     };
   }, [router, task]);
-  return <div aria-busy="true" className="m-8 h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  return <div aria-busy="true" className="m-8 h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
 }
 
 /** Home: the same learning home for everyone (2026-12-02, as in the prototype). Administration
@@ -34,7 +34,7 @@ function AdminTaskRedirect({ task }: { task: string }) {
 export default function HomeRoute() {
   const { isAdmin, loading, enabled } = useAuthStatus();
   const task = useSearchParams()?.get("task") ?? null;
-  if (loading) return <div aria-busy="true" className="m-8 h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (loading) return <div aria-busy="true" className="m-8 h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   const admin = enabled && isAdmin;
   if (admin && task) return <AdminTaskRedirect task={task} />;
   return (

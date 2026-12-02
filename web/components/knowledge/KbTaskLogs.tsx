@@ -57,7 +57,7 @@ export default function KbTaskLogs({
               style={{ width: `${Math.max(percent, 4)}%` }}
             />
           </div>
-          <span className="text-[11px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("Current phase")}: {percent}%
             {minutesLeft !== null &&
               ` · ${t("About {{count}} min left", { count: minutesLeft })}`}
@@ -67,7 +67,7 @@ export default function KbTaskLogs({
       {task?.error && (
         <p
           role="alert"
-          className="whitespace-pre-wrap break-words text-xs text-red-600"
+          className="whitespace-pre-wrap break-words text-xs text-destructive"
         >
           {task.error}
         </p>

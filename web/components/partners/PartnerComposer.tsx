@@ -412,7 +412,7 @@ export const PartnerComposer = memo(function PartnerComposer({
             <span className="text-[13px] font-medium">
               {t("Drop files here")}
             </span>
-            <span className="text-[11px] text-[color-mix(in_srgb,var(--primary)_70%,transparent)]">
+            <span className="text-[12px] text-[color-mix(in_srgb,var(--primary)_70%,transparent)]">
               {t("Images, Office docs, code & text")}
             </span>
           </div>
@@ -431,7 +431,7 @@ export const PartnerComposer = memo(function PartnerComposer({
       />
 
       {slashOpen && (
-        <div className="absolute bottom-full left-0 z-20 mb-2 w-full max-w-sm overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg">
+        <div className="absolute bottom-full left-0 z-20 mb-2 w-full max-w-sm overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg">
           {slashMatches.map((command, index) => (
             <button
               key={command.command}
@@ -452,11 +452,11 @@ export const PartnerComposer = memo(function PartnerComposer({
                 {command.command}
               </span>
               {command.arg_hint && (
-                <span className="font-mono text-[11px] text-[var(--muted-foreground)]">
+                <span className="font-mono text-[12px] text-[var(--muted-foreground)]">
                   {command.arg_hint}
                 </span>
               )}
-              <span className="ml-auto truncate pl-3 text-[11.5px] text-[var(--muted-foreground)]">
+              <span className="ml-auto truncate pl-3 text-[12px] text-[var(--muted-foreground)]">
                 {command.description}
               </span>
             </button>
@@ -493,7 +493,7 @@ export const PartnerComposer = memo(function PartnerComposer({
                   key={`${attachment.filename}-${index}`}
                   className="group relative"
                 >
-                  <div className="h-14 w-14 overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)]">
+                  <div className="h-14 w-14 overflow-hidden rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_35%,transparent)]">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={attachment.previewUrl}
@@ -520,15 +520,15 @@ export const PartnerComposer = memo(function PartnerComposer({
                 key={`${attachment.filename}-${index}`}
                 className="group relative"
               >
-                <div className="flex h-14 w-[150px] items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 text-left">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
+                <div className="flex h-14 w-[150px] items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-2 text-left">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xs bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
                     <Icon size={19} strokeWidth={1.5} className={spec.tint} />
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[12px] font-medium text-[var(--foreground)]">
                       {attachment.filename}
                     </div>
-                    <div className="truncate text-[10px] uppercase text-[var(--muted-foreground)]">
+                    <div className="truncate text-[12px] uppercase text-[var(--muted-foreground)]">
                       {spec.label} · {formatBytes(attachment.size)}
                     </div>
                   </div>
@@ -548,7 +548,7 @@ export const PartnerComposer = memo(function PartnerComposer({
       )}
 
       {attachmentError && (
-        <div className="px-3.5 pb-2 text-[11px] text-red-600">
+        <div className="px-3.5 pb-2 text-[12px] text-destructive">
           {attachmentError}
         </div>
       )}
@@ -579,7 +579,7 @@ export const PartnerComposer = memo(function PartnerComposer({
               <Info className="h-4 w-4" strokeWidth={1.9} />
             </button>
             {showHelp && (
-              <div className="absolute bottom-full left-0 z-20 mb-2 w-64 rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 text-[11.5px] leading-relaxed text-[var(--muted-foreground)] shadow-lg">
+              <div className="absolute bottom-full left-0 z-20 mb-2 w-64 rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-[12px] leading-relaxed text-[var(--muted-foreground)] shadow-lg">
                 <p className="mb-1 font-medium text-[var(--foreground)]">
                   {t("Tips")}
                 </p>

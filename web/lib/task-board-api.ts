@@ -4,9 +4,9 @@ import { activeWorkspaceId, scopedUrl } from '@/lib/workspace-scope'
 export type TaskStatus = 'todo' | 'doing' | 'done'
 export type TaskColors = Record<TaskStatus, string>
 export const DEFAULT_TASK_COLORS: TaskColors = {
-  todo: '#2563eb',
-  doing: '#a16207',
-  done: '#15803d',
+  todo: '#6B6860',
+  doing: '#B7791F',
+  done: '#3F7A57',
 }
 
 export interface TaskCard {

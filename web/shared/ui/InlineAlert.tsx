@@ -10,7 +10,7 @@ export interface InlineAlertProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const toneStyles = {
-  info: "border-info/20 bg-info-surface text-info-foreground",
+  info: "border-[var(--inset-border)] bg-[var(--inset)] text-foreground",
   success: "border-success/20 bg-success-surface text-success-foreground",
   warning: "border-warning/20 bg-warning-surface text-warning-foreground",
   danger: "border-destructive/20 bg-destructive/10 text-destructive",
@@ -36,7 +36,7 @@ export function InlineAlert({
     <div
       role={tone === "danger" ? "alert" : "status"}
       className={cn(
-        "flex items-start gap-3 rounded-xl border px-4 py-3 text-sm",
+        "flex items-start gap-3 rounded-lg border px-4 py-3 text-sm",
         toneStyles[tone],
         className,
       )}

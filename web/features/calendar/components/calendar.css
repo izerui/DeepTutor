@@ -714,12 +714,12 @@ button.dt-cal-rail-link {
   width: 7px;
   height: 7px;
   border-radius: 999px;
-  background: #3f9a6d;
+  background: var(--success);
   opacity: 0.3;
 }
 .dt-cal-footprint[data-level='2'] i { opacity: 0.5; }
 .dt-cal-footprint[data-level='3'] i { opacity: 0.75; }
-.dt-cal-footprint[data-level='4'] i { opacity: 1; box-shadow: 0 0 0 2px color-mix(in srgb, #3f9a6d 22%, transparent); }
+.dt-cal-footprint[data-level='4'] i { opacity: 1; box-shadow: 0 0 0 2px color-mix(in srgb, var(--success) 22%, transparent); }
 .dt-cal-day-head {
   gap: 2px;
 }
@@ -1103,7 +1103,7 @@ button.dt-cal-rail-link {
     padding: 2px;
   }
   .dt-cal-chip {
-    font-size: 10px;
+    font-size: 12px;
     gap: 2px;
     padding: 1px 2px;
   }
@@ -1203,7 +1203,7 @@ button.dt-cal-rail-link {
   font-size: 24px;
 }
 .dt-cal-agenda-meta {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .dt-cal-agenda-list {
@@ -1661,8 +1661,8 @@ button.dt-cal-rail-link {
   margin: 10px 0 4px;
   padding: 9px 11px;
   border-radius: 12px;
-  background: var(--info-surface, var(--secondary));
-  color: var(--info-foreground, var(--foreground));
+  background: var(--inset);
+  color: var(--foreground);
   font-size: 12.5px;
   line-height: 1.55;
 }

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Lora } from "next/font/google";
+import localFont from "next/font/local";
+import "./fonts/noto-serif-sc.css";
 import "./globals.css";
 import "@/shared/ui/menu-popover.css";
 import ThemeScript from "@/components/ThemeScript";
@@ -11,18 +12,16 @@ import { AppShellProvider } from "@/context/AppShellContext";
 import { I18nClientBridge } from "@/i18n/I18nClientBridge";
 import { assetPath } from "@/lib/workspace-scope";
 
-// Geist matches the public site (deeptutor.info) and stays crisp at the
-// small UI sizes the composer/toolbars use, unlike the rounder Jakarta.
-const fontSans = Geist({
-  subsets: ["latin"],
-  display: "swap",
+// Fonts ship with the repo (app/fonts, SIL OFL 1.1) so the build never reaches
+// for Google Fonts, and the prototype loads the very same files (DESIGN.md
+// "Typography"). Inter Tight is Latin-only: Chinese falls through to PingFang.
+// The serif, 思源宋体 700, is declared in fonts/noto-serif-sc.css as 101
+// unicode-range slices; a page downloads only the slices its characters need.
+const fontSans = localFont({
+  src: "./fonts/InterTight-Variable-latin.woff2",
+  weight: "100 900",
   variable: "--font-sans",
-});
-
-const fontSerif = Lora({
-  subsets: ["latin"],
   display: "swap",
-  variable: "--font-serif",
 });
 
 export const metadata: Metadata = {
@@ -53,7 +52,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${fontSans.variable} ${fontSerif.variable}`}
+      className={fontSans.variable}
     >
       <head>
         <ThemeScript />

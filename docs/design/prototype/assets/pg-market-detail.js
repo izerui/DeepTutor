@@ -51,7 +51,7 @@ const MD_CSS = `
 .md-crumb button:hover{color:var(--ink)}
 .md-crumb b{color:var(--ink);font-weight:500}
 .md-view{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px}
-.md-hero{display:flex;gap:32px;align-items:flex-start;margin:16px 48px 0;padding:30px 32px;background:var(--band);border-radius:24px}
+.md-hero{display:flex;gap:32px;align-items:flex-start;margin:16px 48px 0;padding:30px 32px;background:var(--band);border-radius:22px}
 .md-hero .av{border-radius:50%;box-shadow:0 10px 30px rgba(60,50,30,.12)}
 .md-hero h1{font-family:var(--serif);font-size:38px;line-height:1.2;margin:10px 0 8px}
 .md-by{display:inline-flex;align-items:center;gap:8px;font-size:14px}
@@ -63,12 +63,12 @@ const MD_CSS = `
 .md-stars .on svg,.md-stars svg.on{fill:#E9B754}
 .md-stars i{display:inline-flex}
 .md-tg .tag{background:#fff;color:#3C3A35}
-.md-box{width:320px;flex:none;background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
-.md-box .btn.full{width:100%;height:44px;border-radius:22px;font-size:15px}
+.md-box{width:320px;flex:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.md-box .btn.full{width:100%;height:44px;border-radius:999px;font-size:15px}
 .md-mini{display:flex;gap:6px;margin-top:10px}
 .md-mini .btn{flex:1}
-.md-mini .btn.on{color:#A7701A}
-.md-mini .btn.on svg{fill:#E9B754;stroke:#A7701A}
+.md-mini .btn.on{color:#B7791F}
+.md-mini .btn.on svg{fill:#E9B754;stroke:#B7791F}
 .md-wrap{display:flex;gap:28px;padding:20px 48px 60px;align-items:flex-start}
 .md-main{flex:1;min-width:0}
 .md-aside{width:320px;flex:none;display:flex;flex-direction:column;gap:14px}
@@ -92,7 +92,7 @@ const MD_CSS = `
 .md-big{font-family:var(--serif);font-size:52px;line-height:1}
 .md-dist{flex:1;max-width:360px}
 .md-dist .r{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin:3px 0}
-.md-dist .bar{flex:1;height:6px;border-radius:3px;background:#ECEAE3;overflow:hidden}
+.md-dist .bar{flex:1;height:6px;border-radius:999px;background:#ECEAE3;overflow:hidden}
 .md-dist .bar i{display:block;height:100%;background:#D9A441}
 .md-write{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 6px;background:var(--inset)}
 .md-pick{display:inline-flex;gap:2px}
@@ -100,7 +100,7 @@ const MD_CSS = `
 .md-pick button.on svg{fill:#E9B754}
 .md-rv{padding:16px 0;border-top:1px solid var(--line2)}
 .md-rv .who{display:flex;align-items:center;gap:10px}
-.md-uav{width:32px;height:32px;border-radius:50%;background:#E6E0D3;display:grid;place-items:center;font-weight:600;font-size:13px;color:#3B362D}
+.md-uav{width:32px;height:32px;border-radius:50%;background:#E6E1D6;display:grid;place-items:center;font-weight:600;font-size:13px;color:#3C3A35}
 .md-reply{margin:10px 0 0 42px;background:#F6F5F1;border-radius:12px;padding:10px 14px;font-size:14px}
 .md-reply .h{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin-bottom:3px}
 .md-rv .acts{display:flex;gap:4px;margin:6px 0 0 34px}

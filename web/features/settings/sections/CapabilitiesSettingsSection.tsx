@@ -272,7 +272,7 @@ export default function CapabilitiesSettingsPage() {
   if (loadError) {
     return (
       <div className="grid h-[60vh] place-items-center px-6">
-        <div className="max-w-xl rounded-lg border border-[var(--border)] bg-[var(--background)] p-4 text-[13px] text-[var(--muted-foreground)]">
+        <div className="max-w-xl rounded-sm border border-[var(--border)] bg-[var(--background)] p-4 text-[13px] text-[var(--muted-foreground)]">
           <div className="mb-2 font-medium text-[var(--foreground)]">
             {t("Couldn't load capability settings")}
           </div>
@@ -280,7 +280,7 @@ export default function CapabilitiesSettingsPage() {
           <button
             type="button"
             onClick={() => void load()}
-            className="mt-3 rounded-md border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[12px] hover:bg-[var(--muted)]"
+            className="mt-3 rounded-xs border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[12px] hover:bg-[var(--muted)]"
           >
             {t("Retry")}
           </button>
@@ -603,7 +603,7 @@ function NumberRow({
             const n = isFloat ? parseFloat(raw) : parseInt(raw, 10);
             if (!Number.isNaN(n)) onChange(n);
           }}
-          className="w-28 rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-right text-[12px] outline-none focus:border-[var(--primary)]"
+          className="w-28 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-right text-[12px] outline-none focus:border-[var(--primary)]"
         />
       }
     />

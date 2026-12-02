@@ -236,7 +236,7 @@
   font-size: 28px;
 }
 .dt-note-editor .bn-block-content[data-content-type='heading'] h2 {
-  font-size: 23px;
+  font-size: 24px;
 }
 .dt-note-editor .bn-block-content[data-content-type='heading'] h3 {
   font-size: 19px;
@@ -282,7 +282,7 @@
 }
 .dt-note-menu-group {
   padding: 10px 8px 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 500;
   color: var(--muted-foreground);
 }
@@ -319,7 +319,7 @@
 }
 .dt-note-menu-items kbd {
   margin-left: auto;
-  font: 11.5px inherit;
+  font: 12px inherit;
   color: var(--muted-foreground);
 }
 .dt-note-insert-menu footer {
@@ -327,7 +327,7 @@
   justify-content: space-between;
   padding: 7px 12px;
   border-top: 1px solid var(--border);
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .dt-note-insert-menu footer button,
@@ -340,7 +340,7 @@
   border: 1px solid var(--border);
   border-radius: 3px;
   padding: 0 3px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-note-menu-preview {
   position: absolute;
@@ -417,7 +417,7 @@
 .dt-note-preview-example table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-note-preview-example :is(td, th) {
   border: 1px solid var(--border);
@@ -426,7 +426,7 @@
 }
 .dt-note-preview-example pre {
   white-space: pre-wrap;
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-note-preview-equation {
   font-family: Georgia, serif;
@@ -442,13 +442,13 @@
   background: color-mix(in srgb, var(--secondary) 80%, transparent);
 }
 .dt-note-callout[data-tone='tip'] {
-  background: color-mix(in srgb, #e0b54a 12%, var(--card));
+  background: var(--fresh);
 }
 .dt-note-callout[data-tone='warning'] {
-  background: color-mix(in srgb, #f59e0b 13%, var(--card));
+  background: var(--warning-surface);
 }
 .dt-note-callout[data-tone='info'] {
-  background: color-mix(in srgb, #3b82f6 9%, var(--card));
+  background: var(--inset);
 }
 .dt-note-callout > button {
   padding-top: 3px;
@@ -493,7 +493,7 @@
   font-size: 28px;
 }
 .dt-note-toggle-title.level-2 {
-  font-size: 23px;
+  font-size: 24px;
 }
 .dt-note-toggle-title.level-3 {
   font-size: 19px;
@@ -600,7 +600,7 @@
   align-items: center;
   gap: 5px;
   color: var(--muted-foreground);
-  font-size: 11px;
+  font-size: 12px;
 }
 .dt-note-web-card-header > button {
   opacity: 0;
@@ -851,10 +851,10 @@
   margin-bottom: 8px;
 }
 .dt-note-preview-heading.level-1 {
-  font-size: 25px;
+  font-size: 24px;
 }
 .dt-note-preview-heading.level-2 {
-  font-size: 21px;
+  font-size: 20px;
 }
 .dt-note-preview-heading.level-3 {
   font-size: 18px;
@@ -966,7 +966,7 @@
   align-items: center;
 }
 .dt-note-preview-example small {
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .dt-note-preview-muted {
@@ -980,13 +980,13 @@
   font-size: 12px;
 }
 .dt-note-preview-code {
-  background: #161616;
-  color: #f0f0f0;
+  background: var(--surface-dark);
+  color: var(--on-dark);
   padding: 9px;
   border-radius: 5px;
 }
 .dt-note-preview-code small {
-  color: #aaa;
+  color: var(--code-comment);
 }
 .dt-note-link {
   display: inline-flex;
@@ -1060,7 +1060,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  font-size: 9px;
+  font-size: 12px;
   padding: 6px 0;
 }
 .dt-note-preview-player i {
@@ -1089,7 +1089,7 @@
   padding: 10px;
 }
 .dt-note-preview-bookmark p {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-foreground);
   margin: 5px 0 9px;
 }
@@ -1118,7 +1118,7 @@
   font-size: 17px;
 }
 .dt-note-preview-window p {
-  font-size: 11px;
+  font-size: 12px;
   margin: 4px 0 8px;
 }
 .dt-note-preview-tag {
@@ -1126,7 +1126,7 @@
   padding: 1px 4px;
   border-radius: 3px;
   background: var(--secondary);
-  font-size: 10px;
+  font-size: 12px;
   white-space: nowrap;
 }
 .dt-note-preview-board {
@@ -1145,7 +1145,7 @@
   padding: 6px;
   border-radius: 4px;
   margin-top: 6px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-note-preview-task-list > small {
   display: block;
@@ -1159,7 +1159,7 @@
   gap: 5px;
 }
 .dt-note-preview-toc strong {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .dt-note-preview-toc span {
@@ -1169,7 +1169,7 @@
 .dt-note-preview-toc span:not(:nth-child(2)) {
   padding-left: 12px;
   color: var(--muted-foreground);
-  font-size: 11px;
+  font-size: 12px;
 }
 .dt-note-preview-columns {
   display: grid;
@@ -1191,7 +1191,7 @@
 }
 .dt-note-preview-columns p {
   font:
-    11px/1.7 var(--font-serif),
+    12px/1.7 var(--font-serif),
     Georgia,
     serif;
   overflow-wrap: anywhere;
@@ -1216,11 +1216,11 @@
   background: var(--secondary);
   padding: 3px 9px;
   border-radius: 4px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-note-preview-quiz > strong {
   display: block;
-  font-size: 11px;
+  font-size: 12px;
   margin-bottom: 6px;
 }
 .dt-note-preview-quiz > div {
@@ -1231,7 +1231,7 @@
   border-radius: 4px;
   padding: 4px 6px;
   margin: 4px 0;
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-note-preview-quiz > div.answer {
   background: var(--secondary);
@@ -1257,7 +1257,7 @@
 .dt-note-preview-flashcard small,
 .dt-note-preview-flashcard span {
   color: var(--muted-foreground);
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-note-preview-flashcard strong {
   font-family: var(--font-serif), Georgia, serif;
@@ -1288,12 +1288,12 @@
   border-radius: 50%;
 }
 .dt-note-preview-timeline b {
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .dt-note-preview-research p {
   margin: 8px 0;
-  font-size: 11px;
+  font-size: 12px;
 }
 .dt-note-preview-research small {
   display: block;
@@ -1326,7 +1326,7 @@
   border: 1px solid var(--border);
   padding: 5px;
   border-radius: 5px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .dt-note-preview-concepts > div {
   display: flex;
@@ -1339,7 +1339,7 @@
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 4px;
-  font-size: 10px;
+  font-size: 12px;
 }
 .dt-note-preview-concepts span::before {
   content: '';
@@ -1362,7 +1362,7 @@
 .dt-note-preview-transcript {
   border-left: 2px solid var(--border);
   padding-left: 6px;
-  font-size: 10px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .dt-note-preview-ai {
@@ -1380,7 +1380,7 @@
   border-radius: 0 4px 4px 0;
 }
 .dt-note-preview-ai small {
-  font-size: 10.5px;
+  font-size: 12px;
   color: var(--primary);
 }
 
@@ -1432,7 +1432,7 @@
 }
 .dt-note-kind-menu-title {
   padding: 6px 8px 4px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted-foreground);
 }
 .dt-note-learning-prompt {
@@ -1504,7 +1504,7 @@
 }
 .dt-note-generation-hint {
   margin-right: auto;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--muted-foreground);
   opacity: 0.85;
 }
@@ -1770,14 +1770,14 @@
   font-size: 28px;
 }
 .dt-note-review-content .md-renderer h2 {
-  font-size: 23px;
+  font-size: 24px;
 }
 .dt-note-review-content .md-renderer h3 {
   font-size: 19px;
 }
 .dt-note-review-error {
-  color: var(--destructive, #b42318);
-  background: color-mix(in srgb, var(--destructive, #b42318) 6%, transparent);
+  color: var(--destructive);
+  background: color-mix(in srgb, var(--destructive) 6%, transparent);
   border-radius: 6px;
   padding: 8px 10px;
   font-size: 13px;
@@ -1838,6 +1838,7 @@
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
+/* design:user-palette-start */
 .dt-note-color-glyph[data-color='gray'] {
   color: #9b9a97;
 }
@@ -1859,6 +1860,7 @@
 .dt-note-color-glyph[data-color='purple'] {
   color: #9065b0;
 }
+/* design:user-palette-end */
 .dt-note-toolbar-panel,
 .dt-note-toolbar .dt-note-link-form {
   position: absolute;
@@ -1936,7 +1938,7 @@
   width: 100%;
   padding: 0 4px;
   font-size: 12px;
-  color: #dc2626;
+  color: var(--destructive);
 }
 .dt-note-form-actions {
   display: flex;
@@ -1976,5 +1978,5 @@
   color: var(--muted-foreground);
 }
 .dt-note-upload p[role='alert'] {
-  color: var(--destructive, #dc2626);
+  color: var(--destructive);
 }

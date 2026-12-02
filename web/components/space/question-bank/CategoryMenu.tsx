@@ -113,7 +113,7 @@ export default function CategoryMenu({
           onClick={() => setOpen((v) => !v)}
           aria-label={label || t("Add tag")}
           aria-expanded={open}
-          className={`inline-flex items-center gap-1.5 rounded-lg text-[11.5px] font-medium transition-colors disabled:opacity-40 ${
+          className={`inline-flex items-center gap-1.5 rounded-sm text-[12px] font-medium transition-colors disabled:opacity-40 ${
             variant === "outlined" ? "border px-2 py-1.5" : "p-1.5"
           } ${
             open
@@ -132,13 +132,13 @@ export default function CategoryMenu({
 
       {open && (
         <div
-          className={`absolute z-30 w-60 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-lg ${
+          className={`absolute z-30 w-60 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg ${
             align === "right" ? "right-0" : "left-0"
           } ${direction === "up" ? "bottom-full mb-1.5" : "mt-1.5"}`}
         >
           <div className="max-h-56 overflow-y-auto p-1.5">
             {categories.length === 0 && (
-              <p className="px-2 py-3 text-center text-[11.5px] text-[var(--muted-foreground)]">
+              <p className="px-2 py-3 text-center text-[12px] text-[var(--muted-foreground)]">
                 {t("No tags yet. Type a name below to create one.")}
               </p>
             )}
@@ -156,7 +156,7 @@ export default function CategoryMenu({
                       if (ok) setOpen(false);
                     })
                   }
-                  className="flex w-full items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] disabled:opacity-50"
+                  className="flex w-full items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] disabled:opacity-50"
                 >
                   <span className="min-w-0 flex-1 truncate">
                     {category.name}
@@ -164,7 +164,7 @@ export default function CategoryMenu({
                   {isActive ? (
                     <Check className="h-3.5 w-3.5 shrink-0 text-[var(--primary)]" />
                   ) : (
-                    <span className="shrink-0 text-[10.5px] tabular-nums text-[var(--muted-foreground)]">
+                    <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                       {category.entry_count}
                     </span>
                   )}
@@ -186,7 +186,7 @@ export default function CategoryMenu({
                   void handleCreate();
               }}
               placeholder={t("New tag…")}
-              className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+              className="min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
             />
             <Tooltip label={t("Create and add")}>
               <button
@@ -194,7 +194,7 @@ export default function CategoryMenu({
                 disabled={busy || !name.trim()}
                 onClick={() => void handleCreate()}
                 aria-label={t("Create and add")}
-                className="shrink-0 rounded-lg bg-[var(--primary)] p-1.5 text-white transition-opacity disabled:opacity-30"
+                className="shrink-0 rounded-sm bg-[var(--primary)] p-1.5 text-white transition-opacity disabled:opacity-30"
               >
                 {busy ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

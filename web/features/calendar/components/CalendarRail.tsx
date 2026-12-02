@@ -38,6 +38,7 @@ import { MiniMonth } from './MiniMonth'
 import { writeTaskDrag } from './task-drag'
 
 export const CALENDAR_COLORS = [
+  // design:user-palette-start（用户自己挑的颜色，保留原有取值）
   '#2f6fde',
   '#0f8b6c',
   '#d9730d',
@@ -47,6 +48,7 @@ export const CALENDAR_COLORS = [
   '#2b8bb3',
   '#c29318',
   '#787774',
+  // design:user-palette-end
 ]
 
 export function calendarName(calendar: CalendarEntry, t: (key: string) => string): string {
@@ -243,7 +245,7 @@ export function CalendarRail({
           <LayerRow
             id="footprints"
             label={t('Learning footprints')}
-            color="#787774"
+            color="#6B6860"
             icon={Footprints}
             toggles={layers}
             onToggle={onToggleLayer}

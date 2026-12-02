@@ -787,7 +787,7 @@ export default function QuizViewer({
   return (
     <div
       data-chat-grow="quiz"
-      className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]"
+      className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]"
     >
       <div className="flex items-center gap-2 border-b border-[var(--border)] px-3 py-2">
         <Tooltip label={t("Previous")}>
@@ -796,12 +796,12 @@ export default function QuizViewer({
             onClick={() => setIdx((value) => Math.max(0, value - 1))}
             disabled={idx === 0}
             aria-label={t("Previous")}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--foreground)] shadow-sm transition-colors hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:border-[var(--border)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-40 disabled:hover:bg-transparent"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--foreground)] shadow-sm transition-colors hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:border-[var(--border)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-40 disabled:hover:bg-transparent"
           >
             <ChevronLeft size={18} strokeWidth={2.5} />
           </button>
         </Tooltip>
-        <span className="text-[11px] font-semibold text-[var(--muted-foreground)]">
+        <span className="text-[12px] font-semibold text-[var(--muted-foreground)]">
           {completedCount}/{total}
         </span>
         <div className="flex flex-1 flex-wrap gap-1">
@@ -834,13 +834,13 @@ export default function QuizViewer({
                   : "incorrect"
                 : null;
             const baseChip =
-              "flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-semibold transition-all";
+              "flex h-6 w-6 items-center justify-center rounded-full text-[12px] font-semibold transition-all";
             const chipClass = isCurrent
               ? `${baseChip} bg-[var(--primary)] text-white shadow-sm`
               : correctness === "correct"
-                ? `${baseChip} bg-green-100 text-green-700 hover:bg-green-200`
+                ? `${baseChip} bg-success-surface text-success-foreground hover:bg-success-surface`
                 : correctness === "incorrect"
-                  ? `${baseChip} bg-red-100 text-red-700 hover:bg-red-200`
+                  ? `${baseChip} bg-destructive-soft text-destructive-text hover:bg-destructive-soft`
                   : done
                     ? `${baseChip} bg-[color-mix(in_srgb,var(--primary)_15%,transparent)] text-[var(--primary)]`
                     : `${baseChip} bg-[var(--muted)] text-[var(--muted-foreground)] hover:bg-[var(--border)]`;
@@ -883,7 +883,7 @@ export default function QuizViewer({
             onClick={() => setIdx((value) => Math.min(total - 1, value + 1))}
             disabled={idx === total - 1}
             aria-label={t("Next")}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--foreground)] shadow-sm transition-colors hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:border-[var(--border)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-40 disabled:hover:bg-transparent"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xs border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--foreground)] shadow-sm transition-colors hover:border-[var(--primary)] hover:bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] hover:text-[var(--primary)] disabled:cursor-not-allowed disabled:border-[var(--border)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-40 disabled:hover:bg-transparent"
           >
             <ChevronRight size={18} strokeWidth={2.5} />
           </button>
@@ -899,23 +899,23 @@ export default function QuizViewer({
       <div className="px-4 py-3">
         <div className="mb-2 flex items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium uppercase text-[var(--muted-foreground)]">
+            <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium uppercase text-[var(--muted-foreground)]">
               Q{idx + 1}
             </span>
             {q.difficulty && (
               <span
-                className={`rounded-md px-1.5 py-0.5 text-[10px] font-medium uppercase ${
+                className={`rounded-xs px-1.5 py-0.5 text-[12px] font-medium uppercase ${
                   q.difficulty === "hard"
-                    ? "bg-red-50 text-red-600"
+                    ? "bg-destructive-soft text-destructive"
                     : q.difficulty === "medium"
-                      ? "bg-amber-50 text-amber-600"
-                      : "bg-green-50 text-green-600"
+                      ? "bg-warning-surface text-warning-foreground"
+                      : "bg-success-surface text-success"
                 }`}
               >
                 {q.difficulty}
               </span>
             )}
-            <span className="rounded-md bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-medium text-[var(--muted-foreground)]">
+            <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
               {q.question_type}
             </span>
           </div>
@@ -928,10 +928,10 @@ export default function QuizViewer({
                   onClick={handleToggleBookmark}
                   disabled={!currentEntryId}
                   aria-label={currentBookmarked ? t("Remove Bookmark") : t("Bookmark")}
-                  className={`rounded-lg p-1.5 transition-all disabled:opacity-30 ${
+                  className={`rounded-sm p-1.5 transition-all disabled:opacity-30 ${
                     currentBookmarked
-                      ? "scale-110 text-amber-500"
-                      : "text-[var(--muted-foreground)] hover:text-amber-500"
+                      ? "scale-110 text-warning"
+                      : "text-[var(--muted-foreground)] hover:text-warning"
                   }`}
                 >
                   <Bookmark
@@ -951,7 +951,7 @@ export default function QuizViewer({
                 <button
                   type="button"
                   onClick={handleOpenFollowup}
-                  className="ml-1 inline-flex items-center gap-1 rounded-lg border border-[color-mix(in_srgb,var(--primary)_60%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-1 text-[12px] font-medium text-[var(--primary)] transition-colors hover:bg-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+                  className="ml-1 inline-flex items-center gap-1 rounded-sm border border-[color-mix(in_srgb,var(--primary)_60%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-1 text-[12px] font-medium text-[var(--primary)] transition-colors hover:bg-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
                 >
                   <MessageSquarePlus size={13} />
                   {t("Follow-up")}
@@ -961,7 +961,7 @@ export default function QuizViewer({
                         (m) => m.role !== "system",
                       ).length ?? 0;
                     return tcount > 0 ? (
-                      <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_25%,transparent)] px-1.5 py-0 text-[10px]">
+                      <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_25%,transparent)] px-1.5 py-0 text-[12px]">
                         {tcount}
                       </span>
                     ) : null;
@@ -1000,10 +1000,10 @@ export default function QuizViewer({
                   "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_6%,transparent)] text-[var(--foreground)] ring-1 ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]";
               } else if (showFeedback && isCorrectOption) {
                 optionClass =
-                  "border-green-500 bg-green-50 text-green-800";
+                  "border-success bg-success-surface text-success-foreground";
               } else if (showFeedback && isSelected && !isCorrectOption) {
                 optionClass =
-                  "border-red-400 bg-red-50 text-red-700";
+                  "border-destructive bg-destructive-soft text-destructive-text";
               }
 
               return (
@@ -1011,16 +1011,16 @@ export default function QuizViewer({
                   key={key}
                   disabled={ans.submitted}
                   onClick={() => updateAnswer({ selected: key })}
-                  className={`flex w-full items-start gap-2.5 rounded-lg border px-3 py-2 text-left text-[13px] transition-all ${optionClass}`}
+                  className={`flex w-full items-start gap-2.5 rounded-sm border px-3 py-2 text-left text-[13px] transition-all ${optionClass}`}
                 >
                   <span
-                    className={`mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-bold ${
+                    className={`mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[12px] font-bold ${
                       isSelected && !showFeedback
                         ? "border-[var(--primary)] bg-[var(--primary)] text-white"
                         : showFeedback && isCorrectOption
-                          ? "border-green-500 bg-green-500 text-white"
+                          ? "border-success bg-success text-white"
                           : showFeedback && isSelected && !isCorrectOption
-                            ? "border-red-400 bg-red-400 text-white"
+                            ? "border-destructive bg-destructive text-white"
                             : "border-[var(--border)] text-[var(--muted-foreground)]"
                     }`}
                   >
@@ -1056,10 +1056,10 @@ export default function QuizViewer({
                   "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_8%,transparent)] text-[var(--foreground)] ring-1 ring-[color-mix(in_srgb,var(--primary)_25%,transparent)]";
               } else if (showFeedback && isCorrect) {
                 cls =
-                  "border-green-500 bg-green-50 text-green-800";
+                  "border-success bg-success-surface text-success-foreground";
               } else if (showFeedback && isSelected && !isCorrect) {
                 cls =
-                  "border-red-400 bg-red-50 text-red-700";
+                  "border-destructive bg-destructive-soft text-destructive-text";
               }
               return (
                 <button
@@ -1067,7 +1067,7 @@ export default function QuizViewer({
                   type="button"
                   disabled={ans.submitted}
                   onClick={() => updateAnswer({ selected: key })}
-                  className={`flex flex-1 items-center justify-center gap-2 rounded-lg border px-3 py-3 text-[14px] font-semibold transition-all ${cls}`}
+                  className={`flex flex-1 items-center justify-center gap-2 rounded-sm border px-3 py-3 text-[14px] font-semibold transition-all ${cls}`}
                 >
                   {label}
                 </button>
@@ -1086,7 +1086,7 @@ export default function QuizViewer({
           // learner sees in the rendered question above; this is just
           // where they type the missing word/phrase.
           <div>
-            <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+            <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
               {t("Fill in the Blank")}
             </div>
             <input
@@ -1095,7 +1095,7 @@ export default function QuizViewer({
               onChange={(event) => updateAnswer({ typed: event.target.value })}
               disabled={ans.submitted}
               placeholder={t("Type your answer...")}
-              className={`w-full rounded-lg border px-3 py-2 text-[13px] outline-none transition-colors placeholder:text-[var(--muted-foreground)] ${
+              className={`w-full rounded-sm border px-3 py-2 text-[13px] outline-none transition-colors placeholder:text-[var(--muted-foreground)] ${
                 ans.submitted
                   ? "border-[var(--border)] bg-[var(--muted)] text-[var(--foreground)]"
                   : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:border-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
@@ -1123,7 +1123,7 @@ export default function QuizViewer({
                   ? t("Write your code here...")
                   : t("Type your answer...")
               }
-              className={`w-full resize-y rounded-lg border px-3 py-2 text-[13px] outline-none transition-colors placeholder:text-[var(--muted-foreground)] ${
+              className={`w-full resize-y rounded-sm border px-3 py-2 text-[13px] outline-none transition-colors placeholder:text-[var(--muted-foreground)] ${
                 ans.submitted
                   ? "border-[var(--border)] bg-[var(--muted)] text-[var(--foreground)]"
                   : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:border-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
@@ -1153,7 +1153,7 @@ export default function QuizViewer({
                   return (
                     <div
                       key={image.id}
-                      className="group relative overflow-hidden rounded-md border border-[var(--border)] bg-[var(--background)]"
+                      className="group relative overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--background)]"
                     >
                       {previewSrc ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -1163,11 +1163,11 @@ export default function QuizViewer({
                           className="h-24 w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-24 w-full items-center justify-center text-[10px] text-[var(--muted-foreground)]">
+                        <div className="flex h-24 w-full items-center justify-center text-[12px] text-[var(--muted-foreground)]">
                           {image.filename}
                         </div>
                       )}
-                      <div className="absolute inset-x-0 bottom-0 truncate bg-black/45 px-1.5 py-0.5 text-[10px] text-white">
+                      <div className="absolute inset-x-0 bottom-0 truncate bg-black/45 px-1.5 py-0.5 text-[12px] text-white">
                         {image.filename}
                       </div>
                       {!ans.submitted && (
@@ -1193,7 +1193,7 @@ export default function QuizViewer({
               <button
                 type="button"
                 onClick={handlePickImageClick}
-                className="inline-flex items-center gap-1.5 rounded-md border border-dashed border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
+                className="inline-flex items-center gap-1.5 rounded-xs border border-dashed border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:border-[var(--primary)] hover:text-[var(--primary)]"
               >
                 <ImagePlus size={13} />
                 {ans.images.length === 0
@@ -1216,7 +1216,7 @@ export default function QuizViewer({
                 if (canAttachImage && ans.images.length > 0) return false;
                 return true;
               })()}
-              className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-white transition-opacity disabled:opacity-30"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-white transition-opacity disabled:opacity-30"
             >
               <Eye size={13} />
               {t("Check Answer")}
@@ -1225,10 +1225,10 @@ export default function QuizViewer({
             <>
               {isGradable && isCorrect !== null && (
                 <span
-                  className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                  className={`rounded-xs px-2 py-0.5 text-[12px] font-semibold ${
                     isCorrect
-                      ? "bg-green-100 text-green-700"
-                      : "bg-red-100 text-red-700"
+                      ? "bg-success-surface text-success-foreground"
+                      : "bg-destructive-soft text-destructive-text"
                   }`}
                 >
                   {isCorrect ? t("Correct") : t("Incorrect")}
@@ -1236,7 +1236,7 @@ export default function QuizViewer({
               )}
               <button
                 onClick={handleReset}
-                className="inline-flex items-center gap-1 rounded-lg bg-[var(--muted)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+                className="inline-flex items-center gap-1 rounded-sm bg-[var(--muted)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
               >
                 <RotateCcw size={11} />
                 {t("Retry")}
@@ -1247,7 +1247,7 @@ export default function QuizViewer({
                 return (
                   <button
                     onClick={j.isStreaming ? handleStopAiJudge : handleAiJudge}
-                    className="inline-flex items-center gap-1 rounded-lg border border-[color-mix(in_srgb,var(--primary)_60%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--primary)] transition-colors hover:bg-[color-mix(in_srgb,var(--primary)_15%,transparent)] disabled:opacity-50"
+                    className="inline-flex items-center gap-1 rounded-sm border border-[color-mix(in_srgb,var(--primary)_60%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--primary)] transition-colors hover:bg-[color-mix(in_srgb,var(--primary)_15%,transparent)] disabled:opacity-50"
                   >
                     {j.isStreaming ? (
                       <Square size={10} fill="currentColor" />
@@ -1269,7 +1269,7 @@ export default function QuizViewer({
         {ans.submitted && q && saveFailed[questionKey] && (
           <div
             role="alert"
-            className="mt-3 flex flex-wrap items-center gap-2 rounded-lg bg-red-50 px-3 py-2 text-[12px] text-red-700"
+            className="mt-3 flex flex-wrap items-center gap-2 rounded-sm bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text"
           >
             <span>{t("This answer was not saved to your question bank.")}</span>
             <button
@@ -1303,7 +1303,7 @@ export default function QuizViewer({
               setReviewCollapsed((prev) => ({ ...prev, [idx]: !collapsed }));
 
             return (
-              <div className="mt-3 space-y-2 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5">
+              <div className="mt-3 space-y-2 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2.5">
                 {/* Header bar — when there's no tab strip (only one of
                     reference/judgment is showing) we still render this so
                     the collapse chevron has a home. */}
@@ -1312,7 +1312,7 @@ export default function QuizViewer({
                     <button
                       type="button"
                       onClick={() => handleToggleAnswerView("reference")}
-                      className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                      className={`rounded-xs px-2 py-0.5 text-[12px] font-medium transition-colors ${
                         view === "reference"
                           ? "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-[var(--primary)]"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -1323,7 +1323,7 @@ export default function QuizViewer({
                     <button
                       type="button"
                       onClick={() => handleToggleAnswerView("judgment")}
-                      className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                      className={`inline-flex items-center gap-1 rounded-xs px-2 py-0.5 text-[12px] font-medium transition-colors ${
                         view === "judgment"
                           ? "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] text-[var(--primary)]"
                           : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -1340,7 +1340,7 @@ export default function QuizViewer({
                         type="button"
                         onClick={toggleCollapsed}
                         aria-label={collapsed ? t("Expand") : t("Collapse")}
-                        className="ml-auto inline-flex h-5 w-5 items-center justify-center rounded-md text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                        className="ml-auto inline-flex h-5 w-5 items-center justify-center rounded-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                       >
                         <ChevronDown
                           size={13}
@@ -1355,7 +1355,7 @@ export default function QuizViewer({
                     onClick={toggleCollapsed}
                     className="flex w-full items-center gap-1 pb-1.5 text-left"
                   >
-                    <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                    <span className="text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                       {hasJudgment ? t("AI Judgment") : t("Reference Answer")}
                     </span>
                     <ChevronDown
@@ -1369,7 +1369,7 @@ export default function QuizViewer({
 
                 {collapsed ? null : hasJudgment && view === "judgment" ? (
                   <div>
-                    <div className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                    <div className="mb-1 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                       <Sparkles size={10} />
                       {t("AI Judgment")}
                       {judgment.isStreaming && (
@@ -1380,7 +1380,7 @@ export default function QuizViewer({
                       )}
                     </div>
                     {judgment.error ? (
-                      <div className="rounded-md border border-red-200 bg-red-50 px-2 py-1 text-[12px] text-red-700">
+                      <div className="rounded-xs border border-destructive-line bg-destructive-soft px-2 py-1 text-[12px] text-destructive-text">
                         {judgment.error}
                       </div>
                     ) : judgment.text ? (
@@ -1401,7 +1401,7 @@ export default function QuizViewer({
                   <>
                     {showReferenceAnswer && (
                       <div>
-                        <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                        <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                           {t("Reference Answer")}
                         </div>
                         <div className="text-[13px] leading-relaxed text-[var(--foreground)]">
@@ -1420,7 +1420,7 @@ export default function QuizViewer({
                     )}
                     {q.explanation && (
                       <div>
-                        <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+                        <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                           {t("Explanation")}
                         </div>
                         <div className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">

@@ -84,7 +84,7 @@ export function LearnerProfileEditor({ username }: { username: string }) {
           type="button"
           onClick={() => void save()}
           disabled={loading || saving}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--foreground)] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 py-1.5 text-xs text-[var(--foreground)] disabled:opacity-50"
         >
           {saving ? (
             <Loader2 size={13} className="animate-spin" />
@@ -114,7 +114,7 @@ export function LearnerProfileEditor({ username }: { username: string }) {
               type={field === "age" ? "number" : "text"}
               min={field === "age" ? 3 : undefined}
               max={field === "age" ? 120 : undefined}
-              className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-1.5 text-sm text-[var(--foreground)]"
+              className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2 py-1.5 text-sm text-[var(--foreground)]"
             />
           </label>
         ))}

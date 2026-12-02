@@ -194,7 +194,7 @@ export function PublishTemplateDialog({
         aria-labelledby="publish-template-title"
         aria-busy={busy || (!preview && !loadError)}
         tabIndex={-1}
-        className="flex max-h-[90vh] w-full max-w-xl flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:max-h-[85vh]"
+        className="flex max-h-[90vh] w-full max-w-xl flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:max-h-[85vh]"
       >
         <header className="flex items-start justify-between gap-3 border-b border-[var(--border)] p-4 sm:p-5">
           <div className="min-w-0">
@@ -210,7 +210,7 @@ export function PublishTemplateDialog({
             onClick={published ? () => onPublished(published.template) : onClose}
             disabled={busy}
             aria-label={t("Close")}
-            className="rounded-lg p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"
+            className="rounded-sm p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"
           >
             <X aria-hidden className="h-4 w-4" />
           </button>
@@ -225,7 +225,7 @@ export function PublishTemplateDialog({
           )}
 
           {loadError && (
-            <p role="alert" className="text-xs text-red-600">
+            <p role="alert" className="text-xs text-destructive">
               {say(loadError)}
             </p>
           )}
@@ -247,7 +247,7 @@ export function PublishTemplateDialog({
           {published && (
             <section
               role="alert"
-              className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3"
+              className="rounded-sm border border-warning-line bg-warning-surface p-3"
             >
               <h3 className="font-medium">{t("Published, but some steps need attention")}</h3>
               <p className="mt-1 text-xs">
@@ -272,7 +272,7 @@ export function PublishTemplateDialog({
             <section
               role={blocked ? "alert" : undefined}
               aria-labelledby="publish-blockers-title"
-              className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3"
+              className="rounded-sm border border-warning-line bg-warning-surface p-3"
             >
               <h3 id="publish-blockers-title" className="flex items-center gap-1.5 font-medium">
                 <AlertTriangle aria-hidden className="h-4 w-4" />
@@ -327,7 +327,7 @@ export function PublishTemplateDialog({
                 <fieldset
                   key={book.book_id}
                   disabled={busy}
-                  className="mt-2 rounded-lg border border-[var(--border)] p-3"
+                  className="mt-2 rounded-sm border border-[var(--border)] p-3"
                 >
                   <legend className="px-1 text-xs font-medium">{book.name}</legend>
                   {CHOICES.map((choice) => (
@@ -357,7 +357,7 @@ export function PublishTemplateDialog({
                 <fieldset
                   key={kb.kb_id}
                   disabled={busy}
-                  className="mt-2 rounded-lg border border-[var(--border)] p-3"
+                  className="mt-2 rounded-sm border border-[var(--border)] p-3"
                 >
                   <legend className="px-1 text-xs font-medium">
                     {kb.via_name
@@ -393,7 +393,7 @@ export function PublishTemplateDialog({
                 })}
               </p>
               {preview.changes.items.length > 0 && (
-                <ul className="mt-2 divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
+                <ul className="mt-2 divide-y divide-[var(--border)] rounded-sm border border-[var(--border)]">
                   {preview.changes.items.map((item) => (
                     <li
                       key={item.kp_id}
@@ -417,7 +417,7 @@ export function PublishTemplateDialog({
                             [item.kp_id]: parseDecision(event.target.value),
                           }))
                         }
-                        className="h-8 w-full rounded-md border border-[var(--input)] bg-[var(--background)] px-2 sm:w-auto sm:max-w-[60%]"
+                        className="h-8 w-full rounded-xs border border-[var(--input)] bg-[var(--background)] px-2 sm:w-auto sm:max-w-[60%]"
                       >
                         {item.status === "kept" ? (
                           <>
@@ -451,7 +451,7 @@ export function PublishTemplateDialog({
                 </p>
               )}
               {duplicates.length > 0 && (
-                <p role="alert" className="mt-2 text-xs text-red-600">
+                <p role="alert" className="mt-2 text-xs text-destructive">
                   {t("More than one new knowledge point continues {{name}}. Choose one.", {
                     name: duplicates.map((kpId) => removedNames[kpId] ?? kpId).join(", "),
                   })}
@@ -467,7 +467,7 @@ export function PublishTemplateDialog({
           )}
 
           {preview && !published && (preview.material_warnings ?? []).length > 0 && (
-            <section role="alert" className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-xs">
+            <section role="alert" className="rounded-sm border border-warning-line bg-warning-surface p-3 text-xs">
               <h3 className="font-medium">{t("Some learners cannot read these materials")}</h3>
               <ul className="mt-1 list-disc space-y-0.5 pl-5">
                 {(preview.material_warnings ?? []).map((item) => (
@@ -483,7 +483,7 @@ export function PublishTemplateDialog({
           )}
 
           {submitError && (
-            <p role="alert" className="text-xs text-red-600">
+            <p role="alert" className="text-xs text-destructive">
               {say(submitError)}
             </p>
           )}
@@ -494,7 +494,7 @@ export function PublishTemplateDialog({
             <button
               type="button"
               onClick={() => onPublished(published.template)}
-              className="inline-flex h-9 items-center rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
+              className="inline-flex h-9 items-center rounded-sm bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
             >
               {t("Close")}
             </button>
@@ -504,7 +504,7 @@ export function PublishTemplateDialog({
                 type="button"
                 onClick={onClose}
                 disabled={busy}
-                className="h-9 rounded-lg px-3 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
+                className="h-9 rounded-sm px-3 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
               >
                 {t("Cancel")}
               </button>
@@ -513,7 +513,7 @@ export function PublishTemplateDialog({
                   type="button"
                   onClick={recheck}
                   disabled={busy}
-                  className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
+                  className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-50"
                 >
                   <RefreshCw aria-hidden className="h-4 w-4" />
                   {t("Check again")}
@@ -523,7 +523,7 @@ export function PublishTemplateDialog({
                 type="button"
                 onClick={() => void submit()}
                 disabled={!canSubmit}
-                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 disabled:opacity-50"
               >
                 {busy ? (
                   <Loader2 aria-hidden className="h-4 w-4 animate-spin" />

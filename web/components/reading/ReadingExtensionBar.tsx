@@ -296,7 +296,7 @@ function ExtensionToolbar({
                 type="button"
                 aria-label={t("Stop reading aloud")}
                 onClick={stopSpeaking}
-                className="inline-flex h-7 w-7 items-center justify-center rounded-md text-[var(--foreground)] transition hover:bg-[var(--muted)]"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-xs text-[var(--foreground)] transition hover:bg-[var(--muted)]"
               >
                 <Square size={12} fill="currentColor" />
               </button>
@@ -556,7 +556,7 @@ function QuizQuestions({
                   onClick={() => {
                     void persistAnswer(question, index, choiceIndex);
                   }}
-                  className="rounded-md border border-[var(--border)] px-2 py-1.5 text-left text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] aria-pressed:bg-[var(--muted)] aria-pressed:text-[var(--foreground)]"
+                  className="rounded-xs border border-[var(--border)] px-2 py-1.5 text-left text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] aria-pressed:bg-[var(--muted)] aria-pressed:text-[var(--foreground)]"
                 >
                   {String.fromCharCode(65 + choiceIndex)}. {choice}
                 </button>
@@ -578,8 +578,8 @@ function QuizQuestions({
                 role="status"
                 className={`mt-1 font-medium ${
                   verdicts[key]
-                    ? "text-emerald-600"
-                    : "text-amber-600"
+                    ? "text-success"
+                    : "text-warning-foreground"
                 }`}
               >
                 {verdicts[key] ? t("Correct") : t("Incorrect")}
@@ -591,7 +591,7 @@ function QuizQuestions({
       {reward ? (
         <p
           role="status"
-          className="mt-3 flex items-center gap-1.5 font-medium text-amber-600"
+          className="mt-3 flex items-center gap-1.5 font-medium text-warning-foreground"
         >
           <Star size={14} fill="currentColor" aria-hidden="true" />
           {t("Quiz stars: {{count}}", { count: reward.stars })}
@@ -674,7 +674,7 @@ function QuestionHelp({
             type="button"
             disabled={disabled || busy || !hasSelection}
             onClick={() => { void requestHelp(entry); }}
-            className="rounded-md border border-[var(--border)] px-2 py-1 text-xs disabled:opacity-50"
+            className="rounded-xs border border-[var(--border)] px-2 py-1 text-xs disabled:opacity-50"
           >
             {entry.extension.id === "guided_learning" ? t("Guide me") : t("Explain vocabulary")}
           </button>

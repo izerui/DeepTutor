@@ -41,11 +41,11 @@ function SidebarMock({
   size: number;
 }) {
   return (
-    <div className="w-[268px] rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-2">
+    <div className="w-[268px] rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-2">
       {TITLES.map((title, i) => (
         <div
           key={title}
-          className="group/session flex items-center gap-2.5 rounded-lg px-2 py-[7px] text-[13.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
+          className="group/session flex items-center gap-2.5 rounded-sm px-2 py-[7px] text-[13.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
         >
           <SessionAvatar sessionId={title} mark={marks[i]} size={size} />
           <span className="min-w-0 truncate">{title}</span>
@@ -84,14 +84,14 @@ export default function AvatarPreview() {
         <button
           type="button"
           onClick={() => setAuto((v) => !v)}
-          className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="rounded-sm border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           {auto ? t("Pause") : t("Play")}
         </button>
         <button
           type="button"
           onClick={() => setPhase((p) => p + 1)}
-          className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="rounded-sm border border-[var(--border)] px-3 py-1.5 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           {t("Step forward")}
         </button>
@@ -101,7 +101,7 @@ export default function AvatarPreview() {
             key={px}
             type="button"
             onClick={() => setSize(px)}
-            className={`rounded-lg border px-2.5 py-1.5 tabular-nums ${
+            className={`rounded-sm border px-2.5 py-1.5 tabular-nums ${
               size === px
                 ? "border-[var(--primary)] text-[var(--primary)]"
                 : "border-[var(--border)] text-[var(--muted-foreground)]"
@@ -114,17 +114,17 @@ export default function AvatarPreview() {
 
       <div className="mt-7 flex flex-wrap items-start gap-10">
         <div>
-          <div className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
+          <div className="mb-2 text-[12px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
             {t("Sidebar 1:1")}
           </div>
           <SidebarMock marks={marks} size={size} />
         </div>
 
         <div>
-          <div className="mb-2 text-[11px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
+          <div className="mb-2 text-[12px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
             {t("State snapshots · 4× zoom")}
           </div>
-          <div className="flex gap-7 rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-5">
+          <div className="flex gap-7 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-5">
             {(
               ["running", "unread", "failed", "idle"] as SessionMark[]
             ).map((mark) => (
@@ -132,7 +132,7 @@ export default function AvatarPreview() {
                 <span style={{ zoom: 4 }}>
                   <SessionAvatar sessionId={mark} mark={mark} size={size} />
                 </span>
-                <span className="text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+                <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
                   {t({ running: "Running", unread: "Unread", failed: "Failed", idle: "Idle" }[mark])}
                 </span>
               </div>

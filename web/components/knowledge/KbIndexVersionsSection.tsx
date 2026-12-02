@@ -194,11 +194,11 @@ export default function KbIndexVersionsSection({
           <div>
             <div className="text-[12.5px] font-medium text-[var(--foreground)]">
               {t("Index versions")}
-              <span className="ml-2 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-normal text-[var(--muted-foreground)]">
+              <span className="ml-2 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-normal text-[var(--muted-foreground)]">
                 {versions.length}
               </span>
             </div>
-            <p className="text-[11px] text-[var(--muted-foreground)]">
+            <p className="text-[12px] text-[var(--muted-foreground)]">
               {t(
                 pageIndexProvider
                   ? "PageIndex versions are model-insensitive and preserve rebuild history."
@@ -228,10 +228,10 @@ export default function KbIndexVersionsSection({
               type="button"
               onClick={handleReindex}
               disabled={submitting || isReindexingHere}
-              className={`inline-flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors disabled:opacity-50 ${
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-xs border px-2.5 py-1 text-[12px] font-medium transition-colors disabled:opacity-50 ${
                 isError
-                  ? "border-red-200 bg-red-50 text-red-700 hover:bg-red-100"
-                  : "border-amber-300 bg-amber-50 text-amber-700 hover:bg-amber-100"
+                  ? "border-destructive-line bg-destructive-soft text-destructive-text hover:bg-destructive-soft"
+                  : "border-warning-line bg-warning-surface text-warning-foreground hover:bg-warning-surface"
               }`}
             >
               {submitting || isReindexingHere ? (
@@ -258,7 +258,7 @@ export default function KbIndexVersionsSection({
       {kb.metadata?.embedding_status === "missing" && (
         <p
           role="alert"
-          className="rounded-lg border border-amber-300 p-3 text-xs text-amber-700"
+          className="rounded-sm border border-warning-line p-3 text-xs text-warning-foreground"
         >
           {t(
             "The bound embedding model was deleted. Your documents and indexes are preserved. Select another model to re-index this knowledge base.",
@@ -268,7 +268,7 @@ export default function KbIndexVersionsSection({
       {kb.metadata?.embedding_status === "unconfigured" && (
         <p
           role="alert"
-          className="rounded-lg border border-amber-300 p-3 text-xs text-amber-700"
+          className="rounded-sm border border-warning-line p-3 text-xs text-warning-foreground"
         >
           {t(
             "The bound embedding model is not configured. Check its provider settings.",
@@ -279,7 +279,7 @@ export default function KbIndexVersionsSection({
       {isLightRag && kb.metadata?.indexing_model_unavailable && (
         <p
           role="alert"
-          className="rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-[12px] text-amber-700"
+          className="rounded-sm border border-warning-line bg-warning-surface/80 px-3 py-2 text-[12px] text-warning-foreground"
         >
           {t(
             "The pinned EXTRACT or VLM configuration is unavailable. Restore model access in Settings, or update defaults and rebuild to replace the model. Existing text retrieval does not require these indexing models.",
@@ -298,14 +298,14 @@ export default function KbIndexVersionsSection({
         !isLightRag &&
         !isError &&
         (needsReindex || mismatch) && (
-          <div className="rounded-lg border border-amber-200 bg-amber-50/80 px-3 py-2 text-[12px] text-amber-700">
+          <div className="rounded-sm border border-warning-line bg-warning-surface/80 px-3 py-2 text-[12px] text-warning-foreground">
             {t(
               "The active embedding configuration doesn't match any ready index version. Re-index to rebuild against the current embedding model.",
             )}
           </div>
         )}
 
-      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2 text-[11.5px] text-[var(--muted-foreground)]">
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2 text-[12px] text-[var(--muted-foreground)]">
         <Clock className="h-3.5 w-3.5 shrink-0" />
         <span>
           {t("Last indexed")}:{" "}
@@ -329,7 +329,7 @@ export default function KbIndexVersionsSection({
       </div>
 
       {versions.length > 0 ? (
-        <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)] bg-[var(--background)]">
+        <ul className="divide-y divide-[var(--border)] rounded-sm border border-[var(--border)] bg-[var(--background)]">
           {versions.map((version) => (
             <IndexVersionRow
               key={
@@ -352,7 +352,7 @@ export default function KbIndexVersionsSection({
           ))}
         </ul>
       ) : (
-        <div className="rounded-lg border border-dashed border-[var(--border)] px-4 py-6 text-center text-[12px] text-[var(--muted-foreground)]">
+        <div className="rounded-sm border border-dashed border-[var(--border)] px-4 py-6 text-center text-[12px] text-[var(--muted-foreground)]">
           {t("No index versions yet.")}
         </div>
       )}
@@ -368,7 +368,7 @@ export default function KbIndexVersionsSection({
               type="button"
               onClick={() => setModelDialogOpen(false)}
               disabled={submitting}
-              className="rounded-md border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--foreground)] disabled:opacity-50"
+              className="rounded-xs border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--foreground)] disabled:opacity-50"
             >
               {t("Cancel")}
             </button>
@@ -383,7 +383,7 @@ export default function KbIndexVersionsSection({
                     embeddingCatalog.loading ||
                     !!embeddingCatalog.error))
               }
-              className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-3 w-3 animate-spin" />}
               {t(
@@ -423,7 +423,7 @@ export default function KbIndexVersionsSection({
             />
           )}
           {dialogError && (
-            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+            <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
               {t(dialogError)}
             </div>
           )}
@@ -488,11 +488,11 @@ function IndexVersionRow({
           role="img"
           aria-label={statusHint}
           tabIndex={0}
-          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-md ${
+          className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-xs ${
             isActive
-              ? "bg-emerald-100 text-emerald-600"
+              ? "bg-success-surface text-success"
               : isPhantom
-                ? "bg-amber-100 text-amber-600"
+                ? "bg-warning-surface text-warning-foreground"
                 : "bg-[var(--muted)] text-[var(--muted-foreground)]"
           }`}
         >
@@ -515,39 +515,39 @@ function IndexVersionRow({
           <span
             className={`truncate text-[12.5px] font-medium ${
               isPhantom
-                ? "text-amber-700 line-through decoration-amber-400/70"
+                ? "text-warning-foreground line-through decoration-warning/70"
                 : "text-[var(--foreground)]"
             }`}
           >
             {title}
           </span>
           {isActive && (
-            <span className="rounded-full bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700">
+            <span className="rounded-full bg-success-surface px-1.5 py-0.5 text-[12px] font-medium text-success-foreground">
               {t("Active")}
             </span>
           )}
           {isPhantom && (
-            <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700">
+            <span className="rounded-full bg-warning-surface px-1.5 py-0.5 text-[12px] font-medium text-warning-foreground">
               {t("Stale")}
             </span>
           )}
           {isLegacy && !isActive && (
-            <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] text-[var(--muted-foreground)]">
+            <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)]">
               {t("Legacy")}
             </span>
           )}
           {isFailedLightRagCandidate && (
-            <span className="rounded-full bg-red-100 px-1.5 py-0.5 text-[10px] font-medium text-red-700">
+            <span className="rounded-full bg-destructive-soft px-1.5 py-0.5 text-[12px] font-medium text-destructive-text">
               {t("Not published")}
             </span>
           )}
           {isBuildingLightRagCandidate && (
-            <span className="rounded-full bg-blue-100 px-1.5 py-0.5 text-[10px] font-medium text-blue-700">
+            <span className="rounded-full bg-[var(--warning-surface)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--warning-foreground)]">
               {t("Building")}
             </span>
           )}
         </div>
-        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[10.5px] text-[var(--muted-foreground)]">
+        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-[var(--muted-foreground)]">
           {typeof version.dimension === "number" && (
             <span>
               {version.dimension}
@@ -560,7 +560,7 @@ function IndexVersionRow({
             <span className="font-mono">{version.signature.slice(0, 10)}</span>
           )}
           {version.failure_summary && (
-            <span className="text-red-600">
+            <span className="text-destructive">
               {version.failure_summary}
             </span>
           )}
@@ -568,7 +568,7 @@ function IndexVersionRow({
         {isLightRagVersion &&
           !isPublishedLightRag &&
           version.indexing_policy && (
-            <details className="mt-2 text-[11px]">
+            <details className="mt-2 text-[12px]">
               <summary className="cursor-pointer text-[var(--muted-foreground)]">
                 {t("Index configuration")}
               </summary>

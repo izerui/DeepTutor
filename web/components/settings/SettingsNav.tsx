@@ -70,14 +70,14 @@ export default function SettingsNav({ onNavigate }: { onNavigate?: () => void })
           placeholder={t('Search settings')}
           value={query}
           onChange={event => setQuery(event.target.value)}
-          className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] py-2.5 pl-8 pr-7 text-[14px] outline-none placeholder:text-muted-foreground/70 focus:border-[var(--ring)]"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-8 pr-7 text-[14px] outline-none placeholder:text-muted-foreground/70 focus:border-[var(--ring)]"
         />
         {query && (
           <button
             type="button"
             aria-label={t('Clear')}
             onClick={() => setQuery('')}
-            className="absolute right-1.5 top-2.5 rounded p-0.5 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+            className="absolute right-1.5 top-2.5 rounded-xs p-0.5 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
           >
             <X size={14} />
           </button>
@@ -103,7 +103,7 @@ export default function SettingsNav({ onNavigate }: { onNavigate?: () => void })
                         onClick={onNavigate}
                         aria-current={active ? 'page' : undefined}
                         data-tour={`tour-nav-${page.key}`}
-                        className={`flex min-h-9 items-center gap-2.5 rounded-xl border px-2.5 py-2 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? 'border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]' : 'border-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]'}`}
+                        className={`flex min-h-9 items-center gap-2.5 rounded-lg border px-2.5 py-2 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? 'border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]' : 'border-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]'}`}
                       >
                         <Icon size={15} strokeWidth={1.8} className="shrink-0" />
                         <span>

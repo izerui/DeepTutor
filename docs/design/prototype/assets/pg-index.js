@@ -18,7 +18,7 @@ PAGES.index = {
         <div class="avrow">${["tutor", "solve", "guide", "quiz", "research", "viz"].map((k) => av(k, 52)).join("")}</div>
         <h1 class="serif">DeepTutor 前端改造 · 整版原型</h1>
         <p class="muted">沿用 dir-2「对话搭建」的视觉系统。共 ${DIR.reduce((n, g) => n + g.items.length, 0)} 页，点卡片进入；每页左边缘露出的“原型目录”小标签可回到这里。演示学习者：陈一诺（考研 2027）；管理员：周岚。</p>
-        <div class="row" style="gap:8px;justify-content:center"><a class="btn" href="home.html">从主页开始</a><a class="btn ghost" href="../prototype-overview/index.html">看总览版</a></div>
+        <div class="row" style="gap:8px;justify-content:center"><a class="btn" href="home.html">从主页开始</a><a class="btn ghost" href="../prototype-overview/index.html">看总览版</a><a class="btn ghost" href="design-preview.html">设计规范预览</a></div>
       </div>
       ${DIR.map((g) => `<section class="ix-sec"><h2>${g.g}</h2><div class="ix-grid">${g.items.map((it) => `<a class="ix-card" href="${FILES[it[0]]}">
         <div class="ix-thumb"><span>${it[1]}</span></div>

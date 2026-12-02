@@ -115,7 +115,7 @@ export default function PartnerGroupPage() {
             <ArrowLeft size={17} />
           </Link>
           <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-lg"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-lg"
             style={{ backgroundColor: `${group.color}2e`, color: group.color }}
           >
             {group.emoji || "👥"}
@@ -310,23 +310,23 @@ function ManageGroupDialog({
           </button>
         </div>
 
-        <label className="mt-5 block text-[11px] font-medium text-[var(--muted-foreground)]">
+        <label className="mt-5 block text-[12px] font-medium text-[var(--muted-foreground)]">
           {t("Name")}
         </label>
         <input
           value={name}
           onChange={(event) => setName(event.target.value)}
-          className="mt-1.5 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+          className="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
         />
 
-        <label className="mt-4 block text-[11px] font-medium text-[var(--muted-foreground)]">
+        <label className="mt-4 block text-[12px] font-medium text-[var(--muted-foreground)]">
           {t("Description")}
         </label>
         <textarea
           value={description}
           onChange={(event) => setDescription(event.target.value)}
           rows={2}
-          className="mt-1.5 w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+          className="mt-1.5 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
         />
 
         <div className="mt-5">
@@ -338,10 +338,10 @@ function ManageGroupDialog({
         </div>
 
         <div className="mt-5 flex items-baseline justify-between">
-          <span className="text-[11px] font-medium text-[var(--muted-foreground)]">
+          <span className="text-[12px] font-medium text-[var(--muted-foreground)]">
             {t("Members")}
           </span>
-          <span className="text-[10.5px] text-[var(--muted-foreground)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("{{count}} selected · at least 2", { count: members.size })}
           </span>
         </div>
@@ -353,7 +353,7 @@ function ManageGroupDialog({
                 key={partner.partner_id}
                 type="button"
                 onClick={() => toggle(partner.partner_id)}
-                className={`flex items-center gap-2 rounded-xl border p-2.5 text-left transition-colors ${
+                className={`flex items-center gap-2 rounded-lg border p-2.5 text-left transition-colors ${
                   active
                     ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]"
                     : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -366,7 +366,7 @@ function ManageGroupDialog({
                   image={partner.avatar}
                   size={26}
                 />
-                <span className="min-w-0 flex-1 truncate text-[11.5px] text-[var(--foreground)]">
+                <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--foreground)]">
                   {partner.name}
                 </span>
               </button>
@@ -375,7 +375,7 @@ function ManageGroupDialog({
         </div>
 
         {error ? (
-          <p className="mt-3 text-[11px] text-red-500">{error}</p>
+          <p className="mt-3 text-[12px] text-destructive">{error}</p>
         ) : null}
 
         <div className="mt-6 flex items-center justify-between gap-3">
@@ -384,7 +384,7 @@ function ManageGroupDialog({
               <button
                 type="button"
                 onClick={remove}
-                className="inline-flex h-7 items-center gap-1.5 rounded-lg bg-red-500 px-2.5 text-[11px] font-medium text-white"
+                className="inline-flex h-7 items-center gap-1.5 rounded-sm bg-destructive px-2.5 text-[12px] font-medium text-white"
               >
                 <Trash2 size={12} />
                 {t("Delete permanently")}
@@ -392,7 +392,7 @@ function ManageGroupDialog({
               <button
                 type="button"
                 onClick={() => setConfirmingDelete(false)}
-                className="text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                className="text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               >
                 {t("Cancel")}
               </button>
@@ -401,7 +401,7 @@ function ManageGroupDialog({
             <button
               type="button"
               onClick={() => setConfirmingDelete(true)}
-              className="inline-flex items-center gap-1.5 text-[11px] text-[var(--muted-foreground)] transition-colors hover:text-red-500"
+              className="inline-flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-destructive"
             >
               <Trash2 size={12} />
               {t("Delete group")}
@@ -411,7 +411,7 @@ function ManageGroupDialog({
             type="button"
             onClick={save}
             disabled={saving || !name.trim() || members.size < 2}
-            className="rounded-lg bg-[var(--primary)] px-4 py-2 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+            className="rounded-sm bg-[var(--primary)] px-4 py-2 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {saving ? t("Saving…") : t("Save")}
           </button>

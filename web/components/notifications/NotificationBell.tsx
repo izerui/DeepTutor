@@ -171,11 +171,11 @@ export function NotificationBell({
         aria-label={unread ? t("Notifications ({{count}} unread)", { count: unread }) : t("Notifications")}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="relative flex h-8 w-8 items-center justify-center rounded-md text-foreground/85 hover:bg-background/60 hover:text-[var(--foreground)]"
+        className="relative flex h-8 w-8 items-center justify-center rounded-xs text-foreground/85 hover:bg-background/60 hover:text-[var(--foreground)]"
       >
         <Bell size={collapsed ? 18 : 15} strokeWidth={1.6} />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-red-500 px-1 text-center text-[10px] font-semibold leading-4 text-white">
+          <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-destructive px-1 text-center text-[12px] font-semibold leading-4 text-white">
             {unread > 99 ? "99+" : unread}
           </span>
         )}
@@ -184,7 +184,7 @@ export function NotificationBell({
         <div
           role="dialog"
           aria-label={t("Notifications")}
-          className={`absolute z-50 w-80 max-w-[85vw] rounded-xl border border-[var(--border)] bg-[var(--popover)] p-2 shadow-xl ${
+          className={`absolute z-50 w-80 max-w-[85vw] rounded-lg border border-[var(--border)] bg-[var(--popover)] p-2 shadow-xl ${
             placement === "below"
               ? "right-0 top-full mt-2"
               : collapsed
@@ -222,12 +222,12 @@ export function NotificationBell({
                   <button
                     type="button"
                     onClick={() => openItem(item)}
-                    className={`w-full rounded-lg px-2 py-1.5 text-left text-[12.5px] hover:bg-[var(--muted)] ${
+                    className={`w-full rounded-sm px-2 py-1.5 text-left text-[12.5px] hover:bg-[var(--muted)] ${
                       item.read ? "text-[var(--muted-foreground)]" : "font-medium text-[var(--foreground)]"
                     }`}
                   >
                     {notificationText(item, t)}
-                    <span className="block text-[11px] font-normal text-[var(--muted-foreground)]">
+                    <span className="block text-[12px] font-normal text-[var(--muted-foreground)]">
                       {new Date(item.created_at * 1000).toLocaleString()}
                     </span>
                   </button>

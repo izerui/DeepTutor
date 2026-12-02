@@ -48,7 +48,7 @@ export default function BlockBodyEditor({
   };
 
   return (
-    <div className="space-y-2 rounded-xl border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[var(--card)] p-2">
+    <div className="space-y-2 rounded-lg border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[var(--card)] p-2">
       <textarea
         ref={textareaRef}
         value={draft}
@@ -65,10 +65,10 @@ export default function BlockBodyEditor({
             void commit();
           }
         }}
-        className="w-full resize-y rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] leading-relaxed text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+        className="w-full resize-y rounded-xs border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] leading-relaxed text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
       />
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] text-[var(--muted-foreground)]">
+        <span className="text-[12px] text-[var(--muted-foreground)]">
           {t("Markdown supported. ⌘/Ctrl + Enter to save, Esc to cancel.")}
         </span>
         <div className="flex items-center gap-1.5">
@@ -76,7 +76,7 @@ export default function BlockBodyEditor({
             type="button"
             onClick={onCancel}
             disabled={saving}
-            className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-xs border border-[var(--border)] bg-[var(--card)] px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
           >
             <X className="h-3 w-3" />
             {t("Cancel")}
@@ -85,7 +85,7 @@ export default function BlockBodyEditor({
             type="button"
             onClick={() => void commit()}
             disabled={saving}
-            className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] px-2.5 py-1 text-[11px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-3 w-3 animate-spin" />

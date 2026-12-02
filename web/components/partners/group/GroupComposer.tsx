@@ -121,7 +121,7 @@ export default function GroupComposer({
     <div className="border-t border-[var(--border)] bg-[var(--background)] px-4 py-3 sm:px-8">
       <div className="relative mx-auto max-w-3xl">
         {suggestions.length > 0 ? (
-          <div className="absolute bottom-full left-0 z-20 mb-2 w-72 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1 shadow-xl">
+          <div className="absolute bottom-full left-0 z-20 mb-2 w-72 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1 shadow-xl">
             {suggestions.map((member, index) => (
               <button
                 key={member.partner_id}
@@ -129,7 +129,7 @@ export default function GroupComposer({
                 onMouseDown={(event) => event.preventDefault()}
                 onMouseEnter={() => setHighlight(index)}
                 onClick={() => pick(member)}
-                className={`flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left ${
+                className={`flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left ${
                   index === highlight ? "bg-[var(--muted)]" : ""
                 }`}
               >
@@ -148,7 +148,7 @@ export default function GroupComposer({
           </div>
         ) : null}
 
-        <div className="mb-2 flex min-h-[16px] items-center justify-between gap-3 text-[10.5px] text-[var(--muted-foreground)]">
+        <div className="mb-2 flex min-h-[16px] items-center justify-between gap-3 text-[12px] text-[var(--muted-foreground)]">
           <span className="inline-flex min-w-0 items-center gap-1">
             <AtSign size={11} className="shrink-0" />
             <span className="truncate">
@@ -160,7 +160,7 @@ export default function GroupComposer({
             </span>
           </span>
           {resolved.unknown.length ? (
-            <span className="shrink-0 text-amber-600">
+            <span className="shrink-0 text-warning-foreground">
               {t("Unrecognized: {{names}}", {
                 names: resolved.unknown.map((item) => `@${item}`).join(" "),
               })}
@@ -169,12 +169,12 @@ export default function GroupComposer({
         </div>
 
         {quote ? (
-          <div className="mb-2 flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2">
+          <div className="mb-2 flex items-start gap-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-3 py-2">
             <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-medium text-[var(--muted-foreground)]">
+              <div className="text-[12px] font-medium text-[var(--muted-foreground)]">
                 {t("Following up on {{name}}", { name: quote.name })}
               </div>
-              <p className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[var(--foreground)]">
+              <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--foreground)]">
                 {quote.content}
               </p>
             </div>

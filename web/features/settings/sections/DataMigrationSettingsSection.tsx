@@ -221,7 +221,7 @@ export default function DataMigrationSettingsSection() {
             <select
               value={source}
               onChange={event => setSource(event.target.value)}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2"
+              className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2"
             >
               {options}
             </select>
@@ -231,7 +231,7 @@ export default function DataMigrationSettingsSection() {
             <select
               value={target}
               onChange={event => setTarget(event.target.value)}
-              className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2"
+              className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2"
             >
               {options}
             </select>
@@ -240,10 +240,10 @@ export default function DataMigrationSettingsSection() {
         {selected.includes('chat') && <label className="block space-y-2 text-sm">
           <span>{text('Conversation IDs (optional)', '指定对话 ID（可选）')}</span>
           <input value={conversationIds} onChange={event => setConversationIds(event.target.value)}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2" />
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2" />
           <p className="text-[var(--muted-foreground)]">{text('Leave empty to select all conversations. Separate IDs with commas; preview includes their dependencies. Export still includes the complete feature bundle.', '留空选择全部对话；多个 ID 用逗号分隔。预览包含关联依赖。导出仍包含完整功能数据。')}</p>
         </label>}
-        <div className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+        <div className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
           {!discovery ? (
             <p className="p-4 text-sm" aria-busy="true">
               {text('Searching stored data…', '正在查找已有数据…')}
@@ -273,7 +273,7 @@ export default function DataMigrationSettingsSection() {
                     {counted(row.files, '{{count}} files', '个文件')} · {(row.bytes / 1024 / 1024).toFixed(1)}{' '}
                     MB
                   </span>
-                  <span className="mt-1 block break-all text-[11px] text-[var(--muted-foreground)]">
+                  <span className="mt-1 block break-all text-[12px] text-[var(--muted-foreground)]">
                     {row.error || row.path}
                   </span>
                 </span>
@@ -282,7 +282,7 @@ export default function DataMigrationSettingsSection() {
           )}
         </div>
         {discovery?.historical.length ? (
-          <details className="rounded-lg border border-[var(--border)] p-3 text-sm">
+          <details className="rounded-sm border border-[var(--border)] p-3 text-sm">
             <summary>
               {text('Additional historical data', '其他历史数据')} ({discovery.historical.length})
             </summary>
@@ -311,7 +311,7 @@ export default function DataMigrationSettingsSection() {
           <button
             disabled={!selected.length}
             onClick={() => void run('preview')}
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-sm disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] px-3 py-2 text-sm disabled:opacity-40"
           >
             <RefreshCw size={14} />
             {text('Preview migration', '预览迁移')}
@@ -319,14 +319,14 @@ export default function DataMigrationSettingsSection() {
           <button
             disabled={!selected.length}
             onClick={() => void run('export')}
-            className="inline-flex items-center gap-2 rounded-lg border border-[var(--border)] px-3 py-2 text-sm disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] px-3 py-2 text-sm disabled:opacity-40"
           >
             <Download size={14} />
             {text('Export selected data', '导出所选数据')}
           </button>
         </div>
         {preview ? (
-          <div className="space-y-3 rounded-xl border border-[var(--border)] p-4">
+          <div className="space-y-3 rounded-lg border border-[var(--border)] p-4">
             <p className="text-sm">
               {counted(preview.sessions, '{{count}} conversations', '个对话')} ·{' '}
               {counted(preview.files, '{{count}} files', '个文件')} · {(preview.bytes / 1024 / 1024).toFixed(1)} MB
@@ -351,7 +351,7 @@ export default function DataMigrationSettingsSection() {
             <button
               disabled={preview.blockers.length > 0}
               onClick={() => void run('migrate')}
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-3 py-2 text-sm text-[var(--primary-foreground)] disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3 py-2 text-sm text-[var(--primary-foreground)] disabled:opacity-40"
             >
               <FolderInput size={14} />
               {text('Migrate these data', '迁移以上数据')}
@@ -378,7 +378,7 @@ export default function DataMigrationSettingsSection() {
           {operations.slice(0, 10).map(row => (
             <div
               key={row.id}
-              className="space-y-1 rounded-lg border border-[var(--border)] p-3 text-xs"
+              className="space-y-1 rounded-sm border border-[var(--border)] p-3 text-xs"
             >
               <p>
                 {statusLabel(row.status)} · {new Date(row.created_at).toLocaleString()}
@@ -397,7 +397,7 @@ export default function DataMigrationSettingsSection() {
                 <button
                   disabled={busy}
                   onClick={() => void recover(row.id)}
-                  className="rounded border border-[var(--border)] px-2 py-1"
+                  className="rounded-xs border border-[var(--border)] px-2 py-1"
                 >
                   {text('Recover migration', '恢复迁移')}
                 </button>

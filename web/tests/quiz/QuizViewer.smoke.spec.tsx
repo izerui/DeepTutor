@@ -170,10 +170,10 @@ describe("QuizViewer smoke", () => {
     expect(screen.getByText("Incorrect")).toBeInTheDocument();
     // Correct option turns green, the wrong pick turns red.
     expect(screen.getByRole("button", { name: /Paris/ }).className).toContain(
-      "border-green-500",
+      "border-success",
     );
     expect(screen.getByRole("button", { name: /Berlin/ }).className).toContain(
-      "border-red-400",
+      "border-destructive",
     );
   });
 
@@ -190,7 +190,7 @@ describe("QuizViewer smoke", () => {
     // Options are interactive again and no selection is carried over.
     const paris = screen.getByRole("button", { name: /Paris/ });
     expect(paris).toBeEnabled();
-    expect(paris.className).not.toContain("border-green-500");
+    expect(paris.className).not.toContain("border-success");
     expect(screen.getByRole("button", { name: /Check Answer/ })).toBeDisabled();
 
     // Redo with a wrong answer and get regraded accordingly.
@@ -219,7 +219,7 @@ describe("QuizViewer smoke", () => {
     expect(screen.getByText("The Earth is perfectly flat.")).toBeInTheDocument();
     // Chip 1 is no longer current and was graded correct → green tint.
     expect(screen.getByRole("button", { name: "1" }).className).toContain(
-      "bg-green-100",
+      "bg-success-surface",
     );
     expect(screen.getByRole("button", { name: "Previous" })).toBeEnabled();
 

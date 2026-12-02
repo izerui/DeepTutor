@@ -45,11 +45,11 @@ export default function VideoLessonViewer({
         allowFullScreen
         referrerPolicy="no-referrer"
         loading="lazy"
-        className="aspect-video w-full rounded-xl border border-[var(--border)] bg-[#fdfcf9]"
+        className="aspect-video w-full rounded-lg border border-[var(--border)] bg-[var(--inset)]"
       />
 
       {result.durationSeconds || result.attempts > 1 ? (
-        <div className="flex flex-wrap items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+        <div className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
           {result.durationSeconds ? (
             <span className="inline-flex items-center gap-1 rounded-full border border-[var(--border)] px-2 py-0.5">
               <Timer size={12} />
@@ -68,12 +68,12 @@ export default function VideoLessonViewer({
       {url.startsWith("/files/outputs/") ? <AddVideoLessonToBook result={result} /> : null}
 
       {result.code ? (
-        <details className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--background)]">
+        <details className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--background)]">
           <summary className="flex cursor-pointer items-center gap-2 px-3 py-2 text-[12px] font-medium text-[var(--foreground)]">
             <Code2 size={14} />
             {t("View Remotion Code")}
           </summary>
-          <pre className="max-h-[360px] overflow-auto border-t border-[var(--border)] px-3 py-3 font-mono text-[11px] leading-[1.6] text-[var(--foreground)]">
+          <pre className="max-h-[360px] overflow-auto border-t border-[var(--border)] px-3 py-3 font-mono text-[12px] leading-[1.6] text-[var(--foreground)]">
             {result.code}
           </pre>
         </details>

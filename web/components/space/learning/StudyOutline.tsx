@@ -88,7 +88,7 @@ export function StudyOutline({
       >
         <ChevronsRight className="h-4 w-4" />
         <span
-          className="text-[10px] font-medium uppercase tracking-[0.16em]"
+          className="text-[12px] font-medium uppercase tracking-[0.16em]"
           style={{ writingMode: "vertical-rl" }}
         >
           {t("Outline")}
@@ -100,11 +100,11 @@ export function StudyOutline({
   return (
     <nav aria-label={t("Outline")} className="pb-10">
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[10px] font-medium uppercase tracking-[0.16em] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+        <span className="text-[12px] font-medium uppercase tracking-[0.16em] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
           {t("Outline")}
         </span>
         <div className="flex items-center gap-2">
-          <span className="text-[10.5px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]">
+          <span className="text-[12px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]">
             {mastered}/{total}
           </span>
           <Tooltip label={t("Hide outline")}>
@@ -112,7 +112,7 @@ export function StudyOutline({
               type="button"
               onClick={onToggleCollapsed}
               aria-label={t("Hide outline")}
-              className="flex h-5 w-5 items-center justify-center rounded text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
+              className="flex h-5 w-5 items-center justify-center rounded-xs text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
             >
               <ChevronsLeft className="h-3.5 w-3.5" />
             </button>
@@ -124,7 +124,7 @@ export function StudyOutline({
         {topic.map.modules.map((module, index) => (
           <section key={module.id}>
             <div className="flex items-baseline gap-2">
-              <span className="w-[18px] shrink-0 text-[10.5px] font-medium tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
+              <span className="w-[18px] shrink-0 text-[12px] font-medium tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <h2 className="min-w-0 text-[12.5px] font-semibold leading-5 text-[var(--foreground)]">
@@ -141,7 +141,7 @@ export function StudyOutline({
                 return (
                   <li key={point.id} className="relative">
                     <div
-                      className={`flex items-start gap-2 rounded-md py-[5px] pl-[18px] pr-2 ${
+                      className={`flex items-start gap-2 rounded-xs py-[5px] pl-[18px] pr-2 ${
                         justMastered
                           ? "mastery-just-mastered-row"
                           : current

@@ -27,7 +27,7 @@ export function notifyPartnersChanged() {
 }
 
 const ITEM_CLASS =
-  "flex w-full min-w-0 items-center gap-2.5 rounded-[14px] border px-2.5 py-2 text-left transition-colors";
+  "flex w-full min-w-0 items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-colors";
 
 function itemClass(active: boolean) {
   return `${ITEM_CLASS} ${

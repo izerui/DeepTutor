@@ -7,6 +7,7 @@
  */
 
 export const PARTNER_COLORS = [
+  // design:user-palette-start（用户自己挑的颜色，保留原有取值）
   "#b0501e", // ember (primary-adjacent)
   "#8c6a2f", // ochre
   "#4f7a5b", // moss
@@ -15,6 +16,7 @@ export const PARTNER_COLORS = [
   "#8a4f5f", // rose
   "#a8763e", // amber
   "#5b8a8a", // teal
+  // design:user-palette-end
 ] as const;
 
 export default function PartnerAvatar({

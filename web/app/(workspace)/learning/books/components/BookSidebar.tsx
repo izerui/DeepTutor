@@ -346,7 +346,7 @@ export default function BookSidebar({
 
       <section className="flex-1 overflow-y-auto">
         {pages.length === 0 ? (
-          <div className="rounded-xl border border-dashed border-[var(--border)] px-3 py-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+          <div className="rounded-lg border border-dashed border-[var(--border)] px-3 py-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
             {t("Pages will appear here once the spine is confirmed.")}
           </div>
         ) : (
@@ -378,7 +378,7 @@ export default function BookSidebar({
                       <button
                       onClick={() => onSelectPage?.(page.id)}
                       aria-current={active ? "page" : undefined}
-                      className={`flex w-full items-center justify-between gap-2 rounded-xl border py-2 pr-2.5 text-left text-[14px] leading-snug ${
+                      className={`flex w-full items-center justify-between gap-2 rounded-lg border py-2 pr-2.5 text-left text-[14px] leading-snug ${
                         page.parent_page_id ? "pl-6 text-[13px]" : "pl-2.5"
                       } ${
                         active
@@ -424,7 +424,7 @@ export default function BookSidebar({
                                 type="button"
                                 onClick={() => jumpToSection(section.id)}
                                 aria-current={current ? "location" : undefined}
-                                className={`flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] leading-snug transition ${
+                                className={`flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[13px] leading-snug transition ${
                                   current
                                     ? "bg-[var(--muted)] font-medium text-[var(--foreground)]"
                                     : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"

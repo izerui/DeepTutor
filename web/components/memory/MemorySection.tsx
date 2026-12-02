@@ -456,7 +456,7 @@ export default function MemorySection({
           )}
           meta={
             toast ? (
-              <span className="rounded-full border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--primary)]">
+              <span className="rounded-full border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[12px] font-medium text-[var(--primary)]">
                 {toast}
               </span>
             ) : null
@@ -465,7 +465,7 @@ export default function MemorySection({
       )}
 
       {!forcedTab && showArchivedBanner && latestBackup && (
-        <div className="relative flex items-start gap-2 rounded-xl border border-[var(--border)] bg-[var(--muted)] px-4 py-3 pr-10 text-[13px]">
+        <div className="relative flex items-start gap-2 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-4 py-3 pr-10 text-[13px]">
           <Archive className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
           <div>
             <p className="font-medium text-[var(--foreground)]">
@@ -482,7 +482,7 @@ export default function MemorySection({
             type="button"
             onClick={dismissArchivedBanner}
             aria-label={t("Dismiss")}
-            className="absolute right-2 top-2 rounded-md p-1.5 text-[var(--muted-foreground)] transition hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+            className="absolute right-2 top-2 rounded-xs p-1.5 text-[var(--muted-foreground)] transition hover:bg-[var(--background)] hover:text-[var(--foreground)]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -532,7 +532,7 @@ export default function MemorySection({
                 <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
               </div>
             ) : !selected || selected.layer !== tab ? (
-              <div className="flex min-h-[300px] flex-col items-center justify-center rounded-xl border border-dashed border-[var(--border)] text-center">
+              <div className="flex min-h-[300px] flex-col items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-center">
                 <Brain className="mb-3 h-5 w-5 text-[var(--muted-foreground)]" />
                 <p className="text-[14px] text-[var(--foreground)]">
                   {t("Pick a document to view or update")}
@@ -622,7 +622,7 @@ function TabStrip({ tab, onChange, l2Count, l3Count, t }: TabStripProps) {
               >
                 {label}
                 {typeof count === "number" && (
-                  <span className="ml-2 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-normal text-[var(--muted-foreground)]">
+                  <span className="ml-2 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-normal text-[var(--muted-foreground)]">
                     {count}
                   </span>
                 )}
@@ -823,7 +823,7 @@ export function L1View({
                 <span
                   role="note"
                   tabIndex={0}
-                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700"
+                  className="inline-flex items-center gap-1 rounded-full border border-warning-line bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground"
                 >
                   {t("{{n}} pending", { n: pendingCount })}
                 </span>
@@ -833,7 +833,7 @@ export function L1View({
               <button
                 onClick={() => void onRefresh()}
                 disabled={refreshing}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
               >
                 {refreshing ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
@@ -861,7 +861,7 @@ export function L1View({
                 <span
                   role="note"
                   tabIndex={0}
-                  className="inline-flex items-center gap-1 rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-[11px] font-medium text-amber-700"
+                  className="inline-flex items-center gap-1 rounded-full border border-warning-line bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground"
                 >
                   {t("{{n}} pending", { n: pendingCount })}
                 </span>
@@ -871,7 +871,7 @@ export function L1View({
               <button
                 onClick={() => void onRefresh()}
                 disabled={refreshing}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
               >
                 {refreshing ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
@@ -954,7 +954,7 @@ function ModeStrip({ mode, setMode, surface, t }: ModeStripProps) {
     { key: "queries", label: t("Queries"), hidden: surface !== "kb" },
   ];
   return (
-    <div className="inline-flex items-center gap-0.5 rounded-md border border-[var(--border)] bg-[var(--card)] p-0.5 text-[12px]">
+    <div className="inline-flex items-center gap-0.5 rounded-xs border border-[var(--border)] bg-[var(--card)] p-0.5 text-[12px]">
       {tabs
         .filter((x) => !x.hidden)
         .map(({ key, label }) => {
@@ -963,7 +963,7 @@ function ModeStrip({ mode, setMode, surface, t }: ModeStripProps) {
             <button
               key={key}
               onClick={() => setMode(key)}
-              className={`rounded px-2.5 py-1 transition-colors ${
+              className={`rounded-xs px-2.5 py-1 transition-colors ${
                 active
                   ? "bg-[var(--muted)] text-[var(--foreground)]"
                   : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -1001,7 +1001,7 @@ function SnapshotList({
   const entities = snapshot?.entities ?? [];
   return (
     <>
-      <div className="flex items-baseline justify-between text-[11.5px] text-[var(--muted-foreground)]">
+      <div className="flex items-baseline justify-between text-[12px] text-[var(--muted-foreground)]">
         <span>
           {t("{{n}} entities", { n: entities.length })}
           {snapshot?.last_refresh && (
@@ -1023,15 +1023,15 @@ function SnapshotList({
         )}
       </div>
       {loading && entities.length === 0 ? (
-        <div className="flex items-center justify-center rounded-xl border border-[var(--border)] py-12">
+        <div className="flex items-center justify-center rounded-lg border border-[var(--border)] py-12">
           <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : entities.length === 0 ? (
-        <p className="rounded-xl border border-[var(--border)] px-4 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
+        <p className="rounded-lg border border-[var(--border)] px-4 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
           {t("Nothing in workspace yet.")}
         </p>
       ) : (
-        <ol className="rounded-xl border border-[var(--border)]">
+        <ol className="rounded-lg border border-[var(--border)]">
           {entities.map((ent, idx) => (
             <EntityRow
               key={`${ent.id}#${idx}`}
@@ -1068,7 +1068,7 @@ function EntityRow({ surface, ent, focused, pendingKind, t }: EntityRowProps) {
   const inner = (
     <>
       <span
-        className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded ${
+        className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs ${
           focused
             ? "bg-[color-mix(in_srgb,var(--primary)_25%,transparent)] text-[var(--primary)]"
             : "bg-[var(--muted)] text-[var(--muted-foreground)]"
@@ -1077,7 +1077,7 @@ function EntityRow({ surface, ent, focused, pendingKind, t }: EntityRowProps) {
         <Icon className="h-3 w-3" />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-[var(--muted-foreground)]">
+        <div className="flex flex-wrap items-baseline gap-x-2 text-[12px] text-[var(--muted-foreground)]">
           <span className="truncate text-[13px] font-medium text-[var(--foreground)]">
             {ent.label}
           </span>
@@ -1100,9 +1100,9 @@ function EntityRow({ surface, ent, focused, pendingKind, t }: EntityRowProps) {
   const focusedRing = focused
     ? "border-l-[3px] border-l-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] ring-1 ring-[color-mix(in_srgb,var(--primary)_30%,transparent)]"
     : pendingKind === "added"
-      ? "border-l-[3px] border-l-emerald-500 bg-emerald-500/5 hover:bg-emerald-500/10"
+      ? "border-l-[3px] border-l-emerald-500 bg-success-surface hover:bg-success-surface"
       : pendingKind === "modified"
-        ? "border-l-[3px] border-l-amber-500 bg-amber-500/5 hover:bg-amber-500/10"
+        ? "border-l-[3px] border-l-amber-500 bg-warning-surface hover:bg-warning-surface"
         : "border-l-[3px] border-l-transparent hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]";
   const rowClass = `group flex items-start gap-3 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-4 py-2.5 transition-colors last:border-0 ${focusedRing}`;
 
@@ -1136,15 +1136,15 @@ function PendingBadge({
   const map = {
     added: {
       label: t("new"),
-      cls: "border-emerald-500/40 bg-emerald-500/10 text-emerald-700",
+      cls: "border-success-line bg-success-surface text-success-foreground",
     },
     modified: {
       label: t("modified"),
-      cls: "border-amber-500/40 bg-amber-500/10 text-amber-700",
+      cls: "border-warning-line bg-warning-surface text-warning-foreground",
     },
     removed: {
       label: t("removed"),
-      cls: "border-rose-500/40 bg-rose-500/10 text-rose-700",
+      cls: "border-destructive-line bg-destructive-soft text-destructive-text",
     },
   } as const;
   const cfg = map[kind];
@@ -1153,7 +1153,7 @@ function PendingBadge({
       <span
         role="note"
         tabIndex={0}
-        className={`inline-flex items-center rounded-full border px-1.5 py-0 text-[10px] font-medium ${cfg.cls}`}
+        className={`inline-flex items-center rounded-full border px-1.5 py-0 text-[12px] font-medium ${cfg.cls}`}
       >
         {cfg.label}
       </span>
@@ -1173,7 +1173,7 @@ interface ChangesListProps {
 function ChangesList({ loading, changes, pending, t }: ChangesListProps) {
   if (loading && changes.length === 0 && pending.length === 0) {
     return (
-      <div className="flex items-center justify-center rounded-xl border border-[var(--border)] py-12">
+      <div className="flex items-center justify-center rounded-lg border border-[var(--border)] py-12">
         <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
       </div>
     );
@@ -1181,7 +1181,7 @@ function ChangesList({ loading, changes, pending, t }: ChangesListProps) {
   const hasAny = changes.length > 0 || pending.length > 0;
   if (!hasAny) {
     return (
-      <p className="rounded-xl border border-[var(--border)] px-4 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
+      <p className="rounded-lg border border-[var(--border)] px-4 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
         {t("No changes recorded yet. Run Refresh to capture the baseline.")}
       </p>
     );
@@ -1189,8 +1189,8 @@ function ChangesList({ loading, changes, pending, t }: ChangesListProps) {
   return (
     <div className="space-y-2">
       {pending.length > 0 && (
-        <div className="rounded-xl border border-amber-500/40 bg-amber-500/5">
-          <div className="flex items-center justify-between border-b border-amber-500/30 px-4 py-1.5 text-[11px] font-medium text-amber-700">
+        <div className="rounded-lg border border-warning-line bg-warning-surface">
+          <div className="flex items-center justify-between border-b border-warning-line px-4 py-1.5 text-[12px] font-medium text-warning-foreground">
             <span>
               {t("Pending — {{n}} change(s) since last refresh", {
                 n: pending.length,
@@ -1206,7 +1206,7 @@ function ChangesList({ loading, changes, pending, t }: ChangesListProps) {
         </div>
       )}
       {changes.length > 0 && (
-        <ol className="rounded-xl border border-[var(--border)]">
+        <ol className="rounded-lg border border-[var(--border)]">
           {changes.map((c, i) => (
             <ChangeRow key={`${c.ts}-${c.entity_id}-${i}`} c={c} />
           ))}
@@ -1221,7 +1221,7 @@ function ChangeRow({ c }: { c: ChangeEntryDTO }) {
     <li className="flex items-start gap-3 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-4 py-2 last:border-0">
       <ChangeGlyph kind={c.kind} />
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-[var(--muted-foreground)]">
+        <div className="flex flex-wrap items-baseline gap-x-2 text-[12px] text-[var(--muted-foreground)]">
           <span className="font-medium text-[var(--foreground)]">
             {c.label || c.entity_id}
           </span>
@@ -1235,14 +1235,14 @@ function ChangeRow({ c }: { c: ChangeEntryDTO }) {
 
 function ChangeGlyph({ kind }: { kind: ChangeEntryDTO["kind"] }) {
   const map = {
-    added: { ch: "+", bg: "bg-emerald-500/15", fg: "text-emerald-600" },
-    modified: { ch: "~", bg: "bg-amber-500/15", fg: "text-amber-600" },
-    removed: { ch: "−", bg: "bg-rose-500/15", fg: "text-rose-600" },
+    added: { ch: "+", bg: "bg-success-surface", fg: "text-success" },
+    modified: { ch: "~", bg: "bg-warning-surface", fg: "text-warning-foreground" },
+    removed: { ch: "−", bg: "bg-destructive-soft", fg: "text-destructive" },
   } as const;
   const cfg = map[kind];
   return (
     <span
-      className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded font-mono text-[12px] font-bold ${cfg.bg} ${cfg.fg}`}
+      className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs font-mono text-[12px] font-bold ${cfg.bg} ${cfg.fg}`}
     >
       {cfg.ch}
     </span>
@@ -1260,20 +1260,20 @@ interface KbQueriesListProps {
 function KbQueriesList({ loading, queries, t }: KbQueriesListProps) {
   if (loading && queries.length === 0) {
     return (
-      <div className="flex items-center justify-center rounded-xl border border-[var(--border)] py-12">
+      <div className="flex items-center justify-center rounded-lg border border-[var(--border)] py-12">
         <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
       </div>
     );
   }
   if (queries.length === 0) {
     return (
-      <p className="rounded-xl border border-[var(--border)] px-4 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
+      <p className="rounded-lg border border-[var(--border)] px-4 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
         {t("No RAG queries recorded yet.")}
       </p>
     );
   }
   return (
-    <ol className="rounded-xl border border-[var(--border)]">
+    <ol className="rounded-lg border border-[var(--border)]">
       {queries.map((q) => {
         const kb = asString(q.payload?.kb_name) || "?";
         const query = asString(q.payload?.query);
@@ -1284,7 +1284,7 @@ function KbQueriesList({ loading, queries, t }: KbQueriesListProps) {
           >
             <GitCommit className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-baseline gap-x-2 text-[11px] text-[var(--muted-foreground)]">
+              <div className="flex flex-wrap items-baseline gap-x-2 text-[12px] text-[var(--muted-foreground)]">
                 <span className="font-medium text-[var(--foreground)]">
                   {kb}
                 </span>
@@ -1313,8 +1313,8 @@ interface DocListProps {
 function DocList({ title, rows, selected, onSelect }: DocListProps) {
   const { t } = useTranslation();
   return (
-    <div className="rounded-xl border border-[var(--border)]">
-      <div className="border-b border-[var(--border)] px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+    <div className="rounded-lg border border-[var(--border)]">
+      <div className="border-b border-[var(--border)] px-4 py-2 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
         {title}
       </div>
       <ul>
@@ -1335,7 +1335,7 @@ function DocList({ title, rows, selected, onSelect }: DocListProps) {
                 <span className="font-medium text-[var(--foreground)]">
                   {labelFor(row)}
                 </span>
-                <span className="ml-2 text-[11px] text-[var(--muted-foreground)]">
+                <span className="ml-2 text-[12px] text-[var(--muted-foreground)]">
                   {row.entry_count} ·{" "}
                   {formatTimestamp(row.updated_at, t("not built"))}
                 </span>
@@ -1378,7 +1378,7 @@ function DocPane({
   const isPrefs = selected.layer === "L3" && selected.key === "preferences";
   const renderedContent = useMemo(() => linkifyEntityRefs(content), [content]);
   return (
-    <div className="rounded-xl border border-[var(--border)]">
+    <div className="rounded-lg border border-[var(--border)]">
       <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2">
         <span className="text-[14px] font-medium text-[var(--foreground)]">
           {selected.layer} ·{" "}
@@ -1390,7 +1390,7 @@ function DocPane({
         <div className="flex items-center gap-2">
           <button
             onClick={onEditToggle}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           >
             <Pencil className="h-3 w-3" />
             {editing ? t("Cancel") : t("Edit")}
@@ -1399,7 +1399,7 @@ function DocPane({
             <button
               onClick={onSave}
               disabled={busy}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary)] disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -1413,7 +1413,7 @@ function DocPane({
             <button
               onClick={onUpdate}
               disabled={busy || editing}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-sm border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary)] disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -1431,7 +1431,7 @@ function DocPane({
             value={editorValue}
             onChange={(e) => onEditValue(e.target.value)}
             spellCheck={false}
-            className="min-h-[420px] w-full resize-none rounded-lg border border-[var(--border)] bg-transparent p-3 font-mono text-[13px] leading-6 outline-none focus:border-[var(--ring)]"
+            className="min-h-[420px] w-full resize-none rounded-sm border border-[var(--border)] bg-transparent p-3 font-mono text-[13px] leading-6 outline-none focus:border-[var(--ring)]"
           />
         ) : content.trim() ? (
           <div onClick={onEntityLinkClick}>
@@ -1465,14 +1465,14 @@ interface StreamPanelProps {
 
 function StreamPanel({ stages, onDismiss, t }: StreamPanelProps) {
   return (
-    <div className="rounded-xl border border-[var(--border)]">
+    <div className="rounded-lg border border-[var(--border)]">
       <div className="flex items-center justify-between border-b border-[var(--border)] px-4 py-2">
         <span className="text-[12px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("Update progress")}
         </span>
         <button
           onClick={onDismiss}
-          className="rounded p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+          className="rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
         >
           <X className="h-3 w-3" />
         </button>
@@ -1481,7 +1481,7 @@ function StreamPanel({ stages, onDismiss, t }: StreamPanelProps) {
         {stages.map((s, i) => (
           <li
             key={i}
-            className="rounded bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-3 py-2 font-mono"
+            className="rounded-xs bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-3 py-2 font-mono"
           >
             <span className="font-semibold text-[var(--foreground)]">
               {s.stage}

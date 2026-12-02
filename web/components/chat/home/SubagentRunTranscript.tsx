@@ -85,7 +85,7 @@ function BulletLine({
   return (
     <div className="flex gap-2 leading-[1.65] text-[var(--foreground)]">
       <span
-        className={`mt-[3px] shrink-0 text-[10px] leading-[1.5] ${bulletClass}`}
+        className={`mt-[3px] shrink-0 text-[12px] leading-[1.5] ${bulletClass}`}
       >
         ●
       </span>
@@ -105,7 +105,7 @@ function SubagentLine({ channel, text }: { channel: string; text: string }) {
       // put to the agent.
       return (
         <div className="mt-1 border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] pt-2.5 first:mt-0 first:border-t-0 first:pt-0">
-          <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--primary)]">
+          <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.06em] text-[var(--primary)]">
             {channel === "user_question" ? t("You ask") : t("DeepTutor asks")}
           </div>
           <div className="whitespace-pre-wrap break-words leading-[1.6] text-[var(--foreground)]">
@@ -122,7 +122,7 @@ function SubagentLine({ channel, text }: { channel: string; text: string }) {
       );
     case "tool":
       return (
-        <BulletLine bulletClass="text-amber-500">
+        <BulletLine bulletClass="text-warning">
           <span className="break-all">{text}</span>
         </BulletLine>
       );
@@ -136,7 +136,7 @@ function SubagentLine({ channel, text }: { channel: string; text: string }) {
       return <ToolResultBlock text={text} />;
     case "error":
       return (
-        <div className="whitespace-pre-wrap break-words pl-4 leading-[1.55] text-red-600">
+        <div className="whitespace-pre-wrap break-words pl-4 leading-[1.55] text-destructive">
           {text}
         </div>
       );
@@ -159,7 +159,7 @@ function ToolResultBlock({ text }: { text: string }) {
     open || !overflow ? lines : lines.slice(0, RESULT_PREVIEW_LINES);
   const hidden = lines.length - RESULT_PREVIEW_LINES;
   return (
-    <div className="ml-4 rounded-md border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-2.5 py-1.5">
+    <div className="ml-4 rounded-xs border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] px-2.5 py-1.5">
       <pre
         className={`m-0 whitespace-pre-wrap break-all text-[12px] leading-[1.55] text-[var(--muted-foreground)] ${
           open ? "" : "max-h-20 overflow-hidden"
@@ -172,7 +172,7 @@ function ToolResultBlock({ text }: { text: string }) {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="mt-1 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] transition-colors hover:text-[var(--foreground)]"
+          className="mt-1 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] transition-colors hover:text-[var(--foreground)]"
         >
           {open
             ? zh

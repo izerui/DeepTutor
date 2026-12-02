@@ -156,7 +156,7 @@ function CapMenuItem({
           <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--muted-foreground)]">
             {t(cap.label)}
           </div>
-          <div className="text-[11px] leading-snug text-[var(--muted-foreground)]">
+          <div className="text-[12px] leading-snug text-[var(--muted-foreground)]">
             {t(cap.unavailableNote)}
           </div>
         </div>
@@ -180,7 +180,7 @@ function CapMenuItem({
         <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--foreground)]">
           {t(cap.label)}
         </div>
-        <div className="truncate text-[11px] leading-snug text-[var(--muted-foreground)]">
+        <div className="truncate text-[12px] leading-snug text-[var(--muted-foreground)]">
           {t(cap.description)}
         </div>
       </div>
@@ -1415,7 +1415,7 @@ export default memo(function ChatComposer({
 
       <div className="relative">
         <div
-          className={`${styles.surface} relative rounded-[26px] border bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.025),0_10px_28px_-10px_rgba(0,0,0,0.08)] transition-colors ${
+          className={`${styles.surface} relative rounded-4xl border bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.025),0_10px_28px_-10px_rgba(0,0,0,0.08)] transition-colors ${
             dragging
               ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_3%,transparent)]"
               : "border-[color-mix(in_srgb,var(--border)_55%,transparent)]"
@@ -1427,13 +1427,13 @@ export default memo(function ChatComposer({
           data-drag-counter={dragCounter.current}
         >
           {dragging && (
-            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-[26px] border-2 border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]">
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-4xl border-2 border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]">
               <div className="flex flex-col items-center gap-1 text-[var(--primary)]">
                 <Paperclip size={22} strokeWidth={1.6} />
                 <span className="text-[13px] font-medium">
                   {t("Drop files here")}
                 </span>
-                <span className="text-[11px] text-[color-mix(in_srgb,var(--primary)_70%,transparent)]">
+                <span className="text-[12px] text-[color-mix(in_srgb,var(--primary)_70%,transparent)]">
                   {t("Images, Office docs, code & text")}
                 </span>
               </div>
@@ -1502,13 +1502,13 @@ export default memo(function ChatComposer({
           />
 
           {attachmentError && (
-            <div className="px-4 pb-2 text-[11px] text-red-600">
+            <div className="px-4 pb-2 text-[12px] text-destructive">
               {attachmentError}
             </div>
           )}
 
           {recorder.error && (
-            <div role="alert" className="px-4 pb-2 text-[11px] text-red-600">
+            <div role="alert" className="px-4 pb-2 text-[12px] text-destructive">
               {recorder.error}
             </div>
           )}
@@ -1528,7 +1528,7 @@ export default memo(function ChatComposer({
                         aria-expanded={capMenuOpen}
                         onClick={() => onSetCapMenuOpen((v) => !v)}
                         aria-label={t(activeCap.label)}
-                        className={`inline-flex h-8 max-w-full items-center rounded-lg px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                        className={`inline-flex h-8 max-w-full items-center rounded-sm px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
                           capMenuOpen
                             ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
                             : "text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)]"
@@ -1545,7 +1545,7 @@ export default memo(function ChatComposer({
                     {capMenuOpen && (
                       <div
                         ref={capMenuRef}
-                        className="dt-popup-up absolute bottom-full left-0 z-50 mb-1.5 w-[260px] overflow-visible rounded-xl border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md"
+                        className="dt-popup-up absolute bottom-full left-0 z-50 mb-1.5 w-[260px] overflow-visible rounded-lg border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md"
                       >
                         {capabilities
                           .filter((cap) => !cap.secondary)
@@ -1605,7 +1605,7 @@ export default memo(function ChatComposer({
                                   <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--foreground)]">
                                     {t("More Capabilities")}
                                   </div>
-                                  <div className="truncate text-[11px] leading-snug text-[var(--muted-foreground)]">
+                                  <div className="truncate text-[12px] leading-snug text-[var(--muted-foreground)]">
                                     {t("Agent-loop driven modes")}
                                   </div>
                                 </div>
@@ -1625,7 +1625,7 @@ export default memo(function ChatComposer({
                                     : "invisible opacity-0"
                                 }`}
                               >
-                                <div className="w-[240px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md">
+                                <div className="w-[240px] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md">
                                   {loopCaps.map((cap) => (
                                     <CapMenuItem
                                       key={cap.value}
@@ -1663,7 +1663,7 @@ export default memo(function ChatComposer({
                   >
                     <span
                       data-testid="composer-create-chip"
-                      className="inline-flex h-8 min-w-0 items-center gap-1.5 rounded-lg px-2 text-[14px] font-medium text-[var(--primary)]"
+                      className="inline-flex h-8 min-w-0 items-center gap-1.5 rounded-sm px-2 text-[14px] font-medium text-[var(--primary)]"
                     >
                       <PencilRuler size={16} strokeWidth={1.7} className="shrink-0" />
                       <span className="font-normal text-[var(--foreground)]">{t("Create")}</span>
@@ -1768,15 +1768,15 @@ export default memo(function ChatComposer({
                     type="button"
                     onClick={recorder.toggle}
                     disabled={recorder.state === "transcribing" || isStreaming}
-                    className={`group relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[10px] transition-[background-color,color,transform] duration-150 active:scale-90 disabled:opacity-40 ${
+                    className={`group relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-[background-color,color,transform] duration-150 active:scale-90 disabled:opacity-40 ${
                       recorder.state === "recording"
-                        ? "bg-red-500/15 text-red-500"
+                        ? "bg-destructive-soft text-destructive"
                         : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
                     }`}
                     aria-label={recorder.state === "recording" ? t("Stop recording") : t("Record voice")}
                   >
                     {recorder.state === "recording" && (
-                      <span className="pointer-events-none absolute inset-0 rounded-[10px] border border-red-500/40 animate-pulse" />
+                      <span className="pointer-events-none absolute inset-0 rounded-md border border-destructive-line animate-pulse" />
                     )}
                     {recorder.state === "transcribing" ? (
                       <Loader2

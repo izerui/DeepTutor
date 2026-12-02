@@ -16,9 +16,9 @@ const RESULT_LABEL: Record<ResultValue, string> = {
   pending: "Submitted",
 };
 const RESULT_TONE: Record<ResultValue, string> = {
-  correct: "text-emerald-600",
-  partial: "text-amber-600",
-  incorrect: "text-red-600",
+  correct: "text-success",
+  partial: "text-warning-foreground",
+  incorrect: "text-destructive",
   ungraded: "text-[var(--muted-foreground)]",
   pending: "text-[var(--muted-foreground)]",
 };
@@ -95,7 +95,7 @@ export function TakeSet({ setId }: { setId: string }) {
   };
 
   if (error && !view) return <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>;
-  if (!view) return <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (!view) return <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   const byQuestion = new Map((result?.results ?? []).map((row) => [row.question_id, row]));
   const unanswered = view.questions.filter((q) => !(answers[q.question_id] ?? "").trim()).length;
 
@@ -111,14 +111,14 @@ export function TakeSet({ setId }: { setId: string }) {
         {view.description && <p className="whitespace-pre-line text-[13px]">{view.description}</p>}
         {view.unavailable && (
           // Polish batch §1: one's own last attempt, read-only; nothing more to answer.
-          <p role="status" className="rounded-lg bg-[var(--muted)] px-3 py-2 text-[12.5px] text-[var(--muted-foreground)]" data-testid="take-unavailable">
+          <p role="status" className="rounded-sm bg-[var(--muted)] px-3 py-2 text-[12.5px] text-[var(--muted-foreground)]" data-testid="take-unavailable">
             {withdrawnText(view.unavailable, t)}
           </p>
         )}
       </header>
 
       {result && (
-        <div role="status" className="rounded-xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-4 text-[13px]">
+        <div role="status" className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-4 text-[13px]">
           <p className="text-[15px] font-semibold">
             {result.score === null
               ? t("Submitted")
@@ -139,11 +139,11 @@ export function TakeSet({ setId }: { setId: string }) {
         {view.questions.map((question, index) => {
           const graded = byQuestion.get(question.question_id);
           return (
-            <li key={question.question_id} className="space-y-2 rounded-xl border border-[var(--border)] p-4">
+            <li key={question.question_id} className="space-y-2 rounded-lg border border-[var(--border)] p-4">
               <p className="whitespace-pre-line text-[13.5px] text-[var(--foreground)]">
                 <span className="mr-1 font-semibold">{index + 1}.</span>
                 {question.question}
-                <span className="ml-2 text-[11.5px] text-[var(--muted-foreground)]">
+                <span className="ml-2 text-[12px] text-[var(--muted-foreground)]">
                   {t("{{count}} points", { count: question.points })}
                 </span>
               </p>

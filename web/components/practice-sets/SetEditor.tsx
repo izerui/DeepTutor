@@ -25,7 +25,7 @@ import { addCoursePracticeSet, getCourse } from "@/lib/tasks-api";
 import { BookSource } from "./SetReview";
 import { SetResults } from "./SetResults";
 
-const sectionClass = "space-y-3 rounded-xl border border-[var(--border)] p-4";
+const sectionClass = "space-y-3 rounded-lg border border-[var(--border)] p-4";
 const titleClass = "text-[13.5px] font-medium text-[var(--foreground)]";
 const hintClass = "text-[12px] leading-relaxed text-[var(--muted-foreground)]";
 
@@ -88,7 +88,7 @@ export function SetEditor({
     return error ? (
       <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>
     ) : (
-      <div aria-busy="true" className="h-60 animate-pulse rounded-xl bg-[var(--muted)]" />
+      <div aria-busy="true" className="h-60 animate-pulse rounded-lg bg-[var(--muted)]" />
     );
   }
 
@@ -176,7 +176,7 @@ export function SetEditor({
 
       <section className={sectionClass}>
         <textarea
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-[13px]"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-3 text-[13px]"
           rows={2}
           maxLength={4000}
           placeholder={t("Instructions for learners (optional)")}
@@ -191,7 +191,7 @@ export function SetEditor({
               min={1}
               max={100}
               placeholder={t("No limit")}
-              className="h-8 w-24 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+              className="h-8 w-24 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
               value={draft.attempts_limit ?? ""}
               onChange={(e) => patch({ attempts_limit: e.target.value ? Math.max(1, Math.min(100, Number(e.target.value))) : null })}
             />
@@ -199,7 +199,7 @@ export function SetEditor({
           <label className="flex items-center gap-2">
             {t("Score counts")}
             <select
-              className="h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+              className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
               value={draft.score_mode ?? "best"}
               onChange={(e) => patch({ score_mode: e.target.value as ScoreMode })}
             >
@@ -307,12 +307,12 @@ function QuestionEditor({
   const set = (update: Partial<PracticeQuestion>) => onChange({ ...question, ...update });
   const hasOptions = question.question_type === "choice" || question.question_type === "multi_choice";
   return (
-    <li className="space-y-2 rounded-lg border border-[var(--border)] p-3 text-[12.5px]">
+    <li className="space-y-2 rounded-sm border border-[var(--border)] p-3 text-[12.5px]">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-semibold">{index + 1}.</span>
         <select
           aria-label={t("Question type")}
-          className="h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+          className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
           value={question.question_type}
           onChange={(e) => {
             const kind = e.target.value as PracticeQuestionType;
@@ -334,18 +334,18 @@ function QuestionEditor({
             min={0}
             max={100}
             step={0.5}
-            className="h-8 w-16 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+            className="h-8 w-16 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
             value={question.points}
             onChange={(e) => set({ points: Number(e.target.value) || 0 })}
           />
         </label>
-        <button type="button" className="ml-auto text-[var(--muted-foreground)] hover:text-red-600" aria-label={t("Remove question {{n}}", { n: index + 1 })} onClick={onRemove}>
+        <button type="button" className="ml-auto text-[var(--muted-foreground)] hover:text-destructive" aria-label={t("Remove question {{n}}", { n: index + 1 })} onClick={onRemove}>
           <X size={14} />
         </button>
       </div>
       <textarea
         aria-label={t("Question")}
-        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2"
+        className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2"
         rows={2}
         value={question.question}
         onChange={(e) => set({ question: e.target.value })}
@@ -356,7 +356,7 @@ function QuestionEditor({
             <label key={key} className="flex items-center gap-1.5">
               <span className="w-4 font-medium">{key}</span>
               <input
-                className="h-8 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+                className="h-8 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
                 value={text}
                 onChange={(e) => set({ options: { ...question.options, [key]: e.target.value } })}
               />
@@ -368,7 +368,7 @@ function QuestionEditor({
         <span className="shrink-0">{t("Answer")}</span>
         {question.question_type === "concept" ? (
           <select
-            className="h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+            className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
             value={question.correct_answer ?? ""}
             onChange={(e) => set({ correct_answer: e.target.value })}
           >
@@ -378,7 +378,7 @@ function QuestionEditor({
           </select>
         ) : (
           <input
-            className="h-8 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+            className="h-8 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
             placeholder={hasOptions ? t("Option keys, e.g. B or A,C") : t("Reference answer for grading")}
             value={question.correct_answer ?? ""}
             onChange={(e) => set({ correct_answer: e.target.value })}
@@ -388,7 +388,7 @@ function QuestionEditor({
       <textarea
         aria-label={t("Explanation")}
         placeholder={t("Explanation (optional)")}
-        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2"
+        className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2"
         rows={1}
         value={question.explanation ?? ""}
         onChange={(e) => set({ explanation: e.target.value })}
@@ -443,9 +443,9 @@ function GeneratePanel({
     );
   }
   return (
-    <div className="space-y-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3 text-[12.5px]">
+    <div className="space-y-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3 text-[12.5px]">
       <textarea
-        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] p-2"
+        className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2"
         rows={2}
         placeholder={source === "book" ? t("What should the questions cover? (optional with a book)") : t("What should the questions cover?")}
         value={topic}
@@ -466,7 +466,7 @@ function GeneratePanel({
         {source === "kb" && <label className="flex items-center gap-1.5">
           {t("Knowledge base")}
           <select
-            className="h-8 max-w-[220px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+            className="h-8 max-w-[220px] rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
             value={kbRef}
             onChange={(e) => setKbRef(e.target.value)}
           >
@@ -482,7 +482,7 @@ function GeneratePanel({
             type="number"
             min={1}
             max={20}
-            className="h-8 w-16 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+            className="h-8 w-16 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
             value={count}
             onChange={(e) => setCount(Math.max(1, Math.min(20, Number(e.target.value) || 1)))}
           />
@@ -514,7 +514,7 @@ function GeneratePanel({
           {t("Close")}
         </button>
       </div>
-      <p className="text-[11.5px] text-[var(--muted-foreground)]">{t("Generated questions are added to the draft; review them before publishing.")}</p>
+      <p className="text-[12px] text-[var(--muted-foreground)]">{t("Generated questions are added to the draft; review them before publishing.")}</p>
     </div>
   );
 }
@@ -544,7 +544,7 @@ function AddToCourse({ courseId, setId }: { courseId: string; setId: string }) {
   // Not one's own course (or gone), or already in it: nothing to offer.
   if (title === null && state !== "added") return null;
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[12.5px]" data-testid="add-to-course">
+    <div className="flex flex-wrap items-center gap-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[12.5px]" data-testid="add-to-course">
       {state === "added" ? (
         <p role="status">{t("Added to the course")}</p>
       ) : (

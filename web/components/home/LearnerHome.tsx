@@ -40,13 +40,13 @@ function TaskCard({ task, onOpen, selected }: { task: AssignedTask; onOpen: () =
   return (
     <button type="button" onClick={onOpen} className={`${card} w-full ${selected ? "border-[var(--ring)]" : ""}`}>
       <span className="flex flex-wrap items-center gap-1.5">
-        <span className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${STATE_TONE[task.state]}`}>
+        <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>
           {t(STATE_LABEL[task.state])}
         </span>
-        <span className="text-[11px] text-[var(--muted-foreground)]">{t(KIND_LABEL[task.kind])}</span>
+        <span className="text-[12px] text-[var(--muted-foreground)]">{t(KIND_LABEL[task.kind])}</span>
       </span>
       <span className="mt-1 block truncate text-[14px] font-medium text-[var(--foreground)]">{task.title}</span>
-      <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[11.5px] text-[var(--muted-foreground)]">
+      <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
         <SourceBadge provenance={task.provenance} />
       </span>
     </button>
@@ -73,9 +73,9 @@ export function HomeAnnouncements({ items }: { items: HomeAnnouncement[] }) {
           const title = item.item_title || item.class_name || "";
           const href = announcementHref(item);
           return (
-            <li key={item.id} className="rounded-xl border border-[var(--border)] p-3 text-[12.5px]">
+            <li key={item.id} className="rounded-lg border border-[var(--border)] p-3 text-[12.5px]">
               <p className="whitespace-pre-line text-[var(--foreground)]">{item.text}</p>
-              <p className="mt-1 text-[11px] text-[var(--muted-foreground)]">
+              <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
                 {href ? (
                   <Link href={href} className="text-[var(--primary)] hover:underline">{title}</Link>
                 ) : (
@@ -105,7 +105,7 @@ export function JoinedSection({ items }: { items: JoinedItem[] }) {
         {items.map((item) => (
           <Link key={`${item.kind}:${item.id}`} href={studyHref(item.study)} className={card}>
             <span className="block truncate text-[14px] font-medium">{item.title}</span>
-            <span className="text-[11.5px] text-[var(--muted-foreground)]">{kindLabel(item.kind, t)}</span>
+            <span className="text-[12px] text-[var(--muted-foreground)]">{kindLabel(item.kind, t)}</span>
           </Link>
         ))}
       </div>
@@ -132,8 +132,8 @@ export function SentOut() {
   useEffect(() => {
     getWorkbench().then(setBoard).catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
   }, [t]);
-  if (error) return <p role="alert" className="text-[12px] text-red-600">{error}</p>;
-  if (!board) return <div aria-busy="true" className="h-24 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
+  if (!board) return <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />;
   const sent = board.sent ?? [];
   return (
     <section aria-labelledby="wb-sent" className="space-y-2" data-testid="home-sent">
@@ -144,15 +144,15 @@ export function SentOut() {
         <ul className="space-y-1.5">
           {sent.map((item) => (
             <li key={`${item.kind}:${item.id}`}>
-              <Link href={sentHref(item.kind, item.id)} className="flex items-center gap-3 rounded-lg px-2 py-1.5 text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
-                <span className="w-24 shrink-0 text-[11px] text-[var(--muted-foreground)]">{t(SENT_KIND[item.kind])}</span>
+              <Link href={sentHref(item.kind, item.id)} className="flex items-center gap-3 rounded-sm px-2 py-1.5 text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
+                <span className="w-24 shrink-0 text-[12px] text-[var(--muted-foreground)]">{t(SENT_KIND[item.kind])}</span>
                 <span className="min-w-0 flex-1 truncate font-medium">{item.title}</span>
                 {item.done === null ? (
-                  <span className="text-[11.5px] text-[var(--muted-foreground)]">
+                  <span className="text-[12px] text-[var(--muted-foreground)]">
                     {item.kind === "course" ? t("{{count}} lessons", { count: item.total }) : t("{{count}} learners", { count: item.total })}
                   </span>
                 ) : (
-                  <span className="flex items-center gap-2 text-[11.5px] text-[var(--muted-foreground)]">
+                  <span className="flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
                     <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted)]">
                       <span className="block h-full bg-[var(--primary)]" style={{ width: `${item.total ? Math.round((100 * item.done) / item.total) : 0}%` }} />
                     </span>
@@ -179,9 +179,9 @@ function MarketCards({ id, title, items }: { id: string; title: string; items: H
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item) => (
           <Link key={`${item.kind}:${item.id}`} href={itemHref(item.kind, item.id)} className={card}>
-            <span className="text-[11px] text-[var(--muted-foreground)]">{kindLabel(item.kind, t)}</span>
+            <span className="text-[12px] text-[var(--muted-foreground)]">{kindLabel(item.kind, t)}</span>
             <span className="mt-1 block truncate text-[14px] font-medium">{item.title}</span>
-            <span className="block truncate text-[11.5px] text-[var(--muted-foreground)]">{authorLabel(item, t)}</span>
+            <span className="block truncate text-[12px] text-[var(--muted-foreground)]">{authorLabel(item, t)}</span>
           </Link>
         ))}
       </div>
@@ -261,7 +261,7 @@ export default function LearnerHome() {
     <div>
       <HomeHero />
       <div className="mx-auto max-w-[var(--page-max)] space-y-10 px-6 pb-16 md:px-9">
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       <AiUsageNote />
       {selected && (
         <LearnerLessonDetail
@@ -274,7 +274,7 @@ export default function LearnerHome() {
         />
       )}
       {!home ? (
-        <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />
+        <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
       ) : (
         <>
           <HomeToday assigned={home.assigned} mine={home.mine} />
@@ -328,13 +328,13 @@ export default function LearnerHome() {
                 {(home.mine_courses ?? []).map((course) => (
                   <Link key={course.id} href={`/courses/${encodeURIComponent(course.id)}`} className={card}>
                     <span className="block truncate text-[14px] font-medium">{course.name}</span>
-                    <span className="text-[11.5px] text-[var(--muted-foreground)]">{t("Personal subject label")}</span>
+                    <span className="text-[12px] text-[var(--muted-foreground)]">{t("Personal subject label")}</span>
                   </Link>
                 ))}
                 {home.mine.map((path) => (
                   <Link key={path.path_id} href={masteryTopicRoute(path.path_id, "")} className={card}>
                     <span className="block truncate text-[14px] font-medium">{path.name}</span>
-                    <span className="text-[11.5px] text-[var(--muted-foreground)]">
+                    <span className="text-[12px] text-[var(--muted-foreground)]">
                       {t("{{mastered}} / {{total}} mastered", { mastered: path.mastered, total: path.total })}
                     </span>
                   </Link>

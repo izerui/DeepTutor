@@ -121,7 +121,7 @@ Object.assign(HANDLERS, {
   },
   "home-res": () => openModal(`<h3>这次带哪些资料</h3><p class="muted">导师回答前会先在选中的资料里检索，回答带页码。</p>
     <div class="lst">${[["知识库", "高等数学 · 同济七版", true], ["知识库", "考研数学真题 2010–2024", false], ["笔记", "第 2 章 导数笔记", false], ["书籍", "线性代数：从几何看矩阵", false], ["题库", "高数错题 3 道", false]].map((r) => `<label class="li"><input type="checkbox" ${r[2] ? "checked" : ""}><span class="tag">${r[0]}</span>${r[1]}</label>`).join("")}</div>
-    <div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="close">确定</button></div>`),
+    <div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="close">用这些资料</button></div>`),
   "home-mcat": (b) => {
     document.querySelectorAll("#home-mseg button").forEach((x) => x.classList.toggle("on", x === b));
     PAGES.home.grid(b.dataset.c);

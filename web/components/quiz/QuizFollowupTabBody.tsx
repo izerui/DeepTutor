@@ -146,7 +146,7 @@ export default function QuizFollowupTabBody({
     <div className="flex h-full flex-col bg-[var(--card)]">
       {/* Header strip — mimics a chat-page title bar but with quiz crumbs. */}
       <div className="flex shrink-0 items-center gap-2 border-b border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[var(--card)] px-4 py-2.5">
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[color-mix(in_srgb,var(--primary)_12%,transparent)]">
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xs bg-[color-mix(in_srgb,var(--primary)_12%,transparent)]">
           {isSelectionTutor ? (
             <GraduationCap
               size={15}
@@ -165,7 +165,7 @@ export default function QuizFollowupTabBody({
           <div className="truncate text-[12.5px] font-semibold text-[var(--foreground)]">
             {isSelectionTutor ? t("Little Tutor") : context.tabLabel}
           </div>
-          <div className="truncate text-[10px] uppercase tracking-wide text-[var(--muted-foreground)]">
+          <div className="truncate text-[12px] uppercase tracking-wide text-[var(--muted-foreground)]">
             {isSelectionTutor
               ? t(isWholeMessage ? "Ask about this reply" : "Ask about selected text")
               : t("Follow-up Chat")}
@@ -176,14 +176,14 @@ export default function QuizFollowupTabBody({
         </div>
         {isSelectionTutor ? (
           sourceDeleted ? (
-            <span className="shrink-0 text-[11px] text-[var(--muted-foreground)]">
+            <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
               {t("Original message deleted")}
             </span>
           ) : !hasSource ? null : (
             <button
               type="button"
               onClick={backToSource}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-xs px-1.5 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]"
             >
               <CornerUpLeft size={12} strokeWidth={1.8} aria-hidden="true" />
               {t("Back to source")}
@@ -194,7 +194,7 @@ export default function QuizFollowupTabBody({
       {sourceMissing && !sourceDeleted ? (
         <div
           role="status"
-          className="shrink-0 border-b border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-4 py-1.5 text-[11.5px] text-[var(--muted-foreground)]"
+          className="shrink-0 border-b border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] px-4 py-1.5 text-[12px] text-[var(--muted-foreground)]"
         >
           {t("The original message is no longer in this conversation")}
         </div>
@@ -213,8 +213,8 @@ export default function QuizFollowupTabBody({
       >
         <div className="mx-auto flex max-w-[640px] flex-col gap-3">
           {isWholeMessage ? (
-            <div className="rounded-md border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
-              <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            <div className="rounded-xs border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
+              <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                 {t("About this reply")}
               </div>
               {wholeMessageExcerpt ? (
@@ -224,8 +224,8 @@ export default function QuizFollowupTabBody({
               ) : null}
             </div>
           ) : (
-            <div className="rounded-md border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
-              <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            <div className="rounded-xs border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
+              <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                 {t(isSelectionTutor ? "Selected text" : "Question")}
               </div>
               <div className="text-[13px] leading-relaxed text-[var(--foreground)]">
@@ -238,8 +238,8 @@ export default function QuizFollowupTabBody({
           )}
 
           {!isSelectionTutor && (
-            <div className="rounded-md border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
-              <div className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
+            <div className="rounded-xs border border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--background)_70%,transparent)] px-3 py-2">
+              <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
                 {t("Your Answer")}
               </div>
               {context.userAnswer ? (
@@ -266,7 +266,7 @@ export default function QuizFollowupTabBody({
                     return (
                       <div
                         key={image.id}
-                        className="overflow-hidden rounded-md border border-[var(--border)] bg-[var(--card)]"
+                        className="overflow-hidden rounded-xs border border-[var(--border)] bg-[var(--card)]"
                       >
                         {src ? (
                           // eslint-disable-next-line @next/next/no-img-element
@@ -276,7 +276,7 @@ export default function QuizFollowupTabBody({
                             className="h-16 w-full object-cover"
                           />
                         ) : (
-                          <div className="flex h-16 w-full items-center justify-center text-[10px] text-[var(--muted-foreground)]">
+                          <div className="flex h-16 w-full items-center justify-center text-[12px] text-[var(--muted-foreground)]">
                             {image.filename}
                           </div>
                         )}
@@ -289,8 +289,8 @@ export default function QuizFollowupTabBody({
           )}
 
           {!isSelectionTutor && context.aiJudgment && (
-            <div className="rounded-md border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] px-3 py-2">
-              <div className="mb-1 flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--primary)]">
+            <div className="rounded-xs border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] px-3 py-2">
+              <div className="mb-1 flex items-center gap-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--primary)]">
                 <Sparkles size={10} />
                 {t("AI Judgment")}
               </div>
@@ -305,7 +305,7 @@ export default function QuizFollowupTabBody({
 
           <div className="flex flex-col gap-3 py-1">
             {visibleMessages.length === 0 ? (
-              <div className="rounded-md border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-3 text-[12px] text-[var(--muted-foreground)]">
+              <div className="rounded-xs border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-3 text-[12px] text-[var(--muted-foreground)]">
                 {t(
                   isWholeMessage
                     ? "Ask anything about this reply."
@@ -319,7 +319,7 @@ export default function QuizFollowupTabBody({
                 if (message.role === "user") {
                   return (
                     <div key={`user-${index}`} className="flex justify-end">
-                      <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-[14px] rounded-br-md bg-[var(--primary)] px-3 py-2 text-[13px] leading-[1.6] text-[var(--primary-foreground)]">
+                      <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-xl rounded-br-xs bg-[var(--primary)] px-3 py-2 text-[13px] leading-[1.6] text-[var(--primary-foreground)]">
                         {message.content}
                       </div>
                     </div>
@@ -347,7 +347,7 @@ export default function QuizFollowupTabBody({
               })
             )}
             {thread.error && (
-              <div className="rounded-md border border-red-200 bg-red-50 px-2 py-1 text-[11px] text-red-700">
+              <div className="rounded-xs border border-destructive-line bg-destructive-soft px-2 py-1 text-[12px] text-destructive-text">
                 {thread.error}
               </div>
             )}

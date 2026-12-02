@@ -135,7 +135,7 @@ export default function SubagentTabBody({
       </div>
       <div className="shrink-0 border-t border-[var(--border)] bg-[var(--background)] px-3 py-2.5">
         {error && (
-          <div className="mb-1.5 text-[11.5px] text-red-600">
+          <div className="mb-1.5 text-[12px] text-destructive">
             {error}
           </div>
         )}
@@ -156,14 +156,14 @@ export default function SubagentTabBody({
                 ? t("Message {{name}} directly…", { name })
                 : t("Message the agent directly…")
             }
-            className="max-h-32 min-h-[36px] flex-1 resize-none rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] focus:border-[var(--ring)] disabled:opacity-60"
+            className="max-h-32 min-h-[36px] flex-1 resize-none rounded-sm border border-[var(--border)] bg-transparent px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] focus:border-[var(--ring)] disabled:opacity-60"
           />
           <button
             type="button"
             onClick={busy ? stop : () => void send()}
             disabled={!busy && (!draft.trim() || !name)}
             aria-label={busy ? t("Stop") : t("Send")}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--foreground)] text-[var(--background)] transition-opacity disabled:opacity-40"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--foreground)] text-[var(--background)] transition-opacity disabled:opacity-40"
           >
             {busy ? (
               <Square size={13} fill="currentColor" />

@@ -49,7 +49,7 @@ const BADGES: Record<string, { labelKey: string; className: string; icon: typeof
   {
     chat: {
       labelKey: 'Chat',
-      className: 'bg-[var(--info-surface)] text-[var(--info-foreground)]',
+      className: 'bg-[var(--inset)] text-[var(--ink-tag)]',
       icon: MessageSquare,
     },
     tutorbot: {
@@ -240,7 +240,7 @@ export default function NotebookRecordRow({
             {badgeLabel}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block truncate text-[14.5px] font-semibold text-[var(--foreground)]">
+            <span className="block truncate text-[15px] font-semibold text-[var(--foreground)]">
               {record.title}
             </span>
             {selected !== undefined && record.summary && (
@@ -270,7 +270,7 @@ export default function NotebookRecordRow({
               if (!expanded) onToggle()
               startEditing()
             }}
-            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[var(--muted-foreground)] opacity-60 transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] hover:bg-[var(--muted)] hover:text-[var(--foreground)] hover:opacity-100 focus-visible:bg-[var(--muted)] focus-visible:text-[var(--foreground)] focus-visible:opacity-100 focus-visible:outline-none disabled:opacity-30"
+            className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] opacity-60 transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] hover:bg-[var(--muted)] hover:text-[var(--foreground)] hover:opacity-100 focus-visible:bg-[var(--muted)] focus-visible:text-[var(--foreground)] focus-visible:opacity-100 focus-visible:outline-none disabled:opacity-30"
           >
             <Pencil size={14} />
           </button>
@@ -297,7 +297,7 @@ export default function NotebookRecordRow({
           {failure && (
             <p
               role="alert"
-              className="mb-2.5 rounded-lg bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] px-3 py-2 text-[12px] text-[var(--destructive)]"
+              className="mb-2.5 rounded-sm bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] px-3 py-2 text-[12px] text-[var(--destructive)]"
             >
               {failure}
             </p>
@@ -339,7 +339,7 @@ export default function NotebookRecordRow({
                   {t('Open chat session')}
                 </button>
               )}
-              <div className="max-h-[420px] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5">
+              <div className="max-h-[420px] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5">
                 <NotebookFavoriteContent
                   type={record.type}
                   markdown={record.output || ''}
@@ -428,7 +428,7 @@ function RecordEditor({
   const { t } = useTranslation()
 
   return (
-    <div className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
+    <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
       <div className="flex flex-col gap-1 border-b border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-3 py-2.5">
         <input
           autoFocus
@@ -449,7 +449,7 @@ function RecordEditor({
       </div>
 
       <div className="flex items-center justify-between border-b border-[color-mix(in_srgb,var(--border)_70%,transparent)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-3 py-1.5">
-        <span className="text-[10.5px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+        <span className="text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t('Body')}
         </span>
         {/* A segmented switch rather than a toggling button: both states stay
@@ -457,7 +457,7 @@ function RecordEditor({
         <div
           role="tablist"
           aria-label={t('Body')}
-          className="flex items-center gap-0.5 rounded-lg bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] p-0.5"
+          className="flex items-center gap-0.5 rounded-sm bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] p-0.5"
         >
           {[
             { key: 'original', label: t('Saved original'), active: !previewing },
@@ -471,7 +471,7 @@ function RecordEditor({
               onClick={() => {
                 if (!tab.active) onTogglePreview()
               }}
-              className={`rounded-md px-2 py-0.5 text-[11px] font-medium transition-[background-color,color] duration-150 ${
+              className={`rounded-xs px-2 py-0.5 text-[12px] font-medium transition-[background-color,color] duration-150 ${
                 tab.active
                   ? 'bg-[var(--background)] text-[var(--foreground)] shadow-sm'
                   : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
@@ -504,7 +504,7 @@ function RecordEditor({
 
       <div className="flex items-center justify-end gap-2 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-3 py-2">
         {dirty && (
-          <span className="mr-auto text-[11px] text-[var(--muted-foreground)]">
+          <span className="mr-auto text-[12px] text-[var(--muted-foreground)]">
             {t('Unsaved changes')}
           </span>
         )}
@@ -512,7 +512,7 @@ function RecordEditor({
           type="button"
           onClick={onCancel}
           disabled={busy}
-          className="rounded-lg px-2.5 py-1.5 text-[12.5px] text-[var(--muted-foreground)] transition-colors duration-150 hover:text-[var(--foreground)] disabled:opacity-40"
+          className="rounded-sm px-2.5 py-1.5 text-[12.5px] text-[var(--muted-foreground)] transition-colors duration-150 hover:text-[var(--foreground)] disabled:opacity-40"
         >
           {t('Cancel')}
         </button>
@@ -520,7 +520,7 @@ function RecordEditor({
           type="button"
           onClick={onSave}
           disabled={busy || !dirty}
-          className="rounded-lg bg-[var(--primary)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-[opacity,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-[opacity,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {t('Save')}
         </button>

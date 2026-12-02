@@ -46,7 +46,7 @@ export function PreferenceButton({
         aria-pressed={active}
         disabled={disabled}
         onClick={onClick}
-        className={`inline-flex h-7 w-7 items-center justify-center rounded-lg text-inherit transition hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)] disabled:opacity-35 disabled:hover:bg-transparent ${
+        className={`inline-flex h-7 w-7 items-center justify-center rounded-sm text-inherit transition hover:bg-[color-mix(in_srgb,currentColor_10%,transparent)] disabled:opacity-35 disabled:hover:bg-transparent ${
           active ? "opacity-100" : "opacity-70 hover:opacity-100"
         }`}
       >

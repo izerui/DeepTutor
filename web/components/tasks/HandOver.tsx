@@ -43,9 +43,9 @@ export function HandOverPanel({
   if (learners === null) return null;
   const chosen = learners.find((learner) => learner.id === pick);
   return (
-    <section className="space-y-2 rounded-lg border border-dashed border-[var(--border)] p-3" data-testid="hand-over">
+    <section className="space-y-2 rounded-sm border border-dashed border-[var(--border)] p-3" data-testid="hand-over">
       <h3 className="text-[12.5px] font-medium">{t("Hand over to a learner")}</h3>
-      <p className="text-[11.5px] text-[var(--muted-foreground)]">
+      <p className="text-[12px] text-[var(--muted-foreground)]">
         {t("The learner you choose takes it over and becomes its author.")}
       </p>
       {learners.length === 0 ? (
@@ -71,7 +71,7 @@ export function HandOverPanel({
           </button>
         </div>
       )}
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </section>
   );
 }

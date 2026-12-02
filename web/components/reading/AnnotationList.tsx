@@ -124,7 +124,7 @@ export function AnnotationList({
                           onSelect(annotation);
                         }
                       }}
-                      className={`group/anno relative flex w-full cursor-pointer gap-2.5 rounded-xl border px-2 py-2.5 text-left transition ${
+                      className={`group/anno relative flex w-full cursor-pointer gap-2.5 rounded-lg border px-2 py-2.5 text-left transition ${
                         annotation.annotation_id === activeId
                           ? "border-[var(--border)] bg-[var(--card)]"
                           : "border-transparent hover:bg-[var(--muted)]"
@@ -132,7 +132,7 @@ export function AnnotationList({
                     >
                       <span
                         aria-hidden
-                        className="mt-[5px] size-2.5 shrink-0 rounded-[3px]"
+                        className="mt-[5px] size-2.5 shrink-0 rounded-xxs"
                         style={{
                           background:
                             ANNOTATION_SWATCH[
@@ -192,7 +192,7 @@ export function AnnotationList({
                               event.stopPropagation();
                               onDelete(annotation);
                             }}
-                            className="inline-flex h-6 w-6 items-center justify-center rounded-md text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)]"
+                            className="inline-flex h-6 w-6 items-center justify-center rounded-xs text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)]"
                           >
                             <Trash2 size={12} />
                           </button>

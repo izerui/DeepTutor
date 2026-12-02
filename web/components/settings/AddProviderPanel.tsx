@@ -143,7 +143,7 @@ export function AddProviderPanel({
         {visible.map(option => (
           <label
             key={option.value}
-            className={`relative flex min-h-24 min-w-0 flex-col rounded-xl border p-4 text-left cursor-pointer outline-none has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--ring)] ${vendor === option.value ? 'border-[var(--primary)] bg-[var(--accent)]' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]'}`}
+            className={`relative flex min-h-24 min-w-0 flex-col rounded-lg border p-4 text-left cursor-pointer outline-none has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--ring)] ${vendor === option.value ? 'border-[var(--primary)] bg-[var(--accent)]' : 'border-[var(--border)] bg-[var(--background)] hover:bg-[var(--accent)]'}`}
           >
             {/* Anchor the hidden radio to its card so focus cannot scroll the settings shell. */}
             <input type="radio" className="sr-only" name={radioName} value={option.value} aria-label={option.value === 'custom' ? t('Custom') : option.label} checked={vendor === option.value} onChange={() => onVendor(option.value)} />
@@ -160,7 +160,7 @@ export function AddProviderPanel({
                 option.services.map(service => (
                   <span
                     key={service}
-                    className="rounded bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]"
+                    className="rounded-xs bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]"
                   >
                     {t(SERVICE_TITLES[service])}
                   </span>
@@ -176,7 +176,7 @@ export function AddProviderPanel({
         </p>
       )}
       {custom && (
-        <div className="space-y-3 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+        <div className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--background)] p-4">
           <label className="block space-y-1.5 text-[13px] font-medium">
             <span>{t('settings.providerServices.name')}</span>
             <input className={inputClass} value={name} onChange={e => setName(e.target.value)} />
@@ -186,7 +186,7 @@ export function AddProviderPanel({
             <input className={inputClass} value={url} onChange={e => setUrl(e.target.value)} />
           </label>
           {url && !validUrl && (
-            <p role="status" className="text-[13px] text-red-600">
+            <p role="status" className="text-[13px] text-destructive">
               {t('Enter a valid HTTP or HTTPS provider address.')}
             </p>
           )}

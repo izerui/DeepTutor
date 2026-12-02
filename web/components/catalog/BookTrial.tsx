@@ -58,7 +58,7 @@ export default function BookTrial() {
     return (
       <div>
         {back}
-        {error ? <p role="alert" className="text-[13px] text-red-600">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />}
+        {error ? <p role="alert" className="text-[13px] text-destructive">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />}
       </div>
     );
   }
@@ -74,7 +74,7 @@ export default function BookTrial() {
         </p>
       </header>
 
-      <nav aria-label={t("Chapters")} className="rounded-xl border border-[var(--border)] p-3 text-[12.5px]">
+      <nav aria-label={t("Chapters")} className="rounded-lg border border-[var(--border)] p-3 text-[12.5px]">
         <ol className="list-decimal space-y-0.5 pl-5">
           {trial.chapters.map((chapter) => (
             <li key={chapter.id}>

@@ -211,7 +211,7 @@ const Geogebra: React.FC<GeogebraProps> = ({
 
   return (
     <div
-      className={`my-4 overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)] ${className}`}
+      className={`my-4 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] ${className}`}
     >
       {title ? (
         <div className="border-b border-[var(--border)] px-3 py-2 text-sm font-medium text-[var(--foreground)]">
@@ -219,7 +219,7 @@ const Geogebra: React.FC<GeogebraProps> = ({
         </div>
       ) : null}
       {error ? (
-        <div className="p-4 text-sm text-[var(--destructive,#dc2626)]">
+        <div className="p-4 text-sm text-[var(--destructive)]">
           {t('Failed to load GeoGebra')}: {error}
         </div>
       ) : (
@@ -227,7 +227,7 @@ const Geogebra: React.FC<GeogebraProps> = ({
           {commandErrors.length > 0 ? (
             <div
               role="alert"
-              className="border-b border-[var(--border)] bg-[var(--destructive,#dc2626)]/5 px-3 py-2 text-[12px] leading-relaxed text-[var(--destructive,#dc2626)]"
+              className="border-b border-[var(--border)] bg-[var(--destructive)]/5 px-3 py-2 text-[12px] leading-relaxed text-[var(--destructive)]"
             >
               <span className="font-medium">
                 {t('GeoGebra rejected {{count}} command(s)', {
@@ -237,7 +237,7 @@ const Geogebra: React.FC<GeogebraProps> = ({
               </span>
               <ul className="mt-1 list-inside list-disc">
                 {commandErrors.map(cmd => (
-                  <li key={cmd} className="truncate font-mono text-[11px]">
+                  <li key={cmd} className="truncate font-mono text-[12px]">
                     {cmd}
                   </li>
                 ))}

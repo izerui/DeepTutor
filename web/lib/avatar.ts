@@ -36,6 +36,7 @@ export const AVATAR_ICON_NAMES: readonly string[] = [
 // Fixed hexes (not theme variables) so a user's chosen color reads the same
 // across Light/Dark/Snow/Glass themes; all carry white icons at 4.5:1+.
 export const AVATAR_COLORS: Record<string, string> = {
+  // design:user-palette-start（用户自己挑的颜色，保留原有取值）
   violet: "#7c5fd3",
   blue: "#3f7cc8",
   teal: "#2a9d8f",
@@ -44,6 +45,7 @@ export const AVATAR_COLORS: Record<string, string> = {
   rose: "#d05c7c",
   slate: "#6b7a8c",
   pink: "#bb5fb2",
+  // design:user-palette-end
 };
 
 export const AVATAR_COLOR_NAMES = Object.keys(AVATAR_COLORS);

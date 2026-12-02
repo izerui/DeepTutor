@@ -34,10 +34,10 @@ export default function KbUpdateHistory({
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+        <div className="flex items-center gap-1.5 text-[12px] font-medium uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
           <History className="h-3 w-3" />
           {t("Update history")}
-          <span className="rounded-full bg-[var(--muted)] px-1.5 py-0 text-[10px] tracking-normal">
+          <span className="rounded-full bg-[var(--muted)] px-1.5 py-0 text-[12px] tracking-normal">
             {entries.length}
           </span>
         </div>
@@ -45,7 +45,7 @@ export default function KbUpdateHistory({
           <button
             type="button"
             onClick={onClear}
-            className="flex h-6 w-6 items-center justify-center rounded text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+            className="flex h-6 w-6 items-center justify-center rounded-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             aria-label={t("Clear history")}
           >
             <Trash2 className="h-3 w-3" />
@@ -53,7 +53,7 @@ export default function KbUpdateHistory({
         </Tooltip>
       </div>
 
-      <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
+      <ul className="divide-y divide-[var(--border)] rounded-sm border border-[var(--border)]">
         {entries.map((entry) => {
           const expanded = expandedId === entry.id;
           const isError = entry.status === "error";
@@ -76,10 +76,10 @@ export default function KbUpdateHistory({
                 </span>
 
                 <span
-                  className={`mt-0.5 shrink-0 rounded-md p-1 ${
+                  className={`mt-0.5 shrink-0 rounded-xs p-1 ${
                     isError
-                      ? "bg-red-100 text-red-700"
-                      : "bg-emerald-100 text-emerald-700"
+                      ? "bg-destructive-soft text-destructive-text"
+                      : "bg-success-surface text-success-foreground"
                   }`}
                 >
                   {isError ? (
@@ -94,7 +94,7 @@ export default function KbUpdateHistory({
                     <Icon className="h-3 w-3 text-[var(--muted-foreground)]" />
                     {entry.label}
                   </span>
-                  <span className="mt-0.5 block text-[11px] text-[var(--muted-foreground)]">
+                  <span className="mt-0.5 block text-[12px] text-[var(--muted-foreground)]">
                     {new Date(entry.completedAt).toLocaleString()}
                     {durationMs > 0 && ` · ${formatDuration(durationMs)}`}
                   </span>
@@ -104,17 +104,17 @@ export default function KbUpdateHistory({
               {expanded && (
                 <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)] px-3 py-2">
                   {entry.error && (
-                    <pre className="mb-2 whitespace-pre-wrap break-words rounded-md border border-red-200 bg-red-50 px-2 py-1.5 font-mono text-[11px] leading-relaxed text-red-700">
+                    <pre className="mb-2 whitespace-pre-wrap break-words rounded-xs border border-destructive-line bg-destructive-soft px-2 py-1.5 font-mono text-[12px] leading-relaxed text-destructive-text">
                       {entry.error}
                     </pre>
                   )}
                   {entry.logTail.length > 0 ? (
-                    <pre className="max-h-[240px] overflow-auto whitespace-pre-wrap break-words rounded-md border border-[var(--border)] bg-[var(--card)] px-2 py-1.5 font-mono text-[10.5px] leading-relaxed text-[var(--muted-foreground)]">
+                    <pre className="max-h-[240px] overflow-auto whitespace-pre-wrap break-words rounded-xs border border-[var(--border)] bg-[var(--card)] px-2 py-1.5 font-mono text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                       {entry.logTail.join("\n")}
                     </pre>
                   ) : (
                     !entry.error && (
-                      <p className="text-[11px] text-[var(--muted-foreground)]">
+                      <p className="text-[12px] text-[var(--muted-foreground)]">
                         {t("No logs captured.")}
                       </p>
                     )

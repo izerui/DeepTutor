@@ -18,7 +18,7 @@ export function DeleteAccountCard() {
   return (
     <section
       aria-labelledby="delete-account-heading"
-      className="space-y-3 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6"
+      className="space-y-3 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
       data-testid="delete-account"
     >
       <h2 id="delete-account-heading" className="text-[16px] font-semibold text-[var(--foreground)]">
@@ -50,7 +50,7 @@ export function DeleteAccountCard() {
             autoComplete="current-password"
             aria-label={t("Enter your password to confirm")}
             placeholder={t("Enter your password to confirm")}
-            className="h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)]"
+            className="h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)]"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />

@@ -259,7 +259,7 @@ export default function KbDocumentList({
             type="button"
             onClick={onToggleCollapsed}
             aria-label={t("Expand")}
-            className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+            className="flex h-7 w-7 items-center justify-center rounded-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
           >
             <PanelLeftOpen size={13} strokeWidth={1.7} />
           </button>
@@ -277,7 +277,7 @@ export default function KbDocumentList({
                 onClick={() => onSelect(file)}
 
                 aria-label={file.name}
-                className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-md transition-colors ${
+                className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xs transition-colors ${
                   active
                     ? "bg-[color-mix(in_srgb,var(--primary)_12%,transparent)] ring-1 ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
                     : "hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
@@ -319,7 +319,7 @@ export default function KbDocumentList({
               if (src && canWrite) void handleMove(src, node.path);
             }}
             style={indent}
-            className={`flex cursor-pointer items-center gap-1 rounded-md py-1.5 pr-2 text-left transition-colors ${
+            className={`flex cursor-pointer items-center gap-1 rounded-xs py-1.5 pr-2 text-left transition-colors ${
               isDrop
                 ? "bg-[color-mix(in_srgb,var(--primary)_15%,transparent)] ring-1 ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
                 : "hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
@@ -359,7 +359,7 @@ export default function KbDocumentList({
           }}
           onDragEnd={() => setDragPath(null)}
           style={indent}
-          className={`flex items-center gap-2 rounded-md py-1.5 pr-1 text-left transition-colors ${
+          className={`flex items-center gap-2 rounded-xs py-1.5 pr-1 text-left transition-colors ${
             active
               ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--foreground)]"
               : "hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
@@ -380,7 +380,7 @@ export default function KbDocumentList({
               <div className="truncate text-[12px] font-medium text-[var(--foreground)]">
                 {node.name}
               </div>
-              <div className="truncate text-[10px] text-[var(--muted-foreground)]">
+              <div className="truncate text-[12px] text-[var(--muted-foreground)]">
                 {file.size ? formatBytes(file.size) : ""}
                 {file.modified ? ` · ${formatRelative(file.modified)}` : ""}
               </div>
@@ -388,7 +388,7 @@ export default function KbDocumentList({
           </button>
           {canWrite && (confirmDeleteFor === node.path ? (
             <div className="flex shrink-0 items-center gap-0.5 pr-0.5">
-              <span className="px-0.5 text-[10px] font-medium text-red-600">
+              <span className="px-0.5 text-[12px] font-medium text-destructive">
                 {t("Delete?")}
               </span>
               <Tooltip label={t("Confirm delete")} side="top">
@@ -397,7 +397,7 @@ export default function KbDocumentList({
                   onClick={() => void handleDelete(node.path)}
                   disabled={busy}
                   aria-label={t("Confirm delete")}
-                  className="rounded p-1 text-red-600 transition-colors hover:bg-red-50 disabled:opacity-40"
+                  className="rounded-xs p-1 text-destructive transition-colors hover:bg-destructive-soft disabled:opacity-40"
                 >
                   <Check className="h-3.5 w-3.5" />
                 </button>
@@ -407,7 +407,7 @@ export default function KbDocumentList({
                   type="button"
                   onClick={() => setConfirmDeleteFor(null)}
                   aria-label={t("Cancel")}
-                  className="rounded p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                 >
                   <X className="h-3.5 w-3.5" />
                 </button>
@@ -425,7 +425,7 @@ export default function KbDocumentList({
                     );
                   }}
                   aria-label={t("Move to…")}
-                  className="rounded p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                 >
                   <MoveRight className="h-3.5 w-3.5" />
                 </button>
@@ -438,7 +438,7 @@ export default function KbDocumentList({
                     setConfirmDeleteFor(node.path);
                   }}
                   aria-label={t("Delete file")}
-                  className="rounded p-1 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-600"
+                  className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-destructive-soft hover:text-destructive"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                 </button>
@@ -453,8 +453,8 @@ export default function KbDocumentList({
               className="fixed inset-0 z-10"
               onClick={() => setMoveMenuFor(null)}
             />
-            <div className="absolute right-1 top-8 z-20 max-h-60 w-44 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] py-1 shadow-lg">
-              <div className="px-2.5 py-1 text-[10px] uppercase tracking-wide text-[var(--muted-foreground)]">
+            <div className="absolute right-1 top-8 z-20 max-h-60 w-44 overflow-y-auto rounded-sm border border-[var(--border)] bg-[var(--card)] py-1 shadow-lg">
+              <div className="px-2.5 py-1 text-[12px] uppercase tracking-wide text-[var(--muted-foreground)]">
                 {t("Move to")}
               </div>
               {parentOf(node.path) !== "" && (
@@ -479,7 +479,7 @@ export default function KbDocumentList({
                   </button>
                 ))}
               {folderPaths.length === 0 && parentOf(node.path) === "" && (
-                <div className="px-2.5 py-1.5 text-[11px] text-[var(--muted-foreground)]">
+                <div className="px-2.5 py-1.5 text-[12px] text-[var(--muted-foreground)]">
                   {t("No folders yet")}
                 </div>
               )}
@@ -497,7 +497,7 @@ export default function KbDocumentList({
           <span className="text-[12px] font-medium text-[var(--foreground)]">
             {t("Files")}
           </span>
-          <span className="rounded-full bg-[var(--muted)] px-1.5 py-0 text-[10px] text-[var(--muted-foreground)]">
+          <span className="rounded-full bg-[var(--muted)] px-1.5 py-0 text-[12px] text-[var(--muted-foreground)]">
             {fileEntries.length}
           </span>
         </div>
@@ -510,7 +510,7 @@ export default function KbDocumentList({
                 setNewFolderName("");
               }}
               aria-label={t("New folder")}
-              className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             >
               <FolderPlus size={13} strokeWidth={1.7} />
             </button>
@@ -521,7 +521,7 @@ export default function KbDocumentList({
               onClick={() => void load(true)}
               aria-label={t("Refresh")}
               disabled={loading || busy}
-              className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+              className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
             >
               {loading ? (
                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -535,7 +535,7 @@ export default function KbDocumentList({
               type="button"
               onClick={onToggleCollapsed}
               aria-label={t("Collapse")}
-              className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             >
               <PanelLeftClose size={12} strokeWidth={1.7} />
             </button>
@@ -554,13 +554,13 @@ export default function KbDocumentList({
             }}
             autoFocus
             placeholder={t("Folder name")}
-            className="min-w-0 flex-1 rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+            className="min-w-0 flex-1 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
           />
           <button
             type="button"
             onClick={() => void handleCreateFolder()}
             disabled={busy || !newFolderName.trim()}
-            className="shrink-0 rounded-md bg-[var(--primary)] px-2 py-1 text-[11px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="shrink-0 rounded-xs bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {t("Add")}
           </button>
@@ -580,7 +580,7 @@ export default function KbDocumentList({
         }}
       >
         {error ? (
-          <div className="rounded-md border border-red-200 bg-red-50 px-2.5 py-2 text-[11px] text-red-700">
+          <div className="rounded-xs border border-destructive-line bg-destructive-soft px-2.5 py-2 text-[12px] text-destructive-text">
             {error}
             <button
               type="button"
@@ -595,12 +595,12 @@ export default function KbDocumentList({
             {[0, 1, 2].map((i) => (
               <div
                 key={i}
-                className="h-8 rounded-md bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] animate-pulse"
+                className="h-8 rounded-xs bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] animate-pulse"
               />
             ))}
           </div>
         ) : fileEntries.length === 0 && folderPaths.length === 0 ? (
-          <div className="px-2 py-6 text-center text-[11px] text-[var(--muted-foreground)]">
+          <div className="px-2 py-6 text-center text-[12px] text-[var(--muted-foreground)]">
             <Folder className="mx-auto mb-1.5 h-3.5 w-3.5 opacity-50" />
             {t("No files yet. Add one using the Add Documents tab.")}
           </div>

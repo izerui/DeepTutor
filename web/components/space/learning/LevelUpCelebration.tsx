@@ -32,13 +32,13 @@ import { createPortal } from "react-dom";
 
 /** Saturated but not neon — these read as paper under both themes. */
 const COLORS = [
-  "#FF4D6D",
-  "#FF8A3D",
-  "#FFC53D",
-  "#3DD68C",
-  "#38BDF8",
-  "#7C7CFF",
-  "#F472B6",
+  "#F2B1C4",
+  "#F2B49B",
+  "#F6D77A",
+  "#A9D3B0",
+  "#B8DCD6",
+  "#C9B8EE",
+  "#E3C59D",
 ];
 
 /** Total run, ms. */

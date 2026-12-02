@@ -55,14 +55,14 @@ const BR_CARDS = [
   .br-pg{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;width:100%;text-align:left;font-size:13px;color:#3C3A35}
   .br-pg:hover{background:#EFEDE7}
   .br-pg.on{background:#E9E7E0;font-weight:600;color:var(--ink)}
-  .br-pg .d{width:8px;height:8px;border-radius:50%;border:1.5px solid #B9B4A8;flex:none}
+  .br-pg .d{width:8px;height:8px;border-radius:50%;border:1.5px solid #B5B0A4;flex:none}
   .br-pg .d.ok{background:var(--ok);border-color:var(--ok)}
   .br-prog{margin:auto 14px 0;padding:14px 4px 16px;border-top:1px solid var(--line)}
-  .br-paper{position:relative;width:660px;margin:0 auto;background:#FFFEFA;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(60,50,30,.07);padding:40px 52px 36px;font-family:var(--serif);font-weight:400;font-size:16.5px;line-height:1.95;color:#22201C;min-height:640px}
+  .br-paper{position:relative;width:660px;margin:0 auto;background:#FFFEFA;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 30px rgba(60,50,30,.07);padding:40px 52px 36px;font-family:var(--serif);font-weight:400;font-size:16px;line-height:1.95;color:#1B1B1A;min-height:640px}
   .br-paper h2{font-family:var(--serif);font-size:26px;margin:0 0 18px;line-height:1.3}
   .br-paper p{margin:0 0 16px}
   .br-paper .math{font-family:"Times New Roman",var(--serif);font-style:italic}
-  .br-def{background:#F6F5F1;border-left:3px solid var(--ok);border-radius:8px;padding:12px 18px;margin:6px 0 20px;font-size:15.5px}
+  .br-def{background:#F6F5F1;border-left:3px solid var(--ok);border-radius:8px;padding:12px 18px;margin:6px 0 20px;font-size:15px}
   .br-def b{font-family:var(--sans);font-size:12.5px;color:var(--ok);display:block;margin-bottom:2px;font-weight:600}
   .br-fig{margin:6px 0 18px;text-align:center}
   .br-fig figcaption{font-family:var(--sans);font-size:12.5px;color:var(--sub);margin-top:4px}
@@ -70,7 +70,7 @@ const BR_CARDS = [
   .br-pager{margin:18px auto 0;width:660px}
   .br-pnav{display:flex;align-items:center;justify-content:center;gap:14px}
   .br-dots{display:flex;gap:6px}
-  .br-dots button{width:26px;height:6px;border-radius:3px;background:#DAD6CC}
+  .br-dots button{width:26px;height:6px;border-radius:999px;background:#D9D5CB}
   .br-dots button.on{background:var(--ink)}
   .br-inter{display:grid;grid-template-columns:320px 1fr;gap:22px;align-items:start;font-family:var(--sans);font-size:14px;line-height:1.6}
   .br-svgbox{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
@@ -79,9 +79,9 @@ const BR_CARDS = [
   .br-sl input{accent-color:#1C1C1C;width:100%}
   .br-sl span{font-variant-numeric:tabular-nums;text-align:right;font-size:13.5px}
   .br-mxbox{display:flex;align-items:center;gap:12px;background:#F6F5F1;border-radius:12px;padding:12px 14px;margin:12px 0}
-  .br-mtx{display:grid;grid-template-columns:auto auto;gap:2px 16px;padding:4px 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;font-family:"Times New Roman",serif;font-size:18px;font-variant-numeric:tabular-nums}
+  .br-mtx{display:grid;grid-template-columns:auto auto;gap:2px 16px;padding:4px 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:5px;font-family:"Times New Roman",serif;font-size:18px;font-variant-numeric:tabular-nums}
   .br-mx{font-family:"Times New Roman",serif;white-space:nowrap}
-  .br-q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;font-family:var(--sans);font-size:14.5px;line-height:1.6;background:#fff}
+  .br-q{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px;font-family:var(--sans);font-size:15px;line-height:1.6;background:#fff}
   .br-q .qt{font-weight:600;margin-bottom:10px;font-size:15px}
   .br-q .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .br-q .opt{font-size:14px}
@@ -90,22 +90,22 @@ const BR_CARDS = [
   .br-fc .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
   .br-fc.flip .in{transform:rotateY(180deg)}
   .br-fc .fa{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 40px;text-align:center;box-shadow:0 8px 20px rgba(60,50,30,.06)}
-  .br-fc .fb{transform:rotateY(180deg);background:#F7FAF7;border-color:#CFE0D3}
-  .br-fc .fa .t{font-size:21px;font-weight:700;line-height:1.5}
+  .br-fc .fb{transform:rotateY(180deg);background:#F3F7F3;border-color:#CFE0D3}
+  .br-fc .fa .t{font-size:20px;font-weight:700;line-height:1.5}
   .br-fc .fb .t{font-size:17px;font-weight:400;line-height:1.8}
   .br-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:10px;min-height:520px;font-family:var(--sans)}
-  .br-skel{height:16px;border-radius:8px;margin-bottom:14px;background:linear-gradient(90deg,#EFEDE7 0%,#F7F6F2 40%,#EFEDE7 80%);background-size:200% 100%;animation:brsh 1.2s linear infinite}
+  .br-skel{height:16px;border-radius:999px;margin-bottom:14px;background:linear-gradient(90deg,#EFEDE7 0%,#F7F6F2 40%,#EFEDE7 80%);background-size:200% 100%;animation:brsh 1.2s linear infinite}
   @keyframes brsh{to{background-position:-200% 0}}
-  .br-pop{position:absolute;z-index:4;background:#22211F;color:#F2EFE7;border-radius:12px;padding:5px;display:flex;gap:2px;box-shadow:0 12px 30px rgba(0,0,0,.22);font-family:var(--sans);font-size:13px;transform:translate(-50%,-100%)}
+  .br-pop{position:absolute;z-index:4;background:#1F1E1C;color:#F2EFE7;border-radius:12px;padding:5px;display:flex;gap:2px;box-shadow:0 12px 30px rgba(0,0,0,.22);font-family:var(--sans);font-size:13px;transform:translate(-50%,-100%)}
   .br-pop button{height:30px;padding:0 10px;border-radius:8px;display:inline-flex;align-items:center;gap:5px;color:#F2EFE7}
   .br-pop button:hover{background:#3A3833}
-  .br-saved{background:#FBEBB0;border-radius:2px}
+  .br-saved{background:#FBEBB0;border-radius:3px}
   .br-bar .ibtn.on{color:var(--warnt)}
   .br-bar .ibtn[disabled]{opacity:.5;cursor:not-allowed}
   .br-bar .ibtn,.br-bar>div:first-child{white-space:nowrap}
-  .br-chnav{display:flex;justify-content:space-between;margin:22px 0 0;padding-top:16px;border-top:1px solid #DDD9D0}
+  .br-chnav{display:flex;justify-content:space-between;margin:22px 0 0;padding-top:16px;border-top:1px solid #D9D5CB}
   .br-chnav button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:12px;text-align:left;max-width:300px}
-  .br-chnav button:hover:not([disabled]){background:#E6E4DD}
+  .br-chnav button:hover:not([disabled]){background:#E9E7E0}
   .br-chnav button[disabled]{opacity:.4;cursor:not-allowed}
   .br-chnav .k{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:4px}
   .br-side{width:390px}
@@ -256,13 +256,13 @@ PAGES["book-read"] = {
     for (let k = -1; k <= 3; k++) { sh += `<line x1="${O[0] + 270 + (k - 1) * S}" y1="${O[1] + S}" x2="${O[0] + 270 + (k + 3) * S}" y2="${O[1] - 3 * S}" />`; sh += `<line x1="${O[0] + 270 - S + k * S}" y1="${O[1] - k * S}" x2="${O[0] + 270 + 3 * S + k * S}" y2="${O[1] - k * S}" />`; }
     return `<svg width="560" height="210" viewBox="0 0 560 210" font-family="Times New Roman, serif" font-size="15">
       <defs><marker id="brah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker><clipPath id="brc1"><rect x="20" y="30" width="190" height="170"/></clipPath><clipPath id="brc2"><rect x="290" y="30" width="250" height="170"/></clipPath></defs>
-      <g clip-path="url(#brc1)" stroke="#E2DED5" stroke-width="1">${grid(0)}</g>
+      <g clip-path="url(#brc1)" stroke="#E3E0D8" stroke-width="1">${grid(0)}</g>
       <polygon points="${P(0, 0)} ${P(1, 0)} ${P(1, 1)} ${P(0, 1)}" fill="#E8EFE9" stroke="#3F7A57" stroke-width="1.5"/>
       <line x1="${O[0]}" y1="${O[1]}" x2="${O[0] + S}" y2="${O[1]}" stroke="#3F7A57" stroke-width="2.5" marker-end="url(#brah)"/>
       <line x1="${O[0]}" y1="${O[1]}" x2="${O[0]}" y2="${O[1] - S}" stroke="#B7791F" stroke-width="2.5" marker-end="url(#brah)"/>
       <text x="${O[0] + S + 4}" y="${O[1] + 16}" fill="#3F7A57" font-style="italic">i</text><text x="${O[0] - 14}" y="${O[1] - S}" fill="#85570F" font-style="italic">j</text>
       <path d="M232 110 C 252 100, 262 100, 276 110" stroke="#6B6860" stroke-width="1.5" fill="none" marker-end="url(#brah)"/><text x="244" y="94" fill="#6B6860" font-family="PingFang SC, sans-serif" font-size="12">A</text>
-      <g clip-path="url(#brc2)" stroke="#E2DED5" stroke-width="1">${sh}</g>
+      <g clip-path="url(#brc2)" stroke="#E3E0D8" stroke-width="1">${sh}</g>
       <polygon points="${Q(0, 0)} ${Q(1, 0)} ${Q(1, 1)} ${Q(0, 1)}" fill="#E8EFE9" stroke="#3F7A57" stroke-width="1.5"/>
       <line x1="${O[0] + 270}" y1="${O[1]}" x2="${O[0] + 270 + S}" y2="${O[1]}" stroke="#3F7A57" stroke-width="2.5" marker-end="url(#brah)"/>
       <line x1="${O[0] + 270}" y1="${O[1]}" x2="${O[0] + 270 + S}" y2="${O[1] - S}" stroke="#B7791F" stroke-width="2.5" marker-end="url(#brah)"/>
@@ -277,8 +277,8 @@ PAGES["book-read"] = {
     const L = (p, q, st, w) => `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="${st}" stroke-width="${w}"/>`;
     let g0 = "", g1 = "";
     for (let k = -5; k <= 5; k++) {
-      g0 += L([C + k * S, 0], [C + k * S, 320], k ? "#EEEBE4" : "#D9D5CB", 1) + L([0, C - k * S], [320, C - k * S], k ? "#EEEBE4" : "#D9D5CB", 1);
-      g1 += L(T(k, -6), T(k, 6), k ? "#B9B4A8" : "#6B6860", k ? 1 : 1.4) + L(T(-6, k), T(6, k), k ? "#B9B4A8" : "#6B6860", k ? 1 : 1.4);
+      g0 += L([C + k * S, 0], [C + k * S, 320], k ? "#EFECE5" : "#D9D5CB", 1) + L([0, C - k * S], [320, C - k * S], k ? "#EFECE5" : "#D9D5CB", 1);
+      g1 += L(T(k, -6), T(k, 6), k ? "#B5B0A4" : "#6B6860", k ? 1 : 1.4) + L(T(-6, k), T(6, k), k ? "#B5B0A4" : "#6B6860", k ? 1 : 1.4);
     }
     const sq = [T(0, 0), T(1, 0), T(1, 1), T(0, 1)].map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
     const o = T(0, 0), ei = T(1, 0), ej = T(0, 1);

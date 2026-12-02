@@ -177,7 +177,7 @@ export default function MessageThreadMarker({
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-label={t("Little Tutor threads on this message")}
-        className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)]"
+        className="inline-flex items-center gap-1 rounded-xs px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_45%,transparent)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)]"
       >
         <MessagesSquare size={11} strokeWidth={1.8} aria-hidden="true" />
         {t("Little Tutor · {{count}}", { count: threads.length })}
@@ -196,9 +196,9 @@ export default function MessageThreadMarker({
                 width: POPOVER_WIDTH,
                 maxHeight: position.maxHeight,
               }}
-              className="z-[70] overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--background)] p-1.5 shadow-lg"
+              className="z-[70] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-1.5 shadow-lg"
             >
-              <p className="px-2 pb-1 pt-1.5 text-[11px] font-medium text-[var(--muted-foreground)]">
+              <p className="px-2 pb-1 pt-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                 {t("Little Tutor threads on this message")}
               </p>
               <div className="flex flex-col">
@@ -268,17 +268,17 @@ function ThreadRow({
   const { t } = useTranslation();
   const title = displaySessionTitle(thread.title, t("Little Tutor"));
   return (
-    <div className="group/thread flex items-start rounded-lg transition-colors hover:bg-[var(--secondary)]">
+    <div className="group/thread flex items-start rounded-sm transition-colors hover:bg-[var(--secondary)]">
       <button
         type="button"
         onClick={onOpen}
         aria-label={`${t("Open Little Tutor thread")}: ${title}`}
-        className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-lg px-2 py-1.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)]"
+        className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-sm px-2 py-1.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)]"
       >
         <span className="truncate text-[12.5px] font-medium text-[var(--foreground)]">
           {title}
         </span>
-        <span className="truncate text-[11px] text-[var(--muted-foreground)]">
+        <span className="truncate text-[12px] text-[var(--muted-foreground)]">
           {thread.preferences?.tutor_scope === "message"
             ? t("About this reply")
             : thread.preferences?.tutor_selected_text
@@ -287,7 +287,7 @@ function ThreadRow({
         </span>
         {timeLabel ? (
           <span
-            className={`text-[11px] ${
+            className={`text-[12px] ${
               thread.status === "running"
                 ? "text-[var(--primary)]"
                 : thread.status === "failed"
@@ -305,7 +305,7 @@ function ThreadRow({
             type="button"
             disabled={deleting}
             onClick={onConfirmDelete}
-            className="rounded-md bg-[var(--destructive)] px-1.5 py-0.5 text-[11px] font-medium text-[var(--destructive-foreground)] disabled:opacity-50"
+            className="rounded-xs bg-[var(--destructive)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--destructive-foreground)] disabled:opacity-50"
           >
             {t("Delete")}
           </button>
@@ -313,7 +313,7 @@ function ThreadRow({
             type="button"
             disabled={deleting}
             onClick={onCancelDelete}
-            className="rounded-md px-1.5 py-0.5 text-[11px] text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] disabled:opacity-50"
+            className="rounded-xs px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] disabled:opacity-50"
           >
             {t("Cancel")}
           </button>
@@ -326,7 +326,7 @@ function ThreadRow({
               disabled={detaching || deleteDisabled}
               onClick={onDetach}
               aria-label={t("Detach from this message")}
-              className="mr-0.5 mt-1.5 flex h-6 w-6 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-0 transition-opacity hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)] focus-visible:opacity-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-30 group-hover/thread:opacity-100"
+              className="mr-0.5 mt-1.5 flex h-6 w-6 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-0 transition-opacity hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)] focus-visible:opacity-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-30 group-hover/thread:opacity-100"
             >
               <Unlink size={12} strokeWidth={1.7} />
             </button>
@@ -336,7 +336,7 @@ function ThreadRow({
             disabled={deleteDisabled}
             onClick={onAskDelete}
             aria-label={t("Delete Little Tutor thread")}
-            className="mr-1 mt-1.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-0 transition-opacity hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--destructive)] focus-visible:opacity-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-30 group-hover/thread:opacity-100"
+            className="mr-1 mt-1.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-0 transition-opacity hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--destructive)] focus-visible:opacity-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-30 group-hover/thread:opacity-100"
           >
             <Trash2 size={12} strokeWidth={1.7} />
           </button>

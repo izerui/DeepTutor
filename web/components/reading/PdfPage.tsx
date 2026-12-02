@@ -419,7 +419,7 @@ export function PdfPage({
       data-reader-unit={locator}
       data-page-width={layout.fullWidth}
       data-page-offset-x={layout.offsetX}
-      className="relative mx-auto shrink-0 overflow-hidden rounded-[10px] bg-white shadow-[0_1px_3px_rgba(0,0,0,0.10),0_8px_24px_-12px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.06]"
+      className="relative mx-auto shrink-0 overflow-hidden rounded-md bg-white shadow-[0_1px_3px_rgba(0,0,0,0.10),0_8px_24px_-12px_rgba(0,0,0,0.18)] ring-1 ring-black/[0.06]"
       style={{ width: layout.visibleWidth, height: layout.fullHeight }}
     >
       {/* Whole-page coordinates live here; the clip above trims the margins. */}
@@ -473,7 +473,7 @@ export function PdfPage({
                   event.stopPropagation()
                   onImageClick(locator, box)
                 }}
-                className="pointer-events-auto absolute cursor-zoom-in rounded-[3px] transition hover:bg-black/[0.05] hover:ring-1 hover:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
+                className="pointer-events-auto absolute cursor-zoom-in rounded-xxs transition hover:bg-black/[0.05] hover:ring-1 hover:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
                 style={{
                   left: `${box.x0 * 100}%`,
                   top: `${box.y0 * 100}%`,
@@ -506,7 +506,7 @@ export function PdfPage({
       </div>
       {!active && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <span className="font-mono text-[11px] text-black/25">{locator}</span>
+          <span className="font-mono text-[12px] text-black/25">{locator}</span>
         </div>
       )}
       {canvasFailed && textFailed && (

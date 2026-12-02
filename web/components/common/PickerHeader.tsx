@@ -46,7 +46,7 @@ export default function PickerHeader({
   const reuse = useResourceReuse();
   return (
     <div className="flex items-start gap-3.5 border-b border-[var(--border)] px-5 py-4">
-      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
+      <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">
         <Icon className="h-[18px] w-[18px]" strokeWidth={1.8} />
       </div>
       <div className="min-w-0 flex-1">
@@ -68,7 +68,7 @@ export default function PickerHeader({
       {trailing}
       <button
         onClick={onClose}
-        className="-mr-1 -mt-1 shrink-0 rounded-lg p-2 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+        className="-mr-1 -mt-1 shrink-0 rounded-sm p-2 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         aria-label={t("Close")}
       >
         <X size={18} />

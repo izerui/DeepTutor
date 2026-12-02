@@ -58,7 +58,7 @@ export default function TaskLinkSelector({
         placeholder={t('tasks.search')}
         value={query}
         onChange={event => setQuery(event.target.value)}
-        className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-sm"
+        className="w-full rounded-sm border border-[var(--border)] bg-transparent px-3 py-2 text-sm"
       />
       {(error || saveError) && (
         <p role="alert" className="text-xs text-[var(--destructive)]">
@@ -77,7 +77,7 @@ export default function TaskLinkSelector({
         {cards.map(card => (
           <label
             key={card.id}
-            className="flex cursor-pointer items-start gap-2 rounded-lg px-2 py-2 hover:bg-[var(--accent)]"
+            className="flex cursor-pointer items-start gap-2 rounded-sm px-2 py-2 hover:bg-[var(--accent)]"
           >
             <input
               type="checkbox"

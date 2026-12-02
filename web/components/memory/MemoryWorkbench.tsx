@@ -359,7 +359,7 @@ export default function MemoryWorkbench({
                     type="button"
                     onClick={() => selectDoc(key)}
                     className={
-                      "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-[12.5px] text-left transition " +
+                      "flex w-full items-center gap-2 rounded-xs px-2 py-1.5 text-[12.5px] text-left transition " +
                       (active
                         ? "bg-[var(--muted)] text-[var(--foreground)]"
                         : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]")
@@ -368,7 +368,7 @@ export default function MemoryWorkbench({
                     <Icon className="h-3.5 w-3.5 shrink-0" />
                     <span className="flex-1 truncate">{t(label)}</span>
                     {doc?.exists && (
-                      <span className="rounded-full bg-[var(--background)] px-1.5 py-0.5 text-[10px] text-[var(--muted-foreground)]">
+                      <span className="rounded-full bg-[var(--background)] px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)]">
                         {doc.entry_count}
                       </span>
                     )}
@@ -387,7 +387,7 @@ export default function MemoryWorkbench({
               <button
                 type="button"
                 onClick={() => setEditing(true)}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] transition hover:bg-[var(--muted)]"
+                className="inline-flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2.5 py-1 text-[12px] transition hover:bg-[var(--muted)]"
               >
                 <Pencil className="h-3.5 w-3.5" />
                 {t("Edit raw")}
@@ -400,7 +400,7 @@ export default function MemoryWorkbench({
                     setEditorValue(content);
                     setEditing(false);
                   }}
-                  className="rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-[12px]"
+                  className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-[12px]"
                 >
                   {t("Cancel")}
                 </button>
@@ -408,7 +408,7 @@ export default function MemoryWorkbench({
                   type="button"
                   onClick={() => void saveDoc()}
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-md bg-[var(--primary)] px-3 py-1 text-[12px] text-[var(--primary-foreground)] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1 text-[12px] text-[var(--primary-foreground)] disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -428,7 +428,7 @@ export default function MemoryWorkbench({
               <textarea
                 value={editorValue}
                 onChange={(e) => setEditorValue(e.target.value)}
-                className="h-[60vh] w-full resize-none rounded-md border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-[12.5px] outline-none focus:border-[var(--primary)]"
+                className="h-[60vh] w-full resize-none rounded-xs border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-[12.5px] outline-none focus:border-[var(--primary)]"
               />
             ) : view === "lines" ? (
               <LineNumberedView lines={lines} t={t} />
@@ -453,7 +453,7 @@ export default function MemoryWorkbench({
             )}
           </div>
           {toast && (
-            <div className="self-start rounded-md border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-3 py-1 text-[11.5px] text-[var(--primary)]">
+            <div className="self-start rounded-xs border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-3 py-1 text-[12px] text-[var(--primary)]">
               {toast}
             </div>
           )}
@@ -488,7 +488,7 @@ function Breadcrumb({
     <div className="flex items-center gap-2 text-[12.5px]">
       <Link
         href="/memory"
-        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+        className="inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
       >
         <ArrowLeft className="h-3.5 w-3.5" />
         {t("Memory")}
@@ -537,7 +537,7 @@ function LayerSwitcher({
           return (
             <span
               key={key}
-              className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--foreground)]"
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--foreground)]"
             >
               <Icon className="h-3 w-3" />
               {label}
@@ -548,7 +548,7 @@ function LayerSwitcher({
           <Link
             key={key}
             href={href}
-            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
+            className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
           >
             <Icon className="h-3 w-3" />
             {label}
@@ -573,14 +573,14 @@ function ViewSwitch({
     { key: "lines", label: t("Line numbers"), icon: Hash },
   ];
   return (
-    <div className="inline-flex items-center gap-1 rounded-lg border border-[var(--border)] bg-[var(--background)] p-1">
+    <div className="inline-flex items-center gap-1 rounded-sm border border-[var(--border)] bg-[var(--background)] p-1">
       {items.map(({ key, label, icon: Icon }) => (
         <button
           key={key}
           type="button"
           onClick={() => setView(key)}
           className={
-            "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 text-[11.5px] transition " +
+            "inline-flex items-center gap-1.5 rounded-xs px-2.5 py-1 text-[12px] transition " +
             (view === key
               ? "bg-[var(--muted)] text-[var(--foreground)]"
               : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]")

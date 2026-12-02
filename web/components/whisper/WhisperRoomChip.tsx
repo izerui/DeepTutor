@@ -25,17 +25,17 @@ export default function WhisperRoomChip({ roomId }: WhisperRoomChipProps) {
   return (
     <div className="flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-xs text-[var(--muted-foreground)]">
       <span className="font-medium text-[var(--foreground)]">{t("room")}</span>
-      <code className="max-w-[12rem] truncate font-mono text-[11px] text-[var(--foreground)]">
+      <code className="max-w-[12rem] truncate font-mono text-[12px] text-[var(--foreground)]">
         {roomId}
       </code>
       <button
         type="button"
         onClick={() => void copyRoomId()}
-        className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--card)] hover:text-[var(--foreground)]"
+        className="inline-flex items-center gap-1 rounded-xs px-1.5 py-0.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--card)] hover:text-[var(--foreground)]"
         aria-label={t("Copy room id")}
       >
         {copied ? (
-          <Check className="h-3.5 w-3.5 text-emerald-500" />
+          <Check className="h-3.5 w-3.5 text-success" />
         ) : (
           <Copy className="h-3.5 w-3.5" />
         )}

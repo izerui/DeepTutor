@@ -496,7 +496,7 @@ export default function SaveToNotebookModal({
                 setTitle(e.target.value);
                 setTitleEdited(true);
               }}
-              className="w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-sm text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_60%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+              className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-2.5 text-sm text-[var(--foreground)] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_60%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
             />
           </div>
 
@@ -518,7 +518,7 @@ export default function SaveToNotebookModal({
                   type="button"
                   onClick={selectAllMessages}
                   disabled={allMessagesSelected}
-                  className="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {t("Select all")}
                 </button>
@@ -526,26 +526,26 @@ export default function SaveToNotebookModal({
                   type="button"
                   onClick={clearMessages}
                   disabled={selectedMessageCount === 0}
-                  className="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {t("Clear")}
                 </button>
                 <button
                   type="button"
                   onClick={() => selectLastTurns(1)}
-                  className="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
+                  className="rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
                 >
                   {t("Last turn")}
                 </button>
                 <button
                   type="button"
                   onClick={() => selectLastTurns(3)}
-                  className="rounded-md border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
+                  className="rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
                 >
                   {t("Last 3 turns")}
                 </button>
               </div>
-              <div className="max-h-72 space-y-1.5 overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--card)] p-2">
+              <div className="max-h-72 space-y-1.5 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
                 {messages.map((msg, idx) => {
                   const selected = selectedMessageIdx.has(idx);
                   const Icon =
@@ -561,14 +561,14 @@ export default function SaveToNotebookModal({
                       key={idx}
                       type="button"
                       onClick={() => toggleMessage(idx)}
-                      className={`flex w-full items-start gap-3 rounded-lg border px-3 py-2 text-left transition ${
+                      className={`flex w-full items-start gap-3 rounded-sm border px-3 py-2 text-left transition ${
                         selected
                           ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
                           : "border-transparent hover:border-[var(--border)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
                       }`}
                     >
                       <span
-                        className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-md border transition-colors ${
+                        className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-xs border transition-colors ${
                           selected
                             ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                             : "border-[var(--border)] text-transparent"
@@ -577,7 +577,7 @@ export default function SaveToNotebookModal({
                         <Check className="h-3 w-3" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <div className="mb-0.5 flex items-center gap-1.5 text-[11px] font-medium text-[var(--muted-foreground)]">
+                        <div className="mb-0.5 flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                           <Icon className="h-3 w-3" />
                           <span>{t(roleLabelKey(msg.role))}</span>
                           <span className="text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
@@ -613,7 +613,7 @@ export default function SaveToNotebookModal({
                 </span>
               )}
             </div>
-            <div className="max-h-64 space-y-2 overflow-y-auto rounded-xl border border-[var(--border)] bg-[var(--card)] p-2">
+            <div className="max-h-64 space-y-2 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
               {isLoadingNotebooks ? (
                 <div className="flex items-center justify-center px-3 py-8">
                   <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
@@ -632,13 +632,13 @@ export default function SaveToNotebookModal({
                         if (event.key === "Enter") void handleCreateNotebook();
                       }}
                       placeholder={t("Name your first notebook")}
-                      className="flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                      className="flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                     />
                     <button
                       type="button"
                       onClick={() => void handleCreateNotebook()}
                       disabled={!newNotebookName.trim() || isCreatingNotebook}
-                      className="inline-flex items-center gap-1 rounded-lg bg-[var(--primary)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
                     >
                       {isCreatingNotebook ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -656,7 +656,7 @@ export default function SaveToNotebookModal({
                     <button
                       key={notebook.id}
                       onClick={() => toggleNotebook(notebook.id)}
-                      className={`flex w-full items-start gap-3 rounded-lg border px-3 py-2.5 text-left transition ${
+                      className={`flex w-full items-start gap-3 rounded-sm border px-3 py-2.5 text-left transition ${
                         selected
                           ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
                           : "border-transparent hover:border-[var(--border)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
@@ -674,7 +674,7 @@ export default function SaveToNotebookModal({
                             {notebook.name}
                           </div>
                           <span
-                            className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                            className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                               selected
                                 ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                                 : "border-[var(--border)] text-transparent"
@@ -689,7 +689,7 @@ export default function SaveToNotebookModal({
                             {notebook.description}
                           </p>
                         )}
-                        <div className="mt-1 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
+                        <div className="mt-1 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
                           {notebook.record_count ?? 0} {t("records")}
                         </div>
                       </div>
@@ -704,7 +704,7 @@ export default function SaveToNotebookModal({
             <div className="mb-2 text-sm font-medium text-[var(--foreground)]">
               {t("Summary preview")}
             </div>
-            <div className="min-h-24 rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm leading-6 text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]">
+            <div className="min-h-24 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm leading-6 text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]">
               {summaryPreview || (
                 <span className="text-[var(--muted-foreground)]">
                   {t("The generated summary will appear here during saving.")}
@@ -714,7 +714,7 @@ export default function SaveToNotebookModal({
           </div>
 
           {error && (
-            <div className="rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_8%,transparent)] px-4 py-3 text-sm text-[var(--destructive)]">
+            <div className="rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_8%,transparent)] px-4 py-3 text-sm text-[var(--destructive)]">
               {error}
             </div>
           )}
@@ -723,14 +723,14 @@ export default function SaveToNotebookModal({
         <div className="flex items-center justify-end gap-2 border-t border-[var(--border)] bg-[var(--card)] px-5 py-4">
           <button
             onClick={onClose}
-            className="rounded-xl px-4 py-2 text-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+            className="rounded-lg px-4 py-2 text-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
           >
             {t("Cancel")}
           </button>
           <button
             onClick={handleSave}
             disabled={!canSave || isLoading}
-            className="btn-primary inline-flex items-center gap-2 rounded-xl bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-primary inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
             {t("Save")}

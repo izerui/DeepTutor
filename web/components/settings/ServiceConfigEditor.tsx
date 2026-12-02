@@ -520,7 +520,7 @@ export function ServiceConfigEditor({
     // 8001 port mapped does not see an "assigned by administrator" hint.
     if (settingsError) {
       return (
-        <div className="rounded-xl border border-dashed border-[var(--border)] px-5 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
+        <div className="rounded-lg border border-dashed border-[var(--border)] px-5 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
           {t(
             "Backend unreachable — model endpoints will appear once the connection is restored. See the banner above for details.",
           )}
@@ -529,7 +529,7 @@ export function ServiceConfigEditor({
     }
     return (
       <div className="space-y-4">
-        <div className="rounded-xl border border-dashed border-[var(--border)] px-5 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
+        <div className="rounded-lg border border-dashed border-[var(--border)] px-5 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
           {t(
             "Model endpoints are assigned by your administrator. You can still personalize theme and language here.",
           )}
@@ -543,7 +543,7 @@ export function ServiceConfigEditor({
   return (
     <div data-tour={`tour-${service}`} className="space-y-6">
       {!embedded && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-4 py-3">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[color-mix(in_srgb,var(--border)_70%,transparent)] px-4 py-3">
           <div className="min-w-0">
             <p className="text-xs text-[var(--muted-foreground)]">
               {t("Currently active")}
@@ -555,7 +555,7 @@ export function ServiceConfigEditor({
             </p>
           </div>
           {serviceChanged && (
-            <span className="text-xs text-amber-600">
+            <span className="text-xs text-warning-foreground">
               {t("Apply pending settings using the bar below.")}
             </span>
           )}
@@ -578,7 +578,7 @@ export function ServiceConfigEditor({
             {profiles.map((profile) => (
               <div
                 key={profile.id}
-                className="overflow-hidden rounded-xl border border-[var(--border)]"
+                className="overflow-hidden rounded-lg border border-[var(--border)]"
               >
                 {!embedded && (
                   <ProfileCard
@@ -644,7 +644,7 @@ export function ServiceConfigEditor({
                         <button
                           type="button"
                           onClick={() => setDeletingProfile(openedProfile)}
-                          className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1.5 text-xs text-[var(--muted-foreground)] hover:bg-red-500/10 hover:text-red-500"
+                          className="inline-flex items-center gap-1.5 rounded-sm px-2 py-1.5 text-xs text-[var(--muted-foreground)] hover:bg-destructive-soft hover:text-destructive"
                         >
                           <Trash2 size={14} />
                           {t("Delete provider")}
@@ -860,14 +860,14 @@ export function ServiceConfigEditor({
                           <section
                             id={modelEditorId}
                             aria-label={t("Configuring model")}
-                            className="rounded-xl border border-[color-mix(in_srgb,var(--primary)_45%,var(--border))] bg-[var(--card)] p-4 sm:p-5"
+                            className="rounded-lg border border-[color-mix(in_srgb,var(--primary)_45%,var(--border))] bg-[var(--card)] p-4 sm:p-5"
                           >
                             <div
                               className="mb-5 flex items-start gap-3 border-b border-[var(--border)] pb-4"
                               aria-live="polite"
                               aria-atomic="true"
                             >
-                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--primary)_10%,var(--card))] text-[var(--primary)]">
+                              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--primary)_10%,var(--card))] text-[var(--primary)]">
                                 <PencilLine size={18} aria-hidden="true" />
                               </span>
                               <div className="min-w-0">
@@ -995,7 +995,7 @@ export function ServiceConfigEditor({
                                                 </select>
                                                 <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted-foreground)]" />
                                               </div>
-                                              <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                                              <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                                                 {t(
                                                   "Sets this model's default reasoning depth. Auto leaves the choice to the provider.",
                                                 )}
@@ -1021,7 +1021,7 @@ export function ServiceConfigEditor({
                                             <span className="text-[12px] text-[var(--muted-foreground)]">
                                               {t("Dimension")}
                                             </span>
-                                            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[11px] text-[var(--muted-foreground)] select-none">
+                                            <label className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] select-none">
                                               <input
                                                 type="checkbox"
                                                 className="h-3 w-3 cursor-pointer accent-[var(--foreground)]"
@@ -1096,7 +1096,7 @@ export function ServiceConfigEditor({
                                               }
                                               placeholder="alloy"
                                             />
-                                            <p className="mt-1.5 text-[11px] text-[var(--muted-foreground)]">
+                                            <p className="mt-1.5 text-[12px] text-[var(--muted-foreground)]">
                                               {t(
                                                 "Provider-specific voice name, e.g. alloy (OpenAI) or model:voice (SiliconFlow).",
                                               )}
@@ -1163,7 +1163,7 @@ export function ServiceConfigEditor({
                                               }
                                               placeholder="1024x1024"
                                             />
-                                            <p className="mt-1.5 text-[11px] text-[var(--muted-foreground)]">
+                                            <p className="mt-1.5 text-[12px] text-[var(--muted-foreground)]">
                                               {t(
                                                 "Default pixel size sent with each request. Leave empty for the provider default.",
                                               )}
@@ -1231,7 +1231,7 @@ export function ServiceConfigEditor({
                                               }
                                               placeholder="16:9"
                                             />
-                                            <p className="mt-1.5 text-[11px] text-[var(--muted-foreground)]">
+                                            <p className="mt-1.5 text-[12px] text-[var(--muted-foreground)]">
                                               {t(
                                                 "Defaults sent with each request. Leave empty for the provider default.",
                                               )}
@@ -1404,7 +1404,7 @@ function ContextWindowMeta({ model }: { model: CatalogModel }) {
   const source = formatContextWindowSource(model.context_window_source, t);
   const updatedAt = formatIsoLocal(model.context_window_detected_at);
   return (
-    <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-[var(--muted-foreground)]">
+    <div className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[12px] text-[var(--muted-foreground)]">
       <span>{t("Source")}:</span>
       <span className="text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">{source}</span>
       {updatedAt && (
@@ -1651,12 +1651,12 @@ function ProfileFields({
         </div>
         {showSearchProviderWarning && (
           <p
-            className={`mt-1.5 text-[11px] ${
+            className={`mt-1.5 text-[12px] ${
               isSupportedSearchProvider
-                ? "text-emerald-600"
+                ? "text-success"
                 : isDeprecatedSearchProvider
-                  ? "text-amber-600"
-                  : "text-red-500"
+                  ? "text-warning-foreground"
+                  : "text-destructive"
             }`}
           >
             {isSupportedSearchProvider
@@ -1692,8 +1692,8 @@ function ProfileFields({
         </div>
       )}
       {linkedConnection && (
-        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-3 py-2.5 sm:col-span-2">
-          <span className="text-[11.5px] text-[var(--muted-foreground)]">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_25%,transparent)] px-3 py-2.5 sm:col-span-2">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t(
               "These credentials are shared by {{name}}. Editing them updates its linked services.",
               {
@@ -1705,7 +1705,7 @@ function ProfileFields({
             <button
               type="button"
               onClick={() => unlinkProfile(service, profile.id)}
-              className="text-[11.5px] text-[var(--muted-foreground)] underline-offset-2 transition-colors hover:text-[var(--foreground)] hover:underline"
+              className="text-[12px] text-[var(--muted-foreground)] underline-offset-2 transition-colors hover:text-[var(--foreground)] hover:underline"
             >
               {t("Use its own key")}
             </button>
@@ -1735,7 +1735,7 @@ function ProfileFields({
                 <button
                   type="button"
                   onClick={() => setShowApiKey((prev) => !prev)}
-                  className="rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                  className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                   aria-label={showApiKey ? t("Hide API key") : t("Show API key")}
                 >
                   {showApiKey ? (
@@ -1753,7 +1753,7 @@ function ProfileFields({
         <details
           key={providerValue}
           open={showConnectionOptions}
-          className="sm:col-span-2 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)]"
+          className="sm:col-span-2 rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)]"
         >
           <summary className="cursor-pointer px-3.5 py-3 text-xs font-medium">
             {t("Connection options")}
@@ -1785,14 +1785,14 @@ function ProfileFields({
                   }
                 />
                 {service === "embedding" && !linkedConnection && (
-                  <p className="mt-1.5 text-[11px] text-[var(--muted-foreground)]">
+                  <p className="mt-1.5 text-[12px] text-[var(--muted-foreground)]">
                     {t(
                       "Embedding requests are sent to this URL exactly; DeepTutor does not append /embeddings or /api/embed at request time.",
                     )}
                   </p>
                 )}
                 {missingRequiredBaseUrl && (
-                  <p className="mt-1.5 text-[11px] text-amber-600">
+                  <p className="mt-1.5 text-[12px] text-warning-foreground">
                     {t(
                       "Required — without it, search falls back to DuckDuckGo.",
                     )}
@@ -1831,7 +1831,7 @@ function ProfileFields({
                   <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--muted-foreground)]" />
                 </div>
                 {API_FORMAT_HINTS[apiFormat] && (
-                  <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                  <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                     {t(API_FORMAT_HINTS[apiFormat])}
                   </p>
                 )}

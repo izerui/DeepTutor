@@ -52,12 +52,12 @@ export default function CategoryManager({
   }, [onRename, renaming, run]);
 
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3">
+    <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3">
       <div className="space-y-1">
         {categories.map((category) => (
           <div
             key={category.id}
-            className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
+            className="flex items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
           >
             {renaming?.id === category.id ? (
               <>
@@ -74,7 +74,7 @@ export default function CategoryManager({
                     if (event.key === "Enter") void commitRename();
                     if (event.key === "Escape") setRenaming(null);
                   }}
-                  className="min-w-0 flex-1 rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                  className="min-w-0 flex-1 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                 />
                 <Tooltip label={t("Save")}>
                   <button
@@ -82,7 +82,7 @@ export default function CategoryManager({
                     disabled={busy}
                     onClick={() => void commitRename()}
                     aria-label={t("Save")}
-                    className="rounded-md p-1 text-[var(--primary)] transition-colors hover:bg-[var(--muted)] disabled:opacity-40"
+                    className="rounded-xs p-1 text-[var(--primary)] transition-colors hover:bg-[var(--muted)] disabled:opacity-40"
                   >
                     <Check size={13} />
                   </button>
@@ -92,7 +92,7 @@ export default function CategoryManager({
                     type="button"
                     onClick={() => setRenaming(null)}
                     aria-label={t("Cancel")}
-                    className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]"
+                    className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)]"
                   >
                     <X size={13} />
                   </button>
@@ -102,7 +102,7 @@ export default function CategoryManager({
               <>
                 <span className="min-w-0 flex-1 truncate text-[12.5px] text-[var(--foreground)]">
                   {category.name}
-                  <span className="ml-1.5 tabular-nums text-[11px] text-[var(--muted-foreground)]">
+                  <span className="ml-1.5 tabular-nums text-[12px] text-[var(--muted-foreground)]">
                     {category.entry_count}
                   </span>
                 </span>
@@ -113,7 +113,7 @@ export default function CategoryManager({
                       setRenaming({ id: category.id, name: category.name })
                     }
                     aria-label={t("Rename")}
-                    className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+                    className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                   >
                     <Pencil size={13} />
                   </button>
@@ -136,7 +136,7 @@ export default function CategoryManager({
                         void run(() => onDelete(category.id));
                     }}
                     aria-label={t("Delete")}
-                    className="rounded-md p-1 text-[var(--muted-foreground)] transition-colors hover:bg-red-50 hover:text-red-500 disabled:opacity-40"
+                    className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-destructive-soft hover:text-destructive disabled:opacity-40"
                   >
                     <Trash2 size={13} />
                   </button>
@@ -165,7 +165,7 @@ export default function CategoryManager({
             });
           }}
           placeholder={t("New tag name...")}
-          className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+          className="min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
         />
         <button
           type="button"
@@ -176,7 +176,7 @@ export default function CategoryManager({
               if (ok) setNewName("");
             })
           }
-          className="shrink-0 rounded-lg bg-[var(--primary)] p-1.5 text-white transition-opacity disabled:opacity-30"
+          className="shrink-0 rounded-sm bg-[var(--primary)] p-1.5 text-white transition-opacity disabled:opacity-30"
         >
           <Plus size={13} />
         </button>

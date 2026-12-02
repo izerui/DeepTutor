@@ -230,13 +230,13 @@ export default function ProfilePage() {
         </div>
 
         {error && (
-          <div role="alert" className="mb-4 rounded-xl border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--destructive)]">
+          <div role="alert" className="mb-4 rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--destructive)]">
             {error}
           </div>
         )}
 
         {loading ? (
-          <div className="flex items-center justify-center rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6 py-16 text-sm text-[var(--muted-foreground)]">
+          <div className="flex items-center justify-center rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 py-16 text-sm text-[var(--muted-foreground)]">
             {t("Loading…")}
           </div>
         ) : !profile ? null : (
@@ -252,7 +252,7 @@ export default function ProfilePage() {
                   size={80}
                 />
                 <div className="min-w-0">
-                  <h1 className={`${PAGE_TITLE_CLASS} truncate text-[27px] sm:text-[30px]`}>
+                  <h1 className={`${PAGE_TITLE_CLASS} truncate text-[28px] sm:text-[30px]`}>
                     {profile.username}
                   </h1>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[14px] text-[var(--muted-foreground)]">
@@ -283,7 +283,7 @@ export default function ProfilePage() {
             <div className="grid items-start gap-4 lg:grid-cols-2">
             <div className="min-w-0 space-y-4">
             {/* Avatar card */}
-            <div className="rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6">
+            <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6">
               <h2 className="text-[16px] font-semibold text-[var(--foreground)]">
                 {t("Avatar")}
               </h2>
@@ -338,7 +338,7 @@ export default function ProfilePage() {
                         disabled={busy}
                         aria-label={t("Eye face {{n}}", { n: index + 1 })}
                         aria-pressed={active}
-                        className={`flex h-11 w-11 items-center justify-center rounded-xl border bg-[var(--card)] transition-colors disabled:opacity-50 ${
+                        className={`flex h-11 w-11 items-center justify-center rounded-lg border bg-[var(--card)] transition-colors disabled:opacity-50 ${
                           active
                             ? "border-[var(--foreground)] shadow-[inset_0_0_0_1px_var(--foreground)]"
                             : "border-[var(--border)] hover:border-[var(--muted-foreground)]"
@@ -414,7 +414,7 @@ export default function ProfilePage() {
             {profile.can_change_password && profile.must_change_password && (
               <div
                 role="status"
-                className="rounded-xl border border-[color-mix(in_srgb,var(--warning)_30%,transparent)] bg-[var(--warning-surface)] px-4 py-3 text-sm text-[var(--warning-foreground)]"
+                className="rounded-lg border border-[color-mix(in_srgb,var(--warning)_30%,transparent)] bg-[var(--warning-surface)] px-4 py-3 text-sm text-[var(--warning-foreground)]"
               >
                 {t("You are still using the password an administrator gave you. Please set your own below.")}
               </div>
@@ -436,7 +436,7 @@ export default function ProfilePage() {
             {!isAdmin && <DeleteAccountCard />}
 
             {/* Sign out card */}
-            <div className="flex items-center justify-between gap-4 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-6">
+            <div className="flex items-center justify-between gap-4 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6">
               <div>
                 <h2 className="text-[16px] font-semibold text-[var(--foreground)]">
                   {t("Sign out")}

@@ -49,7 +49,7 @@ export default function CreateKindSelector({
               <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--foreground)]">
                 {t(def.labelKey)}
               </div>
-              <div className="truncate text-[11px] leading-snug text-[var(--muted-foreground)]">
+              <div className="truncate text-[12px] leading-snug text-[var(--muted-foreground)]">
                 {t(def.hintKey)}
               </div>
             </div>

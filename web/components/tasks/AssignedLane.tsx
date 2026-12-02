@@ -34,9 +34,9 @@ export function AssignedLane() {
           <li key={task.key} className="w-56 shrink-0">
             <Link
               href={`/start?task=${encodeURIComponent(task.key)}`}
-              className="block rounded-xl border border-[var(--border)] bg-[var(--card)] p-2.5 text-[12.5px] hover:border-[var(--ring)]"
+              className="block rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 text-[12.5px] hover:border-[var(--ring)]"
             >
-              <span className={`rounded-full px-2 py-0.5 text-[10.5px] font-medium ${STATE_TONE[task.state]}`}>
+              <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>
                 {t(STATE_LABEL[task.state])}
               </span>
               <span className="mt-1 block truncate font-medium">{task.title}</span>

@@ -86,7 +86,7 @@ export function OutputFileActions(props: OutputFileActionsProps) {
 }
 
 const actionClass =
-  "inline-flex items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40";
+  "inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40";
 
 function OutputFileActionsInner({
   url,
@@ -202,10 +202,10 @@ function OutputFileActionsInner({
         ) : null}
       </div>
       {asset && open ? (
-        <div className="mt-2 space-y-2 rounded-lg border border-[var(--border)] p-3">
+        <div className="mt-2 space-y-2 rounded-sm border border-[var(--border)] p-3">
           {busy && !storage ? <p role="status">{t("Loading file storage…")}</p> : null}
           {error ? (
-            <p role="alert" className="text-red-600">
+            <p role="alert" className="text-destructive">
               {error}
             </p>
           ) : null}
@@ -224,7 +224,7 @@ function OutputFileActionsInner({
               <button
                 type="button"
                 disabled={busy || (!generatedFile && !storage.cache_files)}
-                className="rounded-md border border-[var(--border)] px-2 py-1 text-[12px] hover:bg-[var(--background)] disabled:opacity-40"
+                className="rounded-xs border border-[var(--border)] px-2 py-1 text-[12px] hover:bg-[var(--background)] disabled:opacity-40"
                 onClick={async () => {
                   setMessage("");
                   if (generatedFile) {
@@ -241,7 +241,7 @@ function OutputFileActionsInner({
           ) : !busy && !removed ? (
             <button
               type="button"
-              className="rounded-md border border-[var(--border)] px-2 py-1 text-[12px] hover:bg-[var(--background)]"
+              className="rounded-xs border border-[var(--border)] px-2 py-1 text-[12px] hover:bg-[var(--background)]"
               onClick={() => void load()}
             >
               {t("Retry")}

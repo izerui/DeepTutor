@@ -113,12 +113,12 @@ export function ModuleOutline({
       {topic.map.modules.map((module, moduleIndex) => (
         <div
           key={module.id}
-          className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]"
+          className="overflow-hidden rounded-sm border border-[var(--border)] bg-[var(--card)]"
         >
           <div>
             <header className="bg-[var(--secondary)] px-4 py-2.5">
               <div className="flex items-baseline gap-2.5">
-                <span className="text-[11px] font-semibold tabular-nums text-[var(--muted-foreground)]">
+                <span className="text-[12px] font-semibold tabular-nums text-[var(--muted-foreground)]">
                   {t("Module {{n}}", { n: moduleIndex + 1 })}
                 </span>
                 {module.name.trim() !== topicName.trim() && (
@@ -126,7 +126,7 @@ export function ModuleOutline({
                     {module.name}
                   </h2>
                 )}
-                <span className="ml-auto shrink-0 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+                <span className="ml-auto shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                   {module.mastered}/{module.total}
                 </span>
               </div>
@@ -167,18 +167,18 @@ export function ModuleOutline({
                         {point.name}
                       </span>
                       {current && (
-                        <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[10px] font-semibold text-[var(--primary)]">
+                        <span className="shrink-0 rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-2 py-0.5 text-[12px] font-semibold text-[var(--primary)]">
                           {t("Next")}
                         </span>
                       )}
                       {point.needs_reassessment ? (
                         // Shown on every width: it is the one status that asks
                         // the learner to do something.
-                        <span className="shrink-0 rounded-full bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-700">
+                        <span className="shrink-0 rounded-full bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground">
                           {statusLabel(point, t)}
                         </span>
                       ) : (
-                        <span className="hidden shrink-0 text-[11px] text-[var(--muted-foreground)] sm:inline">
+                        <span className="hidden shrink-0 text-[12px] text-[var(--muted-foreground)] sm:inline">
                           {statusLabel(point, t)}
                         </span>
                       )}
@@ -272,10 +272,10 @@ function ObjectiveDrawer({
         <>
           <div className="flex items-start justify-between gap-4">
             <div>
-              <div className="flex items-center gap-2 text-[11px] text-[var(--muted-foreground)]">
+              <div className="flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
                 <span>{knowledgeTypeLabel(report.type, t)}</span>
                 {report.needs_reassessment && (
-                  <span className="rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-700">
+                  <span className="rounded-full bg-warning-surface px-2 py-0.5 text-warning-foreground">
                     {t("Needs re-assessment")}
                   </span>
                 )}
@@ -290,7 +290,7 @@ function ObjectiveDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg px-2 py-1 text-[11px] text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+              className="rounded-sm px-2 py-1 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
             >
               {t("Collapse")}
             </button>
@@ -310,7 +310,7 @@ function ObjectiveDrawer({
                     type="button"
                     onClick={() => void applyOverride(false)}
                     disabled={busy}
-                    className="inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--border)] px-3 text-xs font-medium hover:bg-[var(--accent)] disabled:opacity-50"
+                    className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-xs font-medium hover:bg-[var(--accent)] disabled:opacity-50"
                   >
                     {busy ? (
                       <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -330,14 +330,14 @@ function ObjectiveDrawer({
                       onChange={(event) => setNote(event.target.value)}
                       rows={2}
                       maxLength={500}
-                      className="mt-2 w-full resize-none rounded-xl border border-[var(--input)] bg-[var(--background)] p-3 text-xs outline-none focus:border-[var(--ring)]"
+                      className="mt-2 w-full resize-none rounded-lg border border-[var(--input)] bg-[var(--background)] p-3 text-xs outline-none focus:border-[var(--ring)]"
                     />
                   </label>
                   <div className="mt-2 flex justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => setNoteOpen(false)}
-                      className="h-9 rounded-xl px-3 text-xs text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
+                      className="h-9 rounded-lg px-3 text-xs text-[var(--muted-foreground)] hover:bg-[var(--accent)]"
                     >
                       {t("Cancel")}
                     </button>
@@ -345,7 +345,7 @@ function ObjectiveDrawer({
                       type="button"
                       onClick={() => void applyOverride(true)}
                       disabled={busy}
-                      className="inline-flex h-9 items-center gap-2 rounded-xl bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] disabled:opacity-50"
                     >
                       {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                       {t("Confirm mastery")}
@@ -356,13 +356,13 @@ function ObjectiveDrawer({
                 <button
                   type="button"
                   onClick={() => setNoteOpen(true)}
-                  className="inline-flex h-9 items-center gap-2 rounded-xl border border-[var(--border)] px-3 text-xs font-medium hover:bg-[var(--accent)]"
+                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-[var(--border)] px-3 text-xs font-medium hover:bg-[var(--accent)]"
                 >
                   <LockKeyhole className="h-3.5 w-3.5" />
                   {t("I already know this — advance")}
                 </button>
               )}
-              {error && <p className="mt-2 text-xs text-red-600">{error}</p>}
+              {error && <p className="mt-2 text-xs text-destructive">{error}</p>}
             </div>
           )}
         </>

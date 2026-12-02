@@ -34,7 +34,7 @@ export function PageCustomizeButton({
           aria-haspopup="dialog"
           disabled={loading}
           onClick={() => (error ? reload() : setOpen(true))}
-          className={`inline-flex h-8 items-center justify-center gap-2 rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring ${compact ? 'w-8' : 'px-3 text-xs'}`}
+          className={`inline-flex h-8 items-center justify-center gap-2 rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring ${compact ? 'w-8' : 'px-3 text-xs'}`}
         >
           <SlidersHorizontal size={15} strokeWidth={1.7} />
           {!compact && <span>{t('customize.title')}</span>}

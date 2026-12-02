@@ -32,11 +32,11 @@ export type AnnotationColor = (typeof ANNOTATION_COLORS)[number];
  * annotation is read back.
  */
 export const ANNOTATION_SWATCH: Record<AnnotationColor, string> = {
-  yellow: "#facd5a",
-  green: "#8cdb94",
-  blue: "#7ac0fa",
-  pink: "#faa1c7",
-  purple: "#c7aefa",
+  yellow: "#F6D77A",
+  green: "#A9D3B0",
+  blue: "#A9C6EC",
+  pink: "#F2B1C4",
+  purple: "#C9B8EE",
 };
 
 export interface MaterialInfo {

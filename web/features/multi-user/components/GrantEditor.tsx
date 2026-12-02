@@ -65,7 +65,7 @@ function CheckRow({
   onToggle: () => void;
 }) {
   return (
-    <label className="flex cursor-pointer items-start gap-2 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-2 text-[var(--foreground)]">
+    <label className="flex cursor-pointer items-start gap-2 rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-2 text-[var(--foreground)]">
       <input
         type="checkbox"
         checked={checked}
@@ -76,7 +76,7 @@ function CheckRow({
       <span className="min-w-0">
         <span className="block truncate">{label}</span>
         {description ? (
-          <span className="block truncate text-[11px] text-[var(--muted-foreground)]">
+          <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
             {description}
           </span>
         ) : null}
@@ -106,9 +106,9 @@ function ModeSwitch({
 }) {
   const { t } = useTranslation();
   const base =
-    "rounded-md px-2 py-0.5 text-[11px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45";
+    "rounded-xs px-2 py-0.5 text-[12px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-45";
   return (
-    <div className="mb-2 inline-flex gap-1 rounded-lg bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] p-0.5">
+    <div className="mb-2 inline-flex gap-1 rounded-sm bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] p-0.5">
       <button
         type="button"
         disabled={disabled}
@@ -278,9 +278,9 @@ export function GrantEditor({ userId }: { userId: string }) {
 
   const statusTone =
     saveState === "error"
-      ? "text-red-600"
+      ? "text-destructive"
       : saveState === "saved" && !dirty
-        ? "text-emerald-700"
+        ? "text-success-foreground"
         : "text-[var(--muted-foreground)]";
 
   const toolsSummary =
@@ -316,7 +316,7 @@ export function GrantEditor({ userId }: { userId: string }) {
                 {t("Admin resources stay linked server-side; users only receive allowed access.")}
               </p>
             </div>
-            <div className="flex flex-wrap gap-1.5 text-[11px] text-[var(--muted-foreground)]">
+            <div className="flex flex-wrap gap-1.5 text-[12px] text-[var(--muted-foreground)]">
               <span className="rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-2 py-1">
                 {t("{{count}} models", { count: selectedModelCount })}
               </span>
@@ -341,7 +341,7 @@ export function GrantEditor({ userId }: { userId: string }) {
                 {(resources?.models.llm || []).map((profile) => (
                   <div
                     key={profile.profile_id}
-                    className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-2"
+                    className="rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-2"
                   >
                     <div className="mb-1 truncate text-[var(--muted-foreground)]">
                       {profile.name}
@@ -428,7 +428,7 @@ export function GrantEditor({ userId }: { userId: string }) {
                 onCustom={() => setToolList("mcp_tools", [])}
               />
               {grant.mcp_tools === null ? (
-                <p className="px-1 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                <p className="px-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                   {t("MCP tools proxy host-side capabilities, so they stay denied by default. Switch to Custom to assign specific services.")}
                 </p>
               ) : null}
@@ -450,7 +450,7 @@ export function GrantEditor({ userId }: { userId: string }) {
                             ),
                           )
                         }
-                        className="rounded px-1.5 py-0.5 text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
+                        className="rounded-xs px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
                       >
                         {t("All")}
                       </button>
@@ -458,7 +458,7 @@ export function GrantEditor({ userId }: { userId: string }) {
                         type="button"
                         disabled={controlsDisabled}
                         onClick={() => setToolList("mcp_tools", [])}
-                        className="rounded px-1.5 py-0.5 text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
+                        className="rounded-xs px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-50"
                       >
                         {t("None")}
                       </button>
@@ -536,7 +536,7 @@ export function GrantEditor({ userId }: { userId: string }) {
           <button
             onClick={save}
             disabled={controlsDisabled || !dirty}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--foreground)] px-3 py-1.5 text-xs font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-xs font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
           >
             {saving ? (
               <Loader2 className="h-3 w-3 animate-spin" />

@@ -100,7 +100,7 @@ export function ModelCapabilityFields({
                 });
           return (
             <label key={key} className="block">
-              <span className="mb-1 block text-[11.5px] text-[var(--muted-foreground)]">
+              <span className="mb-1 block text-[12px] text-[var(--muted-foreground)]">
                 {t(label)}
               </span>
               <span className="relative block">
@@ -128,7 +128,7 @@ export function ModelCapabilityFields({
           );
         })}
       </div>
-      <p className="mt-1.5 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
         {t(
           "Override what DeepTutor assumes about this model. Auto follows the built-in tables.",
         )}

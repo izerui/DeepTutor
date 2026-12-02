@@ -9,6 +9,7 @@ import { DEFAULT_TASK_COLORS, type TaskColors, type TaskStatus } from '@/lib/tas
 
 const statuses: TaskStatus[] = ['todo', 'doing', 'done']
 const swatches = [
+  // design:user-palette-start（用户自己挑的颜色，保留原有取值）
   '#2563eb',
   '#4f46e5',
   '#8b5cf6',
@@ -21,6 +22,7 @@ const swatches = [
   '#65a30d',
   '#a16207',
   '#64748b',
+  // design:user-palette-end
 ]
 
 type SaveColors = (colors: TaskColors, onSuccess: () => void) => void
@@ -54,7 +56,7 @@ export default function TaskColorPicker({
         aria-expanded={open}
         aria-haspopup="dialog"
         onClick={() => setOpen(value => !value)}
-        className={`dt-page-action inline-flex h-9 items-center gap-2 rounded-lg px-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40 ${open ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'}`}
+        className={`dt-page-action inline-flex h-9 items-center gap-2 rounded-sm px-3 text-[13px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40 ${open ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'}`}
       >
         <Palette size={15} strokeWidth={1.7} />
         {t('tasks.colors')}
@@ -125,7 +127,7 @@ function ColorPanel({
           aria-label={t('Close')}
           disabled={busy}
           onClick={onClose}
-          className="rounded-md p-1 text-muted-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
+          className="rounded-xs p-1 text-muted-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <X size={14} strokeWidth={1.7} />
         </button>
@@ -134,7 +136,7 @@ function ColorPanel({
         <div
           role="group"
           aria-label={t('tasks.status')}
-          className="flex gap-1 rounded-xl bg-muted/65 p-1"
+          className="flex gap-1 rounded-lg bg-muted/65 p-1"
         >
           {statuses.map(key => (
             <button
@@ -147,7 +149,7 @@ function ColorPanel({
                 setStatus(key)
                 setHex(draft[key])
               }}
-              className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg px-1 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${status === key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
+              className={`flex min-w-0 flex-1 items-center justify-center gap-1.5 rounded-sm px-1 py-2 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 ${status === key ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground hover:text-foreground'}`}
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
@@ -168,7 +170,7 @@ function ColorPanel({
                 aria-pressed={selected}
                 disabled={busy}
                 onClick={() => choose(color)}
-                className="group flex h-10 items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40"
+                className="group flex h-10 items-center justify-center rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 disabled:opacity-40"
               >
                 <span
                   className={`flex h-7 w-7 items-center justify-center rounded-full text-white transition-transform duration-150 group-hover:scale-110 ${selected ? 'ring-2 ring-foreground/65 ring-offset-[3px] ring-offset-popover' : ''}`}
@@ -180,10 +182,10 @@ function ColorPanel({
             )
           })}
         </div>
-        <div className="mt-4 flex items-center justify-between gap-3 rounded-xl bg-muted/45 px-3 py-2">
+        <div className="mt-4 flex items-center justify-between gap-3 rounded-lg bg-muted/45 px-3 py-2">
           <span className="text-xs text-muted-foreground">{t('Custom')}</span>
           <span className="flex items-center gap-2">
-            <span className="relative flex h-6 w-6 items-center justify-center rounded-md focus-within:ring-2 focus-within:ring-ring/40">
+            <span className="relative flex h-6 w-6 items-center justify-center rounded-xs focus-within:ring-2 focus-within:ring-ring/40">
               <span
                 aria-hidden
                 className="h-3.5 w-3.5 rounded-full shadow-[inset_0_0_0_1px_rgba(0,0,0,0.08)]"
@@ -211,7 +213,7 @@ function ColorPanel({
                 if (/^#[0-9a-f]{6}$/i.test(value))
                   setDraft(current => ({ ...current, [status]: value }))
               }}
-              className="w-[76px] rounded bg-transparent py-1 text-right font-mono text-xs uppercase tracking-wide outline-none focus-visible:ring-2 focus-visible:ring-ring/40 aria-[invalid=true]:text-destructive"
+              className="w-[76px] rounded-xs bg-transparent py-1 text-right font-mono text-xs uppercase tracking-wide outline-none focus-visible:ring-2 focus-visible:ring-ring/40 aria-[invalid=true]:text-destructive"
             />
           </span>
         </div>
@@ -237,7 +239,7 @@ function ColorPanel({
           type="button"
           disabled={busy || !validHex || !changed}
           onClick={() => onSave(draft, onClose)}
-          className="rounded-lg bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 disabled:opacity-40"
+          className="rounded-sm bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 disabled:opacity-40"
         >
           {t('kanban.save')}
         </button>

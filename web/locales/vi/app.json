@@ -1329,7 +1329,6 @@
   "Animator settings": "Cài đặt hoạt ảnh",
   "Visualize settings": "Cài đặt trực quan hóa",
   "Research settings": "Cài đặt nghiên cứu",
-  "Confirm": "Xác nhận",
   "Confirmed": "Đã xác nhận",
   "Edit any field to update settings.": "Chỉnh sửa bất kỳ trường nào để cập nhật cài đặt.",
   "Confirm settings to enable sending.": "Xác nhận cài đặt để bật chức năng gửi.",
@@ -6879,5 +6878,6 @@
   "Filter by kind": "Lọc theo loại",
   "Search courses, books and practice sets": "Tìm khóa học, sách và bộ bài tập",
   "Nothing new in the learning market yet.": "Chợ học tập chưa có nội dung mới.",
-  "Nothing of this kind yet.": "Chưa có nội dung loại này."
+  "Nothing of this kind yet.": "Chưa có nội dung loại này.",
+  "Use these settings": "Dùng các cài đặt này"
 }

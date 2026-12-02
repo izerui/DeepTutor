@@ -9,7 +9,7 @@ import { downloadSetReport, getReport, type PracticeReport } from "@/lib/practic
 import { formatDate } from "./practice-format";
 import { AttemptReview, OptionBars } from "./SetReview";
 
-const sectionClass = "space-y-3 rounded-xl border border-[var(--border)] p-4";
+const sectionClass = "space-y-3 rounded-lg border border-[var(--border)] p-4";
 const titleClass = "text-[13.5px] font-medium text-[var(--foreground)]";
 const hintClass = "text-[12px] leading-relaxed text-[var(--muted-foreground)]";
 
@@ -51,14 +51,14 @@ export function SetResults({ setId, initiallyOpen = false }: { setId: string; in
       ) : error ? (
         <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>
       ) : !report ? (
-        <div aria-busy="true" className="h-20 animate-pulse rounded-xl bg-[var(--muted)]" />
+        <div aria-busy="true" className="h-20 animate-pulse rounded-lg bg-[var(--muted)]" />
       ) : report.students.length === 0 ? (
         <p className={hintClass}>{t("Nobody has joined this practice set yet.")}</p>
       ) : (
         <div className="space-y-4">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[560px] text-[12.5px]">
-              <thead className="text-left text-[11.5px] text-[var(--muted-foreground)]">
+              <thead className="text-left text-[12px] text-[var(--muted-foreground)]">
                 <tr>
                   <th className="px-2 py-1.5">{t("Learner")}</th>
                   <th className="px-2 py-1.5">{t("First score")}</th>
@@ -82,13 +82,13 @@ export function SetResults({ setId, initiallyOpen = false }: { setId: string; in
                     </td>
                     <td className="px-2 py-1.5">
                       {learner.latest_submission_id && (
-                        <button type="button" className="text-[11.5px] text-[var(--primary)] hover:underline"
+                        <button type="button" className="text-[12px] text-[var(--primary)] hover:underline"
                           onClick={() => setReviewing(learner.latest_submission_id ?? null)}>
                           {t("Review answers")}
                         </button>
                       )}
                       {(learner.ungraded ?? 0) > 0 && (
-                        <span className="ml-1 rounded-full bg-amber-100 px-1.5 text-[11px] text-amber-800">
+                        <span className="ml-1 rounded-full bg-warning-surface px-1.5 text-[12px] text-warning-foreground">
                           {t("{{count}} not graded", { count: learner.ungraded })}
                         </span>
                       )}

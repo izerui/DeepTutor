@@ -1330,7 +1330,6 @@
   "Animator settings": "Paramètres d'animation",
   "Visualize settings": "Paramètres de visualisation",
   "Research settings": "Paramètres de recherche",
-  "Confirm": "Confirmer",
   "Confirmed": "Confirmé",
   "Edit any field to update settings.": "Modifiez n'importe quel champ pour mettre à jour les paramètres.",
   "Confirm settings to enable sending.": "Confirmez les paramètres pour activer l'envoi.",
@@ -6925,5 +6924,6 @@
   "Filter by kind": "Filtrer par type",
   "Search courses, books and practice sets": "Rechercher des cours, livres et séries d'exercices",
   "Nothing new in the learning market yet.": "Rien de nouveau sur le marché d'apprentissage pour l'instant.",
-  "Nothing of this kind yet.": "Rien de ce type pour l'instant."
+  "Nothing of this kind yet.": "Rien de ce type pour l'instant.",
+  "Use these settings": "Utiliser ces réglages"
 }

@@ -41,7 +41,7 @@ export default function LearningProgressPage() {
     <FeaturePage>
       <PageHeader title={t("Learning progress")} description={t("Review your own reading and learning activity.")} />
       {error ? (
-        <p className="mt-8 text-sm text-red-600">{t("Unable to load learning progress")}</p>
+        <p className="mt-8 text-sm text-destructive">{t("Unable to load learning progress")}</p>
       ) : records === null ? (
         <p className="mt-8 text-sm text-[var(--muted-foreground)]">{t("Loading progress")}</p>
       ) : !hasRecords ? (
@@ -49,11 +49,11 @@ export default function LearningProgressPage() {
       ) : (
         <>
           <div className="mt-6 grid grid-cols-2 gap-3">
-            <div className="rounded-md border border-[var(--border)] p-4">
+            <div className="rounded-xs border border-[var(--border)] p-4">
               <span className="block text-xs text-[var(--muted-foreground)]">{t("Materials")}</span>
               <strong className="mt-1 block text-xl">{progress.length}</strong>
             </div>
-            <div className="rounded-md border border-[var(--border)] p-4">
+            <div className="rounded-xs border border-[var(--border)] p-4">
               <span className="block text-xs text-[var(--muted-foreground)]">{t("Recent learning actions")}</span>
               <strong className="mt-1 block text-xl">{activities.length}</strong>
             </div>
@@ -65,7 +65,7 @@ export default function LearningProgressPage() {
             ) : (
               <ul className="mt-3 grid gap-3">
                 {progress.map((record) => (
-                  <li key={record.material_id} className="rounded-md border border-[var(--border)] p-4">
+                  <li key={record.material_id} className="rounded-xs border border-[var(--border)] p-4">
                     <div className="flex items-center justify-between gap-3">
                       <span className="min-w-0 truncate font-medium">{materialTitles[record.material_id] || record.material_id}</span>
                       <span className="text-xs text-[var(--muted-foreground)]">
@@ -97,7 +97,7 @@ export default function LearningProgressPage() {
             ) : (
               <ul className="mt-3 grid gap-3">
                 {activities.map((record) => (
-                  <li key={record.activity_id} className="rounded-md border border-[var(--border)] p-4">
+                  <li key={record.activity_id} className="rounded-xs border border-[var(--border)] p-4">
                     <span className="font-medium">{materialTitles[record.material_id] || record.material_id}</span>
                     <span className="mt-1 block text-xs text-[var(--muted-foreground)]">
                       {record.action} · {record.extension_id} · {t("Locator")} {record.locator}

@@ -94,7 +94,7 @@ export default function CliAppsSection() {
           "Command-line tools from the CLI-Anything catalog. Once enabled, the chat agent can call them directly.",
         )}
         meta={
-          <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[10.5px] font-medium text-[var(--muted-foreground)]">
+          <span className="rounded-full border border-[var(--border)] bg-[var(--card)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
             {t("{{count}} available to you", { count: usable })}
           </span>
         }
@@ -211,7 +211,7 @@ function Installed({
         </Banner>
       )}
 
-      <ul className="overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--card)]">
+      <ul className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
         {apps.map((app, index) => (
           <li
             key={app.id}
@@ -229,7 +229,7 @@ function Installed({
                   <span className="text-[14px] font-semibold tracking-tight text-[var(--foreground)]">
                     {app.display_name}
                   </span>
-                  <code className="rounded bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--muted-foreground)]">
+                  <code className="rounded-xs bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] px-1.5 py-0.5 font-mono text-[12px] text-[var(--muted-foreground)]">
                     {app.tool_name}
                   </code>
                   <TrustChip trust={app.trust} pinned={Boolean(app.pin)} />
@@ -245,7 +245,7 @@ function Installed({
                     {app.description}
                   </p>
                 )}
-                <p className="mt-1.5 text-[11px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                <p className="mt-1.5 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                   {app.installed_at
                     ? t("Installed {{when}}", {
                         when: formatDay(app.installed_at, i18n.language),
@@ -254,7 +254,7 @@ function Installed({
                   {app.pin ? ` · ${app.pin.slice(0, 12)}` : ""}
                 </p>
                 {!app.granted && (
-                  <p className="mt-2 inline-flex items-center gap-1.5 text-[11.5px] text-[var(--muted-foreground)]">
+                  <p className="mt-2 inline-flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
                     <Lock size={11} />
                     {t(
                       "Not assigned to your account. An administrator has to grant it before you can use it.",
@@ -295,7 +295,7 @@ function Installed({
                         void act(app.id, () => uninstallCliApp(app.id));
                       }}
                       aria-label={t("Uninstall")}
-                      className="rounded-md p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-red-500 disabled:opacity-50"
+                      className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-destructive disabled:opacity-50"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -307,7 +307,7 @@ function Installed({
         ))}
       </ul>
 
-      <p className="text-[11.5px] text-[var(--muted-foreground)]">
+      <p className="text-[12px] text-[var(--muted-foreground)]">
         {t("Installed under")}{" "}
         <span className="font-mono text-[color-mix(in_srgb,var(--foreground)_65%,transparent)]">
           {"data/cli-apps"}
@@ -462,7 +462,7 @@ function Store({
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           placeholder={t("Search CLI apps…")}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[var(--ring)]"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[var(--ring)]"
           spellCheck={false}
         />
       </div>
@@ -514,7 +514,7 @@ function Store({
             ))}
           </ul>
           <div className="flex items-center justify-center gap-3 pt-1">
-            <span className="text-[11.5px] text-[var(--muted-foreground)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               {t("{{shown}} of {{total}} apps", {
                 shown: entries.length,
                 total,
@@ -557,7 +557,7 @@ function EntryCard({
           onOpen();
         }
       }}
-      className="group flex cursor-pointer flex-col rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
+      className="group flex cursor-pointer flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
     >
       <div className="flex items-start gap-2.5">
         <BrandIcon namespace="cli" id={entry.id} name={entry.display_name} />
@@ -645,7 +645,7 @@ function EntryDetail({
           id={entry.id}
           name={entry.display_name}
           size="lg"
-          className="rounded-xl"
+          className="rounded-lg"
         />
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
@@ -678,11 +678,11 @@ function EntryDetail({
       )}
       {entry.installable && (
         <Field label={t("Installs")}>
-          <code className="break-all font-mono text-[11.5px] text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">
+          <code className="break-all font-mono text-[12px] text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">
             {entry.install_target}
           </code>
           {!entry.pinned && (
-            <span className="mt-1.5 block text-[11.5px] text-amber-700">
+            <span className="mt-1.5 block text-[12px] text-warning-foreground">
               {t(
                 "This resolves to whatever that source publishes today — it is not pinned to a reviewed revision.",
               )}
@@ -692,7 +692,7 @@ function EntryDetail({
       )}
       {entry.installable && (
         <Field label={t("Tool name in chat")}>
-          <code className="font-mono text-[11.5px] text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">
+          <code className="font-mono text-[12px] text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">
             {`cli_${entry.id}`}
           </code>
         </Field>
@@ -737,7 +737,7 @@ function EntryDetail({
           )}
         </Banner>
       ) : (
-        <div className="space-y-3 rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-5 py-5">
+        <div className="space-y-3 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-5 py-5">
           {error !== null && (
             <Banner tone="error">{error || t("Something went wrong.")}</Banner>
           )}
@@ -746,7 +746,7 @@ function EntryDetail({
               type="button"
               onClick={() => void install()}
               disabled={installing}
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {installing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -757,7 +757,7 @@ function EntryDetail({
               )}
               {entry.installed ? t("Reinstall") : t("Install")}
             </button>
-            <span className="text-[11.5px] text-[var(--muted-foreground)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               {installing
                 ? t(
                     "This can take a few minutes — it builds a fresh environment.",
@@ -766,11 +766,11 @@ function EntryDetail({
             </span>
           </div>
           {log && (
-            <details className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)]">
+            <details className="rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_60%,transparent)]">
               <summary className="cursor-pointer px-3 py-2 text-[12px] font-medium text-[var(--muted-foreground)]">
                 {t("Install output")}
               </summary>
-              <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-all px-3 pb-3 font-mono text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+              <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-all px-3 pb-3 font-mono text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                 {log}
               </pre>
             </details>
@@ -784,13 +784,13 @@ function EntryDetail({
 // ── small parts ──────────────────────────────────────────────────────────
 
 const secondaryButton =
-  "inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-60";
+  "inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-60";
 
 const okChip =
-  "inline-flex shrink-0 items-center gap-1 rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600";
+  "inline-flex shrink-0 items-center gap-1 rounded-xs bg-success-surface px-1.5 py-0.5 text-[12px] font-medium text-success";
 
 const warnChip =
-  "inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10.5px] font-medium text-amber-700";
+  "inline-flex shrink-0 items-center gap-1 rounded-full border border-warning-line bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground";
 
 /**
  * Where the code came from, and whether the install is fixed to one revision.
@@ -803,7 +803,7 @@ function TrustChip({ trust, pinned }: { trust: string; pinned: boolean }) {
   const { t } = useTranslation();
   if (trust === "first-party") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10.5px] font-medium text-emerald-700">
+      <span className="inline-flex items-center gap-1 rounded-full border border-success-line bg-success-surface px-2 py-0.5 text-[12px] font-medium text-success-foreground">
         <ShieldCheck size={9} />
         {t("Pinned")}
       </span>
@@ -856,8 +856,8 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3">
-      <div className="mb-1.5 block text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+    <div className="rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3">
+      <div className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
         {label}
       </div>
       <div className="text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
@@ -875,13 +875,13 @@ function Banner({
   children: React.ReactNode;
 }) {
   const styles = {
-    error: "border-red-500/40 bg-red-500/5 text-red-500",
-    warn: "border-amber-500/25 bg-amber-500/10 text-amber-700",
+    error: "border-destructive-line bg-destructive-soft text-destructive",
+    warn: "border-warning-line bg-warning-surface text-warning-foreground",
     info: "border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] text-[var(--muted-foreground)]",
   }[tone];
   return (
     <div
-      className={`rounded-lg border px-3 py-2 text-[12.5px] leading-relaxed ${styles}`}
+      className={`rounded-sm border px-3 py-2 text-[12.5px] leading-relaxed ${styles}`}
     >
       {children}
     </div>
@@ -907,7 +907,7 @@ function Empty({
 }) {
   return (
     <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
-      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
+      <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
         <Terminal size={18} />
       </div>
       <p className="text-[14px] font-medium text-[var(--foreground)]">
@@ -944,7 +944,7 @@ function TabButton({
     >
       {label}
       {typeof count === "number" && (
-        <span className="ml-2 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-normal text-[var(--muted-foreground)]">
+        <span className="ml-2 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-normal text-[var(--muted-foreground)]">
           {count}
         </span>
       )}

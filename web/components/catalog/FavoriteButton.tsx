@@ -62,14 +62,14 @@ export function FavoriteButton({
         }}
         className={
           compact
-            ? `rounded-full p-1 transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${on ? "text-rose-600" : "text-[var(--muted-foreground)]"}`
-            : `inline-flex h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3 text-[12.5px] font-medium transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${on ? "text-rose-600" : "text-[var(--foreground)]"}`
+            ? `rounded-full p-1 transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${on ? "text-destructive" : "text-[var(--muted-foreground)]"}`
+            : `inline-flex h-8 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[12.5px] font-medium transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${on ? "text-destructive" : "text-[var(--foreground)]"}`
         }
       >
         <Heart size={compact ? 14 : 13} aria-hidden fill={on ? "currentColor" : "none"} />
         {!compact && (on ? t("Favorited") : t("Favorite"))}
       </button>
-      {error && <span role="alert" className={compact ? "sr-only" : "text-[12px] text-red-600"}>{error}</span>}
+      {error && <span role="alert" className={compact ? "sr-only" : "text-[12px] text-destructive"}>{error}</span>}
     </span>
   );
 }

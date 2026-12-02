@@ -61,7 +61,7 @@ export default function WhisperComposer({
                 ? t("Message as visitor…")
                 : t("Counselor line as trainee…")
             }
-            className="min-h-[2.75rem] flex-1 resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-[2.75rem] flex-1 resize-none rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 py-2.5 text-sm outline-none transition-colors focus:border-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-60"
             aria-label={
               seat === "visitor" ? t("Visitor message") : t("Trainee message")
             }
@@ -70,7 +70,7 @@ export default function WhisperComposer({
             type="button"
             onClick={onSend}
             disabled={sendDisabled || !draft.trim()}
-            className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[var(--primary)] px-3.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t("Send")}
           >
             {busy ? (
@@ -82,7 +82,7 @@ export default function WhisperComposer({
           </button>
         </div>
         {busy && (
-          <p className="text-[11px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {t("Waiting…")}
           </p>
         )}
@@ -92,7 +92,7 @@ export default function WhisperComposer({
               type="button"
               onClick={onEnd}
               disabled={endDisabled}
-              className="rounded-lg border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--ring)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-sm border border-[var(--border)] px-3 py-1.5 text-xs font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--ring)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {t("End session")}
             </button>

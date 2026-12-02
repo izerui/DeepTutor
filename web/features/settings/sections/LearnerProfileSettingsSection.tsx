@@ -66,14 +66,14 @@ export default function LearnerProfileSettingsPage() {
               max={key === "age" ? 120 : undefined}
               value={profile[key] ?? ""}
               onChange={(event) => update(key, event.target.value)}
-              className="rounded-md border border-[var(--border)] bg-[var(--background)] px-3 py-2"
+              className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-3 py-2"
             />
           </label>
         ))}
       </div>
       <div className="mt-6 flex items-center gap-3">
         {status === "error" && (
-          <span className="text-sm text-red-600">
+          <span className="text-sm text-destructive">
             {t("Unable to save profile")}
           </span>
         )}

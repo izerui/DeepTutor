@@ -59,7 +59,7 @@ export default function BankScopeRail({
   const { t } = useTranslation();
 
   const chipClass = (active: boolean) =>
-    `inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] transition-colors ${
+    `inline-flex shrink-0 items-center gap-1.5 rounded-sm px-2.5 py-1.5 text-[12.5px] transition-colors ${
       active
         ? "bg-[var(--foreground)] font-medium text-[var(--background)]"
         : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
@@ -83,7 +83,7 @@ export default function BankScopeRail({
             {t(label)}
             {!collectionMode && (
               <span
-                className={`tabular-nums text-[11px] ${
+                className={`tabular-nums text-[12px] ${
                   active ? "text-[color-mix(in_srgb,var(--background)_70%,transparent)]" : "text-[var(--muted-foreground)]"
                 }`}
               >
@@ -110,7 +110,7 @@ export default function BankScopeRail({
             <span className="max-w-[10rem] truncate">{category.name}</span>
             {!collectionMode && (
               <span
-                className={`tabular-nums text-[11px] ${
+                className={`tabular-nums text-[12px] ${
                   active ? "text-[color-mix(in_srgb,var(--background)_70%,transparent)]" : "text-[var(--muted-foreground)]"
                 }`}
               >

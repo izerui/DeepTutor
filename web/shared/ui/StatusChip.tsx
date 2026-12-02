@@ -10,7 +10,7 @@ export interface StatusChipProps extends HTMLAttributes<HTMLSpanElement> {
 
 const tones: Record<StatusTone, string> = {
   neutral: "bg-muted text-muted-foreground",
-  info: "bg-info-surface text-info-foreground",
+  info: "bg-[var(--inset)] text-ink-tag",
   success: "bg-success-surface text-success-foreground",
   warning: "bg-warning-surface text-warning-foreground",
   danger: "bg-destructive/10 text-destructive",

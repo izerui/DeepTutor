@@ -95,3 +95,10 @@
 - 验证：typecheck、contracts、architecture 通过；vitest 322 文件 1870 全过；node 1470 全过；eslint 0 error；i18n parity OK；1280 / 1920 / 2560 实测内容宽度分别为 1180 / 1360 / 1520，聊天和日历不受限宽影响，个人资料统计块颜色为 #F3F1EB。学习流程回环 15/16，失败的“聊天引用”一项在改动前的代码上同样失败。
 - 对比页 docs/design/review/ 已删除。
 
+
+## DESIGN.md 改为 Google 官方格式，原型和产品按规范收敛（2026-12-02，未提交）
+- 参照 open-web-agents 的做法（会话 4e92b1ce）和 awesome-design-md。用户在对比页选定 1A 2A 3C 4A 5A：状态色统一成原型三色；最小 12px；英文数字 Inter Tight + 思源宋体，随仓库打包（web/app/fonts，原型共用）；去掉信息蓝和零散蓝紫色；空状态写「还没有…」、按钮写结果。
+- 规范：DESIGN.md 开头加机器可读参数（101 色、23 档字号、10 档圆角、间距、动效、55 个组件），正文按官方章节重排，新增文案规范、该做与不该做、迭代步骤、已知缺口；新增预览页 prototype/design-preview.html；新增 `npm run design:check`、`npm run design:lint`。AGENTS.md 加「前端设计规则」，新增 CLAUDE.md / web/CLAUDE.md 引用 AGENTS.md。
+- 原型：177 色合并为 101 色（146 处近似色），删掉设置页里不再显示的旧主题色板；日历课时标记去蓝；零散字号 10 处、圆角归档（胶囊全圆角）；三处「确定」按钮改写；绿色标签字加深到 #2C5C40（对比度）。用户看过改前改后对比页后确认。
+- 产品：约 1100 处组件库彩色换成规范色（状态按含义映射，分类色改中性或身份色）；去掉 --info 系列；约 1240 处 10–11.5px 字放大到 12px，零散字号归档；圆角类名改为与规范同名同值（约 2750 处，Tailwind borderRadius 重新定义，取消不带档位的 rounded）；Geist / Lora 换成打包的 Inter Tight / 思源宋体；中文 46 处「暂无」改为「还没有…」，「确定」按钮改为「用这些设置」（13 种语言）；代码块、阅读划词条等深色表面改用规范色。
+- 验证：design:check 通过、design:lint 0 错误；typecheck、contracts、architecture 通过；vitest 322 文件 1870 全过；node 1471 全过；eslint 0 error；生产构建通过，字体 101 片随构建产出。i18n:audit 的 ko 缺 3 条与 14 个文件的字面量提示在改动前就有。学习流程回环 14/15，失败的「聊天引用」在改动前的代码上同样失败（重放时是选区出现前页面还在下移，属于时序问题）。

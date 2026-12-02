@@ -315,26 +315,26 @@ export default function SpineEditor({
                   onChange={(e) =>
                     updateChapter(idx, { title: e.target.value })
                   }
-                  className="flex-1 rounded-lg border border-transparent bg-transparent px-2 py-1 text-base font-semibold text-[var(--foreground)] outline-none focus:border-[var(--border)]"
+                  className="flex-1 rounded-sm border border-transparent bg-transparent px-2 py-1 text-base font-semibold text-[var(--foreground)] outline-none focus:border-[var(--border)]"
                 />
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => move(idx, -1)}
                     disabled={idx === 0}
-                    className="rounded-md border border-[var(--border)] p-1 text-[var(--muted-foreground)] disabled:opacity-30"
+                    className="rounded-xs border border-[var(--border)] p-1 text-[var(--muted-foreground)] disabled:opacity-30"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => move(idx, 1)}
                     disabled={idx === chapters.length - 1}
-                    className="rounded-md border border-[var(--border)] p-1 text-[var(--muted-foreground)] disabled:opacity-30"
+                    className="rounded-xs border border-[var(--border)] p-1 text-[var(--muted-foreground)] disabled:opacity-30"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
                   <button
                     onClick={() => remove(idx)}
-                    className="rounded-md border border-rose-300/60 p-1 text-rose-500 hover:bg-rose-50"
+                    className="rounded-xs border border-destructive-line/60 p-1 text-destructive hover:bg-destructive-soft"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -353,7 +353,7 @@ export default function SpineEditor({
                       <span
                         tabIndex={0}
                         role="note"
-                        className="cursor-help text-[10px] opacity-60"
+                        className="cursor-help text-[12px] opacity-60"
                       >
                         ⓘ
                       </span>
@@ -366,7 +366,7 @@ export default function SpineEditor({
                         content_type: e.target.value as ContentType,
                       })
                     }
-                    className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)]"
+                    className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)]"
                   >
                     {CONTENT_TYPE_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -374,7 +374,7 @@ export default function SpineEditor({
                       </option>
                     ))}
                   </select>
-                  <span className="mt-1 block text-[11px] leading-snug text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                  <span className="mt-1 block text-[12px] leading-snug text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
                     {t(
                       CONTENT_TYPE_OPTIONS.find(
                         (o) => o.value === chapter.content_type,
@@ -391,7 +391,7 @@ export default function SpineEditor({
                       updateChapter(idx, { summary: e.target.value })
                     }
                     placeholder={t("Optional one-line description")}
-                    className="mt-1 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)]"
+                    className="mt-1 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)]"
                   />
                 </label>
               </div>
@@ -409,7 +409,7 @@ export default function SpineEditor({
                     })
                   }
                   rows={3}
-                  className="mt-1 w-full resize-none rounded-md border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)]"
+                  className="mt-1 w-full resize-none rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)]"
                 />
               </label>
             </div>
@@ -417,7 +417,7 @@ export default function SpineEditor({
 
           <button
             onClick={addChapter}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--primary)]"
+            className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] bg-[var(--card)] px-3 py-2 text-sm font-medium text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--primary)]"
           >
             <Plus className="h-4 w-4" /> {t("Add chapter")}
           </button>
@@ -427,7 +427,7 @@ export default function SpineEditor({
       <footer className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_60%,transparent)] px-6 py-3">
         <div className="mx-auto flex w-full max-w-3xl flex-wrap items-center justify-between gap-3">
           {/* Confirming here starts dozens of model calls. Say so first. */}
-          <div className="flex items-center gap-3 text-[11px] text-[var(--muted-foreground)]">
+          <div className="flex items-center gap-3 text-[12px] text-[var(--muted-foreground)]">
             <span className="inline-flex items-center gap-1">
               <Layers className="h-3 w-3" />
               {t("{{count}} chapters", { count: chapters.length })}
@@ -461,7 +461,7 @@ export default function SpineEditor({
                   type="button"
                   onClick={() => setTypesOpen((current) => !current)}
                   aria-expanded={typesOpen}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-[7px] text-[11px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 py-[7px] text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:text-[var(--foreground)]"
                 >
                   <Blocks className="h-3 w-3" />
                   {blockTypes.length === typeCatalog.length
@@ -476,14 +476,14 @@ export default function SpineEditor({
                   />
                 </button>
                 {typesOpen && (
-                  <div className="dt-detail-in absolute bottom-full right-0 z-40 mb-1.5 w-64 rounded-xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-lg">
-                    <p className="px-1.5 pb-1.5 text-[11px] leading-snug text-[var(--muted-foreground)]">
+                  <div className="dt-detail-in absolute bottom-full right-0 z-40 mb-1.5 w-64 rounded-lg border border-[var(--border)] bg-[var(--card)] p-2 shadow-lg">
+                    <p className="px-1.5 pb-1.5 text-[12px] leading-snug text-[var(--muted-foreground)]">
                       {t(
                         "Kinds of content the chapters may contain. Each one is a separate model call per chapter.",
                       )}
                     </p>
                     <ul className="max-h-64 overflow-y-auto">
-                      <li className="flex items-center gap-2 rounded-md px-1.5 py-1 text-[12px] text-[var(--muted-foreground)]">
+                      <li className="flex items-center gap-2 rounded-xs px-1.5 py-1 text-[12px] text-[var(--muted-foreground)]">
                         <input
                           type="checkbox"
                           checked
@@ -493,7 +493,7 @@ export default function SpineEditor({
                         <span className="text-[var(--foreground)]">
                           {t(ALWAYS_ON_TYPE)}
                         </span>
-                        <span className="ml-auto text-[10.5px] opacity-70">
+                        <span className="ml-auto text-[12px] opacity-70">
                           {t("always")}
                         </span>
                       </li>
@@ -501,7 +501,7 @@ export default function SpineEditor({
                         const on = blockTypes.includes(option.value);
                         return (
                           <li key={option.value}>
-                            <label className="flex cursor-pointer items-center gap-2 rounded-md px-1.5 py-1 text-[12px] hover:bg-[var(--muted)]">
+                            <label className="flex cursor-pointer items-center gap-2 rounded-xs px-1.5 py-1 text-[12px] hover:bg-[var(--muted)]">
                               <input
                                 type="checkbox"
                                 checked={on}
@@ -532,7 +532,7 @@ export default function SpineEditor({
                             typeCatalog.map((option) => option.value),
                           )
                         }
-                        className="rounded-md px-1.5 py-1 text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                        className="rounded-xs px-1.5 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                       >
                         {t("Select all")}
                       </button>
@@ -545,7 +545,7 @@ export default function SpineEditor({
                               .map((option) => option.value),
                           )
                         }
-                        className="rounded-md px-1.5 py-1 text-[11px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                        className="rounded-xs px-1.5 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                       >
                         {t("Reset to default")}
                       </button>
@@ -554,7 +554,7 @@ export default function SpineEditor({
                 )}
               </div>
             )}
-            <div className="inline-flex overflow-hidden rounded-lg border border-[var(--border)] text-[11px]">
+            <div className="inline-flex overflow-hidden rounded-sm border border-[var(--border)] text-[12px]">
               <ScopeOption
                 active={autoCompile}
                 label={t("Generate all chapters")}
@@ -573,7 +573,7 @@ export default function SpineEditor({
             <button
               onClick={handleConfirm}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -587,7 +587,7 @@ export default function SpineEditor({
         {/* Always rendered, one line high, so the scope control does not sit
             on a footer that grows and shrinks under it. Each scope says what
             it costs — that is the whole reason to offer the choice. */}
-        <p className="mx-auto mt-2 min-h-[1.25rem] w-full max-w-3xl text-[11px] leading-5 text-[var(--muted-foreground)]">
+        <p className="mx-auto mt-2 min-h-[1.25rem] w-full max-w-3xl text-[12px] leading-5 text-[var(--muted-foreground)]">
           {autoCompile
             ? t(
                 "Every chapter is written now, in order. You can read the first one while the rest are still coming.",

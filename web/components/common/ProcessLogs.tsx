@@ -42,14 +42,14 @@ export default function ProcessLogs({
     <details
       open={open}
       onToggle={(e) => setOpen((e.target as HTMLDetailsElement).open)}
-      className="group rounded-lg border border-[var(--border)] bg-[var(--card)]"
+      className="group rounded-sm border border-[var(--border)] bg-[var(--card)]"
     >
       <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-3 py-2 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]">
         <span className="inline-flex items-center gap-1.5">
           <Terminal size={13} strokeWidth={1.7} />
           {resolvedTitle}
           {logs.length > 0 && (
-            <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[10px] font-normal text-[var(--muted-foreground)]">
+            <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-normal text-[var(--muted-foreground)]">
               {logs.length}
             </span>
           )}
@@ -75,7 +75,7 @@ export default function ProcessLogs({
               container.clientHeight;
             stickToBottomRef.current = distanceFromBottom <= 24;
           }}
-          className="max-h-[220px] overflow-y-auto px-3 py-2.5 font-mono text-[11px] leading-[1.7] text-[var(--muted-foreground)]"
+          className="max-h-[220px] overflow-y-auto px-3 py-2.5 font-mono text-[12px] leading-[1.7] text-[var(--muted-foreground)]"
         >
           {logs.map((line, i) => (
             <div key={`log-${i}`} className="whitespace-pre-wrap break-all">

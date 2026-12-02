@@ -76,15 +76,15 @@ function ModelOptionRow({
         {modelLabel}
       </span>
       {option.is_active_default && (
-        <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-px text-[9px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
+        <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-px text-[12px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("Default")}
         </span>
       )}
-      <span className="min-w-0 flex-1 truncate text-[11px] text-[var(--muted-foreground)]">
+      <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--muted-foreground)]">
         {providerLabel(option)}
       </span>
       {contextWindow ? (
-        <span className="shrink-0 text-[11px] text-[var(--muted-foreground)]">
+        <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
           {contextWindow}
         </span>
       ) : null}
@@ -96,7 +96,7 @@ function ModelOptionRow({
         />
       )}
       {revealFull && (
-        <span className="pointer-events-none absolute inset-x-1.5 top-1/2 z-10 -translate-y-1/2 break-all rounded-lg border border-[var(--border)] bg-[var(--popover)] px-2 py-1 text-[12px] font-medium text-[var(--foreground)] shadow-md">
+        <span className="pointer-events-none absolute inset-x-1.5 top-1/2 z-10 -translate-y-1/2 break-all rounded-sm border border-[var(--border)] bg-[var(--popover)] px-2 py-1 text-[12px] font-medium text-[var(--foreground)] shadow-md">
           {modelLabel}
         </span>
       )}
@@ -198,7 +198,7 @@ export default function ModelSelector({
           aria-label={canRefresh ? t("Refresh models") : t("Select model")}
           aria-expanded={open}
           {...lingerProps}
-          className={`inline-flex h-8 shrink-0 items-center rounded-lg px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+          className={`inline-flex h-8 shrink-0 items-center rounded-sm px-2 text-[14px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
             disabled
               ? "cursor-not-allowed text-[var(--border)]"
               : open
@@ -223,10 +223,10 @@ export default function ModelSelector({
 
       {open && !disabled && (
         <div
-          className={`absolute right-0 z-50 ${menuPlacementClass} w-[min(280px,calc(100vw-32px))] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`}
+          className={`absolute right-0 z-50 ${menuPlacementClass} w-[min(280px,calc(100vw-32px))] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] shadow-lg backdrop-blur-md`}
         >
           {helperText ? (
-            <div className="border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-3 py-1.5 text-[11px] text-[var(--muted-foreground)]">
+            <div className="border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)]">
               {helperText}
             </div>
           ) : null}

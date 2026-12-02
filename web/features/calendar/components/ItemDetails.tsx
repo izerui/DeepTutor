@@ -349,7 +349,7 @@ export function FootprintDetails({ day, onClose }: { day: FootprintDay; onClose:
   return (
     <div className="dt-cal-detail">
       <Head
-        color="#787774"
+        color="#6B6860"
         title={t('Footprints')}
         sub={`${formatDate(fromDateKey(day.date), i18n.language, { month: 'long', day: 'numeric', weekday: 'short' })} · ${footprintSummary(day, t)}`}
         actions={<HeaderActionButton icon={X} label={t('Close')} onClick={onClose} />}

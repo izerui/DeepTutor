@@ -135,7 +135,7 @@ export function CreateTopicWizard({
         aria-modal="true"
         aria-labelledby="create-topic-title"
         tabIndex={-1}
-        className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-[26px] border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:max-h-[88dvh] sm:rounded-xl"
+        className="flex max-h-[94dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-4xl border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:max-h-[88dvh] sm:rounded-lg"
       >
         <header className="flex items-start justify-between border-b border-[var(--border)] px-5 py-4 sm:px-7 sm:py-5">
           <div>
@@ -155,7 +155,7 @@ export function CreateTopicWizard({
             onClick={onClose}
             disabled={busy}
             aria-label={t("Close")}
-            className="rounded-lg p-2 text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-40"
+            className="rounded-sm p-2 text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-40"
           >
             <X className="h-4 w-4" />
           </button>
@@ -173,7 +173,7 @@ export function CreateTopicWizard({
               return (
                 <li key={label} className="flex items-center gap-2">
                   <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold ${
+                    className={`flex h-6 w-6 items-center justify-center rounded-full text-[12px] font-semibold ${
                       active || done
                         ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
                         : "bg-[var(--muted)] text-[var(--muted-foreground)]"
@@ -230,7 +230,7 @@ export function CreateTopicWizard({
             />
           </fieldset>
           {error && (
-            <div className="mt-5 flex items-start gap-2 rounded-xl border border-red-500/20 bg-red-500/[0.06] p-3 text-xs leading-5 text-red-700">
+            <div className="mt-5 flex items-start gap-2 rounded-lg border border-destructive-line bg-destructive/[0.06] p-3 text-xs leading-5 text-destructive-text">
               <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               {error}
             </div>
@@ -242,7 +242,7 @@ export function CreateTopicWizard({
             type="button"
             onClick={() => setStep(1)}
             disabled={step === 1 || busy}
-            className="inline-flex h-10 items-center gap-2 rounded-xl px-3 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:invisible"
+            className="inline-flex h-10 items-center gap-2 rounded-lg px-3 text-sm text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:invisible"
           >
             <ArrowLeft className="h-4 w-4" />
             {t("Back")}
@@ -252,7 +252,7 @@ export function CreateTopicWizard({
               type="button"
               onClick={() => setStep(2)}
               disabled={!goal.trim()}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Choose sources")}
               <ArrowRight className="h-4 w-4" />
@@ -262,7 +262,7 @@ export function CreateTopicWizard({
               type="button"
               onClick={() => void create()}
               disabled={busy}
-              className="inline-flex h-10 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

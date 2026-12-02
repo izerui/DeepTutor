@@ -550,9 +550,9 @@ export const ComposerInput = memo(
             <div
               role="listbox"
               aria-label={t("Talk to an agent")}
-              className="w-[300px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md"
+              className="w-[300px] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] py-1 shadow-lg backdrop-blur-md"
             >
-              <div className="px-3 pb-1 pt-1.5 text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--muted-foreground)]">
+              <div className="px-3 pb-1 pt-1.5 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--muted-foreground)]">
                 {t("Talk to an agent")}
               </div>
               {filteredAgents.length === 0 ? (
@@ -623,7 +623,7 @@ export const ComposerInput = memo(
               id={slashListId}
               role="listbox"
               aria-label={t("Commands")}
-              className="w-[300px] rounded-xl border border-[var(--border)] bg-[var(--popover)] py-1.5 shadow-lg backdrop-blur-md"
+              className="w-[300px] rounded-lg border border-[var(--border)] bg-[var(--popover)] py-1.5 shadow-lg backdrop-blur-md"
             >
               {slashCommands.map((command, index) => {
                 const Icon = command === "persona" ? UserRound : Languages;
@@ -673,9 +673,9 @@ export const ComposerInput = memo(
               id={languageListId}
               role="listbox"
               aria-label={t("Reply language")}
-              className="w-[300px] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--popover)] py-1.5 shadow-lg backdrop-blur-md"
+              className="w-[300px] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--popover)] py-1.5 shadow-lg backdrop-blur-md"
             >
-              <div className="px-3 pb-1 pt-1 text-[11px] font-medium uppercase tracking-[0.05em] text-[var(--muted-foreground)]">
+              <div className="px-3 pb-1 pt-1 text-[12px] font-medium uppercase tracking-[0.05em] text-[var(--muted-foreground)]">
                 {t("Reply language")}
               </div>
               <div ref={languageListRef} className="max-h-[280px] overflow-y-auto">

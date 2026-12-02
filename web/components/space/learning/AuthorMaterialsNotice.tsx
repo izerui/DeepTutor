@@ -52,9 +52,9 @@ export function AuthorMaterialsNotice({
   return (
     <div
       role="alert"
-      className="mt-3 flex items-start gap-3 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2.5 text-sm"
+      className="mt-3 flex items-start gap-3 rounded-sm border border-warning-line bg-warning-surface px-3 py-2.5 text-sm"
     >
-      <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+      <AlertTriangle aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-warning-foreground" />
       <div className="min-w-0">
         <div className="font-medium">{t('Some course materials are unavailable')}</div>
         <p className="mt-0.5 break-words text-xs text-[var(--muted-foreground)]">

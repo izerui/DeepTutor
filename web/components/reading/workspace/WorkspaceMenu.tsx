@@ -114,7 +114,7 @@ export function WorkspaceMenu({
                       type="button"
                       disabled={item.disabled}
                       onClick={() => select(item)}
-                      className={`${item.mobileOnly ? "md:hidden " : ""}flex min-h-[86px] flex-col items-start gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-2.5 text-left text-[var(--foreground)] transition hover:border-[var(--ring)] hover:bg-[var(--card)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[var(--border)] disabled:hover:bg-[var(--background)]`}
+                      className={`${item.mobileOnly ? "md:hidden " : ""}flex min-h-[86px] flex-col items-start gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 text-left text-[var(--foreground)] transition hover:border-[var(--ring)] hover:bg-[var(--card)] disabled:cursor-not-allowed disabled:opacity-45 disabled:hover:border-[var(--border)] disabled:hover:bg-[var(--background)]`}
                     >
                       <Icon
                         size={17}

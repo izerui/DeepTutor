@@ -203,7 +203,7 @@ export function PlayAudioButton({
           aria-busy={state === 'loading'}
           className={
             className ??
-            `inline-flex items-center justify-center rounded-md p-1 transition-colors ${
+            `inline-flex items-center justify-center rounded-xs p-1 transition-colors ${
               state === 'playing'
                 ? 'text-[var(--primary)]'
                 : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] hover:text-[var(--foreground)]'

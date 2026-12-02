@@ -81,7 +81,7 @@ export default function PartnerWorkspacePicker({
             row ? workspaceLabel(row, zh, t) : t("Partner private workspace"),
           );
         }}
-        className="w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[13px] text-[var(--foreground)] disabled:opacity-50"
+        className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[13px] text-[var(--foreground)] disabled:opacity-50"
       >
         <option value="">{t("Partner private workspace")}</option>
         {value && !rows.some((row) => row.workspace_id === value) && (

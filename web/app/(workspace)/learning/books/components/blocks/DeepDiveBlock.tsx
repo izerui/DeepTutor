@@ -50,7 +50,7 @@ export default function DeepDiveBlock({
     <div className="rounded-2xl border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_5%,transparent)] to-transparent p-4 shadow-sm">
       <div className="mb-3 flex items-center gap-2">
         <Sparkles className="h-4 w-4 text-[var(--primary)]" />
-        <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
+        <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">
           {t("Go Deeper")}
         </span>
       </div>
@@ -90,13 +90,13 @@ export default function DeepDiveBlock({
                     // Only the topic being generated locks, plus the others while a
                     // generation is in flight. Choosing one no longer retires the rest.
                     disabled={isPending || (anyPending && !existingPageId)}
-                    className="group flex w-full items-start justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-left transition hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] disabled:opacity-60"
+                    className="group flex w-full items-start justify-between gap-3 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-left transition hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] disabled:opacity-60"
                   >
                     <div className="flex-1">
                       <div className="flex items-center gap-1.5 text-sm font-medium text-[var(--foreground)]">
                         {topic}
                         {existingPageId && (
-                          <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-[var(--primary)]">
+                          <span className="rounded-full bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] px-1.5 py-0.5 text-[12px] font-semibold uppercase tracking-wider text-[var(--primary)]">
                             {t("Created")}
                           </span>
                         )}

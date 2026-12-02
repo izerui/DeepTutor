@@ -86,7 +86,7 @@ export default function ArchivedConversations({
           >
             {displaySessionTitle(session.title, placeholder)}
           </div>
-          <p className="mt-0.5 truncate text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="mt-0.5 truncate text-[12px] text-[var(--muted-foreground)]">
             {[
               row.container,
               formatRelativeTime(session.updated_at, i18n.language),
@@ -102,7 +102,7 @@ export default function ArchivedConversations({
               onClick={() => onDelete(session.session_id)}
               disabled={disabled || busy || deletingId === session.session_id}
               aria-label={t("Delete permanently")}
-              className="shrink-0 rounded-lg p-2 text-[var(--muted-foreground)] hover:bg-red-500/10 hover:text-red-600 disabled:opacity-50"
+              className="shrink-0 rounded-sm p-2 text-[var(--muted-foreground)] hover:bg-destructive-soft hover:text-destructive disabled:opacity-50"
             >
               {deletingId === session.session_id ? (
                 <Loader2 size={15} className="animate-spin" />
@@ -116,7 +116,7 @@ export default function ArchivedConversations({
           type="button"
           onClick={() => onRestore(session.session_id)}
           disabled={disabled || busy}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-50"
         >
           {busy ? (
             <Loader2 size={13} className="animate-spin" />
@@ -142,7 +142,7 @@ export default function ArchivedConversations({
           <span className="min-w-0 truncate">{label}</span>
           <span className="tabular-nums opacity-60">{rows.length}</span>
         </div>
-        <div className="rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-3">
+        <div className="rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-3">
           {rows.map(renderRow)}
         </div>
       </div>

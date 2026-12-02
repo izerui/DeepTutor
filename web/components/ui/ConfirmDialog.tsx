@@ -74,7 +74,7 @@ export function ConfirmDialog({
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="rounded-md p-1 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)] disabled:opacity-40"
+            className="rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)] disabled:opacity-40"
             aria-label={t("Close")}
           >
             <X size={16} />
@@ -93,7 +93,7 @@ export function ConfirmDialog({
             onClick={onCancel}
             disabled={busy}
             autoFocus
-            className="rounded-lg px-3 py-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40"
+            className="rounded-sm px-3 py-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40"
           >
             {resolvedCancelLabel}
           </button>
@@ -101,9 +101,9 @@ export function ConfirmDialog({
             type="button"
             onClick={onConfirm}
             disabled={busy}
-            className={`rounded-lg px-3 py-1.5 text-sm font-medium disabled:opacity-40 transition-colors ${
+            className={`rounded-sm px-3 py-1.5 text-sm font-medium disabled:opacity-40 transition-colors ${
               tone === "danger"
-                ? "bg-red-600 text-white hover:bg-red-700"
+                ? "bg-destructive text-white hover:bg-destructive"
                 : "bg-[var(--foreground)] text-[var(--background)] hover:opacity-90"
             }`}
           >

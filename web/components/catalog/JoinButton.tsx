@@ -75,7 +75,7 @@ export function JoinButton({ item, onChanged }: { item: CatalogItemDetail; onCha
           </button>
         ) : null}
       </div>
-      {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </div>
   );
 }

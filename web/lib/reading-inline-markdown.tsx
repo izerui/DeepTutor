@@ -93,7 +93,7 @@ export function InlineMarkdown({ text }: { text: string }): ReactNode {
       nodes.push(
         <Fragment key={key++}>
           <HiddenMark text="`" />
-          <code className="rounded bg-[var(--muted)] px-1 py-0.5 font-mono text-[0.92em]">
+          <code className="rounded-xs bg-[var(--muted)] px-1 py-0.5 font-mono text-[0.92em]">
             {codeContent}
           </code>
           <HiddenMark text="`" />

@@ -110,7 +110,7 @@ export function PageIndexConfigForm({
         </div>
       ) : (
         <div>
-          <label className="mb-1 block text-[11px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
+          <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("API key")}
           </label>
           <input
@@ -123,14 +123,14 @@ export function PageIndexConfigForm({
                 ? t("•••••••• (configured — leave blank to keep)")
                 : t("Enter your PageIndex API key")
             }
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           {keySet && (
             <button
               type="button"
               onClick={() => void persist({ api_key: "" })}
               disabled={saving}
-              className="mt-1.5 text-[11px] font-medium text-red-600 transition-colors hover:text-red-700 disabled:opacity-40"
+              className="mt-1.5 text-[12px] font-medium text-destructive transition-colors hover:text-destructive-text disabled:opacity-40"
             >
               {t("Remove stored key")}
             </button>
@@ -139,7 +139,7 @@ export function PageIndexConfigForm({
       )}
 
       {error && (
-        <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[12px] text-red-700">
+        <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12px] text-destructive-text">
           {error}
         </div>
       )}
@@ -149,7 +149,7 @@ export function PageIndexConfigForm({
           href="https://dash.pageindex.ai/api-keys"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1 text-[11.5px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+          className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           {t("Get an API key")}
           <ExternalLink className="h-3 w-3" />
@@ -160,7 +160,7 @@ export function PageIndexConfigForm({
               type="button"
               onClick={onCancel}
               disabled={saving}
-              className="rounded-md px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+              className="rounded-xs px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
             >
               {t("Cancel")}
             </button>
@@ -169,7 +169,7 @@ export function PageIndexConfigForm({
             type="button"
             onClick={() => void save()}
             disabled={saving || loading}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
             {t(modal ? "Save" : "Save changes")}

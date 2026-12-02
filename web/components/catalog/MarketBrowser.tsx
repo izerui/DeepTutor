@@ -104,7 +104,7 @@ export default function MarketBrowser() {
         <button type="submit" className={actionClass}>{t("Search")}</button>
         <label className="flex items-center gap-1.5 text-[12.5px] text-[var(--muted-foreground)]">
           {t("Sort")}
-          <select className="h-8 rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px] text-[var(--foreground)]"
+          <select className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px] text-[var(--foreground)]"
             value={query.sort ?? "newest"} onChange={(e) => go({ ...query, sort: e.target.value as SortOrder, page: 1 })}>
             <option value="newest">{t("Newest")}</option>
             <option value="popular">{t("Most learners")}</option>
@@ -120,18 +120,18 @@ export default function MarketBrowser() {
         <div className="min-w-0 flex-1 space-y-3">
           <ActiveFilters query={query} nameOf={nameOf} subjectNameOf={subjectNameOf} authorNames={authorNames} onChange={go} />
           {plain && <FeaturedRows featured={featured} nameOf={nameOf} classificationOf={classificationOf} />}
-          {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+          {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
           {result && (
             <p className="text-[12px] text-[var(--muted-foreground)]" role="status">
               {t("{{count}} results", { count: result.total })}
             </p>
           )}
           {!result && loading ? (
-            <div aria-busy="true" className="h-40 animate-pulse rounded-xl bg-[var(--muted)]" />
+            <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
           ) : result && result.items.length === 0 ? (
             !query.favorites && !hasConditions(query) ? (
               // Polish batch §4: an empty market invites the first content.
-              <div className="space-y-3 rounded-xl border border-dashed border-[var(--border)] p-8 text-center" data-testid="market-empty">
+              <div className="space-y-3 rounded-lg border border-dashed border-[var(--border)] p-8 text-center" data-testid="market-empty">
                 <p className="text-[13px] text-[var(--muted-foreground)]">
                   {t("Nothing here yet. Create the first course or practice set.")}
                 </p>
@@ -141,7 +141,7 @@ export default function MarketBrowser() {
                 </div>
               </div>
             ) : (
-            <div className="space-y-2 rounded-xl border border-dashed border-[var(--border)] p-8 text-center">
+            <div className="space-y-2 rounded-lg border border-dashed border-[var(--border)] p-8 text-center">
               <p className="text-[13px] text-[var(--muted-foreground)]">
                 {query.favorites && !hasConditions(query)
                   ? t("No favorites yet. Use the heart on anything in the market to keep it here.")

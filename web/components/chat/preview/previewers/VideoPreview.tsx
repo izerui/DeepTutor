@@ -33,7 +33,7 @@ export default function VideoPreview({
           controls
           playsInline
           preload="metadata"
-          className="max-h-full max-w-full rounded-md"
+          className="max-h-full max-w-full rounded-xs"
           onLoadedData={() => setState("ready")}
           onError={() => setState("error")}
         />

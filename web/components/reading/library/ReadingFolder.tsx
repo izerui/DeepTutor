@@ -143,7 +143,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
           <p className="mt-3 text-[13px] font-medium">{error}</p>
           <Link
             href={scopedUrl(READING_HOME)}
-            className="mt-5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--primary-foreground)]"
+            className="mt-5 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--primary-foreground)]"
           >
             {t("Back to collections")}
           </Link>
@@ -182,7 +182,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
           {files.length ? (
             <Link
               href={readerHref}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-4 text-[12.5px] font-semibold text-[var(--primary-foreground)] transition hover:opacity-90"
+              className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-[12.5px] font-semibold text-[var(--primary-foreground)] transition hover:opacity-90"
             >
               <BookOpen size={14} />
               {t("Start reading")}
@@ -191,7 +191,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
           <button
             type="button"
             onClick={() => setDialog("add")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[var(--border)] px-3.5 text-[12.5px] transition hover:bg-[var(--muted)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3.5 text-[12.5px] transition hover:bg-[var(--muted)]"
           >
             <Plus size={14} />
             {t("Add material")}
@@ -201,7 +201,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
             onClick={() => setMenuOpen((open) => !open)}
             aria-label={t("Collection menu")}
             aria-expanded={menuOpen}
-            className="flex size-9 items-center justify-center rounded-lg text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]"
+            className="flex size-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition hover:bg-[var(--muted)]"
           >
             <MoreHorizontal size={15} />
           </button>
@@ -213,7 +213,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
               />
               <div
                 role="menu"
-                className="absolute right-0 top-11 z-20 w-44 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1 text-[12px] shadow-md"
+                className="absolute right-0 top-11 z-20 w-44 rounded-sm border border-[var(--border)] bg-[var(--card)] p-1 text-[12px] shadow-md"
               >
                 <button
                   type="button"
@@ -222,7 +222,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
                     setMenuOpen(false);
                     setDialog("edit");
                   }}
-                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left hover:bg-[var(--muted)]"
+                  className="flex w-full items-center gap-2 rounded-xs px-2.5 py-2 text-left hover:bg-[var(--muted)]"
                 >
                   <Palette size={12} />
                   {t("Rename or recolor")}
@@ -234,7 +234,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
                     setMenuOpen(false);
                     setDialog("delete");
                   }}
-                  className="flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-[var(--destructive)] hover:bg-[var(--muted)]"
+                  className="flex w-full items-center gap-2 rounded-xs px-2.5 py-2 text-left text-[var(--destructive)] hover:bg-[var(--muted)]"
                 >
                   <Trash2 size={12} />
                   {t("Delete collection")}
@@ -271,7 +271,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
           <button
             type="button"
             onClick={() => setDialog("add")}
-            className="mt-2 flex w-full flex-col items-center gap-1.5 rounded-xl border border-dashed border-[var(--border)] px-6 py-10 text-center transition hover:border-[var(--ring)]"
+            className="mt-2 flex w-full flex-col items-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] px-6 py-10 text-center transition hover:border-[var(--ring)]"
           >
             <Plus size={16} className="text-[var(--muted-foreground)]" />
             <span className="text-[13px] font-medium">
@@ -305,7 +305,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
                   <span className="min-w-0 flex-1 truncate text-[13px]">
                     {session.title || t("New reading conversation")}
                   </span>
-                  <span className="shrink-0 text-[11px] text-[var(--muted-foreground)]">
+                  <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                     {relativeDate(session.updated_at, i18n.language)}
                   </span>
                   <ArrowRight
@@ -402,7 +402,7 @@ function FileRow({
             onClick={onOpen}
             className="flex min-w-0 flex-1 items-center gap-3 px-1 py-2.5 text-left transition hover:bg-[var(--secondary)]"
           >
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-[var(--muted)] text-[var(--muted-foreground)]">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-xs bg-[var(--muted)] text-[var(--muted-foreground)]">
               {opening || pending ? (
                 <Loader2 size={14} className="animate-spin" />
               ) : (
@@ -415,7 +415,7 @@ function FileRow({
               </span>
               {detail && (
                 <span
-                  className={`block truncate text-[11px] ${
+                  className={`block truncate text-[12px] ${
                     failed
                       ? "text-[var(--destructive)]"
                       : "text-[var(--muted-foreground)]"
@@ -433,7 +433,7 @@ function FileRow({
           type="button"
           onClick={onRemove}
           aria-label={t("Remove from collection")}
-          className="mx-1 flex size-7 shrink-0 items-center justify-center rounded-md text-[var(--muted-foreground)] opacity-100 transition hover:bg-[var(--muted)] hover:text-[var(--foreground)] sm:opacity-0 sm:focus:opacity-100 sm:group-hover:opacity-100"
+          className="mx-1 flex size-7 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-100 transition hover:bg-[var(--muted)] hover:text-[var(--foreground)] sm:opacity-0 sm:focus:opacity-100 sm:group-hover:opacity-100"
         >
           <X size={13} />
         </button>

@@ -57,7 +57,7 @@ export function ResourceReuseControl({ kind }: { kind: ResourceKind }) {
   return (
     <Tooltip label={t("Include these resources every turn")} side="top">
       <label
-        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] leading-4 transition-colors focus-within:ring-2 focus-within:ring-[color-mix(in_srgb,var(--primary)_30%,transparent)] ${enabled ? "border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)] text-[var(--primary)]" : "border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"}`}
+        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-[12px] leading-4 transition-colors focus-within:ring-2 focus-within:ring-[color-mix(in_srgb,var(--primary)_30%,transparent)] ${enabled ? "border-[color-mix(in_srgb,var(--primary)_20%,transparent)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)] text-[var(--primary)]" : "border-[var(--border)] text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"}`}
       >
         <input
           type="checkbox"

@@ -239,7 +239,7 @@ export default function CourseDetailPage() {
   if (loading) {
     return (
       <div className="space-y-4" aria-label={t("Loading subject")}>
-        <div className="h-10 w-64 animate-pulse rounded bg-[var(--muted)]" />
+        <div className="h-10 w-64 animate-pulse rounded-xs bg-[var(--muted)]" />
         <div className="h-48 animate-pulse rounded-2xl bg-[var(--card)]" />
       </div>
     );
@@ -286,7 +286,7 @@ export default function CourseDetailPage() {
                 key={item.id}
                 href={`/courses/${encodeURIComponent(item.id)}`}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2.5 rounded-[14px] px-2.5 py-2 text-left transition-colors ${
+                className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${
                   active
                     ? "border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
                     : "hover:bg-[var(--secondary)]"
@@ -324,7 +324,7 @@ export default function CourseDetailPage() {
                 {course.name}
               </h1>
               {course.status === "archived" ? (
-                <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[11px] text-[var(--muted-foreground)]">
+                <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">
                   {t("Archived")}
                 </span>
               ) : null}
@@ -341,7 +341,7 @@ export default function CourseDetailPage() {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-lg border border-[var(--border)] p-2 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="rounded-sm border border-[var(--border)] p-2 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               aria-label={t("Subject actions")}
               aria-haspopup="menu"
               aria-expanded={menuOpen}
@@ -349,7 +349,7 @@ export default function CourseDetailPage() {
               <MoreHorizontal size={15} />
             </button>
             {menuOpen ? (
-              <div className="absolute right-0 top-10 z-20 w-40 rounded-xl border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[12px] shadow-xl">
+              <div className="absolute right-0 top-10 z-20 w-40 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[12px] shadow-xl">
                 <Link
                   // Carries the course's declared starting mode, so "a new chat
                   // in this course" opens the way this course is studied rather
@@ -360,7 +360,7 @@ export default function CourseDetailPage() {
                       : ""
                   }`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-[var(--muted)]"
+                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
                 >
                   <MessageSquarePlus size={13} /> {t("New subject chat")}
                 </Link>
@@ -370,7 +370,7 @@ export default function CourseDetailPage() {
                     setMenuOpen(false);
                     setEditOpen(true);
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-[var(--muted)]"
+                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
                 >
                   <Pencil size={13} /> {t("Edit subject")}
                 </button>
@@ -380,7 +380,7 @@ export default function CourseDetailPage() {
                     setMenuOpen(false);
                     void setArchived(course.status !== "archived");
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 hover:bg-[var(--muted)]"
+                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
                 >
                   <Archive size={13} />{" "}
                   {course.status === "archived"
@@ -394,7 +394,7 @@ export default function CourseDetailPage() {
                     setDeleteError(null);
                     setDeleteOpen(true);
                   }}
-                  className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-[var(--destructive)] hover:bg-[var(--muted)]"
+                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[var(--destructive)] hover:bg-[var(--muted)]"
                 >
                   <Trash2 size={13} /> {t("Delete subject")}
                 </button>
@@ -417,7 +417,7 @@ export default function CourseDetailPage() {
 
           <div
             aria-label={t("Subject overview") as string}
-            className="min-w-0 flex-1 rounded-[18px] border border-[var(--border)] bg-[var(--card)] p-4 md:p-5 xl:min-h-0 xl:overflow-y-auto"
+            className="min-w-0 flex-1 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 md:p-5 xl:min-h-0 xl:overflow-y-auto"
           >
             {refreshing ? (
               <p role="status" className="mb-3 text-[12px] text-[var(--muted-foreground)]">
@@ -462,7 +462,7 @@ export default function CourseDetailPage() {
                   <h2 className="font-serif text-[17px] font-semibold">
                     {t("Conversations")}
                   </h2>
-                  <p className="mt-0.5 text-[11px] text-[var(--muted-foreground)]">
+                  <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
                     {t(
                       "Tutor threads stay nested under the conversation they came from.",
                     )}
@@ -486,7 +486,7 @@ export default function CourseDetailPage() {
                 <summary className="flex cursor-pointer list-none items-center gap-2 px-2 py-1 text-[13px] font-medium">
                   <Archive size={14} />
                   {t("Archived conversations")}
-                  <span className="text-[11px] font-normal text-[var(--muted-foreground)]">
+                  <span className="text-[12px] font-normal text-[var(--muted-foreground)]">
                     {archivedSessions.length}
                   </span>
                 </summary>

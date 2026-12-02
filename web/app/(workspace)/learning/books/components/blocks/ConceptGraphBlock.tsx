@@ -121,7 +121,7 @@ export default function ConceptGraphBlock({
           {index.chapters.map((chapter, idx) => {
             const label = (
               <span className="flex items-baseline gap-2">
-                <span className="text-[10px] font-mono text-[var(--muted-foreground)]">
+                <span className="text-[12px] font-mono text-[var(--muted-foreground)]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
                 <span className="text-xs font-medium leading-snug text-[var(--foreground)]">
@@ -134,7 +134,7 @@ export default function ConceptGraphBlock({
                 <li key={chapter.id}>
                   <Link
                     href={bookRoute(bookId, chapter.page_id)}
-                    className="block rounded-md px-2 py-1.5 hover:bg-[var(--background)]"
+                    className="block rounded-xs px-2 py-1.5 hover:bg-[var(--background)]"
                   >
                     {label}
                   </Link>
@@ -144,7 +144,7 @@ export default function ConceptGraphBlock({
             return (
               <li
                 key={chapter.id}
-                className="rounded-md px-2 py-1.5 text-[var(--foreground)]"
+                className="rounded-xs px-2 py-1.5 text-[var(--foreground)]"
               >
                 {label}
               </li>

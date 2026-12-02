@@ -1330,7 +1330,6 @@
   "Animator settings": "Animátor beállításai",
   "Visualize settings": "Megjelenítés beállításai",
   "Research settings": "Kutatás beállításai",
-  "Confirm": "Megerősítés",
   "Confirmed": "Megerősítve",
   "Edit any field to update settings.": "A beállítások frissítéséhez szerkessze a kívánt mezőt.",
   "Confirm settings to enable sending.": "A küldés engedélyezéséhez erősítse meg a beállításokat.",
@@ -6902,5 +6901,6 @@
   "Filter by kind": "Szűrés típus szerint",
   "Search courses, books and practice sets": "Kurzusok, könyvek és feladatsorok keresése",
   "Nothing new in the learning market yet.": "A tanulási piactéren még nincs újdonság.",
-  "Nothing of this kind yet.": "Ebből a típusból még nincs semmi."
+  "Nothing of this kind yet.": "Ebből a típusból még nincs semmi.",
+  "Use these settings": "Ezeket a beállításokat használom"
 }

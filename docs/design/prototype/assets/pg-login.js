@@ -8,29 +8,29 @@ Object.assign(P, {
 const LG = { mode: "login", busy: false, closed: false, redirect: false, show: {} };
 
 const LG_CSS = `
-.lg-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:56px 20px 40px;background:radial-gradient(1200px 520px at 50% -10%,#FBFAF6 0,var(--bg) 60%)}
+.lg-body{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:56px 20px 40px;background:radial-gradient(1200px 520px at 50% -10%,#FBFAF7 0,var(--bg) 60%)}
 .lg-body .avrow .av{box-shadow:0 0 0 4px var(--bg)}
 .lg-body h1{font-family:var(--serif);font-size:44px;line-height:1.2;margin:24px 0 8px;text-align:center}
 .lg-lead{font-size:16px;color:var(--sub);margin:0 0 26px;text-align:center}
-.lg-card{width:440px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px 28px 26px;box-shadow:0 12px 40px rgba(60,50,30,.06)}
+.lg-card{width:440px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 28px 26px;box-shadow:0 12px 40px rgba(60,50,30,.06)}
 .lg-card .seg{width:100%;margin-bottom:20px}
 .lg-card .seg button{flex:1;height:34px;font-size:14px}
 .lg-pw{position:relative}
 .lg-pw .inp{padding-right:44px}
 .lg-eye{position:absolute;right:6px;top:4px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
-.lg-eye:hover{background:#F2F0EA;color:var(--ink)}
+.lg-eye:hover{background:#F1EFEA;color:var(--ink)}
 .lg-card .inp{height:44px;font-size:15px}
 .lg-err{color:var(--bad);font-size:13px;display:flex;align-items:center;gap:5px}
 .inp.bad{border-color:#D99A8B;box-shadow:0 0 0 3px #F8E7E2}
 .lg-card .inp[disabled]{background:#F6F5F1;cursor:not-allowed}
-.lg-sub{width:100%;height:46px;border-radius:23px;font-size:15px;margin-top:6px}
+.lg-sub{width:100%;height:46px;border-radius:999px;font-size:15px;margin-top:6px}
 .lg-note{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:10px 14px;font-size:13px;margin-bottom:16px;line-height:1.6}
 .lg-note.info{background:#F1EFEA;color:#3C3A35}
 .lg-note.warn{background:var(--warnbg);color:var(--warnt)}
 .lg-note.bad{background:var(--badbg);color:#8A3523}
 .lg-note svg{margin-top:2px}
 .lg-foot{margin-top:18px;font-size:13px;color:var(--sub);text-align:center;max-width:440px;line-height:1.7}
-.lg-proto{margin-top:26px;display:flex;gap:16px;align-items:center;font-size:12px;color:var(--sub);border:1px dashed #D5D0C4;border-radius:14px;padding:8px 14px}
+.lg-proto{margin-top:26px;display:flex;gap:16px;align-items:center;font-size:12px;color:var(--sub);border:1px dashed #CFCABF;border-radius:14px;padding:8px 14px}
 .lg-proto label{display:flex;align-items:center;gap:6px;cursor:pointer}
 `;
 

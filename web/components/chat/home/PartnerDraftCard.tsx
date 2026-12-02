@@ -29,7 +29,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
   const [soul, setSoul] = useState(data.soul);
   const [language, setLanguage] = useState(data.language);
   const [emoji, setEmoji] = useState(data.emoji || "🤝");
-  const [color, setColor] = useState(data.color || "#6366f1");
+  const [color, setColor] = useState(data.color || "#6366f1"); // design:user-palette
   const [creating, setCreating] = useState(false);
   const [createdId, setCreatedId] = useState(data.created_partner_id || "");
   const [error, setError] = useState("");
@@ -59,7 +59,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
   };
 
   const fieldClass =
-    "w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12px] text-[var(--foreground)] outline-none transition focus:border-[var(--ring)]";
+    "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12px] text-[var(--foreground)] outline-none transition focus:border-[var(--ring)]";
 
   return (
     <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.05)]">
@@ -73,7 +73,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              <div className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                 {t("Partner draft")}
               </div>
               {!editing ? (
@@ -86,7 +86,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
               <button
                 type="button"
                 onClick={() => setEditing((value) => !value)}
-                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]"
+                className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] text-[var(--muted-foreground)] transition hover:bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)]"
               >
                 <Pencil size={12} /> {editing ? t("Done") : t("Edit")}
               </button>
@@ -145,13 +145,13 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
               <button
                 type="button"
                 onClick={() => setShowSoul((value) => !value)}
-                className="mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                className="mt-2 inline-flex items-center gap-1 text-[12px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               >
                 {showSoul ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
                 {t("Soul profile")}
               </button>
               {showSoul ? (
-                <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-xl bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] p-3 text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+                <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-[color-mix(in_srgb,var(--foreground)_4%,transparent)] p-3 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
                   {soul}
                 </pre>
               ) : null}
@@ -159,7 +159,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
           )}
 
           {error ? (
-            <p className="mt-3 text-[11px] text-red-500">{error}</p>
+            <p className="mt-3 text-[12px] text-destructive">{error}</p>
           ) : null}
           <div className="mt-3 flex flex-wrap items-center gap-2">
             {createdId ? (
@@ -168,7 +168,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
                 onClick={() =>
                   router.push(`/partners/${encodeURIComponent(createdId)}`)
                 }
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[11.5px] font-medium text-[var(--background)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[12px] font-medium text-[var(--background)]"
               >
                 <Check size={13} /> {t("Open partner")}
               </button>
@@ -177,7 +177,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
                 type="button"
                 disabled={creating || !name.trim() || !soul.trim()}
                 onClick={confirm}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[11.5px] font-medium text-[var(--background)] transition disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[12px] font-medium text-[var(--background)] transition disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {creating ? (
                   <Loader2 size={13} className="animate-spin" />
@@ -187,7 +187,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
                 {creating ? t("Creating…") : t("Confirm & create")}
               </button>
             )}
-            <span className="text-[10.5px] text-[var(--muted-foreground)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               {createdId
                 ? t("Partner created")
                 : t("Nothing is created until you confirm")}

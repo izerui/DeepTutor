@@ -91,12 +91,12 @@ export default function SessionHandoffPage() {
                 inputMode="url"
                 autoComplete="url"
                 spellCheck={false}
-                className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:ring-2 focus:ring-[var(--primary)]"
+                className="min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-sm text-[var(--foreground)] outline-none focus:ring-2 focus:ring-[var(--primary)]"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity disabled:opacity-50"
               >
                 <Link2 size={14} />
                 {loading ? t("Creating…") : t("Create link")}
@@ -104,12 +104,12 @@ export default function SessionHandoffPage() {
             </div>
           </form>
           {error && (
-            <p className="mt-4 rounded-lg bg-red-500/10 px-3 py-2 text-sm text-red-600">
+            <p className="mt-4 rounded-sm bg-destructive-soft px-3 py-2 text-sm text-destructive">
               {error}
             </p>
           )}
           {handoff && (
-            <div className="mt-5 rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+            <div className="mt-5 rounded-lg border border-[var(--border)] bg-[var(--background)] p-4">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <span className="font-mono text-sm break-all text-[var(--foreground)]">
                   {handoff.code}
@@ -117,7 +117,7 @@ export default function SessionHandoffPage() {
                 <button
                   type="button"
                   onClick={() => void copy()}
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border)] px-2.5 py-1.5 text-xs text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
+                  className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] px-2.5 py-1.5 text-xs text-[var(--foreground)] transition-colors hover:bg-[var(--card)]"
                 >
                   <ClipboardCopy size={14} />
                   {copied ? t("Copied") : t("Copy link")}

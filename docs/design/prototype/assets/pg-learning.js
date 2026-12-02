@@ -44,7 +44,7 @@ const LG_WAYS = [
   s.textContent = `
   .lg-wrap{max-width:var(--page-max);margin:0 auto;padding:36px 40px 90px}
   .lg-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
-  .lg-hero h1{font-family:var(--serif);font-size:42px;line-height:1.15;margin:0 0 8px}
+  .lg-hero h1{font-family:var(--serif);font-size:44px;line-height:1.15;margin:0 0 8px}
   .lg-hero p{margin:0;color:var(--sub);font-size:16px}
   .lg-sec{margin-top:40px}
   .lg-sh{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px}
@@ -70,10 +70,10 @@ const LG_WAYS = [
   .lg-sub .acts{display:flex;gap:6px;margin-top:auto}
   .lg-sub .acts .btn{flex:1;padding:0 10px}
   .lg-dots{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
-  .lg-dots:hover{background:#F0EEE8;color:var(--ink)}
+  .lg-dots:hover{background:#EFEEE8;color:var(--ink)}
   .lg-menu{position:absolute;top:46px;right:12px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(40,35,25,.12);padding:6px;width:150px}
   .lg-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;font-size:13.5px;text-align:left}
-  .lg-menu button:hover{background:#F4F2EC}
+  .lg-menu button:hover{background:#F3F1EB}
   .lg-menu .dg{color:var(--bad)}
   .lg-new{border:1.5px dashed #C9C4B8;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--sub);min-height:240px;background:transparent;width:100%}
   .lg-new:hover{border-color:#9C978B;color:var(--ink);background:var(--inset)}
@@ -81,19 +81,19 @@ const LG_WAYS = [
   .lg-arch{margin-top:12px}
   .lg-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
   .lg-legend span{display:inline-flex;align-items:center;gap:6px}
-  .lg-n{width:14px;height:14px;border-radius:50%;border:1.5px solid #B9B4A8;background:#fff;flex:none;display:inline-block}
+  .lg-n{width:14px;height:14px;border-radius:50%;border:1.5px solid #B5B0A4;background:#fff;flex:none;display:inline-block}
   .lg-n.ok{background:var(--ok);border-color:var(--ok)}
-  .lg-n.mark{background:#fff;border:2px solid var(--ok);box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 10px #A9CDB5}
+  .lg-n.mark{background:#fff;border:2px solid var(--ok);box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 10px #A9D3B0}
   .lg-n.cur{border-color:var(--warn);background:conic-gradient(var(--warn) 0 50%,#fff 50%)}
   .lg-n.re{background:var(--badbg);border-color:var(--bad);border-style:dashed}
   .lg-maps{display:flex;flex-direction:column;gap:12px}
   .lg-map{display:grid;grid-template-columns:290px minmax(0,1fr) 260px;gap:22px;align-items:center;padding:18px 20px}
-  .lg-map .nm{font-weight:600;font-size:15.5px;line-height:1.35}
+  .lg-map .nm{font-weight:600;font-size:15px;line-height:1.35}
   .lg-trail{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px}
   .lg-unit{display:flex;align-items:center;position:relative;padding:0 2px}
   .lg-unit .lg-n{width:16px;height:16px}
-  .lg-unit i{display:block;width:14px;height:2px;background:#DAD6CC}
-  .lg-unit i.ok{background:#A9CDB5}
+  .lg-unit i{display:block;width:14px;height:2px;background:#D9D5CB}
+  .lg-unit i.ok{background:#A9D3B0}
   .lg-ugap{width:22px;height:2px;border-top:2px dotted #CFCabf;border-color:#CFCABF}
   .lg-next{font-size:13px;margin-top:10px;color:#3C3A35}
   .lg-next b{font-weight:600}
@@ -119,8 +119,8 @@ const LG_WAYS = [
   .lg-way li{display:flex;gap:8px;align-items:flex-start}
   .lg-way li svg{color:var(--ok);margin-top:3px}
   .lg-way .btn{margin-top:auto;align-self:flex-start}
-  .lg-proto{position:fixed;right:14px;bottom:14px;opacity:.88;z-index:95;display:flex;align-items:center;gap:4px;height:34px;padding:0 4px 0 12px;border-radius:17px;background:#2A2926;color:#BDB8AC;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-  .lg-proto button{height:26px;padding:0 10px;border-radius:13px;color:#D8D4CA;font-size:12.5px}
+  .lg-proto{position:fixed;right:14px;bottom:14px;opacity:.88;z-index:95;display:flex;align-items:center;gap:4px;height:34px;padding:0 4px 0 12px;border-radius:999px;background:#2A2926;color:#BDB8AC;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .lg-proto button{height:26px;padding:0 10px;border-radius:999px;color:#D9D5CB;font-size:12.5px}
   .lg-proto button.on{background:#F7F6F2;color:#1B1B1A}
   .lg-proto button:hover:not(.on){background:#3A3833}
   `;
@@ -175,7 +175,7 @@ PAGES.learning = {
                 <div><div class="n">71%</div><div class="muted small">正确率</div></div>
               </div>
               <div class="muted small" style="margin:18px 0 8px">每天学习时长</div>
-              <div class="pr-bars" style="height:64px;gap:8px">${[40, 72, 55, 0, 90, 64, 100].map((v) => `<i style="height:${Math.max(v * 0.6, 3)}px;${v ? "" : "background:#EDEBE5"}"></i>`).join("")}</div>
+              <div class="pr-bars" style="height:64px;gap:8px">${[40, 72, 55, 0, 90, 64, 100].map((v) => `<i style="height:${Math.max(v * 0.6, 3)}px;${v ? "" : "background:#EFECE5"}"></i>`).join("")}</div>
               <div class="row muted small" style="justify-content:space-between;margin-top:6px">${["一", "二", "三", "四", "五", "六", "日"].map((d) => `<span>${d}</span>`).join("")}</div>
             </div></div>
         </div>
@@ -227,7 +227,7 @@ PAGES.learning = {
     if (LG.map === "empty") {
       sum.textContent = "还没有精通目标";
       box.innerHTML = `<div class="lg-empty">
-        <svg width="190" height="130" viewBox="0 0 190 130" fill="none" aria-hidden="true"><path d="M20 22l46-12 52 12 50-12v98l-50 12-52-12-46 12z" fill="#fff" stroke="#C9C4B8" stroke-width="1.5"/><path d="M66 10v98M118 22v98" stroke="#E2DED5" stroke-width="1.5"/><path d="M40 84c14-6 22-26 40-22s20 22 36 16 18-24 32-26" stroke="#C9C4B8" stroke-width="1.5" stroke-dasharray="4 5"/><circle cx="40" cy="84" r="5" fill="#fff" stroke="#9C978B" stroke-width="1.5"/><circle cx="148" cy="52" r="5" fill="#fff" stroke="#9C978B" stroke-width="1.5"/></svg>
+        <svg width="190" height="130" viewBox="0 0 190 130" fill="none" aria-hidden="true"><path d="M20 22l46-12 52 12 50-12v98l-50 12-52-12-46 12z" fill="#fff" stroke="#C9C4B8" stroke-width="1.5"/><path d="M66 10v98M118 22v98" stroke="#E3E0D8" stroke-width="1.5"/><path d="M40 84c14-6 22-26 40-22s20 22 36 16 18-24 32-26" stroke="#C9C4B8" stroke-width="1.5" stroke-dasharray="4 5"/><circle cx="40" cy="84" r="5" fill="#fff" stroke="#9C978B" stroke-width="1.5"/><circle cx="148" cy="52" r="5" fill="#fff" stroke="#9C978B" stroke-width="1.5"/></svg>
         <div><h3>地图仍是一张空白纸</h3><p class="muted" style="margin:0 0 16px;max-width:460px">说出想精通的东西，选好资料，导师会和你一起把它拆成一个个知识点，排出先后。掌握一个，地图上就亮一个。</p>
           <div class="row"><button class="btn" data-a="go" data-p="flow">${ic("pen", 16)}绘制第一张地图</button><button class="btn ghost" data-a="go" data-p="market">从学习市场找一条现成的</button></div></div></div>`;
       return;
@@ -326,7 +326,7 @@ Object.assign(HANDLERS, {
     const n = document.getElementById("lg-nn").value.trim();
     if (!n) { toast("先填科目名称", false); document.getElementById("lg-nn").focus(); return; }
     b.classList.add("dis");
-    b.innerHTML = '<span class="spin" style="border-color:#8A877F;border-top-color:#fff"></span>创建中…';
+    b.innerHTML = '<span class="spin" style="border-color:#8A867C;border-top-color:#fff"></span>创建中…';
     setTimeout(() => {
       LG.subs.push({ k: "research", n, s: "还没有大纲", pct: 0, desc: document.getElementById("lg-nd").value.trim() || "刚创建", next: ["", "需要添加材料"] });
       closeModal();

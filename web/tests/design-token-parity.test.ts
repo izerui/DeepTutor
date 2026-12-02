@@ -21,8 +21,8 @@ const requiredTokens = [
   "--success-surface",
   "--warning",
   "--warning-surface",
-  "--info",
-  "--info-surface",
+  "--inset",
+  "--error-soft",
   "--surface-raised",
   "--shadow-raised",
 ];
@@ -52,6 +52,10 @@ test("the palette publishes the complete semantic token contract", () => {
       );
     }
   }
+});
+
+test("there is no info blue (DESIGN.md: colour only means a state)", () => {
+  assert.doesNotMatch(css, /--info(-foreground|-surface)?\s*:/);
 });
 
 test("reduced-motion and keyboard focus policies are global", () => {

@@ -23,7 +23,7 @@ import { getLocale } from "@/lib/datetime";
 // control sits on a line box, so the parent's strut left a few pixels above it
 // that a control in a differently-worded column did not have.
 export const fieldControlClass =
-  "block min-h-10 w-full rounded-lg border border-[var(--border)] px-3 py-2.5 text-[14px] leading-5 text-[var(--foreground)] outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-[color-mix(in_srgb,var(--foreground)_22%,var(--border))] focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_16%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-[var(--border)]";
+  "block min-h-10 w-full rounded-sm border border-[var(--border)] px-3 py-2.5 text-[14px] leading-5 text-[var(--foreground)] outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-[color-mix(in_srgb,var(--foreground)_22%,var(--border))] focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_16%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-[var(--border)]";
 
 export const inputClass = `${fieldControlClass} bg-transparent placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]`;
 
@@ -40,7 +40,7 @@ export const selectOptionClass =
 // nothing at all for a hex custom property — so the panels had no fill and the
 // pages read as a stack of hairlines. color-mix does compile.
 export const subPanelClass =
-  "rounded-xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]";
+  "rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]";
 
 export function stringifyExtraHeaders(
   value: CatalogProfile["extra_headers"],
@@ -55,8 +55,8 @@ export function stringifyExtraHeaders(
 }
 
 export function statusDotClass(configured: boolean, hasError: boolean): string {
-  if (hasError) return "bg-red-400";
-  if (configured) return "bg-emerald-500";
+  if (hasError) return "bg-destructive";
+  if (configured) return "bg-success";
   return "bg-[var(--border)]";
 }
 
@@ -126,14 +126,14 @@ export function labelClass(
   language: AppLanguage,
 ): string {
   if (language === "zh") {
-    if (size === "sm") return "text-[10.5px] font-medium";
+    if (size === "sm") return "text-[12px] font-medium";
     if (size === "lg") return "text-[12px] font-medium";
-    return "text-[11px] font-medium";
+    return "text-[12px] font-medium";
   }
   if (size === "sm")
-    return "text-[9.5px] font-semibold uppercase tracking-[0.16em]";
-  if (size === "lg") return "text-[11px] uppercase tracking-[0.16em]";
-  return "text-[10px] font-semibold uppercase tracking-[0.16em]";
+    return "text-[12px] font-semibold uppercase tracking-[0.16em]";
+  if (size === "lg") return "text-[12px] uppercase tracking-[0.16em]";
+  return "text-[12px] font-semibold uppercase tracking-[0.16em]";
 }
 
 // One-row settings group used on simple pages (Appearance, Status etc.).
@@ -176,7 +176,7 @@ export function SettingSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mb-5 rounded-[18px] border border-[var(--border)] bg-[var(--card)] px-5 pb-1.5 pt-5 sm:px-6">
+    <section className="mb-5 rounded-3xl border border-[var(--border)] bg-[var(--card)] px-5 pb-1.5 pt-5 sm:px-6">
       <header className="mb-1">
         <h2 className="text-[15px] font-semibold tracking-tight text-[var(--foreground)]">
           {title}

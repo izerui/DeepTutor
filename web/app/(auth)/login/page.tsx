@@ -83,7 +83,7 @@ function LoginPageContent() {
 
       {/* Registered success notice */}
       {registered && (
-        <div className="mb-4 rounded-lg border border-green-500/30 bg-green-500/10 px-4 py-3 text-sm text-green-600">
+        <div className="mb-4 rounded-sm border border-success-line bg-success-surface px-4 py-3 text-sm text-success">
           {t("Account created! Sign in to continue.")}
         </div>
       )}
@@ -106,7 +106,7 @@ function LoginPageContent() {
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)]
+              className="w-full px-3.5 py-2.5 rounded-sm border border-[var(--border)]
                          bg-[var(--background)] text-[var(--foreground)]
                          placeholder:text-[var(--muted-foreground)]
                          focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent
@@ -130,7 +130,7 @@ function LoginPageContent() {
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-lg border border-[var(--border)]
+              className="w-full px-3.5 py-2.5 rounded-sm border border-[var(--border)]
                          bg-[var(--background)] text-[var(--foreground)]
                          placeholder:text-[var(--muted-foreground)]
                          focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent
@@ -141,7 +141,7 @@ function LoginPageContent() {
 
           {/* Error message */}
           {error && (
-            <p className="text-sm text-red-500 bg-red-500/10 rounded-lg px-3 py-2">
+            <p className="text-sm text-destructive bg-destructive-soft rounded-sm px-3 py-2">
               {error}
             </p>
           )}
@@ -150,7 +150,7 @@ function LoginPageContent() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-lg font-medium text-sm
+            className="w-full py-2.5 px-4 rounded-sm font-medium text-sm
                        bg-[var(--primary)] text-[var(--primary-foreground)]
                        hover:opacity-90 active:opacity-80
                        disabled:opacity-50 disabled:cursor-not-allowed

@@ -66,7 +66,7 @@ test("isSvgFilename: case-insensitive extension check", () => {
 
 test("docIconFor: SVG gets its own label", () => {
   assert.equal(docIconFor("logo.svg").label, "SVG");
-  assert.ok(docIconFor("logo.svg").tint.includes("teal"));
+  assert.equal(docIconFor("logo.svg").tint, "text-ink-tag");
 });
 
 test("classifyFile: rejects unsupported", () => {
@@ -95,28 +95,28 @@ test("formatBytes: negative / NaN returns empty string", () => {
 
 // docIconFor -----------------------------------------------------------------
 
-test("docIconFor: office labels & tints", () => {
+test("docIconFor: office labels; every tint is the neutral icon ink (DESIGN.md: no category hues)", () => {
   assert.equal(docIconFor("report.pdf").label, "PDF");
-  assert.ok(docIconFor("report.pdf").tint.includes("red"));
+  assert.equal(docIconFor("report.pdf").tint, "text-ink-tag");
   assert.equal(docIconFor("report.docx").label, "DOCX");
   assert.equal(docIconFor("report.xlsx").label, "XLSX");
   assert.equal(docIconFor("report.pptx").label, "PPTX");
 });
 
 test("docIconFor: code files share a code icon", () => {
-  assert.ok(docIconFor("main.py").tint.includes("violet"));
-  assert.ok(docIconFor("main.js").tint.includes("violet"));
-  assert.ok(docIconFor("main.rs").tint.includes("violet"));
+  assert.equal(docIconFor("main.py").tint, "text-ink-tag");
+  assert.equal(docIconFor("main.js").tint, "text-ink-tag");
+  assert.equal(docIconFor("main.rs").tint, "text-ink-tag");
 });
 
 test("docIconFor: json/config/data/markup categories", () => {
-  assert.ok(docIconFor("data.json").tint.includes("amber"));
-  assert.ok(docIconFor("config.yaml").tint.includes("slate"));
-  assert.ok(docIconFor("run.sh").tint.includes("slate"));
-  assert.ok(docIconFor("table.csv").tint.includes("emerald"));
-  assert.ok(docIconFor("doc.md").tint.includes("sky"));
-  assert.ok(docIconFor("guide.mdx").tint.includes("sky"));
-  assert.ok(docIconFor("style.css").tint.includes("pink"));
+  assert.equal(docIconFor("data.json").tint, "text-ink-tag");
+  assert.equal(docIconFor("config.yaml").tint, "text-ink-tag");
+  assert.equal(docIconFor("run.sh").tint, "text-ink-tag");
+  assert.equal(docIconFor("table.csv").tint, "text-ink-tag");
+  assert.equal(docIconFor("doc.md").tint, "text-ink-tag");
+  assert.equal(docIconFor("guide.mdx").tint, "text-ink-tag");
+  assert.equal(docIconFor("style.css").tint, "text-ink-tag");
 });
 
 test("docIconFor: fallback for unknown extension", () => {

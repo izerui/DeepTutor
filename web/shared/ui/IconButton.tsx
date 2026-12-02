@@ -15,9 +15,9 @@ export interface IconButtonProps extends Omit<
 }
 
 const sizes = {
-  sm: "h-8 w-8 rounded-lg",
-  md: "h-10 w-10 rounded-xl",
-  lg: "h-12 w-12 rounded-xl",
+  sm: "h-8 w-8 rounded-sm",
+  md: "h-10 w-10 rounded-lg",
+  lg: "h-12 w-12 rounded-lg",
 };
 
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(

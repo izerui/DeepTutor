@@ -54,7 +54,7 @@ export default function NotebookFavoriteContent({
           controls
           preload="metadata"
           src={browserPath(media.url)}
-          className="w-full rounded-lg"
+          className="w-full rounded-sm"
         />
       )}
       {media?.kind === 'audio' && (
@@ -67,7 +67,7 @@ export default function NotebookFavoriteContent({
           width={960}
           height={640}
           alt={String(metadata.caption || '')}
-          className="h-auto max-w-full rounded-lg"
+          className="h-auto max-w-full rounded-sm"
         />
       )}
       {chapters.length > 0 && media?.kind === 'video' && (

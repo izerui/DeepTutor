@@ -39,12 +39,12 @@ export function OptionBars({ question }: { question: PracticeReport["questions"]
         const label = key === "TRUE" ? t("True") : key === "FALSE" ? t("False") : `${key}. ${question.options?.[key] ?? ""}`;
         const share = total ? Math.round((100 * n) / total) : 0;
         return (
-          <li key={key} className="flex items-center gap-2 text-[11.5px]">
-            <span className={`w-40 truncate ${right.has(key) ? "font-semibold text-emerald-700" : ""}`}>
+          <li key={key} className="flex items-center gap-2 text-[12px]">
+            <span className={`w-40 truncate ${right.has(key) ? "font-semibold text-success-foreground" : ""}`}>
               {label}
             </span>
             <span className="h-1.5 w-28 overflow-hidden rounded-full bg-[var(--muted)]">
-              <span className={`block h-full ${right.has(key) ? "bg-emerald-500" : "bg-[var(--primary)]"}`} style={{ width: `${share}%` }} />
+              <span className={`block h-full ${right.has(key) ? "bg-success" : "bg-[var(--primary)]"}`} style={{ width: `${share}%` }} />
             </span>
             <span className="tabular-nums text-[var(--muted-foreground)]">{n} · {share}%</span>
           </li>
@@ -78,10 +78,10 @@ export function AttemptReview({
     };
   }, [setId, submissionId, t]);
 
-  if (error) return <p role="alert" className="text-[12px] text-red-600">{error}</p>;
-  if (!attempt) return <div aria-busy="true" className="h-20 animate-pulse rounded-xl bg-[var(--muted)]" />;
+  if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
+  if (!attempt) return <div aria-busy="true" className="h-20 animate-pulse rounded-lg bg-[var(--muted)]" />;
   return (
-    <div className="space-y-2 rounded-xl border border-[var(--border)] p-3" data-testid="attempt-review">
+    <div className="space-y-2 rounded-lg border border-[var(--border)] p-3" data-testid="attempt-review">
       <div className="flex items-center justify-between gap-2">
         <h4 className="text-[13px] font-medium">
           {t("{{name}}'s attempt", { name: attempt.username })} · {t("Score {{score}} / {{max}}", { score: attempt.score, max: attempt.max_score })}
@@ -90,18 +90,18 @@ export function AttemptReview({
       </div>
       <ol className="space-y-2">
         {attempt.questions.map((q, index) => (
-          <li key={q.question_id} className="space-y-1 rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[12.5px]">
+          <li key={q.question_id} className="space-y-1 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[12.5px]">
             <p className="whitespace-pre-line"><span className="font-semibold">{index + 1}.</span> {q.question}</p>
             {q.answer != null && (
-              <p className="whitespace-pre-line rounded bg-[var(--background)] p-1.5">
+              <p className="whitespace-pre-line rounded-xs bg-[var(--background)] p-1.5">
                 <span className="text-[var(--muted-foreground)]">{t("Answer")}: </span>{q.answer}
               </p>
             )}
             {q.correct_answer && (
-              <p className="text-[11.5px] text-[var(--muted-foreground)]">{t("Reference answer")}: {q.correct_answer}</p>
+              <p className="text-[12px] text-[var(--muted-foreground)]">{t("Reference answer")}: {q.correct_answer}</p>
             )}
-            <div className="flex flex-wrap items-center gap-2 text-[11.5px]">
-              <span className={q.result === "ungraded" ? "font-medium text-amber-700" : ""}>{t(RESULT_LABEL[q.result] ?? q.result)}</span>
+            <div className="flex flex-wrap items-center gap-2 text-[12px]">
+              <span className={q.result === "ungraded" ? "font-medium text-warning-foreground" : ""}>{t(RESULT_LABEL[q.result] ?? q.result)}</span>
               <span>{t("Points")} {q.points} / {q.max_points}</span>
             </div>
           </li>
@@ -133,7 +133,7 @@ export function BookSource({
     <div className="space-y-1.5">
       <label className="flex items-center gap-1.5">
         {t("Book")}
-        <select className="h-8 max-w-[240px] rounded-lg border border-[var(--border)] bg-[var(--background)] px-2"
+        <select className="h-8 max-w-[240px] rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
           value={value.bookRef} onChange={(e) => { setChapters([]); onChange({ bookRef: e.target.value, chapterIds: [] }); }}>
           <option value="">{t("Choose a book")}</option>
           {books.map((book) => <option key={book.id} value={book.id}>{book.title}</option>)}
@@ -141,7 +141,7 @@ export function BookSource({
       </label>
       {value.bookRef && chapters.length > 0 && (
         <fieldset className="flex flex-wrap gap-x-3 gap-y-1">
-          <legend className="text-[11.5px] text-[var(--muted-foreground)]">{t("Chapters (none ticked: the whole book)")}</legend>
+          <legend className="text-[12px] text-[var(--muted-foreground)]">{t("Chapters (none ticked: the whole book)")}</legend>
           {chapters.map((chapter) => (
             <label key={chapter.id} className="flex items-center gap-1">
               <input type="checkbox" checked={value.chapterIds.includes(chapter.id)}

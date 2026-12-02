@@ -1157,7 +1157,7 @@ export function ReaderPane({
                     index === locationHistory.index ? "location" : undefined
                   }
                   onClick={() => selectHistoryEntry(index)}
-                  className={`flex w-full items-start gap-2 rounded-xl px-2.5 py-2 text-left transition hover:bg-[var(--muted)] ${
+                  className={`flex w-full items-start gap-2 rounded-lg px-2.5 py-2 text-left transition hover:bg-[var(--muted)] ${
                     index === locationHistory.index
                       ? "bg-[var(--accent)] text-[var(--foreground)]"
                       : "text-[var(--foreground)]"
@@ -1398,7 +1398,7 @@ function MenuToolButton({
       aria-checked={active}
       disabled={spinning || disabled}
       onClick={onClick}
-      className={`${className} flex w-full items-center gap-2 rounded-xl px-2.5 text-left text-[13px] transition disabled:cursor-default ${hint ? "py-1.5" : "h-9"} ${
+      className={`${className} flex w-full items-center gap-2 rounded-lg px-2.5 text-left text-[13px] transition disabled:cursor-default ${hint ? "py-1.5" : "h-9"} ${
         active
           ? "bg-[var(--accent)] text-[var(--foreground)]"
           : "text-[var(--foreground)] hover:bg-[var(--muted)] disabled:opacity-35 disabled:hover:bg-transparent"

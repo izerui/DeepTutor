@@ -60,7 +60,7 @@ export default function McpToolGroups<T extends ProviderToolLike>({
         const open = overrides[group.id] ?? state === "partial";
         return (
           <div key={group.id}>
-            <div className="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]">
+            <div className="flex items-center gap-2 rounded-sm px-2 py-1 hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]">
               <label className="flex min-w-0 flex-1 cursor-pointer items-center gap-2">
                 <input
                   type="checkbox"
@@ -83,11 +83,11 @@ export default function McpToolGroups<T extends ProviderToolLike>({
                     );
                   }}
                 />
-                <span className="truncate font-mono text-[11.5px] text-[var(--foreground)]">
+                <span className="truncate font-mono text-[12px] text-[var(--foreground)]">
                   {group.id}
                 </span>
               </label>
-              <span className="shrink-0 text-[11px] tabular-nums text-[var(--muted-foreground)]">
+              <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
                 {chosen}/{group.tools.length}
               </span>
               <button
@@ -97,7 +97,7 @@ export default function McpToolGroups<T extends ProviderToolLike>({
                 onClick={() =>
                   setOverrides((current) => ({ ...current, [group.id]: !open }))
                 }
-                className="shrink-0 rounded p-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                className="shrink-0 rounded-xs p-0.5 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               >
                 <ChevronRight
                   className={`h-3.5 w-3.5 transition-transform ${

@@ -57,7 +57,7 @@ const MK_CSS = `
 .mk-head{display:flex;align-items:flex-end;gap:24px;padding:34px max(48px,calc((100% - var(--page-max)) / 2)) 18px}
 .mk-head h1{font-family:var(--serif);font-size:44px;line-height:1.15;margin:0 0 8px}
 .mk-head .sr{margin-left:auto;width:360px;position:relative}
-.mk-head .sr .inp{height:44px;border-radius:22px;padding-left:40px;font-size:14px}
+.mk-head .sr .inp{height:44px;border-radius:999px;padding-left:40px;font-size:14px}
 .mk-head .sr .hm-sic{top:13px;left:14px}
 .mk-bar{display:flex;align-items:center;gap:12px;padding:0 max(48px,calc((100% - var(--page-max)) / 2)) 18px}
 .mk-wrap{display:flex;gap:28px;padding:0 max(48px,calc((100% - var(--page-max)) / 2)) 60px;align-items:flex-start}
@@ -66,23 +66,23 @@ const MK_CSS = `
 .mk-g{border-top:1px solid var(--line2);padding:10px 0 4px}
 .mk-g .gl{font-size:12px;color:var(--sub);margin-bottom:7px}
 .mk-g .gc{display:flex;flex-wrap:wrap;gap:6px}
-.mk-c{height:28px;padding:0 10px;border-radius:14px;border:1px solid var(--line);background:var(--inset);font-size:13px;color:#3C3A35}
+.mk-c{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--inset);font-size:13px;color:#3C3A35}
 .mk-c:hover{border-color:#BDB8AC}
 .mk-c.on{background:var(--btn);color:#fff;border-color:var(--btn)}
 .mk-c .n{color:inherit;opacity:.7;margin-left:3px;font-size:12px}
 .mk-res{flex:1;min-width:0}
 .mk-tool{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:34px;flex-wrap:wrap}
-.mk-act{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 10px;border-radius:14px;background:#ECEAE3;font-size:13px}
+.mk-act{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 10px;border-radius:999px;background:#ECEAE3;font-size:13px}
 .mk-act button{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
-.mk-act button:hover{background:#DDD9CF;color:var(--ink)}
+.mk-act button:hover{background:#D9D5CB;color:var(--ink)}
 .mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .mk-card{gap:8px;padding:18px 18px 16px;position:relative}
 .mk-card .top{display:flex;align-items:center;gap:8px}
 .mk-card .ds{min-height:44px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mk-fav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--sub);margin-left:auto}
-.mk-fav:hover{background:#F2F0EA;color:var(--ink)}
-.mk-fav.on{color:#A7701A}
-.mk-fav.on svg{fill:#E9B754;stroke:#A7701A}
+.mk-fav:hover{background:#F1EFEA;color:var(--ink)}
+.mk-fav.on{color:#B7791F}
+.mk-fav.on svg{fill:#E9B754;stroke:#B7791F}
 .mk-num{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sub);flex-wrap:wrap}
 .mk-num b{color:var(--ink);font-weight:600}
 .mk-star{display:inline-flex;align-items:center;gap:3px;color:#85570F;font-weight:600}
@@ -91,14 +91,14 @@ const MK_CSS = `
 .mk-card .acts{align-items:center}
 .mk-sk{height:262px;border-radius:18px;background:linear-gradient(90deg,#EFEDE7 0,#F7F6F2 40%,#EFEDE7 80%);background-size:600px 100%;animation:mksk 1s linear infinite}
 @keyframes mksk{from{background-position:-300px 0}to{background-position:300px 0}}
-.mk-empty{grid-column:1/-1;padding:56px 20px;text-align:center;background:#fff;border:1px dashed #D5D0C4;border-radius:18px}
+.mk-empty{grid-column:1/-1;padding:56px 20px;text-align:center;background:#fff;border:1px dashed #CFCABF;border-radius:18px}
 .mk-empty .avrow{justify-content:center;margin-bottom:14px}
 .mk-empty h3{font-family:var(--serif);font-size:22px;margin:0 0 6px}
 /* 我上架的 */
 .mk-mine{display:flex;gap:24px;padding:0 48px 60px;align-items:flex-start}
 .mk-ml{width:300px;flex:none;display:flex;flex-direction:column;gap:8px}
 .mk-mi{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%}
-.mk-mi:hover{border-color:#CFCABE}
+.mk-mi:hover{border-color:#CFCABF}
 .mk-mi.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .mk-form{flex:1;min-width:0;max-width:820px}
 .mk-st{display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:16px 18px;margin-bottom:16px;background:#F1EFEA}

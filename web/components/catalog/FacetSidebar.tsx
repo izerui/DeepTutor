@@ -14,16 +14,16 @@ const TOP_TAGS = 20;
 const TOP_AUTHORS = 10;
 
 const optionClass = (on: boolean) =>
-  `flex w-full items-center gap-2 rounded-md px-2 py-1 text-left text-[12.5px] transition-colors hover:bg-[var(--muted)] ${
+  `flex w-full items-center gap-2 rounded-xs px-2 py-1 text-left text-[12.5px] transition-colors hover:bg-[var(--muted)] ${
     on ? "font-medium text-[var(--primary)]" : "text-[var(--foreground)]"
   }`;
 
 function Option({ on, label, count, onToggle }: { on: boolean; label: string; count: number; onToggle: () => void }) {
   return (
     <button type="button" role="checkbox" aria-checked={on} className={optionClass(on)} onClick={onToggle}>
-      <span aria-hidden className={`h-3 w-3 shrink-0 rounded-sm border ${on ? "border-[var(--primary)] bg-[var(--primary)]" : "border-[var(--border)]"}`} />
+      <span aria-hidden className={`h-3 w-3 shrink-0 rounded-xxs border ${on ? "border-[var(--primary)] bg-[var(--primary)]" : "border-[var(--border)]"}`} />
       <span className="min-w-0 flex-1 truncate">{label}</span>
-      <span className="text-[11px] text-[var(--muted-foreground)]">{count}</span>
+      <span className="text-[12px] text-[var(--muted-foreground)]">{count}</span>
     </button>
   );
 }
@@ -31,7 +31,7 @@ function Option({ on, label, count, onToggle }: { on: boolean; label: string; co
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="space-y-0.5">
-      <legend className="mb-1 px-2 text-[11.5px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">{title}</legend>
+      <legend className="mb-1 px-2 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">{title}</legend>
       {children}
     </fieldset>
   );
@@ -129,7 +129,7 @@ export function FacetSidebar({
                   {children.length > 0 ? (
                     <button type="button" aria-expanded={expanded}
                       aria-label={t("More specific subjects of {{name}}", { name: subjectName(s.id) })}
-                      className="rounded p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+                      className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
                       onClick={() => setOpen((cur) => ({ ...cur, [s.id]: !expanded }))}>
                       {expanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
                     </button>
@@ -178,7 +178,7 @@ export function FacetSidebar({
 
       {(allTags.length > 0 || (query.tag ?? []).length > 0) && (
         <Group title={t("Tags")}>
-          <input className="mb-1 h-7 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 text-[12px] outline-none focus:border-[var(--ring)]"
+          <input className="mb-1 h-7 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 text-[12px] outline-none focus:border-[var(--ring)]"
             value={tagSearch} onChange={(e) => setTagSearch(e.target.value)} aria-label={t("Search tags")} placeholder={t("Search tags")} />
           {chosenTags.map((tag) => (
             <Option key={tag} on label={tag} count={0} onToggle={() => toggle("tag", tag)} />
@@ -195,7 +195,7 @@ export function FacetSidebar({
 
       {(allAuthors.length > 0 || (query.author ?? []).length > 0) && (
         <Group title={t("Author")}>
-          <input className="mb-1 h-7 w-full rounded-md border border-[var(--border)] bg-[var(--background)] px-2 text-[12px] outline-none focus:border-[var(--ring)]"
+          <input className="mb-1 h-7 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 text-[12px] outline-none focus:border-[var(--ring)]"
             value={authorSearch} onChange={(e) => setAuthorSearch(e.target.value)} aria-label={t("Search authors")} placeholder={t("Search authors")} />
           {authors.map((a) => (
             <Option key={a.id} on={has("author", a.id)} label={authorName(a)} count={a.count} onToggle={() => toggle("author", a.id)} />

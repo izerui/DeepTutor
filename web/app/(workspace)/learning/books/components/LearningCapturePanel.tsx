@@ -103,7 +103,7 @@ export default function LearningCapturePanel({
             <button
               type="button"
               onClick={() => setShowAll((current) => !current)}
-              className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="inline-flex shrink-0 items-center gap-1 rounded-xs px-2 py-1 text-[12px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             >
               <ListFilter className="h-3.5 w-3.5" />
               {showAll ? t("Review") : t("All")}
@@ -127,13 +127,13 @@ export default function LearningCapturePanel({
             return (
               <article
                 key={capture.id}
-                className="rounded-xl border border-[var(--border)] bg-[var(--background)] p-2"
+                className="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2"
               >
-                <div className="mb-1 flex items-start justify-between gap-2 text-[11px]">
-                  <span className="rounded-md bg-[var(--muted)] px-2 py-0.5 text-[10px] text-[var(--muted-foreground)]">
+                <div className="mb-1 flex items-start justify-between gap-2 text-[12px]">
+                  <span className="rounded-xs bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">
                     {statusText(capture.status, t)}
                   </span>
-                  <span className="text-[10px] text-[var(--muted-foreground)]">
+                  <span className="text-[12px] text-[var(--muted-foreground)]">
                     {capture.chapter_title || t("Unknown chapter")}
                   </span>
                 </div>
@@ -151,7 +151,7 @@ export default function LearningCapturePanel({
                       <button
                         type="button"
                         onClick={() => void onApprove(capture)}
-                        className="inline-flex items-center gap-1 rounded-md bg-[var(--primary)] px-2 py-1 text-[11px] font-medium text-[var(--primary-foreground)] hover:opacity-90"
+                        className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90"
                       >
                         <Check className="h-3.5 w-3.5" />
                         {t("Approve")}
@@ -159,7 +159,7 @@ export default function LearningCapturePanel({
                       <button
                         type="button"
                         onClick={() => void onReject(capture)}
-                        className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] px-2 py-1 text-[11px] font-medium text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
+                        className="inline-flex items-center gap-1 rounded-xs border border-[var(--border)] px-2 py-1 text-[12px] font-medium text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)]"
                       >
                         <X className="h-3.5 w-3.5" />
                         {t("Reject")}
@@ -173,7 +173,7 @@ export default function LearningCapturePanel({
         </div>
       )}
       {open && reviewable.length > 0 && (
-        <p className="text-[11px] leading-snug text-[var(--muted-foreground)] opacity-70">
+        <p className="text-[12px] leading-snug text-[var(--muted-foreground)] opacity-70">
           {t(
             "Text you select in a chapter is saved here first. Confirmed highlights are exported to MarginNote.",
           )}

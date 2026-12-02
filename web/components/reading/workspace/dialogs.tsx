@@ -34,7 +34,7 @@ export function ModalShell({
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-[2px]">
       <div
-        className={`w-full ${wide ? "max-w-3xl" : "max-w-md"} rounded-[22px] border border-[var(--border)] bg-[var(--card)] p-5 shadow-2xl`}
+        className={`w-full ${wide ? "max-w-3xl" : "max-w-md"} rounded-4xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-2xl`}
       >
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-serif text-[19px] font-semibold">{title}</h2>
@@ -42,7 +42,7 @@ export function ModalShell({
             type="button"
             onClick={onClose}
             aria-label={t("Close")}
-            className="flex size-8 items-center justify-center rounded-lg text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+            className="flex size-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
           >
             <X size={14} />
           </button>
@@ -74,7 +74,7 @@ export function ConversationLinkDialog({
   );
   return (
     <ModalShell title={t("Link reading conversations")} onClose={onClose}>
-      <p className="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
         {t(
           "Linked conversations are passed explicitly as historical context. They remain separate and never appear in regular Chat history.",
         )}
@@ -94,10 +94,10 @@ export function ConversationLinkDialog({
                       : [...values, row.session_id],
                   )
                 }
-                className="flex w-full items-center gap-3 rounded-xl border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)]"
+                className="flex w-full items-center gap-3 rounded-lg border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)]"
               >
                 <span
-                  className={`flex size-4 items-center justify-center rounded border ${
+                  className={`flex size-4 items-center justify-center rounded-xs border ${
                     checked
                       ? "border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]"
                       : "border-[var(--border)]"
@@ -105,14 +105,14 @@ export function ConversationLinkDialog({
                 >
                   {checked && <Check size={10} />}
                 </span>
-                <span className="min-w-0 flex-1 truncate text-[11px]">
+                <span className="min-w-0 flex-1 truncate text-[12px]">
                   {row.title}
                 </span>
               </button>
             );
           })
         ) : (
-          <p className="py-8 text-center text-[11px] text-[var(--muted-foreground)]">
+          <p className="py-8 text-center text-[12px] text-[var(--muted-foreground)]">
             {t("Create another reading conversation first.")}
           </p>
         )}
@@ -121,7 +121,7 @@ export function ConversationLinkDialog({
         <button
           type="button"
           onClick={onClose}
-          className="px-3 py-2 text-[11px]"
+          className="px-3 py-2 text-[12px]"
         >
           {t("Cancel")}
         </button>
@@ -132,7 +132,7 @@ export function ConversationLinkDialog({
             void onSave(selected).finally(() => setSaving(false));
           }}
           disabled={saving}
-          className="flex h-9 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-[11px] font-semibold text-[var(--primary-foreground)] disabled:opacity-60"
+          className="flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-[12px] font-semibold text-[var(--primary-foreground)] disabled:opacity-60"
         >
           {saving && <Loader2 size={12} className="animate-spin" />}
           {t("Link conversations")}
@@ -171,7 +171,7 @@ export function NotebookCaptureDialog({
   }, [t]);
   return (
     <ModalShell title={t("Send reading notes to Notebook")} onClose={onClose}>
-      <p className="text-[11px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
         {t(
           "Highlights and notes are organized by source and locator before they are copied. Your material stays private in the reading workspace.",
         )}
@@ -195,35 +195,35 @@ export function NotebookCaptureDialog({
                       : [...current, notebook.id],
                   )
                 }
-                className="flex w-full items-center gap-3 rounded-xl border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)]"
+                className="flex w-full items-center gap-3 rounded-lg border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)]"
               >
                 <span
-                  className={`flex size-4 items-center justify-center rounded border ${checked ? "border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)]"}`}
+                  className={`flex size-4 items-center justify-center rounded-xs border ${checked ? "border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)]"}`}
                 >
                   {checked && <Check size={10} />}
                 </span>
                 <NotebookPen size={13} className="text-[var(--primary)]" />
-                <span className="min-w-0 flex-1 truncate text-[11px] font-medium">
+                <span className="min-w-0 flex-1 truncate text-[12px] font-medium">
                   {notebook.name}
                 </span>
-                <span className="text-[10px] text-[var(--muted-foreground)]">
+                <span className="text-[12px] text-[var(--muted-foreground)]">
                   {notebook.record_count ?? 0}
                 </span>
               </button>
             );
           })
         ) : (
-          <p className="py-8 text-center text-[11px] text-[var(--muted-foreground)]">
+          <p className="py-8 text-center text-[12px] text-[var(--muted-foreground)]">
             {t("Create a Notebook first.")}
           </p>
         )}
       </div>
-      {error && <p className="mt-3 text-[10px] text-red-600">{error}</p>}
+      {error && <p className="mt-3 text-[12px] text-destructive">{error}</p>}
       <div className="mt-5 flex justify-end gap-2">
         <button
           type="button"
           onClick={onClose}
-          className="px-3 py-2 text-[11px]"
+          className="px-3 py-2 text-[12px]"
         >
           {t("Cancel")}
         </button>
@@ -241,7 +241,7 @@ export function NotebookCaptureDialog({
               )
               .finally(() => setSaving(false));
           }}
-          className="flex h-9 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-[11px] font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
+          className="flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-[12px] font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
         >
           {saving && <Loader2 size={12} className="animate-spin" />}
           {t("Send to Notebook")}
@@ -261,7 +261,7 @@ export function OrganizedNotesDialog({
   const { t } = useTranslation();
   return (
     <ModalShell title={t("Organized reading notes")} onClose={onClose} wide>
-      <div className="mb-3 flex items-center justify-between text-[10.5px] text-[var(--muted-foreground)]">
+      <div className="mb-3 flex items-center justify-between text-[12px] text-[var(--muted-foreground)]">
         <span>
           {t("{{count}} annotations", { count: notes.annotation_count })}
         </span>
@@ -274,12 +274,12 @@ export function OrganizedNotesDialog({
               }),
             )
           }
-          className="flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-[var(--muted)]"
+          className="flex items-center gap-1.5 rounded-sm px-2 py-1 hover:bg-[var(--muted)]"
         >
           <Copy size={11} /> {t("Copy Markdown")}
         </button>
       </div>
-      <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 font-sans text-[10.5px] leading-relaxed text-[var(--muted-foreground)]">
+      <pre className="max-h-[60vh] overflow-auto whitespace-pre-wrap rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 font-sans text-[12px] leading-relaxed text-[var(--muted-foreground)]">
         {notes.markdown}
       </pre>
     </ModalShell>
@@ -327,28 +327,28 @@ export function WorkspaceValueDialog({
           void submit();
         }}
       >
-        <label className="block text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+        <label className="block text-[12px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
           {label}
           <input
             autoFocus
             value={value}
             onChange={(event) => setValue(event.target.value)}
-            className="mt-2 h-10 w-full rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 text-[12px] font-normal normal-case tracking-normal outline-none focus:border-[var(--ring)]"
+            className="mt-2 h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 text-[12px] font-normal normal-case tracking-normal outline-none focus:border-[var(--ring)]"
           />
         </label>
-        {error && <p className="mt-3 text-[11px] text-red-600">{error}</p>}
+        {error && <p className="mt-3 text-[12px] text-destructive">{error}</p>}
         <div className="mt-5 flex justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-3 py-2 text-[11px]"
+            className="px-3 py-2 text-[12px]"
           >
             {t("Cancel")}
           </button>
           <button
             type="submit"
             disabled={working || !value.trim()}
-            className="flex h-9 items-center gap-2 rounded-xl bg-[var(--primary)] px-4 text-[11px] font-semibold text-[var(--primary-foreground)] disabled:opacity-60"
+            className="flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-[12px] font-semibold text-[var(--primary-foreground)] disabled:opacity-60"
           >
             {working && <Loader2 size={12} className="animate-spin" />}
             {actionLabel}
@@ -380,12 +380,12 @@ export function WorkspaceConfirmDialog({
       <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
         {body}
       </p>
-      {error && <p className="mt-3 text-[11px] text-red-600">{error}</p>}
+      {error && <p className="mt-3 text-[12px] text-destructive">{error}</p>}
       <div className="mt-5 flex justify-end gap-2">
         <button
           type="button"
           onClick={onClose}
-          className="px-3 py-2 text-[11px]"
+          className="px-3 py-2 text-[12px]"
         >
           {t("Cancel")}
         </button>
@@ -403,7 +403,7 @@ export function WorkspaceConfirmDialog({
               )
               .finally(() => setWorking(false));
           }}
-          className="flex h-9 items-center gap-2 rounded-xl bg-red-700 px-4 text-[11px] font-semibold text-white disabled:opacity-60"
+          className="flex h-9 items-center gap-2 rounded-lg bg-destructive px-4 text-[12px] font-semibold text-white disabled:opacity-60"
         >
           {working && <Loader2 size={12} className="animate-spin" />}
           {actionLabel}

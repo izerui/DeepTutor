@@ -126,7 +126,7 @@ function ViewTab({
     >
       {label}
       {typeof count === 'number' && (
-        <span className="text-[11px] tabular-nums text-[var(--muted-foreground)]">{count}</span>
+        <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">{count}</span>
       )}
     </Link>
   )

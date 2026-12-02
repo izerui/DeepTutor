@@ -111,7 +111,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
             type="button"
             onClick={() => setImportOpen(open => !open)}
             aria-expanded={importOpen}
-            className="inline-flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-medium hover:bg-muted"
+            className="inline-flex items-center gap-2 rounded-lg border border-border bg-card px-4 py-2.5 text-sm font-medium hover:bg-muted"
           >
             <FileUp size={16} />
             {t("Import questions")}
@@ -145,9 +145,9 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
           {notice && (
             <div
               role="status"
-              className="mb-4 flex items-start gap-2 rounded-xl bg-emerald-500/10 p-3 text-sm"
+              className="mb-4 flex items-start gap-2 rounded-lg bg-success-surface p-3 text-sm"
             >
-              <Check size={16} className="mt-0.5 shrink-0 text-emerald-600" />
+              <Check size={16} className="mt-0.5 shrink-0 text-success" />
               {notice}
             </div>
           )}
@@ -174,7 +174,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
             >
               <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-4">
-                  <div className="rounded-xl bg-emerald-500/10 p-3 text-emerald-600">
+                  <div className="rounded-lg bg-success-surface p-3 text-success">
                     <CalendarCheck size={22} />
                   </div>
                   <div>
@@ -211,7 +211,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
                   type="button"
                   onClick={() => void startReview()}
                   disabled={starting || !summary?.due || !!error}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3 text-sm font-medium text-primary-foreground disabled:opacity-40"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground disabled:opacity-40"
                 >
                   {starting ? (
                     <Loader2 size={16} className="animate-spin" />

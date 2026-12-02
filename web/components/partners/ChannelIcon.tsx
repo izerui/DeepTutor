@@ -198,7 +198,7 @@ function NapCatIcon({ size, className }: { size: number; className: string }) {
   return (
     <span
       aria-hidden
-      className={`flex shrink-0 select-none items-center justify-center rounded-[5px] text-white ${className}`}
+      className={`flex shrink-0 select-none items-center justify-center rounded-xs text-white ${className}`}
       style={{ width: size, height: size, background: "#1EBAFC" }}
     >
       <Cat width={size * 0.72} height={size * 0.72} strokeWidth={2.25} />
@@ -266,7 +266,7 @@ export default function ChannelIcon({
     return (
       <span
         aria-hidden
-        className={`flex shrink-0 select-none items-center justify-center rounded-[5px] font-semibold text-white ${className}`}
+        className={`flex shrink-0 select-none items-center justify-center rounded-xs font-semibold text-white ${className}`}
         style={{
           width: size,
           height: size,

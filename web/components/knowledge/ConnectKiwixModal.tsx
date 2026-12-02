@@ -25,7 +25,7 @@ export default function ConnectKiwixModal({ onClose, onConnect }: Props) {
   const [busy, setBusy] = useState<"probe" | "connect" | null>(null);
   const [error, setError] = useState("");
 
-  const inputClass = "mt-1 w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]";
+  const inputClass = "mt-1 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]";
   const fieldChanged = () => { setVerifiedTitle(""); setError(""); };
   const browse = async () => {
     setBrowsing(true);
@@ -70,8 +70,8 @@ export default function ConnectKiwixModal({ onClose, onConnect }: Props) {
   return (
     <Modal isOpen onClose={onClose} title={t("Connect Kiwix archive")} titleIcon={<Server className="h-4 w-4" />} footer={
       <div className="flex justify-end gap-2">
-        <button type="button" onClick={onClose} disabled={!!busy} className="rounded-lg px-3 py-2 text-[13px] text-[var(--muted-foreground)]">{t("Cancel")}</button>
-        <button type="button" onClick={() => void connect()} disabled={!!busy || !name.trim() || !serverUrl.trim() || !zimName.trim()} className="rounded-lg bg-[var(--primary)] px-3 py-2 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-50">
+        <button type="button" onClick={onClose} disabled={!!busy} className="rounded-sm px-3 py-2 text-[13px] text-[var(--muted-foreground)]">{t("Cancel")}</button>
+        <button type="button" onClick={() => void connect()} disabled={!!busy || !name.trim() || !serverUrl.trim() || !zimName.trim()} className="rounded-sm bg-[var(--primary)] px-3 py-2 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-50">
           {busy === "connect" && <Loader2 className="mr-1 inline h-3.5 w-3.5 animate-spin" />}{t("Connect archive")}
         </button>
       </div>
@@ -88,7 +88,7 @@ export default function ConnectKiwixModal({ onClose, onConnect }: Props) {
           <label className="min-w-0 flex-1 text-[12px] font-medium">{t("Find archive")}
             <input value={catalogQuery} onChange={(event) => setCatalogQuery(event.target.value)} className={inputClass} placeholder={t("Search loaded archives")} />
           </label>
-          <button type="button" onClick={() => void browse()} disabled={!serverUrl.trim() || !!busy || browsing} className="mt-5 shrink-0 rounded-lg border border-[var(--border)] px-3 py-2 text-[12px] font-medium disabled:opacity-50">
+          <button type="button" onClick={() => void browse()} disabled={!serverUrl.trim() || !!busy || browsing} className="mt-5 shrink-0 rounded-sm border border-[var(--border)] px-3 py-2 text-[12px] font-medium disabled:opacity-50">
             {browsing && <Loader2 className="mr-1 inline h-3.5 w-3.5 animate-spin" />}{t("Browse archives")}
           </button>
         </div>
@@ -100,17 +100,17 @@ export default function ConnectKiwixModal({ onClose, onConnect }: Props) {
             </select>
           </label>
         )}
-        {catalogSearched && archives.length === 0 && <p className="text-[11px] text-[var(--muted-foreground)]">{t("No archives returned. Enter the ZIM name manually or search by title.")}</p>}
+        {catalogSearched && archives.length === 0 && <p className="text-[12px] text-[var(--muted-foreground)]">{t("No archives returned. Enter the ZIM name manually or search by title.")}</p>}
         <label className="block text-[12px] font-medium">{t("ZIM name")}
           <input value={zimName} onChange={(event) => { setZimName(event.target.value); fieldChanged(); }} className={inputClass} placeholder={t("wikipedia_en_all")} />
         </label>
         <div className="flex items-center gap-3">
-          <button type="button" onClick={() => void probe()} disabled={!!busy || !serverUrl.trim() || !zimName.trim()} className="rounded-lg border border-[var(--border)] px-3 py-2 text-[12px] font-medium disabled:opacity-50">
+          <button type="button" onClick={() => void probe()} disabled={!!busy || !serverUrl.trim() || !zimName.trim()} className="rounded-sm border border-[var(--border)] px-3 py-2 text-[12px] font-medium disabled:opacity-50">
             {busy === "probe" && <Loader2 className="mr-1 inline h-3.5 w-3.5 animate-spin" />}{t("Check connection")}
           </button>
-          {verifiedTitle && <span className="min-w-0 truncate text-[12px] text-emerald-600">{t("Ready")}: {verifiedTitle}</span>}
+          {verifiedTitle && <span className="min-w-0 truncate text-[12px] text-success">{t("Ready")}: {verifiedTitle}</span>}
         </div>
-        {error && <p role="alert" className="text-[12px] text-red-600">{error}</p>}
+        {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       </div>
     </Modal>
   );

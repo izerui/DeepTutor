@@ -55,7 +55,7 @@ export function SystemWorkspaceSnapshot() {
             {t('Snapshot updated {{time}}', { time: new Date(snapshot.generated_at).toLocaleString(i18n.language) })}
           </p>
           {Object.entries(snapshot.models).map(([service, settings]) => (
-            <div key={service} className="rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3">
+            <div key={service} className="rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3">
               <p className="mb-2 font-medium uppercase">{service}</p>
               {settings.profiles.flatMap(profile =>
                 profile.models.map(model => (
@@ -84,7 +84,7 @@ export function SystemWorkspaceSnapshot() {
             </div>
           ))}
           {snapshot.mcp.length > 0 && (
-            <div className="rounded-lg bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3">
+            <div className="rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3">
               <p className="mb-2 font-medium">{t('MCP')}</p>
               {snapshot.mcp.map((server, index) => (
                 <p key={`${server.name}:${index}`} className="py-1">

@@ -120,13 +120,13 @@ export function TaxonomyPicker({
           {t("Subject")} <span className="font-normal text-[var(--muted-foreground)]">{t("(1 to 3)")}</span>
         </legend>
         {value.stages.length === 0 ? (
-          <p className="text-[11.5px] text-[var(--muted-foreground)]">{t("Choose a stage first.")}</p>
+          <p className="text-[12px] text-[var(--muted-foreground)]">{t("Choose a stage first.")}</p>
         ) : (
           taxonomy.stages
             .filter((stage) => value.stages.includes(stage.id))
             .map((stage) => (
               <div key={stage.id} className="space-y-1">
-                <p className="text-[11.5px] text-[var(--muted-foreground)]">{pickName(stage.names, lang)}</p>
+                <p className="text-[12px] text-[var(--muted-foreground)]">{pickName(stage.names, lang)}</p>
                 <ul className="space-y-1">
                   {stage.subjects.map((subject) => {
                     const on = value.subjects.includes(subject.id);
@@ -134,7 +134,7 @@ export function TaxonomyPicker({
                     return (
                       <li key={subject.id} className="flex flex-wrap items-center gap-1.5">
                         {subject.children.length > 0 && (
-                          <button type="button" className="rounded p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+                          <button type="button" className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
                             aria-expanded={expanded}
                             aria-label={t("More specific subjects of {{name}}", { name: pickName(subject.names, lang) })}
                             onClick={() => setOpen((cur) => ({ ...cur, [subject.id]: !expanded }))}>
@@ -171,7 +171,7 @@ export function TaxonomyPicker({
           </legend>
           {gradeStages.map((stage) => (
             <div key={stage.id} className="space-y-1">
-              {gradeStages.length > 1 && <p className="text-[11.5px] text-[var(--muted-foreground)]">{pickName(stage.names, lang)}</p>}
+              {gradeStages.length > 1 && <p className="text-[12px] text-[var(--muted-foreground)]">{pickName(stage.names, lang)}</p>}
               <div className="flex flex-wrap gap-1.5">
                 {(taxonomy.grades ?? []).filter((g) => g.stage === stage.id).map((grade) => {
                   const on = value.grades.includes(grade.id);
@@ -191,7 +191,7 @@ export function TaxonomyPicker({
       {kept.length > 0 && (
         <fieldset className="space-y-1.5" disabled={disabled} data-testid="taxonomy-kept">
           <legend className="text-[12.5px] font-medium">{t("No longer offered")}</legend>
-          <p className="text-[11.5px] text-[var(--muted-foreground)]">
+          <p className="text-[12px] text-[var(--muted-foreground)]">
             {t("These stay as they are; they cannot be chosen again once removed.")}
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -207,7 +207,7 @@ export function TaxonomyPicker({
       <label className="block space-y-1">
         <span className="text-[12.5px] font-medium">{t("Difficulty")}</span>
         <select
-          className="h-9 w-full max-w-xs rounded-lg border border-[var(--border)] bg-[var(--background)] px-2 text-[13px]"
+          className="h-9 w-full max-w-xs rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[13px]"
           value={value.difficulty}
           disabled={disabled}
           onChange={(e) => onChange({ ...value, difficulty: e.target.value })}
