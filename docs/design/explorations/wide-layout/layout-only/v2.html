@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>版本 2 · 宽了就多一栏</title><link rel="stylesheet" href="lo.css"><style>
+/* 宽度增加时多一栏，不拉宽已有的栏 */
+.main{flex:1;min-width:0;overflow:auto;padding:28px 40px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start;max-width:1120px;margin:0 auto}
+.pr .l{display:flex;flex-direction:column;gap:20px}.pr .r2{display:flex;flex-direction:column;gap:16px}
+.pr .nx{display:none}
+.prw{max-width:1120px;margin:0 auto}
+/* ≥1600：「接下来」单独成左栏，题目居中，来历和掌握在右栏 */
+@container app (min-width:1600px){
+  .prw{max-width:1560px}.pr{grid-template-columns:300px minmax(0,1fr) 340px;max-width:none}
+  .pr .nx{display:block}.pr .l .nl{display:none}
+}
+.fside{width:260px;flex:none;border-right:1px solid var(--line);padding:22px 20px;overflow:auto}
+.body{position:relative}
+.adw{flex:1;min-width:0;display:flex}
+</style></head><body><div id="viewport"><div id="stage"></div></div><script src="lo.js"></script><script>
+function render(p,w){
+ if(p==="practice")return topnav("practice")+`<div class="body">${sideNav("练习",PR_TABS,0,PR_EXTRA)}<main class="main"><div class="prw">${prHead()}<div class="pr"><div class="nx">${nextList()}</div><div class="l">${qCard()}<div class="nl">${nextList()}</div></div><div class="r2">${origin()}${mastery()}</div></div></div></main></div>`;
+ if(p==="market")return topnav("market")+`<div class="body"><aside class="fside"><div class="row" style="margin-bottom:14px">${ic("filter")}<b>筛选</b></div>${mkFilters()}</aside><main class="main">${mkHead()}${mkTabs()}${mkGrid(270)}</main></div>`;
+ const dock=w>=1600;
+ return topnav("admin",1)+`<div class="body">${sideNav("管理",AD_TABS,0)}<main class="main">${adHead()}${adTable(dock&&!!S.user&&w<1920)}</main>${adDetail(dock)}</div>`;
+}
+boot("版本 2 · 宽了就多一栏","≥1600：练习的「接下来」成为左栏；管理点一行，详情并排在右边（不盖住表格）。窄屏退回现在的样子。",render);
+</script></body></html>

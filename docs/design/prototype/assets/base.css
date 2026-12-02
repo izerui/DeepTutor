@@ -344,22 +344,20 @@ table.tb tr.sel td{background:#F3F1EB}
 .slash div{padding:8px 10px;border-radius:8px;font-size:13.5px}
 .slash div:hover{background:#F3F1EB}
 
-/* ===== 宽屏适配（2026-12-02）=====
-   规则：
-   1. 页面内容有统一的最大宽度 --page-max，随屏幕分三档：<1600 为 1180；1600–2199 为 1360；≥2200 为 1520。
-      超出部分作为左右留白，内容整体居中。
-   2. 卡片网格按“最小卡片宽度”自动增减列数（auto-fill），屏幕越宽列越多，卡片本身不被拉长。
-   3. 阅读宽度的东西（正文、说明文字、表单、聊天输入框）不随屏幕变宽。
-   4. 带左侧栏的页面：侧栏宽度不变，右侧内容区同样以 --page-max 为上限居中。 */
-:root{--page-max:1180px;--page-gutter:80px}
-@media (min-width:1600px){:root{--page-max:1360px}}
-@media (min-width:2200px){:root{--page-max:1520px}}
+/* ===== 宽屏适配（2026-12-02 定稿：按用途定宽）=====
+   外框照聊天页：顶栏铺满，带侧栏的页面侧栏贴左；内容区按用途给宽度，在侧栏右边的区域里居中。
+   1. 专注（做题、表单、详情）：最宽 --w-focus 1120。
+   2. 总览（表格、看板、统计、主页任务区）：最宽 --w-over 1600。
+   3. 浏览（学习市场、书库、练习集列表）：铺满，卡片网格按最小宽度加列，卡片本身不拉长。
+   4. 工作台类（聊天、阅读、笔记、科目页）保持原有分栏；日历铺满。
+   用法：容器加 in-focus / in-over，它的每个直接子元素按该宽度居中；单个外框自己限宽用 col-focus / col-over。 */
+:root{--page-gutter:48px;--w-focus:1120px;--w-over:1600px}
 @media (max-width:1100px){:root{--page-gutter:32px}}
-/* 主页：上半部提问区本来就居中；“今天该做的”“学习市场新上架”两段改为在 --page-max 内居中 */
-.band,.sec2{padding-left:max(var(--page-gutter),calc((100% - var(--page-max)) / 2));padding-right:max(var(--page-gutter),calc((100% - var(--page-max)) / 2))}
+.in-focus>*:not(.drawer),.col-focus{max-width:var(--w-focus);margin-left:auto;margin-right:auto}
+.in-over>*:not(.drawer),.col-over{max-width:var(--w-over);margin-left:auto;margin-right:auto}
+/* 主页：上半部提问区本来就居中；“今天该做的”“学习市场新上架”两段按总览宽度居中 */
+.band,.sec2{padding-left:max(var(--page-gutter),calc((100% - var(--w-over)) / 2));padding-right:max(var(--page-gutter),calc((100% - var(--w-over)) / 2))}
 .mgrid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-/* 带左侧栏的管理/学习空间/设置/看板页：右侧内容在上限内居中 */
-.main{padding-left:max(34px,calc((100% - var(--page-max)) / 2));padding-right:max(34px,calc((100% - var(--page-max)) / 2))}
 
 /* 背景层次补充：第 2 层里的控件回到白色；白卡片里的统计块用第 2 层 */
 .askc .opt{background:var(--card)}

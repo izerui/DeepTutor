@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>版本 0 · 现状</title><link rel="stylesheet" href="lo.css"><style>
+/* 现状：今天定的宽屏规则——内容最大宽度分三档（1180 / 1360 / 1520），两边留白居中 */
+#stage{--page-max:1180px}
+@container app (min-width:1600px){.pm{--page-max:1360px}}
+@container app (min-width:2200px){.pm{--page-max:1520px}}
+.main{flex:1;min-width:0;overflow:auto;padding:28px max(34px,calc((100% - var(--page-max,1180px)) / 2))}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.pr .l{display:flex;flex-direction:column;gap:20px}.pr .r2{display:flex;flex-direction:column;gap:16px}
+.mk{flex:1;overflow:auto;padding:34px max(48px,calc((100% - var(--page-max,1180px)) / 2)) 60px}
+.mkw{display:flex;gap:28px;align-items:flex-start}.mkf{width:220px;flex:none;padding:18px}
+.body{position:relative}
+</style></head><body><div id="viewport"><div id="stage"></div></div><script src="lo.js"></script><script>
+function render(p){
+ if(p==="practice")return topnav("practice")+`<div class="body pm">${sideNav("练习",PR_TABS,0,PR_EXTRA)}<main class="main">${prHead()}<div class="pr"><div class="l">${qCard()}${nextList()}</div><div class="r2">${origin()}${mastery()}</div></div></main></div>`;
+ if(p==="market")return topnav("market")+`<div class="body pm"><main class="mk">${mkHead()}${mkTabs()}<div class="mkw"><div class="card mkf"><div class="row" style="margin-bottom:12px">${ic("filter")}<b>筛选</b></div>${mkFilters()}</div><div style="flex:1;min-width:0">${mkGrid(240)}</div></div></main></div>`;
+ return topnav("admin",1)+`<div class="body pm">${sideNav("管理",AD_TABS,0)}<main class="main">${adHead()}${adTable()}</main>${adDetail(false)}</div>`;
+}
+boot("版本 0 · 现状（对照）","今天定的规则：内容最宽 1180 / 1360 / 1520 三档，两边留白居中。点管理表格的一行，详情从右侧盖在内容上。",render);
+</script></body></html>

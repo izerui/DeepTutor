@@ -33,7 +33,7 @@ export function SettingsToolbar() {
       data-tour="tour-actions"
       className="shrink-0 border-t border-[var(--border)] bg-[var(--background)]"
     >
-      <PageContainer spacing="toolbar" className="flex flex-wrap items-center justify-between gap-3">
+      <PageContainer spacing="toolbar" width="focus" className="flex flex-wrap items-center justify-between gap-3">
         <div className="min-w-0" role="status">
           <p className="text-[13px] font-medium">
             {draftState === "saved"

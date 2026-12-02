@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>方向 2 · 宽了就多一栏</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 方向 2：宽度增加不拉宽现有栏，而是多出一栏（列表 → 内容 → 详情） */
+.list{width:300px;flex:none;border-right:1px solid var(--line);overflow:auto;background:var(--bg)}
+.list .hd{padding:18px 18px 10px;display:flex;align-items:center}
+.list .it{display:flex;gap:10px;align-items:center;padding:12px 18px;border-left:3px solid transparent;cursor:pointer}
+.list .it.on{background:#fff;border-left-color:var(--ink)}
+.center{flex:1;min-width:0;overflow:auto;padding:32px 40px;display:flex;justify-content:center}
+.center>.w{width:100%;max-width:880px}
+.insp{width:340px;flex:none;border-left:1px solid var(--line);background:var(--card);padding:24px;overflow:auto}
+.insp-tab{display:none}
+/* 栏位随宽度出现：<1600 不显示队列栏（侧栏里的今日复习就是入口），<1400 详情收成抽屉按钮 */
+@container app (max-width:1599px){ .list.opt-col{display:none} }
+@container app (max-width:1399px){ .insp.opt-col{display:none} .insp-tab{display:inline-flex} }
+.mk{flex:1;min-width:0;overflow:auto;padding:28px 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.fside{width:240px;flex:none;border-right:1px solid var(--line);padding:22px 18px;overflow:auto}
+.pv h3{font-family:var(--serif);font-size:22px;margin:12px 0 6px;line-height:1.3}
+.pv .cover{height:150px;border-radius:14px;background:var(--inset);display:grid;place-items:center;color:var(--sub);font-size:13px}
+.pv-empty{height:100%;display:grid;place-items:center;text-align:center;color:var(--sub)}
+.tbw{flex:1;min-width:0;overflow:auto;padding:28px 32px}
+</style></head><body><div id="viewport"><div id="stage"></div></div>
+<script src="shared.js"></script>
+<script>
+function render(page,w){
+  if(page==="practice") return topnav("practice")+`<div class="body">${side("练习",PR_SIDE,0)}
+    <div class="list opt-col"><div class="hd"><b>今日复习</b><span class="muted small" style="margin-left:auto">3 道到期 · 2 道错题</span></div>
+    ${QUEUE.map((r,i)=>`<div class="it ${i===0?"on":""}"><span class="dot" style="background:${DOT[r[3]]}">••</span><div style="flex:1;min-width:0"><div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${r[0]}</div><div class="muted small">${r[1]}</div></div></div>`).join("")}</div>
+    <main class="center"><div class="w"><div class="ph"><div><h1 class="h1">今日复习</h1><div class="muted">第 1 题 / 共 3 题</div></div><div class="r"><button class="btn ghost sm insp-tab">这道题的来历</button></div></div>${qCard()}</div></main>
+    <aside class="insp opt-col">${history()}</aside></div>`;
+  if(page==="market"){
+    const m=S.msel==null?null:MARKET[S.msel];
+    return topnav("market")+`<div class="body"><aside class="fside"><div class="h2" style="margin-bottom:16px">筛选</div>${filters()}</aside>
+    <main class="mk"><div class="ph"><div><h1 class="h1">学习市场</h1><div class="muted">点一张卡片，右边滑出详情，不用离开这一页；再点一次收起。</div></div><div class="r"><input class="inp" placeholder="搜索标题、作者或标签"></div></div><div class="grid">${MARKET.map(mcard).join("")}</div></main>
+    ${m?`<aside class="insp opt-col pv">`:""}${m?`<div class="cover">${m[0]} · 封面</div><h3>${m[1]}</h3><div class="muted small">${m[2]}</div><p>${m[3]}</p><div style="display:flex;gap:8px;margin:14px 0"><span class="tag">★ ${m[4]}</span><span class="tag">${m[5]} 人在学</span></div><div class="h2" style="font-size:14px;margin:18px 0 8px">包含</div><div class="muted">第 1 讲 函数与极限<br>第 2 讲 导数与微分<br>第 3 讲 中值定理<br>……共 60 讲</div><div style="display:flex;gap:8px;margin-top:20px"><button class="btn">加入学习</button><button class="btn ghost">看完整介绍</button></div>`:""}${m?"</aside>":""}</div>`;
+  }
+  return topnav("admin",1)+`<div class="body">${side("管理",AD_SIDE,0)}<main class="tbw"><div class="ph"><div><h1 class="h1">用户管理</h1><div class="muted">点一行，右边看这个账号的详情和操作。</div></div><div class="r"><input class="inp" placeholder="搜索用户"><button class="btn sm">添加用户</button></div></div>
+    <div class="card" style="overflow:hidden">${usersTable(w>=1600?[0,1,2,3,4]:[0,1,3])}</div></main>
+    <aside class="insp opt-col">${userDetail()}</aside></div>`;
+}
+boot("方向 2 · 宽了就多一栏","宽度增加时多出一栏，不拉宽已有栏：练习 ≥1600 出现队列栏、≥1400 出现来历栏；市场点卡片右侧预览；管理点行右侧详情。",render);
+</script></body></html>

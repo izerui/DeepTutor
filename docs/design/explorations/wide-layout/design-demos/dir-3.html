@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>方向 3 · 宽出来的给小老师</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 方向 3：内容区保持专注宽度；屏幕宽出来的部分，常驻一条随当前内容联动的陪伴栏 */
+.main{flex:1;min-width:0;overflow:auto;padding:32px 40px}
+.col{max-width:1120px;margin:0 auto}
+.col.browse{max-width:none}
+.dock{width:380px;flex:none;border-left:1px solid var(--line);background:var(--card);display:flex;flex-direction:column}
+.dock .hd{height:56px;display:flex;align-items:center;gap:10px;padding:0 18px;border-bottom:1px solid var(--line)}
+.dock .bd{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:12px}
+.dock .ft{padding:14px 18px;border-top:1px solid var(--line)}
+.dock .ask{height:44px;border:1px solid var(--line);border-radius:14px;display:flex;align-items:center;padding:0 14px;color:var(--sub)}
+.bub{background:var(--inset);border-radius:14px;padding:12px 14px}
+.bub.me{background:#E2E9E3;align-self:flex-end;max-width:80%}
+.fab{display:none;position:absolute;right:24px;bottom:24px;height:44px;padding:0 18px;border-radius:999px;background:var(--btn);color:#fff;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.body{position:relative}
+/* 不到 1600：陪伴栏收成右下角按钮，点开浮在内容上 */
+@container app (max-width:1599px){ .dock{display:none} .fab{display:inline-flex} }
+.pr{display:flex;flex-direction:column;gap:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.fside{width:240px;flex:none;border-right:1px solid var(--line);padding:22px 18px;overflow:auto}
+.cmp{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px}
+.rv{border:1px solid var(--line);border-radius:14px;padding:14px}
+</style></head><body><div id="viewport"><div id="stage"></div></div>
+<script src="shared.js"></script>
+<script>
+function dock(title,sub,body,ask){
+  return `<aside class="dock"><div class="hd"><span class="dot" style="background:${DOT[0]}">••</span><div><b>${title}</b><div class="muted small">${sub}</div></div><button class="muted small" style="margin-left:auto">收起</button></div><div class="bd">${body}</div>${ask?`<div class="ft"><div class="ask">${ask}</div></div>`:""}</aside><button class="fab">${title}</button>`;
+}
+function render(page,w){
+  if(page==="practice") return topnav("practice")+`<div class="body">${side("练习",PR_SIDE,0)}<main class="main"><div class="col">
+    <div class="ph"><div><h1 class="h1">今日复习</h1><div class="muted">卡住了就问右边的小老师，它看得到你正在做的这道题。</div></div></div>
+    <div class="pr">${qCard()}<div class="card" style="padding:22px">${history()}</div></div></div></main>
+    ${dock("小老师","正在看：两个重要极限 · 第 1 题",`<div class="bub">这道题你上次把 1/x 当成常数直接代入了。先别急着选，想想：(1 + 2x)<sup>1/x</sup> 能不能凑成 (1 + t)<sup>1/t</sup> 的样子？</div><div class="bub me">要把指数写成 2 · 1/(2x) 吗？</div><div class="bub">对。这样底数里的 2x 和指数里的 1/(2x) 正好配成一对，剩下的 2 放到外面。不直接告诉你答案，你再选一次试试。</div>`,"问小老师：只给提示，不直接说答案")}</div>`;
+  if(page==="market") return topnav("market")+`<div class="body"><aside class="fside"><div class="h2" style="margin-bottom:16px">筛选</div>${filters()}</aside><main class="main"><div class="col browse">
+    <div class="ph"><div><h1 class="h1">学习市场</h1><div class="muted">点卡片右上角的星标，右边并排比较，再决定加入哪一个。</div></div><div class="r"><input class="inp" placeholder="搜索标题、作者或标签"></div></div>
+    <div class="grid">${MARKET.map(mcard).join("")}</div></div></main>
+    ${dock("帮我挑","已选 2 项对比",`${[MARKET[9],MARKET[1]].map((m,i)=>`<div class="cmp"><span class="dot" style="background:${DOT[i+3]}">••</span><div style="flex:1"><div style="font-weight:600">${m[1]}</div><div class="muted small">${m[0]} · ★ ${m[4]} · ${m[5]} 人在学</div></div></div>`).join("")}<div class="bub">按你「考研 2027 · 目标 130」和现在的掌握情况：你极限和导数已经过了 42%，更缺的是题量。建议先加「选填速练 400 题」，强化 60 讲可以等第 3 章之后再看。</div>`,"问：这两个哪个更适合我？")}</div>`;
+  return topnav("admin",1)+`<div class="body">${side("管理",AD_SIDE,0)}<main class="main"><div class="col" style="max-width:1400px">
+    <div class="ph"><div><h1 class="h1">用户管理</h1><div class="muted">12 个账号，1 位管理员。</div></div><div class="r"><input class="inp" placeholder="搜索用户"><button class="btn sm">添加用户</button></div></div>
+    <div class="card" style="overflow:hidden">${usersTable()}</div></div></main>
+    ${dock("待处理","3 项上架等待审核",`${[["考研数学一 · 强化 60 讲","数学教研组 · 课程 · 昨天提交"],["概率论速通 21 天","林老师 · 精通之路 · 2 天前"],["高中生物必修一","生物教研组 · 知识库 · 3 天前"]].map(r=>`<div class="rv"><div style="font-weight:600">${r[0]}</div><div class="muted small">${r[1]}</div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm">通过</button><button class="btn ghost sm">退回并说明</button></div></div>`).join("")}`,"")}</div>`;
+}
+boot("方向 3 · 宽出来的给小老师","内容保持专注宽度；≥1600 时右侧常驻一条随当前页面联动的栏（练习=小老师、市场=帮我挑、管理=待审核），窄屏收成右下角按钮。",render);
+</script></body></html>

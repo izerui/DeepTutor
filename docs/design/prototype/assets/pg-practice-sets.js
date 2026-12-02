@@ -75,7 +75,7 @@ psStyle.textContent = `
 .ps-side{display:flex;flex-direction:column}
 .ps-tip{margin:16px 12px 0;padding:14px;border-top:1px solid var(--line);font-size:13px;color:var(--sub);line-height:1.6}
 .ps-main{background:var(--bg)}
-.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px;max-width:var(--page-max)}
+.ps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:16px}
 .ps-card{padding:20px 22px;display:flex;flex-direction:column;gap:12px}
 .ps-card .nm{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.3}
 .ps-score{display:flex;align-items:baseline;gap:8px}
@@ -117,7 +117,7 @@ psStyle.textContent = `
 .ps-rrow .ex{grid-column:3 / -1;color:var(--sub);font-size:13px;margin-top:-4px}
 .ps-rhead{font-size:12.5px;color:var(--sub);padding:10px 18px;border-bottom:1px solid var(--line)}
 /* 编辑器 */
-.ps-ed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;max-width:var(--page-max);align-items:start}
+.ps-ed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
 .ps-qi{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:8px}
 .ps-qi .st{font-family:"Times New Roman",var(--serif);font-size:17px;line-height:1.5}
 .ps-qi.new{background:var(--fresh);animation:flash 1.2s ease-out}
@@ -166,6 +166,9 @@ PAGES["practice-sets"] = {
       </aside>
       <main class="main ps-main" id="ps-main"></main>`;
     const box = document.getElementById("ps-main");
+    /* 列表=浏览（铺满加列）；作答结果、编辑=专注；成绩=总览 */
+    box.classList.toggle("in-focus", PS.view === "result" || PS.view === "edit");
+    box.classList.toggle("in-over", PS.view === "grades");
     if (PS.loading) { box.innerHTML = `<div class="row muted" style="padding:60px;justify-content:center"><span class="spin"></span>正在加载…</div>`; return; }
     ({ list: this.list, result: this.result, edit: this.edit, grades: this.grades }[PS.view]).call(this, box);
   },

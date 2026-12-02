@@ -74,7 +74,7 @@ export default function NewPartnerGroupPage() {
   };
 
   return (
-    <FeaturePage>
+    <FeaturePage width="focus">
       <Link
         href="/partners"
         className="mb-5 inline-flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"

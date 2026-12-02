@@ -42,7 +42,7 @@ const LG_WAYS = [
 (function lgStyle() {
   const s = document.createElement("style");
   s.textContent = `
-  .lg-wrap{max-width:var(--page-max);margin:0 auto;padding:36px 40px 90px}
+  .lg-wrap{padding:36px 40px 90px}
   .lg-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
   .lg-hero h1{font-family:var(--serif);font-size:44px;line-height:1.15;margin:0 0 8px}
   .lg-hero p{margin:0;color:var(--sub);font-size:16px}
@@ -132,7 +132,7 @@ PAGES.learning = {
     const due = SUBJECTS.reduce((a, s) => a + s.due, 0);
     const wrong = SUBJECTS.reduce((a, s) => a + s.wrong, 0);
     el.innerHTML = `${topnav("learning")}
-    <div class="pbody" id="lg-body"><div class="lg-wrap">
+    <div class="pbody" id="lg-body"><div class="lg-wrap col-over">
       <div class="lg-hero">
         <div><h1>个性化学习</h1><p>一位导师，陪你按自己的方式学习</p></div>
         <div class="row" style="gap:8px">${["calc", "linear", "eng"].map((k) => av(k, 34)).join("")}<span class="muted small" style="margin-left:4px">考研 2027 · 3 门科目</span></div>

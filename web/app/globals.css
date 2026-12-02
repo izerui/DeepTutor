@@ -69,7 +69,7 @@
   .dt-page-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
-/* Wider content (the 1360 / 1520 page widths): one more column rather than wider cards. */
+/* Wider content: one more column rather than wider cards. */
 @container feature-page (min-width: 1280px) {
   .dt-page-grid-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .dt-page-grid-4 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
@@ -78,6 +78,21 @@
 
 @container feature-page (min-width: 1400px) {
   .dt-page-grid-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Browse pages fill the screen (DESIGN.md「宽屏」): keep adding columns instead of stretching cards. */
+@container feature-page (min-width: 1760px) {
+  .dt-page-grid-2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dt-page-grid-3 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .dt-page-grid-4 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dt-page-grid-5 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+}
+
+@container feature-page (min-width: 2160px) {
+  .dt-page-grid-2 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .dt-page-grid-3 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dt-page-grid-4 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .dt-page-grid-5 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 }
 
 @layer base {
@@ -117,9 +132,11 @@
        Neighbouring layers never share a colour or differ only faintly. */
     --inset: #f3f1eb;
     --inset-border: #e4e0d6;
-    /* Wide screens (DESIGN.md §7): page content is capped at --page-max, which
-       grows in three steps with the viewport; the rest becomes side margin. */
-    --page-max: 1180px;
+    /* Wide screens (DESIGN.md「宽屏」): content width follows its purpose and is
+       centred in its area — focus (practice, forms, details) and overview (tables,
+       dashboards); browse pages (card lists) fill the screen. */
+    --page-focus: 1120px;
+    --page-over: 1600px;
     --destructive: #b4442f;
     --destructive-foreground: #ffffff;
     --border: #e6e3db;
@@ -162,14 +179,6 @@
     --shadow-raised: 0 16px 40px rgba(40, 35, 25, 0.12);
     /* The learner's own chat messages: a quiet sage tint. */
     --bubble-user: #e2e9e3;
-  }
-
-  /* --page-max steps (DESIGN.md §7): 1180 → 1360 from 1600px → 1520 from 2200px. */
-  @media (min-width: 1600px) {
-    :root { --page-max: 1360px; }
-  }
-  @media (min-width: 2200px) {
-    :root { --page-max: 1520px; }
   }
 
   /* User-picked colours: collection folders, highlighters, category marks.

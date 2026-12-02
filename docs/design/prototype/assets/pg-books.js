@@ -44,7 +44,7 @@ const BK_DRAFT_CH = [
 (function bkStyle() {
   const s = document.createElement("style");
   s.textContent = `
-  .bk-wrap{max-width:var(--page-max);margin:0 auto;padding:34px 40px 90px}
+  .bk-wrap{padding:34px 40px 90px}
   .bk-hero{display:flex;align-items:flex-end;gap:16px;margin-bottom:26px}
   .bk-hero h1{font-family:var(--serif);font-size:38px;line-height:1.15;margin:0 0 6px}
   .bk-cover{position:relative;border-radius:5px 12px 12px 5px;padding:16px 14px 14px 20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 6px 0 0 rgba(0,0,0,.08),0 6px 16px rgba(60,50,30,.10);overflow:hidden;color:#1B1B1A}
@@ -234,7 +234,7 @@ PAGES.books = {
   /* ---- 主线编辑 ---- */
   spine() {
     const done = BK.chapters.filter((c) => c.st === "ok").length;
-    return `<div class="bk-wrap" style="padding-top:22px">
+    return `<div class="bk-wrap col-over" style="padding-top:22px">
       <div class="row" style="margin-bottom:18px"><button class="ibtn" data-a="bk-lib">${ic("back", 15)}返回书库</button></div>
       <div class="bk-hero" style="margin-bottom:20px"><div><div class="row" style="gap:8px;margin-bottom:6px"><span class="tag">${done === BK.chapters.length && done ? "已生成" : "草稿"}</span><span class="tag line">${ic("lock", 12)}私有</span></div>
         <h1 style="font-size:32px">${BK.spineTitle}</h1><div class="muted">主线编辑：调整章节顺序、每章学习目标和内容类型，再生成正文。</div></div></div>

@@ -265,7 +265,7 @@ export default function NewPartnerPage() {
 
   return (
     <div className="h-full min-h-0 overflow-y-auto">
-      <PageContainer className="max-w-[880px]">
+      <PageContainer width="focus" className="!max-w-[880px]">
         <Link
           href="/partners"
           className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"

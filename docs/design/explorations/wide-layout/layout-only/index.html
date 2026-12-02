@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>宽屏布局对比 · 只改布局</title>
+<link rel="stylesheet" href="lo.css">
+<style>
+body{background:#2A2926;color:#EAE6DC}
+#ctl{position:sticky;top:0;z-index:5;background:#2A2926;display:flex;align-items:center;gap:6px;padding:10px 16px;border-bottom:1px solid #3A3833;flex-wrap:wrap}
+#ctl .nm{color:#fff;font-weight:600;margin-right:14px}
+#ctl .sep{width:1px;height:20px;background:#4A4740;margin:0 10px}
+#ctl button{height:30px;padding:0 12px;border-radius:999px;color:#D9D5CB;font-size:13px}
+#ctl button.on{background:#F7F6F2;color:#1B1B1A}
+#ctl .hint{margin-left:auto;color:#BDB8AC;font-size:12px}
+#wrap{display:grid;gap:20px 16px;padding:16px}
+#wrap.lay-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#wrap.lay-stack{grid-template-columns:1fr;max-width:1680px;margin:0 auto}
+#wrap.lay-one{grid-template-columns:1fr}
+.pane h2{font-size:14px;font-weight:600;margin:0 0 4px;color:#fff}
+.pane p{margin:0 0 8px;font-size:12px;color:#BDB8AC;line-height:1.6}
+.pane iframe{width:100%;border:0;display:block;border-radius:6px;background:#F7F6F2}
+.pane a{color:#D9D5CB}
+.pane.hide{display:none}
+</style></head><body>
+<div id="ctl"><span class="nm">宽屏布局对比（只改布局，不改功能）</span>
+<span id="pages"></span><span class="sep"></span><span id="ws"></span><span class="sep"></span><span id="lay"></span>
+<span class="hint">所有版本同步切换；格子里的页面能直接点（选答案、点表格行、点筛选）</span></div>
+<div id="wrap"></div>
+<script>
+const D=[["v0.html","版本 0 · 现状（对照）","今天定的规则：内容最宽 1180 / 1360 / 1520 三档，两边留白居中。"],
+["v1.html","版本 1 · 按用途定宽","侧栏贴左；做题区 1120 居中，表格最宽 1600，市场铺满，筛选变成贴左的侧栏。"],
+["v2.html","版本 2 · 宽了就多一栏","≥1600 时多出一栏：练习的「接下来」移到左栏；管理点一行，详情并排在右边，不盖住表格。"],
+["v3.html","版本 3 · 侧栏可收起","侧栏能收成图标栏（照聊天页）；市场筛选移到标题下一排按钮，卡片占满整屏。"]];
+const st={page:"practice",w:1920,lay:"grid",only:-1};
+const wrap=document.getElementById("wrap");
+wrap.innerHTML=D.map((d,i)=>`<div class="pane" id="p${i}"><h2>${d[1]}</h2><p>${d[2]} <a href="${d[0]}" target="_blank">单独打开 ↗</a></p><iframe id="f${i}" src="${d[0]}?embed=1&id=${i}&p=${st.page}&w=${st.w}"></iframe></div>`).join("");
+window.addEventListener("message",e=>{const d=e.data||{};if(d.h!=null){const f=document.getElementById("f"+d.id);if(f)f.style.height=d.h+"px";}});
+function btns(id,items,key){document.getElementById(id).innerHTML=items.map(x=>`<button data-k="${key}" data-v="${x[0]}" class="${String(st[key])===String(x[0])?"on":""}">${x[1]}</button>`).join("");}
+function sync(){btns("pages",[["practice","练习"],["market","学习市场"],["admin","管理"]],"page");btns("ws",[[1280,"1280"],[1440,"1440"],[1920,"1920"],[2560,"2560"]],"w");
+  btns("lay",[["grid","两两并排"],["stack","上下排列"],...D.map((d,i)=>["v"+i,"只看 "+i])],"lay");
+  const one=st.lay.startsWith("v")?+st.lay.slice(1):-1;wrap.className="lay-"+(one>=0?"one":st.lay);
+  D.forEach((d,i)=>{document.getElementById("p"+i).classList.toggle("hide",one>=0&&one!==i);document.getElementById("f"+i).contentWindow.postMessage({page:st.page,w:st.w},"*");});}
+document.getElementById("ctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[b.dataset.k]=b.dataset.k==="w"?+b.dataset.v:b.dataset.v;sync();});
+window.addEventListener("resize",sync);D.forEach((d,i)=>document.getElementById("f"+i).addEventListener("load",sync));sync();
+</script></body></html>

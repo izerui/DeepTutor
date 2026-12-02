@@ -136,6 +136,7 @@ export default function BookLibrary({
 
   return (
     <LearningShell
+      width="browse"
       title={t('Books')}
       subtitle={t('Generate, browse and study your AI-authored books.')}
       action={

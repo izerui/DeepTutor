@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>版本 3 · 侧栏可收起</title><link rel="stylesheet" href="lo.css"><style>
+/* 照聊天页：侧栏可以收成一条图标栏；市场的筛选从左栏挪到标题下的一排按钮，卡片区拿到整屏 */
+.main{flex:1;min-width:0;overflow:auto;padding:28px 40px}
+.col{margin:0 auto;width:100%}.col.focus{max-width:1120px}.col.over{max-width:1600px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.pr .l{display:flex;flex-direction:column;gap:20px}.pr .r2{display:flex;flex-direction:column;gap:16px}
+.body{position:relative}
+.side.rail button{width:44px}
+</style></head><body><div id="viewport"><div id="stage"></div></div><script src="lo.js"></script><script>
+function fbar(){
+  const cnt=g=>(S.fsel[g]||[]).length;
+  return `<div class="fbar" style="margin-bottom:16px;position:relative">${ic("filter")}${MK_GROUPS.map(g=>`<button class="fpill ${cnt(g[0])?"on":""}" data-a="pop" data-k="${g[0]}">${g[0]}${cnt(g[0])?` · ${S.fsel[g[0]].join("、")}`:""} ${ic("down",13)}</button>`).join("")}
+  ${S.pop?`<div class="pop" style="top:40px;left:${MK_GROUPS.findIndex(g=>g[0]===S.pop)*86+24}px">${mkFilters().split('<div class="fgrp">').filter(x=>x.includes(">"+S.pop+"<")).map(x=>'<div class="fgrp">'+x).join("")}</div>`:""}</div>`;
+}
+function render(p){
+ if(p==="practice")return topnav("practice")+`<div class="body">${sideNav("练习",PR_TABS,0,S.fold?"":PR_EXTRA,S.fold?true:false)}<main class="main"><div class="col focus">${prHead()}<div class="pr"><div class="l">${qCard()}${nextList()}</div><div class="r2">${origin()}${mastery()}</div></div></div></main></div>`;
+ if(p==="market")return topnav("market")+`<div class="body"><main class="main">${mkHead()}${fbar()}${mkTabs()}${mkGrid(270)}</main></div>`;
+ return topnav("admin",1)+`<div class="body">${sideNav("管理",AD_TABS,0,"",S.fold?true:false)}<main class="main"><div class="col over">${adHead()}${adTable()}</div></main>${adDetail(false)}</div>`;
+}
+boot("版本 3 · 侧栏可收起","侧栏右上角可收成图标栏（同聊天页）；市场筛选改成标题下一排按钮，点开选，卡片区占满整屏。",render);
+</script></body></html>

@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>版本 1 · 按用途定宽</title><link rel="stylesheet" href="lo.css"><style>
+/* 外框照聊天页：侧栏贴左；内容按用途定宽，在侧栏右边的区域居中 */
+.main{flex:1;min-width:0;overflow:auto;padding:28px 40px}
+.col{margin:0 auto;width:100%}.col.focus{max-width:1120px}.col.over{max-width:1600px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.pr .l{display:flex;flex-direction:column;gap:20px}.pr .r2{display:flex;flex-direction:column;gap:16px}
+.fside{width:260px;flex:none;border-right:1px solid var(--line);padding:22px 20px;overflow:auto}
+.body{position:relative}
+</style></head><body><div id="viewport"><div id="stage"></div></div><script src="lo.js"></script><script>
+function render(p){
+ if(p==="practice")return topnav("practice")+`<div class="body">${sideNav("练习",PR_TABS,0,PR_EXTRA)}<main class="main"><div class="col focus">${prHead()}<div class="pr"><div class="l">${qCard()}${nextList()}</div><div class="r2">${origin()}${mastery()}</div></div></div></main></div>`;
+ if(p==="market")return topnav("market")+`<div class="body"><aside class="fside"><div class="row" style="margin-bottom:14px">${ic("filter")}<b>筛选</b></div>${mkFilters()}</aside><main class="main">${mkHead()}${mkTabs()}${mkGrid(270)}</main></div>`;
+ return topnav("admin",1)+`<div class="body">${sideNav("管理",AD_TABS,0)}<main class="main"><div class="col over">${adHead()}${adTable()}</div></main>${adDetail(false)}</div>`;
+}
+boot("版本 1 · 按用途定宽","侧栏贴左；做题区固定 1120 居中，表格最宽 1600，市场铺满（筛选成为贴左的侧栏）。详情仍从右侧盖上来。",render);
+</script></body></html>

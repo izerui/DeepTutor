@@ -1,7 +1,10 @@
 import type { ComponentPropsWithRef, ReactNode, Ref, UIEventHandler } from 'react'
 
 /** Feature page standard, based on Personalized Learning:
- * - Centered 1180px outer box; horizontal gutters 24px, 36px from 768px.
+ * - Width follows the content's purpose (DESIGN.md「宽屏」), centred in its area:
+ *   `focus` 1120px for practice, forms and details; `over` 1600px (default) for
+ *   tables, dashboards and overviews; `browse` fills the screen for card lists.
+ * - Horizontal gutters 24px, 36px from 768px.
  * - Vertical padding 28px, 36px from 1024px; 24px from header to content.
  * - Serif page title 27px / 30px at 640px of usable content; no title icon.
  * - Sans description 12.5px, section label 13.5px; one h1 per page.
@@ -11,17 +14,32 @@ import type { ComponentPropsWithRef, ReactNode, Ref, UIEventHandler } from 'reac
  * Use FeaturePage once per scrolling page, or PageContainer inside an
  * existing scroller. Child components must not add another page gutter.
  */
+export type PageWidth = 'focus' | 'over' | 'browse'
+
+const PAGE_WIDTH_CLASS: Record<PageWidth, string> = {
+  focus: 'max-w-[calc(var(--page-focus)_+_72px)]',
+  over: 'max-w-[calc(var(--page-over)_+_72px)]',
+  browse: 'max-w-none',
+}
+
+/** Outer width for a page area of the given purpose; the 72px holds the 36px gutters. */
+export function pageWidthClass(width: PageWidth = 'over') {
+  return `mx-auto w-full ${PAGE_WIDTH_CLASS[width]}`
+}
+
 export function PageContainer({
   children,
   className = '',
   spacing = 'page',
+  width = 'over',
   ...props
-}: ComponentPropsWithRef<'div'> & { spacing?: 'page' | 'toolbar' }) {
+}: ComponentPropsWithRef<'div'> & { spacing?: 'page' | 'toolbar'; width?: PageWidth }) {
   return (
     <div
       {...props}
       data-page-container
-      className={`dt-page-container mx-auto w-full min-w-0 max-w-[var(--page-max)] px-6 md:px-9 ${spacing === 'page' ? 'py-7 lg:py-9' : 'py-3'} ${className}`}
+      data-page-width={width}
+      className={`dt-page-container min-w-0 ${pageWidthClass(width)} px-6 md:px-9 ${spacing === 'page' ? 'py-7 lg:py-9' : 'py-3'} ${className}`}
     >
       {children}
     </div>
@@ -33,11 +51,13 @@ export function FeaturePage({
   className = '',
   scrollRef,
   onScroll,
+  width = 'over',
 }: {
   children: ReactNode
   className?: string
   scrollRef?: Ref<HTMLElement>
   onScroll?: UIEventHandler<HTMLElement>
+  width?: PageWidth
 }) {
   return (
     <section
@@ -46,7 +66,7 @@ export function FeaturePage({
       data-feature-page
       className={`h-full min-h-0 w-full min-w-0 overflow-y-auto bg-[var(--background)] text-[var(--foreground)] [scrollbar-gutter:stable] ${className}`}
     >
-      <PageContainer>{children}</PageContainer>
+      <PageContainer width={width}>{children}</PageContainer>
     </section>
   )
 }

@@ -134,7 +134,7 @@ input[type=checkbox],input[type=radio]{accent-color:#1C1C1C}
 .pr-side{display:flex;flex-direction:column}
 .pr-scope{padding:16px 12px 0;margin-top:10px;border-top:1px solid var(--line)}
 .pr-main{padding:28px 34px;background:var(--bg)}
-.pr-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;max-width:1120px}
+.pr-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px}
 .pr-card{padding:28px 34px}
 .pr-top{display:flex;align-items:center;gap:10px}
 .pr-q{font-family:"Times New Roman",var(--serif);font-size:32px;margin:34px 0 30px;line-height:1.4}

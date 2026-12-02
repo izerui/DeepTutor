@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>方向 1 · 按用途定宽</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+/* 方向 1：外框照聊天页铺满；内容列按用途给三档宽度，在侧栏右边的区域里居中 */
+.main{flex:1;min-width:0;overflow:auto;padding:32px 40px}
+.col{margin:0 auto;width:100%}
+.col.focus{max-width:1120px}     /* 专注：做题、表单、详情 */
+.col.over{max-width:1600px}      /* 总览：表格、统计、报告 */
+.col.over.full{max-width:none}
+.col.browse{max-width:none}      /* 浏览：卡片网格，宽了加列 */
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:20px;align-items:start}
+.pr .aside{padding:22px}
+.next{margin-top:22px}
+.next .it{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.next .it:last-child{border:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.fside{width:260px;flex:none;border-right:1px solid var(--line);padding:22px 20px;overflow:auto}
+.wbtn{height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:13px;color:var(--sub)}
+.wbtn.on{color:var(--ink);border-color:var(--ink)}
+.ruler{height:0;border-top:1px dashed #C9C4B8;position:relative;margin:0 0 22px}
+.ruler span{position:absolute;left:0;top:-9px;background:var(--bg);padding:0 6px;font-size:12px;color:var(--sub)}
+</style></head><body><div id="viewport"><div id="stage"></div></div>
+<script src="shared.js"></script>
+<script>
+function render(page,w){
+  if(page==="practice") return topnav("practice")+`<div class="body">${side("练习",PR_SIDE,0)}<main class="main"><div class="col focus">
+    <div class="ph"><div><h1 class="h1">今日复习</h1><div class="muted">掌握一道，本轮就少一道；到了下次复习时间，它会再次出现。</div></div><div class="r"><button class="btn ghost sm">导入题目</button></div></div>
+    <div class="ruler"><span>专注宽度 1120 · 在右侧区域居中</span></div>
+    <div class="pr">${qCard()}<div class="card aside">${history()}</div></div>
+    <div class="next card"><div style="padding:14px 16px 4px" class="muted small">接下来</div>${QUEUE.slice(1).map((r,i)=>`<div class="it"><span class="dot" style="background:${DOT[r[3]]}">••</span><div style="flex:1"><div>${r[0]}</div><div class="muted small">${r[1]}</div></div><span class="muted small">${r[2]}</span></div>`).join("")}</div>
+  </div></main></div>`;
+  if(page==="market") return topnav("market")+`<div class="body"><aside class="fside"><div class="h2" style="margin-bottom:16px">筛选</div>${filters()}</aside><main class="main"><div class="col browse">
+    <div class="ph"><div><h1 class="h1">学习市场</h1><div class="muted">作者上架的课程、练习集、书籍和精通之路。加入后会出现在你的科目和练习里。</div></div><div class="r"><input class="inp" placeholder="搜索标题、作者或标签"></div></div>
+    <div class="ruler"><span>浏览：铺满，宽了加列，卡片不拉长</span></div>
+    <div class="grid">${MARKET.map(mcard).join("")}</div></div></main></div>`;
+  const full=!!S.extra.full;
+  return topnav("admin",1)+`<div class="body">${side("管理",AD_SIDE,0)}<main class="main"><div class="col over ${full?"full":""}">
+    <div class="ph"><div><h1 class="h1">用户管理</h1><div class="muted">12 个账号，1 位管理员。“作者”不是账号类型：谁上架了内容，谁就是那份内容的作者。</div></div>
+    <div class="r"><button class="wbtn ${full?"on":""}" data-a="toggle" data-k="full">${full?"全宽 ✓":"全宽"}</button><button class="btn ghost sm">导入用户</button><button class="btn sm">添加用户</button></div></div>
+    <div class="ruler"><span>${full?"全宽：用户自己打开":"总览宽度上限 1600 · 可切全宽"}</span></div>
+    <div class="card" style="overflow:hidden">${usersTable()}</div></div></main></div>`;
+}
+boot("方向 1 · 按用途定宽","外框照聊天页铺满；内容列分专注 1120 / 总览 1600 / 浏览铺满三档，在侧栏右边居中。总览页可切「全宽」。",render);
+</script></body></html>

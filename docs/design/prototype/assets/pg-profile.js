@@ -30,7 +30,7 @@ PAGES.profile = {
     }
     const week = [["11-25", 2.8], ["11-26", 3.6], ["11-27", 4.2], ["11-28", 1.5], ["11-29", 3.9], ["11-30", 2.4], ["今天", 1.2]];
     el.innerHTML = `${topnav("")}
-    <div class="pbody"><div class="pf-wrap">
+    <div class="pbody"><div class="pf-wrap col-over">
       <div class="pf-head">
         <div class="pf-avbig" id="pf-avbig">${pfAvatar(84)}</div>
         <div><h1 class="serif" id="pf-hname">${PF.name}</h1><div class="muted"><span id="pf-huser">${PF.user}</span> · 学习者 · 2025-09-11 注册</div>
@@ -236,7 +236,7 @@ Object.assign(HANDLERS, {
 });
 
 const PF_CSS = `
-.pf-wrap{max-width:var(--page-max);margin:0 auto;padding:30px 40px 60px}
+.pf-wrap{padding:30px 40px 60px}
 .pf-head{display:flex;align-items:center;gap:20px;margin-bottom:24px}
 .pf-head h1{margin:0 0 2px;font-size:32px;line-height:1.2}
 .pf-avbig{width:84px;height:84px;flex:none}

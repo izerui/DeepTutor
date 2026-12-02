@@ -19,6 +19,8 @@ PAGES.practice = {
 
   main() {
     const box = document.getElementById("pr-main");
+    box.classList.toggle("in-focus", PR.tab === "today");
+    box.classList.toggle("in-over", PR.tab !== "today");
     if (PR.tab !== "today") {
       const t = { bank: "题库", wrong: "错题", sets: "练习集", stats: "练习统计" }[PR.tab];
       const rows = PR.tab === "sets"

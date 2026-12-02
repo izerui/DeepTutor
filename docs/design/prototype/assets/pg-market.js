@@ -54,13 +54,13 @@ const ST = {
 };
 
 const MK_CSS = `
-.mk-head{display:flex;align-items:flex-end;gap:24px;padding:34px max(48px,calc((100% - var(--page-max)) / 2)) 18px}
+.mk-head{display:flex;align-items:flex-end;gap:24px;padding:34px var(--page-gutter) 18px}
 .mk-head h1{font-family:var(--serif);font-size:44px;line-height:1.15;margin:0 0 8px}
 .mk-head .sr{margin-left:auto;width:360px;position:relative}
 .mk-head .sr .inp{height:44px;border-radius:999px;padding-left:40px;font-size:14px}
 .mk-head .sr .hm-sic{top:13px;left:14px}
-.mk-bar{display:flex;align-items:center;gap:12px;padding:0 max(48px,calc((100% - var(--page-max)) / 2)) 18px}
-.mk-wrap{display:flex;gap:28px;padding:0 max(48px,calc((100% - var(--page-max)) / 2)) 60px;align-items:flex-start}
+.mk-bar{display:flex;align-items:center;gap:12px;padding:0 var(--page-gutter) 18px}
+.mk-wrap{display:flex;gap:28px;padding:0 var(--page-gutter) 60px;align-items:flex-start}
 .mk-fl{width:236px;flex:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px}
 .mk-fl .fh{display:flex;align-items:center;gap:8px;font-weight:600;padding:2px 0 8px}
 .mk-g{border-top:1px solid var(--line2);padding:10px 0 4px}

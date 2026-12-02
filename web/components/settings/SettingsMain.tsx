@@ -84,7 +84,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
           data-settings-scroll
           className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable]"
         >
-          <PageContainer ref={content} tabIndex={-1} className="pb-20 outline-none">
+          <PageContainer ref={content} tabIndex={-1} width="focus" className="pb-20 outline-none">
             <SettingsLoadStatusBanner />
             {children}
           </PageContainer>

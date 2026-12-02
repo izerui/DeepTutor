@@ -47,11 +47,11 @@ const MD_REPORT = [
 ];
 
 const MD_CSS = `
-.md-crumb{display:flex;align-items:center;gap:8px;padding:18px 48px 0;color:var(--sub);font-size:13px}
+.md-crumb{display:flex;align-items:center;gap:8px;padding:18px 0 0;color:var(--sub);font-size:13px}
 .md-crumb button:hover{color:var(--ink)}
 .md-crumb b{color:var(--ink);font-weight:500}
 .md-view{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px}
-.md-hero{display:flex;gap:32px;align-items:flex-start;margin:16px 48px 0;padding:30px 32px;background:var(--band);border-radius:22px}
+.md-hero{display:flex;gap:32px;align-items:flex-start;margin:16px 0 0;padding:30px 32px;background:var(--band);border-radius:22px}
 .md-hero .av{border-radius:50%;box-shadow:0 10px 30px rgba(60,50,30,.12)}
 .md-hero h1{font-family:var(--serif);font-size:38px;line-height:1.2;margin:10px 0 8px}
 .md-by{display:inline-flex;align-items:center;gap:8px;font-size:14px}
@@ -69,7 +69,8 @@ const MD_CSS = `
 .md-mini .btn{flex:1}
 .md-mini .btn.on{color:#B7791F}
 .md-mini .btn.on svg{fill:#E9B754;stroke:#B7791F}
-.md-wrap{display:flex;gap:28px;padding:20px 48px 60px;align-items:flex-start}
+.md-wrap{display:flex;gap:28px;padding:20px 0 60px;align-items:flex-start}
+#md-body{padding:0 var(--page-gutter)}
 .md-main{flex:1;min-width:0}
 .md-aside{width:320px;flex:none;display:flex;flex-direction:column;gap:14px}
 .md-tabs{margin-bottom:18px}
@@ -122,7 +123,7 @@ PAGES["market-detail"] = {
     const st = document.createElement("style");
     st.textContent = MD_CSS;
     document.head.appendChild(st);
-    el.innerHTML = `${topnav("market")}<div class="pbody" id="md-body"></div>`;
+    el.innerHTML = `${topnav("market")}<div class="pbody in-over" id="md-body"></div>`;
     this.all();
   },
 

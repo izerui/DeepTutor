@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>宽屏布局 · 三个方向对比</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+body{background:#2A2926;color:#EAE6DC}
+#ctl{position:sticky;top:0;z-index:5;background:#2A2926;display:flex;align-items:center;gap:6px;padding:10px 16px;border-bottom:1px solid #3A3833;flex-wrap:wrap}
+#ctl .nm{color:#fff;font-weight:600;margin-right:14px}
+#ctl .sep{width:1px;height:20px;background:#4A4740;margin:0 10px}
+#ctl button{height:30px;padding:0 12px;border-radius:999px;color:#D9D5CB;font-size:13px}
+#ctl button.on{background:#F7F6F2;color:#1B1B1A}
+#ctl .hint{margin-left:auto;color:#BDB8AC;font-size:12px}
+#wrap{display:grid;gap:16px;padding:16px}
+#wrap.lay-side{grid-template-columns:repeat(3,minmax(0,1fr))}
+#wrap.lay-stack{grid-template-columns:1fr;max-width:1600px;margin:0 auto}
+.pane h2{font-size:14px;font-weight:600;margin:0 0 4px;color:#fff}
+.pane p{margin:0 0 8px;font-size:12px;color:#BDB8AC;min-height:36px}
+.pane iframe{width:100%;border:0;display:block;border-radius:6px;background:#F7F6F2}
+.pane a{color:#D9D5CB;font-size:12px}
+</style></head><body>
+<div id="ctl"><span class="nm">宽屏布局 · 三方向对比</span>
+<span id="pages"></span><span class="sep"></span><span id="ws"></span><span class="sep"></span><span id="lay"></span>
+<span class="hint">三个方向同步切换页面和宽度；每格里的页面可以直接点</span></div>
+<div id="wrap" class="lay-side"></div>
+<script>
+const D=[["dir-1.html","方向 1 · 按用途定宽","侧栏贴左；做题 1120 居中，表格封顶 1600 可切全宽，市场铺满加列。"],
+["dir-2.html","方向 2 · 宽了就多一栏","变宽时多出一栏：练习出现题目列表和来历栏，市场、管理点了右边出详情。"],
+["dir-3.html","方向 3 · 宽出来的给小老师","内容保持专注宽度；≥1600 右侧常驻随页面联动的栏，窄屏收成按钮。"]];
+const H={1280:800,1440:900,1920:1080,2560:1440};
+const st={page:"practice",w:1920,lay:"side"};
+const wrap=document.getElementById("wrap");
+wrap.innerHTML=D.map((d,i)=>`<div class="pane"><h2>${d[1]}</h2><p>${d[2]} <a href="${d[0]}" target="_blank">单独打开 ↗</a></p><iframe id="f${i}" src="${d[0]}?embed=1&p=${st.page}&w=${st.w}"></iframe></div>`).join("");
+function btns(id,items,key){document.getElementById(id).innerHTML=items.map(x=>`<button data-k="${key}" data-v="${x[0]}" class="${String(st[key])===String(x[0])?"on":""}">${x[1]}</button>`).join("");}
+function size(){D.forEach((d,i)=>{const f=document.getElementById("f"+i);const sc=Math.min(1,f.clientWidth/st.w);f.style.height=(H[st.w]*sc)+"px";});}
+function sync(){btns("pages",[["practice","练习"],["market","学习市场"],["admin","管理"]],"page");btns("ws",[[1280,"1280"],[1440,"1440"],[1920,"1920"],[2560,"2560"]],"w");btns("lay",[["side","三栏并排"],["stack","上下排列"]],"lay");
+  wrap.className="lay-"+st.lay;D.forEach((d,i)=>document.getElementById("f"+i).contentWindow.postMessage({page:st.page,w:st.w},"*"));requestAnimationFrame(size);}
+document.getElementById("ctl").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st[b.dataset.k]=b.dataset.k==="w"?+b.dataset.v:b.dataset.v;sync();});
+window.addEventListener("resize",()=>{sync();});
+D.forEach((d,i)=>document.getElementById("f"+i).addEventListener("load",()=>{sync();}));
+sync();
+</script></body></html>
