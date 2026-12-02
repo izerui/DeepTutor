@@ -1548,3 +1548,120 @@ class TestBookIdValidation:
         elif method == "DELETE":
             resp = client.delete(path, **kwargs)
         assert resp.status_code == 400, f"{method} {path} should return 400, got {resp.status_code}"
+
+
+# ── Subject page (2026-12-03): overviews, start, reassess, steps ──────────────
+
+
+def _two_level_topic(client) -> tuple[str, list[str]]:
+    created = client.post(
+        "/api/mastery-paths/topics",
+        json={
+            "name": "Calculus",
+            "goal": "Derivatives",
+            "sources": [],
+            "modules": [
+                {
+                    "id": "m1",
+                    "name": "M1",
+                    "order": 0,
+                    "knowledge_points": [
+                        {"id": "kp1", "name": "Limits", "type": "procedure", "module_id": "m1"},
+                        {"id": "kp2", "name": "Chain rule", "type": "procedure", "module_id": "m1"},
+                    ],
+                }
+            ],
+        },
+    ).json()
+    points = created["map"]["modules"][0]["knowledge_points"]
+    return created["path_id"], [point["id"] for point in points]
+
+
+def test_overviews_list_gate_counts_with_stage_and_weak_points(client):
+    path_id, _ = _two_level_topic(client)
+
+    response = client.get("/api/mastery-paths/overviews")
+
+    assert response.status_code == 200
+    [row] = response.json()["paths"]
+    assert row["path_id"] == path_id
+    assert (row["objectives"], row["mastered"], row["not_started"]) == (2, 0, 2)
+    assert row["stage"] == "not_started"
+    assert row["weak_points"] == []
+
+
+def test_start_objective_routes_the_next_session_to_it(client):
+    path_id, (first, second) = _two_level_topic(client)
+
+    response = client.post(f"/api/mastery-paths/topics/{path_id}/objectives/{second}/start")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["focus_objective_id"] == second
+    assert body["next"]["knowledge_point_id"] == second
+    progress_map = client.get(f"/api/mastery-paths/progress/{path_id}/map").json()
+    assert progress_map["next"]["knowledge_point_id"] == second
+
+    missing = client.post(f"/api/mastery-paths/topics/{path_id}/objectives/nope/start")
+    assert missing.status_code == 404
+    client.post(
+        f"/api/mastery-paths/topics/{path_id}/objectives/{first}/override",
+        json={"mastered": True},
+    )
+    mastered = client.post(f"/api/mastery-paths/topics/{path_id}/objectives/{first}/start")
+    assert mastered.status_code == 409
+
+
+def test_reassess_flags_a_mastered_objective_and_refuses_unmastered(client):
+    path_id, (first, second) = _two_level_topic(client)
+    client.post(
+        f"/api/mastery-paths/topics/{path_id}/objectives/{first}/override",
+        json={"mastered": True},
+    )
+
+    response = client.post(f"/api/mastery-paths/topics/{path_id}/objectives/{first}/reassess")
+
+    assert response.status_code == 200
+    point = response.json()["map"]["modules"][0]["knowledge_points"][0]
+    assert point["needs_reassessment"] is True
+    assert point["mastery_source"] == ""  # the learner's claim is withdrawn
+    assert response.json()["next"]["knowledge_point_id"] == first
+    assert (
+        client.post(f"/api/mastery-paths/topics/{path_id}/objectives/{second}/reassess").status_code
+        == 409
+    )
+    assert (
+        client.post(f"/api/mastery-paths/topics/{path_id}/objectives/nope/reassess").status_code
+        == 404
+    )
+
+
+def test_objective_steps_endpoint_derives_from_recorded_answers(client, tmp_path):
+    path_id, (first, _second) = _two_level_topic(client)
+    store = LearningStore(root=tmp_path)
+    service = LearningService(store)
+    progress = store.load(path_id)
+    service._apply_grade(
+        progress,
+        question_id="q1",
+        knowledge_point_id=first,
+        module_id="m1",
+        user_answer="2",
+        expected_answer="2",
+        question_type="short",
+    )
+    store.save(progress)
+
+    response = client.get(f"/api/mastery-paths/progress/{path_id}/objectives/{first}/steps")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["kp_id"] == first and body["ordinal"] == 1
+    assert [(step["kind"], step["status"]) for step in body["steps"]] == [("check", "active")]
+    assert body["correct_streak"] == 1 and body["needed"] == 3
+    assert body["gate"]["kind"] == "consecutive_correct"
+    assert (
+        client.get(f"/api/mastery-paths/progress/{path_id}/objectives/nope/steps").status_code
+        == 404
+    )
+    assert client.get("/api/mastery-paths/progress/missing/objectives/x/steps").status_code == 404

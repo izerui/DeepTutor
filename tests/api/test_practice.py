@@ -195,6 +195,51 @@ def test_course_state_counts_practice_reviews_due_in_the_course(bank, monkeypatc
     assert state()["due"] == 1
 
 
+def test_course_week_counts_study_time_and_answers_in_the_course(bank, monkeypatch):
+    import time as clock
+
+    from deeptutor.learning.models import LearningProgress, QuizAttempt
+    from deeptutor.services import courses_state
+
+    store, repo, _ = bank
+    entry = seed(store)
+    repo.review(entry["id"], "week_review_1", repo.state(entry["id"])["version"], "good", "B")
+    now = clock.time()
+    with sqlite3.connect(store.db_path) as conn:
+        for turn_id, session_id, start, seconds in (
+            ("t1", "lesson", now - 3600, 600),  # 10 min in the course
+            ("t2", "lesson", now - 1800, 4 * 3600),  # idle tab: capped at 30 min
+            ("t3", "lesson", now - 8 * 86400, 600),  # older than a week
+            ("t4", "path-session", now - 600, 300),  # the course path's own chat: 5 min
+        ):
+            conn.execute(
+                "INSERT OR IGNORE INTO sessions(id, title, created_at, updated_at) VALUES (?, '', ?, ?)",
+                (session_id, start, start),
+            )
+            conn.execute(
+                "INSERT INTO turns(id, session_id, status, created_at, updated_at, finished_at)"
+                " VALUES (?, ?, 'completed', ?, ?, ?)",
+                (turn_id, session_id, start, start + seconds, start + seconds),
+            )
+    monkeypatch.setattr("deeptutor.services.session.get_sqlite_session_store", lambda: store)
+    progress = LearningProgress(book_id="p1")
+    progress.quiz_attempts = [
+        QuizAttempt(question_id="a", knowledge_point_id="k", is_correct=True, timestamp=now - 60),
+        QuizAttempt(question_id="b", knowledge_point_id="k", is_correct=False, timestamp=now - 9 * 86400),
+        QuizAttempt(
+            question_id="c", knowledge_point_id="k", is_correct=True, timestamp=now - 60, voided=True
+        ),
+    ]
+    loaded = {"p1": {"progress": progress, "session_ids": ["path-session"]}}
+
+    week = asyncio.run(courses_state._week_state("", {"lesson"}, loaded, now))
+
+    assert week["scope"] == "course"
+    assert week["study_minutes"] == 45
+    assert week["practice_reviews"] == 1 and week["mastery_answers"] == 1
+    assert week["answers"] == 2
+
+
 def test_server_rejects_incorrect_answer_with_success_rating(bank):
     store, repo, client = bank
     entry = seed(store)

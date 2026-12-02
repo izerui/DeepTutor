@@ -462,3 +462,100 @@ def test_legacy_six_field_courses_json_still_loads(course_service: CourseService
     assert course["default_capability"] == ""
     assert course["default_persona"] == ""
     assert course["resources"] == []
+
+
+def test_state_reports_the_attached_paths_outline_week_and_today(
+    course_service: CourseService,
+    request: pytest.FixtureRequest,
+    tmp_path,
+    monkeypatch,
+) -> None:
+    """Subject page (2026-12-03): the outline is the attached path's level map."""
+    import time
+
+    from deeptutor.learning import storage as learning_storage
+    from deeptutor.learning.models import (
+        KnowledgePoint,
+        KnowledgeType,
+        LearningModule,
+        TopicMetadata,
+    )
+    from deeptutor.learning.service import LearningService
+
+    root = tmp_path / "learning"
+    real_store = learning_storage.LearningStore
+    # Every other subsystem is down; only the learning store is real (and isolated).
+    request.getfixturevalue("failing_subsystems")
+    monkeypatch.setattr(learning_storage, "LearningStore", lambda root_=None: real_store(root=root))
+    monkeypatch.setattr(
+        "deeptutor.learning.service.LearningService",
+        lambda: LearningService(real_store(root=root)),
+    )
+
+    def point(kp_id: str, module_id: str) -> KnowledgePoint:
+        return KnowledgePoint(
+            id=kp_id, name=kp_id.title(), type=KnowledgeType.PROCEDURE, module_id=module_id
+        )
+
+    service = LearningService(real_store(root=root))
+    service.create_topic(
+        "calc",
+        name="Calculus",
+        modules=[
+            LearningModule(id="m1", name="Limits", order=0, knowledge_points=[point("limits", "m1"), point("chain", "m1")]),
+            LearningModule(id="m2", name="Mean value", order=1, knowledge_points=[point("rolle", "m2")]),
+        ],
+        metadata=TopicMetadata(path_id="calc", goal="Exam"),
+        sources=[],
+    )
+    progress = service.store.load("calc")
+    for question_id in ("q1", "q2", "q3"):
+        service._apply_grade(
+            progress, question_id=question_id, knowledge_point_id="limits", module_id="m1",
+            user_answer="x", expected_answer="x", question_type="short",
+        )
+    service._apply_grade(
+        progress, question_id="q4", knowledge_point_id="chain", module_id="m1",
+        user_answer="no", expected_answer="x", question_type="short",
+    )
+    service.store.save(progress)
+    created_at = service.store.list_events_of_types("calc", ["topic.created"])[0].created_at
+
+    with TestClient(_build_app()) as client:
+        course = _create_course(client)
+        course_service.attach_resource(course["id"], kind="mastery_path", ref_id="calc")
+        before = time.time()
+        response = client.get(f"/api/courses/{course['id']}/state")
+
+    assert response.status_code == 200
+    state = response.json()
+
+    # The bug fix: the course page's "continue" step names a real weak point.
+    [path] = state["mastery"]["paths"]
+    assert path["weak_points"] == ["Chain"]
+    assert path["stage"] == "learning"
+    continue_path = next(s for s in state["next_steps"] if s["kind"] == "continue_path")
+    assert continue_path["weak_point"] == "Chain"
+
+    [outline] = state["outline"]
+    assert outline["path_id"] == "calc" and outline["name"] == "Calculus"
+    assert outline["confirmed_at"] == created_at
+    assert [
+        (kp["ordinal"], kp["id"], kp["status"])
+        for module in outline["modules"]
+        for kp in module["knowledge_points"]
+    ] == [(1, "limits", "mastered"), (2, "chain", "learning"), (3, "rolle", "new")]
+    assert outline["current"]["kp_id"] == "chain" and outline["current"]["ordinal"] == 2
+    assert outline["totals"] == {"mastered": 1, "total": 3}
+    assert outline["due_reviews"] == 0
+    assert outline["estimated_finish_at"] is None  # one day of study is not a pace
+
+    assert state["week"]["scope"] == "course"
+    assert state["week"]["mastery_answers"] == 4
+    assert state["week"]["since"] < before
+
+    kinds = [item["kind"] for item in state["today"]]
+    assert kinds[:3] == ["materials_ready", "continue_path", "next_unit"]
+    unit = state["today"][2]
+    assert unit["locked"] is True and unit["module_name"] == "Mean value"
+    assert unit["after"] == "Chain"

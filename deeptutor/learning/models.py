@@ -612,6 +612,21 @@ class DeferredObjective(BaseModel):
     created_at: float = Field(default_factory=time.time)
 
 
+class FocusObjective(BaseModel):
+    """The learner chose to start this objective next ("开始这一关").
+
+    Local extension (2026-12-03, subject page). ``policy.next_objective``
+    routes to it ahead of the default module order while it is not mastered;
+    a mastered or removed objective makes the choice inert. Absent on every
+    path before the field existed, which reads as "no choice made".
+    """
+
+    model_config = ConfigDict(extra="ignore")
+
+    knowledge_point_id: str
+    created_at: float = Field(default_factory=time.time)
+
+
 class TeachingPreference(BaseModel):
     """An explicit path-local request, independent of other preferences."""
 
@@ -839,6 +854,8 @@ class LearningProgress(BaseModel):
     # this survives so that linked evidence older than the redefinition is always
     # rejected, even after the reassessment flag has been cleared.
     kp_redefined_at: dict[str, float] = Field(default_factory=dict)
+    # The objective the learner asked to start next (see ``FocusObjective``).
+    focus_objective: FocusObjective | None = None
     # A single outstanding question; grading reads its expected answer so the
     # model never has to recall it across turns.
     pending_question: PendingQuestion | None = None
@@ -878,6 +895,7 @@ __all__ = [
     "MasteryTopic",
     "LearnerMasteryOverride",
     "DeferredObjective",
+    "FocusObjective",
     "ReadingActivityRecord",
     "ReadingLearningRecords",
     "ReadingProgressRecord",

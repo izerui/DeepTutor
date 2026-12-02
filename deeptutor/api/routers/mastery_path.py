@@ -625,6 +625,20 @@ async def list_topic_index():
     return {"topics": await asyncio.to_thread(read)}
 
 
+@router.get("/overviews")
+async def list_path_overviews():
+    """One gate-accurate line per path of the current workspace.
+
+    ``LearningService.list_path_overviews``: counts (objectives, mastered,
+    learning, not_started), due reviews, ``complete``, ``stage`` and
+    ``weak_points`` — what a sidebar needs to say "5/12" without loading
+    every map. Revoked or archived author paths are left out, as in the list.
+    """
+    return {
+        "paths": await asyncio.to_thread(LearningService(LearningStore()).list_path_overviews)
+    }
+
+
 @router.get("/topics/unavailable")
 async def list_unavailable_topics():
     """Paths one joined that were taken down or archived (polish batch §1): read-only cards.
@@ -1112,6 +1126,79 @@ async def set_learner_override(
     }
 
 
+@router.post(
+    "/topics/{path_id}/objectives/{kp_id}/reassess", dependencies=_OUTLINE_WRITE
+)
+async def request_objective_reassessment(path_id: str, kp_id: str):
+    """The learner feels they forgot a mastered objective: test it first next time.
+
+    Flags ``needs_reassessment`` (cleared by the next assessment), drops a
+    learner mastery claim and makes an assessed objective's review due now —
+    see ``LearningService.request_reassessment``. Same guards as the
+    override route: the path's tutor is stopped and the path leased.
+    """
+    _validate_book_id(path_id)
+    from deeptutor.learning.service import MasteryInteractionError
+
+    async with _exclusive_path_mutation(path_id):
+        try:
+            progress = await asyncio.to_thread(
+                LearningService(LearningStore()).request_reassessment, path_id, kp_id
+            )
+        except MasteryInteractionError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+    moment = time.time()
+    projected = _read_projection(progress, now=moment)
+    return {
+        "status": "ok",
+        "path_revision": progress.version,
+        "next": learning_policy.next_objective(projected, now=moment).to_dict(),
+        "map": learning_policy.map_summary(projected, now=moment),
+    }
+
+
+@router.post("/topics/{path_id}/objectives/{kp_id}/start")
+async def start_objective(path_id: str, kp_id: str):
+    """Start this level next ("开始这一关"), ahead of the default order.
+
+    Records the learner's choice on the path (``progress.focus_objective``);
+    ``policy.next_objective`` — what ``mastery_status`` hands the tutor and
+    what ``/progress/{id}/map`` reports as ``next`` — then routes to it until
+    it is mastered. So the client starts a study session as usual
+    (``masterySessionRoute(pathId, "study")``, no extra query parameter):
+    the tutor reads the choice from the path. A question already waiting for
+    an answer is still answered first; ``next`` in the reply says so.
+
+    404 unknown objective, 409 already mastered. Not an outline change, so a
+    learner's copy of an author path may do it too.
+    """
+    _validate_book_id(path_id)
+    store = LearningStore()
+    if not await asyncio.to_thread(store.exists, path_id):
+        raise HTTPException(status_code=404, detail="Mastery topic not found")
+    from deeptutor.learning.service import MasteryInteractionError
+
+    async with _exclusive_path_mutation(path_id):
+        try:
+            progress = await asyncio.to_thread(
+                LearningService(LearningStore()).start_objective, path_id, kp_id
+            )
+        except MasteryInteractionError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+    moment = time.time()
+    projected = _read_projection(progress, now=moment)
+    return {
+        "status": "ok",
+        "path_revision": progress.version,
+        "focus_objective_id": kp_id,
+        "next": learning_policy.next_objective(projected, now=moment).to_dict(),
+    }
+
+
 @router.get("/topics/{path_id}/sessions")
 async def list_topic_sessions(path_id: str):
     _validate_book_id(path_id)
@@ -1537,6 +1624,41 @@ async def get_objective_report(book_id: str, kp_id: str):
     report["evidence"] = [item.model_dump(mode="json") for item in evidence]
     report["evidence_count"] = evidence_count
     return {"book_id": book_id, "path_revision": progress.version, "objective": report}
+
+
+@router.get("/progress/{book_id}/objectives/{kp_id}/steps")
+async def get_objective_steps(book_id: str, kp_id: str):
+    """The current level as steps: examples, explanation, checkpoints, check.
+
+    Derived from the path's recorded answers, explanation events, error
+    records and gate (``learning.objective_steps`` documents each rule).
+    """
+    _validate_book_id(book_id)
+    from deeptutor.learning.objective_steps import STEP_EVENT_TYPES, objective_steps
+
+    store = LearningStore()
+
+    def read():
+        progress = store.load(book_id)
+        if progress is None:
+            return None, None
+        interactions = store.list_interactions(book_id, limit=500)
+        events = store.list_events_of_types(book_id, STEP_EVENT_TYPES)
+        active = store.get_active_interaction(book_id)
+        return progress, objective_steps(
+            progress,
+            kp_id,
+            interactions=interactions,
+            events=events,
+            active_interaction=active,
+        )
+
+    progress, payload = await asyncio.to_thread(read)
+    if progress is None:
+        raise HTTPException(status_code=404, detail="Progress not found")
+    if payload is None:
+        raise HTTPException(status_code=404, detail="Objective not found")
+    return {"book_id": book_id, "path_revision": progress.version, **payload}
 
 
 @router.get("/progress/{book_id}/events")

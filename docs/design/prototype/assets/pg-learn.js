@@ -123,7 +123,7 @@ Object.assign(HANDLERS, {
   "ln-menu": () => openModal(`<h3>高等数学 · 更多操作</h3><div class="more-grid">${[["edit", "编辑模块", "改单元名、调整关的顺序", "toast:原型：进入编辑模块"], ["plus", "添加模块", "让导师补一个单元", "toast:原型：添加模块"], ["pen", "我自己写模块", "手写一个单元和若干关", "toast:原型：手写模块"], ["chat", "新建科目聊天", "带着这门课的资料开一个对话", "go:chat"], ["upload", "发布给学习者", "把这条路径上架到市场，你是作者", "go:market"], ["refresh", "重置进度", "所有关回到未开始，作答历史保留", "reset"]].map((x) => `<button class="more-it" ${x[3].startsWith("toast:") ? `data-a="toast" data-m="${x[3].slice(6)}"` : x[3].startsWith("go:") ? `data-a="go" data-p="${x[3].slice(3)}"` : 'data-a="ln-reset"'}>${ic(x[0], 17)}<span><b>${x[1]}</b><br><span class="muted small">${x[2]}</span></span></button>`).join("")}</div>
     <div class="mfoot"><button class="btn danger" style="margin-right:auto" data-a="ln-del">删除主题</button><button class="btn ghost" data-a="close">关闭</button><button class="btn ghost" data-a="toast" data-m="已归档，可在学习空间恢复">归档科目</button></div>`, true),
   "ln-reset": () => confirmBox("重置“高等数学”的进度？", "12 关都回到“未开始”，作答历史和错题保留。", "重置", () => toast("进度已重置")),
-  "ln-del": () => confirmBox("删除“高等数学”？", "大纲、进度和科目下的对话分组都会删除，资料和笔记保留。不能恢复。", "删除", () => toast("已删除（原型不会真的删）")),
+  "ln-del": () => confirmBox("删除“高等数学”？", "科目会删除；对话不会删除，会移到未分类，资料和笔记保留。", "删除", () => toast("已删除（原型不会真的删）")),
   "ln-sec": (b) => b.closest(".sec").classList.toggle("open"),
   "ln-stage": (b) => {
     LEARN.stage = b.dataset.k;

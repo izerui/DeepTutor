@@ -90,3 +90,66 @@ def test_course_study_is_told_the_same_ranking_the_page_shows():
     )
     assert expected in summarize_course_state(state)
     assert expected in _render_course_overview(state)
+
+
+def test_today_list_keeps_the_ranking_and_adds_done_locked_and_minutes():
+    from deeptutor.learning.next_steps import build_today_list
+
+    state = _state(
+        resources=[{"kind": "knowledge_base", "available": True}, {"kind": "book", "available": False}],
+        mastery={
+            "paths": [
+                {"path_id": "p1", "name": "Calc", "objectives_total": 4, "objectives_mastered": 1, "due_reviews": 2},
+            ]
+        },
+        question_bank={"total": 9, "wrong": 3, "due": 0, "weak_categories": [{"name": "Limits", "wrong": 3}]},
+        outline=[
+            {
+                "path_id": "p1",
+                "current": {"kp_id": "b", "name": "Chain rule", "ordinal": 2, "module_name": "Derivatives"},
+                "due": [{"kp_id": "a", "name": "Limits"}, {"kp_id": "x", "name": "Continuity"}],
+                "modules": [
+                    {"id": "m1", "name": "Derivatives", "knowledge_points": [{"id": "a"}, {"id": "b"}]},
+                    {"id": "m2", "name": "Mean value theorems", "knowledge_points": [{"id": "c"}]},
+                ],
+            }
+        ],
+    )
+    state["next_steps"] = rank_next_steps(state)
+    ranked = [dict(step) for step in state["next_steps"]]
+
+    items = build_today_list(state)
+
+    assert [item["kind"] for item in items] == [
+        "materials_ready",
+        "path_review",
+        "open_mistakes",
+        "continue_path",
+        "next_unit",
+        "plan",
+    ]
+    assert items[0] == {"kind": "materials_ready", "done": True, "count": 1, "total": 2}
+    assert items[1]["minutes"] == 6 and items[1]["objectives"] == ["Limits", "Continuity"]
+    assert items[2]["minutes"] == 15
+    assert items[3]["current"]["name"] == "Chain rule" and items[3]["minutes"] is None
+    assert items[4] == {
+        "kind": "next_unit",
+        "locked": True,
+        "path_id": "p1",
+        "module_id": "m2",
+        "module_name": "Mean value theorems",
+        "after": "Chain rule",
+        "after_kp_id": "b",
+        "minutes": None,
+    }
+    # The shared ranking itself is untouched.
+    assert state["next_steps"] == ranked
+    assert "minutes" not in state["next_steps"][0]
+
+
+def test_today_list_without_material_has_nothing_done():
+    from deeptutor.learning.next_steps import build_today_list
+
+    state = _state(resources=[])
+    state["next_steps"] = rank_next_steps(state)
+    assert [item["kind"] for item in build_today_list(state)] == ["attach_material"]

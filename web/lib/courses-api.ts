@@ -151,6 +151,82 @@ export interface CourseState {
   };
   /** Most urgent first; the same ranking Course Study is given. */
   next_steps?: CourseNextStepData[];
+  /** The level map of each attached Mastery Path, in resource order (the subject page's 大纲). */
+  outline?: CourseOutlinePath[];
+  /** The last 7 days in this subject. */
+  week?: CourseWeek;
+  /** 今天的清单: next_steps plus done and locked items and minute estimates. */
+  today?: CourseTodayItem[];
+}
+
+export type ObjectiveStatus = "mastered" | "learning" | "new";
+
+export interface CourseOutlineObjective {
+  id: string;
+  name: string;
+  /** 1-based position across the whole path: 第 N 关. */
+  ordinal: number;
+  status: ObjectiveStatus;
+  needs_reassessment: boolean;
+  learner_override: boolean;
+  deferred?: boolean;
+}
+
+export interface CourseOutlinePath {
+  path_id: string;
+  name: string;
+  /** When the outline was last agreed (created, built, revised or edited). */
+  confirmed_at: number | null;
+  modules: {
+    id: string;
+    name: string;
+    mastered: number;
+    total: number;
+    knowledge_points: CourseOutlineObjective[];
+  }[];
+  /** The level the path teaches next; null when everything is mastered. */
+  current: {
+    kp_id: string;
+    name: string;
+    ordinal: number;
+    module_id: string;
+    module_name: string;
+    action?: string;
+  } | null;
+  totals: { mastered: number; total: number };
+  due_reviews: number;
+  due: { kp_id: string; name: string }[];
+  /** Projected from the learner's own pace; null without enough history. */
+  estimated_finish_at: number | null;
+}
+
+export interface CourseWeek {
+  scope: string;
+  since: number;
+  study_minutes: number;
+  answers: number;
+  practice_reviews: number;
+  mastery_answers: number;
+}
+
+export interface CourseTodayItem {
+  kind: string;
+  /** ``true`` on a finished item; on ``continue_path`` it is the number of levels mastered. */
+  done?: boolean | number;
+  locked?: boolean;
+  count?: number;
+  total?: number;
+  minutes?: number | null;
+  name?: string;
+  path_id?: string;
+  objectives?: string[];
+  weak_point?: string;
+  after?: string;
+  module_name?: string;
+  current?: { kp_id: string; name: string; ordinal: number; module_name: string } | null;
+  unit?: { id: string; title: string; position: number };
+  title?: string;
+  workspace_id?: string;
 }
 
 export const DEFAULT_COURSE_COLORS = [

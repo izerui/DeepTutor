@@ -2326,6 +2326,7 @@ class LearningService:
             progress.explained_objectives = {}
             progress.reassessment_required = {}
             progress.kp_redefined_at = {}
+            progress.focus_objective = None
             progress.pending_question = None
             progress.feynman_retries = {}
             progress.feynman_explanations = {}
@@ -2374,6 +2375,97 @@ class LearningService:
                 event_type,
                 {"knowledge_point_id": kp_id, "mastered": bool(mastered)},
             )
+
+        progress, _ = self._store.mutate(book_id, update)
+        return progress
+
+    def request_reassessment(self, book_id: str, kp_id: str) -> LearningProgress:
+        """The learner feels they forgot a mastered objective: test it first next time.
+
+        Local extension (2026-12-03, "待重新评估"). In one transaction:
+
+        * flags ``reassessment_required[kp_id] = now`` — the same flag an
+          author redefinition sets, shown as ``needs_reassessment`` and cleared
+          by the next assessment (``policy.clear_reassessment`` from a graded
+          answer, a qualitative verdict or a linked assessment). Unlike a
+          redefinition it voids nothing and does not touch ``kp_redefined_at``;
+        * drops a learner mastery claim, so an objective that was only
+          claimed goes back on the route and is probed before it can pass;
+        * moves an assessed objective's review to now, so it is due at once
+          (``build_review_queue`` reads ``next_review_at``) and
+          ``next_objective`` offers it as a review.
+
+        Raises :class:`MasteryInteractionError` for an unknown objective and
+        ``ValueError`` for one that is not mastered (nothing to re-check).
+        """
+
+        def update(tx):
+            from deeptutor.learning.policy import find_knowledge_point, is_mastered
+            from deeptutor.learning.review_strategy import scheduler_for_progress
+
+            progress = tx.progress
+            kp, _, _ = find_knowledge_point(progress, kp_id)
+            if kp is None:
+                raise MasteryInteractionError(f"Unknown objective {kp_id!r}")
+            if not is_mastered(progress, kp):
+                raise ValueError(
+                    "Only a mastered objective can be marked for re-assessment; "
+                    "this one is still being learned."
+                )
+            moment = time.time()
+            progress.reassessment_required[kp_id] = moment
+            cleared_override = progress.learner_mastery_overrides.pop(kp_id, None) is not None
+            state = progress.repetition_states.get(kp_id)
+            review_due_at = None
+            if state is not None:
+                state.next_review_at = moment
+                review_due_at = moment
+                progress.review_queue = scheduler_for_progress(progress).build_review_queue(
+                    progress, now=moment
+                )
+            tx.touch()
+            tx.emit(
+                "objective.reassessment_requested",
+                {
+                    "knowledge_point_id": kp_id,
+                    "cleared_override": cleared_override,
+                    "review_due_at": review_due_at,
+                },
+            )
+
+        progress, _ = self._store.mutate(book_id, update)
+        return progress
+
+    def start_objective(self, book_id: str, kp_id: str) -> LearningProgress:
+        """Record that the learner chose to start *kp_id* next ("开始这一关").
+
+        Local extension (2026-12-03). ``policy.next_objective`` then routes to
+        it (after an outstanding question, before reviews and the default
+        order) until it is mastered. A deferral of it is lifted: choosing it is
+        the opposite of "leave it for now". Raises
+        :class:`MasteryInteractionError` for an unknown objective and
+        ``ValueError`` for a mastered one. Paths have no prerequisite locking
+        (prerequisites are advisory everywhere in the engine), so nothing else
+        is refused.
+        """
+
+        def update(tx):
+            from deeptutor.learning.models import FocusObjective
+            from deeptutor.learning.policy import find_knowledge_point, is_mastered
+
+            progress = tx.progress
+            kp, _, _ = find_knowledge_point(progress, kp_id)
+            if kp is None:
+                raise MasteryInteractionError(f"Unknown objective {kp_id!r}")
+            if is_mastered(progress, kp):
+                raise ValueError(
+                    "This objective is already mastered; mark it for re-assessment "
+                    "to be tested on it again."
+                )
+            progress.focus_objective = FocusObjective(knowledge_point_id=kp_id)
+            progress.deferred_objectives.pop(kp_id, None)
+            tx.touch()
+            tx.emit("objective.focus_selected", {"knowledge_point_id": kp_id})
 
         progress, _ = self._store.mutate(book_id, update)
         return progress
@@ -3147,6 +3239,12 @@ class LearningService:
                     "due_reviews": summary["due_reviews"],
                     "complete": summary["complete"],
                     "open_question": progress.pending_question is not None,
+                    # Same vocabulary the course page derived on its own
+                    # before (not_started / learning / complete).
+                    "stage": policy.path_stage(counts),
+                    # Objectives still below the gate that the learner keeps
+                    # missing: ``[{id, name, wrong}]``, worst first.
+                    "weak_points": policy.weak_objectives(progress),
                     "updated_at": progress.updated_at,
                 }
             )

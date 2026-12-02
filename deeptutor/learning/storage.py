@@ -14,7 +14,7 @@ question lifecycle and idempotency record.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterator
+from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 import hashlib
 import json
@@ -2289,6 +2289,44 @@ class LearningStore:
             ).fetchall()
         interactions = (LearningTransaction._interaction_from_row(row) for row in rows)
         return [interaction for interaction in interactions if interaction is not None]
+
+    def list_events_of_types(
+        self, path_id: str, event_types: Sequence[str]
+    ) -> list[MasteryEvent]:
+        """Events of the given types for *path_id*, oldest first.
+
+        A filtered :meth:`list_events` for readers that need a few kinds of
+        event (outline confirmation, explanations) without replaying a path's
+        whole history.
+        """
+        path_id = self._validate_id(path_id)
+        kinds = [str(kind) for kind in event_types if str(kind)]
+        if not kinds:
+            return []
+        self._import_legacy_if_needed(path_id)
+        marks = ",".join("?" for _ in kinds)
+        with self._connect() as conn:
+            rows = conn.execute(
+                f"""
+                SELECT * FROM mastery_events
+                WHERE path_id = ? AND event_type IN ({marks})
+                ORDER BY revision ASC, id ASC
+                """,  # nosec B608 - placeholders only; values bound
+                (path_id, *kinds),
+            ).fetchall()
+        return [
+            MasteryEvent(
+                id=int(row["id"]),
+                path_id=row["path_id"],
+                revision=int(row["revision"]),
+                event_type=row["event_type"],
+                payload=json.loads(row["payload_json"] or "{}"),
+                session_id=row["session_id"] or "",
+                turn_id=row["turn_id"] or "",
+                created_at=float(row["created_at"]),
+            )
+            for row in rows
+        ]
 
     def list_events(self, path_id: str, *, after_revision: int = 0) -> list[MasteryEvent]:
         path_id = self._validate_id(path_id)

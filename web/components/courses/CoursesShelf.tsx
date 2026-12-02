@@ -3,6 +3,7 @@
 import { PageHeader, pageGridClass } from '@/components/layout/FeaturePage'
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Archive,
   ArrowRight,
@@ -40,7 +41,9 @@ export default function CoursesShelf() {
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [dialogOpen, setDialogOpen] = useState(false);
+  // ``?create=1`` (the subject page's "New") opens the new-subject dialog.
+  const search = useSearchParams();
+  const [dialogOpen, setDialogOpen] = useState(() => search?.get("create") === "1");
 
   useEffect(() => {
     let cancelled = false;

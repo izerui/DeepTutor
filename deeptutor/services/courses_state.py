@@ -368,6 +368,126 @@ async def _question_bank_state(session_ids: set[str], course_id: str = "") -> di
     return {"total": total, "wrong": wrong, "due": due, "weak_categories": weak_categories}
 
 
+_WEEK_SECONDS = 7 * 86400
+
+
+def _load_attached_paths(path_ids: list[str]) -> dict[str, Any]:
+    """``path_id -> (progress, confirmed_at)`` for the course's mastery paths.
+
+    ``confirmed_at`` is the newest event that set or changed the objective map
+    (``path_outline.OUTLINE_EVENT_TYPES``: created with a confirmed map,
+    built, rebuilt, revised or edited). A path with none of those events (a
+    learner's copy of an author path, written by the teaching sync, or data
+    older than the event log) falls back to when the path was created.
+    """
+    from deeptutor.learning.path_outline import OUTLINE_EVENT_TYPES
+    from deeptutor.learning.storage import LearningStore
+
+    if not path_ids:
+        return {}
+    store = LearningStore()
+    loaded: dict[str, Any] = {}
+    for path_id in path_ids:
+        try:
+            progress = store.load(path_id)
+            if progress is None:
+                continue
+            events = store.list_events_of_types(path_id, OUTLINE_EVENT_TYPES)
+            confirmed_at = (
+                max(event.created_at for event in events) if events else progress.created_at
+            )
+            loaded[path_id] = {
+                "progress": progress,
+                "confirmed_at": float(confirmed_at),
+                "session_ids": store.list_session_ids(path_id),
+            }
+        except Exception:
+            logger.warning("Failed to load mastery path %s for the course outline", path_id, exc_info=True)
+    return loaded
+
+
+def _outline_state(loaded: dict[str, Any], path_ids: list[str], now: float) -> list[dict[str, Any]]:
+    from deeptutor.learning.path_outline import path_outline
+    from deeptutor.learning.review_strategy import scheduler_for_progress
+
+    outlines: list[dict[str, Any]] = []
+    for path_id in path_ids:
+        entry = loaded.get(path_id)
+        if entry is None:
+            continue
+        try:
+            # A read projection, as the mastery router's map reads do: a fresh
+            # queue for "now" without persisting hydration or time drift.
+            projected = entry["progress"].model_copy(deep=True)
+            projected.review_queue = scheduler_for_progress(projected).build_review_queue(
+                projected, now=now
+            )
+            outlines.append(path_outline(projected, confirmed_at=entry["confirmed_at"], now=now))
+        except Exception:
+            logger.warning("Failed to build the outline of mastery path %s", path_id, exc_info=True)
+    return outlines
+
+
+async def _week_state(
+    course_id: str,
+    session_ids: set[str],
+    loaded: dict[str, Any],
+    now: float,
+) -> dict[str, Any]:
+    """The learner's own last 7 days *in this course*.
+
+    * ``study_minutes`` — chat turns (capped per turn, the measure the author
+      report's ``study_minutes_7d`` uses, ``learner_data.study_minutes``) in
+      the course's conversations and the conversations of its mastery paths.
+    * ``answers`` — practice reviews of the course's question-bank entries
+      plus graded answers on its mastery paths. A mastery answer is also
+      filed in the question bank as an entry, not a review, so nothing is
+      counted twice.
+    """
+    since = now - _WEEK_SECONDS
+    path_sessions = {
+        str(session_id)
+        for entry in loaded.values()
+        for session_id in entry.get("session_ids") or []
+        if str(session_id)
+    }
+    scoped_sessions = sorted(session_ids | path_sessions)
+    mastery_answers = sum(
+        1
+        for entry in loaded.values()
+        for attempt in entry["progress"].quiz_attempts
+        if not attempt.voided and float(attempt.timestamp or 0.0) >= since
+    )
+    minutes = 0
+    practice_reviews = 0
+    try:
+        from deeptutor.catalog.learner_data import study_minutes
+        from deeptutor.services.session import get_sqlite_session_store
+        from deeptutor.services.session.sqlite_store import course_scope_token
+
+        store = get_sqlite_session_store()
+        minutes = await asyncio.to_thread(
+            study_minutes, store.db_path, since=since, session_ids=scoped_sessions
+        )
+        from deeptutor.services.practice.storage import PracticeStore
+
+        practice_reviews = await asyncio.to_thread(
+            PracticeStore(store.db_path).reviews_since,
+            since,
+            [*sorted(session_ids), *([course_scope_token(course_id)] if course_id else [])],
+        )
+    except Exception:
+        logger.warning("Failed to aggregate the course's week for %s", course_id, exc_info=True)
+    return {
+        "scope": "course",
+        "since": since,
+        "study_minutes": minutes,
+        "answers": practice_reviews + mastery_answers,
+        "practice_reviews": practice_reviews,
+        "mastery_answers": mastery_answers,
+    }
+
+
 def _candidate_label(kind: str, ref_id: str, detail: dict[str, Any]) -> str:
     fields = {
         "knowledge_base": ("name",),
@@ -538,8 +658,23 @@ async def build_course_state(course_id: str) -> dict[str, Any]:
         "syllabus": syllabus,
         "reading": {"workspaces": reading_workspaces},
     }
-    from deeptutor.learning.next_steps import rank_next_steps
+    from deeptutor.learning.next_steps import build_today_list, rank_next_steps
 
     # The one ranking every surface shows (course page, Course Study).
     state["next_steps"] = rank_next_steps(state)
+
+    # Subject page (2026-12-03): the attached paths' level maps, the week and
+    # the full checklist. Each degrades to empty on its own.
+    import time
+
+    now = time.time()
+    path_ids = [path["path_id"] for path in mastery_paths]
+    try:
+        loaded = await asyncio.to_thread(_load_attached_paths, path_ids)
+    except Exception:
+        logger.warning("Failed to load the course's mastery paths", exc_info=True)
+        loaded = {}
+    state["outline"] = _outline_state(loaded, path_ids, now)
+    state["week"] = await _week_state(course_id, session_ids, loaded, now)
+    state["today"] = build_today_list(state)
     return state

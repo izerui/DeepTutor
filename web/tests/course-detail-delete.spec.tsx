@@ -16,8 +16,13 @@ const fixture = vi.hoisted(() => ({
 }));
 
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ push: fixture.push }),
+  useRouter: () => ({ push: fixture.push, replace: vi.fn() }),
   useParams: () => ({ courseId: "course-1" }),
+  useSearchParams: () => new URLSearchParams(),
+}));
+vi.mock("@/lib/learning-api", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/learning-api")>()),
+  fetchMasteryOverviews: vi.fn(async () => []),
 }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),

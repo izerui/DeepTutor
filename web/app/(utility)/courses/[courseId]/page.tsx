@@ -1,16 +1,18 @@
 "use client";
 
-import { pageGridClass } from '@/components/layout/FeaturePage'
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
+import { useParams, useRouter, useSearchParams } from "next/navigation";
 import {
   Archive,
   ArrowLeft,
   BookOpen,
+  ListChecks,
   MessageSquarePlus,
   MoreHorizontal,
   Pencil,
+  RotateCcw,
+  Route,
   Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -19,8 +21,18 @@ import CourseConventions from "@/components/courses/CourseConventions";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import { useCourseStudySession } from "@/hooks/useCourseStudySession";
 import CourseDialog from "@/components/courses/CourseDialog";
-import CourseNextStep from "@/components/courses/CourseNextStep";
-import CourseProgress from "@/components/courses/CourseProgress";
+import SubjectOutline from "@/components/courses/subject/SubjectOutline";
+import SubjectSidebar from "@/components/courses/subject/SubjectSidebar";
+import {
+  SUBJECT_STAGES,
+  SubjectStageTabs,
+  TodayList,
+  type SubjectStage,
+} from "@/components/courses/subject/SubjectStages";
+import { SubjectMistakes, SubjectReview, SubjectStudy } from "@/components/courses/subject/SubjectStageViews";
+import { fetchMasteryOverviews, redoProgress, type MasteryPathOverview } from "@/lib/learning-api";
+import { masteryTopicRoute } from "@/lib/learning-routes";
+import { notify } from "@/lib/notifications";
 import CourseResources from "@/components/courses/CourseResources";
 import CourseSyllabus from "@/components/courses/CourseSyllabus";
 import OrganizedSessionList from "@/components/courses/OrganizedSessionList";
@@ -62,6 +74,23 @@ export default function CourseDetailPage() {
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [todayOpen, setTodayOpen] = useState(false);
+  const [resetOpen, setResetOpen] = useState(false);
+  const [overviews, setOverviews] = useState<MasteryPathOverview[]>([]);
+  const search = useSearchParams();
+  // Prototype learn.html: 大纲 / 学习 / 复习 / 错题 / 资料; kept in the address.
+  const requestedStage = search?.get("stage") as SubjectStage | null;
+  const stage: SubjectStage = requestedStage && SUBJECT_STAGES.includes(requestedStage) ? requestedStage : "outline";
+  const setStage = useCallback(
+    (next: SubjectStage) => {
+      const params = new URLSearchParams(search?.toString() ?? "");
+      if (next === "outline") params.delete("stage");
+      else params.set("stage", next);
+      const query = params.toString();
+      router.replace(`/courses/${encodeURIComponent(courseId)}${query ? `?${query}` : ""}`, { scroll: false });
+    },
+    [courseId, router, search],
+  );
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -78,6 +107,7 @@ export default function CourseDetailPage() {
       setCourse(nextCourses.find((item) => item.id === courseId) ?? null);
       setSessions(nextSessions);
       setState(nextState);
+      fetchMasteryOverviews().then(setOverviews, () => undefined);
     } finally {
       setLoading(false);
     }
@@ -262,63 +292,63 @@ export default function CourseDetailPage() {
     );
   }
 
-  const rootCount = activeSessions.filter(
-    (session) => !session.preferences?.parent_session_id,
-  ).length;
+  const mainPath = state?.outline?.find((path) => path.current) ?? state?.outline?.[0];
+  const materialsPanel = (
+    <CourseResources
+      courseId={course.id}
+      resources={state?.resources ?? []}
+      onAttach={attachResource}
+      onDetach={detachResource}
+    />
+  );
+  const conversationsPanel = (
+    <>
+      <OrganizedSessionList
+        sessions={activeSessions}
+        courses={courses}
+        activeSessionId={null}
+        emptyLabel={t("No conversations in this subject")}
+        onSelect={(sessionId) => router.push(`/chat/${sessionId}`)}
+        onRename={renameSession}
+        onDelete={removeSession}
+        onOrganize={patchSession}
+      />
+      {archivedSessions.length > 0 ? (
+        <details className="mt-3">
+          <summary className="flex cursor-pointer list-none items-center gap-2 px-2 py-1 text-[13px] font-medium">
+            <Archive size={14} />
+            {t("Archived conversations")}
+            <span className="text-[12px] font-normal text-[var(--muted-foreground)]">{archivedSessions.length}</span>
+          </summary>
+          <OrganizedSessionList
+            sessions={archivedSessions}
+            courses={courses}
+            activeSessionId={null}
+            onSelect={(sessionId) => router.push(`/chat/${sessionId}`)}
+            onRename={renameSession}
+            onDelete={removeSession}
+            onOrganize={patchSession}
+          />
+        </details>
+      ) : null}
+    </>
+  );
 
   return (
     <div className="flex h-full min-h-0">
-      <aside
-        aria-label={t("My subjects") as string}
-        className="hidden w-[232px] shrink-0 flex-col gap-0.5 overflow-y-auto border-r border-[var(--border)] px-3.5 py-4 lg:flex"
-      >
-        <div className="flex items-center justify-between px-2 pb-2.5 text-[13px] text-[var(--muted-foreground)]">
-          <Link href="/courses" className="hover:text-[var(--foreground)]">
-            {t("My subjects")}
-          </Link>
-        </div>
-        {courses
-          .filter((item) => item.status !== "archived" || item.id === courseId)
-          .map((item) => {
-            const active = item.id === courseId;
-            return (
-              <Link
-                key={item.id}
-                href={`/courses/${encodeURIComponent(item.id)}`}
-                aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-left transition-colors ${
-                  active
-                    ? "border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
-                    : "hover:bg-[var(--secondary)]"
-                }`}
-              >
-                <TutorFace kind={faceForKey(item.id)} size={34} />
-                <span className="min-w-0">
-                  <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">
-                    {item.name}
-                  </span>
-                  {item.description ? (
-                    <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
-                      {item.description}
-                    </span>
-                  ) : null}
-                </span>
-              </Link>
-            );
-          })}
-      </aside>
+      <SubjectSidebar courses={courses} courseId={courseId} overviews={overviews} week={state?.week} />
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex min-h-16 shrink-0 flex-wrap items-center gap-3 border-b border-[var(--border)] px-5 py-3">
           <Link
             href="/courses"
             aria-label={t("My subjects") as string}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)] lg:hidden"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
           >
             <ArrowLeft size={17} strokeWidth={1.8} />
           </Link>
           <TutorFace kind={faceForKey(course.id)} size={40} />
-          <div className="min-w-0 flex-1">
+          <div className="min-w-0 flex-1 basis-40">
             <div className="flex items-center gap-2">
               <h1 className="truncate font-serif text-[20px] font-bold leading-tight text-[var(--foreground)]">
                 {course.name}
@@ -329,27 +359,52 @@ export default function CourseDetailPage() {
                 </span>
               ) : null}
             </div>
-            <p className="truncate text-[12.5px] text-[var(--muted-foreground)]">
-              {course.description || t("A focused home for this subject.")}
-              {" · "}
-              {t("{{count}} active conversations", { count: rootCount })}
+            <p className="truncate text-[12px] text-[var(--muted-foreground)]">
+              {[
+                course.description || t("A focused home for this subject."),
+                mainPath?.confirmed_at
+                  ? t("Outline agreed on {{date}}", {
+                      date: new Date(mainPath.confirmed_at * 1000).toLocaleDateString(undefined, { month: "long", day: "numeric" }),
+                    })
+                  : "",
+              ]
+                .filter(Boolean)
+                .join(" · ")}
             </p>
           </div>
           <div className="shrink-0">
-
+            <SubjectStageTabs state={state} stage={stage} onStage={setStage} />
+          </div>
           <div className="relative flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
-              className="rounded-sm border border-[var(--border)] p-2 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+              className="grid h-9 w-9 place-items-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
               aria-label={t("Subject actions")}
               aria-haspopup="menu"
               aria-expanded={menuOpen}
             >
-              <MoreHorizontal size={15} />
+              <MoreHorizontal size={17} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setTodayOpen(true)}
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--primary)] px-4 text-[13.5px] font-medium text-[var(--primary-foreground)] hover:opacity-90"
+            >
+              <ListChecks size={16} />
+              {t("Today's list")}
             </button>
             {menuOpen ? (
-              <div className="absolute right-0 top-10 z-20 w-40 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[12px] shadow-xl">
+              <div className="absolute right-0 top-11 z-20 w-52 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[13px] shadow-xl">
+                {mainPath ? (
+                  <Link
+                    href={masteryTopicRoute(mainPath.path_id)}
+                    onClick={() => setMenuOpen(false)}
+                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
+                  >
+                    <Route size={13} /> {t("Edit units and levels")}
+                  </Link>
+                ) : null}
                 <Link
                   // Carries the course's declared starting mode, so "a new chat
                   // in this course" opens the way this course is studied rather
@@ -374,6 +429,18 @@ export default function CourseDetailPage() {
                 >
                   <Pencil size={13} /> {t("Edit subject")}
                 </button>
+                {mainPath ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setResetOpen(true);
+                    }}
+                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
+                  >
+                    <RotateCcw size={13} /> {t("Reset progress")}
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => {
@@ -401,12 +468,10 @@ export default function CourseDetailPage() {
               </div>
             ) : null}
           </div>
-        
-          </div>
         </header>
 
         <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4 xl:flex-row xl:overflow-hidden">
-          <div className="flex min-h-[440px] min-w-0 flex-col xl:min-h-0 xl:w-[460px] xl:shrink-0">
+          <div className="flex min-h-[440px] min-w-0 flex-col xl:min-h-0 xl:w-[420px] xl:shrink-0">
             <CourseAssistantPanel
               courseName={course.name}
               ready={assistant.ready}
@@ -424,87 +489,56 @@ export default function CourseDetailPage() {
                 {t("Updating…")}
               </p>
             ) : null}
-            <CourseNextStep
-              state={state}
-              courseId={courseId}
-              onAskAssistant={askAssistant}
-            />
-
-            <div className="mt-4">
-              <CourseProgress state={state} courseId={courseId} />
-            </div>
-
-            <div className="mt-4">
-              <CourseSyllabus
+            {stage === "outline" ? (
+              <SubjectOutline
                 state={state}
-                onSave={saveSyllabus}
-                onToggle={toggleUnit}
+                courseId={courseId}
+                onChanged={() => void load()}
+                goalEditor={() => setEditOpen(true)}
+                materials={materialsPanel}
+                conventions={
+                  <CourseConventions
+                    instructions={course.instructions}
+                    agentNotes={course.agent_notes}
+                    onSave={saveInstructions}
+                  />
+                }
+                syllabus={<CourseSyllabus state={state} onSave={saveSyllabus} onToggle={toggleUnit} />}
+                conversations={conversationsPanel}
               />
-            </div>
-
-            <div className={`mt-4 ${pageGridClass(2)}`}>
-              <CourseResources
-                courseId={course.id}
-                resources={state?.resources ?? []}
-                onAttach={attachResource}
-                onDetach={detachResource}
-              />
-              <CourseConventions
-                instructions={course.instructions}
-                agentNotes={course.agent_notes}
-                onSave={saveInstructions}
-              />
-            </div>
-
-            <section className="mt-7 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3">
-              <div className="flex items-center justify-between px-2 pb-2">
-                <div>
-                  <h2 className="font-serif text-[17px] font-semibold">
-                    {t("Conversations")}
-                  </h2>
-                  <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
-                    {t(
-                      "Tutor threads stay nested under the conversation they came from.",
-                    )}
-                  </p>
-                </div>
-              </div>
-              <OrganizedSessionList
-                sessions={activeSessions}
-                courses={courses}
-                activeSessionId={null}
-                emptyLabel={t("No conversations in this subject")}
-                onSelect={(sessionId) => router.push(`/chat/${sessionId}`)}
-                onRename={renameSession}
-                onDelete={removeSession}
-                onOrganize={patchSession}
-              />
-            </section>
-
-            {archivedSessions.length > 0 ? (
-              <details className="mt-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3">
-                <summary className="flex cursor-pointer list-none items-center gap-2 px-2 py-1 text-[13px] font-medium">
-                  <Archive size={14} />
-                  {t("Archived conversations")}
-                  <span className="text-[12px] font-normal text-[var(--muted-foreground)]">
-                    {archivedSessions.length}
-                  </span>
-                </summary>
-                <OrganizedSessionList
-                  sessions={archivedSessions}
-                  courses={courses}
-                  activeSessionId={null}
-                  onSelect={(sessionId) => router.push(`/chat/${sessionId}`)}
-                  onRename={renameSession}
-                  onDelete={removeSession}
-                  onOrganize={patchSession}
-                />
-              </details>
             ) : null}
+            {stage === "study" ? <SubjectStudy state={state} courseId={courseId} /> : null}
+            {stage === "review" ? <SubjectReview state={state} courseId={courseId} /> : null}
+            {stage === "mistakes" ? <SubjectMistakes courseId={courseId} /> : null}
+            {stage === "materials" ? materialsPanel : null}
           </div>
         </div>
       </div>
 
+      <TodayList
+        open={todayOpen}
+        onClose={() => setTodayOpen(false)}
+        items={state?.today ?? []}
+        courseId={courseId}
+        onStage={setStage}
+        onAskAssistant={askAssistant}
+      />
+      <ConfirmDialog
+        open={resetOpen}
+        title={t("Reset this subject's progress?")}
+        confirmLabel={t("Reset progress")}
+        tone="danger"
+        onCancel={() => setResetOpen(false)}
+        onConfirm={async () => {
+          if (!mainPath) return;
+          await redoProgress(mainPath.path_id);
+          setResetOpen(false);
+          notify(t("Progress was reset"), { tone: "success" });
+          await load();
+        }}
+      >
+        {t("Every level of {{name}} goes back to not started, and its review plan starts over. Your saved questions and mistakes stay.", { name: mainPath?.name ?? "" })}
+      </ConfirmDialog>
       <CourseDialog
         open={editOpen}
         course={course}

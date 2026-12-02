@@ -172,6 +172,21 @@ class PracticeStore:
                 conn, timezone, days, time.time() if now is None else now, scope, params
             )
 
+    def reviews_since(self, since: float, session_ids: list[str] | None = None) -> int:
+        """Practice reviews answered at or after *since* in the scope (one per review)."""
+        scope, params = self._scope(session_ids)
+        with self.connect() as conn:
+            return int(
+                conn.execute(
+                    f"""
+                SELECT COUNT(*) FROM practice_review_events e
+                JOIN notebook_entries n ON n.id = e.entry_id LEFT JOIN sessions s ON s.id = n.session_id
+                WHERE e.reviewed_at >= ? AND {scope}
+            """,  # nosec B608 - fixed scope SQL; values bound
+                    [since, *params],
+                ).fetchone()[0]  # nosec B608
+            )
+
     def queue(
         self,
         timezone: str,

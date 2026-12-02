@@ -959,6 +959,84 @@ export function updateMasteryTopicMap(
   );
 }
 
+/** "I feel I forgot it": test this mastered objective again first (subject page 待重新评估). */
+export function requestObjectiveReassessment(pathId: string, objectiveId: string) {
+  return masteryJson<{ status: string; path_revision: number }>(
+    `/api/mastery-paths/topics/${encodeURIComponent(pathId)}/objectives/${encodeURIComponent(objectiveId)}/reassess`,
+    { method: "POST" },
+    "mark objective for reassessment",
+  );
+}
+
+/** Study this objective next (subject page 开始这一关); then open the path's session as usual. */
+export function startMasteryObjective(pathId: string, objectiveId: string) {
+  return masteryJson<{ status: string; path_revision: number; focus_objective_id: string; next?: { action?: string } }>(
+    `/api/mastery-paths/topics/${encodeURIComponent(pathId)}/objectives/${encodeURIComponent(objectiveId)}/start`,
+    { method: "POST" },
+    "start objective",
+  );
+}
+
+export type ObjectiveStepKind = "example" | "explanation" | "checkpoint" | "check";
+export type ObjectiveStepStatus = "done" | "warn" | "active" | "waiting";
+
+export interface ObjectiveStep {
+  kind: ObjectiveStepKind;
+  title: string;
+  status: ObjectiveStepStatus;
+  detail: string;
+  index?: number;
+  parts?: number;
+  correct_streak?: number;
+  needed?: number | null;
+  remaining?: number | null;
+  attempts?: number;
+  correct?: number;
+}
+
+/** One level's steps (例题 / 讲解 / 检查点 / 检测题), derived from what the session recorded. */
+export interface ObjectiveSteps {
+  kp_id: string;
+  name: string;
+  module_name: string;
+  ordinal: number;
+  status: string;
+  teaching_strategy: string;
+  steps: ObjectiveStep[];
+  gate: { kind: string; passed: boolean; correct_streak: number; needed: number | null; remaining: number | null };
+  pending: { question_id: string; prompt: string; status: string } | null;
+}
+
+export function fetchObjectiveSteps(pathId: string, objectiveId: string) {
+  return masteryJson<ObjectiveSteps>(
+    `/api/mastery-paths/progress/${encodeURIComponent(pathId)}/objectives/${encodeURIComponent(objectiveId)}/steps`,
+    undefined,
+    "load objective steps",
+  );
+}
+
+/** Gate-accurate counts for every path in the workspace (the subject sidebar). */
+export interface MasteryPathOverview {
+  path_id: string;
+  name: string;
+  objectives: number;
+  mastered: number;
+  learning: number;
+  not_started: number;
+  due_reviews: number;
+  complete: boolean;
+  stage: string;
+}
+
+export async function fetchMasteryOverviews(): Promise<MasteryPathOverview[]> {
+  const result = await masteryJson<{ paths: MasteryPathOverview[] }>(
+    "/api/mastery-paths/overviews",
+    undefined,
+    "load path overviews",
+  );
+  return Array.isArray(result.paths) ? result.paths : [];
+}
+
 export function setMasteryObjectiveOverride(
   pathId: string,
   objectiveId: string,

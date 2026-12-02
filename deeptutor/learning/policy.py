@@ -18,7 +18,7 @@ reads proven mastery, not a fixed sequence of stages.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import time
 
 from deeptutor.learning.models import (
@@ -324,19 +324,89 @@ def gate_kind(kp: KnowledgePoint) -> str:
     return "qualitative" if kp.type in QUALITATIVE_TYPES else "quantitative"
 
 
+def _objective_step(
+    progress: LearningProgress, module_id: str, module_name: str, kp: KnowledgePoint
+) -> NextStep:
+    """The teach/probe/practice/assess step for one not-yet-mastered objective."""
+    status = objective_status(progress, kp)
+    gate = gate_kind(kp)
+    explained = status == "new" and bool(progress.explained_objectives.get(kp.id))
+    if status == "new":
+        # Once taught, the next step checks understanding; a session
+        # that ended right after the explanation must not loop on it.
+        action = (
+            "teach"
+            if progress.learner_profile is not None
+            and progress.learner_profile.teaching_strategy == "teach_first"
+            and not explained
+            else "probe"
+        )
+    elif gate == "qualitative":
+        action = "assess"
+    else:
+        action = "practice"
+    return NextStep(
+        action=action,
+        module_id=module_id,
+        module_name=module_name,
+        knowledge_point_id=kp.id,
+        knowledge_point_name=kp.name,
+        knowledge_point_type=kp.type.value,
+        status=status,
+        gate=gate,
+        mastery=display_mastery(progress, kp),
+        threshold=gate_threshold(kp.type, progress),
+        reason=(
+            (
+                "Already explained but not yet assessed — check understanding next."
+                if explained
+                else "Untouched objective — teach before assessing, as the learner requested."
+                if action == "teach"
+                else "Untouched objective — probe first to let the learner test out."
+            )
+            if status == "new"
+            else "Objective is below its mastery gate; keep working it until it clears."
+        ),
+    )
+
+
+def focused_objective(progress: LearningProgress) -> tuple[KnowledgePoint, str, str] | None:
+    """``(kp, module_id, module_name)`` of the objective the learner chose to start.
+
+    Local extension (2026-12-03): ``None`` when no choice is recorded, or when
+    the chosen objective is gone from the map or already mastered — a choice
+    only steers the route until the objective clears its gate.
+    """
+    focus = progress.focus_objective
+    if focus is None:
+        return None
+    kp, module_id, module_name = find_knowledge_point(progress, focus.knowledge_point_id)
+    if kp is None or is_mastered(progress, kp):
+        return None
+    return kp, module_id, module_name
+
+
 def next_objective(
     progress: LearningProgress,
     *,
     now: float | None = None,
     pending_session_id: str = "",
+    include_reviews: bool = True,
 ) -> NextStep:
     """Decide the next thing to work on. Order of precedence:
 
     1. an outstanding posed question (grade it before moving on);
-    2. a due spaced-repetition review (don't let mastered ground decay);
-    3. the first not-yet-mastered objective in module/KP order (the gate IS
+    2. the objective the learner explicitly chose to start
+       (:func:`focused_objective`, local extension) — their own request
+       outranks the default order and the review backlog;
+    3. a due spaced-repetition review (don't let mastered ground decay);
+    4. the first not-yet-mastered objective in module/KP order (the gate IS
        the cursor — mastered objectives are skipped);
-    4. otherwise the path is complete.
+    5. otherwise the path is complete.
+
+    ``include_reviews=False`` skips step 3: "which objective is the learner
+    on", as opposed to "what should this turn do" (the subject page's
+    current level).
     """
     pending = progress.pending_question
     if pending is not None:
@@ -358,12 +428,22 @@ def next_objective(
             session_id=str(pending_session_id or ""),
         )
 
+    focused = focused_objective(progress)
+    if focused is not None:
+        kp, module_id, module_name = focused
+        step = _objective_step(progress, module_id, module_name, kp)
+        return replace(step, reason="The learner chose to start this objective now. " + step.reason)
+
     deferred_ids = set(progress.deferred_objectives)
-    due = [
-        task
-        for task in due_reviews(progress, now=now)
-        if task.knowledge_point_id not in deferred_ids
-    ]
+    due = (
+        [
+            task
+            for task in due_reviews(progress, now=now)
+            if task.knowledge_point_id not in deferred_ids
+        ]
+        if include_reviews
+        else []
+    )
     if due:
         kp, module_id, module_name = find_knowledge_point(progress, due[0].knowledge_point_id)
         if kp is not None:
@@ -388,46 +468,7 @@ def next_objective(
         for kp in module.knowledge_points:
             if is_mastered(progress, kp):
                 continue
-            status = objective_status(progress, kp)
-            gate = gate_kind(kp)
-            explained = status == "new" and bool(progress.explained_objectives.get(kp.id))
-            if status == "new":
-                # Once taught, the next step checks understanding; a session
-                # that ended right after the explanation must not loop on it.
-                action = (
-                    "teach"
-                    if progress.learner_profile is not None
-                    and progress.learner_profile.teaching_strategy == "teach_first"
-                    and not explained
-                    else "probe"
-                )
-            elif gate == "qualitative":
-                action = "assess"
-            else:
-                action = "practice"
-            step = NextStep(
-                action=action,
-                module_id=module.id,
-                module_name=module.name,
-                knowledge_point_id=kp.id,
-                knowledge_point_name=kp.name,
-                knowledge_point_type=kp.type.value,
-                status=status,
-                gate=gate,
-                mastery=display_mastery(progress, kp),
-                threshold=gate_threshold(kp.type, progress),
-                reason=(
-                    (
-                        "Already explained but not yet assessed — check understanding next."
-                        if explained
-                        else "Untouched objective — teach before assessing, as the learner requested."
-                        if action == "teach"
-                        else "Untouched objective — probe first to let the learner test out."
-                    )
-                    if status == "new"
-                    else "Objective is below its mastery gate; keep working it until it clears."
-                ),
-            )
+            step = _objective_step(progress, module.id, module.name, kp)
             if kp.id in deferred_ids:
                 if deferred_fallback is None:
                     deferred_fallback = step
@@ -493,6 +534,49 @@ def map_summary(progress: LearningProgress, *, now: float | None = None) -> dict
         "complete": counts["total"] > 0 and counts["mastered"] == counts["total"],
         "modules": modules_out,
     }
+
+
+def weak_objectives(progress: LearningProgress, *, limit: int = 3) -> list[dict]:
+    """Not-yet-mastered objectives the learner keeps getting wrong, worst first.
+
+    Counted from graded, non-voided answers whose result is ``incorrect``
+    (partial credit is not a miss). Ties go to the most recent miss, then map
+    order. A mastered objective is no longer weak, whatever its history.
+    """
+    order: dict[str, int] = {}
+    names: dict[str, str] = {}
+    for module in sorted(progress.modules, key=lambda m: m.order):
+        for kp in module.knowledge_points:
+            if is_mastered(progress, kp):
+                continue
+            order[kp.id] = len(order)
+            names[kp.id] = kp.name
+    wrong: dict[str, int] = {}
+    last: dict[str, float] = {}
+    for attempt in progress.quiz_attempts:
+        kp_id = attempt.knowledge_point_id
+        if kp_id not in order or attempt.voided:
+            continue
+        result = attempt.result or ("correct" if attempt.is_correct else "incorrect")
+        if result != "incorrect":
+            continue
+        wrong[kp_id] = wrong.get(kp_id, 0) + 1
+        last[kp_id] = max(last.get(kp_id, 0.0), float(attempt.timestamp or 0.0))
+    ranked = sorted(wrong, key=lambda kp_id: (-wrong[kp_id], -last[kp_id], order[kp_id]))
+    return [
+        {"id": kp_id, "name": names[kp_id], "wrong": wrong[kp_id]} for kp_id in ranked[:limit]
+    ]
+
+
+def path_stage(counts: dict) -> str:
+    """``complete`` | ``learning`` | ``not_started`` from :func:`map_summary` counts."""
+    total = int(counts.get("total") or 0)
+    mastered = int(counts.get("mastered") or 0)
+    if total and mastered == total:
+        return "complete"
+    if mastered or int(counts.get("learning") or 0):
+        return "learning"
+    return "not_started"
 
 
 def _review_report(
@@ -639,8 +723,11 @@ __all__ = [
     "objective_report",
     "due_reviews",
     "find_knowledge_point",
+    "focused_objective",
     "next_objective",
     "map_summary",
     "needs_reassessment",
     "path_display_name",
+    "path_stage",
+    "weak_objectives",
 ]

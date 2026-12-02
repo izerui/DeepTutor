@@ -136,6 +136,37 @@ def _turn_spans(learner_id: str, since: float) -> list[tuple[float, float]]:
             return []
 
 
+def study_minutes(db_path: Path, *, since: float, session_ids: list[str] | None = None) -> int:
+    """Minutes of chat turns started at or after *since*, each capped like the reports.
+
+    The same measure the author report's ``study_minutes_7d`` uses (finished
+    turns, one turn at most :data:`_TURN_CAP_SECONDS`), for any chat history
+    database and optionally only the given conversations. Opened read-only;
+    a missing database is zero minutes.
+    """
+    if session_ids is not None and not session_ids:
+        return 0
+    conn = _read_only(db_path)
+    if conn is None:
+        return 0
+    scope = ""
+    params: list[Any] = [_TURN_CAP_SECONDS, since]
+    if session_ids is not None:
+        scope = f" AND session_id IN ({','.join('?' for _ in session_ids)})"
+        params.extend(session_ids)
+    with closing(conn):
+        try:
+            row = conn.execute(
+                "SELECT COALESCE(SUM(MIN(finished_at - created_at, ?)), 0) AS seconds FROM turns "
+                "WHERE finished_at IS NOT NULL AND finished_at > created_at AND created_at >= ?"
+                + scope,  # nosec B608 - placeholders only; values bound
+                params,
+            ).fetchone()
+        except sqlite3.Error:
+            return 0
+    return int(float(row["seconds"] or 0) // 60)
+
+
 def _activity(learner_id: str, snapshots, *, days: int | None) -> dict[str, Any]:
     """Study minutes and answers in the period, and the last 8 weeks week by week (batch 3 §6.3)."""
     now = time.time()
@@ -284,4 +315,4 @@ class LearnerData:
         return {"teacher_paths": author_paths, "overall": overall}
 
 
-__all__ = ["LearnerData", "PERIODS"]
+__all__ = ["LearnerData", "PERIODS", "study_minutes"]

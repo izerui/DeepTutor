@@ -137,6 +137,97 @@ def rank_next_steps(state: dict[str, Any]) -> list[dict[str, Any]]:
     return steps
 
 
+#: Minutes per item for the checklist's time estimates. A heuristic, not a
+#: measurement: a due review is one recall question plus feedback (~3 min);
+#: an open mistake means re-reading the question, the explanation and trying
+#: again (~5 min). Open-ended steps (continue a path, a syllabus unit,
+#: reading, planning) get no estimate.
+REVIEW_MINUTES = 3
+MISTAKE_MINUTES = 5
+
+
+def build_today_list(state: dict[str, Any]) -> list[dict[str, Any]]:
+    """The subject page's "today" checklist: :func:`rank_next_steps` in full, plus context.
+
+    Uses ``state["next_steps"]`` (computed by ``build_course_state``) so the
+    checklist and every other surface share one order. Additions, none of
+    which reorder the ranked steps:
+
+    * ``{"kind": "materials_ready", "done": true, "count", "total"}`` first,
+      when at least one attached resource is available;
+    * every ranked step keeps its fields and gains ``minutes`` (an estimate
+      for reviews and mistakes, see :data:`REVIEW_MINUTES`; ``None`` for
+      open-ended steps). ``path_review`` gains the due objectives' names;
+      ``continue_path`` gains ``current``, the level the path is on;
+    * ``{"kind": "next_unit", "locked": true, ...}`` right after a path's
+      ``continue_path``: the module after the current level's module, which
+      the route reaches once the current level's module is done.
+    """
+    items: list[dict[str, Any]] = []
+    resources = _rows(state.get("resources"))
+    available = [row for row in resources if row.get("available")]
+    if available:
+        items.append(
+            {"kind": "materials_ready", "done": True, "count": len(available), "total": len(resources)}
+        )
+    outlines = {
+        str(outline.get("path_id") or ""): outline for outline in _rows(state.get("outline"))
+    }
+    steps = state.get("next_steps")
+    if not isinstance(steps, list):
+        steps = rank_next_steps(state)
+    for step in _rows(steps):
+        item = dict(step)
+        kind = item.get("kind")
+        if kind in {"practice_review", "path_review"}:
+            item["minutes"] = _int(item.get("count")) * REVIEW_MINUTES
+        elif kind == "open_mistakes":
+            item["minutes"] = _int(item.get("count")) * MISTAKE_MINUTES
+        else:
+            item["minutes"] = None
+        outline = outlines.get(str(item.get("path_id") or ""))
+        if kind == "path_review" and outline:
+            item["objectives"] = [
+                str(row.get("name") or "") for row in _rows(outline.get("due")) if row.get("name")
+            ]
+        if kind == "continue_path":
+            item["current"] = outline.get("current") if outline else None
+        items.append(item)
+        if kind == "continue_path" and outline:
+            locked = _next_unit(outline)
+            if locked:
+                items.append(locked)
+    return items
+
+
+def _next_unit(outline: dict[str, Any]) -> dict[str, Any] | None:
+    current = outline.get("current")
+    if not isinstance(current, dict):
+        return None
+    modules = _rows(outline.get("modules"))
+    index = next(
+        (
+            position
+            for position, module in enumerate(modules)
+            if any(point.get("id") == current.get("kp_id") for point in _rows(module.get("knowledge_points")))
+        ),
+        None,
+    )
+    if index is None or index + 1 >= len(modules):
+        return None
+    following = modules[index + 1]
+    return {
+        "kind": "next_unit",
+        "locked": True,
+        "path_id": str(outline.get("path_id") or ""),
+        "module_id": str(following.get("id") or ""),
+        "module_name": str(following.get("name") or ""),
+        "after": str(current.get("name") or ""),
+        "after_kp_id": str(current.get("kp_id") or ""),
+        "minutes": None,
+    }
+
+
 def _describe(step: dict[str, Any]) -> str:
     kind = step.get("kind")
     if kind == "attach_material":
@@ -165,4 +256,4 @@ def describe_next_steps(steps: list[dict[str, Any]], *, limit: int = 3) -> str:
     return "Next (as the course page ranks it): " + "; ".join(shown) + "."
 
 
-__all__ = ["describe_next_steps", "rank_next_steps"]
+__all__ = ["build_today_list", "describe_next_steps", "rank_next_steps"]
