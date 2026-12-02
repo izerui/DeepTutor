@@ -23,7 +23,10 @@ vi.mock("react-i18next", () => ({
 vi.mock("@/components/access/CapabilityAccessContext", () => ({
   useCapabilityAccess: () => ({ has: (capability: string) => capability !== "llm" || fixture.llm }),
 }));
-const auth = vi.hoisted(() => ({ username: "chen" }));
+const auth = vi.hoisted(() => ({ username: "chen", isAdmin: false }));
+vi.mock("@/hooks/useAuthStatus", () => ({
+  useAuthStatus: () => ({ enabled: true, loading: false, isAdmin: auth.isAdmin }),
+}));
 vi.mock("@/lib/auth", () => ({
   fetchAuthStatus: () => Promise.resolve({ enabled: true, authenticated: true, username: auth.username, role: "student" }),
   invalidateAuthStatusCache: () => undefined,
@@ -85,6 +88,23 @@ describe("TopNav", () => {
     }
     expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "Learning" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("gives administrators an Admin entry next to More, and no one else (2026-12-02)", async () => {
+    fixture.pathname = "/admin/review";
+    const learner = render(<TopNav />);
+    await screen.findByText("chen");
+    expect(screen.queryByTestId("top-nav-admin")).toBeNull();
+    learner.unmount();
+    auth.isAdmin = true;
+    try {
+      render(<TopNav />);
+      const entry = await screen.findByTestId("top-nav-admin");
+      expect(entry).toHaveAttribute("href", "/admin/users");
+      expect(entry).toHaveAttribute("aria-current", "page");
+    } finally {
+      auth.isAdmin = false;
+    }
   });
 
   it("opens More with the remaining destinations and labels it after the current one", async () => {

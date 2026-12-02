@@ -1,5 +1,5 @@
 "use client";
-import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { PAGE_TITLE_CLASS, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -306,14 +306,14 @@ export default function ReviewDesk() {
   }, [key, tab, search, t]);
 
   return (
-    <div className="h-screen overflow-y-auto bg-[var(--background)] px-4 py-10 [scrollbar-gutter:stable]">
-      <div className="mx-auto max-w-5xl">
-        <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+    <div className="h-full overflow-y-auto bg-[var(--background)] px-6 py-7 md:px-9 lg:py-9 [scrollbar-gutter:stable]">
+      <div className="mx-auto max-w-[1180px]">
+        <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm md:hidden text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           <ArrowLeft size={16} />
           {t("Back")}
         </Link>
         <AdminNav refresh={refresh} />
-        <h1 className="mb-4 font-serif text-xl font-semibold">{t("Listing review")}</h1>
+        <h1 className={`mb-5 ${PAGE_TITLE_CLASS}`}>{t("Listing review")}</h1>
         <div role="tablist" className={`mb-4 ${SEGMENT_TRACK_CLASS}`}>
           {(["pending", "listed", "reports"] as Tab[]).map((key) => (
             <button key={key} type="button" role="tab" aria-selected={tab === key}

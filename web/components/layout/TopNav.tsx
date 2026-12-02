@@ -22,6 +22,7 @@ import { VersionBadge } from "@/components/sidebar/VersionBadge";
 import { UserAvatar } from "@/components/UserAvatar";
 import { fetchAuthStatus, type AuthStatus } from "@/lib/auth";
 import { AUTH_PROFILE_CHANGED_EVENT } from "@/lib/profile-api";
+import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { useChatWorkspaces } from "@/hooks/useChatWorkspaces";
 import { getPracticeSummary } from "@/lib/practice-api";
 import { practiceRoute } from "@/lib/learning-routes";
@@ -159,6 +160,9 @@ export default function TopNav() {
   const isLocked = (entry: TopNavEntry) => (entry.requires ? !has(entry.requires) : false);
   const activeMore = MORE_NAV.find((entry) => isTopNavActive(pathname, entry));
   const settingsActive = pathname === "/settings" || pathname.startsWith("/settings/");
+  // Administration has its own top-level entry, as in the prototype; the home is the same for everyone.
+  const { enabled: authEnabled, isAdmin } = useAuthStatus();
+  const adminActive = pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
     <header className="flex h-[60px] shrink-0 items-center gap-6 border-b border-[var(--border)] bg-[var(--background)] px-6">
@@ -231,6 +235,17 @@ export default function TopNav() {
             </div>
           ) : null}
         </div>
+        {authEnabled && isAdmin ? (
+          <Link
+            href="/admin/users"
+            prefetch={false}
+            aria-current={adminActive ? "page" : undefined}
+            data-testid="top-nav-admin"
+            className={`${pill} ${adminActive ? pillActive : pillIdle}`}
+          >
+            {t("Admin")}
+          </Link>
+        ) : null}
       </nav>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">

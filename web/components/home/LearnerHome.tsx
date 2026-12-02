@@ -10,6 +10,7 @@ import { SourceBadge } from "@/components/common/SourceBadge";
 import { LearnerLessonDetail } from "@/components/tasks/LearnerLessonDetail";
 import { AiUsageNote } from "./AiUsage";
 import HomeHero from "./HomeHero";
+import { HomeMarket } from "./HomeMarket";
 import HomeToday from "./HomeToday";
 import { authorTaskHref, isContentKey } from "./task-links";
 import { formatWhen, KIND_LABEL, STATE_LABEL, STATE_TONE } from "@/components/tasks/task-format";
@@ -188,16 +189,12 @@ function MarketCards({ id, title, items }: { id: string; title: string; items: H
   );
 }
 
-/** What is new in the market and, beside it, what most people learn (spec 2026-11-06 §3); each hidden when empty. */
-export function MarketRows({ recent, popular }: { recent: HomeMarketItem[]; popular: HomeMarketItem[] }) {
+/** What most people learn (spec 2026-11-06 §3), hidden when empty. "New in the learning market"
+ *  sits higher up, right under today's work, as in the prototype (HomeMarket). */
+export function PopularRow({ popular }: { popular: HomeMarketItem[] }) {
   const { t } = useTranslation();
-  if (recent.length === 0 && popular.length === 0) return null;
-  return (
-    <div className="space-y-6">
-      {recent.length > 0 && <MarketCards id="home-market" title={t("New in the market")} items={recent} />}
-      {popular.length > 0 && <MarketCards id="home-popular" title={t("Most popular")} items={popular.slice(0, 6)} />}
-    </div>
-  );
+  if (popular.length === 0) return null;
+  return <MarketCards id="home-popular" title={t("Most popular")} items={popular.slice(0, 6)} />;
 }
 
 /** Spec 2026-11-11 §7: favorites whose content changed since one last looked; hidden when none. */
@@ -281,6 +278,7 @@ export default function LearnerHome() {
       ) : (
         <>
           <HomeToday assigned={home.assigned} mine={home.mine} />
+          <HomeMarket items={home.market ?? []} onJoined={refresh} />
           <HomeAnnouncements items={home.announcements ?? []} />
           <section aria-labelledby="home-assigned" className="space-y-3">
             <h2 id="home-assigned" className={sectionTitle}>{t("From my courses")}</h2>
@@ -314,7 +312,7 @@ export default function LearnerHome() {
 
           <FavoriteUpdates />
 
-          <MarketRows recent={home.market ?? []} popular={popular} />
+          <PopularRow popular={popular} />
 
           <section aria-labelledby="home-mine" className="space-y-3">
             <div className="flex items-center justify-between">

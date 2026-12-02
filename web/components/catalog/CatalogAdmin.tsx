@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
 import { ArrowDown, ArrowLeft, ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -406,15 +407,15 @@ export function TagAdmin() {
 export default function CatalogAdmin() {
   const { t } = useTranslation();
   return (
-    <div className="h-screen overflow-y-auto bg-[var(--background)] px-4 py-10 [scrollbar-gutter:stable]">
-      <div className="mx-auto max-w-5xl space-y-8">
+    <div className="h-full overflow-y-auto bg-[var(--background)] px-6 py-7 md:px-9 lg:py-9 [scrollbar-gutter:stable]">
+      <div className="mx-auto max-w-[1180px] space-y-8">
         <div>
-          <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm md:hidden text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
             <ArrowLeft size={16} />
             {t("Back")}
           </Link>
           <AdminNav />
-          <h1 className="font-serif text-xl font-semibold">{t("Classification and tags")}</h1>
+          <h1 className={PAGE_TITLE_CLASS}>{t("Classification and tags")}</h1>
         </div>
         <TaxonomyAdmin />
         <TagAdmin />

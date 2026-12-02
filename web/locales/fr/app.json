@@ -6915,5 +6915,15 @@
   "Clear conversation": "Effacer la conversation",
   "This page is sent with every question": "Cette page est envoyée avec chaque question",
   "Page reference": "Référence de page",
-  "Interactive — drag the controls": "Interactif — faites glisser les réglages"
+  "Interactive — drag the controls": "Interactif — faites glisser les réglages",
+  "AI usage limit": "Limite d'utilisation de l'IA",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "Calculée par apprenant et par jour. Une fois atteinte, les requêtes qui nécessitent un modèle sont bloquées jusqu'au lendemain.",
+  "A single learner's limit can be set in User Management.": "La limite d'un apprenant peut être définie dans la gestion des utilisateurs.",
+  "New in the learning market": "Nouveautés du marché d'apprentissage",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "Cours, séries d'exercices, livres et parcours publiés par les auteurs. Une fois rejoints, ils apparaissent dans vos matières et vos exercices.",
+  "Go to the learning market": "Aller au marché d'apprentissage",
+  "Filter by kind": "Filtrer par type",
+  "Search courses, books and practice sets": "Rechercher des cours, livres et séries d'exercices",
+  "Nothing new in the learning market yet.": "Rien de nouveau sur le marché d'apprentissage pour l'instant.",
+  "Nothing of this kind yet.": "Rien de ce type pour l'instant."
 }

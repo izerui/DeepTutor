@@ -6942,5 +6942,15 @@
   "Clear conversation": "Очистити розмову",
   "This page is sent with every question": "Ця сторінка надсилається з кожним запитанням",
   "Page reference": "Посилання на сторінку",
-  "Interactive — drag the controls": "Інтерактивно — потягніть повзунки"
+  "Interactive — drag the controls": "Інтерактивно — потягніть повзунки",
+  "AI usage limit": "Ліміт використання ШІ",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "Рахується для кожного учня на день. Коли його вичерпано, запити, яким потрібна модель, зупиняються до наступного дня.",
+  "A single learner's limit can be set in User Management.": "Ліміт окремого учня можна задати в керуванні користувачами.",
+  "New in the learning market": "Нове на навчальному ринку",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "Курси, набори вправ, книги й навчальні шляхи, які опублікували автори. Після приєднання вони з’являться у ваших предметах і практиці.",
+  "Go to the learning market": "До навчального ринку",
+  "Filter by kind": "Фільтр за типом",
+  "Search courses, books and practice sets": "Шукати курси, книги й набори вправ",
+  "Nothing new in the learning market yet.": "На навчальному ринку ще немає нового.",
+  "Nothing of this kind yet.": "Такого типу ще немає."
 }

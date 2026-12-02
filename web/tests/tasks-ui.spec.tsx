@@ -82,7 +82,7 @@ it("keeps what authors assigned apart from the learner's own learning", async ()
   expect(await today.findByText(/reviews due/)).toBeTruthy();
   expect(today.getByText("Essay")).toBeTruthy();
   expect(today.getByText("My algebra")).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "New in the market" })).toBeTruthy();
+  expect(screen.getByRole("heading", { name: "New in the learning market" })).toBeTruthy();
   expect(screen.getByRole("link", { name: /School handbook/ }).getAttribute("href")).toBe("/market/item?kind=book&id=b1");
   expect(screen.getByRole("heading", { name: "What I am learning" })).toBeTruthy();
   expect(within(screen.getByRole("region", { name: "What I am learning" })).getByText("My algebra")).toBeTruthy();

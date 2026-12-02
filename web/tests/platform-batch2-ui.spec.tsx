@@ -70,7 +70,6 @@ import { TagAdmin, TaxonomyAdmin } from "@/components/catalog/CatalogAdmin";
 import { ReviewDetail } from "@/components/catalog/ReviewDesk";
 import { TaxonomyPicker } from "@/components/catalog/TaxonomyPicker";
 import { resetTaxonomyCache } from "@/components/catalog/useTaxonomy";
-import { AdminHome } from "@/components/home/Workbench";
 import TasksHub from "@/components/tasks/TasksHub";
 import type { AdminTaxonomy, CatalogEntry, Taxonomy } from "@/lib/catalog-api";
 import type { MyTask, TaskDetail } from "@/lib/tasks-api";
@@ -313,14 +312,11 @@ it("shows the raw id of a hidden entry when its name cannot be looked up", async
   expect(await within(screen.getByTestId("taxonomy-kept")).findByRole("button", { name: "senior.old" })).toBeTruthy();
 });
 
-it("puts classification and tags in the administration and on the admin home", async () => {
+it("lists the administration in the prototype's order, classification and tags included", async () => {
   const nav = render(<AdminNav />);
+  const links = within(nav.container).getAllByRole("link").map((a) => a.getAttribute("href"));
+  expect(links).toEqual(["/admin/users", "/admin/review", "/admin/catalog", "/admin/quota", "/settings/llm"]);
   expect(within(nav.container).getByRole("link", { name: "Classification and tags" }).getAttribute("href")).toBe("/admin/catalog");
+  expect(within(nav.container).queryByText("Classes, departments and grades")).toBeNull();
   await waitFor(() => expect(catalog.listReviewQueue).toHaveBeenCalled());
-  nav.unmount();
-  render(<AdminHome />);
-  const home = screen.getByTestId("admin-home");
-  await waitFor(() => expect(catalog.listMyListings).toHaveBeenCalled());
-  expect(within(home).getByRole("link", { name: "Classification and tags" }).getAttribute("href")).toBe("/admin/catalog");
-  expect(within(home).queryByText("Classes, departments and grades")).toBeNull();
 });

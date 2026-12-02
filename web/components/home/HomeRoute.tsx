@@ -8,7 +8,6 @@ import { listMyTasks } from "@/lib/tasks-api";
 
 import LearnerHome from "./LearnerHome";
 import { authorTaskHref, isContentKey } from "./task-links";
-import { AdminHome } from "./Workbench";
 
 function AdminTaskRedirect({ task }: { task: string }) {
   const router = useRouter();
@@ -29,7 +28,9 @@ function AdminTaskRedirect({ task }: { task: string }) {
   return <div aria-busy="true" className="m-8 h-40 animate-pulse rounded-xl bg-[var(--muted)]" />;
 }
 
-/** Home: administrators get the ways in; everyone else the learner home (spec 2026-11-05). */
+/** Home: the same learning home for everyone (2026-12-02, as in the prototype). Administration
+ *  is reached from the "Admin" entry in the top navigation. Old `?task=` links still redirect
+ *  administrators to the authoring view. */
 export default function HomeRoute() {
   const { isAdmin, loading, enabled } = useAuthStatus();
   const task = useSearchParams()?.get("task") ?? null;
@@ -38,9 +39,7 @@ export default function HomeRoute() {
   if (admin && task) return <AdminTaskRedirect task={task} />;
   return (
     <main className="h-full overflow-y-auto">
-      {/* Without sign-in (one person on their own machine) there is no school to run:
-          the learner's home, not the administrator's. */}
-      {admin ? <AdminHome /> : <LearnerHome />}
+      <LearnerHome />
     </main>
   );
 }

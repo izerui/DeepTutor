@@ -6942,5 +6942,15 @@
   "Clear conversation": "Wyczyść rozmowę",
   "This page is sent with every question": "Ta strona jest wysyłana z każdym pytaniem",
   "Page reference": "Odwołanie do strony",
-  "Interactive — drag the controls": "Interaktywne — przeciągnij suwaki"
+  "Interactive — drag the controls": "Interaktywne — przeciągnij suwaki",
+  "AI usage limit": "Limit użycia AI",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "Liczony dla każdego ucznia na dzień. Po jego wyczerpaniu żądania wymagające modelu są wstrzymane do następnego dnia.",
+  "A single learner's limit can be set in User Management.": "Limit pojedynczego ucznia można ustawić w zarządzaniu użytkownikami.",
+  "New in the learning market": "Nowości na rynku nauki",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "Kursy, zestawy ćwiczeń, książki i ścieżki opublikowane przez autorów. Po dołączeniu pojawią się w Twoich przedmiotach i ćwiczeniach.",
+  "Go to the learning market": "Przejdź do rynku nauki",
+  "Filter by kind": "Filtruj według rodzaju",
+  "Search courses, books and practice sets": "Szukaj kursów, książek i zestawów ćwiczeń",
+  "Nothing new in the learning market yet.": "Na rynku nauki nie ma jeszcze nowości.",
+  "Nothing of this kind yet.": "Nie ma jeszcze nic tego rodzaju."
 }

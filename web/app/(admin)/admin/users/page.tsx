@@ -1,5 +1,6 @@
 "use client";
 
+import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
 import Tooltip from "@/shared/ui/Tooltip";
 import { Fragment, useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -299,13 +300,13 @@ export default function AdminUsersPage() {
     );
 
   return (
-    <div className="h-full overflow-y-auto bg-[var(--background)] px-4 py-10 [scrollbar-gutter:stable]">
-      <div className="mx-auto max-w-3xl">
+    <div className="h-full overflow-y-auto bg-[var(--background)] px-6 py-7 md:px-9 lg:py-9 [scrollbar-gutter:stable]">
+      <div className="mx-auto max-w-[1180px]">
         {/* Header */}
         <div className="mb-8">
           <Link
             href="/"
-            className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
+            className="mb-4 inline-flex items-center gap-1.5 text-sm md:hidden text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
           >
             <ArrowLeft size={16} />
             {t("Back")}
@@ -313,11 +314,16 @@ export default function AdminUsersPage() {
           <AdminNav />
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h1 className="font-serif text-xl font-semibold text-[var(--foreground)]">
+              <h1 className={PAGE_TITLE_CLASS}>
                 {t("User Management")}
               </h1>
-              <p className="mt-0.5 text-sm text-[var(--muted-foreground)]">
+              <p className="mt-2 text-[14px] text-[var(--muted-foreground)]">
                 {t("Manage registered accounts")}
+              </p>
+              {/* Traceability #5: what administrators hold can go on to a learner (moved from the old admin home). */}
+              <p className="mt-1 text-[12px] text-[var(--muted-foreground)]" data-testid="admin-hand-over-hint">
+                {t("Courses and lessons you hold can be handed to a learner.")}{" "}
+                <Link href="/tasks?tab=courses" className="text-[var(--primary)] hover:underline">{t("My courses")}</Link>
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-2">

@@ -6727,5 +6727,15 @@
   "Clear conversation": "대화 지우기",
   "This page is sent with every question": "이 페이지는 모든 질문에 함께 전송됩니다",
   "Page reference": "페이지 참조",
-  "Interactive — drag the controls": "인터랙티브 — 조절값을 끌어 보세요"
+  "Interactive — drag the controls": "인터랙티브 — 조절값을 끌어 보세요",
+  "AI usage limit": "AI 사용 한도",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "학습자별 하루 단위로 계산합니다. 다 쓰면 그날은 모델이 필요한 요청을 할 수 없습니다.",
+  "A single learner's limit can be set in User Management.": "학습자별 한도는 사용자 관리에서 따로 설정할 수 있습니다.",
+  "New in the learning market": "학습 마켓 신규 등록",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "작성자가 공개한 코스, 연습 세트, 책, 학습 경로입니다. 참여하면 내 과목과 연습에 표시됩니다.",
+  "Go to the learning market": "학습 마켓으로",
+  "Filter by kind": "유형별 필터",
+  "Search courses, books and practice sets": "코스, 책, 연습 세트 검색",
+  "Nothing new in the learning market yet.": "학습 마켓에 아직 새로 등록된 항목이 없습니다.",
+  "Nothing of this kind yet.": "이 유형은 아직 없습니다."
 }

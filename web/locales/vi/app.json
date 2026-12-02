@@ -6869,5 +6869,15 @@
   "Clear conversation": "Xóa cuộc trò chuyện",
   "This page is sent with every question": "Trang này được gửi kèm mỗi câu hỏi",
   "Page reference": "Tham chiếu trang",
-  "Interactive — drag the controls": "Tương tác — kéo các thanh điều chỉnh"
+  "Interactive — drag the controls": "Tương tác — kéo các thanh điều chỉnh",
+  "AI usage limit": "Giới hạn sử dụng AI",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "Tính theo từng người học mỗi ngày. Khi dùng hết, các yêu cầu cần mô hình sẽ dừng đến ngày hôm sau.",
+  "A single learner's limit can be set in User Management.": "Giới hạn của từng người học có thể đặt trong Quản lý người dùng.",
+  "New in the learning market": "Mới trên chợ học tập",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "Khóa học, bộ bài tập, sách và lộ trình do tác giả xuất bản. Sau khi tham gia, chúng sẽ xuất hiện trong các môn học và phần luyện tập của bạn.",
+  "Go to the learning market": "Đến chợ học tập",
+  "Filter by kind": "Lọc theo loại",
+  "Search courses, books and practice sets": "Tìm khóa học, sách và bộ bài tập",
+  "Nothing new in the learning market yet.": "Chợ học tập chưa có nội dung mới.",
+  "Nothing of this kind yet.": "Chưa có nội dung loại này."
 }

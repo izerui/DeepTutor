@@ -6892,5 +6892,15 @@
   "Clear conversation": "Clear conversation",
   "This page is sent with every question": "This page is sent with every question",
   "Page reference": "Page reference",
-  "Interactive — drag the controls": "Interactive — drag the controls"
+  "Interactive — drag the controls": "Interactive — drag the controls",
+  "AI usage limit": "AI usage limit",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.",
+  "A single learner's limit can be set in User Management.": "A single learner's limit can be set in User Management.",
+  "New in the learning market": "New in the learning market",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.",
+  "Go to the learning market": "Go to the learning market",
+  "Filter by kind": "Filter by kind",
+  "Search courses, books and practice sets": "Search courses, books and practice sets",
+  "Nothing new in the learning market yet.": "Nothing new in the learning market yet.",
+  "Nothing of this kind yet.": "Nothing of this kind yet."
 }

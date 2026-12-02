@@ -205,7 +205,7 @@ it("shows both featured rows when both have items", async () => {
   expect(within(rated).getByText("Well liked")).toBeTruthy();
 });
 
-it("puts Most popular beside New in the market on the learner home", async () => {
+it("puts New in the learning market under today's work and Most popular further down", async () => {
   tasks.getHome.mockResolvedValue({
     assigned: [], history_count: 0, mine: [], market: [entry({ id: "n1", title: "Fresh" })],
   });

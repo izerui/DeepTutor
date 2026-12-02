@@ -6892,5 +6892,15 @@
   "Clear conversation": "Sohbeti temizle",
   "This page is sent with every question": "Bu sayfa her soruyla birlikte gönderilir",
   "Page reference": "Sayfa referansı",
-  "Interactive — drag the controls": "Etkileşimli — ayarları sürükleyin"
+  "Interactive — drag the controls": "Etkileşimli — ayarları sürükleyin",
+  "AI usage limit": "Yapay zekâ kullanım sınırı",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "Öğrenci başına günlük hesaplanır. Dolduğunda, model gerektiren istekler ertesi güne kadar durur.",
+  "A single learner's limit can be set in User Management.": "Tek bir öğrencinin sınırı Kullanıcı Yönetimi'nden ayarlanabilir.",
+  "New in the learning market": "Öğrenme pazarında yeni",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "Yazarların yayımladığı kurslar, alıştırma setleri, kitaplar ve öğrenme yolları. Katıldığında derslerinde ve alıştırmalarında görünür.",
+  "Go to the learning market": "Öğrenme pazarına git",
+  "Filter by kind": "Türe göre filtrele",
+  "Search courses, books and practice sets": "Kurs, kitap ve alıştırma seti ara",
+  "Nothing new in the learning market yet.": "Öğrenme pazarında henüz yeni bir şey yok.",
+  "Nothing of this kind yet.": "Bu türde henüz bir şey yok."
 }

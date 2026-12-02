@@ -6892,5 +6892,15 @@
   "Clear conversation": "Beszélgetés törlése",
   "This page is sent with every question": "Ez az oldal minden kérdéssel együtt elküldésre kerül",
   "Page reference": "Oldalhivatkozás",
-  "Interactive — drag the controls": "Interaktív – húzd a csúszkákat"
+  "Interactive — drag the controls": "Interaktív – húzd a csúszkákat",
+  "AI usage limit": "MI-használati korlát",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "Tanulónként és naponta számoljuk. Ha elfogy, a modellt igénylő kérések csak másnap indíthatók újra.",
+  "A single learner's limit can be set in User Management.": "Egy-egy tanuló korlátját a felhasználókezelésben lehet beállítani.",
+  "New in the learning market": "Újdonságok a tanulási piactéren",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "Szerzők által közzétett kurzusok, feladatsorok, könyvek és tanulási utak. Csatlakozás után megjelennek a tantárgyaid és gyakorlásaid között.",
+  "Go to the learning market": "Ugrás a tanulási piactérre",
+  "Filter by kind": "Szűrés típus szerint",
+  "Search courses, books and practice sets": "Kurzusok, könyvek és feladatsorok keresése",
+  "Nothing new in the learning market yet.": "A tanulási piactéren még nincs újdonság.",
+  "Nothing of this kind yet.": "Ebből a típusból még nincs semmi."
 }

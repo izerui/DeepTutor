@@ -65,7 +65,6 @@ import LearnerReportPage from "@/components/catalog/LearnerReport";
 import HomeRoute from "@/components/home/HomeRoute";
 import LearnerHome from "@/components/home/LearnerHome";
 import { authorTaskHref } from "@/components/home/task-links";
-import { AdminHome } from "@/components/home/Workbench";
 import { notificationText } from "@/components/notifications/NotificationBell";
 import PracticeSetsHub from "@/components/practice-sets/PracticeSetsHub";
 import { CourseAuthorView } from "@/components/tasks/Courses";
@@ -229,14 +228,14 @@ it("shows a learner what they joined and the announcements on the home", async (
   expect(screen.getByText("Exam on Friday")).toBeTruthy();
 });
 
-it("shows an administrator what they joined, the announcements and the hand-over hint", async () => {
+it("gives an administrator the same learning home as everyone (2026-12-02)", async () => {
   auth.value = administrator;
   tasks.getHome.mockResolvedValue(joinedHome);
-  render(<AdminHome />);
+  render(<HomeRoute />);
   expect(await screen.findByTestId("home-joined")).toBeTruthy();
   expect(screen.getByText("Exam on Friday")).toBeTruthy();
-  expect(screen.getByTestId("admin-hand-over-hint").textContent).toContain(
-    "Courses and lessons you hold can be handed to a learner.");
+  expect(screen.getByRole("heading", { name: "What do you want to learn today?" })).toBeTruthy();
+  expect(screen.queryByTestId("admin-home")).toBeNull();
 });
 
 it("shows a learner what they joined, under neutral wording", async () => {

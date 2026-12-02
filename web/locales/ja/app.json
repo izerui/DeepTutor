@@ -6869,5 +6869,15 @@
   "Clear conversation": "会話をクリア",
   "This page is sent with every question": "このページは毎回の質問に添付されます",
   "Page reference": "このページを参照",
-  "Interactive — drag the controls": "インタラクティブ — つまみを動かしてみよう"
+  "Interactive — drag the controls": "インタラクティブ — つまみを動かしてみよう",
+  "AI usage limit": "AI 利用上限",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "学習者ごとに1日単位で計算します。使い切ると、その日はモデルを使うリクエストができなくなります。",
+  "A single learner's limit can be set in User Management.": "学習者ごとの上限はユーザー管理で個別に設定できます。",
+  "New in the learning market": "学習マーケットの新着",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "作者が公開したコース・問題集・書籍・パス。参加すると科目と練習に表示されます。",
+  "Go to the learning market": "学習マーケットへ",
+  "Filter by kind": "種類で絞り込む",
+  "Search courses, books and practice sets": "コース・書籍・問題集を検索",
+  "Nothing new in the learning market yet.": "学習マーケットにはまだ新着がありません。",
+  "Nothing of this kind yet.": "この種類はまだありません。"
 }

@@ -6892,5 +6892,15 @@
   "Clear conversation": "清空对话",
   "This page is sent with every question": "每次提问都会附上这一页",
   "Page reference": "本页引用",
-  "Interactive — drag the controls": "交互页 · 拖动参数试试"
+  "Interactive — drag the controls": "交互页 · 拖动参数试试",
+  "AI usage limit": "AI 用量上限",
+  "Counted per learner per day. Once it is used up, requests that need a model stop until the next day.": "按学习者每天计算，用完后当天不能再发起需要模型的请求。",
+  "A single learner's limit can be set in User Management.": "单个学习者的上限可以在用户管理里单独设置。",
+  "New in the learning market": "学习市场新上架",
+  "Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.": "作者发布的课程、练习集、书籍和路径。加入后会出现在你的科目和练习里。",
+  "Go to the learning market": "去学习市场",
+  "Filter by kind": "按类型筛选",
+  "Search courses, books and practice sets": "搜索课程、书籍、练习集",
+  "Nothing new in the learning market yet.": "学习市场还没有新上架的内容。",
+  "Nothing of this kind yet.": "这一类还没有内容。"
 }
