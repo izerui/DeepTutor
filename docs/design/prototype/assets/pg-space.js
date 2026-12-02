@@ -98,7 +98,7 @@ PAGES.space = {
     el.innerHTML = `${topnav("space")}
     <div class="bwrap" style="position:relative">
       <aside class="side sp-side" id="sp-side"></aside>
-      <main class="main sp-main in-over" id="sp-main"></main>
+      <main class="main sp-main" id="sp-main"></main>
     </div>`;
     this.side();
     this.main();
@@ -306,7 +306,7 @@ PAGES.space = {
 .sp-side .g{padding-top:4px}
 .sp-adm{display:inline-flex;align-items:center;gap:3px;font-size:12px;color:var(--sub);font-weight:400}
 .sp-role{margin-top:auto;padding:14px 12px 44px;border-top:1px solid var(--line)}
-.sp-main{padding:28px 38px 60px}
+.sp-main{padding:28px var(--page-gutter) 60px}
 .sp-empty{border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--sub);background:var(--inset)}
 .sp-day{padding:16px 20px;margin-bottom:12px}
 .sp-day ul{margin:10px 0 0;padding-left:20px;line-height:1.9;color:#3C3A35}

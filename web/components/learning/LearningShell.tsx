@@ -5,7 +5,7 @@ import { ArrowLeft, AlertCircle, RefreshCw } from 'lucide-react'
 import type { ReactNode, Ref, UIEventHandler } from 'react'
 import { useTranslation } from 'react-i18next'
 import { LEARNING_HUB } from '@/lib/learning-routes'
-import { FeaturePage, PageHeader, type PageWidth } from '@/components/layout/FeaturePage'
+import { FeaturePage, PageHeader } from '@/components/layout/FeaturePage'
 
 /** The same page rhythm for the hub and each library; readers keep their full-screen layouts. */
 export function LearningShell({
@@ -19,7 +19,6 @@ export function LearningShell({
   className = '',
   scrollRef,
   onScroll,
-  width = 'over',
 }: {
   title: ReactNode
   subtitle: ReactNode
@@ -31,7 +30,6 @@ export function LearningShell({
   className?: string
   scrollRef?: Ref<HTMLElement>
   onScroll?: UIEventHandler<HTMLElement>
-  width?: PageWidth
 }) {
   const { t } = useTranslation()
   return (
@@ -39,7 +37,6 @@ export function LearningShell({
       scrollRef={scrollRef}
       onScroll={onScroll}
       className={className}
-      width={width}
     >
       {back && (
         <Link

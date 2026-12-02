@@ -314,7 +314,7 @@ PAGES.settings = {
         <div style="position:relative;margin:0 4px 8px"><span class="hm-sic" style="top:9px">${ic("search", 15)}</span><input class="inp" id="st-q" style="height:34px;padding-left:34px" placeholder="搜索设置" value="${ST.q}"></div>
         <div id="st-nav"></div>
       </aside>
-      <main class="main st-main in-focus" id="st-main"></main>
+      <main class="main st-main" id="st-main"></main>
     </div>`;
     document.getElementById("st-q").addEventListener("input", (e) => { ST.q = e.target.value.trim(); this.nav(); });
     this.nav();
@@ -444,7 +444,7 @@ const ST_CSS = `
 .st-sh{padding:2px 12px 12px}
 .st-adm{color:#8A867C;display:flex}
 .st-none{padding:16px 12px;color:var(--sub)}
-.st-main{padding:28px 40px 60px}
+.st-main{padding:28px var(--page-gutter) 60px}
 .st-wrap{max-width:980px}
 .st-mono{white-space:nowrap}
 .st-card{padding:4px 22px;margin-bottom:16px}

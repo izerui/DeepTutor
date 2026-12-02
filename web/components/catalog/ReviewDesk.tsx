@@ -307,7 +307,7 @@ export default function ReviewDesk() {
 
   return (
     <div className="h-full overflow-y-auto bg-[var(--background)] px-6 py-7 md:px-9 lg:py-9 [scrollbar-gutter:stable]">
-      <div className="mx-auto max-w-[var(--page-over)]">
+      <div className="w-full">
         <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm md:hidden text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           <ArrowLeft size={16} />
           {t("Back")}

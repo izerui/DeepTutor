@@ -91,7 +91,7 @@ PAGES.admin = {
         <div class="g">管理</div>
         ${[["users", "users", "用户管理", ""], ["review", "flag", "上架审核", String(REVIEW.length)], ["catalog", "grid", "分类和标签", ""], ["quota", "chart", "AI 用量上限", ""], ["models", "cpu", "模型和设置", ""]].map((t) => `<button class="${t[0] === ADM.tab ? "on" : ""}" data-a="ad-tab" data-k="${t[0]}">${ic(t[1], 16)}<span style="flex:1">${t[2]}</span>${t[3] ? `<span class="tag warn">${t[3]}</span>` : ""}</button>`).join("")}
       </aside>
-      <main class="main in-over" id="ad-main"></main>
+      <main class="main" id="ad-main"></main>
     </div>`;
     this.main();
   },

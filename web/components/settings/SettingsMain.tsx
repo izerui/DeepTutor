@@ -84,9 +84,12 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
           data-settings-scroll
           className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable]"
         >
-          <PageContainer ref={content} tabIndex={-1} width="focus" className="pb-20 outline-none">
-            <SettingsLoadStatusBanner />
-            {children}
+          <PageContainer ref={content} tabIndex={-1} className="pb-20 outline-none">
+            {/* Forms keep a reading width inside the full-width page (DESIGN.md「宽屏」). */}
+            <div className="max-w-[980px]">
+              <SettingsLoadStatusBanner />
+              {children}
+            </div>
           </PageContainer>
         </div>
         <SettingsToolbar />

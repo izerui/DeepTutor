@@ -260,7 +260,7 @@ export default function LearnerHome() {
   return (
     <div>
       <HomeHero />
-      <div className="mx-auto max-w-[calc(var(--page-over)_+_72px)] space-y-10 px-6 pb-16 md:px-9">
+      <div className="space-y-10 px-6 pb-16 md:px-9">
       {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       <AiUsageNote />
       {selected && (

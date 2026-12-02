@@ -50,7 +50,7 @@ function kbStat(k) {
 PAGES.kb = {
   render(el) {
     this.css();
-    el.innerHTML = `${topnav("kb")}<div class="bwrap" style="position:relative"><main class="main kb-main in-over" id="kb-main"></main></div>`;
+    el.innerHTML = `${topnav("kb")}<div class="bwrap" style="position:relative"><main class="main kb-main" id="kb-main"></main></div>`;
     this.main();
   },
 
@@ -194,7 +194,7 @@ PAGES.kb = {
     const s = document.createElement("style");
     s.id = "kb-css";
     s.textContent = `
-.kb-main{padding:28px 40px 60px}
+.kb-main{padding:28px var(--page-gutter) 60px}
 .kb-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
 .kb-card{display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .2s}
 .kb-card:hover{box-shadow:0 10px 30px rgba(60,50,30,.07)}

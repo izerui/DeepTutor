@@ -123,7 +123,7 @@ PAGES["market-detail"] = {
     const st = document.createElement("style");
     st.textContent = MD_CSS;
     document.head.appendChild(st);
-    el.innerHTML = `${topnav("market")}<div class="pbody in-over" id="md-body"></div>`;
+    el.innerHTML = `${topnav("market")}<div class="pbody" id="md-body"></div>`;
     this.all();
   },
 

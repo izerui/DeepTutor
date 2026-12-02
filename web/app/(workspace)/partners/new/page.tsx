@@ -265,316 +265,318 @@ export default function NewPartnerPage() {
 
   return (
     <div className="h-full min-h-0 overflow-y-auto">
-      <PageContainer width="focus" className="!max-w-[880px]">
-        <Link
-          href="/partners"
-          className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {t("Partners")}
-        </Link>
-        <h1 className={`${PAGE_TITLE_CLASS} mb-5 text-[28px] sm:text-[30px]`}>{t("New partner")}</h1>
-
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)]">
-        {/* Step indicator */}
-        <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-[var(--border)] px-5 py-4 sm:px-7">
-          {steps.map(({ key, label }, index) => {
-            const stateClass =
-              index === stepIndex
-                ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
-                : index < stepIndex
-                  ? "border-[var(--success)] bg-[var(--success)] text-white"
-                  : "border-[var(--border)] text-[var(--muted-foreground)]";
-            return (
-              <li key={key} className="flex items-center gap-2">
-                {index > 0 && (
-                  <span
-                    aria-hidden
-                    className={`h-px w-5 transition-colors ${
-                      index <= stepIndex
-                        ? "bg-[var(--ring)]"
-                        : "bg-[var(--border)]"
-                    }`}
-                  />
-                )}
-                <button
-                  type="button"
-                  disabled={index > stepIndex}
-                  onClick={() => setStepIndex(index)}
-                  aria-current={index === stepIndex ? "step" : undefined}
-                  className={`group flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 transition-colors disabled:cursor-default ${
-                    index === stepIndex ? "bg-[var(--secondary)]" : "enabled:hover:bg-[var(--secondary)]"
-                  }`}
-                  aria-label={label}
-                >
-                  <span
-                    className={`flex h-6 w-6 items-center justify-center rounded-full border text-[12px] font-semibold transition-colors ${stateClass}`}
-                  >
-                    {index < stepIndex ? (
-                      <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                    ) : (
-                      index + 1
-                    )}
-                  </span>
-                  <span
-                    className={`hidden text-[13px] transition-colors sm:block ${
-                      index === stepIndex
-                        ? "font-semibold text-[var(--foreground)]"
-                        : "text-[var(--muted-foreground)] group-enabled:group-hover:text-[var(--foreground)]"
-                    }`}
-                  >
-                    {label}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ol>
-
-        {/* Step body */}
-        <div key={step} className="animate-fade-in px-5 py-6 sm:px-7">
-          <h2 className="font-serif text-[20px] font-bold text-[var(--foreground)]">{stepTitle[step].title}</h2>
-          {stepTitle[step].subtitle ? (
-            <p className="mb-5 mt-1 text-[14px] leading-relaxed text-[var(--muted-foreground)]">{stepTitle[step].subtitle}</p>
-          ) : <div className="mb-5" />}
-          <div className="max-w-2xl">
-
-          {step === "identity" && (
-            <div className="space-y-5">
-              {copiedFrom ? (
-                <div className="flex items-start gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--foreground)]">
-                  <Copy className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
-                  <span>
-                    {t(
-                      "Copying {{name}}: its name, look and description are filled in. Its soul, tools and library stay with its owner — choose your own in the next steps.",
-                      { name: copiedFrom },
-                    )}
-                  </span>
-                </div>
-              ) : null}
-              <div>
-                <label className="mb-1.5 block text-[13px] font-medium">
-                  {t("Name")}
-                </label>
-                <input
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") goNext();
-                  }}
-                  placeholder={t("e.g. Ada")}
-                  autoFocus
-                  className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
-                />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-[13px] font-medium">
-                  {t("Description")}
-                </label>
-                <input
-                  value={description}
-                  onChange={(e) => setDescription(e.target.value)}
-                  placeholder={t("What is this partner for?")}
-                  className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
-                />
-              </div>
-              <div>
-                <label className="mb-2 block text-[13px] font-medium">
-                  {t("Face")}
-                </label>
-                <FaceEditor name={name} value={face} onChange={setFace} />
-              </div>
-              <div>
-                <label className="mb-1.5 block text-[13px] font-medium">
-                  {t("Reply language")}
-                </label>
-                <PartnerReplyLanguageSelect
-                  value={language}
-                  onChange={setLanguage}
-                  className="w-48 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
-                />
-              </div>
-            </div>
-          )}
-
-          {step === "soul" && <SoulPicker value={soul} onChange={setSoul} />}
-
-          {step === "mind" && (
-            <div className="space-y-6">
-              <div>
-                <h3 className="mb-2 text-[13px] font-medium text-[var(--muted-foreground)]">
-                  {t("Primary model")}
-                </h3>
-                <PartnerModelPicker
-                  options={llmOptions}
-                  activeDefault={activeLLMDefault}
-                  value={selection}
-                  loading={llmLoading}
-                  error={llmError}
-                  onChange={setSelection}
-                />
-              </div>
-              <div>
-                <h3 className="mb-2 text-[13px] font-medium text-[var(--muted-foreground)]">
-                  {t("Backup model")}
-                </h3>
-                <PartnerModelSelect
-                  options={llmOptions}
-                  activeDefault={activeLLMDefault}
-                  value={backupSelection}
-                  loading={llmLoading}
-                  error={llmError}
-                  noneLabel={t("No backup")}
-                  noneDetail={t("Failed turns are not retried.")}
-                  onChange={setBackupSelection}
-                />
-              </div>
-              <ToolPicker
-                options={toolOptions}
-                enabledTools={enabledTools}
-                builtinTools={builtinTools}
-                mcpTools={mcpTools}
-                onChangeEnabledTools={(next) => {
-                  setToolsTouched(true);
-                  setEnabledTools(next);
-                }}
-                onChangeBuiltinTools={(next) => {
-                  setToolsTouched(true);
-                  setBuiltinTools(next);
-                }}
-                onChangeMcpTools={(next) => {
-                  setToolsTouched(true);
-                  setMcpTools(next);
-                }}
-                onMcpReconnected={() => {
-                  void getToolOptions()
-                    .then(setToolOptions)
-                    .catch(() => {});
-                }}
-              />
-            </div>
-          )}
-
-          {step === "library" && (
-            <div className="space-y-6">
-              <PartnerWorkspacePicker
-                value={workspaceId}
-                onChange={(id, label) => {
-                  setWorkspaceId(id);
-                  setWorkspaceName(label);
-                }}
-              />
-              {!workspaceId && (
-                <AssetPicker
-                  value={assets}
-                  onChange={setAssets}
-                  preselectAllSkills
-                />
-              )}
-            </div>
-          )}
-
-          {step === "review" && (
-            <div className="space-y-3">
-              <dl className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)]">
-                {[
-                  [t("Name"), name.trim() || "—"],
-                  [t("Description"), description.trim() || "—"],
-                  [t("Soul"), soulSummary],
-                  [
-                    t("Workspace"),
-                    workspaceId
-                      ? workspaceName
-                      : t("Partner private workspace"),
-                  ],
-                  [t("Model"), modelSummary],
-                  [t("Backup model"), backupSummary],
-                  [
-                    t("Tools"),
-                    `${enabledTools.length} ${t("System tools")}${
-                      mcpTools.length
-                        ? ` · ${mcpTools.length} ${t("MCP tools")}`
-                        : ""
-                    }`,
-                  ],
-                  [
-                    t("Library"),
-                    workspaceId
-                      ? t("Live workspace resources")
-                      : assetCount > 0
-                        ? t("{{count}} items will be copied", {
-                            count: assetCount,
-                          })
-                        : t(
-                            "Nothing assigned yet — this partner only knows what you tell it.",
-                          ),
-                  ],
-                ].map(([label, valueText]) => (
-                  <div
-                    key={label}
-                    className="flex items-baseline gap-4 px-4 py-3"
-                  >
-                    <dt className="w-24 shrink-0 text-[12.5px] text-[var(--muted-foreground)]">
-                      {label}
-                    </dt>
-                    <dd className="min-w-0 truncate text-[13.5px] text-[var(--foreground)]">
-                      {valueText}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="text-[12.5px] text-[var(--muted-foreground)]">
-                {t(
-                  "You can connect Feishu, Telegram, Slack and more right after creating.",
-                )}
-              </p>
-              {error && (
-                <p className="rounded-sm border border-[var(--destructive)] bg-[var(--secondary)] px-3 py-2 text-[13px] text-[var(--destructive)]">
-                  {error}
-                </p>
-              )}
-            </div>
-          )}
-          </div>
-        </div>
-
-        {/* Footer actions */}
-        <div className="flex items-center justify-between border-t border-[var(--border)] px-5 py-4 sm:px-7">
-          <button
-            type="button"
-            onClick={goBack}
-            disabled={stepIndex === 0}
-            className={`${pageActionClass("secondary")} disabled:invisible`}
+      <PageContainer>
+        <div className="max-w-[880px]">
+          <Link
+            href="/partners"
+            className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
           >
             <ArrowLeft className="h-4 w-4" />
-            {t("Back")}
-          </button>
-          {step === "review" ? (
+            {t("Partners")}
+          </Link>
+          <h1 className={`${PAGE_TITLE_CLASS} mb-5 text-[28px] sm:text-[30px]`}>{t("New partner")}</h1>
+
+          <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)]">
+          {/* Step indicator */}
+          <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-[var(--border)] px-5 py-4 sm:px-7">
+            {steps.map(({ key, label }, index) => {
+              const stateClass =
+                index === stepIndex
+                  ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                  : index < stepIndex
+                    ? "border-[var(--success)] bg-[var(--success)] text-white"
+                    : "border-[var(--border)] text-[var(--muted-foreground)]";
+              return (
+                <li key={key} className="flex items-center gap-2">
+                  {index > 0 && (
+                    <span
+                      aria-hidden
+                      className={`h-px w-5 transition-colors ${
+                        index <= stepIndex
+                          ? "bg-[var(--ring)]"
+                          : "bg-[var(--border)]"
+                      }`}
+                    />
+                  )}
+                  <button
+                    type="button"
+                    disabled={index > stepIndex}
+                    onClick={() => setStepIndex(index)}
+                    aria-current={index === stepIndex ? "step" : undefined}
+                    className={`group flex items-center gap-2 rounded-full py-1 pl-1 pr-2.5 transition-colors disabled:cursor-default ${
+                      index === stepIndex ? "bg-[var(--secondary)]" : "enabled:hover:bg-[var(--secondary)]"
+                    }`}
+                    aria-label={label}
+                  >
+                    <span
+                      className={`flex h-6 w-6 items-center justify-center rounded-full border text-[12px] font-semibold transition-colors ${stateClass}`}
+                    >
+                      {index < stepIndex ? (
+                        <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                      ) : (
+                        index + 1
+                      )}
+                    </span>
+                    <span
+                      className={`hidden text-[13px] transition-colors sm:block ${
+                        index === stepIndex
+                          ? "font-semibold text-[var(--foreground)]"
+                          : "text-[var(--muted-foreground)] group-enabled:group-hover:text-[var(--foreground)]"
+                      }`}
+                    >
+                      {label}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+
+          {/* Step body */}
+          <div key={step} className="animate-fade-in px-5 py-6 sm:px-7">
+            <h2 className="font-serif text-[20px] font-bold text-[var(--foreground)]">{stepTitle[step].title}</h2>
+            {stepTitle[step].subtitle ? (
+              <p className="mb-5 mt-1 text-[14px] leading-relaxed text-[var(--muted-foreground)]">{stepTitle[step].subtitle}</p>
+            ) : <div className="mb-5" />}
+            <div className="max-w-2xl">
+
+            {step === "identity" && (
+              <div className="space-y-5">
+                {copiedFrom ? (
+                  <div className="flex items-start gap-2.5 rounded-lg border border-[var(--border)] bg-[var(--secondary)] px-3.5 py-3 text-[13px] leading-relaxed text-[var(--foreground)]">
+                    <Copy className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" aria-hidden />
+                    <span>
+                      {t(
+                        "Copying {{name}}: its name, look and description are filled in. Its soul, tools and library stay with its owner — choose your own in the next steps.",
+                        { name: copiedFrom },
+                      )}
+                    </span>
+                  </div>
+                ) : null}
+                <div>
+                  <label className="mb-1.5 block text-[13px] font-medium">
+                    {t("Name")}
+                  </label>
+                  <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") goNext();
+                    }}
+                    placeholder={t("e.g. Ada")}
+                    autoFocus
+                    className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-[13px] font-medium">
+                    {t("Description")}
+                  </label>
+                  <input
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder={t("What is this partner for?")}
+                    className="w-full rounded-lg border border-[var(--border)] bg-transparent px-3.5 py-2.5 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
+                  />
+                </div>
+                <div>
+                  <label className="mb-2 block text-[13px] font-medium">
+                    {t("Face")}
+                  </label>
+                  <FaceEditor name={name} value={face} onChange={setFace} />
+                </div>
+                <div>
+                  <label className="mb-1.5 block text-[13px] font-medium">
+                    {t("Reply language")}
+                  </label>
+                  <PartnerReplyLanguageSelect
+                    value={language}
+                    onChange={setLanguage}
+                    className="w-48 rounded-lg border border-[var(--border)] bg-transparent px-3 py-2 text-[14px] outline-none transition-colors focus:border-[var(--ring)]"
+                  />
+                </div>
+              </div>
+            )}
+
+            {step === "soul" && <SoulPicker value={soul} onChange={setSoul} />}
+
+            {step === "mind" && (
+              <div className="space-y-6">
+                <div>
+                  <h3 className="mb-2 text-[13px] font-medium text-[var(--muted-foreground)]">
+                    {t("Primary model")}
+                  </h3>
+                  <PartnerModelPicker
+                    options={llmOptions}
+                    activeDefault={activeLLMDefault}
+                    value={selection}
+                    loading={llmLoading}
+                    error={llmError}
+                    onChange={setSelection}
+                  />
+                </div>
+                <div>
+                  <h3 className="mb-2 text-[13px] font-medium text-[var(--muted-foreground)]">
+                    {t("Backup model")}
+                  </h3>
+                  <PartnerModelSelect
+                    options={llmOptions}
+                    activeDefault={activeLLMDefault}
+                    value={backupSelection}
+                    loading={llmLoading}
+                    error={llmError}
+                    noneLabel={t("No backup")}
+                    noneDetail={t("Failed turns are not retried.")}
+                    onChange={setBackupSelection}
+                  />
+                </div>
+                <ToolPicker
+                  options={toolOptions}
+                  enabledTools={enabledTools}
+                  builtinTools={builtinTools}
+                  mcpTools={mcpTools}
+                  onChangeEnabledTools={(next) => {
+                    setToolsTouched(true);
+                    setEnabledTools(next);
+                  }}
+                  onChangeBuiltinTools={(next) => {
+                    setToolsTouched(true);
+                    setBuiltinTools(next);
+                  }}
+                  onChangeMcpTools={(next) => {
+                    setToolsTouched(true);
+                    setMcpTools(next);
+                  }}
+                  onMcpReconnected={() => {
+                    void getToolOptions()
+                      .then(setToolOptions)
+                      .catch(() => {});
+                  }}
+                />
+              </div>
+            )}
+
+            {step === "library" && (
+              <div className="space-y-6">
+                <PartnerWorkspacePicker
+                  value={workspaceId}
+                  onChange={(id, label) => {
+                    setWorkspaceId(id);
+                    setWorkspaceName(label);
+                  }}
+                />
+                {!workspaceId && (
+                  <AssetPicker
+                    value={assets}
+                    onChange={setAssets}
+                    preselectAllSkills
+                  />
+                )}
+              </div>
+            )}
+
+            {step === "review" && (
+              <div className="space-y-3">
+                <dl className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)]">
+                  {[
+                    [t("Name"), name.trim() || "—"],
+                    [t("Description"), description.trim() || "—"],
+                    [t("Soul"), soulSummary],
+                    [
+                      t("Workspace"),
+                      workspaceId
+                        ? workspaceName
+                        : t("Partner private workspace"),
+                    ],
+                    [t("Model"), modelSummary],
+                    [t("Backup model"), backupSummary],
+                    [
+                      t("Tools"),
+                      `${enabledTools.length} ${t("System tools")}${
+                        mcpTools.length
+                          ? ` · ${mcpTools.length} ${t("MCP tools")}`
+                          : ""
+                      }`,
+                    ],
+                    [
+                      t("Library"),
+                      workspaceId
+                        ? t("Live workspace resources")
+                        : assetCount > 0
+                          ? t("{{count}} items will be copied", {
+                              count: assetCount,
+                            })
+                          : t(
+                              "Nothing assigned yet — this partner only knows what you tell it.",
+                            ),
+                    ],
+                  ].map(([label, valueText]) => (
+                    <div
+                      key={label}
+                      className="flex items-baseline gap-4 px-4 py-3"
+                    >
+                      <dt className="w-24 shrink-0 text-[12.5px] text-[var(--muted-foreground)]">
+                        {label}
+                      </dt>
+                      <dd className="min-w-0 truncate text-[13.5px] text-[var(--foreground)]">
+                        {valueText}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-[12.5px] text-[var(--muted-foreground)]">
+                  {t(
+                    "You can connect Feishu, Telegram, Slack and more right after creating.",
+                  )}
+                </p>
+                {error && (
+                  <p className="rounded-sm border border-[var(--destructive)] bg-[var(--secondary)] px-3 py-2 text-[13px] text-[var(--destructive)]">
+                    {error}
+                  </p>
+                )}
+              </div>
+            )}
+            </div>
+          </div>
+
+          {/* Footer actions */}
+          <div className="flex items-center justify-between border-t border-[var(--border)] px-5 py-4 sm:px-7">
             <button
               type="button"
-              onClick={() => void submit()}
-              disabled={creating || !name.trim()}
-              className={`${pageActionClass()} disabled:opacity-40`}
+              onClick={goBack}
+              disabled={stepIndex === 0}
+              className={`${pageActionClass("secondary")} disabled:invisible`}
             >
-              {creating ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
-              ) : (
-                <Sparkles className="h-4 w-4" />
-              )}
-              {t("Create partner")}
+              <ArrowLeft className="h-4 w-4" />
+              {t("Back")}
             </button>
-          ) : (
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={!canContinue}
-              className={`${pageActionClass()} disabled:opacity-40`}
-            >
-              {t("Continue")}
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          )}
-        </div>
+            {step === "review" ? (
+              <button
+                type="button"
+                onClick={() => void submit()}
+                disabled={creating || !name.trim()}
+                className={`${pageActionClass()} disabled:opacity-40`}
+              >
+                {creating ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Sparkles className="h-4 w-4" />
+                )}
+                {t("Create partner")}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={goNext}
+                disabled={!canContinue}
+                className={`${pageActionClass()} disabled:opacity-40`}
+              >
+                {t("Continue")}
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            )}
+          </div>
+          </div>
         </div>
       </PageContainer>
     </div>

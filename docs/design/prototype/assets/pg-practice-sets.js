@@ -166,9 +166,6 @@ PAGES["practice-sets"] = {
       </aside>
       <main class="main ps-main" id="ps-main"></main>`;
     const box = document.getElementById("ps-main");
-    /* 列表=浏览（铺满加列）；作答结果、编辑=专注；成绩=总览 */
-    box.classList.toggle("in-focus", PS.view === "result" || PS.view === "edit");
-    box.classList.toggle("in-over", PS.view === "grades");
     if (PS.loading) { box.innerHTML = `<div class="row muted" style="padding:60px;justify-content:center"><span class="spin"></span>正在加载…</div>`; return; }
     ({ list: this.list, result: this.result, edit: this.edit, grades: this.grades }[PS.view]).call(this, box);
   },
