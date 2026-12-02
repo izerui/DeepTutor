@@ -15,11 +15,14 @@ export function PracticeImport({
   onImported,
   initialTarget,
   courseId = "",
+  bare = false,
 }: {
   onClose: () => void;
   onImported: (message: string) => void;
   initialTarget: "bank" | "mistakes";
   courseId?: string;
+  /** Inside a dialog that already has the title and close button. */
+  bare?: boolean;
 }) {
   const { t } = useTranslation();
   const [target, setTarget] = useState(initialTarget);
@@ -61,10 +64,10 @@ export function PracticeImport({
   }
   return (
     <section
-      aria-labelledby="practice-import-title"
-      className="mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6"
+      aria-labelledby={bare ? undefined : "practice-import-title"}
+      className={bare ? "" : "mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6"}
     >
-      <div className="flex items-center justify-between gap-3">
+      <div className={bare ? "hidden" : "flex items-center justify-between gap-3"}>
         <h2 id="practice-import-title" className="flex items-center gap-2 text-base font-semibold">
           <FileSpreadsheet size={18} />
           {t("Import questions")}
@@ -79,7 +82,7 @@ export function PracticeImport({
           <X size={17} />
         </button>
       </div>
-      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+      <p className={`${bare ? "" : "mt-2 "}text-sm leading-relaxed text-muted-foreground`}>
         {t(
           "Import XLSX, CSV, TSV or JSON. Up to 500 questions and 5 MB per file. XLSX uses the active sheet. Chinese and English column names are supported.",
         )}

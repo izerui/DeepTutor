@@ -547,3 +547,51 @@ def test_analytics_counts_recalled_reviews_for_accuracy(bank):
     assert report["correct_reviews"] == 1
     assert repo.analytics("Asia/Shanghai", 7, session_ids=[], now=now)["correct_reviews"] == 0
     assert "correct_reviews" in client.get("/practice/analytics?days=7").json()
+
+
+def test_analytics_counts_mistakes_closed_in_the_window(bank):
+    store, repo, client = bank
+    now = datetime(2026, 9, 19, 12, tzinfo=timezone.utc).timestamp()
+    mistake = seed(store)  # captured wrong: an open mistake
+    repo.review(mistake["id"], "close-1", repo.state(mistake["id"])["version"], "good", "B", now=now - 1)
+    fresh = seed(store, question_id="q2", result="ungraded")
+    repo.review(fresh["id"], "fresh-1", 0, "good", "B", now=now - 1)
+    report = repo.analytics("UTC", 7, now=now)
+    # Only the question that was a mistake counts as closed; a first-time success does not.
+    assert report["resolved_mistakes"] == 1
+    body = client.get("/practice/analytics?days=7").json()
+    assert {"resolved_mistakes", "mastered_points"} <= set(body)
+
+
+def test_insight_reports_history_preview_and_tag_mastery(bank):
+    store, repo, client = bank
+    entry = seed(store)
+    category = asyncio.run(store.create_category("Limits"))
+    asyncio.run(store.add_entry_to_category(entry["id"], category["id"]))
+    version = repo.state(entry["id"])["version"]
+    repo.review(entry["id"], "hist-again-0001", version, "again", "A")
+
+    body = client.get(f"/practice/questions/{entry['id']}/insight").json()
+    kinds = [item["kind"] for item in body["timeline"]]
+    assert kinds == ["captured", "review"]
+    assert body["timeline"][0]["correct"] is False
+    assert body["timeline"][0]["answer"] == "A"
+    assert body["timeline"][1]["rating"] == "again" and body["timeline"][1]["correct"] is False
+    assert body["review_number"] == 2
+    assert body["open_mistake"] is True
+    # Answering wrong brings it back sooner than answering right.
+    assert body["preview"]["again"] < body["preview"]["good"]
+    mastery = body["mastery"]
+    assert mastery["source"] == "tag" and mastery["name"] == "Limits"
+    assert mastery["status"] == "learning"
+    assert [item["correct"] for item in mastery["attempts"]] == [False]
+
+
+def test_insight_without_tag_or_path_has_no_mastery_and_hidden_question_is_404(bank):
+    store, _, client = bank
+    entry = seed(store, result="ungraded")
+    body = client.get(f"/practice/questions/{entry['id']}/insight").json()
+    assert body["mastery"] is None
+    assert body["open_mistake"] is False
+    assert body["timeline"][0]["correct"] is None
+    assert client.get("/practice/questions/999999/insight").status_code == 404

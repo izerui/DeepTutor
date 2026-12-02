@@ -66,6 +66,7 @@ def test_a_learner_answers_and_the_author_sees_results_not_answers(
     with as_account("sara"):
         [listed] = PracticeSetService().assigned()
         assert listed["id"] == published_set and listed["submissions"] == 0
+        assert listed["question_count"] == len(PracticeSetService().take(published_set)["questions"])
         taken = PracticeSetService().take(published_set)
         assert "correct_answer" not in taken["questions"][0]
         ids = [q["question_id"] for q in taken["questions"]]

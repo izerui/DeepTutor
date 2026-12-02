@@ -63,6 +63,16 @@ def analytics(
             AND e.reviewed_at>=? AND e.reviewed_at<=?""",  # nosec B608 - scope is an internal literal
         [*params, start, now],
     ).fetchone()[0]
+    # Mistakes closed in the window: a recalled review of a question that was a mistake.
+    resolved_mistakes = conn.execute(
+        f"""SELECT COUNT(DISTINCT e.entry_id) FROM notebook_entries n
+            LEFT JOIN sessions s ON s.id=n.session_id
+            JOIN practice_review_events e ON e.entry_id=n.id
+            WHERE {scope} AND e.rating IN ('good', 'easy')
+            AND json_extract(e.outcome_json, '$.is_mistake') IN (1, 'true')
+            AND e.reviewed_at>=? AND e.reviewed_at<=?""",  # nosec B608 - scope is an internal literal
+        [*params, start, now],
+    ).fetchone()[0]
     return {
         "timezone": timezone,
         "days": days,
@@ -73,4 +83,5 @@ def analytics(
         "sources": sorted(sources.values(), key=lambda row: row["source"]),
         "totals": {key: sum(row[key] for row in daily.values()) for key in queries},
         "correct_reviews": correct_reviews,
+        "resolved_mistakes": resolved_mistakes,
     }

@@ -147,7 +147,7 @@ const EMPTY_FILTERS: ReviewFilters = {
  *    filing a question does not make the page jump.
  */
 export function useQuestionBank(
-  options: { courseId?: string; mistakesOnly?: boolean } = {},
+  options: { courseId?: string; mistakesOnly?: boolean; initialScope?: BankScope } = {},
 ): QuestionBankController {
   const courseId = options.courseId ?? "";
   const mistakesOnly = options.mistakesOnly ?? false;
@@ -157,7 +157,7 @@ export function useQuestionBank(
   const [categories, setCategories] = useState<NotebookCategory[]>([]);
   const [stats, setStats] = useState<QuestionBankStats>(EMPTY_STATS);
   const [materials, setMaterials] = useState<QuestionBankMaterial[]>([]);
-  const [scope, setScopeState] = useState<BankScope>(DEFAULT_SCOPE);
+  const [scope, setScopeState] = useState<BankScope>(options.initialScope ?? DEFAULT_SCOPE);
   const [reviewFilters, setReviewFiltersState] = useState<ReviewFilters>(EMPTY_FILTERS);
   const [sort, setSort] = useState<BankSort>("recent");
   const [searchInput, setSearchInput] = useState("");

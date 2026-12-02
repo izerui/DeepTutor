@@ -13,7 +13,7 @@ import BankSelectionBar from "./BankSelectionBar";
 import BankToolbar from "./BankToolbar";
 import CategoryManager from "./CategoryManager";
 import QuestionCard from "./QuestionCard";
-import { useQuestionBank } from "./useQuestionBank";
+import { useQuestionBank, type BankScope } from "./useQuestionBank";
 
 function EmptyState({
   icon: Icon,
@@ -47,11 +47,14 @@ function EmptyState({
 export default function QuestionBankSection({
   embedded = false,
   mistakesOnly = false,
+  initialScope,
   onPractice,
   onChanged,
 }: {
   embedded?: boolean;
   mistakesOnly?: boolean;
+  /** Which part of the bank opens first, e.g. the open mistakes on the practice page. */
+  initialScope?: BankScope;
   onPractice?: (ids: number[]) => void;
   onChanged?: () => void;
 }) {
@@ -62,7 +65,7 @@ export default function QuestionBankSection({
   // not part of the scope rail: the learner keeps clicking through wrong /
   // bookmarked / a category *inside* the course.
   const courseId = useSearchParams().get("course")?.trim() ?? "";
-  const bank = useQuestionBank({ courseId, mistakesOnly });
+  const bank = useQuestionBank({ courseId, mistakesOnly, initialScope });
   useEffect(() => {
     onChanged?.();
   }, [bank.stats, onChanged]);

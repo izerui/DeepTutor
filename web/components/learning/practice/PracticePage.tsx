@@ -11,7 +11,7 @@ import SpaceSectionHeader from "@/components/space/SpaceSectionHeader";
 import { practiceRoute, questionBankRoute } from "@/lib/learning-routes";
 import { getPracticeQueue, getPracticeSummary, type PracticeSummary } from "@/lib/practice-api";
 import { LearningErrorState, LearningShell } from "../LearningShell";
-import { ReviewHome } from "./ReviewHome";
+import { PracticeHub } from "./PracticeHub";
 import { WorkspaceLabel } from "../LibraryWorkspace";
 import { activeWorkspaceId } from "@/lib/workspace-scope";
 import { PracticeImport } from "./PracticeImport";
@@ -21,7 +21,8 @@ import { PracticeInsights } from "./PracticeInsights";
 /** Shared collections and imports; both surfaces can start a manual practice session. */
 export function PracticePage({ mode = "practice" }: { mode?: "practice" | "library" }) {
   const search = useSearchParams();
-  if (mode === "practice" && !search.has("course") && !search.has("question")) return <ReviewHome />;
+  // The practice page has its own sidebar layout; the Learning Space keeps the bank view.
+  if (mode === "practice") return <PracticeHub />;
   return <ScopedPracticePage mode={mode} initialImport={search.get("create") === "1"} />;
 }
 

@@ -53,6 +53,8 @@ export interface AssignedSet extends PracticeSetSummary {
   /** Where it comes from (spec 2026-11-02 §3.1). */
   provenance?: Provenance;
   submissions: number;
+  /** Questions in the published revision. */
+  question_count?: number;
   best_score: number | null;
   max_score: number | null;
   /** Polish batch §1: taken down, or archived by its author; one's results stay, read-only. */

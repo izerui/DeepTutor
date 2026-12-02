@@ -22,7 +22,7 @@ PAGES.practice = {
     if (PR.tab !== "today") {
       const t = { bank: "题库", wrong: "错题", sets: "练习集", stats: "练习统计" }[PR.tab];
       const rows = PR.tab === "sets"
-        ? [["英语一阅读真题 2010–2024", "我加入的 · 最好成绩 14 / 20", "再做一次"], ["高数每日一题 · 12 月", "我加入的 · 已做 8 / 31", "开始"]]
+        ? [["英语一阅读真题 2010–2024", "最好成绩 14 / 20", "再做一次"], ["高数每日一题 · 12 月", "共 31 题 · 还没交卷", "开始"]]
         : PR.tab === "stats" ? [] : [["求 y = x<sup>x</sup> 的导数", "高等数学 · 求导法则 · 错 2 次", "练一次"], ["由 xy = e<sup>x+y</sup> 求 y′", "高等数学 · 隐函数求导 · 错 1 次", "练一次"], ["行列式按第 2 行展开的符号", "线性代数 · 行列式 · 错 1 次", "练一次"], ["长难句：calling… 作主语", "考研英语 · 阅读 Unit 3 · 错 1 次", "练一次"]];
       box.innerHTML = `<div class="ph"><h1>${t}</h1><span class="muted">${PR.tab === "stats" ? "近 30 天" : "所有地方做过的题都会汇到这里"}</span></div>
         ${PR.tab === "stats" ? `<div class="grid2" style="grid-template-columns:repeat(4,1fr)">${[["84", "本周答题"], ["71%", "正确率"], ["12", "错题已结案"], ["5", "知识点掌握"]].map((s) => `<div class="stat"><div class="n">${s[0]}</div><div class="muted small">${s[1]}</div></div>`).join("")}</div>

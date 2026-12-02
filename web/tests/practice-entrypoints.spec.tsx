@@ -1,7 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import SpaceQuestionsPage from "@/app/(utility)/space/questions/page";
-import PracticeRoutePage from "@/app/(workspace)/learning/practice/page";
 import { initI18n } from "@/i18n/init";
 import * as api from "@/lib/practice-api";
 
@@ -87,21 +86,6 @@ it("keeps Learning Space in its own collection route with scoped imports and no 
   fireEvent.click(screen.getByRole("button", { name: "Show every subject" }));
   expect(replace).toHaveBeenLastCalledWith("/space/questions?workspace=work-a&view=mistakes");
 });
-
-it("retains analytics, daily review and collections in Personalized Learning", async () => {
-  render(<PracticeRoutePage />);
-  expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Practice");
-  expect(await screen.findByRole("button", { name: /New questions\s*2/ })).toBeVisible();
-  expect(screen.getByRole("region", { name: "Today's review" })).toBeVisible();
-  expect(screen.getByRole("button", { name: "Start today's review" })).toBeEnabled();
-  expect(screen.getByRole("button", { name: "Practice this page" })).toBeVisible();
-  fireEvent.click(screen.getByRole("tab", { name: "Question Bank67" }));
-  expect(replace).toHaveBeenLastCalledWith(
-    "/learning/practice?course=course-a&workspace=work-a&view=bank",
-    { scroll: false }
-  );
-});
-
 
 it("starts manual practice from the collection and returns to the same course and mistakes view", async () => {
   vi.mocked(api.getPracticeQuestion).mockResolvedValue({

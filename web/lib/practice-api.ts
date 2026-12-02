@@ -20,6 +20,9 @@ export interface PracticeRef {
   id: number
   content_workspace_id?: string
   content_workspace_name?: string
+  /** For the "Up next" list: the question text and whether it is a mistake. */
+  title?: string
+  mistake?: boolean
 }
 export interface PracticeQuestion {
   content_workspace_id?: string
@@ -38,7 +41,48 @@ export interface PracticeAnalytics {
   daily: (PracticeCounts & { date: string })[]
   sources: (PracticeCounts & { source: string })[]
   totals: PracticeCounts
+  /** Reviews recalled ("good"/"easy"); divide by totals.reviews for accuracy. */
+  correct_reviews?: number
+  /** Mistakes answered correctly (closed) in the window. */
+  resolved_mistakes?: number
+  /** Knowledge points currently mastered on the mastery paths in scope. */
+  mastered_points?: number
 }
+export interface PracticeInsightEvent {
+  kind: 'captured' | 'review'
+  at: number
+  rating: PracticeRating | null
+  correct: boolean | null
+  self_report: boolean
+  answer: string
+}
+export interface PracticeMastery {
+  source: 'path' | 'tag'
+  name: string
+  status: 'mastered' | 'learning' | 'new' | string
+  attempts: { at: number; correct: boolean }[]
+  correct_count: number
+  path_id: string
+  path_name: string
+  module_name: string
+  ordinal: number
+  review_due_at: number | null
+}
+/** The side panel beside a practice question: where it came from and how it stands. */
+export interface PracticeInsight {
+  entry_id: number
+  course_id: string
+  course_name: string
+  material_title?: string
+  open_mistake: boolean
+  review_number: number
+  timeline: PracticeInsightEvent[]
+  /** The due date each outcome would set: ``again`` (answered wrong) and ``good``. */
+  preview: { again: number; good: number }
+  mastery: PracticeMastery | null
+}
+export const getPracticeInsight = (id: number, workspaceId?: string) =>
+  request<PracticeInsight>(`/questions/${id}/insight`, undefined, workspaceId)
 export const getPracticeAnalytics = (courseId = '', days = 30, workspaceId?: string) =>
   request<PracticeAnalytics>(
     `/analytics?${params(courseId)}&days=${days}&all_workspaces=${workspaceId === '*'}`,

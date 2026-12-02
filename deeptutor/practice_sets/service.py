@@ -569,6 +569,18 @@ class PracticeSetService:
                 f"WHERE student_id = ? AND set_id IN ({marks}) ORDER BY submitted_at",
                 (self.actor.id, *ids),
             ).fetchall()
+            # How many questions the published revision holds (practice page 练习集 tab).
+            counts: dict[str, int] = {}
+            for revision in conn.execute(
+                f"SELECT v.set_id, v.questions_json FROM practice_set_revisions v "
+                f"JOIN practice_sets p ON p.id = v.set_id AND p.current_revision = v.revision "
+                f"WHERE v.set_id IN ({marks})",  # nosec B608 - placeholders only
+                ids,
+            ).fetchall():
+                try:
+                    counts[revision["set_id"]] = len(json.loads(revision["questions_json"] or "[]"))
+                except ValueError:
+                    counts[revision["set_id"]] = 0
         from deeptutor.multi_user.accounts import accounts as _accounts
         from deeptutor.publishing.provenance import provenance
 
@@ -591,6 +603,7 @@ class PracticeSetService:
                 "teacher": names.get(row["owner_user_id"], ""),
                 "provenance": provenance(row["owner_user_id"], self.actor, accounts=accounts),
                 "submissions": len(done),
+                "question_count": counts.get(row["id"], 0),
                 "best_score": best["score"] if best else None,
                 "max_score": best["max_score"] if best else None,
                 "unavailable": gone.get(row["id"]),

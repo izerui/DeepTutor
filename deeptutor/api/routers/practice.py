@@ -72,6 +72,10 @@ class PracticeAnalytics(BaseModel):
     totals: PracticeCounts
     # Reviews rated "good" or "easy" in the window; divide by totals.reviews for accuracy.
     correct_reviews: int = 0
+    # Mistakes answered correctly (closed) in the window.
+    resolved_mistakes: int = 0
+    # Knowledge points currently mastered on the learner's mastery paths in scope.
+    mastered_points: int = 0
 
 
 class AnswerRequest(BaseModel):
@@ -219,17 +223,22 @@ async def practice_analytics(
             metric: sum(row["totals"][metric] for row in rows)
             for metric in ("questions", "mistakes", "reviews")
         }
-        result["correct_reviews"] = sum(row.get("correct_reviews", 0) for row in rows)
+        for metric in ("correct_reviews", "resolved_mistakes", "mastered_points"):
+            result[metric] = sum(row.get(metric, 0) for row in rows)
         return result
+
+    from deeptutor.services.practice.insight import mastered_points
 
     store = get_sqlite_session_store()
     sessions = await _course_session_ids(store, course_id)
     try:
-        return await asyncio.to_thread(
+        result = await asyncio.to_thread(
             PracticeStore(store.db_path).analytics, timezone, days, sessions
         )
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
+    result["mastered_points"] = await asyncio.to_thread(mastered_points, course_id)
+    return result
 
 
 @router.get("/questions/{entry_id}", response_model=PracticeQuestion)
@@ -239,6 +248,83 @@ async def practice_question(entry_id: int):
         PracticeStore(get_sqlite_session_store().db_path).state, entry_id
     )
     return {"entry": entry, "state": state}
+
+
+class PracticeInsightEvent(BaseModel):
+    kind: Literal["captured", "review"]
+    at: float
+    rating: str | None = None
+    correct: bool | None = None
+    self_report: bool = False
+    answer: str = ""
+
+
+class PracticeMasteryAttempt(BaseModel):
+    at: float
+    correct: bool
+
+
+class PracticeMastery(BaseModel):
+    source: Literal["path", "tag"]
+    name: str
+    status: str
+    attempts: list[PracticeMasteryAttempt]
+    correct_count: int
+    path_id: str = ""
+    path_name: str = ""
+    module_name: str = ""
+    ordinal: int = 0
+    review_due_at: float | None = None
+
+
+class PracticeInsight(BaseModel):
+    """The practice page's side panel for one question (prototype 这道题的来历 / 知识点掌握)."""
+
+    entry_id: int
+    course_id: str = ""
+    course_name: str = ""
+    # Where the question was saved from, when it has no subject: a material or import file.
+    material_title: str = ""
+    open_mistake: bool
+    review_number: int
+    timeline: list[PracticeInsightEvent]
+    preview: dict[str, float]
+    mastery: PracticeMastery | None = None
+
+
+@router.get("/questions/{entry_id}/insight", response_model=PracticeInsight)
+async def practice_insight(entry_id: int):
+    from deeptutor.services.practice import insight
+
+    entry = await _entry(entry_id)
+    practice = PracticeStore(get_sqlite_session_store().db_path)
+
+    def read() -> tuple[dict, list[dict], dict | None]:
+        state = practice.state(entry_id)
+        with practice.connect() as conn:
+            events = insight.review_events(conn, entry_id)
+            tag = insight.tag_mastery(conn, entry)
+        return state, events, tag
+
+    state, events, tag = await asyncio.to_thread(read)
+    mastery = None
+    if entry.get("mastery_path_id") and entry.get("knowledge_point_id"):
+        mastery = await asyncio.to_thread(
+            insight.path_mastery, str(entry["mastery_path_id"]), str(entry["knowledge_point_id"])
+        )
+    course_id = str(entry.get("course_id") or "")
+    return {
+        "entry_id": entry_id,
+        "course_id": course_id,
+        "course_name": await asyncio.to_thread(insight.course_name, course_id),
+        "material_title": str(entry.get("material_title") or entry.get("session_title") or ""),
+        # An open mistake closes the next time it is answered correctly.
+        "open_mistake": str(entry.get("result") or "") == "incorrect" and not entry.get("resolved"),
+        "review_number": int(state.get("review_count") or 0) + 1,
+        "timeline": insight.timeline(entry, state, events),
+        "preview": insight.schedule_preview(state, time.time()),
+        "mastery": mastery or tag,
+    }
 
 
 @router.post("/questions/{entry_id}/check")
