@@ -21,7 +21,7 @@ export function PageContainer({
     <div
       {...props}
       data-page-container
-      className={`dt-page-container mx-auto w-full min-w-0 max-w-[1180px] px-6 md:px-9 ${spacing === 'page' ? 'py-7 lg:py-9' : 'py-3'} ${className}`}
+      className={`dt-page-container mx-auto w-full min-w-0 max-w-[var(--page-max)] px-6 md:px-9 ${spacing === 'page' ? 'py-7 lg:py-9' : 'py-3'} ${className}`}
     >
       {children}
     </div>

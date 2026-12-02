@@ -69,6 +69,17 @@
   .dt-page-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 }
 
+/* Wider content (the 1360 / 1520 page widths): one more column rather than wider cards. */
+@container feature-page (min-width: 1280px) {
+  .dt-page-grid-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .dt-page-grid-4 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .dt-page-grid-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+@container feature-page (min-width: 1400px) {
+  .dt-page-grid-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
 @layer base {
   /* ────────────────────────────────────────────────────────────────────────
      Theme palette — a single warm-paper theme (2026-12 redesign). There is
@@ -79,6 +90,7 @@
        --primary (+ -foreground), --secondary, --muted (+ -foreground),
        --accent (+ -foreground), --destructive (+ -foreground),
        --border, --input, --ring,
+       --inset (+ --inset-border) → a block inside a card (background layer 2)
        --overlay   → scrim color for modal backdrops / picker shells
    ──────────────────────────────────────────────────────────────────────── */
 
@@ -100,6 +112,14 @@
     --muted-foreground: #6b6860;
     --accent: #e9e7e0;
     --accent-foreground: #1b1b1a;
+    /* Background layers (DESIGN.md §3): page --background / band --secondary →
+       card --card → a block inside a card --inset → controls inside it back to --card.
+       Neighbouring layers never share a colour or differ only faintly. */
+    --inset: #f3f1eb;
+    --inset-border: #e4e0d6;
+    /* Wide screens (DESIGN.md §7): page content is capped at --page-max, which
+       grows in three steps with the viewport; the rest becomes side margin. */
+    --page-max: 1180px;
     --destructive: #b4442f;
     --destructive-foreground: #ffffff;
     --border: #e6e3db;
@@ -119,6 +139,14 @@
     --shadow-raised: 0 16px 40px rgba(40, 35, 25, 0.12);
     /* The learner's own chat messages: a quiet sage tint. */
     --bubble-user: #e5ebe5;
+  }
+
+  /* --page-max steps (DESIGN.md §7): 1180 → 1360 from 1600px → 1520 from 2200px. */
+  @media (min-width: 1600px) {
+    :root { --page-max: 1360px; }
+  }
+  @media (min-width: 2200px) {
+    :root { --page-max: 1520px; }
   }
 
   /* Collection folder tints (Immersive Reading). These are user-picked
@@ -1485,4 +1513,12 @@ a[href^="#dt-locator-"]:hover {
   --primary-foreground: #1b1b1a;
   --ring: #c9c4b8;
   color: var(--foreground);
+}
+
+/* Background layers (DESIGN.md §3). A block painted with the page colour
+   (--background) inside a white card or panel is layer 2, so it takes the
+   inset colour; a control painted white inside that block stays white (layer 3).
+   Page-level backgrounds are not inside a card and keep --background. */
+:is(.bg-\[var\(--card\)\], .bg-\[var\(--popover\)\], .bg-white) .bg-\[var\(--background\)\] {
+  background-color: var(--inset);
 }

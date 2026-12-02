@@ -155,6 +155,7 @@ export default function MarketBrowser() {
             </div>
             )
           ) : (
+            <div className="dt-page-container">
             <div className={pageGridClass(3)} aria-busy={loading}>
               {(result?.items ?? []).map((entry) => (
                 <ItemCard key={`${entry.kind}:${entry.id}`} entry={entry} nameOf={nameOf} classificationOf={classificationOf}
@@ -172,6 +173,7 @@ export default function MarketBrowser() {
                     }
                   }} />
               ))}
+            </div>
             </div>
           )}
           {result && pages > 1 && (

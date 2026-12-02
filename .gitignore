@@ -13,6 +13,7 @@ data/
 /docs/*
 !/docs/design/
 /docs/design/screenshots/
+/docs/design/review/
 /design-qa.md
 /site/
 .claude

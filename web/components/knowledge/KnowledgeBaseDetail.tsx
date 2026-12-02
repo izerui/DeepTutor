@@ -243,7 +243,7 @@ export default function KnowledgeBaseDetail({
     <main className="flex h-full flex-1 flex-col overflow-hidden bg-[var(--background)]">
       {/* Header */}
       <div className="shrink-0 px-6 pt-6 md:px-9">
-        <div className="mx-auto max-w-[1180px]">
+        <div className="mx-auto max-w-[var(--page-max)]">
         {onBack && (
           <button
             type="button"
@@ -366,14 +366,14 @@ export default function KnowledgeBaseDetail({
       {/* The add/versions sections render their own banner with actions. */}
       {activeSection === "files" && status === "error" && (
         <div className="shrink-0 px-6 pt-4 md:px-9">
-          <div className="mx-auto max-w-[1180px]">
+          <div className="mx-auto max-w-[var(--page-max)]">
             <KbIndexFailureBanner kb={kb} />
           </div>
         </div>
       )}
       <div className="min-h-0 flex-1 overflow-hidden">
         {activeSection === "files" ? (
-          <div className="mx-auto h-full w-full max-w-[1252px] px-6 pb-6 pt-4 md:px-9">
+          <div className="mx-auto h-full w-full max-w-[calc(var(--page-max)_+_72px)] px-6 pb-6 pt-4 md:px-9">
             <KbDocumentsTab
               key={knowledgeBaseRef(kb)}
               kb={kb}

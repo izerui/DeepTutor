@@ -143,7 +143,7 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
           {t("Nothing of this kind yet.")}
         </p>
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
           {shown.map((entry) => (
             <MarketTile key={`${entry.kind}:${entry.id}`} entry={entry} onJoined={onJoined} />
           ))}
