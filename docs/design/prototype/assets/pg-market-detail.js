@@ -183,7 +183,7 @@ PAGES["market-detail"] = {
         <div class="grid2" style="margin-bottom:12px"><div class="stat" style="padding:10px 14px"><div class="n" style="font-size:20px">2.3 万</div><div class="muted small">人在学</div></div><div class="stat" style="padding:10px 14px"><div class="n" style="font-size:20px">4.7</div><div class="muted small">平均评分</div></div></div>
         <button class="btn ghost" style="width:100%" data-a="md-authorhome">作者主页</button></div>
       <div class="card" style="padding:16px 18px"><div style="font-weight:600;margin-bottom:6px">相关内容</div>
-        ${[["calc", "练习集", "考研数学二 · 选填速练 400 题", "4.4 · 2,960 人在学"], ["linear", "练习集", "线性代数 · 特征值专题 60 题", "4.7 · 1,430 人在学"], ["research", "掌握路径", "概率论速通 21 天", "4.5 · 4,310 人在学"], ["quiz", "练习集", "高数每日一题 · 12 月", "4.6 · 8,906 人在学"]].map((r) => `<button class="md-rel" data-a="md-rel">${av(r[0], 36)}<div style="min-width:0"><div class="t" style="font-weight:500;line-height:1.35">${r[2]}</div><div class="muted small">${r[1]} · ★ ${r[3]}</div></div></button>`).join("")}
+        ${[["calc", "练习集", "考研数学二 · 选填速练 400 题", "4.4 · 2,960 人在学"], ["linear", "练习集", "线性代数 · 特征值专题 60 题", "4.7 · 1,430 人在学"], ["research", "精通之路", "概率论速通 21 天", "4.5 · 4,310 人在学"], ["quiz", "练习集", "高数每日一题 · 12 月", "4.6 · 8,906 人在学"]].map((r) => `<button class="md-rel" data-a="md-rel">${av(r[0], 36)}<div style="min-width:0"><div class="t" style="font-weight:500;line-height:1.35">${r[2]}</div><div class="muted small">${r[1]} · ★ ${r[3]}</div></div></button>`).join("")}
         <button class="btn sm ghost" style="width:100%;margin-top:8px" data-a="go" data-p="market">在市场里看更多</button></div>`;
   },
 

@@ -5,7 +5,7 @@ const LG = {
   showArch: false,
   menu: -1,
   subs: SUBJECTS.map((s) => ({ ...s, desc: { calc: "考研数学一，目标 130 分", linear: "考研数学一 · 线代部分", eng: "英语一，阅读拿满" }[s.k], next: { calc: ["warn", "到期复习 2 道"], linear: ["warn", "到期复习 1 道"], eng: ["bad", "处理 1 道未结错题"] }[s.k] })),
-  arch: [{ k: "research", n: "概率论（暑期预习）", s: "掌握路径 4/10 关 · 9 月归档" }],
+  arch: [{ k: "research", n: "概率论（暑期预习）", s: "精通之路 4/10 关 · 9 月归档" }],
 };
 
 /* 知识点状态 */

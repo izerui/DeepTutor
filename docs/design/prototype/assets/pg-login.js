@@ -55,7 +55,7 @@ PAGES.login = {
   card() {
     const reg = LG.mode === "register";
     document.getElementById("lg-h").textContent = reg ? "创建你的账号" : "欢迎回到 DeepTutor";
-    document.getElementById("lg-lead").textContent = reg ? "注册后就有自己的学习空间、科目和导师。" : "登录后接着昨天的复习和掌握路径往下学。";
+    document.getElementById("lg-lead").textContent = reg ? "注册后就有自己的学习空间、科目和导师。" : "登录后接着昨天的复习和精通之路往下学。";
     const pw = (id, ph, ac) => `<div class="lg-pw"><input class="inp" id="${id}" type="${LG.show[id] ? "text" : "password"}" placeholder="${ph}" autocomplete="${ac}"><button class="lg-eye" type="button" data-a="lg-eye" data-id="${id}" aria-label="${LG.show[id] ? "隐藏密码" : "显示密码"}">${ic(LG.show[id] ? "eyeoff" : "eye", 17)}</button></div>`;
     let body;
     if (reg && LG.closed) {

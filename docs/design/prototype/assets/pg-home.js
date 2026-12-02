@@ -7,7 +7,7 @@ PAGES.home = {
       <div class="hero">
         <div class="avrow">${MODES.map((m) => av(m.k, 60)).join("")}</div>
         <h1>今天想学会什么？</h1>
-        <p class="lead">问一道题，读一份资料，或者接着昨天的掌握路径往下学。</p>
+        <p class="lead">问一道题，读一份资料，或者接着昨天的精通之路往下学。</p>
         <div class="askbox">
           <textarea id="home-ask" placeholder="比如：隐函数求导里 dy/dx 是怎么解出来的？"></textarea>
           <div class="hm-ctx" id="home-ctx">
@@ -63,13 +63,13 @@ PAGES.home = {
     let body = "";
     if (t.go === "practice") {
       body = `<div class="hm-q">
-          <div class="row" style="gap:8px"><span class="tag ${t.tone}">${t.s}</span><span class="muted small">来自 ${t.k === "calc" ? "掌握路径第 2 关" : "线性代数题库"} · 上次答错于 11 月 26 日</span></div>
+          <div class="row" style="gap:8px"><span class="tag ${t.tone}">${t.s}</span><span class="muted small">来自 ${t.k === "calc" ? "精通之路第 2 关" : "线性代数题库"} · 上次答错于 11 月 26 日</span></div>
           <p class="hm-qt">${t.k === "linear" ? "计算 3 阶行列式，按第 2 行展开时，代数余子式的符号怎么定？" : "求极限 lim<sub>x→0</sub> (1 + 2x)<sup>1/x</sup>"}</p>
           <div class="hm-why">${ic("flag", 15)}<span>上次的错因：${t.k === "linear" ? "把 (−1)<sup>i+j</sup> 的 i、j 记反了" : "把指数 1/x 当成常数，直接代入 x = 0"}</span></div>
         </div>
         <div class="row" style="margin-top:18px"><button class="btn" data-a="go" data-p="practice">开始复习</button><button class="btn ghost" data-a="toast" data-m="已推迟到明天">推迟到明天</button></div>`;
     } else if (t.go === "learn") {
-      body = `<div class="row" style="gap:14px">${av("calc", 52)}<div><div class="serif" style="font-size:22px">高等数学</div><div class="muted">掌握路径 5/12 关 · 预计还要 9 天</div></div></div>
+      body = `<div class="row" style="gap:14px">${av("calc", 52)}<div><div class="serif" style="font-size:22px">高等数学</div><div class="muted">精通之路 5/12 关 · 预计还要 9 天</div></div></div>
         <div class="hm-path">${OUTLINE.slice(0, 3).map((u) => u.items.map((it) => `<span class="pd ${it.st}" title="${it.t}"></span>`).join("")).join('<span class="pgap"></span>')}</div>
         <div class="hm-cur"><div class="muted small">现在这一关</div><div style="font-weight:600;font-size:16px">隐函数与参数方程求导</div><div class="muted">讲解看到第 2 段，还没做检测题。</div></div>
         <div class="row" style="margin-top:18px"><button class="btn" data-a="go" data-p="learn">接着学</button><button class="btn ghost" data-a="go" data-p="learn">看大纲</button></div>`;

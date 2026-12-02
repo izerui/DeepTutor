@@ -4295,7 +4295,7 @@
   "Create a workspace to keep conversations and learning materials together.": "创建工作区，将对话和学习资料保存在一起。",
   "Could not save the draft. Free browser storage before switching workspaces.": "无法保存草稿，请释放浏览器存储空间后再切换工作区。",
   "Keep conversations, learning materials and progress together in one workspace.": "将对话、学习资料和学习进度统一保存在工作区内。",
-  "Books, Mastery Path, Reading, Watching and conversations are isolated by workspace.": "书籍、掌握路径、沉浸式阅读、沉浸式观看与对话按工作区隔离。",
+  "Books, Mastery Path, Reading, Watching and conversations are isolated by workspace.": "书籍、精通之路、沉浸式阅读、沉浸式观看与对话按工作区隔离。",
   "risk {{risk}}%": "遗忘风险 {{risk}}%",
   "recent failure": "近期失败",
   "Show all {{count}} reviews": "显示全部 {{count}} 项复习",

@@ -1,5 +1,5 @@
 "use strict";
-/* ===== 3 科目 · 掌握路径：左边和课程助手商量，右边是实时更新的大纲档案 ===== */
+/* ===== 3 科目 · 精通之路：左边和课程助手商量，右边是实时更新的大纲档案 ===== */
 const LEARN = { stage: "outline", asked: false, board: false };
 
 const STAGES = [
@@ -157,9 +157,9 @@ Object.assign(HANDLERS, {
     <div class="db"><div class="launch">
       ${[["ok", "资料已就绪", "3 份资料都已索引，回答会带页码"], ["warn", "复习 2 道到期题", "两个重要极限、无穷小的比较 · 约 6 分钟", "practice", "去复习"], ["warn", "处理 3 道未结错题", "其中 2 道是“漏乘 y′”", "practice", "去处理"], ["", "继续第 6 关", "隐函数与参数方程求导 · 看到讲解第 2 段", "chat", "接着学"], ["", "下一个单元：微分中值定理", "第 6 关过了再开", "", ""]].map((r) => `<div class="lc ${r[0]}"><span class="ck">${r[0] === "ok" ? ic("check", 15, 2.4) : r[0] === "warn" ? "!" : ""}</span><div style="flex:1"><div class="t">${r[1]}</div><div class="d">${r[2]}</div></div>${r[3] ? `<div class="rt"><button class="btn sm ${r[0] ? "" : "ghost"}" data-a="go" data-p="${r[3]}">${r[4]}</button></div>` : ""}</div>`).join("")}
     </div></div>`),
-  "ln-newsub": () => openModal(`<h3>新建科目</h3><p class="muted">科目把资料、大纲、掌握路径和对话放在一起。</p>
+  "ln-newsub": () => openModal(`<h3>新建科目</h3><p class="muted">科目把资料、大纲、精通之路和对话放在一起。</p>
     <div class="fld"><label>科目名称 <b>*</b></label><input class="inp" placeholder="比如：概率论与数理统计"></div>
     <div class="fld"><label>想学到什么程度</label><textarea class="ta" rows="2" placeholder="比如：考研数学一，能做真题的中档题"></textarea></div>
-    <div class="fld"><label>手上有什么</label><div class="opts"><button class="opt on">教材或讲义</button><button class="opt">已有掌握路径</button><button class="opt">什么都没有，先和导师聊</button></div></div>
+    <div class="fld"><label>手上有什么</label><div class="opts"><button class="opt on">教材或讲义</button><button class="opt">已有精通之路</button><button class="opt">什么都没有，先和导师聊</button></div></div>
     <div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="close">创建并和导师定大纲</button></div>`),
 });

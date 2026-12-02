@@ -49,7 +49,7 @@ PAGES.practice = {
 
       <aside class="pr-aside">
         <div class="card pr-box"><div class="pr-h">这道题的来历</div>
-          <div class="row" style="gap:10px">${av("calc", 34)}<div><div style="font-weight:600">掌握路径 · 第 2 关</div><div class="muted small">高等数学 › 函数、极限与连续</div></div></div>
+          <div class="row" style="gap:10px">${av("calc", 34)}<div><div style="font-weight:600">精通之路 · 第 2 关</div><div class="muted small">高等数学 › 函数、极限与连续</div></div></div>
           <div class="pr-tl">
             <div class="pr-ti bad"><span></span><div><b>11 月 20 日 · 答错</b><div class="muted small">把 1/x 当常数直接代入</div></div></div>
             <div class="pr-ti ok"><span></span><div><b>11 月 26 日 · 答对</b><div class="muted small">复习 1 次</div></div></div>
