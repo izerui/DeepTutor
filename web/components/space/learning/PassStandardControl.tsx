@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { updateMasteryPassStandard, type MasteryTopic, type PassStandard } from "@/lib/learning-api";
 
 /** ``explain``: what the tutor asks of an explanation under this standard (2026-11-03). */
-const STANDARDS: { value: PassStandard; label: string; hint: string; explain: string }[] = [
+export const PASS_STANDARDS: { value: PassStandard; label: string; hint: string; explain: string }[] = [
   {
     value: "relaxed",
     label: "Relaxed",
@@ -46,7 +46,7 @@ export function PassStandardControl({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const current = topic.pass_standard ?? "strict";
-  const selected = STANDARDS.find((item) => item.value === current) ?? STANDARDS[2];
+  const selected = PASS_STANDARDS.find((item) => item.value === current) ?? PASS_STANDARDS[2];
 
   const choose = async (value: PassStandard) => {
     if (value === current || busy) return;
@@ -78,7 +78,7 @@ export function PassStandardControl({
             aria-labelledby="pass-standard-label"
             className="inline-flex rounded-sm border border-[var(--border)] bg-[var(--card)] p-0.5"
           >
-            {STANDARDS.map((item) => (
+            {PASS_STANDARDS.map((item) => (
               <button
                 key={item.value}
                 type="button"

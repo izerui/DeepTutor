@@ -9,6 +9,7 @@ import json
 import logging
 import re
 import time
+from typing import Literal
 import uuid
 
 from fastapi import APIRouter, Depends, HTTPException, Request, WebSocket, WebSocketDisconnect
@@ -288,6 +289,18 @@ class PassStandardRequest(BaseModel):
     pass_standard: PassStandard
 
 
+class TeachingStrategyRequest(BaseModel):
+    """Path default teaching order (local extension, 2026-12-03)."""
+
+    strategy: Literal["probe_first", "teach_first"]
+
+
+class ObjectiveTeachingStrategyRequest(BaseModel):
+    """One objective's own teaching order; ``null`` follows the path default again."""
+
+    strategy: Literal["probe_first", "teach_first"] | None = None
+
+
 class ReviewStrategyRequest(BaseModel):
     """Create/edit a custom review strategy: per-round intervals per type."""
 
@@ -424,6 +437,15 @@ def _review_queue(progress, *, now: float | None = None) -> list[dict]:
     moment = time.time() if now is None else now
     scheduler = scheduler_for_progress(progress)
     names = {kp.id: kp.name for module in progress.modules for kp in module.knowledge_points}
+    # Local extension (2026-12-03): when the objective was last reviewed or
+    # assessed — the review that scheduled it, else its latest evidence (the
+    # assessment that mastered it schedules the first review).
+    latest_evidence: dict[str, float] = {}
+    for event in progress.learning_evidence:
+        if event.timestamp:
+            latest_evidence[event.knowledge_point_id] = max(
+                float(event.timestamp), latest_evidence.get(event.knowledge_point_id, 0.0)
+            )
     return [
         {
             "id": task.id,
@@ -431,6 +453,11 @@ def _review_queue(progress, *, now: float | None = None) -> list[dict]:
             "knowledge_point_name": names.get(task.knowledge_point_id, ""),
             "knowledge_type": task.knowledge_type.value,
             "due_at": task.due_at,
+            "last_reviewed_at": (
+                task.state.last_review_at
+                if task.state.last_review_at is not None
+                else latest_evidence.get(task.knowledge_point_id)
+            ),
             "priority": task.priority,
             "due": task.due_at <= moment,
             "forgetting_risk": round(task.forgetting_risk, 3),
@@ -531,10 +558,17 @@ def _topic_payload_from_snapshot(
         "reviews": _review_queue(projected, now=moment),
         "review_settings": _review_settings_payload(progress),
         "pass_standard": progress.pass_standard,
+        # Local extension (2026-12-03): the path's default teaching order and
+        # the objectives that have their own (current objectives only).
+        "teaching_strategy": learning_policy.path_teaching_strategy(progress),
+        "objective_strategies": learning_policy.objective_strategy_overrides(progress),
         # Who this goal is for. Null until intake has happened, which is also
         # what the dashboard renders as "not asked yet".
         "learner_profile": (
-            progress.learner_profile.model_dump(mode="json")
+            {
+                **progress.learner_profile.model_dump(mode="json"),
+                "objective_strategies": learning_policy.objective_strategy_overrides(progress),
+            }
             if progress.learner_profile is not None and not progress.learner_profile.is_empty()
             else None
         ),
@@ -1051,6 +1085,49 @@ async def update_pass_standard(path_id: str, body: PassStandardRequest):
         except PermissionError as exc:
             raise HTTPException(status_code=403, detail=str(exc)) from exc
     return await asyncio.to_thread(_topic_payload, LearningStore(), path_id)
+
+
+async def _set_teaching_strategy(path_id: str, strategy: str | None, kp_id: str = "") -> dict:
+    _validate_book_id(path_id)
+    from deeptutor.learning.service import MasteryInteractionError
+
+    # Checked first: taking the path lease would create an empty path.
+    if not await asyncio.to_thread(LearningStore().exists, path_id):
+        raise HTTPException(status_code=404, detail="Mastery topic not found")
+    async with _exclusive_path_mutation(path_id):
+        try:
+            await asyncio.to_thread(
+                LearningService(LearningStore()).set_teaching_strategy,
+                path_id,
+                strategy,
+                kp_id=kp_id,
+            )
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail="Mastery topic not found") from exc
+        except MasteryInteractionError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return await asyncio.to_thread(_topic_payload, LearningStore(), path_id)
+
+
+@router.put("/topics/{path_id}/teaching-strategy")
+async def update_teaching_strategy(path_id: str, body: TeachingStrategyRequest):
+    """The path's default teaching order (local extension, 2026-12-03).
+
+    Not ``_OUTLINE_WRITE``: how the learner wants to be taught is their own
+    preference (``learner_profile``), so a copy of an author's path may set it
+    too — unlike ``pass-standard``, which is the author's gate.
+    """
+    return await _set_teaching_strategy(path_id, body.strategy)
+
+
+@router.put("/topics/{path_id}/objectives/{kp_id}/teaching-strategy")
+async def update_objective_teaching_strategy(
+    path_id: str, kp_id: str, body: ObjectiveTeachingStrategyRequest
+):
+    """One objective's own teaching order; ``null`` clears it (local extension, 2026-12-03)."""
+    return await _set_teaching_strategy(path_id, body.strategy, kp_id=kp_id)
 
 
 @router.put("/topics/{path_id}/map", dependencies=_OUTLINE_WRITE)

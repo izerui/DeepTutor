@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import time
+from typing import Literal
 
 from deeptutor.learning.models import (
     KnowledgePoint,
@@ -324,6 +325,47 @@ def gate_kind(kp: KnowledgePoint) -> str:
     return "qualitative" if kp.type in QUALITATIVE_TYPES else "quantitative"
 
 
+TeachingStrategy = Literal["probe_first", "teach_first"]
+
+
+def path_teaching_strategy(progress: LearningProgress) -> TeachingStrategy:
+    """The path-wide default teaching order (diagnostic ``probe_first`` unless chosen)."""
+    profile = progress.learner_profile
+    return profile.teaching_strategy if profile is not None else "probe_first"
+
+
+def objective_strategy_overrides(progress: LearningProgress) -> dict[str, TeachingStrategy]:
+    """Per-objective teaching orders for objectives still on the path.
+
+    Local extension (2026-12-03). An override for an objective that was
+    removed or rewritten (fresh id) no longer applies and is not reported.
+    """
+    profile = progress.learner_profile
+    if profile is None or not profile.objective_strategies:
+        return {}
+    current = {kp.id for module in progress.modules for kp in module.knowledge_points}
+    return {
+        kp_id: strategy
+        for kp_id, strategy in profile.objective_strategies.items()
+        if kp_id in current
+    }
+
+
+def effective_teaching_strategy(progress: LearningProgress, kp_id: str) -> TeachingStrategy:
+    """The teaching order that applies to one objective.
+
+    Local extension (2026-12-03): the objective's own override when one is set
+    (and the objective still exists), else the path default.
+    """
+    profile = progress.learner_profile
+    if profile is None:
+        return "probe_first"
+    override = profile.objective_strategies.get(kp_id) if kp_id else None
+    if override is not None and find_knowledge_point(progress, kp_id)[0] is not None:
+        return override
+    return profile.teaching_strategy
+
+
 def _objective_step(
     progress: LearningProgress, module_id: str, module_name: str, kp: KnowledgePoint
 ) -> NextStep:
@@ -336,9 +378,7 @@ def _objective_step(
         # that ended right after the explanation must not loop on it.
         action = (
             "teach"
-            if progress.learner_profile is not None
-            and progress.learner_profile.teaching_strategy == "teach_first"
-            and not explained
+            if effective_teaching_strategy(progress, kp.id) == "teach_first" and not explained
             else "probe"
         )
     elif gate == "qualitative":
@@ -719,7 +759,9 @@ __all__ = [
     "is_mastered",
     "mastery_source",
     "display_mastery",
+    "effective_teaching_strategy",
     "objective_status",
+    "objective_strategy_overrides",
     "objective_report",
     "due_reviews",
     "find_knowledge_point",
@@ -729,5 +771,6 @@ __all__ = [
     "needs_reassessment",
     "path_display_name",
     "path_stage",
+    "path_teaching_strategy",
     "weak_objectives",
 ]

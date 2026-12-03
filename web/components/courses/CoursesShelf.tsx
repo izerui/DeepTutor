@@ -4,6 +4,7 @@ import { PageHeader, pageGridClass } from '@/components/layout/FeaturePage'
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { browserPath } from "@/lib/workspace-scope";
 import {
   Archive,
   ArrowRight,
@@ -14,7 +15,7 @@ import {
   Plus,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import CourseDialog from "@/components/courses/CourseDialog";
+import CourseDialog, { type StartingPoint } from "@/components/courses/CourseDialog";
 import { LearningCoursesLink } from "@/components/tasks/Courses";
 import { createCourse, listCourses, type StudyCourse } from "@/lib/courses-api";
 import { formatRelativeTime } from "@/lib/relative-time";
@@ -113,9 +114,16 @@ export default function CoursesShelf() {
       color: string;
       default_capability: string;
       default_persona: string;
+      starting_point?: StartingPoint;
     }) => {
-      const course = await createCourse(input);
+      const { starting_point: startingPoint, ...fields } = input;
+      const course = await createCourse(fields);
       setCourses((previous) => [...previous, course]);
+      // "Create and agree the outline with the tutor": open the subject with
+      // its course assistant already asked to plan it.
+      window.location.assign(
+        browserPath(`/courses/${encodeURIComponent(course.id)}${startingPoint ? `?plan=${startingPoint}` : ""}`),
+      );
     },
     [],
   );

@@ -15,9 +15,10 @@ Derivation
   event per explanation part the tutor actually delivered and recorded
   (``parts``). ``active`` while nothing has been answered since the last part
   (the learner is still being taught), ``done`` once they answered after it.
-  Without any recorded part it appears only on a ``teach_first`` path whose
-  objective is untouched (the next thing that path does is teach it,
-  ``active``); a ``probe_first`` path tries questions first and shows none.
+  Without any recorded part it appears only when the objective's teaching
+  order is ``teach_first`` (its own order, else the path's) and it is
+  untouched (the next thing the path does is teach it, ``active``); a
+  ``probe_first`` objective tries questions first and shows none.
 * **example** — answers that were worked *before* the first explanation (the
   learner tried it first, the "先例题后讲解" order) or with help in front of
   them (``QuizAttempt.independent`` false: assisted cards, visible hints),
@@ -233,11 +234,8 @@ def objective_steps(
 
     mastered = policy.is_mastered(progress, kp)
     status = policy.objective_status(progress, kp)
-    strategy = (
-        progress.learner_profile.teaching_strategy
-        if progress.learner_profile is not None
-        else "probe_first"
-    )
+    # Local extension (2026-12-03): the objective's own teaching order wins.
+    strategy = policy.effective_teaching_strategy(progress, kp_id)
     explanation_active = False
     if explanation_parts:
         answered_since = any(attempt.timestamp > last_explained_at for attempt in attempts) or any(
@@ -360,6 +358,7 @@ def objective_steps(
         "status": status,
         "gate_kind": policy.gate_kind(kp),
         "teaching_strategy": strategy,
+        "strategy_override": kp_id in policy.objective_strategy_overrides(progress),
         "steps": steps,
         "gate": gate,
         "correct_streak": gate["correct_streak"],

@@ -1,18 +1,29 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ChevronDown, ExternalLink, PenLine, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Modal from "@/components/common/Modal";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { PASS_STANDARDS, PassStandardControl } from "@/components/space/learning/PassStandardControl";
+import { BASELINE_INTERVALS } from "@/components/space/learning/ReviewTrail";
+import { isAuthorInstance } from "@/components/space/learning/teaching";
 import type { CourseOutlineObjective, CourseOutlinePath, CourseState, ObjectiveStatus } from "@/lib/courses-api";
 import {
+  bindMasteryReviewStrategy,
   requestObjectiveReassessment,
   setMasteryObjectiveOverride,
   startMasteryObjective,
+  updateMasteryReviewSettings,
+  updateObjectiveTeachingStrategy,
+  updatePathTeachingStrategy,
+  type MasteryTopic,
+  type ReviewIntervalType,
+  type ReviewStrategy,
+  type TeachingStrategy,
 } from "@/lib/learning-api";
 import { MASTERY_HOME, masteryTopicRoute } from "@/lib/learning-routes";
 import { masterySessionRoute } from "@/lib/mastery-mode";
@@ -33,6 +44,22 @@ const DOT: Record<ObjectiveStatus, string> = {
   learning: "bg-[conic-gradient(var(--warning)_0_50%,var(--card)_50%)] border border-[var(--warning)]",
   new: "border border-[var(--inset-border)] bg-[var(--card)]",
 };
+/** Prototype wording: 先例题后讲解 (try it first) / 先讲后测 (taught first). */
+export const ORDER_LABEL: Record<TeachingStrategy, string> = {
+  probe_first: "Examples first, then explain",
+  teach_first: "Explain first, then check",
+};
+const TYPE_LABEL: Record<ReviewIntervalType, string> = {
+  memory: "Memory",
+  concept: "Concept",
+  procedure: "Procedure",
+  design: "Design",
+};
+const RETENTION_TARGETS = [0.8, 0.85, 0.9, 0.95];
+const MATERIAL_KINDS = new Set(["knowledge_base", "book", "notebook", "reading_workspace"]);
+
+/** The sections of the archive the course assistant can change. */
+export type ArchiveSection = "goal" | "materials" | "outline" | "pass" | "order" | "review" | "conventions" | "syllabus";
 
 function StatusTag({ objective }: { objective: CourseOutlineObjective }) {
   const { t } = useTranslation();
@@ -141,12 +168,34 @@ function ObjectiveDialog({
   );
 }
 
-function Section({ title, summary, defaultOpen = false, children }: { title: string; summary?: ReactNode; defaultOpen?: boolean; children: ReactNode }) {
+function Section({
+  title,
+  summary,
+  open = false,
+  fresh = false,
+  children,
+}: {
+  title: string;
+  summary?: ReactNode;
+  open?: boolean;
+  fresh?: boolean;
+  children: ReactNode;
+}) {
+  const { t } = useTranslation();
   return (
-    <details open={defaultOpen} className="group border-b border-[var(--border)] last:border-b-0">
+    <details
+      open={open || fresh}
+      data-fresh={fresh || undefined}
+      className={`group border-b border-[var(--border)] last:border-b-0 ${fresh ? "-mx-5 bg-[var(--warning-surface)] px-5" : ""}`}
+    >
       <summary className="flex cursor-pointer list-none items-center gap-3 py-3.5">
         <span className="w-44 shrink-0 text-[14px] font-semibold">{title}</span>
         <span className="min-w-0 flex-1 truncate text-[13px] text-[var(--muted-foreground)]">{summary}</span>
+        {fresh ? (
+          <span className="shrink-0 rounded-full bg-[var(--card)] px-2 py-0.5 text-[12px] text-[var(--warning-foreground)]">
+            {t("Just updated")}
+          </span>
+        ) : null}
         <ChevronDown size={16} className="shrink-0 text-[var(--muted-foreground)] transition group-open:rotate-180" />
       </summary>
       <div className="pb-4">{children}</div>
@@ -154,15 +203,312 @@ function Section({ title, summary, defaultOpen = false, children }: { title: str
   );
 }
 
+/** Inline goal editor (prototype: the 学习目标 section is a textarea that saves itself). */
+function GoalEditor({ value, onSave }: { value: string; onSave: (description: string) => Promise<void> }) {
+  const { t } = useTranslation();
+  const [draft, setDraft] = useState(value);
+  const [busy, setBusy] = useState(false);
+  useEffect(() => setDraft(value), [value]);
+  const dirty = draft.trim() !== value.trim();
+  return (
+    <div>
+      <textarea
+        aria-label={t("Learning goal") as string}
+        value={draft}
+        maxLength={300}
+        rows={3}
+        onChange={(event) => setDraft(event.target.value)}
+        placeholder={t("e.g. Pass the exam with 130; finish the first volume before multivariable calculus.") as string}
+        className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[14px] leading-relaxed outline-none focus:border-[var(--ring)]"
+      />
+      {dirty ? (
+        <div className="mt-2 flex gap-2">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                await onSave(draft.trim());
+                notify(t("Goal saved"), { tone: "success" });
+              } catch (err) {
+                notify(err instanceof Error ? err.message : String(err), { tone: "error" });
+              } finally {
+                setBusy(false);
+              }
+            }}
+            className="rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
+          >
+            {t("Save goal")}
+          </button>
+          <button type="button" onClick={() => setDraft(value)} className="rounded-full px-3 py-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            {t("Cancel")}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function OrderToggle({
+  value,
+  disabled,
+  onChange,
+  label,
+}: {
+  value: TeachingStrategy;
+  disabled?: boolean;
+  onChange: (value: TeachingStrategy) => void;
+  label: string;
+}) {
+  const { t } = useTranslation();
+  return (
+    <div role="radiogroup" aria-label={label} className="inline-flex rounded-full border border-[var(--border)] bg-[var(--card)] p-0.5">
+      {(["probe_first", "teach_first"] as const).map((key) => (
+        <button
+          key={key}
+          type="button"
+          role="radio"
+          aria-checked={value === key}
+          disabled={disabled}
+          onClick={() => value !== key && onChange(key)}
+          className={`h-7 rounded-full px-3 text-[12px] transition disabled:opacity-60 ${
+            value === key ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+          }`}
+        >
+          {t(ORDER_LABEL[key])}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** 学习方式: the path's order for untouched levels, and levels that have their own. */
+function TeachingOrder({
+  path,
+  topic,
+  onTopic,
+}: {
+  path: CourseOutlinePath;
+  topic: MasteryTopic;
+  onTopic: (topic: MasteryTopic) => void;
+}) {
+  const { t } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const [pick, setPick] = useState("");
+  const base: TeachingStrategy = topic.learner_profile?.teaching_strategy ?? "probe_first";
+  const own = topic.learner_profile?.objective_strategies ?? {};
+  const levels = path.modules.flatMap((module) => module.knowledge_points);
+  const overridden = levels.filter((kp) => own[kp.id]);
+  const save = async (work: () => Promise<MasteryTopic>) => {
+    setBusy(true);
+    try {
+      onTopic(await work());
+      notify(t("Saved"), { tone: "success" });
+    } catch (err) {
+      notify(err instanceof Error ? err.message : String(err), { tone: "error" });
+    } finally {
+      setBusy(false);
+    }
+  };
+  const open = levels.filter((kp) => kp.status !== "mastered" && !own[kp.id]);
+  return (
+    <div className="space-y-3 text-[13px]">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="font-medium">{t("Every level")}</span>
+        <OrderToggle
+          label={t("Every level") as string}
+          value={base}
+          disabled={busy}
+          onChange={(value) => void save(() => updatePathTeachingStrategy(path.path_id, value))}
+        />
+      </div>
+      <p className="text-[12px] text-[var(--muted-foreground)]">
+        {t("Examples first: you try a few questions first and get the explanation when you are stuck. Explain first: the tutor explains, then checks.")}
+      </p>
+      {overridden.length ? (
+        <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+          {overridden.map((kp) => (
+            <li key={kp.id} className="flex flex-wrap items-center gap-3 px-3 py-2">
+              <span className="w-14 shrink-0 text-[12px] text-[var(--muted-foreground)]">{t("Level {{n}}", { n: kp.ordinal })}</span>
+              <span className="min-w-0 flex-1 truncate">{kp.name}</span>
+              <OrderToggle
+                label={kp.name}
+                value={own[kp.id]}
+                disabled={busy}
+                onChange={(value) => void save(() => updateObjectiveTeachingStrategy(path.path_id, kp.id, value))}
+              />
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => void save(() => updateObjectiveTeachingStrategy(path.path_id, kp.id, null))}
+                className="text-[12px] text-[var(--muted-foreground)] underline hover:text-[var(--foreground)]"
+              >
+                {t("Use the path's order")}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {open.length ? (
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            aria-label={t("Give one level its own order") as string}
+            value={pick}
+            onChange={(event) => setPick(event.target.value)}
+            className="h-8 max-w-64 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 text-[13px]"
+          >
+            <option value="">{t("Give one level its own order")}</option>
+            {open.map((kp) => (
+              <option key={kp.id} value={kp.id}>
+                {t("Level {{n}} · {{name}}", { n: kp.ordinal, name: kp.name })}
+              </option>
+            ))}
+          </select>
+          {pick ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                const target = pick;
+                setPick("");
+                void save(() =>
+                  updateObjectiveTeachingStrategy(path.path_id, target, base === "probe_first" ? "teach_first" : "probe_first"),
+                );
+              }}
+              className="rounded-full border border-[var(--border)] px-3 py-1 text-[12px] hover:bg-[var(--secondary)]"
+            >
+              {t("Switch it to {{order}}", { order: t(ORDER_LABEL[base === "probe_first" ? "teach_first" : "probe_first"]) })}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function typesOf(topic: MasteryTopic): ReviewIntervalType[] {
+  const seen = new Set<string>();
+  for (const unit of topic.map.modules) for (const kp of unit.knowledge_points) seen.add(kp.type);
+  return (Object.keys(TYPE_LABEL) as ReviewIntervalType[]).filter((type) => seen.has(type));
+}
+
+/** 复习计划: the rounds each kind of level comes back on, and the recall target. */
+function ReviewPlan({
+  topic,
+  strategies,
+  onTopic,
+  locked,
+}: {
+  topic: MasteryTopic;
+  strategies: ReviewStrategy[];
+  onTopic: (topic: MasteryTopic) => void;
+  locked: boolean;
+}) {
+  const { t } = useTranslation();
+  const [busy, setBusy] = useState(false);
+  const strategy = topic.review_settings?.strategy ?? null;
+  const intervals = (type: ReviewIntervalType) => strategy?.intervals[type] ?? BASELINE_INTERVALS[type];
+  const retention = topic.review_settings?.desired_retention ?? 0.9;
+  const targets = RETENTION_TARGETS.includes(retention) ? RETENTION_TARGETS : [...RETENTION_TARGETS, retention].sort();
+  const save = async (work: () => Promise<MasteryTopic>) => {
+    setBusy(true);
+    try {
+      onTopic(await work());
+      notify(t("Saved"), { tone: "success" });
+    } catch (err) {
+      notify(err instanceof Error ? err.message : String(err), { tone: "error" });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="space-y-3 text-[13px]">
+      <p className="text-[var(--muted-foreground)]">
+        {t("A passed level comes back on these days. Answer it wrong and it goes back to learning. Due reviews show on the home page and in Practice.")}
+      </p>
+      <ul className="space-y-1">
+        {(typesOf(topic).length ? typesOf(topic) : (["memory"] as ReviewIntervalType[])).map((type) => (
+          <li key={type} className="flex gap-3">
+            <span className="w-20 shrink-0 text-[var(--muted-foreground)]">{t(TYPE_LABEL[type])}</span>
+            <span>{t("after {{days}} days", { days: intervals(type).filter((day) => day > 0).join(t("source list separator")) })}</span>
+          </li>
+        ))}
+      </ul>
+      {!locked ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
+            {t("Strategy")}
+            <select
+              value={strategy?.template_id ?? ""}
+              disabled={busy}
+              onChange={(event) => void save(() => bindMasteryReviewStrategy(topic.path_id, event.target.value))}
+              className="h-8 max-w-48 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 text-[13px] text-[var(--foreground)]"
+            >
+              <option value="">{t("Default")}</option>
+              {strategies.map((item) => (
+                <option key={item.template_id} value={item.template_id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
+            {t("Recall target")}
+            <select
+              value={retention}
+              disabled={busy}
+              onChange={(event) => void save(() => updateMasteryReviewSettings(topic.path_id, Number(event.target.value)))}
+              className="h-8 rounded-lg border border-[var(--border)] bg-[var(--card)] px-2 text-[13px] tabular-nums text-[var(--foreground)]"
+            >
+              {targets.map((value) => (
+                <option key={value} value={value}>
+                  {Math.round(value * 1000) / 10}%
+                </option>
+              ))}
+            </select>
+          </label>
+          <span className="text-[12px] text-[var(--muted-foreground)]">{t("Higher targets schedule reviews sooner.")}</span>
+        </div>
+      ) : null}
+      <Link href={masteryTopicRoute(topic.path_id)} className="inline-flex items-center gap-1 text-[12px] underline">
+        {t("Write your own review rounds in the Mastery Path")} <ExternalLink size={12} />
+      </Link>
+    </div>
+  );
+}
+
+/** A stable reading of each section, to tell which ones the course assistant just changed. */
+function sectionSignatures(state: CourseState | null, path: CourseOutlinePath | undefined, topic: MasteryTopic | undefined) {
+  const course = state?.course;
+  return {
+    goal: course?.description ?? "",
+    materials: (state?.resources ?? []).map((row) => row.id).sort().join(","),
+    outline: JSON.stringify(path?.modules.map((module) => [module.name, module.knowledge_points.map((kp) => kp.name)]) ?? []),
+    pass: topic?.pass_standard ?? "",
+    order: JSON.stringify([topic?.learner_profile?.teaching_strategy, topic?.learner_profile?.objective_strategies ?? {}]),
+    review: JSON.stringify([topic?.review_settings?.strategy?.template_id, topic?.review_settings?.desired_retention]),
+    conventions: `${course?.instructions ?? ""}|${course?.agent_notes ?? ""}`,
+    syllabus: JSON.stringify(state?.syllabus ?? null),
+  } satisfies Record<ArchiveSection, string>;
+}
+
 /**
  * The 大纲 stage: the subject's Mastery Path level map as an archive (sections
- * you open and edit) or a board by status, plus what the subject already kept.
+ * you open and edit in place) or a board by status, plus what the subject
+ * already kept. Sections the course assistant changes light up 「刚更新」.
  */
 export default function SubjectOutline({
   state,
   courseId,
   onChanged,
-  goalEditor,
+  onSaveGoal,
+  topics,
+  strategies,
+  onTopic,
+  onAskAssistant,
+  onEditLevels,
+  assistantSettledAt,
   materials,
   conventions,
   syllabus,
@@ -171,21 +517,51 @@ export default function SubjectOutline({
   state: CourseState | null;
   courseId: string;
   onChanged: () => void;
-  /** Opens the subject editor, where the goal (description) is written. */
-  goalEditor: () => void;
+  onSaveGoal: (description: string) => Promise<void>;
+  topics: Record<string, MasteryTopic>;
+  strategies: ReviewStrategy[];
+  onTopic: (topic: MasteryTopic) => void;
+  onAskAssistant: (prompt: string) => void;
+  /** Opens the unit-and-level editor for one path. */
+  onEditLevels: (pathId: string) => void;
+  /** When the last course-assistant turn settled; changes after it are the assistant's. */
+  assistantSettledAt: number;
   materials: ReactNode;
   conventions: ReactNode;
   syllabus: ReactNode;
   conversations: ReactNode;
 }) {
   const { t, i18n } = useTranslation();
-  const paths = state?.outline ?? [];
+  const paths = useMemo(() => state?.outline ?? [], [state?.outline]);
   const [pathId, setPathId] = useState("");
   const [view, setView] = useState<"archive" | "board">("archive");
   const [picked, setPicked] = useState<CourseOutlineObjective | null>(null);
   const path = paths.find((row) => row.path_id === pathId) ?? paths[0];
+  const topic = path ? topics[path.path_id] : undefined;
   const course = state?.course;
   const date = (seconds: number) => new Date(seconds * 1000).toLocaleDateString(i18n.language, { month: "long", day: "numeric" });
+
+  // 「刚更新」: compare each section with how it read before the assistant's turn.
+  const signatures = sectionSignatures(state, path, topic);
+  const signatureKey = JSON.stringify(signatures);
+  const previous = useRef<{ settledAt: number; values: Record<ArchiveSection, string> } | null>(null);
+  const [fresh, setFresh] = useState<Set<ArchiveSection>>(new Set());
+  useEffect(() => {
+    const values = JSON.parse(signatureKey) as Record<ArchiveSection, string>;
+    const before = previous.current;
+    previous.current = { settledAt: assistantSettledAt, values };
+    if (!before || !assistantSettledAt) return;
+    // A new turn starts a new round of marks.
+    const marks = before.settledAt === assistantSettledAt ? new Set(fresh) : new Set<ArchiveSection>();
+    // Only changes shortly after the assistant's turn are its own; later ones are the learner's.
+    if (Date.now() - assistantSettledAt < 20_000) {
+      for (const key of Object.keys(values) as ArchiveSection[]) {
+        if (before.values[key] !== values[key] && before.values[key] !== "") marks.add(key);
+      }
+    }
+    setFresh(marks);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- runs per reading, not per mark
+  }, [signatureKey, assistantSettledAt]);
 
   if (!path)
     return (
@@ -203,16 +579,35 @@ export default function SubjectOutline({
           </Link>
         </div>
         <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5">
-          <Section title={t("Materials")}>{materials}</Section>
-          <Section title={t("Subject conventions")}>{conventions}</Section>
-          <Section title={t("Syllabus")}>{syllabus}</Section>
+          <Section title={t("Learning goal")} summary={course?.description || t("No goal written yet.")} fresh={fresh.has("goal")}>
+            <GoalEditor value={course?.description ?? ""} onSave={onSaveGoal} />
+          </Section>
+          <Section title={t("Materials")} fresh={fresh.has("materials")}>{materials}</Section>
+          <Section title={t("Subject conventions")} fresh={fresh.has("conventions")}>{conventions}</Section>
+          <Section title={t("Syllabus")} fresh={fresh.has("syllabus")}>{syllabus}</Section>
           <Section title={t("Conversations")}>{conversations}</Section>
         </div>
       </div>
     );
 
+  const locked = topic ? isAuthorInstance(topic) : false;
   const objectives = path.modules.flatMap((module) => module.knowledge_points.map((kp) => ({ ...kp, module: module.name })));
-  const materialCount = (state?.resources ?? []).filter((row) => ["knowledge_base", "book", "notebook", "reading_workspace"].includes(row.kind)).length;
+  const materialRows = (state?.resources ?? []).filter((row) => MATERIAL_KINDS.has(row.kind));
+  const standard = PASS_STANDARDS.find((item) => item.value === (topic?.pass_standard ?? "strict")) ?? PASS_STANDARDS[2];
+  const base: TeachingStrategy = topic?.learner_profile?.teaching_strategy ?? "probe_first";
+  const own = topic?.learner_profile?.objective_strategies ?? {};
+  const ownLevels = objectives.filter((kp) => own[kp.id]);
+  const orderSummary = ownLevels.length
+    ? [
+        ...ownLevels.slice(0, 2).map((kp) => t("Level {{n}}: {{order}}", { n: kp.ordinal, order: t(ORDER_LABEL[own[kp.id]]) })),
+        t("other levels: {{order}}", { order: t(ORDER_LABEL[base]) }),
+      ].join(t("clause separator"))
+    : t("Every level: {{order}}", { order: t(ORDER_LABEL[base]) });
+  const reviewTypes = topic ? typesOf(topic) : [];
+  const firstType = reviewTypes[0] ?? "memory";
+  const reviewDays = (topic?.review_settings?.strategy?.intervals[firstType] ?? BASELINE_INTERVALS[firstType]).filter((day) => day > 0);
+  const askUnit = () =>
+    onAskAssistant(t("Add a unit to the outline of {{name}}: ", { name: path.name }));
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
@@ -301,17 +696,26 @@ export default function SubjectOutline({
           </div>
 
           <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5">
-            <Section title={t("Learning goal")} summary={course?.description || t("No goal written yet.")}>
-              <p className="text-[14px] leading-relaxed">{course?.description || t("No goal written yet.")}</p>
-              <button type="button" onClick={goalEditor} className="mt-2 text-[13px] text-[var(--foreground)] underline">
-                {t("Edit the goal")}
-              </button>
+            <Section title={t("Learning goal")} summary={course?.description || t("No goal written yet.")} fresh={fresh.has("goal")}>
+              <GoalEditor value={course?.description ?? ""} onSave={onSaveGoal} />
             </Section>
-            <Section title={t("Materials")} summary={t("{{count}} items", { count: materialCount })}>
+            <Section
+              title={t("Materials")}
+              fresh={fresh.has("materials")}
+              summary={
+                materialRows.length
+                  ? t("{{count}} items: {{names}}", {
+                      count: materialRows.length,
+                      names: materialRows.map((row) => row.label).join(t("source list separator")),
+                    })
+                  : t("No material attached yet")
+              }
+            >
               {materials}
             </Section>
             <Section
-              defaultOpen
+              open
+              fresh={fresh.has("outline")}
               title={t("Outline")}
               summary={
                 path.current
@@ -351,22 +755,69 @@ export default function SubjectOutline({
                   </div>
                 ))}
               </div>
-              <Link href={masteryTopicRoute(path.path_id)} className="mt-3 inline-flex items-center gap-1 text-[13px] underline">
-                {t("Edit units and levels in the Mastery Path")} <ExternalLink size={12} />
-              </Link>
+              {locked ? (
+                <p className="mt-3 text-[12px] text-[var(--muted-foreground)]">{t("Its author keeps the units and levels of a joined path.")}</p>
+              ) : (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={askUnit}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1.5 text-[13px] hover:bg-[var(--secondary)]"
+                  >
+                    <Plus size={14} />
+                    {t("Add a unit")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onEditLevels(path.path_id)}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] px-3 py-1.5 text-[13px] hover:bg-[var(--secondary)]"
+                  >
+                    <PenLine size={14} />
+                    {t("Write it myself")}
+                  </button>
+                </div>
+              )}
             </Section>
-            <Section title={t("Pass standard and review plan")} summary={t("Set in the Mastery Path")}>
-              <p className="text-[13px] text-[var(--muted-foreground)]">
-                {t("How many answers in a row pass a level, and when passed levels come back for review, are set on the Mastery Path.")}
-              </p>
-              <Link href={masteryTopicRoute(path.path_id)} className="mt-2 inline-flex items-center gap-1 text-[13px] underline">
-                {t("Open the Mastery Path settings")} <ExternalLink size={12} />
-              </Link>
+            <Section
+              title={t("Pass standard")}
+              fresh={fresh.has("pass")}
+              summary={`${t(standard.label)} · ${t(standard.hint)}`}
+            >
+              {topic ? (
+                <>
+                  <PassStandardControl topic={topic} locked={locked} onSaved={onTopic} />
+                  <p className="mt-2 text-[12px] text-[var(--muted-foreground)]">
+                    {t("One right answer is not a pass. Explanation levels pass when the tutor judges your own words right. You can also choose “I already know this, let me pass” on a level.")}
+                  </p>
+                </>
+              ) : (
+                <div aria-busy="true" className="h-16 animate-pulse rounded-xl bg-[var(--inset)]" />
+              )}
             </Section>
-            <Section title={t("How you want to learn")} summary={t("Subject conventions")}>
+            <Section title={t("How you want to learn")} fresh={fresh.has("order")} summary={orderSummary}>
+              {topic ? (
+                <TeachingOrder path={path} topic={topic} onTopic={onTopic} />
+              ) : (
+                <div aria-busy="true" className="h-16 animate-pulse rounded-xl bg-[var(--inset)]" />
+              )}
+            </Section>
+            <Section
+              title={t("Review plan")}
+              fresh={fresh.has("review")}
+              summary={t("After a pass, reviews follow the forgetting curve: {{days}} days", {
+                days: reviewDays.join(t("source list separator")),
+              })}
+            >
+              {topic ? (
+                <ReviewPlan topic={topic} strategies={strategies} onTopic={onTopic} locked={locked} />
+              ) : (
+                <div aria-busy="true" className="h-16 animate-pulse rounded-xl bg-[var(--inset)]" />
+              )}
+            </Section>
+            <Section title={t("Subject conventions")} fresh={fresh.has("conventions")} summary={course?.instructions || t("Nothing agreed yet")}>
               {conventions}
             </Section>
-            <Section title={t("Syllabus")} summary={t("Your own list of units for this subject")}>
+            <Section title={t("Syllabus")} fresh={fresh.has("syllabus")} summary={t("Your own list of units for this subject")}>
               {syllabus}
             </Section>
             <Section title={t("Conversations")} summary={t("{{count}} active conversations", { count: state?.sessions.active ?? 0 })}>

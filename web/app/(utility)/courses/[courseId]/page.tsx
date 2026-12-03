@@ -13,6 +13,8 @@ import {
   Pencil,
   RotateCcw,
   Route,
+  Send,
+  SquarePlus,
   Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -30,8 +32,11 @@ import {
   type SubjectStage,
 } from "@/components/courses/subject/SubjectStages";
 import { SubjectMistakes, SubjectReview, SubjectStudy } from "@/components/courses/subject/SubjectStageViews";
+import { useSubjectTopics } from "@/components/courses/subject/useSubjectTopics";
+import { EditTopicRouteDialog } from "@/components/space/learning/EditTopicRouteDialog";
+import { PublishTemplateDialog } from "@/components/space/learning/PublishTemplateDialog";
+import { isAuthorInstance, templateForTopic } from "@/components/space/learning/teaching";
 import { fetchMasteryOverviews, redoProgress, type MasteryPathOverview } from "@/lib/learning-api";
-import { masteryTopicRoute } from "@/lib/learning-routes";
 import { notify } from "@/lib/notifications";
 import CourseResources from "@/components/courses/CourseResources";
 import CourseSyllabus from "@/components/courses/CourseSyllabus";
@@ -77,6 +82,12 @@ export default function CourseDetailPage() {
   const [todayOpen, setTodayOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [overviews, setOverviews] = useState<MasteryPathOverview[]>([]);
+  // Bumped whenever the subject is re-read, so the path records follow.
+  const [revision, setRevision] = useState(0);
+  const [editingPath, setEditingPath] = useState("");
+  const [publishingPath, setPublishingPath] = useState("");
+  const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const [assistantSettledAt, setAssistantSettledAt] = useState(0);
   const search = useSearchParams();
   // Prototype learn.html: 大纲 / 学习 / 复习 / 错题 / 资料; kept in the address.
   const requestedStage = search?.get("stage") as SubjectStage | null;
@@ -107,6 +118,7 @@ export default function CourseDetailPage() {
       setCourse(nextCourses.find((item) => item.id === courseId) ?? null);
       setSessions(nextSessions);
       setState(nextState);
+      setRevision((value) => value + 1);
       fetchMasteryOverviews().then(setOverviews, () => undefined);
     } finally {
       setLoading(false);
@@ -121,6 +133,23 @@ export default function CourseDetailPage() {
   // conversation, or open a fresh one bound to the subject.
   const assistant = useCourseStudySession(courseId, loading ? null : sessions);
   const prefillInputRef = useRef<((text: string) => void) | null>(null);
+  // A subject just created with "Create and agree the outline": open the
+  // conversation with what the learner said they have (prototype ln-newsub).
+  const plan = search?.get("plan") ?? "";
+  const openingPrompt =
+    plan === "material"
+      ? t("I just created this subject and I have a textbook or handouts. Help me attach them, then let's agree the outline.")
+      : plan === "path"
+        ? t("I just created this subject and I already have a Mastery Path. Help me attach it, then see whether the outline needs changes.")
+        : plan === "nothing"
+          ? t("I just created this subject and have no material yet. Ask me about my situation first, then let's agree the outline.")
+          : "";
+  const clearPlan = useCallback(() => {
+    const params = new URLSearchParams(search?.toString() ?? "");
+    params.delete("plan");
+    const query = params.toString();
+    router.replace(`/courses/${encodeURIComponent(courseId)}${query ? `?${query}` : ""}`, { scroll: false });
+  }, [courseId, router, search]);
   const askAssistant = useCallback((prompt: string) => {
     if (prompt) prefillInputRef.current?.(prompt);
   }, []);
@@ -142,6 +171,8 @@ export default function CourseDetailPage() {
     ])
       .then(([nextState, nextCourses, nextSessions]) => {
         if (!alive) return;
+        setAssistantSettledAt(Date.now());
+        setRevision((value) => value + 1);
         if (nextState) setState(nextState);
         if (nextSessions) setSessions(nextSessions);
         if (nextCourses) {
@@ -154,6 +185,8 @@ export default function CourseDetailPage() {
       alive = false;
     };
   }, [assistant.isStreaming, courseId]);
+
+  const { topics, setTopic, strategies, templates } = useSubjectTopics(state, revision);
 
   const courseSessions = useMemo(
     () =>
@@ -293,6 +326,19 @@ export default function CourseDetailPage() {
   }
 
   const mainPath = state?.outline?.find((path) => path.current) ?? state?.outline?.[0];
+  const mainTopic = mainPath ? topics[mainPath.path_id] : undefined;
+  // Outline edits and publishing belong to one's own path, not a joined one.
+  const ownPath = mainTopic && !isAuthorInstance(mainTopic) ? mainTopic : undefined;
+  const ownTemplate = ownPath ? templateForTopic(templates.filter((item) => item.is_owner), ownPath) : undefined;
+  const editingTopic = editingPath ? topics[editingPath] : undefined;
+  const publishingTopic = publishingPath ? topics[publishingPath] : undefined;
+  const menuItem = "flex w-full gap-2.5 rounded-sm px-2 py-1.5 text-left hover:bg-[var(--muted)]";
+  const menuText = (title: string, detail: string) => (
+    <span className="min-w-0">
+      <span className="block">{title}</span>
+      <span className="block text-[12px] text-[var(--muted-foreground)]">{detail}</span>
+    </span>
+  );
   const materialsPanel = (
     <CourseResources
       courseId={course.id}
@@ -379,6 +425,7 @@ export default function CourseDetailPage() {
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
+              ref={menuTriggerRef}
               className="grid h-9 w-9 place-items-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
               aria-label={t("Subject actions")}
               aria-haspopup="menu"
@@ -395,15 +442,43 @@ export default function CourseDetailPage() {
               {t("Today's list")}
             </button>
             {menuOpen ? (
-              <div className="absolute right-0 top-11 z-20 w-52 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[13px] shadow-xl">
-                {mainPath ? (
-                  <Link
-                    href={masteryTopicRoute(mainPath.path_id)}
-                    onClick={() => setMenuOpen(false)}
-                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
-                  >
-                    <Route size={13} /> {t("Edit units and levels")}
-                  </Link>
+              <div className="absolute right-0 top-11 z-20 w-72 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[13px] shadow-xl">
+                {ownPath ? (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setEditingPath(ownPath.path_id);
+                      }}
+                      className={menuItem}
+                    >
+                      <Route size={14} className="mt-0.5 shrink-0" />
+                      {menuText(t("Edit units"), t("Rename units and reorder levels"))}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        askAssistant(t("Add a unit to the outline of {{name}}: ", { name: ownPath.name }));
+                      }}
+                      className={menuItem}
+                    >
+                      <SquarePlus size={14} className="mt-0.5 shrink-0" />
+                      {menuText(t("Add a unit"), t("Ask the course assistant to add one"))}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMenuOpen(false);
+                        setEditingPath(ownPath.path_id);
+                      }}
+                      className={menuItem}
+                    >
+                      <Pencil size={14} className="mt-0.5 shrink-0" />
+                      {menuText(t("Write a unit myself"), t("Write a unit and its levels by hand"))}
+                    </button>
+                  </>
                 ) : null}
                 <Link
                   // Carries the course's declared starting mode, so "a new chat
@@ -415,19 +490,37 @@ export default function CourseDetailPage() {
                       : ""
                   }`}
                   onClick={() => setMenuOpen(false)}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
+                  className={menuItem}
                 >
-                  <MessageSquarePlus size={13} /> {t("New subject chat")}
+                  <MessageSquarePlus size={14} className="mt-0.5 shrink-0" />
+                  {menuText(t("New subject chat"), t("A conversation that knows this subject's material"))}
                 </Link>
+                {ownPath ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      setPublishingPath(ownPath.path_id);
+                    }}
+                    className={menuItem}
+                  >
+                    <Send size={14} className="mt-0.5 shrink-0" />
+                    {menuText(
+                      ownTemplate && ownTemplate.current_revision > 0 ? t("Publish update") : t("Publish to learners"),
+                      t("List this Mastery Path in the market; you are its author"),
+                    )}
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => {
                     setMenuOpen(false);
                     setEditOpen(true);
                   }}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
+                  className={menuItem}
                 >
-                  <Pencil size={13} /> {t("Edit subject")}
+                  <Pencil size={14} className="mt-0.5 shrink-0" />
+                  {menuText(t("Edit subject"), t("Name, colour and how conversations start"))}
                 </button>
                 {mainPath ? (
                   <button
@@ -436,9 +529,10 @@ export default function CourseDetailPage() {
                       setMenuOpen(false);
                       setResetOpen(true);
                     }}
-                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
+                    className={menuItem}
                   >
-                    <RotateCcw size={13} /> {t("Reset progress")}
+                    <RotateCcw size={14} className="mt-0.5 shrink-0" />
+                    {menuText(t("Reset progress"), t("Every level goes back to not started; your answers stay"))}
                   </button>
                 ) : null}
                 <button
@@ -447,9 +541,9 @@ export default function CourseDetailPage() {
                     setMenuOpen(false);
                     void setArchived(course.status !== "archived");
                   }}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 hover:bg-[var(--muted)]"
+                  className={`${menuItem} items-center border-t border-[var(--border)]`}
                 >
-                  <Archive size={13} />{" "}
+                  <Archive size={14} className="shrink-0" />
                   {course.status === "archived"
                     ? t("Restore subject")
                     : t("Archive subject")}
@@ -461,9 +555,9 @@ export default function CourseDetailPage() {
                     setDeleteError(null);
                     setDeleteOpen(true);
                   }}
-                  className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-[var(--destructive)] hover:bg-[var(--muted)]"
+                  className={`${menuItem} items-center text-[var(--destructive)]`}
                 >
-                  <Trash2 size={13} /> {t("Delete subject")}
+                  <Trash2 size={14} className="shrink-0" /> {t("Delete subject")}
                 </button>
               </div>
             ) : null}
@@ -477,6 +571,8 @@ export default function CourseDetailPage() {
               ready={assistant.ready}
               onNewConversation={assistant.startNewConversation}
               prefillInputRef={prefillInputRef}
+              openingPrompt={openingPrompt}
+              onOpeningSent={clearPlan}
             />
           </div>
 
@@ -494,7 +590,17 @@ export default function CourseDetailPage() {
                 state={state}
                 courseId={courseId}
                 onChanged={() => void load()}
-                goalEditor={() => setEditOpen(true)}
+                onSaveGoal={async (description) => {
+                  const updated = await updateCourse(courseId, { description });
+                  setCourse(updated);
+                  setState((previous) => (previous ? { ...previous, course: { ...previous.course, description } } : previous));
+                }}
+                topics={topics}
+                strategies={strategies}
+                onTopic={setTopic}
+                onAskAssistant={askAssistant}
+                onEditLevels={setEditingPath}
+                assistantSettledAt={assistantSettledAt}
                 materials={materialsPanel}
                 conventions={
                   <CourseConventions
@@ -508,8 +614,8 @@ export default function CourseDetailPage() {
               />
             ) : null}
             {stage === "study" ? <SubjectStudy state={state} courseId={courseId} /> : null}
-            {stage === "review" ? <SubjectReview state={state} courseId={courseId} /> : null}
-            {stage === "mistakes" ? <SubjectMistakes courseId={courseId} /> : null}
+            {stage === "review" ? <SubjectReview state={state} courseId={courseId} topics={topics} /> : null}
+            {stage === "mistakes" ? <SubjectMistakes courseId={courseId} state={state} /> : null}
             {stage === "materials" ? materialsPanel : null}
           </div>
         </div>
@@ -522,7 +628,35 @@ export default function CourseDetailPage() {
         courseId={courseId}
         onStage={setStage}
         onAskAssistant={askAssistant}
+        courseName={course.name}
       />
+      {editingTopic ? (
+        <EditTopicRouteDialog
+          topic={editingTopic}
+          returnFocusRef={menuTriggerRef}
+          onClose={() => setEditingPath("")}
+          onSaved={(next) => {
+            setTopic(next);
+            setEditingPath("");
+            void load();
+          }}
+        />
+      ) : null}
+      {publishingTopic ? (
+        <PublishTemplateDialog
+          topic={publishingTopic}
+          template={ownTemplate}
+          returnFocusRef={menuTriggerRef}
+          onClose={() => {
+            setPublishingPath("");
+            setRevision((value) => value + 1);
+          }}
+          onPublished={() => {
+            setPublishingPath("");
+            setRevision((value) => value + 1);
+          }}
+        />
+      ) : null}
       <ConfirmDialog
         open={resetOpen}
         title={t("Reset this subject's progress?")}

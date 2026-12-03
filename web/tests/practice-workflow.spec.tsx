@@ -14,6 +14,7 @@ vi.mock("@/lib/practice-api", async importOriginal => ({
   ...(await importOriginal<typeof api>()),
   getPracticeQuestion: vi.fn(),
   checkPracticeAnswer: vi.fn(),
+  explainPracticeMistake: vi.fn(),
   savePracticeReview: vi.fn(),
   previewPracticeImport: vi.fn(),
   commitPracticeImport: vi.fn(),
@@ -52,6 +53,7 @@ beforeEach(() => {
     state: { version: 2, review_count: 1, is_mistake: true, due_at: 100 },
   });
   vi.mocked(api.checkPracticeAnswer).mockResolvedValue({ correct: true });
+  vi.mocked(api.explainPracticeMistake).mockResolvedValue({ reason: "", same_as_at: null });
   vi.mocked(api.savePracticeReview).mockResolvedValue({
     due_at: 200000,
     is_mistake: true,
@@ -268,4 +270,68 @@ it("shows the earlier answer and AI judgment after revealing, and when the saved
   expect(
     await screen.findByText(`Saved · Next review: ${new Date(200000 * 1000).toLocaleDateString()}`),
   ).toHaveAttribute("role", "status");
+});
+
+it("explains a wrong answer in one sentence and saves it with the review it belongs to", async () => {
+  const base = await api.getPracticeQuestion(8);
+  vi.mocked(api.getPracticeQuestion).mockResolvedValue({
+    ...base,
+    entry: { ...base.entry, ai_judgment: "Mixed up the two oceans." },
+  });
+  vi.mocked(api.checkPracticeAnswer).mockResolvedValue({ correct: false });
+  let answer!: (value: api.PracticeMistakeReason) => void;
+  vi.mocked(api.explainPracticeMistake).mockReturnValue(new Promise(resolve => (answer = resolve)));
+  vi.mocked(api.savePracticeReview).mockResolvedValue({ due_at: 200, is_mistake: true, correct: false, rating: "again" });
+  const earlier = new Date(2026, 10, 20, 12).getTime() / 1000;
+  render(<PracticeSession ids={[8]} onClose={vi.fn()} />);
+  fireEvent.click(await screen.findByRole("radio", { name: "A Pacific" }));
+  fireEvent.click(screen.getByRole("button", { name: "Submit and see the answer" }));
+  expect(await screen.findByText("Working out what went wrong this time…")).toBeInTheDocument();
+  // The original attempt's judgment stands until a reason for this answer arrives.
+  expect(screen.getByText("Mixed up the two oceans.")).toBeInTheDocument();
+  await act(async () => answer({ reason: "Picked the larger ocean, not the one asked", same_as_at: earlier }));
+  expect(
+    await screen.findByText(
+      "What went wrong this time: Picked the larger ocean, not the one asked. Same kind of mistake as on November 20.",
+    ),
+  ).toBeInTheDocument();
+  expect(screen.queryByText("Mixed up the two oceans.")).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Practice later" }));
+  await waitFor(() => expect(api.savePracticeReview).toHaveBeenCalledOnce());
+  const [, explained] = vi.mocked(api.explainPracticeMistake).mock.calls[0];
+  // The reason was asked for under the request ID the review is then saved with.
+  expect(vi.mocked(api.savePracticeReview).mock.calls[0][1]).toEqual(
+    expect.objectContaining({ request_id: explained.request_id, rating: "again", answer: "A" }),
+  );
+  expect(explained.answer).toBe("A");
+});
+
+it("shows no reason line when none could be written", async () => {
+  vi.mocked(api.checkPracticeAnswer).mockResolvedValue({ correct: false });
+  vi.mocked(api.explainPracticeMistake).mockRejectedValue(new Error("model down"));
+  render(<PracticeSession ids={[8]} onClose={vi.fn()} />);
+  fireEvent.click(await screen.findByRole("radio", { name: "A Pacific" }));
+  fireEvent.click(screen.getByRole("button", { name: "Submit and see the answer" }));
+  await screen.findByText("Not quite");
+  await waitFor(() =>
+    expect(screen.queryByText("Working out what went wrong this time…")).not.toBeInTheDocument(),
+  );
+  expect(screen.queryByText(/What went wrong this time/)).not.toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Practice again this round" })).not.toBeDisabled();
+});
+
+it("asks for a reason after a self-assessed answer is saved as needing practice", async () => {
+  vi.mocked(api.savePracticeReview).mockResolvedValue({ due_at: 200, is_mistake: true, correct: null, rating: "again" });
+  render(<PracticeSession ids={[8]} onClose={vi.fn()} />);
+  fireEvent.click(await screen.findByRole("button", { name: "Or write your working in your own words" }));
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "The Pacific" } });
+  fireEvent.click(screen.getByRole("button", { name: "Submit and see the answer" }));
+  expect(api.explainPracticeMistake).not.toHaveBeenCalled();
+  fireEvent.click(await screen.findByRole("button", { name: "Again Practice again this round" }));
+  await waitFor(() => expect(api.explainPracticeMistake).toHaveBeenCalledOnce());
+  const saved = vi.mocked(api.savePracticeReview).mock.calls[0][1];
+  expect(vi.mocked(api.explainPracticeMistake).mock.calls[0][1]).toEqual({
+    request_id: saved.request_id,
+    answer: "The Pacific",
+  });
 });

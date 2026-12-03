@@ -75,6 +75,10 @@ beforeEach(() => {
     timeline: [
       { kind: "captured", at: 1_700_000_000, rating: null, correct: false, self_report: false, answer: "A" },
       { kind: "review", at: 1_700_500_000, rating: "good", correct: true, self_report: false, answer: "B" },
+      {
+        kind: "review", at: 1_700_800_000, rating: "again", correct: false, self_report: false, answer: "A",
+        reason: "Took 1/x as a constant",
+      },
     ],
     preview: { again: Date.now() / 1000 + 600, good: Date.now() / 1000 + 3 * 86400 },
     mastery: {
@@ -116,6 +120,9 @@ it("shows the five parts with their counts and opens today's review on the first
   expect(await screen.findByText("Where this question came from")).toBeVisible();
   expect(screen.getByText("Mastery Path · level 2")).toBeVisible();
   expect(screen.getByText("Today · review 2")).toBeVisible();
+  // A wrong attempt in the history says why it was wrong.
+  expect(screen.getByText("Took 1/x as a constant")).toBeVisible();
+  expect(screen.getByText("Review 1")).toBeVisible();
   expect(screen.getByText("Answer it right this time and the mistake is closed")).toBeVisible();
   expect(screen.getByText("Two important limits")).toBeVisible();
   expect(screen.getByText("2 of the last 3 answers were right.", { exact: false })).toBeVisible();

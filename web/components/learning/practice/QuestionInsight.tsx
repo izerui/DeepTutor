@@ -4,7 +4,8 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getPracticeInsight, type PracticeInsight } from '@/lib/practice-api'
 
-const formatDay = (seconds: number, language: string) =>
+/** "November 20": a day in the question's history. */
+export const formatDay = (seconds: number, language: string) =>
   new Date(seconds * 1000).toLocaleDateString(language, { month: 'long', day: 'numeric' })
 
 /** Whole local days from today to a timestamp: 0 today, 1 tomorrow. */
@@ -122,7 +123,9 @@ export function QuestionInsight({
                     {formatDay(event.at, i18n.language)} · {verdict}
                   </p>
                   <p className="text-[12px] text-muted-foreground">
-                    {event.kind === 'captured'
+                    {event.correct === false && event.reason
+                      ? event.reason
+                      : event.kind === 'captured'
                       ? event.answer
                         ? t('Your answer: {{answer}}', { answer: event.answer })
                         : t('First saved')

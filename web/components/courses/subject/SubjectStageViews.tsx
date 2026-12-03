@@ -9,6 +9,7 @@ import {
   fetchObjectiveSteps,
   startMasteryObjective,
   type ObjectiveStep,
+  type MasteryTopic,
   type ObjectiveSteps,
 } from "@/lib/learning-api";
 import { practiceRoute } from "@/lib/learning-routes";
@@ -132,9 +133,17 @@ export function SubjectStudy({ state, courseId }: { state: CourseState | null; c
   );
 }
 
-/** 复习: what is due now — passed levels on the Mastery Path and saved questions in this subject. */
-export function SubjectReview({ state, courseId }: { state: CourseState | null; courseId: string }) {
-  const { t } = useTranslation();
+/** 复习: passed levels by their next review date (due first), and saved questions due in this subject. */
+export function SubjectReview({
+  state,
+  courseId,
+  topics = {},
+}: {
+  state: CourseState | null;
+  courseId: string;
+  topics?: Record<string, MasteryTopic>;
+}) {
+  const { t, i18n } = useTranslation();
   const [questions, setQuestions] = useState<PracticeQuestion[] | null>(null);
   useEffect(() => {
     let active = true;
@@ -145,24 +154,59 @@ export function SubjectReview({ state, courseId }: { state: CourseState | null; 
       active = false;
     };
   }, [courseId]);
-  const paths = (state?.outline ?? []).filter((path) => path.due.length);
+  const [now] = useState(() => Date.now() / 1000);
+  const day = (seconds: number) => new Date(seconds * 1000).toLocaleDateString(i18n.language, { month: "long", day: "numeric" });
+  const ago = (seconds: number) => {
+    const days = Math.max(0, Math.floor((now - seconds) / 86400));
+    return days === 0 ? t("last reviewed today") : t("last reviewed {{count}} days ago", { count: days });
+  };
+  const paths = (state?.outline ?? [])
+    .map((path) => {
+      const ordinals = new Map(path.modules.flatMap((module) => module.knowledge_points.map((kp) => [kp.id, kp.ordinal] as const)));
+      const reviews = topics[path.path_id]?.reviews;
+      const rows = reviews
+        ? [...reviews]
+            .sort((left, right) => left.due_at - right.due_at)
+            .map((row) => ({
+              kp_id: row.knowledge_point_id,
+              name: row.knowledge_point_name,
+              due: row.due || row.due_at <= now,
+              due_at: row.due_at,
+              last: row.last_reviewed_at ?? null,
+              ordinal: ordinals.get(row.knowledge_point_id) ?? 0,
+            }))
+        : path.due.map((kp) => ({ kp_id: kp.kp_id, name: kp.name, due: true, due_at: now, last: null, ordinal: ordinals.get(kp.kp_id) ?? 0 }));
+      return { path, rows: rows.slice(0, 12), dueCount: rows.filter((row) => row.due).length };
+    })
+    .filter((entry) => entry.rows.length);
   const empty = !paths.length && questions !== null && !questions.length;
   return (
     <div className="space-y-4">
       <p className="text-[12px] text-[var(--muted-foreground)]">{t("Comes back on a forgetting curve: answer it right and the next review moves further out.")}</p>
-      {paths.map((path) => (
+      {paths.map(({ path, rows, dueCount }) => (
         <section key={path.path_id} className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
           <div className="mb-2 flex items-center justify-between gap-3">
-            <p className="text-[14px] font-semibold">{t("Levels due on {{name}}", { name: path.name })}</p>
-            <Link href={masterySessionRoute(path.path_id, "review", courseId)} className="rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] text-[var(--primary-foreground)]">
-              {t("Review {{count}} levels", { count: path.due.length })}
-            </Link>
+            <p className="text-[14px] font-semibold">{t("Levels to review on {{name}}", { name: path.name })}</p>
+            {dueCount ? (
+              <Link href={masterySessionRoute(path.path_id, "review", courseId)} className="rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] text-[var(--primary-foreground)]">
+                {t("Review {{count}} levels", { count: dueCount })}
+              </Link>
+            ) : null}
           </div>
           <ul className="divide-y divide-[var(--border)]">
-            {path.due.map((kp) => (
-              <li key={kp.kp_id} className="flex justify-between py-2 text-[13px]">
-                {kp.name}
-                <span className="text-[var(--warning-foreground)]">{t("Due today")}</span>
+            {rows.map((row) => (
+              <li key={row.kp_id} className="flex items-center gap-3 py-2.5 text-[13px]">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium">{row.name}</p>
+                  <p className="text-[12px] text-[var(--muted-foreground)]">
+                    {[row.ordinal ? t("Level {{n}}", { n: row.ordinal }) : "", row.last ? ago(row.last) : ""].filter(Boolean).join(" · ")}
+                  </p>
+                </div>
+                <span
+                  className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] ${row.due ? "bg-[var(--warning-surface)] text-[var(--warning-foreground)]" : "bg-[var(--inset)] text-[var(--muted-foreground)]"}`}
+                >
+                  {row.due ? t("Due today") : day(row.due_at)}
+                </span>
               </li>
             ))}
           </ul>
@@ -192,8 +236,11 @@ export function SubjectReview({ state, courseId }: { state: CourseState | null; 
 }
 
 /** 错题: this subject's open mistakes; they are worked on in Practice. */
-export function SubjectMistakes({ courseId }: { courseId: string }) {
+export function SubjectMistakes({ courseId, state }: { courseId: string; state?: CourseState | null }) {
   const { t } = useTranslation();
+  const levelNames = new Map(
+    (state?.outline ?? []).flatMap((path) => path.modules.flatMap((module) => module.knowledge_points.map((kp) => [kp.id, kp.name] as const))),
+  );
   const [rows, setRows] = useState<NotebookEntry[] | null>(null);
   useEffect(() => {
     let active = true;
@@ -223,9 +270,12 @@ export function SubjectMistakes({ courseId }: { courseId: string }) {
         <div key={entry.id} className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
           <p className="text-[14px] font-medium">{plain(entry.question)}</p>
           {entry.ai_judgment ? (
-            <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">{t("AI Judgment")}: {plain(entry.ai_judgment)}</p>
+            <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">{t("Why it was wrong: {{reason}}", { reason: plain(entry.ai_judgment) })}</p>
           ) : null}
           <div className="mt-2 flex flex-wrap gap-1.5">
+            {entry.knowledge_point_id && levelNames.get(entry.knowledge_point_id) ? (
+              <span className="rounded-full bg-[var(--inset)] px-2 py-0.5 text-[12px]">{levelNames.get(entry.knowledge_point_id)}</span>
+            ) : null}
             {entry.categories?.map((tag) => (
               <span key={tag.id} className="rounded-full bg-[var(--inset)] px-2 py-0.5 text-[12px]">
                 {tag.name}

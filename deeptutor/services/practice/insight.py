@@ -23,7 +23,8 @@ EVIDENCE_LIMIT = 4
 
 def review_events(conn: sqlite3.Connection, entry_id: int) -> list[dict]:
     rows = conn.execute(
-        "SELECT rating, answer, reviewed_at, outcome_json FROM practice_review_events "
+        "SELECT request_id, rating, answer, reviewed_at, outcome_json, mistake_reason,"
+        " mistake_same_as_at FROM practice_review_events "
         "WHERE entry_id=? ORDER BY reviewed_at, request_id",
         (entry_id,),
     ).fetchall()
@@ -44,6 +45,10 @@ def review_events(conn: sqlite3.Connection, entry_id: int) -> list[dict]:
                 "correct": bool(correct),
                 "self_report": bool(outcome.get("self_report")),
                 "answer": row["answer"],
+                "request_id": row["request_id"],
+                # Why this attempt went wrong, when the task model wrote it.
+                "reason": str(row["mistake_reason"] or ""),
+                "same_as_at": row["mistake_same_as_at"],
             }
         )
     return events
@@ -59,6 +64,8 @@ def timeline(entry: dict, state: dict, events: list[dict]) -> list[dict]:
         "correct": None if result == "ungraded" else bool(entry.get("is_correct")),
         "self_report": False,
         "answer": str(entry.get("user_answer") or ""),
+        "reason": "",
+        "same_as_at": None,
     }
     if first["at"] <= 0:
         first["at"] = float(entry.get("created_at") or 0)

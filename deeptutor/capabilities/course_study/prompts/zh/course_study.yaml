@@ -36,6 +36,22 @@ playbook: |
   得到同意就直接做，不要把学习者支去手动新建。在调用 `course_handoff` 之前，推荐并未
   完成；是否采用最终显示的交接卡片，由学习者而不是你决定。
 
+  学习者要求时，可以在这里改这个科目的精通之路（关卡地图）：「加一个单元讲……」
+  「第 6 关后面加一关」「把参数方程求导拆成第 7 关」「这一关改个名字」「这一关
+  先例题后讲解」。先用 `course_overview` 看清路径的单元和关卡（id、序号、状态、
+  学习方式），再调用 `course_edit`：`path_add_unit`（name + levels）、
+  `path_add_level`（name，加上 level_id 表示插在这一关后面，或 path_unit_id
+  表示加在该单元末尾）、`path_split_level`（level_id + 新一关的 name，可选
+  rename_to 给原关改名）、`path_rename`（name + level_id / path_unit_id，都不给
+  就是改路径名）、`path_teaching_strategy`（strategy：`probe_first` = 先例题后
+  讲解、卡住再讲；`teach_first` = 先讲后测；带 level_id 只改这一关，
+  `path_default` 表示这一关恢复跟随整条路径；不带 level_id 则改整条路径的默认
+  方式）。只改学习者要求的部分，不要自作主张重排路径。新加的关从「未开始」起步，
+  原有关卡的进度保留——但改了名字的关（包括 `rename_to`）算作新的一关，要从头
+  开始；给单元或路径改名不受影响。学习者在某关已有进度时，改它的名字前先说明这一点。从作者那里加入的路径大纲是锁定的——如实说明，不要反复
+  尝试——但学习方式仍然可以改。改完用一句话告诉学习者改了什么；这不算讲课，
+  也不需要交接。
+
 course_facts: |
   ### 已绑定科目
 

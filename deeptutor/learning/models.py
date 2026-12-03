@@ -684,6 +684,15 @@ class LearnerProfile(BaseModel):
     preferences: str = ""
     #: Explicit sequencing preference. Existing paths keep the diagnostic default.
     teaching_strategy: Literal["probe_first", "teach_first"] = "probe_first"
+    #: Local extension (2026-12-03): per-objective teaching order, keyed by
+    #: objective id. An entry overrides ``teaching_strategy`` for that one
+    #: level ("第 6 关先例题后讲解，其他关保持先讲后测"); absent means the path
+    #: default. Read only through ``policy.effective_teaching_strategy``, which
+    #: ignores ids that are no longer on the path. Old JSON has no key and
+    #: loads as an empty map.
+    objective_strategies: dict[str, Literal["probe_first", "teach_first"]] = Field(
+        default_factory=dict
+    )
     #: Anything else worth carrying that the four fields above do not hold.
     notes: str = ""
     teaching_preferences: dict[str, TeachingPreference] = Field(default_factory=dict)
@@ -699,6 +708,7 @@ class LearnerProfile(BaseModel):
                 self.time_budget.strip(),
                 self.preferences.strip(),
                 self.teaching_strategy != "probe_first",
+                self.objective_strategies,
                 self.notes.strip(),
                 self.teaching_preferences,
             )

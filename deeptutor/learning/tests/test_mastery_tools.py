@@ -2270,6 +2270,62 @@ async def test_teach_first_preference_persists_and_changes_next_step(path_id):
 
 
 @pytest.mark.asyncio
+async def test_one_level_can_have_its_own_teaching_order(path_id):
+    """Local extension (2026-12-03): "这一关先讲再练", the rest stays probe-first."""
+    from deeptutor.tools.mastery_tool import MasteryProfileTool
+
+    await _build_basic(path_id)
+    status = tool_payload(await MasteryStatusTool().execute(_mastery_path_id=path_id))
+    kp_id = status["next"]["knowledge_point_id"]
+    revision = status["path_revision"]
+    profile = MasteryProfileTool()
+
+    missing_revision = await profile.execute(
+        _mastery_path_id=path_id,
+        strategy_objective_id=kp_id,
+        objective_teaching_strategy="teach_first",
+    )
+    assert missing_revision.success is False
+    half = await profile.execute(
+        _mastery_path_id=path_id, strategy_objective_id=kp_id, expected_revision=revision
+    )
+    assert half.success is False
+
+    recorded = await profile.execute(
+        _mastery_path_id=path_id,
+        strategy_objective_id=kp_id,
+        objective_teaching_strategy="teach_first",
+        expected_revision=revision,
+    )
+    payload = json.loads(recorded.content)
+    assert payload["updated_fields"] == [f"objective_strategies.{kp_id}"]
+    assert payload["learner_profile"]["teaching_strategy"] == "probe_first"
+    assert payload["learner_profile"]["objective_strategies"] == {kp_id: "teach_first"}
+    assert payload["learner_profile"]["current_objective_teaching_strategy"] == "teach_first"
+    status = tool_payload(await MasteryStatusTool().execute(_mastery_path_id=path_id))
+    assert status["next"]["action"] == "teach"
+
+    stale = await profile.execute(
+        _mastery_path_id=path_id,
+        strategy_objective_id=kp_id,
+        objective_teaching_strategy="path_default",
+        expected_revision=revision,
+    )
+    assert stale.success is False
+    cleared = await profile.execute(
+        _mastery_path_id=path_id,
+        strategy_objective_id=kp_id,
+        objective_teaching_strategy="path_default",
+        expected_revision=payload["path_revision"],
+    )
+    # Nothing else was ever said, so the profile reads as empty again.
+    assert json.loads(cleared.content)["updated_fields"] == [f"objective_strategies.{kp_id}"]
+    assert LearningStore().load(path_id).learner_profile.objective_strategies == {}
+    status = tool_payload(await MasteryStatusTool().execute(_mastery_path_id=path_id))
+    assert status["next"]["action"] == "probe"
+
+
+@pytest.mark.asyncio
 async def test_resending_an_unchanged_answer_reports_no_new_information(path_id):
     """Re-sending what is already on file must not read back as the learner
     having said something new."""

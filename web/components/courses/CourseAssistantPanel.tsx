@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useCallback, type MutableRefObject } from "react";
+import { useCallback, useEffect, useRef, type MutableRefObject } from "react";
 import { Loader2, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -27,7 +27,12 @@ export default function CourseAssistantPanel({
   ready,
   onNewConversation,
   prefillInputRef,
+  openingPrompt = "",
+  onOpeningSent,
 }: {
+  /** Sent once as the first message of an empty conversation (new subject: agree the outline). */
+  openingPrompt?: string;
+  onOpeningSent?: () => void;
   courseName: string;
   ready: boolean;
   onNewConversation: () => void;
@@ -44,7 +49,18 @@ export default function CourseAssistantPanel({
     retryFailedSubmission,
     editMessage,
     switchBranch,
+    sendMessage,
   } = useChatStateAdapter();
+  const openedRef = useRef(false);
+  useEffect(() => {
+    if (!openingPrompt || openedRef.current || !ready) return;
+    if (state.isStreaming || state.messages.length > 0) return;
+    // The composer pins the course assistant; wait until the session carries it.
+    if (state.activeCapability !== COURSE_STUDY_CAPABILITY) return;
+    openedRef.current = true;
+    void sendMessage(openingPrompt);
+    onOpeningSent?.();
+  }, [openingPrompt, onOpeningSent, ready, sendMessage, state.activeCapability, state.isStreaming, state.messages.length]);
   const copyAssistantMessage = useCallback((content: string) => copyText(content), []);
   const hasMessages = state.messages.length > 0;
 

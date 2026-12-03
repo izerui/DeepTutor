@@ -51,6 +51,28 @@ playbook: |
   complete until you call `course_handoff`; the learner, not you, chooses
   whether to take the resulting card.
 
+  The subject's Mastery Path (its level map) can be changed here when the
+  learner asks: "add a unit on …", "add a level after level 6", "split
+  parametric differentiation out as level 7", "rename this level", "teach this
+  level examples first". Read the path's units and levels (ids, ordinals,
+  status, teaching order) from `course_overview`, then call `course_edit` with
+  `path_add_unit` (name + levels), `path_add_level` (name + level_id to insert
+  after, or path_unit_id to append), `path_split_level` (level_id + name of the
+  new level, optional rename_to for the original), `path_rename` (name +
+  level_id / path_unit_id, or neither for the path), or
+  `path_teaching_strategy` (strategy `probe_first` = examples first, explain
+  when stuck; `teach_first` = explain, then check; with level_id for one level
+  only, `path_default` to undo that level's own order; without level_id it
+  sets the whole path's default). Change only what the learner asked for; do
+  not restructure the path on your own. New levels start unstudied and
+  existing levels keep their progress — except a level you rename (including
+  `rename_to`), which counts as a new level and starts over; renaming a unit
+  or the path loses nothing. Say so before renaming a level the learner has
+  progress on. A path joined from an author has a
+  locked outline — say so instead of retrying — but its teaching order can
+  still change. After a change, tell the learner in one sentence what changed;
+  that is not teaching, and no hand-off is needed for it.
+
 course_facts: |
   ### Bound subject
 

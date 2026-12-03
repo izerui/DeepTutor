@@ -440,6 +440,19 @@ class LearningService:
         progress.learning_evidence = [
             event for event in progress.learning_evidence if event.knowledge_point_id in new_kp_ids
         ]
+        # Local extension (2026-12-03): a per-objective teaching order follows
+        # its objective; one whose objective is gone is dropped.
+        profile = progress.learner_profile
+        if profile is not None and any(
+            key not in new_kp_ids for key in profile.objective_strategies
+        ):
+            progress.learner_profile = profile.model_copy(
+                update={
+                    "objective_strategies": {
+                        k: v for k, v in profile.objective_strategies.items() if k in new_kp_ids
+                    }
+                }
+            )
         progress.feynman_retries = {
             k: v for k, v in progress.feynman_retries.items() if k in new_kp_ids
         }
@@ -2374,6 +2387,72 @@ class LearningService:
             tx.emit(
                 event_type,
                 {"knowledge_point_id": kp_id, "mastered": bool(mastered)},
+            )
+
+        progress, _ = self._store.mutate(book_id, update)
+        return progress
+
+    def set_teaching_strategy(
+        self,
+        book_id: str,
+        strategy: str | None,
+        *,
+        kp_id: str = "",
+        expected_revision: int | None = None,
+        session_id: str = "",
+        turn_id: str = "",
+    ) -> LearningProgress:
+        """Set the path's teaching order, or one objective's own order.
+
+        Local extension (2026-12-03, subject page "学习方式"). Without
+        ``kp_id`` this sets the path default (``strategy`` required). With
+        ``kp_id`` it sets that objective's override, and ``strategy=None``
+        clears it so the objective follows the path default again.
+
+        The teaching order is the learner's preference about how they are
+        taught, not part of the outline: it lives in ``learner_profile`` and
+        is allowed on a copy of an author's path too (unlike
+        ``pass_standard``, which is the author's gate). A no-op change does
+        not advance the revision. ``expected_revision`` (tutor writes) fences
+        against a stale snapshot.
+        """
+        if strategy is not None and strategy not in {"probe_first", "teach_first"}:
+            raise ValueError("teaching_strategy must be probe_first or teach_first")
+        clean_kp = str(kp_id or "").strip()
+        if not clean_kp and strategy is None:
+            raise ValueError("The path teaching order cannot be cleared; choose one")
+
+        def update(tx):
+            from deeptutor.learning.policy import find_knowledge_point
+            from deeptutor.learning.storage import LearningConflictError
+
+            if expected_revision is not None and tx.progress.version != expected_revision:
+                raise LearningConflictError(book_id, expected_revision, tx.progress.version)
+            if clean_kp and find_knowledge_point(tx.progress, clean_kp)[0] is None:
+                raise MasteryInteractionError(f"Unknown objective {clean_kp!r}")
+            profile = tx.progress.learner_profile or LearnerProfile()
+            overrides = dict(profile.objective_strategies)
+            if clean_kp:
+                if overrides.get(clean_kp) == strategy:
+                    return
+                if strategy is None:
+                    overrides.pop(clean_kp, None)
+                else:
+                    overrides[clean_kp] = strategy
+                changes: dict[str, Any] = {"objective_strategies": overrides}
+            else:
+                if profile.teaching_strategy == strategy:
+                    return
+                changes = {"teaching_strategy": strategy}
+            tx.progress.learner_profile = profile.model_copy(
+                update={**changes, "updated_at": time.time()}
+            )
+            tx.touch()
+            tx.emit(
+                "path.teaching_strategy_changed",
+                {"knowledge_point_id": clean_kp, "strategy": strategy},
+                session_id=session_id,
+                turn_id=turn_id,
             )
 
         progress, _ = self._store.mutate(book_id, update)

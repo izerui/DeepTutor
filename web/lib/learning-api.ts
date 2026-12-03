@@ -490,6 +490,8 @@ export interface TopicReview {
   recent_failure: boolean;
   evidence_source?: string;
   evidence_id?: string;
+  /** Local extension (2026-12-03): when this level was last reviewed or assessed. */
+  last_reviewed_at?: number | null;
 }
 
 export interface MasteryReviewSettings {
@@ -638,12 +640,16 @@ export interface CreateTopicInput extends Omit<GenerateTopicInput, "name"> {
 }
 
 /** Mirrors deeptutor/learning/models.py LearnerProfile. */
+export type TeachingStrategy = "probe_first" | "teach_first";
+
 export interface LearnerProfile {
   prior_knowledge: string;
   target_level: string;
   time_budget: string;
   preferences: string;
-  teaching_strategy?: "probe_first" | "teach_first";
+  teaching_strategy?: TeachingStrategy;
+  /** Local extension (2026-12-03): one level's own order, overriding the path's. */
+  objective_strategies?: Record<string, TeachingStrategy>;
   notes: string;
   updated_at: number;
 }
@@ -804,6 +810,39 @@ export function updateMasteryReviewSettings(
       body: JSON.stringify({ desired_retention: desiredRetention }),
     },
     "update review target",
+  );
+}
+
+/** The order a path teaches untouched levels in (prototype 「学习方式」). */
+export function updatePathTeachingStrategy(
+  pathId: string,
+  strategy: TeachingStrategy,
+): Promise<MasteryTopic> {
+  return masteryJson(
+    `/api/mastery-paths/topics/${encodeURIComponent(pathId)}/teaching-strategy`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ strategy }),
+    },
+    "update teaching strategy",
+  );
+}
+
+/** One level's own order; ``null`` goes back to the path's. */
+export function updateObjectiveTeachingStrategy(
+  pathId: string,
+  kpId: string,
+  strategy: TeachingStrategy | null,
+): Promise<MasteryTopic> {
+  return masteryJson(
+    `/api/mastery-paths/topics/${encodeURIComponent(pathId)}/objectives/${encodeURIComponent(kpId)}/teaching-strategy`,
+    {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ strategy }),
+    },
+    "update objective teaching strategy",
   );
 }
 

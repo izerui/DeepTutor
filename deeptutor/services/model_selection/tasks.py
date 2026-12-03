@@ -70,6 +70,7 @@ class TaskKind(StrEnum):
     READING_VOCABULARY = "reading_vocabulary"
     READING_TRANSLATION = "reading_translation"
     READING_GUIDANCE = "reading_guidance"
+    PRACTICE_MISTAKE_REASON = "practice_mistake_reason"
 
 
 @dataclass(frozen=True)
@@ -93,6 +94,7 @@ TASK_KINDS: tuple[TaskKindSpec, ...] = (
     TaskKindSpec(TaskKind.READING_TRANSLATION, "reading"),
     TaskKindSpec(TaskKind.READING_GUIDANCE, "reading"),
     TaskKindSpec(TaskKind.READING_QUIZ, "reading"),
+    TaskKindSpec(TaskKind.PRACTICE_MISTAKE_REASON, "practice"),
 )
 
 # The three ways a task model can be chosen, global or per kind. A fourth state

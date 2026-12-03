@@ -33,6 +33,11 @@ CourseEditAction = Literal[
     "note",
     "syllabus",
     "cover",
+    "path_add_unit",
+    "path_add_level",
+    "path_split_level",
+    "path_rename",
+    "path_teaching_strategy",
 ]
 COURSE_EDIT_ACTIONS: tuple[str, ...] = (
     "attach",
@@ -42,7 +47,24 @@ COURSE_EDIT_ACTIONS: tuple[str, ...] = (
     "note",
     "syllabus",
     "cover",
+    "path_add_unit",
+    "path_add_level",
+    "path_split_level",
+    "path_rename",
+    "path_teaching_strategy",
 )
+#: Local extension (2026-12-03): actions that change a Mastery Path attached
+#: to the course (the subject page's level map and "学习方式").
+COURSE_PATH_ACTIONS: frozenset[str] = frozenset(
+    {
+        "path_add_unit",
+        "path_add_level",
+        "path_split_level",
+        "path_rename",
+        "path_teaching_strategy",
+    }
+)
+_TEACHING_STRATEGIES: tuple[str, ...] = ("probe_first", "teach_first", "path_default")
 
 #: Resource kinds ``course_edit action="create"`` may bring into existence.
 #:
@@ -240,6 +262,37 @@ def _render_course_overview(state: dict[str, Any]) -> str:
             f"due_reviews={int(path.get('due_reviews') or 0)}"
         )
 
+    # Local extension (2026-12-03): the attached paths' level maps, with the
+    # ids, ordinals, status and teaching order course_edit path_* actions name.
+    for outline in (_mapping(item) for item in state.get("outline") or []):
+        locked = bool(outline.get("outline_locked"))
+        lines.append(
+            f"Mastery path outline: {outline.get('name') or '?'} "
+            f"(path_id={outline.get('path_id') or '?'}; "
+            f"default teaching order={outline.get('teaching_strategy') or 'probe_first'}; "
+            + ("outline locked by its author, teaching order still editable)" if locked else "editable)")
+        )
+        for unit in (_mapping(item) for item in outline.get("modules") or []):
+            lines.append(
+                f"- unit id={unit.get('id') or '?'}: {unit.get('name') or '?'} "
+                f"({int(unit.get('mastered') or 0)}/{int(unit.get('total') or 0)} mastered)"
+            )
+            for level in (_mapping(item) for item in unit.get("knowledge_points") or []):
+                order = str(level.get("teaching_strategy") or "")
+                if level.get("strategy_override"):
+                    order += " (own)"
+                lines.append(
+                    f"  - level {level.get('ordinal') or '?'} id={level.get('id') or '?'}: "
+                    f"{level.get('name') or '?'}; status={level.get('status') or '?'}; "
+                    f"teaching={order}"
+                )
+        current = _mapping(outline.get("current"))
+        if current:
+            lines.append(
+                f"- current level: {current.get('ordinal') or '?'} "
+                f"{current.get('name') or '?'} (id={current.get('kp_id') or '?'})"
+            )
+
     question_bank = _mapping(state.get("question_bank"))
     weak_categories = [_mapping(item) for item in question_bank.get("weak_categories", [])]
     lines.append(
@@ -318,6 +371,166 @@ async def course_material(resource_id: str, *, _course_id: str) -> ToolResult:
     )
 
 
+def _attached_path_id(course: Any, path_id: str) -> str:
+    """The attached mastery path the edit names; the only one when unnamed."""
+    paths = [
+        resource
+        for resource in getattr(course, "resources", []) or []
+        if getattr(resource, "kind", "") == "mastery_path"
+    ]
+    wanted = str(path_id or "").strip()
+    if not wanted:
+        if len(paths) == 1:
+            return str(paths[0].ref_id)
+        if not paths:
+            raise ValueError("This course has no Mastery Path attached; there is no path to edit.")
+        raise ValueError(
+            "This course has several Mastery Paths; pass path_id (from course_overview)."
+        )
+    for resource in paths:
+        if wanted in {str(resource.ref_id), str(resource.id)}:
+            return str(resource.ref_id)
+    raise ValueError(
+        f"Mastery Path {wanted!r} is not attached to this course; only attached paths can be edited."
+    )
+
+
+def _level_label(progress: Any, kp_id: str) -> str:
+    from deeptutor.learning.path_outline import ordered_objectives
+
+    for ordinal, (_module, kp) in enumerate(ordered_objectives(progress), start=1):
+        if kp.id == kp_id:
+            return f"level {ordinal} {kp.name} (id={kp.id})"
+    return kp_id
+
+
+def _edit_attached_path(
+    action: str,
+    path_id: str,
+    *,
+    name: str,
+    levels: list[Any] | None,
+    path_unit_id: str,
+    level_id: str,
+    rename_to: str,
+    strategy: str,
+    level_type: str,
+) -> tuple[str, str, Any]:
+    """Apply one path action; ``(message, changed, progress)``. Runs in a worker thread."""
+    from deeptutor.learning import path_outline_edit as edit
+    from deeptutor.learning.service import LearningService, MasteryInteractionError
+    from deeptutor.learning.storage import LearningStore
+
+    store = LearningStore()
+    try:
+        if action == "path_teaching_strategy":
+            from deeptutor.teaching.instances import ensure_instance_access
+
+            if strategy not in _TEACHING_STRATEGIES:
+                raise ValueError(
+                    "course_edit action 'path_teaching_strategy' requires strategy: "
+                    + ", ".join(_TEACHING_STRATEGIES)
+                    + "."
+                )
+            if strategy == "path_default" and not level_id:
+                raise ValueError("strategy 'path_default' clears one level's order; pass level_id.")
+            # The teaching order is the learner's own preference, so it may be
+            # set on a copy of an author's path too (its outline stays locked).
+            ensure_instance_access(path_id, store)
+            with edit.path_lease(store, path_id):
+                progress = LearningService(store).set_teaching_strategy(
+                    path_id,
+                    None if strategy == "path_default" else strategy,
+                    kp_id=level_id,
+                )
+            if level_id:
+                order = "the path default" if strategy == "path_default" else strategy
+                return (
+                    f"Set the teaching order of {_level_label(progress, level_id)} to {order}.",
+                    "strategy",
+                    progress,
+                )
+            return f"Set the path's default teaching order to {strategy}.", "strategy", progress
+
+        if action == "path_rename" and not level_id and not path_unit_id:
+            edit.ensure_editable(store, path_id)
+            clean = " ".join(str(name or "").split())
+            if not clean:
+                raise ValueError("course_edit action 'path_rename' requires name.")
+            with edit.path_lease(store, path_id):
+                progress = LearningService(store).rename_path(path_id, clean)
+            return f"Renamed the Mastery Path to {clean}.", "outline", progress
+
+        before = store.load(path_id)
+        before_ids = (
+            {kp.id for module in before.modules for kp in module.knowledge_points}
+            if before is not None
+            else set()
+        )
+
+        def apply(modules: list[dict[str, Any]]) -> None:
+            if action == "path_add_unit":
+                edit.add_unit(
+                    modules,
+                    name,
+                    [str(item) for item in levels or []],
+                    after_unit_id=path_unit_id,
+                )
+            elif action == "path_add_level":
+                edit.add_level(
+                    modules,
+                    name,
+                    unit_id=path_unit_id,
+                    after_level_id=level_id,
+                    kp_type=level_type,
+                )
+            elif action == "path_split_level":
+                if not level_id:
+                    raise edit.OutlineEditError(
+                        "course_edit action 'path_split_level' requires level_id."
+                    )
+                edit.split_level(
+                    modules, level_id, name, rename_to=rename_to, kp_type=level_type
+                )
+            else:
+                edit.rename(modules, name, unit_id=path_unit_id, level_id=level_id)
+
+        progress = edit.apply_outline_edit(store, path_id, apply)
+    except PermissionError as exc:
+        # An author's outline (OutlineLockedError) or a closed author path
+        # (InstanceUnavailableError): refused with the reason, as the REST
+        # outline editor refuses it.
+        raise ValueError(str(exc)) from exc
+    except MasteryInteractionError as exc:
+        raise ValueError(str(exc)) from exc
+    except KeyError as exc:
+        raise ValueError(f"Mastery Path {path_id!r} was not found.") from exc
+    added = [
+        kp.id
+        for module in progress.modules
+        for kp in module.knowledge_points
+        if kp.id not in before_ids
+    ]
+    after_ids = {kp.id for module in progress.modules for kp in module.knowledge_points}
+    replaced = [kp_id for kp_id in before_ids if kp_id not in after_ids]
+    described = "; ".join(_level_label(progress, kp_id) for kp_id in added)
+    messages = {
+        "path_add_unit": "Added a unit to the Mastery Path",
+        "path_add_level": "Added a level to the Mastery Path",
+        "path_split_level": "Split the level",
+        "path_rename": "Renamed it on the Mastery Path",
+    }
+    message = messages[action] + (f"; new or renamed levels: {described}." if described else ".")
+    if replaced:
+        # A renamed level is a different objective to the engine: the old
+        # one's evidence does not carry over. Say so rather than hide it.
+        message += (
+            " A renamed level counts as a new level: its earlier progress no longer "
+            "counts and it starts unstudied."
+        )
+    return message, "outline", progress
+
+
 async def course_edit(
     action: CourseEditAction,
     *,
@@ -331,6 +544,14 @@ async def course_edit(
     units: list[dict[str, object]] | None = None,
     unit_id: str = "",
     covered: bool = False,
+    path_id: str = "",
+    name: str = "",
+    levels: list[Any] | None = None,
+    path_unit_id: str = "",
+    level_id: str = "",
+    rename_to: str = "",
+    strategy: str = "",
+    level_type: str = "",
 ) -> ToolResult:
     """Apply one closed-set edit to the bound course through CourseService."""
     course_id = _require_course_id(_course_id)
@@ -347,6 +568,32 @@ async def course_edit(
     )
 
     service = get_course_service()
+    if clean_action in COURSE_PATH_ACTIONS:
+        course = await asyncio.to_thread(service.get, course_id)
+        target = _attached_path_id(course, path_id)
+        message, changed, progress = await asyncio.to_thread(
+            _edit_attached_path,
+            clean_action,
+            target,
+            name=str(name or ""),
+            levels=levels if isinstance(levels, list) else None,
+            path_unit_id=str(path_unit_id or "").strip(),
+            level_id=str(level_id or "").strip(),
+            rename_to=str(rename_to or ""),
+            strategy=str(strategy or "").strip(),
+            level_type=str(level_type or "").strip(),
+        )
+        return ToolResult(
+            content=message,
+            metadata={
+                "course_id": course_id,
+                "action": clean_action,
+                "path_id": target,
+                "changed": changed,
+                "path_revision": progress.version,
+            },
+        )
+
     if clean_action == "attach":
         clean_kind = str(kind or "").strip()
         clean_ref = str(ref_id or "").strip()
@@ -616,7 +863,10 @@ class CourseEditTool(BaseTool):
                 "Edit the bound course using one safe action: attach/detach a reference, "
                 "create an empty notebook or reading workspace and attach it, "
                 "replace learner instructions or the syllabus, toggle learner-directed unit "
-                "coverage, or append an assistant learner note."
+                "coverage, append an assistant learner note, or change a Mastery Path "
+                "attached to this course (path_add_unit, path_add_level, path_split_level, "
+                "path_rename, path_teaching_strategy). New levels start unstudied; "
+                "existing levels keep their progress."
             ),
             parameters=[
                 ToolParameter(
@@ -700,6 +950,83 @@ class CourseEditTool(BaseTool):
                     description="Learner-decided coverage value for cover.",
                     required=False,
                 ),
+                ToolParameter(
+                    name="path_id",
+                    type="string",
+                    description=(
+                        "path_* actions: the attached Mastery Path (path_id from "
+                        "course_overview). Optional when exactly one path is attached."
+                    ),
+                    required=False,
+                ),
+                ToolParameter(
+                    name="name",
+                    type="string",
+                    description=(
+                        "path_add_unit: the unit's name; path_add_level / path_split_level: "
+                        "the new level's name; path_rename: the new name (of the level, "
+                        "unit, or the path itself when neither is given)."
+                    ),
+                    required=False,
+                ),
+                ToolParameter(
+                    name="levels",
+                    type="array",
+                    description="path_add_unit: names of the new unit's levels, in order (at least one).",
+                    required=False,
+                    items={"type": "string"},
+                ),
+                ToolParameter(
+                    name="path_unit_id",
+                    type="string",
+                    description=(
+                        "Mastery Path unit id. path_add_level: append to this unit; "
+                        "path_add_unit: insert after this unit (else at the end); "
+                        "path_rename: rename this unit."
+                    ),
+                    required=False,
+                ),
+                ToolParameter(
+                    name="level_id",
+                    type="string",
+                    description=(
+                        "Mastery Path level id. path_add_level: insert right after it; "
+                        "path_split_level: the level to split; path_rename: rename it; "
+                        "path_teaching_strategy: set that level's own order (omit for the "
+                        "path default)."
+                    ),
+                    required=False,
+                ),
+                ToolParameter(
+                    name="rename_to",
+                    type="string",
+                    description=(
+                        "path_split_level: optional new name for the original level, "
+                        "describing what it still covers (restarts that level's progress; "
+                        "omit to keep it)."
+                    ),
+                    required=False,
+                ),
+                ToolParameter(
+                    name="strategy",
+                    type="string",
+                    description=(
+                        "path_teaching_strategy: 'probe_first' (examples/questions first, "
+                        "explain when stuck — 先例题后讲解), 'teach_first' (explain, then "
+                        "check — 先讲后测), or 'path_default' to drop one level's own order."
+                    ),
+                    required=False,
+                    enum=list(_TEACHING_STRATEGIES),
+                ),
+                ToolParameter(
+                    name="level_type",
+                    type="string",
+                    description=(
+                        "path_add_level / path_split_level: knowledge type of the new "
+                        "level (default concept)."
+                    ),
+                    required=False,
+                ),
             ],
         )
 
@@ -716,6 +1043,14 @@ class CourseEditTool(BaseTool):
             units=kwargs.get("units"),
             unit_id=str(kwargs.get("unit_id") or ""),
             covered=bool(kwargs.get("covered", False)),
+            path_id=str(kwargs.get("path_id") or ""),
+            name=str(kwargs.get("name") or ""),
+            levels=kwargs.get("levels"),
+            path_unit_id=str(kwargs.get("path_unit_id") or ""),
+            level_id=str(kwargs.get("level_id") or ""),
+            rename_to=str(kwargs.get("rename_to") or ""),
+            strategy=str(kwargs.get("strategy") or ""),
+            level_type=str(kwargs.get("level_type") or ""),
         )
 
 

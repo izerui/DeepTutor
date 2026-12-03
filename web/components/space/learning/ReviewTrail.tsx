@@ -33,7 +33,7 @@ const INTERVAL_TYPES: ReviewIntervalType[] = [
   "procedure",
   "design",
 ];
-const BASELINE_INTERVALS: Record<ReviewIntervalType, number[]> = {
+export const BASELINE_INTERVALS: Record<ReviewIntervalType, number[]> = {
   memory: [0, 1, 3, 7, 14, 30, 60],
   concept: [3, 7, 14, 30],
   procedure: [3, 7, 14],

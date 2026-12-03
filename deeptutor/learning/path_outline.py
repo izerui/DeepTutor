@@ -128,6 +128,7 @@ def path_outline(
     it the way the mastery router's reads do); ``due_reviews`` counts from it.
     """
     moment = time.time() if now is None else now
+    overrides = policy.objective_strategy_overrides(progress)
     modules: list[dict[str, Any]] = []
     ordinal = 0
     mastered_total = 0
@@ -145,6 +146,10 @@ def path_outline(
                     "needs_reassessment": policy.needs_reassessment(progress, kp),
                     "learner_override": kp.id in progress.learner_mastery_overrides,
                     "deferred": kp.id in progress.deferred_objectives,
+                    # The level's teaching order ("学习方式"): its own when
+                    # set, else the path default.
+                    "teaching_strategy": policy.effective_teaching_strategy(progress, kp.id),
+                    "strategy_override": kp.id in overrides,
                 }
             )
         mastered = sum(1 for point in points if point["status"] == "mastered")
@@ -167,6 +172,10 @@ def path_outline(
         "path_id": progress.book_id,
         "name": policy.path_display_name(progress),
         "confirmed_at": confirmed_at,
+        "teaching_strategy": policy.path_teaching_strategy(progress),
+        # A copy of an author's path: its outline is the author's and cannot
+        # be edited here (the teaching order still can).
+        "outline_locked": progress.origin is not None,
         "modules": modules,
         "current": current_objective(progress),
         "totals": {"mastered": mastered_total, "total": ordinal},

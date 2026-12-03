@@ -16,8 +16,17 @@ interface CourseDialogProps {
     color: string;
     default_capability: string;
     default_persona: string;
+    /** New subjects only: what the learner has to start from (prototype ln-newsub). */
+    starting_point?: StartingPoint;
   }) => Promise<void>;
 }
+
+export type StartingPoint = "material" | "path" | "nothing";
+const STARTING_POINTS: { value: StartingPoint; label: string }[] = [
+  { value: "material", label: "A textbook or handouts" },
+  { value: "path", label: "A Mastery Path I already have" },
+  { value: "nothing", label: "Nothing yet, talk to the tutor first" },
+];
 
 /**
  * Modes a course may open its conversations in.
@@ -45,6 +54,7 @@ export default function CourseDialog({
   const [color, setColor] = useState(DEFAULT_COURSE_COLORS[0]);
   const [defaultCapability, setDefaultCapability] = useState("");
   const [defaultPersona, setDefaultPersona] = useState("");
+  const [startingPoint, setStartingPoint] = useState<StartingPoint>("material");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -55,6 +65,7 @@ export default function CourseDialog({
     setColor(course?.color ?? DEFAULT_COURSE_COLORS[0]);
     setDefaultCapability(course?.default_capability ?? "");
     setDefaultPersona(course?.default_persona ?? "");
+    setStartingPoint("material");
     setError("");
   }, [course, open]);
 
@@ -71,6 +82,7 @@ export default function CourseDialog({
         color,
         default_capability: defaultCapability,
         default_persona: defaultPersona.trim(),
+        ...(course ? {} : { starting_point: startingPoint }),
       });
       onClose();
     } catch (reason) {
@@ -111,18 +123,46 @@ export default function CourseDialog({
 
         <label className="block">
           <span className="mb-1.5 block text-[12px] font-medium text-[var(--foreground)]">
-            {t("Description")}
+            {course ? t("Description") : t("How far do you want to get")}
           </span>
           <textarea
             value={description}
             maxLength={300}
             rows={3}
             onChange={(event) => setDescription(event.target.value)}
-            placeholder={t("What are you learning in this subject?")}
+            placeholder={
+              course
+                ? t("What are you learning in this subject?")
+                : t("e.g. Math I for the graduate exam, able to do the mid-level past papers")
+            }
             className="w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[13px] leading-relaxed outline-none transition-colors focus:border-[var(--ring)]"
           />
         </label>
 
+        {!course ? (
+          <fieldset>
+            <legend className="mb-2 text-[12px] font-medium text-[var(--foreground)]">{t("What do you have")}</legend>
+            <div role="radiogroup" className="flex flex-wrap gap-2">
+              {STARTING_POINTS.map((option) => (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="radio"
+                  aria-checked={startingPoint === option.value}
+                  onClick={() => setStartingPoint(option.value)}
+                  className={`rounded-full border px-3 py-1.5 text-[13px] transition-colors ${
+                    startingPoint === option.value
+                      ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
+                      : "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]"
+                  }`}
+                >
+                  {t(option.label)}
+                </button>
+              ))}
+            </div>
+          </fieldset>
+        ) : null}
+        <MoreSettings collapsed={!course}>
         <fieldset>
           <legend className="mb-2 text-[12px] font-medium text-[var(--foreground)]">
             {t("Book-spine color")}
@@ -191,6 +231,7 @@ export default function CourseDialog({
           </p>
         </fieldset>
 
+        </MoreSettings>
         {error ? (
           <p role="alert" className="text-[12px] text-[var(--destructive)]">
             {error}
@@ -215,10 +256,24 @@ export default function CourseDialog({
               ? t("Saving...")
               : course
                 ? t("Save changes")
-                : t("Create subject")}
+                : t("Create and agree the outline with the tutor")}
           </button>
         </div>
       </form>
     </Modal>
+  );
+}
+
+/** New subjects keep the colour and conversation defaults one click away, as the prototype asks for less up front. */
+function MoreSettings({ collapsed, children }: { collapsed: boolean; children: React.ReactNode }) {
+  const { t } = useTranslation();
+  if (!collapsed) return <>{children}</>;
+  return (
+    <details className="group space-y-4">
+      <summary className="cursor-pointer list-none text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+        {t("More settings")}
+      </summary>
+      <div className="mt-4 space-y-5">{children}</div>
+    </details>
   );
 }

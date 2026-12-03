@@ -96,7 +96,9 @@ export function TodayList({
   courseId,
   onStage,
   onAskAssistant,
+  courseName = "",
 }: {
+  courseName?: string;
   open: boolean;
   onClose: () => void;
   items: CourseTodayItem[];
@@ -190,9 +192,10 @@ export function TodayList({
     return { item, title, detail, action };
   });
   return (
-    <Modal isOpen={open} onClose={onClose} title={t("Today's list")} width="md">
+    <Modal isOpen={open} onClose={onClose} title={t("Today's list")} placement="right">
       <div className="p-5">
         <p className="mb-4 text-[12px] text-[var(--muted-foreground)]">
+          {courseName ? `${courseName} · ` : ""}
           {t("The course assistant uses the same order.")}
         </p>
         {rows.length === 0 ? (

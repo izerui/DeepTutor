@@ -15,6 +15,8 @@ interface ModalProps {
   closeOnBackdrop?: boolean;
   closeOnEscape?: boolean;
   showCloseButton?: boolean;
+  /** ``right``: a panel sliding in from the right edge (prototype ``.drawer``). */
+  placement?: "center" | "right";
 }
 
 const widthClasses = {
@@ -48,6 +50,7 @@ export default function Modal({
   closeOnBackdrop = true,
   closeOnEscape = true,
   showCloseButton = true,
+  placement = "center",
 }: ModalProps) {
   const { t } = useTranslation();
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -130,7 +133,11 @@ export default function Modal({
       // mousedown rather than click so dragging out of an input doesn't
       // accidentally close on mouseup.
       onMouseDown={handleBackdropMouseDown}
-      className="fixed inset-0 bg-[var(--overlay)] backdrop-blur-sm flex items-center justify-center z-50 animate-in fade-in"
+      className={
+        placement === "right"
+          ? "fixed inset-0 z-50 flex justify-end bg-[var(--overlay)] animate-in fade-in"
+          : "fixed inset-0 bg-[var(--overlay)] backdrop-blur-sm flex items-center justify-center z-50 animate-in fade-in"
+      }
     >
       <div
         ref={dialogRef}
@@ -140,7 +147,11 @@ export default function Modal({
         aria-label={hasTitle ? undefined : (title ?? t("Dialog"))}
         onKeyDown={handleKeyDown}
         onMouseDown={(e) => e.stopPropagation()}
-        className={`bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl ${widthClasses[width]} max-h-[90vh] flex flex-col animate-in zoom-in-95`}
+        className={
+          placement === "right"
+            ? "flex h-full w-[420px] max-w-full flex-col border-l border-[var(--border)] bg-[var(--card)] shadow-2xl animate-drawer-in"
+            : `bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl ${widthClasses[width]} max-h-[90vh] flex flex-col animate-in zoom-in-95`
+        }
       >
         {/* Header */}
         {(hasTitle || showCloseButton) && (

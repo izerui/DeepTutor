@@ -257,6 +257,9 @@ class PracticeInsightEvent(BaseModel):
     correct: bool | None = None
     self_report: bool = False
     answer: str = ""
+    # Why this attempt was wrong, written when it was answered (empty before
+    # this existed, for right answers, or when the task model had nothing).
+    reason: str = ""
 
 
 class PracticeMasteryAttempt(BaseModel):
@@ -325,6 +328,41 @@ async def practice_insight(entry_id: int):
         "preview": insight.schedule_preview(state, time.time()),
         "mastery": mastery or tag,
     }
+
+
+class MistakeReasonRequest(AnswerRequest):
+    """The wrong answer, and the review ID it is (or will be) saved under."""
+
+    request_id: str = Field(min_length=16, max_length=100, pattern=r"^[a-zA-Z0-9_-]+$")
+
+
+class MistakeReasonResponse(BaseModel):
+    reason: str = ""
+    # When the same kind of mistake was made before: that attempt's time.
+    same_as_at: float | None = None
+
+
+@router.post("/questions/{entry_id}/mistake-reason", response_model=MistakeReasonResponse)
+async def mistake_reason(entry_id: int, payload: MistakeReasonRequest):
+    """One sentence on why this answer is wrong (prototype 这次的错因).
+
+    Call it with a checked-wrong answer before its review is saved, using the
+    request ID the review will be saved under, or after saving a review rated
+    "again"/"hard". The reason is stored on that review and shows in the
+    question's timeline. An empty reason means the task model had none.
+    """
+    from deeptutor.services.practice import mistake_reason as reasons
+
+    entry = await _entry(entry_id)
+    try:
+        return await reasons.explain(
+            PracticeStore(get_sqlite_session_store().db_path),
+            entry,
+            payload.request_id,
+            payload.answer,
+        )
+    except reasons.MistakeReasonError as exc:
+        raise HTTPException(422, str(exc)) from exc
 
 
 @router.post("/questions/{entry_id}/check")

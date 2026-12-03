@@ -566,6 +566,11 @@ def _profile_status(
         }
     from deeptutor.learning.teaching import teaching_guidance
 
+    from deeptutor.learning.policy import (
+        effective_teaching_strategy,
+        objective_strategy_overrides,
+    )
+
     objective_id = (
         next_objective(progress).knowledge_point_id
         if knowledge_point_id is None
@@ -578,6 +583,14 @@ def _profile_status(
             "time_budget": profile.time_budget,
             "preferences": profile.preferences,
             "teaching_strategy": profile.teaching_strategy,
+            # Local extension (2026-12-03): levels with their own teaching
+            # order, and the order that applies to the current objective.
+            "objective_strategies": objective_strategy_overrides(progress),
+            "current_objective_teaching_strategy": (
+                effective_teaching_strategy(progress, objective_id)
+                if objective_id
+                else profile.teaching_strategy
+            ),
             "notes": profile.notes,
             **teaching_guidance(profile, objective_id, include_history=include_teaching_history),
         },
@@ -2962,6 +2975,28 @@ class MasteryProfileTool(BaseTool):
                     required=False,
                 ),
                 ToolParameter(
+                    name="strategy_objective_id",
+                    type="string",
+                    description=(
+                        "Knowledge point id whose own teaching order to set with "
+                        "objective_teaching_strategy (one level only; the path default "
+                        "stays). Requires expected_revision."
+                    ),
+                    required=False,
+                ),
+                ToolParameter(
+                    name="objective_teaching_strategy",
+                    type="string",
+                    description=(
+                        "Teaching order for strategy_objective_id: 'probe_first' (try "
+                        "examples/questions first, explain when stuck), 'teach_first' "
+                        "(explain, then check), or 'path_default' to remove that level's "
+                        "own order. Only when the learner asks for it for that level."
+                    ),
+                    required=False,
+                    enum=["probe_first", "teach_first", "path_default"],
+                ),
+                ToolParameter(
                     name="teaching_updates",
                     type="array",
                     required=False,
@@ -3026,7 +3061,26 @@ class MasteryProfileTool(BaseTool):
         }
         updates = kwargs.get("teaching_updates")
         clear_fields = kwargs.get("clear_fields")
-        if not fields and updates is None and not clear_fields:
+        objective_kp = str(kwargs.get("strategy_objective_id") or "").strip()
+        objective_order = str(kwargs.get("objective_teaching_strategy") or "").strip()
+        if bool(objective_kp) != bool(objective_order):
+            return ToolResult(
+                content=(
+                    "strategy_objective_id and objective_teaching_strategy go together: "
+                    "name the level and its teaching order."
+                ),
+                success=False,
+            )
+        if objective_order and objective_order not in {
+            "probe_first",
+            "teach_first",
+            "path_default",
+        }:
+            return ToolResult(
+                content="objective_teaching_strategy must be probe_first, teach_first or path_default.",
+                success=False,
+            )
+        if not fields and updates is None and not clear_fields and not objective_kp:
             return ToolResult(
                 content=(
                     "mastery_profile needs at least one of prior_knowledge, "
@@ -3047,6 +3101,59 @@ class MasteryProfileTool(BaseTool):
         service = _new_service()
         from deeptutor.learning.storage import LearningStoreError
 
+        expected_revision = kwargs.get("expected_revision")
+        objective_changed: list[str] = []
+        if objective_kp:
+            # Local extension (2026-12-03): one level's own teaching order.
+            if type(expected_revision) is not int or expected_revision < 0:
+                return ToolResult(
+                    content="objective_teaching_strategy requires the current path_revision.",
+                    success=False,
+                )
+            from deeptutor.learning.service import MasteryInteractionError
+
+            try:
+                before = expected_revision
+                progress = service.set_teaching_strategy(
+                    path_id,
+                    None if objective_order == "path_default" else objective_order,
+                    kp_id=objective_kp,
+                    expected_revision=expected_revision,
+                    session_id=_resolve_session_id(kwargs),
+                    turn_id=_resolve_turn_id(kwargs),
+                )
+            except (ValueError, LearningStoreError, MasteryInteractionError) as exc:
+                return ToolResult(content=str(exc), success=False)
+            except KeyError:
+                return ToolResult(
+                    content="The bound mastery path no longer exists. Refresh the current path.",
+                    success=False,
+                )
+            if progress.version != before:
+                objective_changed.append(f"objective_strategies.{objective_kp}")
+                # This call's own write advanced the revision; the rest of
+                # the call is fenced against the revision it produced.
+                expected_revision = progress.version
+            if not fields and updates is None and not clear_fields:
+                receipt = kwargs.get("_profile_recorded")
+                if callable(receipt):
+                    receipt(
+                        {
+                            "path_id": path_id,
+                            "path_revision": progress.version,
+                            "updated_fields": objective_changed,
+                        }
+                    )
+                return _json_result(
+                    {
+                        "status": "recorded",
+                        "path_revision": progress.version,
+                        "updated_fields": objective_changed,
+                        **_profile_status(progress, objective_kp),
+                    },
+                    meta_key="mastery_profile",
+                )
+
         try:
             progress, changed = service.record_learner_profile(
                 path_id,
@@ -3054,7 +3161,7 @@ class MasteryProfileTool(BaseTool):
                 session_id=_resolve_session_id(kwargs),
                 turn_id=_resolve_turn_id(kwargs),
                 teaching_updates=updates,
-                expected_revision=kwargs.get("expected_revision"),
+                expected_revision=expected_revision,
                 learner_message=str(kwargs.get("_learner_message") or ""),
                 clear_fields=clear_fields,
                 clear_request=kwargs.get("clear_request") or "",
@@ -3077,7 +3184,7 @@ class MasteryProfileTool(BaseTool):
                 "path_revision": progress.version,
                 # What actually changed, not what was passed: re-sending an
                 # unchanged answer must not read back as new information.
-                "updated_fields": changed,
+                "updated_fields": [*objective_changed, *changed],
                 **_profile_status(progress),
             },
             meta_key="mastery_profile",

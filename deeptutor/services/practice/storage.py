@@ -88,6 +88,25 @@ def initialize_practice(conn: sqlite3.Connection) -> None:
             WHERE entry_id = NEW.id AND (OLD.is_correct = 1 OR OLD.result = 'ungraded');
         END;
     """)
+    # Why a wrong review went wrong (one sentence, written by the task model)
+    # and the earlier mistake it repeats. Nullable: old events never had one.
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(practice_review_events)")}
+    if "mistake_reason" not in columns:
+        conn.execute("ALTER TABLE practice_review_events ADD COLUMN mistake_reason TEXT")
+    if "mistake_same_as_at" not in columns:
+        conn.execute("ALTER TABLE practice_review_events ADD COLUMN mistake_same_as_at REAL")
+    # A reason written before its review is saved (the result block asks as
+    # soon as the answer is checked) waits here for that review's request ID.
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS practice_mistake_reasons (
+            request_id TEXT PRIMARY KEY,
+            entry_id INTEGER NOT NULL REFERENCES notebook_entries(id) ON DELETE CASCADE,
+            answer TEXT NOT NULL,
+            reason TEXT NOT NULL,
+            same_as_at REAL,
+            created_at REAL NOT NULL
+        )
+    """)
     if not existing:
         # Additive migration: original IDs, answers, timestamps and categories stay intact.
         conn.execute("""
@@ -340,9 +359,30 @@ class PracticeStore:
                 "mastered": rating in {"good", "easy"},
             }
             conn.execute(
-                "INSERT INTO practice_review_events VALUES(?, ?, ?, ?, ?, ?)",
+                "INSERT INTO practice_review_events"
+                "(request_id, entry_id, rating, answer, reviewed_at, outcome_json)"
+                " VALUES(?, ?, ?, ?, ?, ?)",
                 (request_id, entry_id, rating, answer, now, json.dumps(outcome)),
             )
+            pending = conn.execute(
+                "SELECT * FROM practice_mistake_reasons WHERE request_id=?", (request_id,)
+            ).fetchone()
+            if pending:
+                from .mistake_reason import is_wrong_outcome
+
+                if (
+                    pending["entry_id"] == entry_id
+                    and pending["answer"] == answer
+                    and is_wrong_outcome(outcome)
+                ):
+                    conn.execute(
+                        "UPDATE practice_review_events SET mistake_reason=?, mistake_same_as_at=?"
+                        " WHERE request_id=?",
+                        (pending["reason"], pending["same_as_at"], request_id),
+                    )
+                conn.execute(
+                    "DELETE FROM practice_mistake_reasons WHERE request_id=?", (request_id,)
+                )
         return outcome
 
     def stage_import(

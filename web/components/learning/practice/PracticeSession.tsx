@@ -6,17 +6,19 @@ import { randomUuid } from '@/lib/random-uuid'
 import { WorkspaceLabel } from '../LibraryWorkspace'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ArrowLeft, CheckCircle2, Loader2 } from 'lucide-react'
+import { ArrowLeft, CheckCircle2, Flag, Loader2 } from 'lucide-react'
 import { notify } from '@/lib/notifications'
 import { setPendingPrompt } from '@/lib/pending-prompt'
 import { browserPath } from '@/lib/workspace-scope'
-import { QuestionInsight, useReviewDay } from './QuestionInsight'
+import { formatDay, QuestionInsight, useReviewDay } from './QuestionInsight'
 import {
   checkPracticeAnswer,
+  explainPracticeMistake,
   getPracticeQuestion,
   PracticeRequestError,
   savePracticeReview,
   type PracticeInsight,
+  type PracticeMistakeReason,
   type PracticeQuestion,
   type PracticeRef,
   type PracticeRating,
@@ -238,7 +240,7 @@ function PracticeTurn({
   onSkip: () => void
   onBusy: (busy: boolean) => void
 }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const reviewDay = useReviewDay()
   const [question, setQuestion] = useState<PracticeQuestion | null>(null)
   const [answer, setAnswer] = useState('')
@@ -250,6 +252,17 @@ function PracticeTurn({
   const [error, setError] = useState('')
   const [conflict, setConflict] = useState(false)
   const [reload, setReload] = useState(0)
+  // Prototype 这次的错因: written for this wrong answer, separately from the review.
+  const [mistakeReason, setMistakeReason] = useState<
+    'loading' | PracticeMistakeReason | null
+  >(null)
+  const mounted = useRef(true)
+  useEffect(() => {
+    mounted.current = true
+    return () => {
+      mounted.current = false
+    }
+  }, [])
   const pending = useRef(false)
   const submission = useRef<{
     request_id: string
@@ -271,6 +284,18 @@ function PracticeTurn({
       active = false
     }
   }, [id, reload, workspaceId])
+  /** Ask why this answer is wrong; the reason is stored on review ``requestId``. */
+  function explainMistake(requestId: string, shown: boolean) {
+    if (shown) setMistakeReason('loading')
+    void explainPracticeMistake(id, { request_id: requestId, answer }, workspaceId)
+      .then(result => {
+        if (shown && mounted.current) setMistakeReason(result)
+      })
+      .catch(() => {
+        // Never blocks the review: no reason is simply no line.
+        if (shown && mounted.current) setMistakeReason(null)
+      })
+  }
   async function reveal() {
     if (pending.current || !question) return
     pending.current = true
@@ -287,6 +312,20 @@ function PracticeTurn({
       const verdict = await checkPracticeAnswer(id, answer, workspaceId)
       setCorrect(verdict.correct)
       setRevealed(true)
+      if (verdict.correct === false) {
+        // A checked-wrong answer can only be saved as "again", so its review
+        // payload is known now: the reason is written for that request ID and
+        // lands on the review whichever button saves it.
+        const payload = {
+          request_id: randomUuid(),
+          version: question.state.version,
+          rating: 'again' as const,
+          answer,
+          self_report: false,
+        }
+        submission.current = payload
+        explainMistake(payload.request_id, true)
+      }
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err))
     } finally {
@@ -321,6 +360,11 @@ function PracticeTurn({
     submission.current = payload
     try {
       const result = await savePracticeReview(id, payload, workspaceId)
+      // A self-assessed answer rated wrong or shaky: its reason is written for
+      // the question's history (the session has already moved on).
+      if (correct === null && (rating === 'again' || rating === 'hard')) {
+        explainMistake(payload.request_id, false)
+      }
       then?.()
       onSaved(result.due_at, result.rating, again)
     } catch (err) {
@@ -345,6 +389,7 @@ function PracticeTurn({
     setError('')
     setConflict(false)
     setOwnWords(false)
+    setMistakeReason(null)
     submission.current = null
     setReload(value => value + 1)
   }
@@ -381,6 +426,10 @@ function PracticeTurn({
     insight?.mastery?.name,
   ].filter(Boolean)
   const choiceMode = choices.length > 0 && !ownWords
+  const freshReason =
+    correct === false && mistakeReason && mistakeReason !== 'loading' && mistakeReason.reason
+      ? mistakeReason
+      : null
   return (
     <div className="rounded-2xl border border-border bg-card p-5 sm:p-8">
       {position && (
@@ -600,8 +649,27 @@ function PracticeTurn({
                     <Markdown learningTextSize={16} content={entry.explanation} />
                   </div>
                 )}
+                {correct === false && mistakeReason === 'loading' && (
+                  <p role="status" className="mt-3 flex items-center gap-2 text-[12px] text-muted-foreground">
+                    <Loader2 size={13} className="animate-spin" aria-hidden="true" />
+                    {t('Working out what went wrong this time…')}
+                  </p>
+                )}
+                {freshReason && (
+                  <div className="mt-3 flex items-start gap-2 rounded-lg bg-destructive-soft px-3.5 py-2.5 text-destructive-text">
+                    <Flag size={15} className="mt-[3px] shrink-0" aria-hidden="true" />
+                    <span>
+                      {t('What went wrong this time: {{reason}}.', { reason: freshReason.reason })}
+                      {freshReason.same_as_at
+                        ? ` ${t('Same kind of mistake as on {{date}}.', {
+                            date: formatDay(freshReason.same_as_at, i18n.language),
+                          })}`
+                        : ''}
+                    </span>
+                  </div>
+                )}
               </div>
-              {lastAnswer || entry.ai_judgment ? (
+              {lastAnswer || (entry.ai_judgment && !freshReason) ? (
                 <div className="space-y-2 rounded-2xl border border-border bg-[var(--card)] p-4 text-sm">
                   {lastAnswer ? (
                     <p>
@@ -609,7 +677,8 @@ function PracticeTurn({
                       <span className="font-medium">{lastAnswer}</span>
                     </p>
                   ) : null}
-                  {entry.ai_judgment ? (
+                  {/* The original attempt's judgment, until a reason for this answer exists. */}
+                  {entry.ai_judgment && !freshReason ? (
                     <div>
                       <p className="mb-1 text-muted-foreground">{t('AI Judgment')}</p>
                       <Markdown learningTextSize={15} content={entry.ai_judgment} allowHtml={false} />

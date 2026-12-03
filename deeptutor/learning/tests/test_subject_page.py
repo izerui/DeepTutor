@@ -354,3 +354,125 @@ def test_probe_first_untouched_level_has_only_the_check(tmp_path):
     store.save(_progress())
     assert [(s["kind"], s["status"]) for s in _steps(store)["steps"]] == [("check", "active")]
     assert objective_steps(store.load("p1"), "missing", interactions=[], events=[]) is None
+
+
+# ── per-level teaching order ("学习方式", 2026-12-03) ───────────────────────
+
+
+def test_a_level_can_have_its_own_teaching_order(tmp_path):
+    store = LearningStore(root=tmp_path)
+    progress = _progress()
+    progress.learner_profile = LearnerProfile(
+        teaching_strategy="probe_first", objective_strategies={"a": "teach_first"}
+    )
+    store.save(progress)
+    loaded = store.load("p1")
+
+    assert policy.effective_teaching_strategy(loaded, "a") == "teach_first"
+    assert policy.effective_teaching_strategy(loaded, "c") == "probe_first"
+    assert policy.next_objective(loaded).action == "teach"
+    steps = _steps(store)
+    assert steps["teaching_strategy"] == "teach_first" and steps["strategy_override"] is True
+    assert [s["kind"] for s in steps["steps"]] == ["explanation", "check"]
+
+    outline = path_outline(loaded, confirmed_at=None)
+    assert outline["teaching_strategy"] == "probe_first" and outline["outline_locked"] is False
+    levels = {kp["id"]: kp for module in outline["modules"] for kp in module["knowledge_points"]}
+    assert (levels["a"]["teaching_strategy"], levels["a"]["strategy_override"]) == ("teach_first", True)
+    assert (levels["c"]["teaching_strategy"], levels["c"]["strategy_override"]) == ("probe_first", False)
+
+
+def test_a_teach_first_path_can_keep_one_level_examples_first(tmp_path):
+    progress = _progress()
+    progress.learner_profile = LearnerProfile(
+        teaching_strategy="teach_first", objective_strategies={"a": "probe_first"}
+    )
+    assert policy.next_objective(progress).action == "probe"
+    progress.learner_mastery_overrides["a"] = LearnerMasteryOverride(knowledge_point_id="a")
+    assert policy.next_objective(progress).knowledge_point_id == "b"
+    assert policy.next_objective(progress).action == "teach"
+
+
+def test_overrides_for_objectives_no_longer_on_the_path_are_ignored_and_dropped(tmp_path):
+    store = LearningStore(root=tmp_path)
+    progress = _progress()
+    progress.learner_profile = LearnerProfile(objective_strategies={"a": "teach_first", "gone": "teach_first"})
+    assert policy.objective_strategy_overrides(progress) == {"a": "teach_first"}
+    assert policy.effective_teaching_strategy(progress, "gone") == "probe_first"
+    store.save(progress)
+
+    # Removing "a" from the outline drops its override with its other state.
+    kept = store.load("p1").modules
+    kept[0].knowledge_points = [kept[0].knowledge_points[1]]
+    LearningService(store).replace_modules_for_path("p1", kept)
+    assert store.load("p1").learner_profile.objective_strategies == {}
+
+
+def test_profiles_written_before_per_level_orders_still_load():
+    profile = LearnerProfile.model_validate({"teaching_strategy": "teach_first", "notes": "x"})
+    assert profile.objective_strategies == {}
+    assert LearnerProfile().is_empty()
+    assert not LearnerProfile(objective_strategies={"a": "teach_first"}).is_empty()
+
+
+def test_set_teaching_strategy_sets_clears_and_fences(tmp_path):
+    from deeptutor.learning.storage import LearningConflictError
+
+    store = LearningStore(root=tmp_path)
+    store.save(_progress())
+    service = LearningService(store)
+    start = store.load("p1").version
+
+    progress = service.set_teaching_strategy("p1", "teach_first", kp_id="c")
+    assert progress.learner_profile.objective_strategies == {"c": "teach_first"}
+    assert progress.version == start + 1
+    # The same value again changes nothing and does not advance the revision.
+    assert service.set_teaching_strategy("p1", "teach_first", kp_id="c").version == start + 1
+
+    progress = service.set_teaching_strategy("p1", "teach_first")
+    assert progress.learner_profile.teaching_strategy == "teach_first"
+    progress = service.set_teaching_strategy("p1", None, kp_id="c")
+    assert progress.learner_profile.objective_strategies == {}
+    assert policy.effective_teaching_strategy(progress, "c") == "teach_first"
+
+    with pytest.raises(MasteryInteractionError):
+        service.set_teaching_strategy("p1", "teach_first", kp_id="missing")
+    with pytest.raises(ValueError):
+        service.set_teaching_strategy("p1", "lecture_only", kp_id="c")
+    with pytest.raises(ValueError):
+        service.set_teaching_strategy("p1", None)
+    with pytest.raises(LearningConflictError):
+        service.set_teaching_strategy("p1", "probe_first", kp_id="c", expected_revision=0)
+    events = [event.event_type for event in store.list_events_of_types("p1", ("path.teaching_strategy_changed",))]
+    assert len(events) == 3
+
+
+# ── last review time on the review list (2026-12-03) ────────────────────────
+
+
+def test_reviews_carry_when_the_objective_was_last_reviewed():
+    from deeptutor.api.routers.mastery_path import _review_queue
+    from deeptutor.learning.models import LearningEvidence, RepetitionState, ReviewTask
+
+    progress = _progress()
+    now = time.time()
+    for kp_id in ("a", "b"):
+        progress.mastery_levels[kp_id] = 0.95
+    progress.learning_evidence = [
+        LearningEvidence(knowledge_point_id="a", assessment_type="quiz", result="correct", timestamp=now - 5 * DAY),
+        LearningEvidence(knowledge_point_id="b", assessment_type="quiz", result="correct", timestamp=now - 3 * DAY),
+    ]
+    progress.review_queue = [
+        ReviewTask(
+            id="review_a", knowledge_point_id="a", knowledge_type=KnowledgeType.PROCEDURE, due_at=now,
+            priority=1, state=RepetitionState(next_review_at=now, last_review_at=now - 2 * DAY),
+        ),
+        ReviewTask(
+            id="review_b", knowledge_point_id="b", knowledge_type=KnowledgeType.PROCEDURE, due_at=now,
+            priority=1, state=RepetitionState(next_review_at=now),
+        ),
+    ]
+    reviews = {item["knowledge_point_id"]: item for item in _review_queue(progress, now=now)}
+    # A review sets it; before the first review, the assessment that scheduled it.
+    assert reviews["a"]["last_reviewed_at"] == pytest.approx(now - 2 * DAY)
+    assert reviews["b"]["last_reviewed_at"] == pytest.approx(now - 3 * DAY)

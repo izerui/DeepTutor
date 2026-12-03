@@ -55,6 +55,8 @@ export interface PracticeInsightEvent {
   correct: boolean | null
   self_report: boolean
   answer: string
+  /** Why this attempt was wrong, when one was written for it. */
+  reason?: string
 }
 export interface PracticeMastery {
   source: 'path' | 'tag'
@@ -161,6 +163,24 @@ export const savePracticeReview = (
     json(body),
     workspaceId
   )
+/** Prototype 这次的错因: one sentence on this wrong answer, and the earlier mistake it repeats. */
+export interface PracticeMistakeReason {
+  /** Empty when the task model had nothing to say. */
+  reason: string
+  /** When the same kind of mistake was made before (seconds), else null. */
+  same_as_at: number | null
+}
+/**
+ * Ask why an answer is wrong. ``request_id`` is the review it is (or will be)
+ * saved under: call it with a checked-wrong answer before saving, or after a
+ * self-assessed review rated "again"/"hard". The reason is stored on that review.
+ */
+export const explainPracticeMistake = (
+  id: number,
+  body: { request_id: string; answer: string },
+  workspaceId?: string
+) =>
+  request<PracticeMistakeReason>(`/questions/${id}/mistake-reason`, json(body), workspaceId)
 export function previewPracticeImport(file: File, target: 'bank' | 'mistakes', courseId = '') {
   const data = new FormData()
   data.append('file', file)

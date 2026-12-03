@@ -640,3 +640,135 @@ def test_insight_without_tag_or_path_has_no_mastery_and_hidden_question_is_404(b
     assert body["open_mistake"] is False
     assert body["timeline"][0]["correct"] is None
     assert client.get("/practice/questions/999999/insight").status_code == 404
+
+
+# ── Mistake reasons (prototype 这次的错因 / 和 11 月 20 日是同一类错) ──────────
+
+
+@pytest.fixture
+def reason_llm(monkeypatch):
+    """A scripted task model: each call pops the next reply (or raises it)."""
+    import deeptutor.services.llm as llm
+    from deeptutor.services.settings import interface_settings
+
+    calls: list[dict] = []
+    replies: list = []
+
+    async def complete(**kwargs):
+        calls.append(kwargs)
+        reply = replies.pop(0)
+        if isinstance(reply, Exception):
+            raise reply
+        return reply
+
+    monkeypatch.setattr(llm, "complete", complete)
+    monkeypatch.setattr(interface_settings, "get_response_language", lambda default="en": "zh")
+    return calls, replies
+
+
+def _reason(client, entry_id, request_id, answer="A"):
+    return client.post(
+        f"/practice/questions/{entry_id}/mistake-reason",
+        json={"request_id": request_id, "answer": answer},
+    )
+
+
+def test_mistake_reason_written_before_the_review_lands_on_it(bank, reason_llm):
+    store, repo, client = bank
+    calls, replies = reason_llm
+    entry = seed(store)
+    replies.append('```json\n{"reason": "把 3 当成了 2 + 2 的结果。", "same_as": 0}\n```')
+
+    body = _reason(client, entry["id"], "wrong-attempt-0001").json()
+    assert body == {"reason": "把 3 当成了 2 + 2 的结果", "same_as_at": None}
+    # The model saw the question, the reference, this answer and the first attempt.
+    prompt = calls[0]["prompt"]
+    assert "2 + 2?" in prompt and "# 参考答案\nB" in prompt and "1. 答案：A" in prompt
+    # Asking again (a remount, a retry) reuses it instead of calling the model again.
+    assert _reason(client, entry["id"], "wrong-attempt-0001").json() == body
+    assert len(calls) == 1
+
+    review = {"request_id": "wrong-attempt-0001", "version": 0, "rating": "again", "answer": "A"}
+    assert client.post(f"/practice/questions/{entry['id']}/review", json=review).status_code == 200
+    timeline = client.get(f"/practice/questions/{entry['id']}/insight").json()["timeline"]
+    assert [item["reason"] for item in timeline] == ["", "把 3 当成了 2 + 2 的结果"]
+    with repo.connect() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM practice_mistake_reasons").fetchone()[0] == 0
+
+
+def test_mistake_reason_points_at_the_earlier_mistake_of_the_same_kind(bank, reason_llm):
+    store, repo, client = bank
+    calls, replies = reason_llm
+    entry = seed(store)
+    replies.append('{"reason": "把加法算成了减一", "same_as": 0}')
+    _reason(client, entry["id"], "wrong-attempt-0001")
+    first = repo.review(entry["id"], "wrong-attempt-0001", 0, "again", "A")
+
+    # Saved first, explained after: the reason still reaches the saved review.
+    version = repo.state(entry["id"])["version"]
+    repo.review(entry["id"], "wrong-attempt-0002", version, "again", "A")
+    replies.append('{"reason": "还是把加法算成了减一", "same_as": 2}')
+    body = _reason(client, entry["id"], "wrong-attempt-0002").json()
+    assert body["reason"] == "还是把加法算成了减一"
+    assert body["same_as_at"] == pytest.approx(first["last_review_at"])
+    # The earlier attempt's own reason was offered for comparison; this one was not.
+    assert "2. 答案：A；当时的错因：把加法算成了减一" in calls[1]["prompt"]
+    assert "3. " not in calls[1]["prompt"]
+    timeline = client.get(f"/practice/questions/{entry['id']}/insight").json()["timeline"]
+    assert [item["reason"] for item in timeline][1:] == ["把加法算成了减一", "还是把加法算成了减一"]
+
+
+def test_mistake_reason_only_for_wrong_answers_and_never_fails_the_review(bank, reason_llm):
+    store, repo, client = bank
+    calls, replies = reason_llm
+    entry = seed(store)
+    # A right answer, or a request ID already used for another answer, has none.
+    assert _reason(client, entry["id"], "right-attempt-0001", answer="B").status_code == 422
+    repo.review(entry["id"], "saved-review-0001", 0, "again", "A")
+    assert _reason(client, entry["id"], "saved-review-0001", answer="B").status_code == 422
+    assert _reason(client, 999999, "wrong-attempt-0009").status_code == 404
+    assert calls == []
+
+    # The model failing, timing out or rambling is an empty reason, and nothing is stored.
+    replies.extend([RuntimeError("down"), "not json", '{"reason": "' + "长" * 200 + '"}'])
+    for _ in range(3):
+        assert _reason(client, entry["id"], "wrong-attempt-0003").json() == {
+            "reason": "",
+            "same_as_at": None,
+        }
+    assert len(calls) == 3
+    with repo.connect() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM practice_mistake_reasons").fetchone()[0] == 0
+
+
+def test_self_assessed_reviews_get_a_reason_once_rated_hard_or_again(bank, reason_llm):
+    store, repo, client = bank
+    _, replies = reason_llm
+    entry = seed(store, question_type="short_answer", options={}, correct_answer="Four")
+    # Nothing to check before the rating: a self-assessed answer waits for its review.
+    assert _reason(client, entry["id"], "own-words-00000001", answer="Three").status_code == 422
+    repo.review(entry["id"], "own-words-00000001", 0, "hard", "Three", self_report=True)
+    replies.append('{"reason": "没有把两个 2 加起来", "same_as": 0}')
+    assert _reason(client, entry["id"], "own-words-00000001", answer="Three").json()["reason"] == (
+        "没有把两个 2 加起来"
+    )
+    version = repo.state(entry["id"])["version"]
+    repo.review(entry["id"], "own-words-00000002", version, "good", "Four", self_report=True)
+    assert _reason(client, entry["id"], "own-words-00000002", answer="Four").status_code == 422
+
+
+def test_mistake_reason_columns_are_added_to_existing_review_history(bank):
+    store, repo, _ = bank
+    entry = seed(store)
+    repo.review(entry["id"], "legacy-review-0001", 0, "again", "A")
+    with repo.connect() as conn:
+        conn.execute("ALTER TABLE practice_review_events DROP COLUMN mistake_reason")
+        conn.execute("ALTER TABLE practice_review_events DROP COLUMN mistake_same_as_at")
+        conn.execute("DROP TABLE practice_mistake_reasons")
+    SQLiteSessionStore(store.db_path)
+    SQLiteSessionStore(store.db_path)
+    with repo.connect() as conn:
+        row = conn.execute("SELECT * FROM practice_review_events").fetchone()
+        assert row["answer"] == "A" and row["mistake_reason"] is None
+    version = repo.state(entry["id"])["version"]
+    repo.review(entry["id"], "after-upgrade-0001", version, "again", "A")
