@@ -48,10 +48,7 @@ html[data-theme="dark"] {
 }
 #modal .box { max-height:min(820px,90vh); box-shadow:var(--sh-pop) }
 .wlist { border-radius:12px 0 0 12px }
-.witem { border:1px solid transparent; border-radius:8px }
-.witem.on,.side button.on,.sit.on,.tb tbody tr:is(.on,[aria-selected="true"]) {
-  background:var(--selected); box-shadow:inset 3px 0 var(--btn); border-color:transparent;
-}
+.witem { border-radius:8px }
 .phone { background:#1F1E1C }
 html .bk-cover,html .mo-face,.mk:is(.y,.b,.p,.v),html .br-saved,html .nt-cmt,html .nt-thread .q { color:#1B1B1A }
 html .nt-fav .nt-bc { background:var(--fresh); border-color:var(--warnline) }

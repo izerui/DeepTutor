@@ -85,7 +85,6 @@ coStyle.textContent = `
 .co-scroll{flex:1;overflow:auto}
 .co-ls{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line2);width:100%;text-align:left}
 .co-ls:hover{background:var(--inset)}
-.co-ls.on{background:var(--inset);box-shadow:inset 3px 0 0 var(--ink)}
 .co-ls .t{font-weight:500;line-height:1.35}
 .co-ls .s{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:5px;margin-top:2px}
 .co-no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none;border:1.5px solid var(--strong);color:var(--text)}

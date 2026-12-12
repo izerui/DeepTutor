@@ -27,6 +27,42 @@ try {
       await open(file);
       assert.equal(await theme(), scheme, file);
       assert.ok(await page.locator("body").innerText(), file);
+      const selection = {
+        "read.html": [".rd-toc .sit.on"],
+        "chat.html": [".ch-sit.on"],
+        "home.html": [".witem.on"],
+        "settings.html": ["#st-nav button.on"],
+        "learn.html": [".bl-it.on"],
+        "courses.html": [".bl-it.on", ".co-ls.on"],
+      }[file];
+      for (const selector of selection ?? []) {
+        const content = !["chat.html", "settings.html"].includes(file);
+        const matches = await page.locator(selector).evaluateAll((items, content) => {
+          const panel = document.createElement("div");
+          panel.style.cssText = content
+            ? "background:var(--selected);border-color:var(--btn);color:var(--ink)"
+            : "background:var(--card);box-shadow:var(--sh-1);color:var(--ink);border-color:var(--btn)";
+          document.body.append(panel);
+          const expected = getComputedStyle(panel);
+          const ok = items.length > 0 && items.every(item => {
+            const style = getComputedStyle(item);
+            const title = getComputedStyle(item.querySelector(".t") || item);
+            const icon = item.querySelector(":scope > svg");
+            const bar = getComputedStyle(item, "::before");
+            if (content && !(bar.content === '""' && bar.position === "absolute" &&
+              bar.width === "3px" && bar.top === "8px" && bar.bottom === "8px" &&
+              bar.left === "0px" && parseFloat(bar.borderRadius) >= 1.5 &&
+              bar.backgroundColor === expected.borderColor)) return false;
+            return style.backgroundColor === expected.backgroundColor && style.boxShadow === expected.boxShadow &&
+              (style.borderLeftWidth === "0px" || style.borderLeftColor === "rgba(0, 0, 0, 0)") &&
+              title.color === expected.color && Number(title.fontWeight) <= 500 &&
+              (!item.matches(".side button") || (icon && getComputedStyle(icon).color === expected.borderColor));
+          });
+          panel.remove();
+          return ok;
+        }, content);
+        assert.ok(matches, `${file} ${scheme} ${selector} ${content ? "应有独立的 3px 直条，上下各留 8px" : "应有面板底和轻阴影"}`);
+      }
       for (const width of [1280, 1440, 1920, 2560]) {
         await page.setViewportSize({width, height: 900});
         const overflow = await page.evaluate(() => {

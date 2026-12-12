@@ -447,7 +447,6 @@ const ST_CSS = `
 .st-proto{height:44px;flex:none;display:flex;align-items:center;gap:14px;padding:0 28px;background:var(--warnbg);border-bottom:1px dashed var(--warnline);font-size:13px;color:var(--warnt)}
 .st-proto .seg{background:var(--warnbg)}
 .st-side{overflow:auto;width:240px;padding-top:14px;padding-bottom:64px}
-.st-side button{height:36px}
 .st-sh{padding:2px 12px 12px}
 .st-adm{color:var(--sub);display:flex}
 .st-none{padding:16px 12px;color:var(--sub)}

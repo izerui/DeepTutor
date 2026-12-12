@@ -99,7 +99,9 @@ sub,sup{font-size:.72em;line-height:0}
 
 /* ===== 沉浸阅读 ===== */
 .rd-toc{width:250px}
-.rd-toc .sit{align-items:flex-start;margin:0 12px;width:calc(100% - 24px)}
+.rd-toc .sit{margin:0 12px;width:calc(100% - 24px);line-height:1.35}
+.rd-toc .sit > svg{color:var(--sub)}
+.rd-toc .sit .muted{display:block;line-height:1.4}
 .rd-note{display:flex;gap:10px;padding:8px 4px;border-bottom:1px solid var(--line2)}
 .rd-nq{font-family:Georgia,serif;font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rd-sw{width:10px;height:10px;border-radius:3px;margin-top:5px;flex:none}
@@ -226,7 +228,7 @@ button.me{background:none;cursor:pointer}
 .need-backend{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;border:1px dashed var(--warnline);color:var(--warnt);font-size:12px;background:var(--warnbg);vertical-align:1px}
 
 /* 聊天补充 */
-.ch-sit{display:flex;align-items:center;gap:8px;cursor:pointer}
+.ch-sit{cursor:pointer}
 .ch-st{width:8px;height:8px;border-radius:50%;flex:none;background:transparent}
 .ch-st.run{border:2px solid var(--line);border-top-color:var(--ink);width:10px;height:10px;animation:sp .8s linear infinite}
 .ch-st.unread{background:var(--warn)}
