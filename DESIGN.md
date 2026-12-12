@@ -391,14 +391,14 @@ components:
     backgroundColor: "{colors.nav-active}"
     textColor: "{colors.ink}"
   side-nav-item:
-    textColor: "{colors.muted}"
+    textColor: "{colors.prototype.light.text}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    height: 36px
+    rounded: "{rounded.sm}"
+    height: 38px
   side-nav-item-active:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
+    backgroundColor: "{colors.prototype.light.card}"
+    textColor: "{colors.prototype.light.ink}"
+    rounded: "{rounded.sm}"
   button-primary:
     backgroundColor: "{colors.prototype.light.btn}"
     textColor: "{colors.prototype.light.contrast}"
@@ -509,12 +509,27 @@ components:
     rounded: "{rounded.3xl}"
     padding: 20px
   list-item-hover:
-    backgroundColor: "{colors.surface-hover}"
-    rounded: "{rounded.lg}"
+    backgroundColor: "{colors.prototype.light.hover}"
+    rounded: "{rounded.sm}"
+  # 会话列表，不使用内容选中条
   list-item-active:
-    backgroundColor: "{colors.surface}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
+    backgroundColor: "{colors.prototype.light.card}"
+    textColor: "{colors.prototype.light.ink}"
+    rounded: "{rounded.sm}"
+  content-item-active:
+    backgroundColor: "{colors.prototype.light.selected}"
+    textColor: "{colors.prototype.light.ink}"
+  content-item-active-dark:
+    backgroundColor: "{colors.prototype.dark.selected}"
+    textColor: "{colors.prototype.dark.ink}"
+  content-selection-bar:
+    backgroundColor: "{colors.prototype.light.btn}"
+    width: 3px
+    rounded: "{rounded.full}"
+  content-selection-bar-dark:
+    backgroundColor: "{colors.prototype.dark.btn}"
+    width: 3px
+    rounded: "{rounded.full}"
   banner-ok:
     backgroundColor: "{colors.success-soft}"
     textColor: "{colors.success-text}"
@@ -780,7 +795,7 @@ AI 刚改过的区块用 `fresh` 暖黄底，出现时用 `fresh-flash` 闪一�
 
 - 相邻两层不能同色，也不能只差一点点。例如不能在白卡片里放 `surface-subtle` 这种几乎看不出的颜色当一块。
 - 同一层并排的块靠边框区分。例如白面板上的白色输入框，用边框分开。
-- 例子：主页「今天该做的」是色带（0）上的白卡片（1），左侧清单是第 2 层，清单里选中的那项回到白色（3）。聊天里的随堂检测卡片是第 2 层，里面的选项是白色。
+- 例子：主页「今天该做的」是色带（0）上的内容面板（1），左侧清单是第 2 层。当前任务使用 `content-item-active` 和独立的 `content-selection-bar`，深色用对应的 `-dark` 参数。上下各留 8px，不沿外框弯曲。
 - **阴影只给浮起来的东西**：平铺的卡片没有阴影。市场卡片悬停时 `0 10px 30px rgba(60,50,30,.08)` 并上移 2px；菜单、弹出层 `0 16px 40px rgba(40,35,25,.12)`；弹窗 `0 20px 60px rgba(40,35,25,.18)`，遮罩 `rgba(27,27,26,.28)`。阴影一律是暖棕色，不用纯黑。
 - 产品里：卡片里的块直接写 `bg-[var(--inset)]`。`globals.css` 有一条全局规则：白卡片里用了页面底色 `bg-[var(--background)]` 的块，自动换成第 2 层颜色。
 
