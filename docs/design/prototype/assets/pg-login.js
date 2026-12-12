@@ -12,7 +12,7 @@ const LG_CSS = `
 .lg-body .avrow .av{box-shadow:0 0 0 4px var(--bg)}
 .lg-body h1{font-family:var(--serif);font-size:44px;line-height:1.2;margin:24px 0 8px;text-align:center}
 .lg-lead{font-size:16px;color:var(--sub);margin:0 0 26px;text-align:center}
-.lg-card{width:440px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 28px 26px;box-shadow:0 12px 40px rgba(60,50,30,.06)}
+.lg-card{width:440px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px 28px 26px;box-shadow:var(--sh-card)}
 .lg-card .seg{width:100%;margin-bottom:20px}
 .lg-card .seg button{flex:1;height:34px;font-size:14px}
 .lg-pw{position:relative}

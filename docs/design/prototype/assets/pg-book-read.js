@@ -47,14 +47,12 @@ const BR_CARDS = [
   .br-toc{width:272px}
   .br-ch{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;width:calc(100% - 20px);margin:0 10px;text-align:left;font-size:14px}
   .br-ch:hover{background:var(--hover)}
-  .br-ch.on{background:var(--card);border:1px solid var(--line);font-weight:600}
   .br-ch .n{width:22px;color:var(--sub);font-size:12px;flex:none}
   .br-ch .st{margin-left:auto;font-size:12px;color:var(--sub);flex:none;display:inline-flex;align-items:center;gap:3px}
   .br-ch .st.ok{color:var(--ok)}.br-ch .st.bad{color:var(--bad)}.br-ch .st.run{color:var(--warnt)}
   .br-pgs{margin:4px 10px 8px 44px;border-left:2px solid var(--line);padding-left:8px}
   .br-pg{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;width:100%;text-align:left;font-size:13px;color:var(--text)}
   .br-pg:hover{background:var(--hover)}
-  .br-pg.on{background:var(--hover);font-weight:600;color:var(--ink)}
   .br-pg .d{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--strong);flex:none}
   .br-pg .d.ok{background:var(--ok);border-color:var(--ok)}
   .br-prog{margin:auto 14px 0;padding:14px 4px 16px;border-top:1px solid var(--line)}

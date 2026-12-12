@@ -58,7 +58,7 @@ PAGES.chat = {
                 <div class="row" style="gap:8px"><span class="tag ok">随堂检测</span><span class="muted small">答完会记进“隐函数求导”这一关的掌握证据</span></div>
                 <div class="q">由 x<sup>2</sup> + y<sup>2</sup> = 1 确定的隐函数，在点 (0, 1) 处的 y′ 等于？</div>
                 <div class="opts">${["−1", "0", "1", "不存在"].map((o, i) => `<button class="opt" data-a="ch-opt" data-i="${i}">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}</div>
-                <div class="ft"><button class="btn sm dis" id="ch-submit" data-a="ch-submit">提交</button><span class="muted small" id="ch-qhint">先选一个答案</span></div>
+                <div class="ft"><button class="btn sm dis" disabled id="ch-submit" data-a="ch-submit">提交</button><span class="muted small" id="ch-qhint">先选一个答案</span></div>
               </div>
             </div></div>
           </div>
@@ -84,15 +84,26 @@ PAGES.chat = {
       </div></aside>
     </div>`;
     this.side();
+    const question = new URLSearchParams(location.hash.slice(1)).get("question");
+    if (question) {
+      history.replaceState(null, "", location.pathname + location.search);
+      HANDLERS["ch-new"]();
+      document.getElementById("ch-input").value = question;
+      HANDLERS["ch-send"]();
+    }
   },
 
   side() {
     const box = document.getElementById("ch-side");
     if (CHAT.side === "src") {
       const p98 = CHAT.page === 98;
-      box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div><div style="font-weight:600">同济七版（上册）</div><div class="muted small">第二章 第四节 · 隐函数的导数</div></div><span class="tag">p.${CHAT.page}</span></div>
+      const parametric = CHAT.page === 102;
+      box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div><div style="font-weight:600">同济七版（上册）</div><div class="muted small">第二章 第四节 · ${parametric ? "参数方程求导" : "隐函数的导数"}</div></div><span class="tag">p.${CHAT.page}</span></div>
         <div class="ch-pagebox">
-          ${p98 ? `<p><b>例 1</b>　求由方程 <span class="hl">e<sup>y</sup> + xy − e = 0 所确定的隐函数 y = y(x) 的导数</span>。</p>
+          ${parametric ? `<p><b>参数方程求导</b>　设 x = φ(t)，y = ψ(t)，且 φ′(t) ≠ 0。</p>
+          <p><span class="hl">dy/dx = ψ′(t) / φ′(t)</span></p>
+          <p>例如 x = t²，y = t³。当 t ≠ 0 时，dy/dx = 3t² / (2t) = 3t / 2。</p>`
+          : p98 ? `<p><b>例 1</b>　求由方程 <span class="hl">e<sup>y</sup> + xy − e = 0 所确定的隐函数 y = y(x) 的导数</span>。</p>
           <p><b>解</b>　方程两边分别对 x 求导，注意 y 是 x 的函数，得</p><p class="c">e<sup>y</sup> · dy/dx + y + x · dy/dx = 0，</p><p>从而 dy/dx = − y / (x + e<sup>y</sup>)　(x + e<sup>y</sup> ≠ 0)。</p>`
           : `<p><b>例 2</b>　求由方程 <span class="hl">y<sup>5</sup> + 2y − x − 3x<sup>7</sup> = 0</span> 所确定的隐函数在 x = 0 处的导数。</p><p><b>解</b>　两边对 x 求导，5y<sup>4</sup> · y′ + 2y′ − 1 − 21x<sup>6</sup> = 0，</p><p class="c">y′ = (1 + 21x<sup>6</sup>) / (5y<sup>4</sup> + 2)。</p><p>x = 0 时 y = 0，代入得 y′|<sub>x=0</sub> = 1/2。</p>`}
         </div>
@@ -144,6 +155,7 @@ Object.assign(HANDLERS, {
     document.querySelectorAll("#ch-quiz .opt").forEach((x) => x.classList.toggle("on", x === b));
     CHAT.quiz = +b.dataset.i;
     const s = document.getElementById("ch-submit");
+    s.disabled = false;
     s.classList.remove("dis");
     document.getElementById("ch-qhint").textContent = "提交后导师会讲解";
   },
@@ -186,6 +198,11 @@ Object.assign(HANDLERS, {
   "ch-cleaned": () => { closeModal(); toast("已清理 3 个副本，1 个改过的已保留"); },
   "ch-sess": (b) => { document.querySelectorAll("#pg-chat .sit").forEach((x) => x.classList.toggle("on", x === b)); toast("原型只做了这一个对话的内容"); },
   "ch-new": () => {
+    clearTimeout(CHAT.tm);
+    CHAT.running = false;
+    CHAT.queue = 0;
+    document.getElementById("ch-sendbtn").innerHTML = ic("up",16);
+    document.querySelectorAll(".ch-sit.on").forEach(el => el.classList.remove("on"));
     const box = document.getElementById("ch-msgs");
     document.getElementById("ch-title").textContent = "新对话";
     box.innerHTML = `<div class="ch-empty rise">${av("tutor", 56)}<h2 class="serif">想从哪里开始？</h2><p class="muted">放在“高等数学”下，带上这门课的资料。也可以先选导师的工作方式。</p>
@@ -237,7 +254,12 @@ Object.assign(HANDLERS, {
     if (!v) { toast("先写下想问的", false); return; }
     const box = document.getElementById("ch-msgs");
     inp.value = "";
-    box.insertAdjacentHTML("beforeend", `<div class="m-me rise">${v}</div><div class="m-bot rise">${av("tutor", 30)}<div class="bd"><div class="who">导师 · ${CHAT.mode}</div><div class="tx" id="ch-typing"><span class="row" style="gap:8px"><span class="spin"></span><span class="muted">先查资料…</span></span></div></div></div>`);
+    box.querySelector(".ch-empty")?.remove();
+    const message = document.createElement("div");
+    message.className = "m-me rise";
+    message.textContent = v;
+    box.append(message);
+    box.insertAdjacentHTML("beforeend", `<div class="m-bot rise">${av("tutor", 30)}<div class="bd"><div class="who">导师 · ${CHAT.mode}</div><div class="tx" id="ch-typing"><span class="row" style="gap:8px"><span class="spin"></span><span class="muted">先查资料…</span></span></div></div></div>`);
     box.scrollTop = box.scrollHeight;
     CHAT.running = true;
     document.getElementById("ch-sendbtn").innerHTML = `<span class="ch-stop"></span>`;
@@ -245,7 +267,9 @@ Object.assign(HANDLERS, {
       CHAT.running = false;
       const t = document.getElementById("ch-typing");
       t.removeAttribute("id");
-      t.innerHTML = `好问题。按书上 p.102 的思路，参数方程求导是 dy/dx = ψ′(t) / φ′(t) <a class="pg" data-a="ch-page" data-p="102">p.102</a>。要不要我出一道题给你练练？`;
+      t.innerHTML = v.includes("参数方程") ? `参数方程求导是 dy/dx = ψ′(t) / φ′(t)，前提是 φ′(t) ≠ 0 <a class="pg" data-a="ch-page" data-p="102">p.102</a>。`
+        : /隐函数|dy\/dx/.test(v) ? `对等式两边求导，把 y 看成 x 的函数。例如 e<sup>y</sup> 的导数是 e<sup>y</sup> · y′，再把含 y′ 的项移到一边。<a class="pg" data-a="ch-page" data-p="98">p.98</a>`
+        : "你想先看一个例子，还是从最困惑的那一步开始？";
       document.getElementById("ch-sendbtn").innerHTML = ic("up", 16);
       if (CHAT.queue) { toast(`开始发送队列里的 ${CHAT.queue} 条`); CHAT.queue = 0; }
     }, 2600);

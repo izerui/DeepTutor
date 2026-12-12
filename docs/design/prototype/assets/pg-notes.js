@@ -386,8 +386,7 @@ PAGES.notes = {
 .nt-gfav{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
 .nt-gfav span{display:flex;align-items:center;gap:6px}
 .nt-node{display:flex;align-items:center;gap:2px;border-radius:10px;height:34px;padding-right:4px}
-.nt-node:hover{background:var(--hover)}.nt-node.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
-.nt-node.on .nt-nt{font-weight:600}
+.nt-node:hover{background:var(--hover)}
 .nt-freshrow{background:var(--fresh)}
 .nt-tw{width:20px;height:20px;display:grid;place-items:center;color:var(--sub);border-radius:5px;flex:none;transition:transform .15s}
 .nt-tw.open{transform:rotate(90deg)}.nt-tw.nil{visibility:hidden}
@@ -397,7 +396,7 @@ PAGES.notes = {
 .nt-node:hover .nt-more,.nt-node.on .nt-more{opacity:1}.nt-more:hover{background:var(--disabled)}
 .nt-none{padding:16px 10px;color:var(--sub);text-align:center;font-size:13.5px;line-height:1.8}
 .nt-nb{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 8px;border-radius:10px;text-align:left}
-.nt-nb:hover{background:var(--hover)}.nt-nb.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.nt-nb:hover{background:var(--hover)}
 .nt-nb .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nt-nb svg{color:var(--sub)}
 .nt-center{flex:1;min-width:0;display:flex;flex-direction:column;position:relative;background:var(--card)}
 .nt-bar{height:56px;flex:none;display:flex;align-items:center;gap:6px;padding:0 18px 0 24px;border-bottom:1px solid var(--line2)}

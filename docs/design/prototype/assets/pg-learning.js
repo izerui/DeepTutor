@@ -339,7 +339,7 @@ Object.assign(HANDLERS, {
       <div class="row" style="justify-content:space-between;margin-bottom:12px"><div class="seg" id="lg-rp">${["近 7 天", "近 30 天", "全部"].map((p, i) => `<button class="${i ? "" : "on"}" data-a="lg-rp">${p}</button>`).join("")}</div><button class="btn sm ghost" data-a="toast" data-m="已导出 行列式专项-学习报告.csv">${ic("upload", 14)}导出 CSV</button></div>
       <div class="grid2" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">${[["38", "在学"], ["612", "期间答题数"], ["3.4", "人均已掌握"]].map((s) => `<div class="stat" style="padding:12px 14px"><div class="n" style="font-size:22px">${s[0]}</div><div class="muted small">${s[1]}</div></div>`).join("")}</div>
       <div class="lst">${[["lishu", "今天 08:20", 46, "5/6"], ["heqing", "昨天 22:10", 31, "4/6"], ["tangyue", "昨天 19:02", 28, "4/6"], ["songdi", "11 月 28 日", 12, "2/6"], ["gaoyan", "11 月 25 日", 6, "1/6"]].map((r) => `<div class="li"><span class="ad-av">${r[0][0].toUpperCase()}</span><div style="flex:1"><div>${r[0]}</div><div class="muted small">最近学习 ${r[1]}</div></div><span class="muted small">答题 ${r[2]}</span><span class="tag ok">已掌握 ${r[3]}</span></div>`).join("")}</div>
-      <div class="muted small">作者和管理员只能查看汇总，不能点评、布置作业或催进度。学习者可以在设置里关闭“向作者显示我的进度”。</div>
+      <div class="muted small">作者和管理员只能查看这条路径的学习进度、掌握情况和作答汇总，不包含个人笔记和私下对话。</div>
     </div>`),
   "lg-rp": (b) => { document.querySelectorAll("#lg-rp button").forEach((x) => x.classList.toggle("on", x === b)); toast(`已切换到${b.textContent}`); },
 });

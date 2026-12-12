@@ -51,7 +51,7 @@ const MD_CSS = `
 .md-crumb button:hover{color:var(--ink)}
 .md-crumb b{color:var(--ink);font-weight:500}
 .md-view{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px}
-.md-hero{display:flex;gap:32px;align-items:flex-start;margin:16px 0 0;padding:30px 32px;background:var(--band);border-radius:22px}
+.md-hero{display:flex;gap:32px;align-items:flex-start;margin:16px 0 0;padding:30px 32px;background:var(--band);border-radius:12px}
 .md-hero .av{border-radius:50%;box-shadow:0 10px 30px rgba(60,50,30,.12)}
 .md-hero h1{font-family:var(--serif);font-size:38px;line-height:1.2;margin:10px 0 8px}
 .md-by{display:inline-flex;align-items:center;gap:8px;font-size:14px}
@@ -63,10 +63,10 @@ const MD_CSS = `
 .md-stars .on svg,.md-stars svg.on{fill:#E9B754}
 .md-stars i{display:inline-flex}
 .md-tg .tag{background:var(--card);color:var(--text)}
-.md-box{width:320px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
-.md-box .btn.full{width:100%;height:44px;border-radius:999px;font-size:15px}
+.md-box{width:360px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.md-box .btn.full{width:100%;height:44px;font-size:15px}
 .md-mini{display:flex;gap:6px;margin-top:10px}
-.md-mini .btn{flex:1}
+.md-mini .btn{flex:1 0 auto}
 .md-mini .btn.on{color:var(--warn)}
 .md-mini .btn.on svg{fill:#E9B754;stroke:var(--warn)}
 .md-wrap{display:flex;gap:28px;padding:20px 0 60px;align-items:flex-start}
@@ -124,7 +124,54 @@ PAGES["market-detail"] = {
     st.textContent = MD_CSS;
     document.head.appendChild(st);
     el.innerHTML = `${topnav("market")}<div class="pbody" id="md-body"></div>`;
+    const id = new URLSearchParams(location.search).get("id");
+    if (id !== null) {
+      const item = MK_ITEMS.find(x => x.id === Number(id));
+      if (!item) {
+        document.getElementById("md-body").innerHTML = `<h1>没有找到这份内容</h1><button class="btn" data-a="go" data-p="market">返回学习市场</button>`;
+        return;
+      }
+      if (item.id !== 1) return this.summary(item);
+      MD.joined = item.joined;
+      MD.fav = item.fav;
+    }
     this.all();
+  },
+
+  summary(item) {
+    const related = MK_ITEMS.filter(x => x.type === item.type && x.id !== item.id);
+    document.getElementById("md-body").innerHTML = `
+      <div class="md-crumb"><button data-a="go" data-p="market">学习市场</button>${ic("chev",13)}${item.type}</div>
+      <section class="md-hero">${av(item.k,96)}
+        <div style="flex:1;min-width:0">
+          <span class="tag">${item.type}</span><h1>${item.n}</h1>
+          <div>${item.by}</div>
+          <div class="md-stats"><span>${stars(item.rating)} ${item.rating}（${item.rc} 条评价）</span><span id="md-count">${item.learners} 人在学</span></div>
+          <div class="row">${item.tags.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
+        </div>
+        <div class="md-box">
+          <button class="btn full" id="md-action">${item.joined ? "继续学习" : MK_ACT[item.type]}</button>
+          <div class="md-mini"><button class="btn sm ghost" id="md-star" aria-pressed="${!!item.fav}">${item.fav ? "已收藏" : "收藏"}</button><button class="btn sm ghost" data-a="md-report">举报</button></div>
+        </div>
+      </section>
+      <div class="md-wrap"><main class="md-main"><h2>内容介绍</h2><p>${item.d}</p>
+        <p class="muted">${item.stage.join(" / ")} · ${item.subj.join(" / ")} · ${item.diff}</p></main>
+        <aside class="md-aside">${related.map(x=>`<button class="more-it" data-a="md-related" data-id="${x.id}">${av(x.k,32)}${x.n}</button>`).join("")}</aside></div>`;
+    document.getElementById("md-action").onclick = e => {
+      if (item.joined) return go(MK_TARGET[item.type]);
+      item.joined = true;
+      item.learners++;
+      saveCatalogItem(item);
+      e.currentTarget.textContent = "继续学习";
+      document.getElementById("md-count").textContent = `${item.learners} 人在学`;
+      toast("已加入学习");
+    };
+    document.getElementById("md-star").onclick = e => {
+      item.fav = !item.fav;
+      saveCatalogItem(item);
+      e.currentTarget.textContent = item.fav ? "已收藏" : "收藏";
+      e.currentTarget.setAttribute("aria-pressed",String(item.fav));
+    };
   },
 
   all() {
@@ -263,7 +310,15 @@ Object.assign(HANDLERS, {
   "md-join": () => {
     const j = document.getElementById("md-join");
     if (j) { j.classList.add("dis"); j.innerHTML = '<span class="spin"></span>正在加入…'; }
-    setTimeout(() => { MD.joined = true; PAGES["market-detail"].all(); toast("已加入，课程出现在「我的课程」里"); }, 700);
+    setTimeout(() => {
+      MD.joined = true;
+      const item = MK_ITEMS.find(x => x.id === 1);
+      if (!item.joined) item.learners++;
+      item.joined = true;
+      saveCatalogItem(item);
+      PAGES["market-detail"].all();
+      toast("已加入，课程出现在「我的课程」里");
+    }, 700);
   },
   "md-continue": () => go("courses"),
   "md-quit": () => confirmBox("退出学习这门课？", "课程会从「我的课程」移除，学习进度和错题记录保留 30 天，期间重新加入可以接着学。", "退出学习", () => {
@@ -271,7 +326,13 @@ Object.assign(HANDLERS, {
     PAGES["market-detail"].all();
     toast("已退出学习");
   }),
-  "md-fav": () => { MD.fav = !MD.fav; document.getElementById("md-box").innerHTML = PAGES["market-detail"].box(); toast(MD.fav ? "已收藏，在学习市场「我的收藏」里找" : "已取消收藏"); },
+  "md-fav": () => {
+    const item = MK_ITEMS.find(x => x.id === 1);
+    item.fav = MD.fav = !MD.fav;
+    saveCatalogItem(item);
+    document.getElementById("md-box").innerHTML = PAGES["market-detail"].box();
+    toast(MD.fav ? "已收藏，在学习市场「我的收藏」里找" : "已取消收藏");
+  },
   "md-unit": (b) => b.parentNode.classList.toggle("open"),
   "md-preview": (b) => {
     const l = MD_TOC[0].ls[+b.dataset.i || 0];
@@ -346,7 +407,8 @@ Object.assign(HANDLERS, {
     MD.exporting = true; PAGES["market-detail"].pane();
     setTimeout(() => { MD.exporting = false; PAGES["market-detail"].pane(); toast("已导出：强化60讲_学习报告_" + { 7: "近7天", 30: "近30天", all: "全部" }[MD.period] + ".csv"); }, 1100);
   },
-  "md-rel": () => toast("原型只做了这一份内容的介绍页"),
+  "md-related": b => openCatalogItem(MK_ITEMS.find(x => x.id === +b.dataset.id)),
+  "md-rel": b => openCatalogItem(MK_ITEMS.find(x => b.textContent.includes(x.n))),
   "md-authorhome": () => openModal(`<div class="row" style="gap:16px;margin-bottom:14px">${av("tutor", 72)}<div><h3 style="margin:0">数学教研组</h3><div class="muted">作者认证 · 上架 6 项内容 · 2.3 万人在学 · 平均评分 4.7</div></div></div>
     <p style="margin:0 0 14px;line-height:1.75">专做考研数学一、二的课程和练习集。每门课按考纲和近十年真题分布排课，随堂题都标了对应知识点，做错会回到你的复习里。</p>
     <div class="seg" style="margin-bottom:12px"><button class="on">全部 6</button><button data-a="toast" data-m="原型：按类型筛选">课程 2</button><button data-a="toast" data-m="原型：按类型筛选">练习集 4</button></div>

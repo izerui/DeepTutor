@@ -387,9 +387,9 @@ const CA_CSS = `
 .ca-mg>span{font-size:12px;color:var(--sub);padding:2px 0 4px}
 .ca-mc{position:relative;height:30px;border-radius:999px;font-size:13px}
 .ca-mc:hover{background:var(--hover)}
-.ca-mc.out{color:#A29D90}
-.ca-mc.sel{background:var(--hover);font-weight:600}
-.ca-mc.today{background:var(--btn);color:var(--contrast);font-weight:600}
+.ca-mc.out{color:var(--sub)}
+.ca-mc.today{color:var(--btn);font-weight:600;box-shadow:inset 0 0 0 1px var(--ring)}
+.ca-mc.sel{background:var(--btn);color:var(--contrast);font-weight:600}
 .ca-mc i{position:absolute;left:50%;bottom:3px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--ok)}
 .ca-mc.today i{background:var(--card)}
 .ca-flt{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:13.5px}

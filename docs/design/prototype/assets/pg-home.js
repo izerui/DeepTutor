@@ -19,7 +19,6 @@ PAGES.home = {
             <button class="ibtn" data-a="home-mode">${av(HOME.mode, 20)}<span id="home-mode-n">${MODES.find((m) => m.k === HOME.mode).n}</span>${ic("down", 14)}</button>
             <button class="ibtn" data-a="home-res">${ic("layers", 16)}选资料</button>
             <button class="ibtn" data-a="toast" data-m="原型：选择图片或 PDF 上传">${ic("clip", 16)}附件</button>
-            <span class="muted small" style="margin-left:6px">回车发送，Shift＋回车换行</span>
             <button class="sendbtn" data-a="home-send" aria-label="发送">${ic("up", 18)}</button>
           </div>
         </div>
@@ -56,6 +55,11 @@ PAGES.home = {
       </section>
     </div>`;
     this.pane(0);
+    document.getElementById("home-ask").addEventListener("keydown", e => {
+      if (e.key !== "Enter" || e.shiftKey || e.isComposing) return;
+      e.preventDefault();
+      HANDLERS["home-send"]();
+    });
     this.grid("全部");
   },
 
@@ -108,8 +112,8 @@ Object.assign(HANDLERS, {
   "home-send": () => {
     const v = document.getElementById("home-ask").value.trim();
     if (!v) { toast("先写下想问的问题", false); return; }
-    toast("已带着“高等数学”资料开始对话");
-    setTimeout(() => go("chat"), 500);
+    const params = new URLSearchParams({question:v});
+    location.href = `${FILES.chat}#${params}`;
   },
   "home-unctx": (b) => { b.closest(".ctxchip").remove(); toast("这次不带资料，导师只用通用知识回答"); },
   "home-mode": () => openModal(`<h3>导师怎么帮你</h3><p class="muted">选一种工作方式，之后在对话里随时能换。</p>
@@ -132,10 +136,18 @@ Object.assign(HANDLERS, {
   },
   "home-join": (b, e) => {
     e.stopPropagation();
+    const item = MK_ITEMS.find(x => x.n === b.dataset.n);
+    if (item && b.dataset.t === "试读") return openCatalogItem(item);
+    if (item && !item.joined) {
+      item.joined = true;
+      item.learners++;
+      saveCatalogItem(item);
+    }
     b.textContent = b.dataset.t === "试读" ? "试读中" : "已加入";
     b.classList.add("dis");
     toast(`“${b.dataset.n}”${b.dataset.t === "试读" ? "已打开试读" : "已加入，可在科目和练习里找到"}`);
   },
+  "home-detail": b => openCatalogItem(MK_ITEMS.find(x => x.n === b.dataset.n)),
   "home-mkt": (b, e) => {
     if (e.target.closest('[data-a="home-join"]')) return;
     const m = MARKET.find((x) => x.n === b.dataset.n);
@@ -144,7 +156,7 @@ Object.assign(HANDLERS, {
         <div class="dsec"><h4>包含什么</h4><div class="muted">${m.meta.join("，")}。加入后内容按你的学习空间单独保存，作者看不到你的对话。</div></div>
         <div class="dsec"><h4>适合谁</h4><div class="muted">已学完基础、准备二轮强化的同学。没学过的部分，导师会先补讲再出题。</div></div>
         <div class="dsec"><h4>作者能看到什么</h4><div class="muted">只看到练习集的提交和成绩：首次分、最高分、尝试次数和逐题错误率。</div></div>
-        <button class="btn ghost" style="width:100%;margin-bottom:8px" data-a="go" data-p="market-detail">查看完整介绍</button><button class="btn" style="width:100%" data-a="home-join" data-n="${m.n}" data-t="${m.act}">${m.act}</button>
+        <button class="btn ghost" style="width:100%;margin-bottom:8px" data-a="home-detail" data-n="${m.n}">查看完整介绍</button><button class="btn" style="width:100%" data-a="home-join" data-n="${m.n}" data-t="${m.act}">${m.act}</button>
       </div>`);
   },
 });

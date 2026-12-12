@@ -127,6 +127,7 @@ const server = createServer((req, res) => {
   createReadStream(f).pipe(res);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
+server.unref();
 const base = `http://127.0.0.1:${server.address().port}/${cfg.prototypeDir.replace(/^\/|\/$/g, "")}/`;
 
 function scanInPage([delegatedSel, ignoreSel]) {
@@ -253,6 +254,7 @@ try {
   browser = await chromium.launch({ headless: true });
 }
 const page = await browser.newPage({
+  reducedMotion: args.includes("--reduced") ? "reduce" : "no-preference",
   colorScheme: args.includes("--dark") ? "dark" : "light",
   viewport: { width: icfg.viewport[0], height: icfg.viewport[1] },
 });
@@ -266,6 +268,11 @@ await page.addInitScript(() => {
   };
 });
 const settle = async () => {
+  if (args.includes("--reduced")) {
+    await page.waitForSelector('[aria-busy="true"]', {state:"hidden",timeout:3000});
+    await page.evaluate(() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done))));
+    return;
+  }
   await page.waitForTimeout(150);
   if (icfg.readyExpression)
     await page.waitForFunction(icfg.readyExpression, null, { timeout: 5000 }).catch(() => {});
@@ -278,6 +285,7 @@ let visits = 0;
 const faults = [];
 page.on("pageerror", err => faults.push(err.message));
 for (const p of pages) {
+  console.log(`巡检 ${p}`);
   const found = new Set();
   try {
     await page.goto(base + p + icfg.urlQuery, { waitUntil: "load" });
@@ -303,7 +311,7 @@ for (const p of pages) {
         await settle();
         for (const x of await scan()) found.add(x);
         await page.keyboard.press("Escape");
-        await page.waitForTimeout(250);
+        if (!args.includes("--reduced")) await page.waitForTimeout(250);
       } catch (e) { found.add(`${opener}: ${e.message.split("\n")[0]}`); }
     }
   } catch (e) {

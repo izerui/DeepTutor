@@ -95,13 +95,24 @@ function toast(msg, ok = true) {
   resume();
 }
 
+let modalTrigger;
 function openModal(html, wide) {
   const m = document.getElementById("modal");
+  if (!m.classList.contains("on")) modalTrigger = document.activeElement;
   m.innerHTML = `<div class="box${wide ? " wide" : ""}">${html}</div>`;
+  m.setAttribute("role", "dialog");
+  m.setAttribute("aria-modal", "true");
+  m.setAttribute("aria-label", m.querySelector("h3")?.textContent || "对话框");
+  m.tabIndex = -1;
   m.classList.add("on");
+  m.focus({preventScroll:true});
 }
 function closeModal() {
-  document.getElementById("modal").classList.remove("on");
+  const m = document.getElementById("modal");
+  if (!m.classList.contains("on")) return;
+  m.classList.remove("on");
+  modalTrigger?.focus({preventScroll:true});
+  modalTrigger = null;
 }
 /* 危险操作确认：onOk 为确认后执行的函数 */
 let CONFIRM_FN = null;
@@ -157,9 +168,42 @@ document.addEventListener("click", (e) => {
   }
   if (e.target.id === "modal") closeModal();
 });
-document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); closeDrawer(); } });
+document.addEventListener("keydown", (e) => {
+  const modal = document.querySelector("#modal.on");
+  if (e.key === "Escape") {
+    if (modal) closeModal(); else closeDrawer();
+  }
+  if (!modal || e.key !== "Tab") return;
+  const focusable = [...modal.querySelectorAll("button,input,textarea,select,a[href],[tabindex]")]
+    .filter(el => el.tabIndex >= 0 && !el.matches(":disabled") && el.getClientRects().length);
+  const index = focusable.indexOf(document.activeElement);
+  if (index < 0 || index === (e.shiftKey ? 0 : focusable.length - 1)) {
+    e.preventDefault();
+    (focusable.at(e.shiftKey ? -1 : 0) || modal).focus();
+  }
+});
 
 window.addEventListener("DOMContentLoaded", () => {
+  // 动态生成的表单也要同步禁用状态，不覆盖控件原有的 disabled。
+  const syncDisabled = el => {
+    if (el.matches("button.dis:not(:disabled)")) {
+      el.dataset.disabledByClass = "true";
+      el.disabled = true;
+    } else if (el.matches("button[data-disabled-by-class]:not(.dis)")) {
+      el.disabled = false;
+      delete el.dataset.disabledByClass;
+    }
+  };
+  new MutationObserver(changes => {
+    for (const change of changes) {
+      if (change.type === "attributes") syncDisabled(change.target);
+      for (const node of change.addedNodes) {
+        if (node.nodeType !== 1) continue;
+        syncDisabled(node);
+        node.querySelectorAll("button.dis").forEach(syncDisabled);
+      }
+    }
+  }).observe(document.body, {subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
   const p = document.body.dataset.page;
   const el = document.getElementById("pg-" + p);
   if (PAGES[p] && el) PAGES[p].render(el);

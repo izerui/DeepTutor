@@ -400,8 +400,8 @@ label:has(input:is([type=checkbox],[type=radio]):enabled),select.inp:enabled{cur
 /* 导航和会话用面板底；选择学习内容时标出当前行。 */
 :is(.sit,.witem,.bl-it){border:1px solid transparent}
 :is(.ch-sit,.bl-it,.side button).on{background:var(--card);color:var(--ink);box-shadow:var(--sh-1)}
-:is(.rd-toc .sit,.witem,#co-list .bl-it,.co-ls,.bl-it[data-a=ln-sub]).on{position:relative;background:var(--selected);color:var(--ink);box-shadow:none}
-:is(.rd-toc .sit,.witem,#co-list .bl-it,.co-ls,.bl-it[data-a=ln-sub]).on::before{content:"";position:absolute;inset:8px auto 8px 0;width:3px;border-radius:999px;background:var(--btn);pointer-events:none}
+:is(.rd-toc .sit,.witem,#co-list .bl-it,.co-ls,.bl-it[data-a=ln-sub],.br-ch,.br-pg,.nt-node,.nt-nb,.ch-hit).on{position:relative;background:var(--selected);color:var(--ink);box-shadow:none}
+:is(.rd-toc .sit,.witem,#co-list .bl-it,.co-ls,.bl-it[data-a=ln-sub],.br-ch,.br-pg,.nt-node,.nt-nb,.ch-hit).on::before{content:"";position:absolute;inset:8px auto 8px 0;width:3px;border-radius:999px;background:var(--btn);pointer-events:none}
 :is(.rd-toc .sit,.side button).on > svg{color:var(--btn)}
 .cmain{flex:1;min-width:0;display:flex;flex-direction:column;padding:16px 0 16px 16px}
 .ccard{flex:1;min-height:0;background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden}

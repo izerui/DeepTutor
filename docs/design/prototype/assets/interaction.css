@@ -49,12 +49,12 @@ html[data-theme="dark"] {
 #modal .box { max-height:min(820px,90vh); box-shadow:var(--sh-pop) }
 .wlist { border-radius:12px 0 0 12px }
 .witem { border-radius:8px }
-.phone { background:#1F1E1C }
+.phone,.notch { background:#1F1E1C }
 html .bk-cover,html .mo-face,.mk:is(.y,.b,.p,.v),html .br-saved,html .nt-cmt,html .nt-thread .q { color:#1B1B1A }
 html .nt-fav .nt-bc { background:var(--fresh); border-color:var(--warnline) }
 html .nt-favh,html .nt-dtag { color:var(--warnt) }
 #pg-learning .lg-proto,#pg-learning .lg-proto button:not(.on) { color:#EAE6DC }
-.ch-hit.on { border-color:var(--btn); box-shadow:inset 0 0 0 1px var(--btn) }
+.btn:is(:disabled,.dis):hover{background:var(--disabled);color:var(--sub);border-color:transparent}
 /* 页签和分段用伪元素，不改变页面脚本依赖的子元素下标。 */
 .seg,.tabs{position:relative;isolation:isolate;--x:0px;--y:0px;--w:0px;--h:0px}
 .seg.tracked button.on{background:transparent;box-shadow:none}

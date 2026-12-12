@@ -36,7 +36,7 @@ PAGES.practice = {
         <div class="pr-q">求极限　lim<sub>x→0</sub> (1 + 2x)<sup>1/x</sup></div>
         <div class="pr-opts" id="pr-opts">${["1", "e", "e<sup>2</sup>", "2"].map((o, i) => `<button class="opt pr-opt" data-a="pr-pick" data-i="${i}"><span class="pr-l">${String.fromCharCode(65 + i)}</span><span>${o}</span></button>`).join("")}</div>
         <div class="pr-ft" id="pr-ft">
-          <button class="btn dis" id="pr-sub" data-a="pr-submit">提交并查看答案</button>
+          <button class="btn dis" disabled id="pr-sub" data-a="pr-submit">提交并查看答案</button>
           <button class="btn ghost" data-a="toast" data-m="已跳过，本轮最后再出">暂时跳过</button>
           <span class="muted small" style="margin-left:auto">也可以用自己的话写过程</span>
         </div>
@@ -78,6 +78,7 @@ Object.assign(HANDLERS, {
     PR.pick = +b.dataset.i;
     document.querySelectorAll(".pr-opt").forEach((x) => x.classList.toggle("on", x === b));
     document.getElementById("pr-sub").classList.remove("dis");
+    document.getElementById("pr-sub").disabled = false;
   },
   "pr-submit": () => {
     if (PR.pick === null || PR.done) return;

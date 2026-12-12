@@ -223,7 +223,7 @@ PAGES.kb = {
 .kb-engs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .kb-eng{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--inset)}
 .kb-eng b{font-weight:600}.kb-eng:hover{border-color:var(--strong)}
-.kb-eng.on{border-color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}
+.kb-eng.on{border-color:var(--ring);background:var(--selected);color:var(--btn)}
 .kb-eng.dis{opacity:.6;cursor:not-allowed}
 .kb-ferr{color:var(--bad)}
 .inp.err{border-color:var(--bad);box-shadow:0 0 0 3px var(--badbg)}

@@ -1,6 +1,21 @@
 "use strict";
 /* ===== 4 沉浸阅读：左边原文（选段工具条、标注），右边阅读伙伴，讲解带页码、原文跟着高亮 ===== */
 const READ = { sel: true, follow: true, size: 18, focus: 0 };
+const READ_DOCS = [
+  {title:"阅读练习 Unit 3：植物会“感知”吗", progress:"第 2 页 · 划线 6 处"},
+  {title:"阅读练习 Unit 2：城市与睡眠", progress:"读完 · 测一测 3/3",
+    text:["For residents of a busy city, the streets may never be entirely quiet. Yet the noise that wakes them is often a sudden change rather than the steady sound of traffic.",
+      "A delivery truck stopping beneath a window can interrupt a quiet night. Measuring only the average sound level may hide these brief interruptions."],
+    tip:"第一段的 rather than 把突发变化和持续的车流声作了对比。", question:"What may an average sound level hide?", answers:["Brief interruptions","The size of the city"], correct:0},
+  {title:"阅读练习 Unit 1：工作的意义", progress:"读完",
+    text:["Two people can do the same job and describe it in quite different ways. One sees a list of tasks. The other sees the people who benefit from the work.",
+      "The difference lies not in their job titles, but in the connections they make between an ordinary task and its purpose."],
+    tip:"not in … but in … 指出了不同感受的真正来源。",question:"What changes the way people describe their work?",answers:["Their job titles","How they understand its purpose"],correct:1},
+  {title:"长难句 30 讲（视频）",progress:"看到 12:40",transcript:true,
+    text:["12:40　先找主干，再看修饰。","The report that the researchers published last month has changed the way we understand sleep.",
+      "13:05　主语是 The report，谓语是 has changed。that 引出的定语从句说明是哪一份报告。"],
+    tip:"暂时拿掉 that 到 last month，句子仍然完整。",question:"哪个词组是主句的谓语？",answers:["published","has changed"],correct:1},
+];
 
 const PASSAGE = [
   "For most of history, plants were treated as the quiet background of life on Earth: they grow, they bend toward the light, and that is all. Over the past two decades, however, a small group of botanists has begun to ask a more provocative question — whether plants, in some limited sense, can sense and respond to their surroundings in ways that look surprisingly like decision-making.",
@@ -15,7 +30,7 @@ PAGES.read = {
     <div class="cwrap rd-wrap">
       <aside class="slist rd-toc">
         <div class="row" style="padding:14px 14px 4px;justify-content:space-between"><button class="ibtn" data-a="rd-lib" style="padding:0 6px">${ic("folder", 14)}考研英语${ic("down", 12)}</button><button class="ibtn" data-a="rd-add">${ic("plus", 14)}添加</button></div>
-        ${[["阅读练习 Unit 3：植物会“感知”吗", "第 2 页 · 划线 6 处", "file"], ["阅读练习 Unit 2：城市与睡眠", "读完 · 测一测 3/3", "file"], ["阅读练习 Unit 1：工作的意义", "读完", "file"], ["长难句 30 讲（视频）", "看到 12:40", "play"]].map(([title, progress, icon], i) => `<button class="sit ${i === 0 ? "on" : ""}" aria-current="${i === 0}" title="${title}" data-a="toast" data-m="原型只做了 Unit 3">${ic(icon, 16)}<span style="min-width:0"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${title}</span><span class="muted small">${progress}</span></span></button>`).join("")}
+        ${READ_DOCS.map(({title, progress, transcript}, i) => `<button class="sit ${i === READ.focus ? "on" : ""}" aria-current="${i === READ.focus}" title="${title}" data-a="rd-select" data-i="${i}">${ic(transcript ? "play" : "file", 16)}<span style="min-width:0"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${title}</span><span class="muted small">${progress}</span></span></button>`).join("")}
         <div class="sgrp" style="margin-top:10px">本篇的标注</div>
         <div style="padding:0 12px;overflow:auto;flex:1">
           ${[["y", "Roots growing in soil will turn away…", "生词：patch"], ["g", "Critics argue that calling this…", "好句 · 问过导师"], ["b", "rather than assuming in advance…", "批注：rather than 后接动名词"]].map((n) => `<div class="rd-note"><span class="rd-sw ${n[0]}"></span><div style="min-width:0"><div class="rd-nq">${n[1]}</div><div class="muted small">${n[2]}</div></div></div>`).join("")}
@@ -29,7 +44,7 @@ PAGES.read = {
             <button class="ibtn" data-a="rd-size">${ic("text", 15)}字号 ${READ.size}</button>
             <button class="ibtn" data-a="toast" data-m="原型：开始朗读本页">${ic("volume", 15)}朗读</button>
             <button class="ibtn" data-a="rd-quiz">${ic("check", 15)}就这一页测一测</button>
-            <button class="ibtn" data-a="rd-more">${ic("dots", 15)}</button>
+            <button class="ibtn" data-a="rd-more" aria-label="更多操作" title="更多操作">${ic("dots", 15)}</button>
           </div>
         </div>
         <div class="rd-scroll"><article class="rd-paper" id="rd-paper" style="font-size:${READ.size}px">
@@ -75,6 +90,23 @@ PAGES.read = {
 };
 
 Object.assign(HANDLERS, {
+  "rd-select": b => {
+    const index = +b.dataset.i;
+    if (READ.focus === index) return;
+    READ.focus = index;
+    const doc = READ_DOCS[index];
+    const page = document.getElementById("pg-read");
+    PAGES.read.render(page);
+    appearance.paint();
+    page.querySelector(".sit.on").focus({preventScroll:true});
+    const paper = document.getElementById("rd-paper");
+    paper.classList.add("dt-detail");
+    if (!index) return;
+    page.querySelector(".rd-bar > div").innerHTML = `<div style="font-weight:600">${doc.title}</div><div class="muted small">${doc.transcript ? "视频讲稿 · 12:40" : "阅读节选"}</div>`;
+    page.querySelector(".rd-toc .sgrp").nextElementSibling.innerHTML = '<span class="muted small">还没有标注</span>';
+    paper.innerHTML = doc.text.map(text => `<p>${text}</p>`).join("");
+    page.querySelector("#rd-msgs").innerHTML = `<div class="m-bot">${av("reader",26)}<div class="bd"><div class="who">阅读伙伴</div><p>${doc.tip}</p></div></div>`;
+  },
   "rd-ask": (b) => {
     const k = b.dataset.k;
     const pop = document.getElementById("rd-pop");
@@ -116,10 +148,28 @@ Object.assign(HANDLERS, {
     document.getElementById("rd-paper").style.fontSize = READ.size + "px";
     b.innerHTML = `${ic("text", 15)}字号 ${READ.size}`;
   },
-  "rd-quiz": () => openModal(`<h3>就这一页测一测</h3><p class="muted">针对第 2 页出 3 道题，做过的题进题库按复习计划推送。</p>
+  "rd-quiz": () => {
+    const doc = READ_DOCS[READ.focus];
+    if (doc.question) {
+      openModal(`<h3>${doc.question}</h3><div class="opts">${doc.answers.map((answer,i)=>`<button class="opt" data-a="rd-answer" data-i="${i}">${answer}</button>`).join("")}</div><div id="rd-result" role="status"></div><div class="mfoot"><button class="btn" data-a="close">继续阅读</button></div>`);
+      return;
+    }
+    openModal(`<h3>就这一页测一测</h3><p class="muted">第 2 页 · 阅读理解</p>
     <div class="askc" style="margin:0"><div class="q">1. The critics mentioned in Paragraph 3 would most likely agree that plants ______.</div>
     <div class="opts" style="flex-direction:column">${["respond usefully but may experience nothing", "make decisions like thermostats", "are as intelligent as animals", "should not be studied over weeks"].map((o, i) => `<button class="opt">${String.fromCharCode(65 + i)}. ${o}</button>`).join("")}</div></div>
-    <div class="mfoot"><span class="muted small" style="margin-right:auto">1 / 3</span><button class="btn ghost" data-a="close">稍后再做</button><button class="btn" data-a="close">下一题</button></div>`),
+    <div id="rd-result" role="status"></div><div class="mfoot"><button class="btn" data-a="close">继续阅读</button></div>`);
+    document.querySelectorAll("#modal .opt").forEach((el,i) => { el.dataset.a="rd-answer"; el.dataset.i=i; });
+  },
+  "rd-answer": b => {
+    const doc = READ_DOCS[READ.focus];
+    const correct = doc.correct ?? 0;
+    const right = +b.dataset.i === correct;
+    document.querySelectorAll("#modal .opt").forEach((el,i) => {
+      el.classList.toggle("right",i === correct);
+      el.classList.toggle("wrong",el === b && !right);
+    });
+    document.getElementById("rd-result").textContent = (right ? "答对了。" : "再看一遍原文。") + (doc.tip || "批评者区分了可观察的行为和主观体验。");
+  },
   "rd-more": () => openModal(`<h3>这份资料还能做什么</h3><div class="more-grid">${[["note", "整理成笔记", "把划线和批注整理成一页笔记"], ["target", "生成精通之路", "用这篇的标注当素材建一条路径"], ["upload", "导出带标注的 PDF", "也可以导出 Markdown"], ["layers", "关联之前的阅读对话", "接着上次的问题继续问"]].map((x) => `<button class="more-it" data-a="close">${ic(x[0], 18)}<span><b>${x[1]}</b><br><span class="muted small">${x[2]}</span></span></button>`).join("")}</div>`),
   "rd-add": () => openModal(`<h3>添加资料</h3><p class="muted">PDF、EPUB、Word、幻灯片、音视频，也可以粘贴网页或 B 站、YouTube 链接。</p>
     <div class="rd-drop">${ic("upload", 22)}<div>拖文件到这里，或点击选择</div></div>

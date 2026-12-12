@@ -56,6 +56,10 @@
 
 ## 双主题原型（2026-12-12，待验收）
 
+学习路径回归：根目录执行 `CHROME_CHANNEL=chrome node docs/design/check-learning.mjs`，覆盖首页发送、聊天页码、弹窗焦点、阅读资料切换、答题、手机重练、市场 15 项详情及阅读与试读按钮的内部宽度。市场和详情共享 `prototype/assets/catalog.js`。
+
+交互巡检可加 `--reduced`，使用减少动效模式等待页面更新和加载结束，逐页打印进度。这个模式不能验收动画时机，另跑 `check-motion.mjs`。
+
 动效回归：在根目录运行 `node docs/design/check-motion.mjs`，本机 Chrome 加 `CHROME_CHANNEL=chrome`。检查切换与重复点击、精通对话、首页和登录效果范围，以及减少动态效果。
 
 | 查什么 | 位置 |

@@ -184,7 +184,7 @@ PAGES.books = {
     const btn = (b, i) => ({
       read: `<button class="btn sm" data-a="go" data-p="book-read">继续阅读</button>`,
       start: `<button class="btn sm" data-a="go" data-p="book-read">开始阅读</button>`,
-      run: `<button class="btn sm dis"><span class="spin" style="width:13px;height:13px"></span>生成中…</button>`,
+      run: `<button class="btn sm dis" disabled><span class="spin" style="width:13px;height:13px"></span>生成中…</button>`,
       draft: `<button class="btn sm" data-a="bk-draft">继续编辑主线</button>`,
       fail: `<button class="btn sm ghost" data-a="go" data-p="book-read">开始阅读</button><button class="btn sm" data-a="bk-retry" data-i="${i}">${ic("refresh", 13)}重试</button>`,
     }[b.act]);
