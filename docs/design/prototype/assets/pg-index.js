@@ -17,7 +17,8 @@ PAGES.index = {
       <div class="ix-hero">
         <div class="avrow">${["tutor", "solve", "guide", "quiz", "research", "viz"].map((k) => av(k, 52)).join("")}</div>
         <h1 class="serif">DeepTutor 前端改造 · 整版原型</h1>
-        <p class="muted">沿用 dir-2「对话搭建」的视觉系统。共 ${DIR.reduce((n, g) => n + g.items.length, 0)} 页，点卡片进入；每页左边缘露出的“原型目录”小标签可回到这里。演示学习者：陈一诺（考研 2027）；管理员：周岚。</p>
+        <p class="muted">${DIR.reduce((n, g) => n + g.items.length, 0)} 个学习与管理页面 · 学习者 陈一诺 · 管理员 周岚</p>
+        <div style="margin-bottom:20px">${appearance.options()}</div>
         <div class="row" style="gap:8px;justify-content:center"><a class="btn" href="home.html">从主页开始</a><a class="btn ghost" href="../prototype-overview/index.html">看总览版</a><a class="btn ghost" href="design-preview.html">设计规范预览</a></div>
       </div>
       ${DIR.map((g) => `<section class="ix-sec"><h2>${g.g}</h2><div class="ix-grid">${g.items.map((it) => `<a class="ix-card" href="${FILES[it[0]]}">
@@ -36,7 +37,7 @@ ixStyle.textContent = `
 .ix-hero a.btn{text-decoration:none}
 .ix-sec h2{font-family:var(--serif);font-size:24px;margin:34px 0 14px}
 .ix-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ix-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
+.ix-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;text-decoration:none;color:inherit;transition:box-shadow .2s,transform .2s}
 .ix-card:hover{box-shadow:0 10px 30px rgba(60,50,30,.08);transform:translateY(-2px)}
 .ix-thumb{position:relative;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--band);display:grid;place-items:center;margin-bottom:10px;border:1px solid var(--line2)}
 .ix-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left}

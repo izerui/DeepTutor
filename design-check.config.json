@@ -1,0 +1,14 @@
+{
+  "prototypeDir": "docs/design/prototype",
+  "previewFile": "docs/design/prototype/design-preview.html",
+  "interaction": {
+    "ignoreDelegated": ["tr", ".li", ".ctxchip", ".sec", "[id]"],
+    "settleMs": 310,
+    "openers": [
+      "[data-a=home-res]", "[data-a=home-mode]", "[data-a=ch-res]",
+      "[data-a=ad-user]", "[data-a=kb-new]", "[data-a=ca-new]",
+      "[data-a=nt-newnb]", "[data-a=co-newcourse]", "[data-a=ps-new]",
+      "[data-a=me]", "[data-a=ws]", "[data-a=more]"
+    ]
+  }
+}

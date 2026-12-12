@@ -79,14 +79,14 @@ const SP_L3 = [
 
 const SP_GRAPH = {
   nodes: [
-    { id: "me", x: 340, y: 210, r: 30, t: "陈一诺", c: "#1F1E1C", fc: "#fff", d: "考研 2027 · 数学一＋英语一", src: "L1 学习者档案" },
+    { id: "me", x: 340, y: 210, r: 30, t: "陈一诺", c: "#1F1E1C", fc: "var(--card)", d: "考研 2027 · 数学一＋英语一", src: "L1 学习者档案" },
     { id: "calc", x: 150, y: 110, r: 24, t: "高等数学", c: "#F2B49B", d: "精通之路 5/12 关，目标 130 分", src: "L1 科目与资料" },
     { id: "eng", x: 560, y: 110, r: 24, t: "考研英语", c: "#B8DCD6", d: "阅读 Unit 1–3，目标 75 分", src: "L1 科目与资料" },
     { id: "implicit", x: 70, y: 240, r: 19, t: "隐函数求导", c: "#F7D9CC", d: "第 6 关，学习中", src: "L2 精通之路" },
-    { id: "mistake", x: 170, y: 340, r: 22, t: "漏乘 y′", c: "#F8E7E2", st: "#B4442F", d: "跨模块规律：练习错 3 次、聊天里问过 2 次、笔记里有收藏", src: "L3 跨模块知识" },
+    { id: "mistake", x: 170, y: 340, r: 22, t: "漏乘 y′", c: "var(--badbg)", st: "var(--bad)", d: "跨模块规律：练习错 3 次、聊天里问过 2 次、笔记里有收藏", src: "L3 跨模块知识" },
     { id: "chain", x: 300, y: 380, r: 18, t: "链式法则", c: "#F7D9CC", d: "已掌握（第 5 关）；是“漏乘 y′”的根源", src: "L2 练习" },
-    { id: "style", x: 470, y: 330, r: 20, t: "先例题后讲解", c: "#E8EFE9", d: "学习方式偏好，已用于第 6 关", src: "L3 跨模块知识" },
-    { id: "night", x: 600, y: 250, r: 18, t: "晚上效率高", c: "#EFEDE7", d: "置信度低：只来自练习统计", src: "L3 跨模块知识" },
+    { id: "style", x: 470, y: 330, r: 20, t: "先例题后讲解", c: "var(--okbg)", d: "学习方式偏好，已用于第 6 关", src: "L3 跨模块知识" },
+    { id: "night", x: 600, y: 250, r: 18, t: "晚上效率高", c: "var(--hover)", d: "置信度低：只来自练习统计", src: "L3 跨模块知识" },
     { id: "nonfin", x: 640, y: 380, r: 18, t: "非谓语作主语", c: "#DCEFEC", d: "长难句主要障碍", src: "L3 跨模块知识" },
   ],
   edges: [["me", "calc"], ["me", "eng"], ["calc", "implicit"], ["implicit", "mistake"], ["mistake", "chain"], ["me", "style"], ["me", "night"], ["eng", "nonfin"], ["style", "implicit"], ["chain", "calc"]],
@@ -167,7 +167,7 @@ PAGES.space = {
 
   kb() {
     return `${this.ph("知识中心", "这个学习空间可以检索的知识库。上传、建索引、换引擎都在知识中心里做。", `<button class="btn" data-a="go" data-p="kb">打开知识中心${ic("chev", 15)}</button>`)}
-      <div class="lst" style="background:#fff">${[["高等数学 · 同济七版（上册）", "LightRAG · 3 份文档", '<span class="tag ok">已索引</span><span class="tag dark">默认</span>'], ["考研数学真题 2010–2024", "PageIndex · 15 份文档", '<span class="tag ok">已索引</span>'], ["考研英语外刊精读", "LightRAG · 24 份文档", '<span class="tag warn">索引中 62%</span>'], ["线代讲义扫描版", "WeKnora · 2 份文档", '<span class="tag bad">失败</span>']].map((r) => `<div class="li" style="padding:14px 16px">${ic("book", 17)}<div style="flex:1"><b style="font-weight:600">${r[0]}</b><div class="muted small">${r[1]}</div></div><span class="row" style="gap:6px">${r[2]}</span></div>`).join("")}</div>
+      <div class="lst" style="background:var(--card)">${[["高等数学 · 同济七版（上册）", "LightRAG · 3 份文档", '<span class="tag ok">已索引</span><span class="tag dark">默认</span>'], ["考研数学真题 2010–2024", "PageIndex · 15 份文档", '<span class="tag ok">已索引</span>'], ["考研英语外刊精读", "LightRAG · 24 份文档", '<span class="tag warn">索引中 62%</span>'], ["线代讲义扫描版", "WeKnora · 2 份文档", '<span class="tag bad">失败</span>']].map((r) => `<div class="li" style="padding:14px 16px">${ic("book", 17)}<div style="flex:1"><b style="font-weight:600">${r[0]}</b><div class="muted small">${r[1]}</div></div><span class="row" style="gap:6px">${r[2]}</span></div>`).join("")}</div>
       <div class="muted small">聊天输入框里的“知识库”可以选：选择知识库 / 无知识库 / 跟随工作区（就是这里的默认）。</div>`;
   },
 
@@ -235,7 +235,7 @@ PAGES.space = {
     if (!SP.admin) return `${this.ph("MCP 服务", "MCP 服务让导师能调用外部工具（画图、查资料、操作软件）。")}
       <div class="card sp-lock">${ic("lock", 28)}<div class="serif" style="font-size:20px;margin-top:10px">已锁定——请联系管理员开通</div><div class="muted" style="max-width:460px;margin:6px auto 0">添加和配置 MCP 服务需要管理员权限，因为它们能在服务器上运行程序。下面是管理员已经开通、你可以直接使用的服务。</div></div>
       <div class="sub-h" style="margin-top:22px">可以使用的服务</div>
-      <div class="lst" style="background:#fff">${[["GeoGebra", "画函数图像、几何作图 · 6 个工具"], ["arXiv 论文检索", "按关键词查论文摘要 · 2 个工具"]].map((r) => `<div class="li" style="padding:14px 16px">${ic("plug", 17)}<div style="flex:1"><b style="font-weight:600">${r[0]}</b><div class="muted small">${r[1]}</div></div><span class="tag ok">管理员已开通</span></div>`).join("")}</div>
+      <div class="lst" style="background:var(--card)">${[["GeoGebra", "画函数图像、几何作图 · 6 个工具"], ["arXiv 论文检索", "按关键词查论文摘要 · 2 个工具"]].map((r) => `<div class="li" style="padding:14px 16px">${ic("plug", 17)}<div style="flex:1"><b style="font-weight:600">${r[0]}</b><div class="muted small">${r[1]}</div></div><span class="tag ok">管理员已开通</span></div>`).join("")}</div>
       <div class="muted small">在聊天输入框的“MCP”里可以选择本次对话用哪些服务。</div>`;
     return `${this.ph("MCP 服务", "管理员视角：添加、测试、停用 MCP 服务。学习者只能使用已开通的服务。", `<button class="btn" data-a="sp-mcpadd">${ic("plus", 15)}添加服务</button>`)}
       <div class="card" style="overflow:hidden"><table class="tb"><thead><tr><th>服务</th><th>连接方式</th><th>工具</th><th>状态</th><th>对学习者开放</th><th></th></tr></thead><tbody id="sp-mcpt">
@@ -273,9 +273,9 @@ PAGES.space = {
   graph() {
     const N = Object.fromEntries(SP_GRAPH.nodes.map((n) => [n.id, n]));
     return `<svg viewBox="0 0 710 440" width="100%" style="display:block">
-      ${SP_GRAPH.edges.map((e) => { const a = N[e[0]], b = N[e[1]]; const on = SP.node === e[0] || SP.node === e[1]; return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${on ? "#6B6860" : "#D9D5CB"}" stroke-width="${on ? 2 : 1.5}"/>`; }).join("")}
-      ${SP_GRAPH.nodes.map((n) => `<g class="sp-gn ${SP.node === n.id ? "on" : ""}" data-a="sp-node" data-id="${n.id}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="${n.r + (SP.node === n.id ? 4 : 0)}" fill="${n.c}" stroke="${SP.node === n.id ? "#1B1B1A" : n.st || "rgba(0,0,0,.12)"}" stroke-width="${SP.node === n.id ? 2.5 : 1.5}"/><text x="${n.x}" y="${n.y + n.r + 18}" text-anchor="middle" font-size="13" fill="#3C3A35" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="PingFang SC, sans-serif" font-weight="${n.id === "me" || SP.node === n.id ? 600 : 400}">${n.t}</text>${n.id === "me" ? `<text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="15" fill="#fff" font-weight="600" font-family="PingFang SC, sans-serif">诺</text>` : ""}</g>`).join("")}
-      <g font-size="12" fill="#6B6860" font-family="PingFang SC, sans-serif"><circle cx="20" cy="20" r="6" fill="#F7D9CC"/><text x="32" y="24">知识点</text><circle cx="92" cy="20" r="6" fill="#F8E7E2" stroke="#B4442F"/><text x="104" y="24">易错规律</text><circle cx="176" cy="20" r="6" fill="#E8EFE9"/><text x="188" y="24">学习偏好</text></g>
+      ${SP_GRAPH.edges.map((e) => { const a = N[e[0]], b = N[e[1]]; const on = SP.node === e[0] || SP.node === e[1]; return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${on ? "var(--sub)" : "var(--line)"}" stroke-width="${on ? 2 : 1.5}"/>`; }).join("")}
+      ${SP_GRAPH.nodes.map((n) => `<g class="sp-gn ${SP.node === n.id ? "on" : ""}" data-a="sp-node" data-id="${n.id}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="${n.r + (SP.node === n.id ? 4 : 0)}" fill="${n.c}" stroke="${SP.node === n.id ? "var(--ink)" : n.st || "rgba(0,0,0,.12)"}" stroke-width="${SP.node === n.id ? 2.5 : 1.5}"/><text x="${n.x}" y="${n.y + n.r + 18}" text-anchor="middle" font-size="13" fill="#3C3A35" stroke="var(--card)" stroke-width="5" stroke-linejoin="round" paint-order="stroke" font-family="PingFang SC, sans-serif" font-weight="${n.id === "me" || SP.node === n.id ? 600 : 400}">${n.t}</text>${n.id === "me" ? `<text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="15" fill="var(--card)" font-weight="600" font-family="PingFang SC, sans-serif">诺</text>` : ""}</g>`).join("")}
+      <g font-size="12" fill="var(--sub)" font-family="PingFang SC, sans-serif"><circle cx="20" cy="20" r="6" fill="#F7D9CC"/><text x="32" y="24">知识点</text><circle cx="92" cy="20" r="6" fill="var(--badbg)" stroke="var(--bad)"/><text x="104" y="24">易错规律</text><circle cx="176" cy="20" r="6" fill="var(--okbg)"/><text x="188" y="24">学习偏好</text></g>
     </svg>`;
   },
   gnode() {
@@ -309,7 +309,7 @@ PAGES.space = {
 .sp-main{padding:28px var(--page-gutter) 60px}
 .sp-empty{border:1px dashed var(--line);border-radius:18px;padding:40px;text-align:center;color:var(--sub);background:var(--inset)}
 .sp-day{padding:16px 20px;margin-bottom:12px}
-.sp-day ul{margin:10px 0 0;padding-left:20px;line-height:1.9;color:#3C3A35}
+.sp-day ul{margin:10px 0 0;padding-left:20px;line-height:1.9;color:var(--text)}
 .sp-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .sp-pc{text-align:left;padding:18px;transition:box-shadow .2s}
 .sp-pc:hover{box-shadow:0 10px 30px rgba(60,50,30,.07)}
@@ -319,27 +319,27 @@ PAGES.space = {
 .sp-prev{border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-height:280px;background:var(--inset);line-height:1.8}
 .sp-prev h3{font-family:var(--serif);margin:0 0 8px;font-size:20px}.sp-prev p{margin:0 0 6px}
 .inp.err{border-color:var(--bad);box-shadow:0 0 0 3px var(--badbg)}
-.inp:disabled,.ta:disabled{background:#F3F1EB;color:#4D4A43}
+.inp:disabled,.ta:disabled{background:var(--inset);color:var(--text)}
 .sp-sw{position:relative;display:inline-flex;align-items:center;cursor:pointer}
 .sp-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.sp-sw i{width:36px;height:20px;border-radius:999px;background:#D9D5CB;position:relative;transition:background .2s}
-.sp-sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+.sp-sw i{width:36px;height:20px;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
+.sp-sw i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--card);transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .sp-sw input:checked+i{background:var(--ok)}.sp-sw input:checked+i::after{transform:translateX(16px)}
 .sp-sw input:disabled+i{opacity:.45}
-.sp-chipon{border-color:var(--ink);background:var(--ink);color:#fff}
-.sp-lock{padding:38px;text-align:center;color:#3C3A35;background:var(--inset)}
+.sp-chipon{border-color:var(--ink);background:var(--ink);color:var(--contrast)}
+.sp-lock{padding:38px;text-align:center;color:var(--text);background:var(--inset)}
 .sp-l1{display:flex;gap:14px}
 .sp-files{width:220px;flex:none;display:flex;flex-direction:column;gap:4px}
 .sp-files button{display:flex;gap:10px;align-items:flex-start;text-align:left;padding:10px 12px;border-radius:12px;line-height:1.4}
-.sp-files button:hover{background:#EFEDE7}.sp-files button.on{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.sp-files button:hover{background:var(--hover)}.sp-files button.on{background:var(--card);box-shadow:inset 0 0 0 1px var(--line)}
 .sp-files svg{margin-top:2px}
-.sp-l2t{line-height:1.75;color:#3C3A35;flex:1}
+.sp-l2t{line-height:1.75;color:var(--text);flex:1}
 .sp-l3{display:flex;align-items:center;gap:10px;padding:14px 18px;margin-bottom:10px}
 .sp-gwrap{display:flex;gap:14px;align-items:stretch}
 .sp-graph{flex:1;min-width:0;padding:10px}
 .sp-gside{width:280px;flex:none;padding:18px 20px}
-.sp-gn:hover circle{stroke:#1B1B1A}
-.sp-seats{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px;padding:12px;border-radius:12px;background:#F6F5F1}
+.sp-gn:hover circle{stroke:var(--ink)}
+.sp-seats{display:flex;flex-direction:column;gap:8px;margin:12px 0 14px;padding:12px;border-radius:12px;background:var(--soft)}
 .sp-seat{display:flex;align-items:center;gap:10px;font-size:13.5px}
 `;
     document.head.appendChild(s);
@@ -360,7 +360,7 @@ Object.assign(HANDLERS, {
       SP.jgen = false;
       const b = document.querySelector("[data-a=sp-jgen]"); if (b) b.disabled = false;
       const s = document.getElementById("sp-jsum");
-      if (s) s.innerHTML = `<div class="card sp-day rise" style="border-color:#CFE0D3;background:#F3F7F3"><div class="row"><b class="serif" style="font-size:18px">本周小结 · 11 月 25 日–12 月 1 日</b><span class="tag ok" style="margin-left:auto">刚生成</span></div><ul><li>学习 14.6 小时，答题 152 道，正确率从 64% 升到 71%</li><li>掌握 3 个知识点：两个重要极限、无穷小的比较、求导法则</li><li>反复出现的问题：隐函数求导漏乘 y′（已写进记忆 L3）</li><li>下周建议：先过第 6 关，再开微分中值定理；英语保持每天 2 篇</li></ul></div>`;
+      if (s) s.innerHTML = `<div class="card sp-day rise" style="border-color:var(--goodline);background:var(--okbg)"><div class="row"><b class="serif" style="font-size:18px">本周小结 · 11 月 25 日–12 月 1 日</b><span class="tag ok" style="margin-left:auto">刚生成</span></div><ul><li>学习 14.6 小时，答题 152 道，正确率从 64% 升到 71%</li><li>掌握 3 个知识点：两个重要极限、无穷小的比较、求导法则</li><li>反复出现的问题：隐函数求导漏乘 y′（已写进记忆 L3）</li><li>下周建议：先过第 6 关，再开微分中值定理；英语保持每天 2 篇</li></ul></div>`;
     }, 1500);
   },
   "sp-pnew": () => { SP.pedit = "new"; SP.ptab = "edit"; PAGES.space.main(); document.getElementById("sp-pn").focus(); },

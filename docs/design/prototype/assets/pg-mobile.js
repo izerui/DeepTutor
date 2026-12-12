@@ -4,7 +4,7 @@ PAGES.mobile = {
   render(el) {
     const sbar = `<div class="sbar"><span>9:41</span><span class="notch"></span><span class="mo-sig"><i></i><i></i><i></i><b></b></span></div>`;
     const tbar = (on) => `<div class="tbar">${[["home", "home", "主页"], ["chat", "chat", "聊天"], ["learn", "target", "学习"], ["practice", "check", "练习"], ["me", "user", "我的"]].map((t) => `<button class="${t[0] === on ? "on" : ""}" data-a="toast" data-m="原型：切到${t[2]}">${ic(t[1], 20)}${t[2]}</button>`).join("")}</div>`;
-    el.innerHTML = `<div class="pbody" style="background:#ECEAE3"><div class="phones">
+    el.innerHTML = `<div class="pbody" style="background:var(--hover)"><div class="phones">
       <div><div class="mcap">主页：今天该做的，一眼看完</div><div class="phone"><div class="scr">${sbar}
         <div class="mb" style="padding-top:6px">
           <div class="row" style="justify-content:space-between"><div class="avrow">${["tutor", "solve", "guide", "quiz"].map((k) => av(k, 34)).join("")}</div><span class="face mo-face">诺</span></div>

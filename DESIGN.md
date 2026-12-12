@@ -1,9 +1,73 @@
 ---
 version: alpha
 name: DeepTutor
-description: 暖纸底色的学习平台界面。米黄纸色画布上放白色卡片，卡片里的块再深一层，按层交替分出层次；近黑胶囊按钮是唯一的强调，彩色只用来表达完成、提醒、出错三种状态。标题、卡片名、统计数字用思源宋体，正文用 Inter Tight + 苹方。每个导师和伙伴都有一个带眼睛的圆形色块头像。界面以对话为主，相关卡片放在旁边实时更新。
+description: 学习平台的双主题原型。浅色暖灰、深色暖黑，橙色强调操作和选中状态。保留思源宋体标题、Inter Tight 正文、伙伴头像和原文对照阅读。
 
 colors:
+  # 待验收原型。原有顶层参数保留给尚未迁移的正式界面。
+  prototype:
+    light:
+      bg: "#F1EFEC"
+      band: "#ECE6E0"
+      card: "#FEFDFD"
+      line: "#D5D0CC"
+      line2: "#E1DDD9"
+      inset: "#F6F3F0"
+      inset-line: "#E1DDD9"
+      soft: "#F8F6F4"
+      hover: "#EFEBE6"
+      strong: "#C2BCB7"
+      disabled: "#E3DDD7"
+      ink: "#1D1A18"
+      text: "#413C38"
+      sub: "#675E58"
+      btn: "#A74F0C"
+      pressed: "#923F00"
+      contrast: "#FFFFFF"
+      selected: "#FBEBE1"
+      ring: "#C66A28"
+      ok: "#21763C"
+      okbg: "#DFF6E2"
+      goodline: "#9ECBA6"
+      warn: "#9B4805"
+      warnt: "#9B4805"
+      warnbg: "#FBEBE1"
+      warnline: "#E6C2AD"
+      bad: "#BE2323"
+      badbg: "#FFE9E5"
+      badline: "#F6C3BC"
+      fresh: "#FCF3EE"
+    dark:
+      bg: "#16110E"
+      band: "#1B1511"
+      card: "#1F1814"
+      line: "#3A2F28"
+      line2: "#2E2520"
+      inset: "#1B1511"
+      inset-line: "#3A2F28"
+      soft: "#241C18"
+      hover: "#2A211C"
+      strong: "#54463C"
+      disabled: "#352A23"
+      ink: "#EFE6DC"
+      text: "#D6CABE"
+      sub: "#A8978A"
+      btn: "#E0955A"
+      pressed: "#EDAA72"
+      contrast: "#16110E"
+      selected: "#33241A"
+      ring: "#D98A4E"
+      ok: "#7BCB8E"
+      okbg: "#1C2A1F"
+      goodline: "#2F5A3A"
+      warn: "#E8A45C"
+      warnt: "#E8A45C"
+      warnbg: "#33241A"
+      warnline: "#5A3D2A"
+      bad: "#F08070"
+      badbg: "#331C19"
+      badline: "#5C2D27"
+      fresh: "#2A1F18"
   # 动作
   primary: "#1C1C1C"
   primary-hover: "#000000"
@@ -243,6 +307,7 @@ typography:
     lineHeight: 1.65
 
 rounded:
+  tag: 6px
   xxs: 3px
   xs: 5px
   sm: 8px
@@ -273,7 +338,7 @@ spacing:
 
 motion:
   state-change:
-    duration: 200ms
+    duration: 150ms
     delay: 0ms
     timingFunction: ease
   menu-enter:
@@ -335,22 +400,22 @@ components:
     textColor: "{colors.ink}"
     rounded: "{rounded.lg}"
   button-primary:
-    backgroundColor: "{colors.primary}"
-    textColor: "{colors.on-primary}"
+    backgroundColor: "{colors.prototype.light.btn}"
+    textColor: "{colors.prototype.light.contrast}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: 40px
-    padding: 0 18px
+    padding: 0 16px
   button-primary-hover:
-    backgroundColor: "{colors.primary-hover}"
+    backgroundColor: "{colors.prototype.light.pressed}"
     textColor: "{colors.on-primary}"
   button-small:
-    backgroundColor: "{colors.primary}"
+    backgroundColor: "{colors.prototype.light.btn}"
     textColor: "{colors.on-primary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
-    height: 32px
-    padding: 0 14px
+    typography: "{typography.body-md}"
+    rounded: "{rounded.sm}"
+    height: 36px
+    padding: 0 12px
   button-ghost:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
@@ -381,8 +446,8 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.md}"
-    height: 38px
+    rounded: "{rounded.sm}"
+    height: 36px
     padding: 0 12px
   text-input-error:
     backgroundColor: "{colors.surface}"
@@ -390,20 +455,20 @@ components:
     rounded: "{rounded.md}"
   segmented-track:
     backgroundColor: "{colors.control-groove}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     padding: 3px
   segmented-item-active:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.tag}"
     height: 30px
   tag:
     backgroundColor: "{colors.control-groove}"
     textColor: "{colors.ink-tag}"
     typography: "{typography.caption}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.tag}"
     height: 22px
-    padding: 0 9px
+    padding: 0 8px
   tag-ok:
     backgroundColor: "{colors.success-soft}"
     textColor: "{colors.success-text}"
@@ -427,7 +492,7 @@ components:
   card:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.2xl}"
+    rounded: "{rounded.lg}"
     padding: 18px 20px
   card-large:
     backgroundColor: "{colors.surface}"
@@ -567,19 +632,19 @@ components:
 
 DeepTutor 是一个陪人学习的平台：聊天提问、按课程学、读书划重点、做练习、在学习市场找资料。界面要像一张安静的书桌——
 
-- **暖纸画布，白卡片，按层交替**：页面是米黄纸色，内容放在白卡片上，卡片里的块再深一层，块里的控件又回到白色。层次靠底色交替和细线，不靠阴影。
-- **黑白为主，颜色只表达状态**：唯一的强调是近黑胶囊按钮。灰绿表示完成或正确，琥珀表示提醒或到期，砖红表示出错或危险。不用品牌蓝，不用渐变。头像、荧光笔、日程类别用的是「身份色」，只用来区分是谁、是哪一类，不表示好坏。
+- **原型验收阶段**：优先使用 `colors.prototype.light` 和 `colors.prototype.dark`。其余顶层色值及旧组件参数是正式界面的迁移基线，不用来覆盖新原型。下文未迁移的白底、黑字描述仅对应旧版。
+- **暖灰和暖黑**：按钮、卡片、浮层使用三档阴影。橙色表示操作和选中，绿色表示完成，琥珀表示提醒，红色表示错误。头像、荧光笔和封面不随主题反色。
 - **衬线标题**：大标题、卡片名、统计数字用思源宋体，正文用 Inter Tight（英文和数字）+ 苹方（中文）。
 - **对话为中心**：聊天页左边是对话列表，中间是对话，相关的卡片（随堂检测、引用、工具结果）在对话里或旁边更新。
 - **导师有脸**：每个导师和伙伴是一个带两只眼睛的圆形色块（`TutorFace`），只作装饰，含义写在旁边的文字里。
-- **只有一套主题**：暖纸色。不再有浅色 / 奶油 / 深色 / 玻璃等主题切换，也不跟随系统深色模式。
+- **界面主题**：默认跟随系统。顶栏快速切换；账号菜单和设置的外观页可恢复跟随系统。阅读器纸色独立于全局主题。
 
 ## Colors
 
 全部颜色见开头 `colors:`。不要在页面里新写相近的暖灰色值；需要新颜色时先在原型里用、确认后补进这里。
 
 ### 动作与画布
-- `primary` 近黑：主按钮、选中的深色标签、轻提示。悬停变纯黑 `primary-hover`。
+- 原型用 `btn`、`contrast`、`pressed` 表示主操作、按钮文字和悬停色。
 - `canvas` 页面底色（第 0 层）；`band` 色带，比底色深一点的分区背景，例如主页「今天该做的」。
 - `surface` 白：卡片、面板、弹窗、菜单（第 1 层）。
 
@@ -722,15 +787,17 @@ AI 刚改过的区块用 `fresh` 暖黄底，出现时用 `fresh-flash` 闪一�
 ## Shapes
 
 - 圆角只用 `rounded` 的档位：3（进度条、图表柱）、5（小色块）、8（小图标底）、10（输入框、选项）、12（块、代码块）、14（提示条、菜单、小卡片）、16（卡片）、18（大卡片、弹窗、市场卡片）、22（登录大卡片）。
-- **胶囊一律用全圆角**（`full`，原型里写 `999px`），不写「高度的一半」。按钮、标签、分段切换、导航项、快捷提问都是胶囊。
+- 原型控件和导航 8px，标签 6px，通用卡片 12px。头像和发送按钮保留圆形。
 - 圆形（头像、圆点）用 `50%`。
 - 用户气泡右下角收小：`14px 14px 4px 14px`。
 
 ## Motion & Micro-interaction
 
+双主题原型以 `docs/design/spec/motion.md` 为准。下表保留迁移前的参数供对照。
+
 | 名字 | 时长 | 用在 |
 | --- | --- | --- |
-| `state-change` | 200ms | 悬停、选中、颜色变化 |
+| `state-change` | 150ms | 悬停、选中、颜色变化 |
 | `menu-enter` | 180ms | 菜单、下拉出现 |
 | `surface-enter` | 250ms | 新卡片、新消息淡入上移 |
 | `panel-slide` | 300ms | 侧面板滑出、对话栏让位（两者共用同一时长和曲线） |
@@ -774,34 +841,33 @@ AI 刚改过的区块用 `fresh` 暖黄底，出现时用 `fresh-flash` 闪一�
 组件的正式样式在开头 `components:` 参数里，可视化样例在 `@docs/design/prototype/design-preview.html`，真实页面里的用法见对应原型页。下面补充参数表达不了的规则。
 
 ### 按钮 → `@docs/design/prototype/design-preview.html#button`
-- 主按钮：近黑胶囊，高 40px，左右 18px，14px 字重 500。一块区域里只有一个主按钮。
-- 小按钮高 32px、13px；次要按钮（ghost）白底 `line` 边框；危险按钮白底红字；完成后「去下一步」可以用绿色按钮 `button-ok`。
+- 主按钮：橙色，高 40px，左右 16px，14px 字重 500。一块区域里只有一个主按钮。
+- 小按钮高 36px、14px；次要按钮使用内容表面和 `line` 边框；危险按钮红字；完成后「去下一步」可以用绿色按钮 `button-ok`。
 - 图标按钮 30px 圆形，无底色，悬停 `surface-hover`。
 - 不可用：`surface-strong` 底、`muted` 字。
 
 ### 输入 → `@docs/design/prototype/design-preview.html#input`
-- 输入框、下拉选择框都是 38px 高、10px 圆角、白底 `line` 边框；聚焦时边框 `ring`，外加 3px `focus-halo` 光晕；出错时边框 `error-border`、光晕 `error-soft`。
-- 多行输入框圆角 12px。
-- 首页提问框是 18px 圆角的大白框，底部一排工具和黑色圆形发送按钮。
+- 输入框、下拉选择框高 36px、圆角 8px，聚焦橙边和 3px 光圈。多行输入框圆角 8px。
+- 首页提问框使用内容表面，12px 圆角，底部一排工具和橙色圆形发送按钮。
 
 ### 标签与分段 → `@docs/design/prototype/design-preview.html#tag`
 - 标签 22px 高、12px 字；中性用 `control-groove` 底，状态用对应浅底深字，描边款白底 `line` 边框。
-- 分段切换：`control-groove` 底槽、3px 内边距，选项 30px 高，选中项白底、字重 600、轻阴影。
+- 分段切换：3px 内边距，选项 30px 高，选中项使用内容表面、字重 500、轻阴影。
 
 ### 卡片与块 → `@docs/design/prototype/design-preview.html#card`
-- 卡片白底 `line` 边框、16px 圆角；大卡片和市场卡片 18px；只有市场卡片悬停时浮起。
+- 通用卡片和市场卡片使用内容表面、12px 圆角和细阴影。可点卡片悬停时浮起 2px。
 - 卡片里的块用 `inset`，见「Elevation & Depth」。
 - 市场卡片：头像、类型标签、衬线标题、作者、两行简介、学习人数和评分、「加入 / 开始学习」+「详情」。
 
 ### 列表与导航 → `@docs/design/prototype/design-preview.html#list`
 - 选中是白底加细边，不是色块；悬停用 `surface-hover`。
-- 顶部导航项是胶囊，选中 `nav-active` 底、字重 600。
+- 顶部导航项选中用内容表面、橙色文字、字重 600。
 
 ### 状态反馈 → `@docs/design/prototype/design-preview.html#feedback`
 - 提示条 14px 圆角，内边距 12px 16px，分 ok / warn / info 三种；info 用 `inset` 底，不用蓝色。
-- 勾选圈、进度条、转圈、轻提示（黑色胶囊，底部居中）。
+- 勾选圈、进度条、转圈、轻提示（底部居中）。
 
-### 浮层 → `@docs/design/prototype/design-preview.html#modal`
+### 浮层 → `@docs/design/prototype/design-preview.html#overlay`
 - 弹窗白底 18px 圆角，宽 520px（内容多时加宽），内边距上下 26px、左右 28px；标题衬线 22px；底部按钮靠右，「取消」在左、动作在右。
 
 ### 对话与学习 → `@docs/design/prototype/design-preview.html#chat`
@@ -858,4 +924,4 @@ AI 刚改过的区块用 `fresh` 暖黄底，出现时用 `fresh-flash` 闪一�
   - `motion` 参数官方工具还不识别。
 - 原型里还有少量早期页面遗留的样式类（来自参考原型，当前页面没用到），以后清理。
 - Windows 上的字体效果没有实际核实过（字体已打包，按理和 Mac 一致）。
-- 深色模式不做。
+- 正式界面还没有迁移双主题，不能把原型检查通过当作正式界面已经支持深色。

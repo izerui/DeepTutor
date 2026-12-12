@@ -61,50 +61,50 @@ const MK_CSS = `
 .mk-head .sr .hm-sic{top:13px;left:14px}
 .mk-bar{display:flex;align-items:center;gap:12px;padding:0 var(--page-gutter) 18px}
 .mk-wrap{display:flex;gap:28px;padding:0 var(--page-gutter) 60px;align-items:flex-start}
-.mk-fl{width:236px;flex:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px}
+.mk-fl{width:236px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px 16px}
 .mk-fl .fh{display:flex;align-items:center;gap:8px;font-weight:600;padding:2px 0 8px}
 .mk-g{border-top:1px solid var(--line2);padding:10px 0 4px}
 .mk-g .gl{font-size:12px;color:var(--sub);margin-bottom:7px}
 .mk-g .gc{display:flex;flex-wrap:wrap;gap:6px}
-.mk-c{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--inset);font-size:13px;color:#3C3A35}
-.mk-c:hover{border-color:#BDB8AC}
-.mk-c.on{background:var(--btn);color:#fff;border-color:var(--btn)}
+.mk-c{height:28px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--inset);font-size:13px;color:var(--text)}
+.mk-c:hover{border-color:var(--strong)}
+.mk-c.on{background:var(--btn);color:var(--contrast);border-color:var(--btn)}
 .mk-c .n{color:inherit;opacity:.7;margin-left:3px;font-size:12px}
 .mk-res{flex:1;min-width:0}
-.mk-tool{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:34px;flex-wrap:wrap}
-.mk-act{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 10px;border-radius:999px;background:#ECEAE3;font-size:13px}
+.mk-tool{display:flex;align-items:center;gap:10px;margin-bottom:14px;min-height:36px;flex-wrap:wrap}
+.mk-act{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 6px 0 10px;border-radius:999px;background:var(--hover);font-size:13px}
 .mk-act button{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
-.mk-act button:hover{background:#D9D5CB;color:var(--ink)}
+.mk-act button:hover{background:var(--line);color:var(--ink)}
 .mk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
 .mk-card{gap:8px;padding:18px 18px 16px;position:relative}
 .mk-card .top{display:flex;align-items:center;gap:8px}
 .mk-card .ds{min-height:44px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .mk-fav{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--sub);margin-left:auto}
-.mk-fav:hover{background:#F1EFEA;color:var(--ink)}
-.mk-fav.on{color:#B7791F}
-.mk-fav.on svg{fill:#E9B754;stroke:#B7791F}
+.mk-fav:hover{background:var(--hover);color:var(--ink)}
+.mk-fav.on{color:var(--warn)}
+.mk-fav.on svg{fill:#E9B754;stroke:var(--warn)}
 .mk-num{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--sub);flex-wrap:wrap}
 .mk-num b{color:var(--ink);font-weight:600}
-.mk-star{display:inline-flex;align-items:center;gap:3px;color:#85570F;font-weight:600}
-.mk-star svg{fill:#E9B754;stroke:#B7791F}
+.mk-star{display:inline-flex;align-items:center;gap:3px;color:var(--warnt);font-weight:600}
+.mk-star svg{fill:#E9B754;stroke:var(--warn)}
 .mk-new{color:var(--ok)}
 .mk-card .acts{align-items:center}
-.mk-sk{height:262px;border-radius:18px;background:linear-gradient(90deg,#EFEDE7 0,#F7F6F2 40%,#EFEDE7 80%);background-size:600px 100%;animation:mksk 1s linear infinite}
+.mk-sk{height:262px;border-radius:18px;background:linear-gradient(90deg,var(--hover) 0,var(--bg) 40%,var(--hover) 80%);background-size:600px 100%;animation:mksk 1s linear infinite}
 @keyframes mksk{from{background-position:-300px 0}to{background-position:300px 0}}
-.mk-empty{grid-column:1/-1;padding:56px 20px;text-align:center;background:#fff;border:1px dashed #CFCABF;border-radius:18px}
+.mk-empty{grid-column:1/-1;padding:56px 20px;text-align:center;background:var(--card);border:1px dashed var(--strong);border-radius:18px}
 .mk-empty .avrow{justify-content:center;margin-bottom:14px}
 .mk-empty h3{font-family:var(--serif);font-size:22px;margin:0 0 6px}
 /* 我上架的 */
 .mk-mine{display:flex;gap:24px;padding:0 48px 60px;align-items:flex-start}
 .mk-ml{width:300px;flex:none;display:flex;flex-direction:column;gap:8px}
-.mk-mi{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%}
-.mk-mi:hover{border-color:#CFCABF}
+.mk-mi{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;width:100%}
+.mk-mi:hover{border-color:var(--strong)}
 .mk-mi.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .mk-form{flex:1;min-width:0;max-width:820px}
-.mk-st{display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:16px 18px;margin-bottom:16px;background:#F1EFEA}
+.mk-st{display:flex;gap:14px;align-items:flex-start;border-radius:16px;padding:16px 18px;margin-bottom:16px;background:var(--hover)}
 .mk-st.warn{background:var(--warnbg);color:var(--warnt)}
-.mk-st.bad{background:var(--badbg);color:#8A3523}
-.mk-st.ok{background:var(--okbg);color:#2C5C40}
+.mk-st.bad{background:var(--badbg);color:var(--bad)}
+.mk-st.ok{background:var(--okbg);color:var(--ok)}
 .mk-st .t{font-weight:600;font-size:15px;color:inherit}
 .mk-st .acts{margin-left:auto;display:flex;gap:8px;flex:none}
 .mk-fcard{padding:22px 24px}
@@ -112,10 +112,10 @@ const MK_CSS = `
 .mk-cnt.over{color:var(--bad);font-weight:600}
 .fld>label.mk-lb{display:flex;align-items:center;gap:6px}
 .mk-err{color:var(--bad);font-size:12px;margin-top:2px}
-.inp.bad,.ta.bad{border-color:#D99A8B;box-shadow:0 0 0 3px #F8E7E2}
-.mk-ro .inp,.mk-ro .ta{background:#F6F5F1;color:#4D4A43}
+.inp.bad,.ta.bad{border-color:#D99A8B;box-shadow:0 0 0 3px var(--badbg)}
+.mk-ro .inp,.mk-ro .ta{background:var(--soft);color:var(--text)}
 .mk-ro .mk-c{pointer-events:none;opacity:.75}
-.mk-tagin{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:5px 8px;background:#fff;min-height:38px}
+.mk-tagin{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:5px 8px;background:var(--card);min-height:38px}
 .mk-tagin input{border:0;outline:none;flex:1;min-width:120px;height:26px;background:transparent}
 .mk-demo{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:12px;color:var(--sub)}
 .mk-demo .seg button{height:26px;font-size:12px;padding:0 10px}
@@ -213,7 +213,13 @@ PAGES.market = {
     tool.innerHTML = `<span style="font-weight:600">${MK.loading ? "正在筛选…" : `${r.length} 项内容`}</span><span class="muted small">${MK.tab === "fav" ? "我的收藏" : "全部"}</span>
       ${chips.map((c) => `<span class="mk-act">${c[0]}<button data-a="mk-unf" data-g="${c[1]}" data-v="${c[2]}" aria-label="移除">${ic("x", 12)}</button></span>`).join("")}
       ${chips.length ? `<button class="btn sm ghost" data-a="mk-clear">清除筛选</button>` : ""}`;
-    if (MK.loading) { grid.innerHTML = Array.from({ length: 6 }, () => '<div class="mk-sk"></div>').join(""); return; }
+    // 保留当前网格的行高、列数和滚动位置，筛选完成后直接替换内容。
+    grid.setAttribute("aria-busy", String(MK.loading));
+    grid.inert = MK.loading;
+    if (MK.loading) {
+      if (!grid.querySelector(".mk-card")) grid.innerHTML = '<div class="mk-sk"></div>';
+      return;
+    }
     if (!r.length) {
       const favEmpty = MK.tab === "fav" && !this.base().length;
       grid.innerHTML = `<div class="mk-empty rise"><div class="avrow">${av("research", 44)}${av("guide", 44)}${av("viz", 44)}</div>
@@ -344,7 +350,7 @@ Object.assign(HANDLERS, {
   "mk-join": (b) => {
     const x = MK_ITEMS.find((i) => i.id === +b.dataset.id);
     b.classList.add("dis");
-    b.innerHTML = `<span class="spin" style="width:13px;height:13px;border-color:#B5B0A4;border-top-color:#1B1B1A"></span>加入中…`;
+    b.innerHTML = `<span class="spin" style="width:13px;height:13px;border-color:var(--strong);border-top-color:var(--ink)"></span>加入中…`;
     setTimeout(() => {
       x.joined = true;
       x.learners += 1;

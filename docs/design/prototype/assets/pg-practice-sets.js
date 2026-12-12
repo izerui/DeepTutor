@@ -85,20 +85,20 @@ psStyle.textContent = `
 /* 作答 */
 .ps-take{flex:1;min-height:0;display:flex;flex-direction:column}
 .ps-bar{height:64px;flex:none;display:flex;align-items:center;gap:14px;padding:0 22px;border-bottom:1px solid var(--line)}
-.ps-timer{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-family:var(--mono);font-size:16px;font-weight:600}
-.ps-timer.low{background:var(--warnbg);color:var(--warnt);border-color:#E7C78C}
+.ps-timer{display:flex;align-items:center;gap:8px;height:38px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-family:var(--mono);font-size:16px;font-weight:600}
+.ps-timer.low{background:var(--warnbg);color:var(--warnt);border-color:var(--warnline)}
 .ps-tbody{flex:1;min-height:0;display:flex;gap:18px;padding:18px 22px}
 .ps-qcard{flex:1;min-width:0;padding:28px 36px;overflow:auto;display:flex;flex-direction:column}
 .ps-stem{font-family:"Times New Roman",var(--serif);font-size:26px;line-height:1.5;margin:22px 0 26px}
 .ps-qft{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:22px}
 .ps-nav{width:330px;flex:none;padding:20px 22px;display:flex;flex-direction:column}
 .ps-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}
-.ps-num{height:42px;border-radius:12px;border:1px solid var(--line);background:var(--inset);font-weight:600;font-size:14px;position:relative;color:#4D4A43}
-.ps-num.done{background:#3A3833;color:#fff;border-color:#3A3833}
+.ps-num{height:42px;border-radius:12px;border:1px solid var(--line);background:var(--inset);font-weight:600;font-size:14px;position:relative;color:var(--text)}
+.ps-num.done{background:#3A3833;color:var(--contrast);border-color:#3A3833}
 .ps-num.cur{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
 .ps-num.flag::after{content:"";position:absolute;top:4px;right:4px;width:8px;height:8px;border-radius:50%;background:var(--warn)}
-.ps-num.ok{background:var(--okbg);color:var(--ok);border-color:#CFE0D3}
-.ps-num.bad{background:var(--badbg);color:var(--bad);border-color:#EBC5BB}
+.ps-num.ok{background:var(--okbg);color:var(--ok);border-color:var(--goodline)}
+.ps-num.bad{background:var(--badbg);color:var(--bad);border-color:var(--badline)}
 .ps-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--sub)}
 .ps-legend i{display:inline-block;width:12px;height:12px;border-radius:5px;vertical-align:-2px;margin-right:4px;border:1px solid var(--line);background:var(--inset)}
 .ps-legend i.d{background:#3A3833;border-color:#3A3833}
@@ -109,7 +109,7 @@ psStyle.textContent = `
 .ps-big{font-family:var(--serif);font-size:48px;font-weight:700;line-height:1}
 .ps-kv{display:flex;flex-direction:column;gap:2px;padding-left:24px;border-left:1px solid var(--line2)}
 .ps-kv b{font-size:18px;font-weight:600}
-.ps-wrong{display:flex;align-items:center;gap:12px;background:var(--badbg);color:#8A3523;border-radius:14px;padding:12px 16px;margin:16px 0}
+.ps-wrong{display:flex;align-items:center;gap:12px;background:var(--badbg);color:var(--bad);border-radius:14px;padding:12px 16px;margin:16px 0}
 .ps-rrow{display:grid;grid-template-columns:34px 52px minmax(0,1fr) 150px 150px;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line2);font-size:14px}
 .ps-rrow:last-child{border-bottom:0}
 .ps-rrow .tag{justify-self:start}
@@ -118,25 +118,25 @@ psStyle.textContent = `
 .ps-rhead{font-size:12.5px;color:var(--sub);padding:10px 18px;border-bottom:1px solid var(--line)}
 /* 编辑器 */
 .ps-ed{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
-.ps-qi{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fff;margin-bottom:8px}
+.ps-qi{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px}
 .ps-qi .st{font-family:"Times New Roman",var(--serif);font-size:17px;line-height:1.5}
 .ps-qi.new{background:var(--fresh);animation:flash 1.2s ease-out}
 .ps-addbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.ps-form{border:1px solid var(--ink);border-radius:14px;padding:16px 18px;background:#fff;margin-bottom:8px}
+.ps-form{border:1px solid var(--ink);border-radius:14px;padding:16px 18px;background:var(--card);margin-bottom:8px}
 .ps-optin{display:flex;align-items:center;gap:8px;margin-bottom:6px}
-.ps-optin input[type=radio]{accent-color:#1C1C1C;width:16px;height:16px}
+.ps-optin input[type=radio]{accent-color:var(--btn);width:16px;height:16px}
 .ps-set .card{padding:18px 20px;margin-bottom:14px}
 .ps-set h4{margin:0 0 12px;font-size:14px}
 .ps-pick{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line2);cursor:pointer}
 .ps-pick:last-child{border-bottom:0}
-.ps-pick input{accent-color:#1C1C1C;width:16px;height:16px;flex:none}
+.ps-pick input{accent-color:var(--btn);width:16px;height:16px;flex:none}
 .ps-pick .st{font-family:"Times New Roman",var(--serif);font-size:16px}
 .ps-pick.dis{color:var(--sub);cursor:not-allowed}
-.ps-empty{border:1.5px dashed var(--line);border-radius:16px;padding:34px 20px;text-align:center;color:var(--sub);line-height:1.7;background:#fff}
+.ps-empty{border:1.5px dashed var(--line);border-radius:16px;padding:34px 20px;text-align:center;color:var(--sub);line-height:1.7;background:var(--card)}
 /* 成绩 */
 .ps-err{display:grid;grid-template-columns:200px minmax(0,1fr) 48px;gap:12px;align-items:center;margin-bottom:10px;font-size:13.5px}
 .ps-err .lb{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ps-err .bar{height:14px;background:#F1EFEA;border-radius:5px;overflow:hidden}
+.ps-err .bar{height:14px;background:var(--hover);border-radius:5px;overflow:hidden}
 .ps-err .bar i{display:block;height:100%;background:#C9826F;border-radius:5px}
 .ps-err .v{text-align:right;font-weight:600}
 `;
@@ -270,7 +270,7 @@ PAGES["practice-sets"] = {
         <div class="ps-kv"><span class="muted small">计入成绩</span><b>${s.rule}</b></div>
         <div style="margin-left:auto" class="row">${s.max && s.used >= s.max ? `<button class="btn dis" disabled>次数已用完</button>` : `<button class="btn" data-a="ps-start" data-i="${PS.si}">${ic("refresh", 15)}再做一次</button>`}</div>
       </div>
-      ${wrong ? `<div class="ps-wrong">${ic("flag", 16)}<span style="flex:1">做错的 ${wrong} 题已自动进错题，会按复习计划出现在今日复习里，答对才结案。</span><button class="btn sm ghost" data-a="go" data-p="practice">去错题</button></div>` : `<div class="co-banner" style="background:var(--okbg);color:#2C5C40;border-radius:14px;padding:12px 16px;margin:16px 0">全对，没有题进错题。</div>`}
+      ${wrong ? `<div class="ps-wrong">${ic("flag", 16)}<span style="flex:1">做错的 ${wrong} 题已自动进错题，会按复习计划出现在今日复习里，答对才结案。</span><button class="btn sm ghost" data-a="go" data-p="practice">去错题</button></div>` : `<div class="co-banner" style="background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 16px;margin:16px 0">全对，没有题进错题。</div>`}
       <div class="row" style="margin-bottom:10px"><b style="font-weight:600">每题对错</b><div class="seg" style="margin-left:auto"><button class="${PS.onlyWrong ? "" : "on"}" data-a="ps-only" data-v="0">全部 ${PS_Q.length}</button><button class="${PS.onlyWrong ? "on" : ""}" data-a="ps-only" data-v="1">只看错题 ${wrong}</button></div></div>
       <div class="card" style="overflow:hidden">
         <div class="ps-rrow ps-rhead"><span>题号</span><span>结果</span><span>题目</span><span>你的答案</span><span>正确答案</span></div>
@@ -286,11 +286,11 @@ PAGES["practice-sets"] = {
         ${s.status === "pub" ? `<span class="tag ok">已发布</span>` : `<span class="tag">草稿</span>`}
         <button class="btn ghost" data-a="ps-save">存草稿</button>
         <button class="btn ${s.qs.length ? "" : "dis"}" data-a="ps-publish" ${s.qs.length ? "" : "disabled"}>${s.status === "pub" ? "发布更新" : "发布"}</button></div>
-      ${s.status === "pub" ? `<div class="co-banner" style="background:#F3F1EB;border-radius:14px;padding:12px 16px;margin:0 0 16px;display:flex;gap:10px">${ic("warn", 16)}<span>已有 ${s.takers} 人作答。改题只影响之后的作答，已交卷的成绩不变。</span></div>` : ""}
+      ${s.status === "pub" ? `<div class="co-banner" style="background:var(--inset);border-radius:14px;padding:12px 16px;margin:0 0 16px;display:flex;gap:10px">${ic("warn", 16)}<span>已有 ${s.takers} 人作答。改题只影响之后的作答，已交卷的成绩不变。</span></div>` : ""}
       <div class="ps-ed">
         <section>
           <div class="row" style="margin-bottom:10px"><b style="font-weight:600;font-size:15px">题目</b><span class="muted">${s.qs.length} 题</span></div>
-          <div id="ps-qs">${s.qs.length ? s.qs.map((q, i) => `<div class="ps-qi ${q.isNew ? "new" : ""}"><span class="co-no" style="width:28px;height:28px;border-radius:50%;border:1.5px solid #C9C4B8;display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none">${i + 1}</span>
+          <div id="ps-qs">${s.qs.length ? s.qs.map((q, i) => `<div class="ps-qi ${q.isNew ? "new" : ""}"><span class="co-no" style="width:28px;height:28px;border-radius:50%;border:1.5px solid var(--strong);display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none">${i + 1}</span>
               <div style="flex:1;min-width:0"><div class="row" style="gap:6px;margin-bottom:4px"><span class="tag line">${PS_KIND[q.k]}</span><span class="muted small">${q.src}</span></div><div class="st">${q.s}</div></div>
               <button class="ibtn" title="编辑" data-a="toast" data-m="原型：展开编辑这道题">${ic("edit", 15)}</button><button class="ibtn" title="删除" data-a="ps-qdel" data-i="${i}">${ic("trash", 15)}</button></div>`).join("")
             : `<div class="ps-empty">${ic("list", 22)}<div style="margin-top:6px;color:var(--ink);font-weight:600">还没有题目</div><div>自己写、从题库挑，或者让 AI 按你的资料出几道。<br>至少要有 1 道题才能发布。</div></div>`}</div>
@@ -324,7 +324,7 @@ PAGES["practice-sets"] = {
     const L = [["gaoyan", 6, 11, 3, "今天 10:40"], ["heqing", 9, 10, 2, "昨天 21:15"], ["lishu", 8, 12, 3, "今天 09:30"], ["luojing", 7, 9, 2, "11 月 29 日"], ["songdi", 10, 12, 2, "今天 08:02"], ["sunmo", 5, 5, 1, "11 月 26 日"], ["tangyue", 7, 8, 3, "11 月 28 日"]];
     box.innerHTML = `<div class="ph" style="align-items:center"><button class="xbtn" style="margin:0" data-a="ps-back" aria-label="返回">${ic("back", 18)}</button><div><h1>${s.n} · 成绩</h1><div class="muted">${s.qs.length} 题 · 成绩算：${s.rule === "best" ? "最好的一次" : "只算第一次"} · 最多作答 ${s.max || "不限"} 次</div></div>
         <button class="btn ghost" style="margin-left:auto" data-a="ps-csv">${ic("download", 15)}导出 CSV</button></div>
-      <div class="co-banner" style="background:#F3F1EB;border-radius:14px;padding:12px 16px;margin:0 0 16px;display:flex;gap:10px">${ic("shield", 16)}<span>只读。按用户名排列，不做排名；这里不能点评或提醒作答者。</span></div>
+      <div class="co-banner" style="background:var(--inset);border-radius:14px;padding:12px 16px;margin:0 0 16px;display:flex;gap:10px">${ic("shield", 16)}<span>只读。按用户名排列，不做排名；这里不能点评或提醒作答者。</span></div>
       <div class="grid2" style="grid-template-columns:repeat(4,1fr);margin-bottom:16px">${[["23", "作答人数"], ["7.4 / 12", "平均首次成绩"], ["9.6 / 12", "平均最好成绩"], ["2.3", "人均作答次数"]].map((x) => `<div class="stat"><div class="muted small">${x[1]}</div><div class="n">${x[0]}</div></div>`).join("")}</div>
       <div style="display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;align-items:start">
         <div class="card" style="overflow:hidden"><table class="tb"><thead><tr><th>作答者</th><th>首次成绩</th><th>最好成绩</th><th>作答次数</th><th>最近作答</th></tr></thead><tbody>
@@ -354,7 +354,7 @@ function psAiModal() {
     <div class="fld"><label>范围或知识点</label><input class="inp" id="ps-topic" value="隐函数求导、参数方程求导"></div>
     <div class="grid2"><div class="fld"><label>题数</label><select class="inp"><option>4 道</option><option>8 道</option><option>12 道</option></select></div>
       <div class="fld"><label>难度</label><select class="inp"><option>和考研真题相当</option><option>基础</option><option>偏难</option></select></div></div>
-    <div class="fld"><label>题型</label><div class="row" style="gap:16px">${["单选", "填空", "解答"].map((t) => `<label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" checked style="accent-color:#1C1C1C">${t}</label>`).join("")}</div></div>
+    <div class="fld"><label>题型</label><div class="row" style="gap:16px">${["单选", "填空", "解答"].map((t) => `<label class="row" style="gap:6px;cursor:pointer"><input type="checkbox" checked style="accent-color:var(--btn)">${t}</label>`).join("")}</div></div>
     <div id="ps-genbox"></div>
     <div class="mfoot" id="ps-genft"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="ps-gen">${ic("sparkle", 15)}生成</button></div>`, true);
 }
@@ -470,7 +470,7 @@ Object.assign(HANDLERS, {
   },
   "ps-gen": () => {
     const box = document.getElementById("ps-genbox");
-    document.getElementById("ps-genft").innerHTML = `<button class="btn ghost" data-a="close">取消</button><button class="btn dis" disabled><span class="spin" style="border-color:#9C978B;border-top-color:#fff"></span>生成中…</button>`;
+    document.getElementById("ps-genft").innerHTML = `<button class="btn ghost" data-a="close">取消</button><button class="btn dis" disabled><span class="spin" style="border-color:var(--strong);border-top-color:var(--card)"></span>生成中…</button>`;
     const src = document.getElementById("ps-srcsel").value.replace(/（.*）/, "");
     const st = [["读取资料：" + src, 0], ["按“" + document.getElementById("ps-topic").value + "”出题", 700], ["逐题核对答案和出处", 1400]];
     box.innerHTML = `<div class="steps">${st.map((x, i) => `<div class="s" id="ps-g${i}"><span class="chk wait"></span>${x[0]}</div>`).join("")}</div>`;
@@ -500,7 +500,7 @@ Object.assign(HANDLERS, {
     const essay = s.qs.filter((q) => q.k === "essay").length;
     confirmBox(s.status === "pub" ? "发布更新？" : "发布练习集？", `${s.qs.length} 道题${essay ? `，其中 ${essay} 道解答题由 AI 评分` : ""}。${s.status === "pub" ? "已交卷的成绩不变，之后的作答用新版本。" : "发布后可以放进课程，或在学习市场申请上架。"}`, "发布", () => {
       const btn = document.querySelector("[data-a=ps-publish]");
-      btn.innerHTML = `<span class="spin" style="border-color:#6B6860;border-top-color:#fff"></span>发布中…`; btn.classList.add("dis");
+      btn.innerHTML = `<span class="spin" style="border-color:var(--sub);border-top-color:var(--card)"></span>发布中…`; btn.classList.add("dis");
       setTimeout(() => { s.status = "pub"; PAGES["practice-sets"].draw(); toast("已发布"); }, 1000);
     }, false);
   },

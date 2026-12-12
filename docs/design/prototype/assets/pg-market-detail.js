@@ -59,23 +59,23 @@ const MD_CSS = `
 .md-stats{display:flex;align-items:center;gap:18px;margin:14px 0 14px;font-size:14px;color:var(--sub);flex-wrap:wrap}
 .md-stats b{color:var(--ink);font-weight:600}
 .md-stars{display:inline-flex;gap:1px;vertical-align:-2px}
-.md-stars svg{stroke:#B7791F}
+.md-stars svg{stroke:var(--warn)}
 .md-stars .on svg,.md-stars svg.on{fill:#E9B754}
 .md-stars i{display:inline-flex}
-.md-tg .tag{background:#fff;color:#3C3A35}
-.md-box{width:320px;flex:none;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.md-tg .tag{background:var(--card);color:var(--text)}
+.md-box{width:320px;flex:none;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
 .md-box .btn.full{width:100%;height:44px;border-radius:999px;font-size:15px}
 .md-mini{display:flex;gap:6px;margin-top:10px}
 .md-mini .btn{flex:1}
-.md-mini .btn.on{color:#B7791F}
-.md-mini .btn.on svg{fill:#E9B754;stroke:#B7791F}
+.md-mini .btn.on{color:var(--warn)}
+.md-mini .btn.on svg{fill:#E9B754;stroke:var(--warn)}
 .md-wrap{display:flex;gap:28px;padding:20px 0 60px;align-items:flex-start}
 #md-body{padding:0 var(--page-gutter)}
 .md-main{flex:1;min-width:0}
 .md-aside{width:320px;flex:none;display:flex;flex-direction:column;gap:14px}
 .md-tabs{margin-bottom:18px}
 .md-tabs button{font-size:14px;height:42px;padding:0 16px}
-.md-sec{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px}
+.md-sec{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px}
 .md-sec h3{font-family:var(--serif);font-size:20px;margin:0 0 12px}
 .md-learn{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
 .md-learn div{display:flex;gap:8px;align-items:flex-start}
@@ -87,32 +87,32 @@ const MD_CSS = `
 .md-ls{display:none}
 .md-unit.open .md-ls{display:block}
 .md-l{display:flex;align-items:center;gap:12px;padding:11px 16px;border-top:1px solid var(--line2)}
-.md-l .ix{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#F1EFEA;color:#4D4A43;flex:none}
+.md-l .ix{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--hover);color:var(--text);flex:none}
 .md-l .ix.ok{background:var(--okbg);color:var(--ok)}
 .md-sum{display:flex;gap:32px;align-items:center}
 .md-big{font-family:var(--serif);font-size:52px;line-height:1}
 .md-dist{flex:1;max-width:360px}
 .md-dist .r{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin:3px 0}
-.md-dist .bar{flex:1;height:6px;border-radius:999px;background:#ECEAE3;overflow:hidden}
+.md-dist .bar{flex:1;height:6px;border-radius:999px;background:var(--hover);overflow:hidden}
 .md-dist .bar i{display:block;height:100%;background:#D9A441}
 .md-write{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:18px 0 6px;background:var(--inset)}
 .md-pick{display:inline-flex;gap:2px}
-.md-pick button{color:#B7791F;padding:2px}
+.md-pick button{color:var(--warn);padding:2px}
 .md-pick button.on svg{fill:#E9B754}
 .md-rv{padding:16px 0;border-top:1px solid var(--line2)}
 .md-rv .who{display:flex;align-items:center;gap:10px}
-.md-uav{width:32px;height:32px;border-radius:50%;background:#E6E1D6;display:grid;place-items:center;font-weight:600;font-size:13px;color:#3C3A35}
-.md-reply{margin:10px 0 0 42px;background:#F6F5F1;border-radius:12px;padding:10px 14px;font-size:14px}
+.md-uav{width:32px;height:32px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:600;font-size:13px;color:#3C3A35}
+.md-reply{margin:10px 0 0 42px;background:var(--soft);border-radius:12px;padding:10px 14px;font-size:14px}
 .md-reply .h{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--sub);margin-bottom:3px}
 .md-rv .acts{display:flex;gap:4px;margin:6px 0 0 34px}
 .md-au{padding:20px}
 .md-rel{display:flex;gap:12px;align-items:center;padding:10px 4px;border-top:1px solid var(--line2);width:100%;text-align:left}
 .md-rel:first-of-type{border-top:0}
 .md-rel:hover .t{text-decoration:underline;text-underline-offset:3px}
-.md-ro{display:flex;gap:10px;align-items:flex-start;background:#F1EFEA;border-radius:12px;padding:10px 14px;font-size:13px;color:#3C3A35;margin-bottom:14px}
+.md-ro{display:flex;gap:10px;align-items:flex-start;background:var(--hover);border-radius:12px;padding:10px 14px;font-size:13px;color:var(--text);margin-bottom:14px}
 .md-ro svg{margin-top:2px}
 .md-kp{display:flex;flex-wrap:wrap;gap:4px}
-.md-prev{background:#F6F5F1;border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.75}
+.md-prev{background:var(--soft);border-radius:14px;padding:16px 18px;margin:12px 0;line-height:1.75}
 .md-prev .q{font-family:"Times New Roman",var(--serif);font-size:20px;margin:8px 0}
 `;
 
@@ -328,7 +328,7 @@ Object.assign(HANDLERS, {
   "md-more": () => toast("原型只放了 4 条评价"),
   "md-replybox": (b) => {
     const i = +b.dataset.i;
-    document.getElementById("md-rb-" + i).innerHTML = `<div class="md-reply" style="background:#fff;border:1px solid var(--line)"><textarea class="ta" rows="2" id="md-rt-${i}" placeholder="公开回复这条评价">${MD_REVIEWS[i].reply}</textarea>
+    document.getElementById("md-rb-" + i).innerHTML = `<div class="md-reply" style="background:var(--card);border:1px solid var(--line)"><textarea class="ta" rows="2" id="md-rt-${i}" placeholder="公开回复这条评价">${MD_REVIEWS[i].reply}</textarea>
       <div class="row" style="margin-top:8px;justify-content:flex-end"><button class="btn sm ghost" data-a="md-rbx" data-i="${i}">取消</button><button class="btn sm" data-a="md-rbok" data-i="${i}">发布回复</button></div></div>`;
     document.getElementById("md-rt-" + i).focus();
   },

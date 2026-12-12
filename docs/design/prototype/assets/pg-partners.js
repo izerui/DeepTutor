@@ -18,7 +18,7 @@ Object.assign(AV, {
   "pt-lin": { c: "#C8C2E8", e: "side" },
   "pt-kai": { c: "#C9DDBD", e: "dot" },
   "pt-new1": { c: "#F4B3C3", e: "pill" },
-  "pt-new2": { c: "#E7D2AA", e: "round" },
+  "pt-new2": { c: "var(--warnline)", e: "round" },
   "pt-new3": { c: "#B9D0E8", e: "side" },
   "pt-new4": { c: "#DAD3C4", e: "dot" },
 });
@@ -261,7 +261,7 @@ PAGES.partners = {
       pane = `<div class="banner warn">${ic("warn", 16)}<span>飞书需要先在飞书开放平台建一个自建应用，把凭证填在下面。</span></div>
         <div class="fld"><label>App ID <b>*</b></label><input class="inp" placeholder="cli_xxxxxxxxxxxx" id="pt-fs-id"></div>
         <div class="fld"><label>App Secret <b>*</b></label><input class="inp" type="password" placeholder="粘贴应用凭证"></div>
-        <div class="fld"><label>事件回调地址（复制到飞书后台）</label><div class="keybox" style="margin:0;font-size:13px">https://tutor.xinghe.edu/api/partners/${p.id}/feishu<button class="ibtn" style="color:#fff;margin-left:auto" data-a="toast" data-m="已复制回调地址">${ic("copy", 14)}</button></div></div>
+        <div class="fld"><label>事件回调地址（复制到飞书后台）</label><div class="keybox" style="margin:0;font-size:13px">https://tutor.xinghe.edu/api/partners/${p.id}/feishu<button class="ibtn" style="color:var(--contrast);margin-left:auto" data-a="toast" data-m="已复制回调地址">${ic("copy", 14)}</button></div></div>
         <div class="row"><button class="btn" data-a="pt-fssave">保存并连接</button><span class="muted small">保存后会自动重启这个伙伴的频道监听</span></div>`;
     } else if (c.st === "ok") {
       pane = `<div class="pt-chanok"><div class="row" style="gap:12px"><span class="pt-bigic ok">${ic("chat", 22)}</span><div style="flex:1"><div style="font-weight:600;font-size:15px">${c.n} · ${c.acct}</div><div class="muted small row" style="gap:6px"><i class="pt-dot"></i>监听运行中 · 11 月 18 日接入</div></div><button class="btn sm ghost" data-a="pt-chanref">${ic("refresh", 13)}刷新状态</button><button class="btn sm danger" data-a="pt-unbind">解绑</button></div></div>
@@ -319,8 +319,8 @@ function ptQR() {
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   const finder = (x, y) => (x < 7 && y < 7) || (x >= N - 7 && y < 7) || (x < 7 && y >= N - 7);
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (!finder(x, y) && rnd() > 0.52) r += `<rect x="${x * s}" y="${y * s}" width="${s}" height="${s}"/>`;
-  const f = (x, y) => `<rect x="${x * s + 3}" y="${y * s + 3}" width="${7 * s - 6}" height="${7 * s - 6}" fill="none" stroke="#1B1B1A" stroke-width="6"/><rect x="${(x + 2) * s}" y="${(y + 2) * s}" width="${3 * s}" height="${3 * s}"/>`;
-  return `<svg width="190" height="190" viewBox="0 0 ${N * s} ${N * s}" fill="#1B1B1A">${r}${f(0, 0)}${f(N - 7, 0)}${f(0, N - 7)}</svg>`;
+  const f = (x, y) => `<rect x="${x * s + 3}" y="${y * s + 3}" width="${7 * s - 6}" height="${7 * s - 6}" fill="none" stroke="var(--ink)" stroke-width="6"/><rect x="${(x + 2) * s}" y="${(y + 2) * s}" width="${3 * s}" height="${3 * s}"/>`;
+  return `<svg width="190" height="190" viewBox="0 0 ${N * s} ${N * s}" fill="var(--ink)">${r}${f(0, 0)}${f(N - 7, 0)}${f(0, N - 7)}</svg>`;
 }
 
 /* ---------- 新建伙伴：五步向导 ---------- */
@@ -340,7 +340,7 @@ function ptWiz() {
       : w.soulMode === "clone" ? `<div class="muted" style="margin-bottom:10px">贴一段聊天记录或描述一个人的说话方式，伙伴会学他的语气和讲题习惯。不会用于冒充真实的人。</div>
         <div class="rd-drop" style="padding:18px">${ic("upload", 20)}<div>拖入聊天记录（.txt）</div></div>
         <div class="fld" style="margin-top:12px"><label>或者直接描述</label><textarea class="ta" rows="3" id="pt-w-clone" placeholder="比如：我高中数学老师，讲题前总先问“你觉得卡在哪”，爱用生活里的例子">${w.clone}</textarea></div>
-        <div class="row"><button class="btn sm" data-a="pt-wclone">${w.cloneSt === "ing" ? '<span class="spin" style="border-color:#4D4A43;border-top-color:#fff"></span>正在提炼…' : "提炼人格"}</button>${w.cloneSt === "ok" ? `<span class="tag ok">${ic("check", 12)}已生成“启发型老师”人格，可在审阅页查看</span>` : ""}</div>`
+        <div class="row"><button class="btn sm" data-a="pt-wclone">${w.cloneSt === "ing" ? '<span class="spin" style="border-color:var(--text);border-top-color:var(--card)"></span>正在提炼…' : "提炼人格"}</button>${w.cloneSt === "ok" ? `<span class="tag ok">${ic("check", 12)}已生成“启发型老师”人格，可在审阅页查看</span>` : ""}</div>`
       : `<div class="fld"><label>灵魂设定</label><textarea class="ta" rows="7" placeholder="写下它的性格、语气、教你的方式和不能做的事" oninput="PT.wiz.own=this.value">${w.own}</textarea></div><div class="muted small">提示：写清“遇到我不会时怎么办”比写形容词更有用。</div>`}`;
   } else if (w.step === 2) {
     b = `<div class="grid2"><div class="fld"><label>主模型</label><select class="inp">${PT_MODELS.map((m) => `<option>${m}</option>`).join("")}</select></div><div class="fld"><label>备用模型</label><select class="inp"><option>不设备用</option>${PT_MODELS.map((m, i) => `<option ${i === 1 ? "selected" : ""}>${m}</option>`).join("")}</select></div></div>
@@ -445,7 +445,7 @@ Object.assign(HANDLERS, {
     const p = ptFind(PT.sel);
     const nm = document.querySelector(".pt-cfg .inp");
     if (!nm.value.trim()) { toast("名称不能为空", false); nm.focus(); return; }
-    b.innerHTML = '<span class="spin" style="border-color:#4D4A43;border-top-color:#fff"></span>保存中';
+    b.innerHTML = '<span class="spin" style="border-color:var(--text);border-top-color:var(--card)"></span>保存中';
     setTimeout(() => {
       p.n = nm.value.trim();
       if (PT.pendingFace) { p.face = PT.pendingFace; PT.pendingFace = null; }
@@ -525,7 +525,7 @@ Object.assign(HANDLERS, {
   "pt-wdone": (b) => {
     const w = PT.wiz;
     const run = document.getElementById("pt-w-run").checked;
-    b.innerHTML = '<span class="spin" style="border-color:#4D4A43;border-top-color:#fff"></span>正在创建…';
+    b.innerHTML = '<span class="spin" style="border-color:var(--text);border-top-color:var(--card)"></span>正在创建…';
     setTimeout(() => {
       const id = "n" + Date.now();
       PT.partners.push({ id, face: w.face, n: w.name.trim(), d: w.desc || "新伙伴", run, lang: w.lang, model: "DeepSeek-V3", fb: "Qwen2.5-72B-Instruct", soul: w.soulMode === "lib" ? w.soul : w.soulMode === "clone" ? "启发型老师" : "自定义", tools: ["kb", "search", "code", "quiz"], kbs: w.kbs.slice(), ws: "考研 2027", sync: true });
@@ -612,9 +612,9 @@ const PT_CSS = `
 .pt-side{flex:none;width:320px}
 .pt-side .prof .nm{font-size:22px}
 .pt-kv{display:flex;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line2);font-size:13.5px}
-.pt-kv .ic{width:28px;height:28px;border-radius:8px;background:#F1EFEA;display:grid;place-items:center;color:#4D4A43;flex:none}
+.pt-kv .ic{width:28px;height:28px;border-radius:8px;background:var(--hover);display:grid;place-items:center;color:var(--text);flex:none}
 .pt-offbar{margin:0 12px 0}
-.composer.pt-dis{background:#F6F5F1}
+.composer.pt-dis{background:var(--soft)}
 .pt-center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;height:100%}
 .pt-empty{margin:auto;text-align:center;max-width:460px;display:flex;flex-direction:column;align-items:center}
 .pt-cfg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;max-width:1100px}
@@ -623,7 +623,7 @@ const PT_CSS = `
 .pt-faces{display:flex;gap:8px;flex-wrap:wrap}
 .pt-face{border-radius:50%;padding:3px;border:2px solid transparent;display:grid}
 .pt-face.on{border-color:var(--ink)}
-.pt-cfg .inp:disabled,.pt-cfg .ta:disabled{background:#F6F5F1;color:#4D4A43;cursor:not-allowed}
+.pt-cfg .inp:disabled,.pt-cfg .ta:disabled{background:var(--soft);color:var(--text);cursor:not-allowed}
 .pt-face[disabled]{cursor:not-allowed;opacity:.8}
 .pt-tools{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pt-tool{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line2);border-radius:10px;padding:8px 10px;cursor:pointer;font-size:13.5px}
@@ -631,12 +631,12 @@ const PT_CSS = `
 .pt-tool input{margin-top:3px}
 .pt-runrow{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--line2)}
 .pt-runrow:last-child{border-bottom:0}
-.pt-bigic{width:52px;height:52px;border-radius:16px;background:#F1EFEA;display:grid;place-items:center;color:#4D4A43}
+.pt-bigic{width:52px;height:52px;border-radius:16px;background:var(--hover);display:grid;place-items:center;color:var(--text)}
 .pt-bigic.ok{background:var(--okbg);color:var(--ok);width:44px;height:44px;border-radius:12px}
-.pt-cic{width:30px;height:30px;border-radius:8px;background:#F1EFEA;display:grid;place-items:center;color:#4D4A43;flex:none}
-.pt-chanok{border:1px solid #CFE0D3;background:#F3F7F3;border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.pt-cic{width:30px;height:30px;border-radius:8px;background:var(--hover);display:grid;place-items:center;color:var(--text);flex:none}
+.pt-chanok{border:1px solid var(--goodline);background:var(--okbg);border-radius:14px;padding:14px 16px;margin-bottom:6px}
 .pt-qrwrap{display:flex;gap:36px;align-items:flex-start;padding:20px 8px}
-.pt-qr{position:relative;padding:16px;border:1px solid var(--line);border-radius:16px;background:#fff;flex:none}
+.pt-qr{position:relative;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--card);flex:none}
 .pt-qr.dim svg{opacity:.18}
 .pt-qrmask{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600}
 .pt-ol{padding-left:18px;margin:10px 0 16px;line-height:1.9}
@@ -644,14 +644,14 @@ const PT_CSS = `
 .pt-wbody{min-height:360px}
 .pt-souls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pt-soul{display:flex;flex-direction:column;gap:4px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--inset)}
-.pt-soul:hover{border-color:#BDB8AC}
-.pt-soul.on{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.pt-soul:hover{border-color:var(--strong)}
+.pt-soul.on{border-color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}
 .pt-soul b{font-weight:600;font-size:15px}
 .pt-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .pt-pk{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .pt-pk b{font-weight:600}
 .pt-pk.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.pt-sum{display:flex;gap:10px;align-items:flex-start;border:1px solid #CFE0D3;background:#F3F7F3;color:#2C5C40;border-radius:14px;padding:12px 16px;margin-left:40px}
+.pt-sum{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--goodline);background:var(--okbg);color:var(--ok);border-radius:14px;padding:12px 16px;margin-left:40px}
 .pt-sum svg{margin-top:3px;color:var(--ok)}
 .pt-sum .tx{white-space:pre-wrap;line-height:1.7}
 `;

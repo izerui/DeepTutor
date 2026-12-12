@@ -191,7 +191,7 @@ Object.assign(HANDLERS, {
   },
   "ad-role": (b) => openModal(`<h3>${b.textContent}？</h3><p class="muted">${b.dataset.u} 的角色会立即改变，下次刷新页面生效。</p><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="ad-roleok">改角色</button></div>`),
   "ad-roleok": () => { closeModal(); toast("角色已更新"); },
-  "ad-pw": (b) => { b.outerHTML = `<div class="keybox" style="margin:6px 0 0">k7Q-29fz-Wm4p<button class="ibtn" style="color:#fff;margin-left:auto" data-a="toast" data-m="已复制">${ic("copy", 14)}</button></div>`; },
+  "ad-pw": (b) => { b.outerHTML = `<div class="keybox" style="margin:6px 0 0">k7Q-29fz-Wm4p<button class="ibtn" style="color:var(--contrast);margin-left:auto" data-a="toast" data-m="已复制">${ic("copy", 14)}</button></div>`; },
   "ad-del": (b) => openModal(`<h3>删除 ${b.dataset.u}？</h3><p class="muted">账号下的学习空间、对话和资料会一并删除，不能恢复。</p><div class="fld"><label>输入用户名确认</label><input class="inp" placeholder="${b.dataset.u}"></div><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn danger" data-a="close">删除</button></div>`),
   "ad-add": () => openModal(`<h3>添加用户</h3><div class="fld"><label>用户名 <b>*</b></label><input class="inp" placeholder="比如 zhangsan@xinghe.edu"></div><div class="fld"><label>角色</label><select class="inp"><option>学习者</option><option>管理员</option></select></div><div class="fld"><label>初始密码</label><input class="inp" value="自动生成一次性密码"></div><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="close">添加</button></div>`),
   "ad-import": () => openModal(`<h3>导入用户</h3><p class="muted">CSV 每行一个用户：用户名、角色、初始密码（可空）。</p><div class="rd-drop">${ic("upload", 22)}<div>拖 CSV 到这里</div></div><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="close">导入</button></div>`),
@@ -322,16 +322,16 @@ Object.assign(HANDLERS, {
 
 const AD_CSS = `
 .ad-empty{padding:36px;text-align:center;color:var(--sub)}
-.ad-quote{background:#F6F5F1;border-radius:10px;padding:8px 12px;margin:8px 0 6px;font-size:13.5px;color:#3C3A35}
+.ad-quote{background:var(--soft);border-radius:10px;padding:8px 12px;margin:8px 0 6px;font-size:13.5px;color:var(--text)}
 .ad-catgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 .ad-tree{overflow:hidden}
 .ad-th{display:flex;align-items:center;gap:10px;padding:10px 16px;font-size:12.5px;color:var(--sub);border-bottom:1px solid var(--line)}
 .ad-node{display:flex;align-items:center;gap:10px;min-height:50px;padding-right:12px;border-bottom:1px solid var(--line2)}
 .ad-node:last-child{border-bottom:0}
 .ad-node:hover{background:var(--inset)}
-.ad-node.ad-hid b{color:#8A867C}
+.ad-node.ad-hid b{color:var(--sub)}
 .ad-tw{width:22px;height:22px;display:grid;place-items:center;border-radius:5px;color:var(--sub);flex:none;transition:transform .15s}
-button.ad-tw:hover{background:#EFEDE7}
+button.ad-tw:hover{background:var(--hover)}
 .ad-tw.open svg{transform:rotate(90deg)}
 .ad-ops{display:flex;align-items:center;gap:2px;width:228px;justify-content:flex-end;flex:none}
 .ad-ops .ibtn{padding:0 7px}
@@ -339,14 +339,14 @@ button.ad-tw:hover{background:#EFEDE7}
 .ad-tags{padding:18px 18px 12px}
 .ad-taglist{display:flex;flex-direction:column}
 .ad-tag{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer}
-.ad-tag:hover{background:#F6F5F1}
-.ad-tag.on{background:#F1EFEA}
+.ad-tag:hover{background:var(--soft)}
+.ad-tag.on{background:var(--hover)}
 .ad-tag input{accent-color:var(--ink)}
-.ad-undo{display:flex;align-items:center;gap:8px;background:var(--okbg);color:#2C5C40;border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:10px;font-size:13px}
-.ad-rad{width:18px;height:18px;border-radius:50%;border:1.5px solid #B5B0A4;display:block}
+.ad-undo{display:flex;align-items:center;gap:8px;background:var(--okbg);color:var(--ok);border-radius:12px;padding:8px 8px 8px 12px;margin-bottom:10px;font-size:13px}
+.ad-rad{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--strong);display:block}
 .ad-rad.on{border:5px solid var(--ink)}
 .ad-rad[disabled]{opacity:.4;cursor:not-allowed}
-.ad-dimrow td{color:#8A867C}
+.ad-dimrow td{color:var(--sub)}
 .ad-setrow{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line2)}
 .ad-setrow:last-child{border-bottom:0}
 `;

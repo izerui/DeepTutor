@@ -54,7 +54,22 @@
 | 账号与管理 | 个人资料、设置、管理 |
 | 其他 | 手机端 |
 
-视觉系统沿用 open-web-agents 的 `coze-v3/dir-2-chat-build/dir-2.html`（"对话搭建"）。
+## 双主题原型（2026-12-12，待验收）
+
+| 查什么 | 位置 |
+| --- | --- |
+| 页面归属和宽屏模式 | [信息架构](spec/information-architecture.md) |
+| 双主题方向与参考取舍 | [决定记录](spec/decisions.md) |
+| 未迁入和待验证项 | [差异清单](spec/gaps.md) |
+| 动效时机、交互参数 | [动效表](spec/motion.md) |
+
+交互巡检在根目录运行 `node docs/design/check-interaction-states.mjs` 和 `node docs/design/check-interaction-states.mjs --dark`，可加 `--page market` 缩小范围。沿用 Open Web Agents 的脚本，使用 `web` 的 Playwright，临时服务只提供原型和字体。`design-check.config.json` 只配置交互巡检；设计参数检查仍使用 `web` 原有脚本。
+
+视觉与交互参照 MaaS 和 Open Web Agents。保留学习任务、伙伴头像、宋体标题和对照阅读。正式实现未迁移。`prototype-overview/` 仅供历史对照。
+
+- `prototype/assets/theme.js` 在首屏绘制前读取主题；`base.css` 定义两套颜色，`interaction.css` 管理公共反馈和宽屏布局。
+- [动效规则](spec/motion.md) 记录触发条件；`frontend-effects/` 是效果词典，不是必做清单。
+- 根目录执行 `node docs/design/check-themes.mjs`。使用本机 Chrome 时加 `CHROME_CHANNEL=chrome`。检查顶栏切换、跨页记忆、恢复系统跟随、各页脚本与横向溢出。它不能替代对弹窗、学习流程的人工验收。
 
 ## 对比页
 

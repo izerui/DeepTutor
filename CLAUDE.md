@@ -6,6 +6,8 @@
 
 ## 界面任务
 
+- 按 `AGENTS.md`「原型和验收」执行，先核对 `docs/design/spec/` 的页面、决定、动效和差异。原型阶段不改正式实现。交互修改需要深浅两套巡检，具体命令见 `docs/design/README.md`。
+
 - 动界面（页面、组件、样式、文案）之前，先读根目录的 `DESIGN.md`（设计规范：颜色、字号、圆角、间距、背景层次、宽屏、组件、文案）和 `docs/design/README.md`（原型与工作流）。`DESIGN.md` 较长，不在这里整份引用，做界面任务时再读。
 - 优先级：原型（`docs/design/prototype/`）> `DESIGN.md` > 现有代码。先改原型并给用户确认，再同步 `DESIGN.md`，最后改 `web/` 的代码。
 - 代码里颜色用 `web/app/globals.css` 的变量（如 `bg-[var(--card)]`、`bg-[var(--inset)]`、`text-[var(--muted-foreground)]`、`text-success`），不写 `bg-[#…]`，不用组件库彩色（`red-600`、`amber-500`、`sky-500` 等）；字号只用规范档位，最小 12px。

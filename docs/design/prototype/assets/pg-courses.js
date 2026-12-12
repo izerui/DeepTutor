@@ -80,16 +80,16 @@ coStyle.textContent = `
 .co-list .bl-it .av{margin-top:2px}
 .co-list .prog{width:100%;margin-top:6px;height:5px}
 .co-body{flex:1;min-height:0;display:flex;gap:16px;padding:16px}
-.co-col{background:#fff;border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
+.co-col{background:var(--card);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;overflow:hidden;min-width:0}
 .co-col .co-ch{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line2);min-height:52px}
 .co-scroll{flex:1;overflow:auto}
 .co-ls{display:flex;align-items:center;gap:12px;padding:11px 18px;border-bottom:1px solid var(--line2);width:100%;text-align:left}
 .co-ls:hover{background:var(--inset)}
-.co-ls.on{background:#F3F1EB;box-shadow:inset 3px 0 0 var(--ink)}
+.co-ls.on{background:var(--inset);box-shadow:inset 3px 0 0 var(--ink)}
 .co-ls .t{font-weight:500;line-height:1.35}
 .co-ls .s{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:5px;margin-top:2px}
-.co-no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none;border:1.5px solid #C9C4B8;color:#4D4A43}
-.co-no.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.co-no{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;flex:none;border:1.5px solid var(--strong);color:var(--text)}
+.co-no.done{background:var(--ok);border-color:var(--ok);color:var(--contrast)}
 .co-no.cur{border-color:var(--warn);color:var(--warnt);background:var(--warnbg)}
 .co-no.lock{border-style:dashed;color:var(--sub)}
 .co-fold{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line2);color:var(--sub);font-size:13px;width:100%;text-align:left}
@@ -99,23 +99,23 @@ coStyle.textContent = `
 .co-dt .co-in{padding:22px 26px 26px}
 .co-dt h2{font-family:var(--serif);font-size:24px;line-height:1.3;margin:10px 0 4px}
 .co-what{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--inset)}
-.co-what .ic{width:36px;height:36px;border-radius:10px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#4D4A43;flex:none}
-.co-note{border-left:3px solid #E7C78C;padding:4px 0 4px 14px;line-height:1.75;color:#3C3A35}
+.co-what .ic{width:36px;height:36px;border-radius:10px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--text);flex:none}
+.co-note{border-left:3px solid var(--warnline);padding:4px 0 4px 14px;line-height:1.75;color:var(--text)}
 .co-h{font-size:13px;color:var(--sub);margin:20px 0 8px;display:flex;align-items:center;gap:8px}
-.co-bar{position:relative;height:10px;background:#ECEAE3;border-radius:999px;margin:28px 0 8px}
+.co-bar{position:relative;height:10px;background:var(--hover);border-radius:999px;margin:28px 0 8px}
 .co-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ok);border-radius:5px}
 .co-bar b{position:absolute;top:-6px;width:2px;height:22px;background:var(--ink)}
 .co-bar b span{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap;font-weight:600}
 .co-acts{display:flex;gap:10px;margin-top:22px;align-items:center}
 .co-banner{display:flex;gap:10px;align-items:flex-start;border-radius:14px;padding:12px 16px;margin:16px 16px 0;line-height:1.6}
 .co-banner.warn{background:var(--warnbg);color:var(--warnt)}
-.co-banner.info{background:#F3F1EB;color:#3C3A35}
+.co-banner.info{background:var(--inset);color:var(--text)}
 .co-banner svg{margin-top:3px}
 .co-load{flex:1;display:grid;place-items:center;color:var(--sub)}
 .co-load>div{display:flex;align-items:center;gap:10px}
 /* 创作 */
 .co-form{padding:20px 24px 26px}
-.co-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:#fff;transition:background .4s}
+.co-row{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;background:var(--card);transition:background .4s}
 .co-row.flash{background:var(--fresh)}
 .co-row .t{font-weight:600}
 .co-row .s{font-size:12.5px;color:var(--sub);margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -130,17 +130,17 @@ coStyle.textContent = `
 .co-kv:last-child{border-bottom:0}
 .co-types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .co-type{border:1px solid var(--line);border-radius:12px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--inset)}
-.co-type.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:#fff}
+.co-type.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--card)}
 .co-type b{font-weight:600}
 .co-range{display:flex;align-items:center;gap:14px}
-.co-range input{flex:1;accent-color:#1C1C1C}
+.co-range input{flex:1;accent-color:var(--btn)}
 .co-range output{font-family:var(--serif);font-weight:700;font-size:22px;width:60px;text-align:right}
 .co-pick{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line2);cursor:pointer}
 .co-pick:last-child{border-bottom:0}
-.co-pick input{accent-color:#1C1C1C;width:16px;height:16px}
+.co-pick input{accent-color:var(--btn);width:16px;height:16px}
 .co-pick.dis{color:var(--sub);cursor:not-allowed}
 .co-kp{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:13.5px;margin-bottom:9px}
-.co-kp .bar{height:10px;background:#ECEAE3;border-radius:999px;overflow:hidden}
+.co-kp .bar{height:10px;background:var(--hover);border-radius:999px;overflow:hidden}
 .co-kp .bar i{display:block;height:100%;background:#7FA88D;border-radius:5px}
 .co-chips{display:flex;flex-wrap:wrap;gap:6px}
 .co-mini{display:inline-flex;align-items:center;gap:6px}
@@ -459,7 +459,7 @@ Object.assign(HANDLERS, {
   "co-publish": (b) => {
     const c = coMine();
     if (!c.lessons.length) { toast("至少要有 1 个课时才能发布", false); return; }
-    b.innerHTML = `<span class="spin" style="border-color:#6B6860;border-top-color:#fff"></span>发布中…`;
+    b.innerHTML = `<span class="spin" style="border-color:var(--sub);border-top-color:var(--card)"></span>发布中…`;
     b.classList.add("dis");
     setTimeout(() => {
       const was = c.status;

@@ -1,0 +1,141 @@
+:root {
+  --ease:cubic-bezier(.4,0,.2,1);
+  --sh-1:0 1px 2px rgba(0,0,0,.05);
+  --sh-card:0 1px 2px rgba(40,25,10,.04),0 4px 14px rgba(40,25,10,.04);
+  --sh-pop:0 2px 6px rgba(40,25,10,.07),0 14px 36px rgba(40,25,10,.12);
+}
+html[data-theme="dark"] {
+  --sh-1:0 1px 2px rgba(0,0,0,.4);
+  --sh-card:0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.22);
+  --sh-pop:0 2px 8px rgba(0,0,0,.45),0 18px 44px rgba(0,0,0,.55);
+}
+::view-transition-old(root), ::view-transition-new(root) { animation:none; mix-blend-mode:normal }
+.theme-toggle {
+  width:36px; height:36px; flex:none; display:grid; place-items:center;
+  border-radius:50%; color:var(--text);position:relative;overflow:hidden;
+}
+.theme-toggle svg{position:absolute;transition:transform .4s var(--ease),opacity .3s}
+[data-theme=light] .theme-toggle .lucide-sun{transform:rotate(90deg) scale(.4);opacity:0}
+[data-theme=dark] .theme-toggle .lucide-moon{transform:rotate(-90deg) scale(.4);opacity:0}
+.theme-toggle.standalone {
+  position:fixed; right:20px; bottom:20px; z-index:49;
+  background:var(--card); border:1px solid var(--line); box-shadow:var(--sh-1);
+}
+.theme-toggle:hover { background:var(--hover); color:var(--btn) }
+:where(button,a,input,textarea,select,[data-a],tbody tr) {
+  transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s,opacity .15s,scale .15s;
+}
+:where(button,a,input,textarea,select,[tabindex]):focus-visible {
+  outline:2px solid var(--ring); outline-offset:2px;
+}
+:where(button:enabled):not(.btn,.dis,.witem,.sit):active { scale:.97 }
+:disabled,.dis { cursor:not-allowed }
+.navs button,.credit,.wsbtn,.ta,.chip,.ibtn { border-radius:8px }
+.inp,.ta,.credit { box-shadow:var(--sh-1) }
+.sendbtn:hover { background:var(--pressed) }
+.btn.danger:hover { background:var(--badbg) }
+.btn.ok:hover { background:color-mix(in srgb,var(--ok) 85%,var(--ink)) }
+.inp:hover,.ta:hover { border-color:var(--strong) }
+.inp:focus,.ta:focus,.askbox:focus-within,.composer:focus-within {
+  border-color:var(--ring); box-shadow:0 0 0 3px var(--selected);
+}
+.seg button:not(.on):hover { background:var(--soft); color:var(--ink) }
+.navs button.on { background:var(--card); color:var(--btn); box-shadow:var(--sh-1) }
+.link { color:var(--btn) }
+.link:hover { text-decoration-color:currentColor }
+.card,.mcard,.working,.stat,.composer,.askbox,.ccard,#modal .box {
+  border-radius:12px; border-color:var(--line2); box-shadow:var(--sh-card);
+}
+#modal .box { max-height:min(820px,90vh); box-shadow:var(--sh-pop) }
+.wlist { border-radius:12px 0 0 12px }
+.witem { border:1px solid transparent; border-radius:8px }
+.witem.on,.side button.on,.sit.on,.tb tbody tr:is(.on,[aria-selected="true"]) {
+  background:var(--selected); box-shadow:inset 3px 0 var(--btn); border-color:transparent;
+}
+.phone { background:#1F1E1C }
+html .bk-cover,html .mo-face,.mk:is(.y,.b,.p,.v),html .br-saved,html .nt-cmt,html .nt-thread .q { color:#1B1B1A }
+html .nt-fav .nt-bc { background:var(--fresh); border-color:var(--warnline) }
+html .nt-favh,html .nt-dtag { color:var(--warnt) }
+#pg-learning .lg-proto,#pg-learning .lg-proto button:not(.on) { color:#EAE6DC }
+.ch-hit.on { border-color:var(--btn); box-shadow:inset 0 0 0 1px var(--btn) }
+/* 页签和分段用伪元素，不改变页面脚本依赖的子元素下标。 */
+.seg,.tabs{position:relative;isolation:isolate;--x:0px;--y:0px;--w:0px;--h:0px}
+.seg.tracked button.on{background:transparent;box-shadow:none}
+.tabs.tracked button.on{border-color:transparent;color:var(--btn)}
+.tabs button:not(.on):hover{background:var(--hover);color:var(--ink)}
+.seg.tracked::before,.tabs.tracked::before{content:"";position:absolute;left:0;top:0;z-index:-1;pointer-events:none;transform:translate(var(--x),var(--y));width:var(--w);height:var(--h);background:var(--card);border-radius:6px;box-shadow:var(--sh-1)}
+.tabs.tracked::before{background:var(--btn);box-shadow:none}
+.tracked.sliding::before{transition:transform .22s var(--ease),width .22s var(--ease)}
+.dt-prog{position:fixed;inset:0 0 auto;height:2px;z-index:300;pointer-events:none;opacity:0}
+.dt-prog i{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,var(--btn),var(--pressed))}
+.dt-prog.run{opacity:1}
+.dt-prog.run i{transform:scaleX(.75);transition:transform 1.4s cubic-bezier(.1,.6,.2,1)}
+.dt-prog.run.done{opacity:0;transition:opacity .25s var(--ease) .18s}
+.dt-prog.run.done i{transform:none;transition:transform .18s var(--ease)}
+:is(.dt-slot,.mk-grid[aria-busy=true]>.mk-card){pointer-events:none;color:transparent!important;background:linear-gradient(var(--line2),var(--line2)) no-repeat 12px 50%/60% 10px,var(--card)!important}
+:is(.dt-slot,.mk-grid[aria-busy=true]>.mk-card) *{visibility:hidden}
+:is(.dt-slot:is(.stat,.mcard,.card),.mk-grid[aria-busy=true]>.mk-card){
+  --strip:linear-gradient(var(--line2),var(--line2));
+  background:var(--strip) 16px 18px/42% 12px,var(--strip) 16px 44px/68% 10px,
+    var(--strip) 16px 68px/55% 10px,var(--card)!important;
+  background-repeat:no-repeat!important;
+}
+.dt-slot.bk-card,.dt-slot.mcard,.mk-grid[aria-busy=true]>.mk-card{
+  background:var(--strip) 50% 16px/calc(100% - 32px) 42%,var(--strip) 16px 58%/68% 14px,
+    var(--strip) 16px 72%/48% 10px,var(--strip) 16px 88%/32% 20px,var(--card)!important;
+  background-repeat:no-repeat!important;
+}
+#toast .t { animation:rise .2s ease-out }
+#toast .t.out{animation:toast-out .16s ease-in forwards}
+@keyframes toast-out { to { opacity:0; transform:translateY(6px) } }
+html :is(.mcard,.ix-card,.card[data-a],.ln-kc,.bk-card,.mk-card) {
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),border-color .2s var(--ease);
+}
+@media (hover:hover) {
+  html :is(.mcard,.ix-card,.card[data-a],.ln-kc,.bk-card,.mk-card):hover {
+    transform:translateY(-2px); box-shadow:var(--sh-pop); border-color:var(--strong);
+  }
+}
+@media (min-width:1600px) {
+  :root { --page-gutter:48px }
+  .working { grid-template-columns:clamp(360px,23%,480px) minmax(0,1fr) }
+  .wpane { padding-inline:clamp(32px,5%,96px) }
+  .ch-msgs { padding-inline:max(56px,calc((100% - 820px)/2)) }
+  .ch-comp { max-width:860px; width:calc(100% - 40px); margin-inline:auto }
+  .ix-body .ix-grid { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)) }
+}
+/* 展示页：透视网格、流星和标题圈注。 */
+#home-body .hero{isolation:isolate;position:relative;overflow:hidden}
+.dt-grid{position:absolute;inset:auto 0 0;height:44%;z-index:-1;pointer-events:none;perspective:340px;overflow:hidden;mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.dt-grid i{--rule:color-mix(in srgb,var(--ring) 16%,transparent);position:absolute;inset:0 -50% -60%;transform:rotateX(62deg);transform-origin:50% 0;background-image:linear-gradient(to right,var(--rule) 1px,transparent 0),linear-gradient(to bottom,var(--rule) 1px,transparent 0);background-size:48px 48px;animation:dt-grid 2.4s linear infinite}
+@keyframes dt-grid{to{background-position:0 48px}}
+.dt-meteor{position:absolute;top:0;width:1px;height:70px;z-index:-1;pointer-events:none;background:linear-gradient(var(--ring),transparent);opacity:0;animation:dt-meteor 5s linear infinite}
+@keyframes dt-meteor{0%{opacity:0;transform:rotate(215deg)}8%{opacity:.9}40%,100%{opacity:0;transform:rotate(215deg) translateY(-520px)}}
+.dt-letter{display:inline-block;white-space:pre;animation:dt-blur .9s var(--ease) backwards}
+@keyframes dt-blur{from{opacity:0;filter:blur(12px);transform:translateY(12px)}}
+.dt-mark{background:linear-gradient(var(--warnline),var(--warnline)) no-repeat 0 88%/100% 38%;animation:dt-mark .8s var(--ease) .35s backwards}
+@keyframes dt-mark{from{background-size:0 38%}}
+.hm-sum b,.stat .n{font-variant-numeric:tabular-nums}
+/* 光效只跟随指针和关键操作，不给普通列表行加位移。 */
+:where(.btn,.sendbtn,.chip,.opt){position:relative;overflow:hidden}
+.dt-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:dt-ripple .55s var(--ease) forwards}
+@keyframes dt-ripple{to{transform:scale(1);opacity:0}}
+:is(.hero .sendbtn,.lg-sub:not(:disabled))::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);animation:dt-sweep 3.6s var(--ease) 1.2s infinite backwards}
+@keyframes dt-sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+@property --dt-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
+.hero .sendbtn::before,.mcard::before,.stat::before,.hm-sum>div::before{content:"";position:absolute;inset:0;padding:1.5px;pointer-events:none;border-radius:inherit;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hero .sendbtn::before{background:conic-gradient(from var(--dt-angle),transparent 0 80%,var(--contrast) 90%,transparent);animation:dt-beam 3.2s linear infinite}
+@keyframes dt-beam{to{--dt-angle:360deg}}
+:where(.mcard,.stat,.hm-sum>div){position:relative;--gx:50%;--gy:50%;--go:0}
+.mcard::before,.stat::before,.hm-sum>div::before{background:radial-gradient(160px circle at var(--gx) var(--gy),var(--ring),transparent 70%);opacity:var(--go,0);transition:opacity .3s}
+.page:not(:hover) :is(.mcard,.stat,.hm-sum>div)::before{opacity:0}
+#modal.on{backdrop-filter:blur(4px)}
+.drawer{box-shadow:var(--sh-pop)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--sub) 30%,transparent);border-radius:999px;border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--sub) 50%,transparent)}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important }
+  .hero .sendbtn::before,.hero .sendbtn::after,.lg-sub::after,.dt-grid,.dt-meteor,.dt-ripple{display:none}
+  html :is(.mcard,.ix-card,.card[data-a],.ln-kc,.bk-card,.mk-card):hover{transform:none}
+}

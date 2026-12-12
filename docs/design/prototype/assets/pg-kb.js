@@ -14,7 +14,7 @@ Object.assign(P, {
 
 const KBS = [
   { id: "tongji", n: "高等数学 · 同济七版（上册）", ws: "考研 2027", docs: 3, size: "412 页 · 86 MB", eng: "LightRAG", st: "ok", def: true, pub: false, upd: "11 月 20 日", emb: "text-embedding-v3 · 1024 维", chunks: "1,862", ver: 3, c: "#F2B49B" },
-  { id: "zhenti", n: "考研数学真题 2010–2024", ws: "考研 2027", docs: 15, size: "15 套 · 42 MB", eng: "PageIndex", st: "ok", pub: false, upd: "11 月 18 日", emb: "不需要嵌入（目录树推理）", chunks: "—", ver: 2, c: "#E7D2AA" },
+  { id: "zhenti", n: "考研数学真题 2010–2024", ws: "考研 2027", docs: 15, size: "15 套 · 42 MB", eng: "PageIndex", st: "ok", pub: false, upd: "11 月 18 日", emb: "不需要嵌入（目录树推理）", chunks: "—", ver: 2, c: "var(--warnline)" },
   { id: "waikan", n: "考研英语外刊精读", ws: "考研 2027", docs: 24, size: "24 篇 · 9 MB", eng: "LightRAG", st: "run", pct: 62, pub: false, upd: "正在更新", emb: "text-embedding-v3 · 1024 维", chunks: "612", ver: 1, c: "#B8DCD6" },
   { id: "xiandai", n: "线代讲义扫描版", ws: "考研 2027", docs: 2, size: "2 份 · 130 MB", eng: "WeKnora", st: "fail", err: "第 2 份 PDF 的文字识别超时（服务器 kb.xinghe.edu 无响应）", pub: false, upd: "今天 09:12", emb: "bge-m3 · 1024 维", chunks: "—", ver: 1, c: "#C9DDBD" },
   { id: "bio", n: "高中生物必修一 · 人教版", ws: "全局共享", docs: 1, size: "126 页", eng: "IMA", st: "ok", ro: true, pub: true, upd: "11 月 2 日", emb: "由 IMA 云端管理", chunks: "—", ver: 1, c: "#E3C59D" },
@@ -69,7 +69,7 @@ PAGES.kb = {
         <div class="kb-h2"><h2>外部知识源</h2><span class="muted">把其他软件里的资料直接接进来检索，不用重新上传</span></div>
         <div class="kb-ext">
           <div class="card kb-src" id="kb-mn"><div class="kb-ico" style="background:#DCE8F8">${ic("layers", 20)}</div><div style="flex:1"><div class="row" style="gap:8px"><b>MarginNote 4</b><span class="tag">未连接</span></div><div class="muted">读取本机 MarginNote 4 的学习集：摘录、脑图和卡片都能被检索</div></div><button class="btn sm" data-a="kb-mn">连接</button></div>
-          <div class="card kb-src"><div class="kb-ico" style="background:#F1EFEA">${ic("globe", 20)}</div><div style="flex:1"><div class="row" style="gap:8px"><b>Kiwix / ZIM</b><span class="tag ok">已挂载 1 个</span></div><div class="muted">离线百科：中文维基百科 · 数学与自然科学子集（ZIM，2.1 GB）</div></div><button class="btn sm ghost" data-a="kb-zim">添加 ZIM 文件</button></div>
+          <div class="card kb-src"><div class="kb-ico" style="background:var(--hover)">${ic("globe", 20)}</div><div style="flex:1"><div class="row" style="gap:8px"><b>Kiwix / ZIM</b><span class="tag ok">已挂载 1 个</span></div><div class="muted">离线百科：中文维基百科 · 数学与自然科学子集（ZIM，2.1 GB）</div></div><button class="btn sm ghost" data-a="kb-zim">添加 ZIM 文件</button></div>
         </div>` : this.engines()}
     </div>`;
     const i = document.getElementById("kb-q");
@@ -92,7 +92,7 @@ PAGES.kb = {
   engines() {
     return `<div class="banner info">${ic("cpu", 16)}<span>新建知识库时选一个引擎；同一个工作区里可以混用。服务器引擎由管理员配置，你可以直接用。</span></div>
       ${KB_ENGINES.map((g) => `<div class="kb-h2"><h2 class="row" style="gap:8px">${ic(g.ic, 20)}${g.g}</h2><span class="muted">${g.d}</span></div>
-      <div class="kb-ext">${g.items.map((e) => `<div class="card kb-src" id="kb-e-${e.n}"><div class="kb-ico" style="background:#F1EFEA">${ic(g.ic, 20)}</div>
+      <div class="kb-ext">${g.items.map((e) => `<div class="card kb-src" id="kb-e-${e.n}"><div class="kb-ico" style="background:var(--hover)">${ic(g.ic, 20)}</div>
         <div style="flex:1;min-width:0"><div class="row" style="gap:8px"><b>${e.n}</b><span class="tag ${e.st === "ok" ? "ok" : e.st === "warn" ? "warn" : ""}">${e.st === "ok" ? "已就绪" : e.st === "warn" ? "连接不稳定" : "未连接"}</span>${e.admin ? `<span class="tag line">${ic("lock", 11)}管理员配置</span>` : ""}</div>
           <div class="muted">${e.d}</div><div class="small muted" style="margin-top:4px">${e.note}</div></div>
         ${e.st === "off" ? `<button class="btn sm" data-a="kb-ima">连接 IMA</button>` : e.admin ? `<button class="btn sm ghost" data-a="kb-ping" data-n="${e.n}">测试连接</button>` : `<button class="btn sm ghost" data-a="kb-engcfg" data-n="${e.n}">设置</button>`}</div>`).join("")}</div>`).join("")}`;
@@ -107,7 +107,7 @@ PAGES.kb = {
         <div style="min-width:0"><h1 style="font-size:26px">${k.n}</h1><div class="row" style="gap:6px;margin-top:6px"><span class="tag line">${k.eng}</span>${kbStat(k)}${k.def ? '<span class="tag dark">默认</span>' : ""}${k.ro ? '<span class="tag">来自学习市场 · 只读</span>' : ""}<span class="muted small">${k.ws} · ${k.docs} 份文档</span></div></div>
         <div class="row" style="margin-left:auto">${k.ro ? `<button class="btn dis" disabled title="只读知识库不能添加文档">${ic("lock", 15)}只读</button>` : `<button class="btn ghost" data-a="kb-adddoc">${ic("plus", 15)}添加文档</button><button class="btn" data-a="kb-upload">${ic("upload", 15)}上传</button>`}</div></div>
       ${k.st === "run" ? `<div class="banner warn"><span class="spin"></span><span style="flex:1">正在索引：已处理 ${Math.round(k.docs * k.pct / 100)} / ${k.docs} 份文档。索引期间可以照常检索已完成的部分。</span><div class="prog" style="width:200px"><i id="kb-dprog" style="width:${k.pct}%"></i></div></div>` : ""}
-      ${k.st === "fail" ? `<div class="banner" style="background:var(--badbg);color:#8A3523">${ic("warn", 16)}<span style="flex:1">索引失败：${k.err}</span><button class="btn sm ghost" data-a="kb-retry" data-id="${k.id}">${ic("refresh", 14)}重试</button><button class="btn sm ghost" data-a="kb-dtab" data-k="log">看任务日志</button></div>` : ""}
+      ${k.st === "fail" ? `<div class="banner" style="background:var(--badbg);color:var(--bad)">${ic("warn", 16)}<span style="flex:1">索引失败：${k.err}</span><button class="btn sm ghost" data-a="kb-retry" data-id="${k.id}">${ic("refresh", 14)}重试</button><button class="btn sm ghost" data-a="kb-dtab" data-k="log">看任务日志</button></div>` : ""}
       <div class="tabs">${tabs.map((t) => `<button class="${KB.dtab === t[0] ? "on" : ""}" data-a="kb-dtab" data-k="${t[0]}">${t[1]}</button>`).join("")}</div>
       <div id="kb-dbody">${this.dbody(k)}</div>
     </div>`;
@@ -204,30 +204,30 @@ PAGES.kb = {
 .kb-ico.lg{width:56px;height:56px;border-radius:16px}
 .kb-cfoot{display:flex;align-items:center;gap:10px;min-height:50px;padding:0 14px 0 18px;border-top:1px solid var(--line2);background:var(--inset)}
 .kb-err{color:var(--bad);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
-.kb-addt{border:1.5px dashed #C9C4B8;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--sub);min-height:160px;background:transparent}
-.kb-addt:hover{border-color:#9C978B;color:var(--ink);background:var(--inset)}
+.kb-addt{border:1.5px dashed var(--strong);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--sub);min-height:160px;background:transparent}
+.kb-addt:hover{border-color:var(--strong);color:var(--ink);background:var(--inset)}
 .kb-empty{grid-column:1/-1;border:1px dashed var(--line);border-radius:18px;padding:36px;text-align:center;color:var(--sub);background:var(--inset)}
 .kb-h2{display:flex;align-items:baseline;gap:14px;margin:30px 0 12px}
 .kb-h2 h2{font-family:var(--serif);font-size:22px;margin:0}
 .kb-ext{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .kb-src{display:flex;align-items:center;gap:14px;padding:16px 18px}
 .kb-src b{font-weight:600;font-size:15px}
-.kb-drop{display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed #C9C4B8;border-radius:14px;padding:18px;color:var(--sub);background:var(--inset);margin-top:14px;cursor:pointer}
-.kb-drop:hover{border-color:#9C978B;color:var(--ink)}
+.kb-drop{display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px dashed var(--strong);border-radius:14px;padding:18px;color:var(--sub);background:var(--inset);margin-top:14px;cursor:pointer}
+.kb-drop:hover{border-color:var(--strong);color:var(--ink)}
 .kb-frow td{background:var(--inset)}
 .kb-ov{padding:4px 20px;margin-bottom:16px}
 .kb-ovr{display:flex;align-items:center;gap:16px;min-height:58px;border-bottom:1px solid var(--line2)}
 .kb-ovr:last-child{border-bottom:0}.kb-ovr>span:first-child{width:96px;flex:none}.kb-ovr b{font-weight:600}
-.kb-danger{display:flex;align-items:center;gap:16px;padding:16px 20px;border-color:#E7C9C0}
+.kb-danger{display:flex;align-items:center;gap:16px;padding:16px 20px;border-color:var(--badline)}
 .kb-danger b{font-weight:600}
 .kb-engs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .kb-eng{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--inset)}
-.kb-eng b{font-weight:600}.kb-eng:hover{border-color:#BDB8AC}
-.kb-eng.on{border-color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}
+.kb-eng b{font-weight:600}.kb-eng:hover{border-color:var(--strong)}
+.kb-eng.on{border-color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--ink)}
 .kb-eng.dis{opacity:.6;cursor:not-allowed}
 .kb-ferr{color:var(--bad)}
 .inp.err{border-color:var(--bad);box-shadow:0 0 0 3px var(--badbg)}
-.inp:disabled{background:#F3F1EB;color:var(--sub)}
+.inp:disabled{background:var(--inset);color:var(--sub)}
 .kb-mn{display:flex;gap:10px;align-items:center}
 `;
     document.head.appendChild(s);

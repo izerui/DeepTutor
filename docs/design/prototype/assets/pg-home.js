@@ -5,6 +5,8 @@ PAGES.home = {
     el.innerHTML = `${topnav("home")}
     <div class="pbody" id="home-body">
       <div class="hero">
+        <div class="dt-grid" aria-hidden="true"><i></i></div>
+        ${[12,34,58,81].map((x,i) => `<i class="dt-meteor" aria-hidden="true" style="left:${x}%;animation-delay:${i*1.3}s"></i>`).join("")}
         <div class="avrow">${MODES.map((m) => av(m.k, 60)).join("")}</div>
         <h1>今天想学会什么？</h1>
         <p class="lead">问一道题，读一份资料，或者接着昨天的精通之路往下学。</p>
@@ -28,7 +30,7 @@ PAGES.home = {
 
       <section class="band">
         <div class="hm-bh">
-          <div><h2>今天该做的 5 件事</h2><p class="muted" style="margin:0">按科目推荐的先后排好了：先复习到期的，再处理错题，然后接着学。</p></div>
+          <div><h2>今天该做的 <span class="dt-mark">5 件事</span></h2><p class="muted" style="margin:0">按科目推荐的先后排好了：先复习到期的，再处理错题，然后接着学。</p></div>
           <div class="hm-sum">
             <div><b>2</b><span>到期复习</span></div><div><b>3</b><span>未结错题</span></div><div><b>42%</b><span>高数掌握</span></div>
           </div>
@@ -45,7 +47,7 @@ PAGES.home = {
 
       <section class="sec2">
         <div class="row" style="justify-content:space-between;align-items:flex-end"><h2>学习市场新上架</h2><button class="btn ghost" data-a="go" data-p="market">去学习市场</button></div>
-        <p class="muted" style="margin:0">老师和作者发布的课程、练习集、书籍和路径。加入后会出现在你的科目和练习里。</p>
+        <p class="muted" style="margin:0">作者发布的课程、练习集、书籍和路径。加入后会出现在你的科目和练习里。</p>
         <div class="mfilter">
           <div class="seg" id="home-mseg">${MKT_TYPES.map((c, i) => `<button class="${i ? "" : "on"}" data-a="home-mcat" data-c="${c}">${c}</button>`).join("")}</div>
           <div style="margin-left:auto;width:280px;position:relative"><span class="hm-sic">${ic("search", 16)}</span><input class="inp" style="padding-left:36px" placeholder="搜索课程、书籍、练习集"></div>

@@ -194,12 +194,24 @@ of functionality already covered by `main`.
 
 ## 前端设计规则
 
+先读 `docs/design/README.md`、`DESIGN.md`、`docs/design/spec/information-architecture.md` 和 `docs/design/spec/motion.md`。
+按 `docs/design/spec/decisions.md` 的已确认方向执行。不因参考工程有某个业务入口就把它搬进学习平台。
+本节为唯一工作流，`CLAUDE.md` 和 `web/AGENTS.md` 只引路，保留文件名大小写。修改规则本身要有用户明确授权。
+
+### 原型和验收
+
+- 先盘点入口、业务状态和差异，再改公共控件和页面。全新方向提供三个可运行方案供选择；已经选定的方向直接迭代。发现正式界面有用的功能在原型缺失，登记到 `docs/design/spec/gaps.md`，补画后再核实，不能因此删正式功能。
+- 共用按钮、输入、表格、菜单、弹窗、抽屉、提示和动效只维护一套。页面组合控件，按用途安排宽度。新页面同时覆盖深浅主题、悬停、按下、键盘焦点和禁用。首次进入、刷新、重试、切换记录分开验证；修改时机同步更新动效表和设计规范。
+- 根目录跑 `node docs/design/check-interaction-states.mjs` 及加 `--dark` 的版本。默认扫产品页和目录，逐页点页签及配置里的弹层；新增入口登记在 `design-check.config.json`。排除误报要核实真实点击目标并写明理由，不排除整页。
+- 逐屏检查正常、加载、空、出错，检查 1440 桌面与 375 手机内容，另测宽屏。检查通过不代表业务路径全覆盖。汇报实际打开的状态、剩余差异和未验项目。
+
 **原型是界面设计的唯一源头**，根目录 `DESIGN.md` 是从原型整理出来的规范（Google DESIGN.md 格式：开头是机器可读的颜色、字号、圆角、间距、动效、组件参数，正文是用法、背景层次、宽屏、文案规则）。写界面代码时按它执行。
 优先级：原型 > `DESIGN.md` > 现有代码。所有界面改动按这个流程：
 
 1. 功能新增或修改，先在 `docs/design/prototype/` 里改原型（取值参照 `DESIGN.md`），给用户看过确认。
 2. 改动涉及颜色、字号、圆角、组件样式时，同步更新 `DESIGN.md` 和 `web/app/globals.css` 的颜色变量。
-3. 再改 `web/` 里的代码：颜色用 `globals.css` 的变量，不写裸色值，不用组件库的彩色（`red-600`、`amber-500`、`sky-500` 之类）；字号只用规范档位，最小 12px；只有一套暖纸色主题，不用蓝紫色表示信息或强调。
+3. 再改 `web/` 里的代码：颜色用 `globals.css` 的变量，不写裸色值，不用组件库的彩色（`red-600`、`amber-500`、`sky-500` 之类）；字号只用规范档位，最小 12px；不用蓝紫色表示信息或强调。
+   2026-12-12 确认双主题方向：默认跟随系统，可选浅色、深色。当前仅原型阶段，不自动同步正式实现。新页面检查两种主题、四档宽屏和减少动效，规则见 `docs/design/spec/motion.md`，根目录运行 `node docs/design/check-themes.mjs`。
 4. `DESIGN.md` 与原型对不上时以原型为准修正 `DESIGN.md`；代码与 `DESIGN.md` 对不上时改代码。
 5. 界面文案按 `DESIGN.md`「Voice & Content Strategy」：空状态写「还没有…」，不写「暂无」；按钮写说明结果的动词短语，不写「确定」；新文字同时补齐 13 种语言（`web/locales/*/app.json`）。
 6. 改过原型或 `DESIGN.md` 后，在 `web/` 下跑 `npm run design:check`（原型的颜色、字号、圆角都在规范里，预览页参数没过期，代码颜色变量与规范一致，产品代码不写裸色值、不用组件库彩色、不用小于 12px 的字；改了参数加 `-- --write` 重新生成预览页）和 `npm run design:lint`（Google 官方格式与对比度检查；颜色未被组件引用、不可用按钮对比度、`motion` 未识别这几类提示是预期内的）。

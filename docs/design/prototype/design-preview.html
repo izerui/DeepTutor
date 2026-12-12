@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <title>设计规范预览 · DeepTutor 原型</title>
+<script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/learn.css">
+<link rel="stylesheet" href="assets/interaction.css">
 <style>
 /* 本页把 DESIGN.md 的参数和组件画在一起。色板、字号、圆角、间距由 web/scripts/check-design-tokens.mjs --write 从 DESIGN.md 生成；
    组件样例直接用原型 base.css 的类名——所以这里看到的就是原型里的样子。 */
@@ -18,7 +20,7 @@ body{background:var(--bg)}
 .pv-sec>p.d{margin:0 0 18px;color:var(--sub)}
 .pv-grp{font-size:13px;color:var(--sub);margin:18px 0 8px}
 .sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.sw .c{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.sw .c{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
 .sw .c i{display:block;height:52px;border-bottom:1px solid var(--line2)}
 .sw .c div{padding:7px 10px 9px;font-size:12px;line-height:1.4}
 .sw .c b{display:block;font-weight:600;font-size:12.5px;word-break:break-all}
@@ -29,14 +31,14 @@ body{background:var(--bg)}
 .ty .r .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rd{display:flex;flex-wrap:wrap;gap:16px}
 .rd .x{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--sub)}
-.rd .x i{width:72px;height:56px;background:#fff;border:1.5px solid var(--ink)}
+.rd .x i{width:72px;height:56px;background:var(--card);border:1.5px solid var(--ink)}
 .sp .r{display:flex;align-items:center;gap:12px;font-size:12.5px;padding:3px 0}
 .sp .r code{font-family:var(--mono);width:170px}
 .sp .r i{height:10px;background:var(--ink);border-radius:3px;display:block;max-width:100%}
-.demo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
 .demo.bg{background:var(--bg)}
 .layers{background:var(--bg);border-radius:16px;padding:22px}
-.layers .l1{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.layers .l1{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .layers .l2{background:var(--inset);border:1px solid var(--inset-line);border-radius:12px;padding:14px;margin-top:10px}
 .lab{font-size:12px;color:var(--sub);margin-bottom:6px}
 .pv-banner{border-radius:14px;padding:12px 16px;font-size:13.5px;flex:1;min-width:260px}
@@ -47,7 +49,7 @@ body{background:var(--bg)}
 <div class="pv-top"><h1>设计规范预览</h1>
 <p>这一页把 <code>DESIGN.md</code> 的颜色、字号、圆角、间距和常用组件排在一起。色板等参数由脚本从 <code>DESIGN.md</code> 生成；组件样例直接用原型的样式，看到的就是原型里的样子。</p>
 <div class="pv-nav">
-<a class="tag line" href="#colors">颜色</a><a class="tag line" href="#type">字号</a><a class="tag line" href="#shape">圆角</a><a class="tag line" href="#space">间距</a><a class="tag line" href="#depth">层次</a><a class="tag line" href="#button">按钮</a><a class="tag line" href="#input">输入</a><a class="tag line" href="#tag">标签</a><a class="tag line" href="#card">卡片</a><a class="tag line" href="#list">列表</a><a class="tag line" href="#feedback">状态反馈</a><a class="tag line" href="#modal">浮层</a><a class="tag line" href="#chat">对话</a><a class="tag line" href="#avatar">头像</a>
+<a class="tag line" href="#colors">颜色</a><a class="tag line" href="#type">字号</a><a class="tag line" href="#shape">圆角</a><a class="tag line" href="#space">间距</a><a class="tag line" href="#depth">层次</a><a class="tag line" href="#button">按钮</a><a class="tag line" href="#input">输入</a><a class="tag line" href="#tag">标签</a><a class="tag line" href="#card">卡片</a><a class="tag line" href="#list">列表</a><a class="tag line" href="#feedback">状态反馈</a><a class="tag line" href="#overlay">浮层</a><a class="tag line" href="#chat">对话</a><a class="tag line" href="#avatar">头像</a>
 </div></div>
 
 <section class="pv-sec" id="colors"><h2>颜色</h2><p class="d">每个色块都是 DESIGN.md 开头 <code>colors:</code> 里的一项。</p><div id="pv-colors"></div></section>
@@ -55,7 +57,7 @@ body{background:var(--bg)}
 <section class="pv-sec" id="shape"><h2>圆角</h2><p class="d">DESIGN.md 的 <code>rounded:</code>。胶囊一律全圆角。</p><div class="rd" id="pv-rounded"></div></section>
 <section class="pv-sec" id="space"><h2>间距与尺寸</h2><p class="d">DESIGN.md 的 <code>spacing:</code>。</p><div class="sp" id="pv-spacing"></div></section>
 
-<section class="pv-sec" id="depth"><h2>背景层次</h2><p class="d">0 页面 → 1 白卡片 → 2 卡片里的块 → 3 块里的控件回到白色。平铺不加阴影。</p>
+<section class="pv-sec" id="depth"><h2>背景层次</h2><p class="d">画布、内容表面、内嵌区域和控件按层交替。浅色与深色使用相同的层次。</p>
 <div class="layers"><div class="lab">第 0 层 · canvas</div>
   <div class="l1"><div class="lab">第 1 层 · surface</div><b class="serif" style="font-size:18px">第 3 章 · 矩阵的秩</b>
     <div class="l2"><div class="lab">第 2 层 · inset</div>下面哪个矩阵的秩是 2？
@@ -64,13 +66,13 @@ body{background:var(--bg)}
   </div>
 </div></section>
 
-<section class="pv-sec" id="button"><h2>按钮</h2><p class="d">一块区域只有一个近黑主按钮；危险操作白底红字；按钮文字写会发生什么。</p>
+<section class="pv-sec" id="button"><h2>按钮</h2><p class="d">一块区域只有一个橙色主按钮；危险操作用红字；按钮文字写会发生什么。</p>
 <div class="demo"><button class="btn">开始学习</button><button class="btn ghost">详情</button><button class="btn ok">去下一节</button><button class="btn danger">删除这本书</button><button class="btn" disabled>生成中</button><button class="btn sm">加入</button><button class="btn sm ghost">取消</button><button class="ibtn" title="更多" id="pv-ibtn"></button></div></section>
 
-<section class="pv-sec" id="input"><h2>输入</h2><p class="d">38px 高、10px 圆角；聚焦边框加深并带 3px 光晕；出错红边框。</p>
+<section class="pv-sec" id="input"><h2>输入</h2><p class="d">36px 高、8px 圆角；聚焦时用橙色边框和 3px 光圈；出错红边框。</p>
 <div class="demo" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
   <div class="fld"><label>昵称</label><input class="inp" value="陈一诺"></div>
-  <div class="fld"><label>邮箱 <b>*</b></label><input class="inp" value="liu@example" style="border-color:#D99A8B;box-shadow:0 0 0 3px #F8E7E2"><div class="small" style="color:var(--bad);margin-top:4px">邮箱格式不对，少了「.com」之类的结尾。</div></div>
+  <div class="fld"><label>邮箱 <b>*</b></label><input class="inp" value="liu@example" style="border-color:#D99A8B;box-shadow:0 0 0 3px var(--badbg)"><div class="small" style="color:var(--bad);margin-top:4px">邮箱格式不对，少了「.com」之类的结尾。</div></div>
   <div class="fld"><label>备注</label><textarea class="ta" rows="2" placeholder="可选"></textarea></div>
 </div></section>
 
@@ -78,7 +80,7 @@ body{background:var(--bg)}
 <div class="demo"><span class="tag">课程</span><span class="tag ok">已掌握</span><span class="tag warn">待复习</span><span class="tag bad">做错 2 题</span><span class="tag dark">当前</span><span class="tag line">练习集</span><span class="fresh-tag">刚更新</span>
 <div class="seg"><button class="on">全部</button><button>课程</button><button>书籍</button></div></div></section>
 
-<section class="pv-sec" id="card"><h2>卡片</h2><p class="d">卡片 16px；市场卡片 18px，悬停时浮起。</p>
+<section class="pv-sec" id="card"><h2>卡片</h2><p class="d">通用卡片 12px 圆角，可点卡片悬停时浮起 2px。</p>
 <div class="demo bg" style="align-items:stretch">
   <div class="mcard" style="width:270px" id="pv-mcard"></div>
   <div class="card" style="width:300px;padding:18px 20px"><b class="serif" style="font-size:18px">今天该做的</b><p class="muted" style="margin:6px 0 0">第 3 章练习还差 8 题，明天 9:00 前完成。</p></div>
@@ -93,11 +95,11 @@ body{background:var(--bg)}
 <section class="pv-sec" id="feedback"><h2>状态反馈</h2><p class="d">提示条、勾选圈、进度、加载、轻提示。info 提示用第 2 层底色，不用蓝色。</p>
 <div class="demo" style="flex-direction:column;align-items:stretch">
   <div class="row" style="gap:12px;flex-wrap:wrap"><div class="banner ok pv-banner">第 3 章全部掌握，可以进入第 4 章。</div><div class="banner warn pv-banner">还有 3 节没学完，明天 9:00 前要交练习。</div><div class="banner info pv-banner">这个知识库正在建索引，大约还要 2 分钟。</div></div>
-  <div class="row" style="gap:16px"><span class="chk ok" id="pv-chk"></span><span class="chk wait"></span><span class="chk warn">!</span><span class="chk bad">×</span><div class="prog" style="width:200px"><i style="width:62%"></i></div><span class="spin"></span><span style="background:#1C1C1C;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px">已加入</span></div>
+  <div class="row" style="gap:16px"><span class="chk ok" id="pv-chk"></span><span class="chk wait"></span><span class="chk warn">!</span><span class="chk bad">×</span><div class="prog" style="width:200px"><i style="width:62%"></i></div><span class="spin"></span><span style="background:var(--btn);color:var(--contrast);padding:10px 18px;border-radius:999px;font-size:14px">已加入</span></div>
 </div></section>
 
-<section class="pv-sec" id="modal"><h2>浮层</h2><p class="d">弹窗写清后果；按钮写动作。</p>
-<div class="demo bg"><div style="background:#fff;border-radius:18px;width:520px;padding:26px 28px;box-shadow:0 20px 60px rgba(40,35,25,.18)">
+<section class="pv-sec" id="overlay"><h2>浮层</h2><p class="d">弹窗写清后果；按钮写动作。</p>
+<div class="demo bg"><div style="background:var(--card);border-radius:18px;width:520px;padding:26px 28px;box-shadow:0 20px 60px rgba(40,35,25,.18)">
   <h3 style="margin:0 0 6px;font-family:var(--serif);font-size:22px">删除《线性代数：从几何看矩阵》？</h3>
   <p class="muted">会删除这本书和里面的 12 条笔记。原始资料保留在知识库里。</p>
   <div class="mfoot"><button class="btn ghost">取消</button><button class="btn danger">删除这本书</button></div>
@@ -119,6 +121,66 @@ np.linalg.matrix_rank(A)  <span class="s">"= 2"</span></pre></div></section>
 /* TOKENS:BEGIN（由 node web/scripts/check-design-tokens.mjs --write 生成，不要手改） */
 const TOKENS = {
   "colors": {
+    "prototype.light.bg": "#F1EFEC",
+    "prototype.light.band": "#ECE6E0",
+    "prototype.light.card": "#FEFDFD",
+    "prototype.light.line": "#D5D0CC",
+    "prototype.light.line2": "#E1DDD9",
+    "prototype.light.inset": "#F6F3F0",
+    "prototype.light.inset-line": "#E1DDD9",
+    "prototype.light.soft": "#F8F6F4",
+    "prototype.light.hover": "#EFEBE6",
+    "prototype.light.strong": "#C2BCB7",
+    "prototype.light.disabled": "#E3DDD7",
+    "prototype.light.ink": "#1D1A18",
+    "prototype.light.text": "#413C38",
+    "prototype.light.sub": "#675E58",
+    "prototype.light.btn": "#A74F0C",
+    "prototype.light.pressed": "#923F00",
+    "prototype.light.contrast": "#FFFFFF",
+    "prototype.light.selected": "#FBEBE1",
+    "prototype.light.ring": "#C66A28",
+    "prototype.light.ok": "#21763C",
+    "prototype.light.okbg": "#DFF6E2",
+    "prototype.light.goodline": "#9ECBA6",
+    "prototype.light.warn": "#9B4805",
+    "prototype.light.warnt": "#9B4805",
+    "prototype.light.warnbg": "#FBEBE1",
+    "prototype.light.warnline": "#E6C2AD",
+    "prototype.light.bad": "#BE2323",
+    "prototype.light.badbg": "#FFE9E5",
+    "prototype.light.badline": "#F6C3BC",
+    "prototype.light.fresh": "#FCF3EE",
+    "prototype.dark.bg": "#16110E",
+    "prototype.dark.band": "#1B1511",
+    "prototype.dark.card": "#1F1814",
+    "prototype.dark.line": "#3A2F28",
+    "prototype.dark.line2": "#2E2520",
+    "prototype.dark.inset": "#1B1511",
+    "prototype.dark.inset-line": "#3A2F28",
+    "prototype.dark.soft": "#241C18",
+    "prototype.dark.hover": "#2A211C",
+    "prototype.dark.strong": "#54463C",
+    "prototype.dark.disabled": "#352A23",
+    "prototype.dark.ink": "#EFE6DC",
+    "prototype.dark.text": "#D6CABE",
+    "prototype.dark.sub": "#A8978A",
+    "prototype.dark.btn": "#E0955A",
+    "prototype.dark.pressed": "#EDAA72",
+    "prototype.dark.contrast": "#16110E",
+    "prototype.dark.selected": "#33241A",
+    "prototype.dark.ring": "#D98A4E",
+    "prototype.dark.ok": "#7BCB8E",
+    "prototype.dark.okbg": "#1C2A1F",
+    "prototype.dark.goodline": "#2F5A3A",
+    "prototype.dark.warn": "#E8A45C",
+    "prototype.dark.warnt": "#E8A45C",
+    "prototype.dark.warnbg": "#33241A",
+    "prototype.dark.warnline": "#5A3D2A",
+    "prototype.dark.bad": "#F08070",
+    "prototype.dark.badbg": "#331C19",
+    "prototype.dark.badline": "#5C2D27",
+    "prototype.dark.fresh": "#2A1F18",
     "primary": "#1C1C1C",
     "primary-hover": "#000000",
     "on-primary": "#FFFFFF",
@@ -364,6 +426,7 @@ const TOKENS = {
     }
   },
   "rounded": {
+    "tag": "6px",
     "xxs": "3px",
     "xs": "5px",
     "sm": "8px",
@@ -394,6 +457,8 @@ const TOKENS = {
 };
 /* TOKENS:END */
 const GROUPS = [
+  ["双主题原型 · 浅色", (k) => k.startsWith("prototype.light.")],
+  ["双主题原型 · 深色", (k) => k.startsWith("prototype.dark.")],
   ["动作与画布", (k) => /^(primary|on-primary|canvas|band|surface)$|^primary-/.test(k)],
   ["表面层次", (k) => /^(inset|surface-|control-groove|nav-active|focus-halo|paper|face)/.test(k) && !/dark/.test(k)],
   ["线", (k) => /^(line|control-border|ring)/.test(k) && !/dark/.test(k)],

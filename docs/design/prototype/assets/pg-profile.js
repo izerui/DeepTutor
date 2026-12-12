@@ -11,7 +11,7 @@ const PF = {
   color: "#D9D1C1", eye: "round", img: "", name: "陈一诺", user: "chenyinuo@xinghe.edu",
   timer: null, left: 0,
 };
-const PF_COLORS = ["#D9D1C1", "#F2B49B", "#C8C2E8", "#CADBCF", "#B9D0E8", "#E7D2AA", "#F4B3C3", "#B8DCD6"];
+const PF_COLORS = ["#D9D1C1", "#F2B49B", "#C8C2E8", "var(--goodline)", "#B9D0E8", "var(--warnline)", "#F4B3C3", "#B8DCD6"];
 const PF_EYES = [["round", "圆眼"], ["pill", "竖眼"], ["dot", "豆豆眼"], ["side", "侧看"], ["white", "白眼"]];
 
 function pfAvatar(s) {
@@ -155,8 +155,8 @@ function pfQR(seed) {
     if (inF) continue;
     if (rnd() > 0.52) out += `<rect x="${k * c}" y="${r * c}" width="${c}" height="${c}"/>`;
   }
-  const fp = (ox, oy) => `<rect x="${ox}" y="${oy}" width="42" height="42" rx="4"/><rect x="${ox + 6}" y="${oy + 6}" width="30" height="30" rx="2" fill="#fff"/><rect x="${ox + 12}" y="${oy + 12}" width="18" height="18" rx="2"/>`;
-  return `<svg width="150" height="150" viewBox="-6 -6 138 138" fill="#1B1B1A"><rect x="-6" y="-6" width="138" height="138" fill="#fff"/>${out}${fp(0, 0)}${fp(84, 0)}${fp(0, 84)}</svg>`;
+  const fp = (ox, oy) => `<rect x="${ox}" y="${oy}" width="42" height="42" rx="4"/><rect x="${ox + 6}" y="${oy + 6}" width="30" height="30" rx="2" fill="var(--card)"/><rect x="${ox + 12}" y="${oy + 12}" width="18" height="18" rx="2"/>`;
+  return `<svg width="150" height="150" viewBox="-6 -6 138 138" fill="var(--ink)"><rect x="-6" y="-6" width="138" height="138" fill="var(--card)"/>${out}${fp(0, 0)}${fp(84, 0)}${fp(0, 84)}</svg>`;
 }
 
 Object.assign(HANDLERS, {
@@ -184,7 +184,7 @@ Object.assign(HANDLERS, {
     if (a !== c) { err.textContent = "两次输入的新密码不一致"; return; }
     if (a === o) { err.textContent = "新密码不能和当前密码相同"; return; }
     err.textContent = "";
-    b.disabled = true; b.innerHTML = '<span class="spin" style="border-color:#fff4;border-top-color:#fff"></span>更新中…';
+    b.disabled = true; b.innerHTML = '<span class="spin" style="border-color:#fff4;border-top-color:var(--card)"></span>更新中…';
     setTimeout(() => {
       b.disabled = false; b.textContent = "更新密码";
       ["pf-old", "pf-new", "pf-new2"].forEach((id) => { document.getElementById(id).value = ""; });
@@ -227,7 +227,7 @@ Object.assign(HANDLERS, {
     if (v.length !== 6) { err.textContent = "交接码是 6 位字母和数字"; return; }
     if (v !== "K7Q2M9") { err.textContent = "交接码不对或已过期，请在另一台设备上重新生成"; return; }
     err.textContent = "";
-    b.disabled = true; b.innerHTML = '<span class="spin" style="border-color:#fff4;border-top-color:#fff"></span>接收中…';
+    b.disabled = true; b.innerHTML = '<span class="spin" style="border-color:#fff4;border-top-color:var(--card)"></span>接收中…';
     setTimeout(() => {
       document.getElementById("pf-hand").innerHTML = `<div class="pf-handoff pop">${av("calc", 44)}<div style="flex:1"><div style="font-weight:600">已接过来：隐函数求导，dy/dx 怎么出来的</div><div class="muted small">高等数学 · 14 条消息 · 来自 MacBook</div></div><button class="btn sm" data-a="go" data-p="chat">打开对话</button></div>`;
       toast("对话已接到这台设备");
@@ -250,27 +250,27 @@ const PF_CSS = `
 .pf-avprev{width:72px;height:72px;flex:none}
 .pf-colors{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .pf-sw{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.08)}
-.pf-sw.on{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--ink)}
+.pf-sw.on{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--ink)}
 .pf-eyes{display:flex;gap:6px}
-.pf-eye{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:#fff}
+.pf-eye{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--line);background:var(--card)}
 .pf-eye.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .pf-up{cursor:pointer}
 .pf-err{color:var(--bad);font-size:13px;min-height:0}
 .pf-err:empty{display:none}
-.pf-meter{height:5px;border-radius:999px;background:#ECEAE3;overflow:hidden;margin-top:4px}
+.pf-meter{height:5px;border-radius:999px;background:var(--hover);overflow:hidden;margin-top:4px}
 .pf-meter i{display:block;height:100%;width:0;transition:width .25s}
-.pf-danger{border-color:#E7C9C0}
+.pf-danger{border-color:var(--badline)}
 .pf-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .pf-st{background:var(--inset);border:1px solid var(--line2);border-radius:12px;padding:12px 14px}
 .pf-st .n{font-size:24px}
 .pf-st .n small{font-size:13px;margin-left:3px;font-family:var(--sans);font-weight:400;color:var(--sub)}
 .pf-subj{display:flex;align-items:center;gap:12px;padding:8px 0}
-.pf-bar{height:7px;border-radius:999px;background:#ECEAE3;overflow:hidden;margin-top:6px}
+.pf-bar{height:7px;border-radius:999px;background:var(--hover);overflow:hidden;margin-top:6px}
 .pf-bar i{display:block;height:100%;background:var(--ok)}
 .pf-pct{width:40px;text-align:right;font-weight:600}
 .pf-week{display:flex;align-items:flex-end;gap:12px;height:140px}
 .pf-wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
-.pf-wd i{display:block;width:100%;max-width:36px;background:#CADBCF;border-radius:5px 5px 3px 3px}
+.pf-wd i{display:block;width:100%;max-width:36px;background:var(--goodline);border-radius:5px 5px 3px 3px}
 .pf-wd i.now{background:var(--ok)}
 .pf-handoff{display:flex;gap:18px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--inset)}
 .pf-qr{border:1px solid var(--line);border-radius:10px;overflow:hidden;line-height:0;flex:none}

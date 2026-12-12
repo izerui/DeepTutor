@@ -109,7 +109,7 @@ Object.assign(HANDLERS, {
     p.scrollIntoView({ behavior: "smooth", block: "center" });
   },
   "rd-color": (b) => { document.getElementById("rd-s1").className = "mk " + b.className.split(" ")[1]; toast("已换颜色"); },
-  "rd-anno": () => openModal(`<h3>添加批注</h3><div class="ch-quote" style="background:#F6F5F1">${ic("quote", 13)}<span>Critics argue that calling this behaviour “intelligent”…</span></div>
+  "rd-anno": () => openModal(`<h3>添加批注</h3><div class="ch-quote" style="background:var(--soft)">${ic("quote", 13)}<span>Critics argue that calling this behaviour “intelligent”…</span></div>
     <textarea class="ta" rows="3" placeholder="写下你的想法"></textarea><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn" data-a="close">保存</button></div>`),
   "rd-size": (b) => {
     READ.size = READ.size >= 21 ? 16 : READ.size + 1;

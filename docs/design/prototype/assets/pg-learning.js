@@ -50,12 +50,12 @@ const LG_WAYS = [
   .lg-sh{display:flex;align-items:flex-end;gap:14px;margin-bottom:14px}
   .lg-sh h2{font-family:var(--serif);font-size:24px;margin:0;line-height:1.25}
   .lg-sh .r{margin-left:auto;display:flex;gap:8px;align-items:center}
-  .lg-note{display:flex;gap:8px;align-items:flex-start;background:var(--band);border-radius:12px;padding:10px 14px;color:#4D4A43;font-size:13.5px;margin:-4px 0 14px}
+  .lg-note{display:flex;gap:8px;align-items:flex-start;background:var(--band);border-radius:12px;padding:10px 14px;color:var(--text);font-size:13.5px;margin:-4px 0 14px}
   .lg-note svg{margin-top:2px;color:var(--sub)}
   .lg-todo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
   .lg-td{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;text-align:left;width:100%}
   .lg-td:hover{box-shadow:0 8px 24px rgba(60,50,30,.07)}
-  .lg-td .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:#F1EFEA;color:#4D4A43}
+  .lg-td .ib{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--hover);color:var(--text)}
   .lg-td.warn .ib{background:var(--warnbg);color:var(--warnt)}
   .lg-td.bad .ib{background:var(--badbg);color:var(--bad)}
   .lg-td .t{font-size:17px;font-weight:600;line-height:1.35}
@@ -70,21 +70,21 @@ const LG_WAYS = [
   .lg-sub .acts{display:flex;gap:6px;margin-top:auto}
   .lg-sub .acts .btn{flex:1;padding:0 10px}
   .lg-dots{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--sub)}
-  .lg-dots:hover{background:#EFEEE8;color:var(--ink)}
-  .lg-menu{position:absolute;top:46px;right:12px;z-index:5;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(40,35,25,.12);padding:6px;width:150px}
+  .lg-dots:hover{background:var(--band);color:var(--ink)}
+  .lg-menu{position:absolute;top:46px;right:12px;z-index:5;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 30px rgba(40,35,25,.12);padding:6px;width:150px}
   .lg-menu button{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:8px;font-size:13.5px;text-align:left}
-  .lg-menu button:hover{background:#F3F1EB}
+  .lg-menu button:hover{background:var(--inset)}
   .lg-menu .dg{color:var(--bad)}
-  .lg-new{border:1.5px dashed #C9C4B8;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--sub);min-height:240px;background:transparent;width:100%}
-  .lg-new:hover{border-color:#9C978B;color:var(--ink);background:var(--inset)}
-  .lg-new .pl{width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
+  .lg-new{border:1.5px dashed var(--strong);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--sub);min-height:240px;background:transparent;width:100%}
+  .lg-new:hover{border-color:var(--strong);color:var(--ink);background:var(--inset)}
+  .lg-new .pl{width:44px;height:44px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--ink)}
   .lg-arch{margin-top:12px}
   .lg-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--sub)}
   .lg-legend span{display:inline-flex;align-items:center;gap:6px}
-  .lg-n{width:14px;height:14px;border-radius:50%;border:1.5px solid #B5B0A4;background:#fff;flex:none;display:inline-block}
+  .lg-n{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--strong);background:var(--card);flex:none;display:inline-block}
   .lg-n.ok{background:var(--ok);border-color:var(--ok)}
-  .lg-n.mark{background:#fff;border:2px solid var(--ok);box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 10px #A9D3B0}
-  .lg-n.cur{border-color:var(--warn);background:conic-gradient(var(--warn) 0 50%,#fff 50%)}
+  .lg-n.mark{background:var(--card);border:2px solid var(--ok);box-shadow:inset 0 0 0 2.5px var(--card),inset 0 0 0 10px #A9D3B0}
+  .lg-n.cur{border-color:var(--warn);background:conic-gradient(var(--warn) 0 50%,var(--card) 50%)}
   .lg-n.re{background:var(--badbg);border-color:var(--bad);border-style:dashed}
   .lg-maps{display:flex;flex-direction:column;gap:12px}
   .lg-map{display:grid;grid-template-columns:290px minmax(0,1fr) 260px;gap:22px;align-items:center;padding:18px 20px}
@@ -92,16 +92,16 @@ const LG_WAYS = [
   .lg-trail{display:flex;align-items:center;flex-wrap:wrap;row-gap:10px}
   .lg-unit{display:flex;align-items:center;position:relative;padding:0 2px}
   .lg-unit .lg-n{width:16px;height:16px}
-  .lg-unit i{display:block;width:14px;height:2px;background:#D9D5CB}
+  .lg-unit i{display:block;width:14px;height:2px;background:var(--line)}
   .lg-unit i.ok{background:#A9D3B0}
-  .lg-ugap{width:22px;height:2px;border-top:2px dotted #CFCabf;border-color:#CFCABF}
-  .lg-next{font-size:13px;margin-top:10px;color:#3C3A35}
+  .lg-ugap{width:22px;height:2px;border-top:2px dotted var(--strong);border-color:var(--strong)}
+  .lg-next{font-size:13px;margin-top:10px;color:var(--text)}
   .lg-next b{font-weight:600}
   .lg-mr{display:flex;flex-direction:column;gap:6px;align-items:stretch}
   .lg-mr .btn{width:100%}
-  .lg-empty{border:1.5px dashed #C9C4B8;border-radius:18px;padding:40px;display:flex;align-items:center;gap:36px;background:var(--inset)}
+  .lg-empty{border:1.5px dashed var(--strong);border-radius:18px;padding:40px;display:flex;align-items:center;gap:36px;background:var(--inset)}
   .lg-empty h3{font-family:var(--serif);font-size:24px;margin:0 0 6px}
-  .lg-skel{height:96px;border-radius:16px;background:linear-gradient(90deg,#EFEDE7 0%,#F7F6F2 40%,#EFEDE7 80%);background-size:200% 100%;animation:lgsh 1.2s linear infinite}
+  .lg-skel{height:96px;border-radius:16px;background:linear-gradient(90deg,var(--hover) 0%,var(--bg) 40%,var(--hover) 80%);background-size:200% 100%;animation:lgsh 1.2s linear infinite}
   @keyframes lgsh{to{background-position:-200% 0}}
   .lg-two{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
   .lg-act{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line2);width:100%;text-align:left}
@@ -113,15 +113,15 @@ const LG_WAYS = [
   .lg-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
   .lg-way{padding:22px 20px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:box-shadow .2s,transform .2s;text-align:left}
   .lg-way:hover{box-shadow:0 10px 30px rgba(60,50,30,.08);transform:translateY(-2px)}
-  .lg-way .wi{width:46px;height:46px;border-radius:14px;background:#F1EFEA;display:grid;place-items:center;color:var(--ink)}
+  .lg-way .wi{width:46px;height:46px;border-radius:14px;background:var(--hover);display:grid;place-items:center;color:var(--ink)}
   .lg-way .nm{font-family:var(--serif);font-size:20px;font-weight:700}
-  .lg-way ul{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:#3C3A35}
+  .lg-way ul{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--text)}
   .lg-way li{display:flex;gap:8px;align-items:flex-start}
   .lg-way li svg{color:var(--ok);margin-top:3px}
   .lg-way .btn{margin-top:auto;align-self:flex-start}
-  .lg-proto{position:fixed;right:14px;bottom:14px;opacity:.88;z-index:95;display:flex;align-items:center;gap:4px;height:34px;padding:0 4px 0 12px;border-radius:999px;background:#2A2926;color:#BDB8AC;font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-  .lg-proto button{height:26px;padding:0 10px;border-radius:999px;color:#D9D5CB;font-size:12.5px}
-  .lg-proto button.on{background:#F7F6F2;color:#1B1B1A}
+  .lg-proto{position:fixed;right:14px;bottom:14px;opacity:.88;z-index:95;display:flex;align-items:center;gap:4px;height:34px;padding:0 4px 0 12px;border-radius:999px;background:#2A2926;color:var(--strong);font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .lg-proto button{height:26px;padding:0 10px;border-radius:999px;color:var(--line);font-size:12.5px}
+  .lg-proto button.on{background:var(--bg);color:var(--ink)}
   .lg-proto button:hover:not(.on){background:#3A3833}
   `;
   document.head.appendChild(s);
@@ -175,7 +175,7 @@ PAGES.learning = {
                 <div><div class="n">71%</div><div class="muted small">正确率</div></div>
               </div>
               <div class="muted small" style="margin:18px 0 8px">每天学习时长</div>
-              <div class="pr-bars" style="height:64px;gap:8px">${[40, 72, 55, 0, 90, 64, 100].map((v) => `<i style="height:${Math.max(v * 0.6, 3)}px;${v ? "" : "background:#EFECE5"}"></i>`).join("")}</div>
+              <div class="pr-bars" style="height:64px;gap:8px">${[40, 72, 55, 0, 90, 64, 100].map((v) => `<i style="height:${Math.max(v * 0.6, 3)}px;${v ? "" : "background:var(--line2)"}"></i>`).join("")}</div>
               <div class="row muted small" style="justify-content:space-between;margin-top:6px">${["一", "二", "三", "四", "五", "六", "日"].map((d) => `<span>${d}</span>`).join("")}</div>
             </div></div>
         </div>
@@ -213,12 +213,10 @@ PAGES.learning = {
   map() {
     const box = document.getElementById("lg-map");
     const sum = document.getElementById("lg-mapsum");
-    document.getElementById("lg-legend").style.display = LG.map === "normal" ? "" : "none";
-    if (LG.map === "loading") {
-      sum.textContent = "正在加载…";
-      box.innerHTML = `<div class="lg-maps">${[1, 2, 3].map(() => '<div class="lg-skel"></div>').join("")}</div>`;
-      return;
-    }
+    const loading = LG.map === "loading";
+    document.getElementById("lg-legend").style.display = loading || LG.map === "normal" ? "" : "none";
+    box.setAttribute("aria-busy",String(loading));
+    box.inert = loading;
     if (LG.map === "error") {
       sum.textContent = "";
       box.innerHTML = `<div class="banner warn" style="margin:0">${ic("warn", 18)}<div style="flex:1"><b style="font-weight:600">地图没加载出来</b><div class="small">网络中断或服务暂时不可用，你的进度不会丢。</div></div><button class="btn sm ghost" data-a="lg-retry">${ic("refresh", 14)}重试</button></div>`;
@@ -227,19 +225,19 @@ PAGES.learning = {
     if (LG.map === "empty") {
       sum.textContent = "还没有精通目标";
       box.innerHTML = `<div class="lg-empty">
-        <svg width="190" height="130" viewBox="0 0 190 130" fill="none" aria-hidden="true"><path d="M20 22l46-12 52 12 50-12v98l-50 12-52-12-46 12z" fill="#fff" stroke="#C9C4B8" stroke-width="1.5"/><path d="M66 10v98M118 22v98" stroke="#E3E0D8" stroke-width="1.5"/><path d="M40 84c14-6 22-26 40-22s20 22 36 16 18-24 32-26" stroke="#C9C4B8" stroke-width="1.5" stroke-dasharray="4 5"/><circle cx="40" cy="84" r="5" fill="#fff" stroke="#9C978B" stroke-width="1.5"/><circle cx="148" cy="52" r="5" fill="#fff" stroke="#9C978B" stroke-width="1.5"/></svg>
+        <svg width="190" height="130" viewBox="0 0 190 130" fill="none" aria-hidden="true"><path d="M20 22l46-12 52 12 50-12v98l-50 12-52-12-46 12z" fill="var(--card)" stroke="var(--strong)" stroke-width="1.5"/><path d="M66 10v98M118 22v98" stroke="var(--disabled)" stroke-width="1.5"/><path d="M40 84c14-6 22-26 40-22s20 22 36 16 18-24 32-26" stroke="var(--strong)" stroke-width="1.5" stroke-dasharray="4 5"/><circle cx="40" cy="84" r="5" fill="var(--card)" stroke="var(--strong)" stroke-width="1.5"/><circle cx="148" cy="52" r="5" fill="var(--card)" stroke="var(--strong)" stroke-width="1.5"/></svg>
         <div><h3>地图仍是一张空白纸</h3><p class="muted" style="margin:0 0 16px;max-width:460px">说出想精通的东西，选好资料，导师会和你一起把它拆成一个个知识点，排出先后。掌握一个，地图上就亮一个。</p>
           <div class="row"><button class="btn" data-a="go" data-p="flow">${ic("pen", 16)}绘制第一张地图</button><button class="btn ghost" data-a="go" data-p="market">从学习市场找一条现成的</button></div></div></div>`;
       return;
     }
     const all = LG_TOPICS.flatMap((t) => t.units.flat());
-    sum.textContent = `${LG_TOPICS.length} 个主题 · 已掌握 ${all.filter((x) => x === "ok" || x === "mark").length} / ${all.length} 个知识点`;
+    sum.textContent = loading ? "正在加载…" : `${LG_TOPICS.length} 个主题 · 已掌握 ${all.filter((x) => x === "ok" || x === "mark").length} / ${all.length} 个知识点`;
     box.innerHTML = `<div class="lg-maps">${LG_TOPICS.map((t, i) => {
       const f = t.units.flat();
       const ok = f.filter((x) => x === "ok" || x === "mark").length;
       const cur = f.filter((x) => x === "cur").length;
       const re = f.filter((x) => x === "re").length;
-      return `<div class="card lg-map">
+      return `<div class="card lg-map${loading ? " dt-slot" : ""}">
         <div class="row" style="gap:12px;align-items:flex-start">${av(t.k, 40)}<div style="min-width:0"><div class="nm">${t.n}</div><div class="muted small">${t.src}</div>
           <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><span class="tag ok">已掌握 ${ok}/${f.length}</span>${cur ? `<span class="tag warn">学习中 ${cur}</span>` : ""}${re ? `<span class="tag bad">待重新评估 ${re}</span>` : ""}${t.rev ? `<span class="tag">${t.rev} 项到期</span>` : ""}</div></div></div>
         <div style="min-width:0">${this.trail(t)}<div class="lg-next">${ok === f.length ? "全部掌握" : `<span class="muted">下一步：</span><b>${t.next}</b>`}</div></div>
@@ -326,7 +324,7 @@ Object.assign(HANDLERS, {
     const n = document.getElementById("lg-nn").value.trim();
     if (!n) { toast("先填科目名称", false); document.getElementById("lg-nn").focus(); return; }
     b.classList.add("dis");
-    b.innerHTML = '<span class="spin" style="border-color:#8A867C;border-top-color:#fff"></span>创建中…';
+    b.innerHTML = '<span class="spin" style="border-color:var(--sub);border-top-color:var(--card)"></span>创建中…';
     setTimeout(() => {
       LG.subs.push({ k: "research", n, s: "还没有大纲", pct: 0, desc: document.getElementById("lg-nd").value.trim() || "刚创建", next: ["", "需要添加材料"] });
       closeModal();
