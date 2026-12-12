@@ -6,7 +6,7 @@ PAGES.home = {
     <div class="pbody" id="home-body">
       <div class="hero">
         <div class="dt-grid" aria-hidden="true"><i></i></div>
-        ${[12,34,58,81].map((x,i) => `<i class="dt-meteor" aria-hidden="true" style="left:${x}%;animation-delay:${i*1.3}s"></i>`).join("")}
+        ${[18,76].map((x,i) => `<i class="dt-meteor" aria-hidden="true" style="left:${x}%;animation-delay:${i*4}s"></i>`).join("")}
         <div class="avrow">${MODES.map((m) => av(m.k, 60)).join("")}</div>
         <h1>今天想学会什么？</h1>
         <p class="lead">问一道题，读一份资料，或者接着昨天的精通之路往下学。</p>
@@ -81,7 +81,7 @@ PAGES.home = {
         <div class="muted">上次让导师解释了 2 个长难句，都在原文旁边留着。</div>
         <div class="row" style="margin-top:18px"><button class="btn" data-a="go" data-p="read">继续阅读</button></div>`;
     }
-    pane.innerHTML = `<div class="wcard rise"><div class="h">${av(t.k, 26)}<span>${t.t}</span></div><div class="b">${body}</div></div>`;
+    pane.innerHTML = `<div class="wcard"><div class="h">${av(t.k, 26)}<span>${t.t}</span></div><div class="b">${body}</div></div>`;
   },
 
   grid(cat) {
@@ -99,8 +99,10 @@ const HOME = { mode: "tutor" };
 
 Object.assign(HANDLERS, {
   "home-today": (b) => {
+    if (b.classList.contains("on")) return;
     document.querySelectorAll("#pg-home .witem").forEach((x) => x.classList.toggle("on", x === b));
     PAGES.home.pane(+b.dataset.i);
+    document.querySelector("#home-pane .wcard").classList.add("dt-detail");
   },
   "home-chip": (b) => { document.getElementById("home-ask").value = b.textContent; },
   "home-send": () => {

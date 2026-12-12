@@ -239,7 +239,7 @@ PAGES.courses = {
     const lock = l.st === "lock";
     const done = l.st === "done";
     const goKey = { set: "practice-sets", path: "learn", book: "book-read" }[l.type];
-    document.getElementById("co-detail").innerHTML = `<div class="co-in rise">
+    document.getElementById("co-detail").innerHTML = `<div class="co-in">
       <div class="row" style="gap:6px">${coTypeTag(l.type)}${ro && !done ? `<span class="tag line">已停止</span>` : `<span class="tag ${CO_ST[l.st][1]}">${CO_ST[l.st][0]}</span>`}</div>
       <h2>${l.t}</h2>
       <div class="muted small">第 ${l.no} 课 · ${c.n}</div>
@@ -386,9 +386,11 @@ Object.assign(HANDLERS, {
     setTimeout(() => { CO.loading = false; PAGES.courses.main(); }, 450);
   },
   "co-lesson": (b) => {
+    if (CO.li === +b.dataset.i) return;
     CO.li = +b.dataset.i;
     document.querySelectorAll(".co-ls[data-i]").forEach((x) => x.classList.toggle("on", x === b));
     PAGES.courses.detail();
+    document.querySelector("#co-detail .co-in").classList.add("dt-detail");
   },
   "co-fold": () => { CO.fold = !CO.fold; PAGES.courses.main(); },
   "co-done": () => {

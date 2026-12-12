@@ -91,7 +91,7 @@ PAGES.chat = {
     if (CHAT.side === "src") {
       const p98 = CHAT.page === 98;
       box.innerHTML = `<div class="row" style="justify-content:space-between;margin-bottom:10px"><div><div style="font-weight:600">同济七版（上册）</div><div class="muted small">第二章 第四节 · 隐函数的导数</div></div><span class="tag">p.${CHAT.page}</span></div>
-        <div class="ch-pagebox rise">
+        <div class="ch-pagebox">
           ${p98 ? `<p><b>例 1</b>　求由方程 <span class="hl">e<sup>y</sup> + xy − e = 0 所确定的隐函数 y = y(x) 的导数</span>。</p>
           <p><b>解</b>　方程两边分别对 x 求导，注意 y 是 x 的函数，得</p><p class="c">e<sup>y</sup> · dy/dx + y + x · dy/dx = 0，</p><p>从而 dy/dx = − y / (x + e<sup>y</sup>)　(x + e<sup>y</sup> ≠ 0)。</p>`
           : `<p><b>例 2</b>　求由方程 <span class="hl">y<sup>5</sup> + 2y − x − 3x<sup>7</sup> = 0</span> 所确定的隐函数在 x = 0 处的导数。</p><p><b>解</b>　两边对 x 求导，5y<sup>4</sup> · y′ + 2y′ − 1 − 21x<sup>6</sup> = 0，</p><p class="c">y′ = (1 + 21x<sup>6</sup>) / (5y<sup>4</sup> + 2)。</p><p>x = 0 时 y = 0，代入得 y′|<sub>x=0</sub> = 1/2。</p>`}
@@ -125,15 +125,18 @@ PAGES.chat = {
 
 Object.assign(HANDLERS, {
   "ch-side": (b) => {
+    if (CHAT.side === b.dataset.s) return;
     CHAT.side = b.dataset.s;
     document.querySelectorAll("#ch-seg button").forEach((x) => x.classList.toggle("on", x.dataset.s === CHAT.side));
     PAGES.chat.side();
   },
   "ch-page": (b) => {
+    if (CHAT.side === "src" && CHAT.page === +b.dataset.p) return;
     CHAT.page = +b.dataset.p;
     CHAT.side = "src";
     document.querySelectorAll("#ch-seg button").forEach((x) => x.classList.toggle("on", x.dataset.s === "src"));
     PAGES.chat.side();
+    document.querySelector("#ch-side .ch-pagebox").classList.add("dt-detail");
   },
   "ch-mentor": () => HANDLERS["ch-side"]({ dataset: { s: "mentor" } }),
   "ch-opt": (b) => {

@@ -36,8 +36,8 @@ PAGES.flow = {
     nb.textContent = i >= FSTEPS.length - 1 ? "演示完成" : "下一步";
     nb.classList.toggle("dis", i >= FSTEPS.length - 1);
 
-    const me = (t) => `<div class="m-me rise">${t}</div>`;
-    const bot = (t, extra = "") => `<div class="m-bot rise">${av("tutor", 30)}<div class="bd"><div class="who">导师</div><div class="tx">${t}</div>${extra}</div></div>`;
+    const me = (t) => `<div class="m-me">${t}</div>`;
+    const bot = (t, extra = "") => `<div class="m-bot">${av("tutor", 30)}<div class="bd"><div class="who">导师</div><div class="tx">${t}</div>${extra}</div></div>`;
     const M = [
       me("我想把线性代数学到能做考研真题中档题的程度。资料用《线性代数（同济第六版）》。"),
       bot("我先翻了你选的教材，前 5 章是考研数学一的重点。开始排之前想问清四件事：", `<div class="askc done"><div class="fl-qs">
@@ -49,7 +49,16 @@ PAGES.flow = {
       bot("这两道都对了，第 1 关过关。按遗忘曲线，1 天、3 天、7 天后各复习一次，到期会出现在主页和练习里。", `<div class="mact"><button class="btn sm" data-a="go" data-p="learn">去科目页看全貌</button><button class="btn sm ghost" data-a="go" data-p="practice">看练习</button></div>`),
     ];
     const msgs = document.getElementById("fl-msgs");
-    msgs.innerHTML = M.slice(0, i + 1).join("");
+    // 一步可能包含多条消息，只有向前推进时新增的对话才浮现。
+    const previous = Number(msgs.dataset.step ?? -1);
+    if (i > previous) {
+      const start = msgs.children.length;
+      msgs.insertAdjacentHTML("beforeend", M.slice(previous + 1, i + 1).join(""));
+      if (previous >= 0) Array.from(msgs.children).slice(start).forEach(el => el.classList.add("rise"));
+    } else if (i < previous) {
+      msgs.innerHTML = M.slice(0, i + 1).join("");
+    }
+    msgs.dataset.step = i;
     msgs.scrollTop = msgs.scrollHeight;
 
     const units = [["行列式的计算", "1 关 · 快速复习"], ["矩阵运算与逆矩阵", "2 关"], ["向量组的线性相关性", "3 关 · 重点"], ["线性方程组", "2 关"], ["特征值与相似对角化", "1 关"]];

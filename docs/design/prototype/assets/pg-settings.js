@@ -333,7 +333,7 @@ PAGES.settings = {
   },
   main() {
     const box = document.getElementById("st-main");
-    box.innerHTML = `<div class="st-wrap rise">${ST_RENDER[ST.sec]()}</div>`;
+    box.innerHTML = `<div class="st-wrap">${ST_RENDER[ST.sec]()}</div>`;
     box.scrollTop = 0;
     const r = document.getElementById("st-rate");
     if (r) r.addEventListener("input", () => { document.getElementById("st-ratev").textContent = Number(r.value).toFixed(1) + "×"; });
@@ -355,7 +355,13 @@ function stBusy(b, label, ms, done) {
 
 Object.assign(HANDLERS, {
   "st-view": (b) => { ST.view = b.dataset.v; PAGES.settings.render(document.getElementById("pg-settings")); toast(ST.view === "admin" ? "已切换为管理员视角" : "已切换为学习者视角"); },
-  "st-sec": (b) => { ST.sec = b.dataset.k; PAGES.settings.nav(); PAGES.settings.main(); },
+  "st-sec": (b) => {
+    if (ST.sec === b.dataset.k) return;
+    ST.sec = b.dataset.k;
+    PAGES.settings.nav();
+    PAGES.settings.main();
+    document.querySelector("#st-main .st-wrap").classList.add("dt-detail");
+  },
   "st-tg": (b) => {
     if (b.disabled) return;
     const on = !b.classList.contains("on");

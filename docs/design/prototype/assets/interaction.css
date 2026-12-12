@@ -104,12 +104,14 @@ html :is(.mcard,.ix-card,.card[data-a],.ln-kc,.bk-card,.mk-card) {
   .ch-comp { max-width:860px; width:calc(100% - 40px); margin-inline:auto }
   .ix-body .ix-grid { grid-template-columns:repeat(auto-fill,minmax(300px,1fr)) }
 }
+.dt-detail{animation:dt-detail .16s ease-out}
+@keyframes dt-detail{from{opacity:0}}
 /* 展示页：透视网格、流星和标题圈注。 */
 #home-body .hero{isolation:isolate;position:relative;overflow:hidden}
 .dt-grid{position:absolute;inset:auto 0 0;height:44%;z-index:-1;pointer-events:none;perspective:340px;overflow:hidden;mask:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
-.dt-grid i{--rule:color-mix(in srgb,var(--ring) 16%,transparent);position:absolute;inset:0 -50% -60%;transform:rotateX(62deg);transform-origin:50% 0;background-image:linear-gradient(to right,var(--rule) 1px,transparent 0),linear-gradient(to bottom,var(--rule) 1px,transparent 0);background-size:48px 48px;animation:dt-grid 2.4s linear infinite}
+.dt-grid i{--rule:color-mix(in srgb,var(--ring) 16%,transparent);position:absolute;inset:0 -50% -60%;transform:rotateX(62deg);transform-origin:50% 0;background-image:linear-gradient(to right,var(--rule) 1px,transparent 0),linear-gradient(to bottom,var(--rule) 1px,transparent 0);background-size:48px 48px;animation:dt-grid 4.8s linear infinite}
 @keyframes dt-grid{to{background-position:0 48px}}
-.dt-meteor{position:absolute;top:0;width:1px;height:70px;z-index:-1;pointer-events:none;background:linear-gradient(var(--ring),transparent);opacity:0;animation:dt-meteor 5s linear infinite}
+.dt-meteor{position:absolute;top:0;width:1px;height:70px;z-index:-1;pointer-events:none;background:linear-gradient(var(--ring),transparent);opacity:0;animation:dt-meteor 8s linear infinite}
 @keyframes dt-meteor{0%{opacity:0;transform:rotate(215deg)}8%{opacity:.9}40%,100%{opacity:0;transform:rotate(215deg) translateY(-520px)}}
 .dt-letter{display:inline-block;white-space:pre;animation:dt-blur .9s var(--ease) backwards}
 @keyframes dt-blur{from{opacity:0;filter:blur(12px);transform:translateY(12px)}}
@@ -120,7 +122,7 @@ html :is(.mcard,.ix-card,.card[data-a],.ln-kc,.bk-card,.mk-card) {
 :where(.btn,.sendbtn,.chip,.opt){position:relative;overflow:hidden}
 .dt-ripple{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.22;transform:scale(0);animation:dt-ripple .55s var(--ease) forwards}
 @keyframes dt-ripple{to{transform:scale(1);opacity:0}}
-:is(.hero .sendbtn,.lg-sub:not(:disabled))::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);animation:dt-sweep 3.6s var(--ease) 1.2s infinite backwards}
+#pg-login button.lg-sub:not(:disabled)::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.38) 50%,transparent 70%);animation:dt-sweep 3.6s var(--ease) 1.2s infinite backwards}
 @keyframes dt-sweep{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
 @property --dt-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
 .hero .sendbtn::before,.mcard::before,.stat::before,.hm-sum>div::before{content:"";position:absolute;inset:0;padding:1.5px;pointer-events:none;border-radius:inherit;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
@@ -136,6 +138,6 @@ html :is(.mcard,.ix-card,.card[data-a],.ln-kc,.bk-card,.mk-card) {
 ::-webkit-scrollbar-thumb:hover{background-color:color-mix(in srgb,var(--sub) 50%,transparent)}
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after { transition:none!important; animation:none!important; scroll-behavior:auto!important }
-  .hero .sendbtn::before,.hero .sendbtn::after,.lg-sub::after,.dt-grid,.dt-meteor,.dt-ripple{display:none}
+  .hero .sendbtn::before,#pg-login button.lg-sub::after,.dt-grid,.dt-meteor,.dt-ripple{display:none}
   html :is(.mcard,.ix-card,.card[data-a],.ln-kc,.bk-card,.mk-card):hover{transform:none}
 }

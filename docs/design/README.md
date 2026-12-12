@@ -56,6 +56,8 @@
 
 ## 双主题原型（2026-12-12，待验收）
 
+动效回归：在根目录运行 `node docs/design/check-motion.mjs`，本机 Chrome 加 `CHROME_CHANNEL=chrome`。检查切换与重复点击、精通对话、首页和登录效果范围，以及减少动态效果。
+
 | 查什么 | 位置 |
 | --- | --- |
 | 页面归属和宽屏模式 | [信息架构](spec/information-architecture.md) |
