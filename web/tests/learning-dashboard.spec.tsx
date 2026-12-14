@@ -11,6 +11,17 @@ const mock = vi.hoisted(() => ({
   practice: vi.fn(),
 }))
 vi.mock('@/lib/practice-api', () => ({ getPracticeSummary: mock.practice }))
+vi.mock('@/lib/courses-api', async importOriginal => ({
+  ...(await importOriginal<typeof import('@/lib/courses-api')>()),
+  listCourses: vi.fn(() => Promise.resolve([
+    { id: 'c1', name: 'Calculus', description: '', color: '#C65D2E', status: 'active', resources: [] },
+  ])),
+  createCourse: vi.fn(),
+}))
+vi.mock('@/lib/session-api', async importOriginal => ({
+  ...(await importOriginal<typeof import('@/lib/session-api')>()),
+  listAllSessions: vi.fn(() => Promise.resolve([])),
+}))
 vi.mock('@/lib/book-api', () => ({ bookApi: { list: mock.books } }))
 vi.mock('@/lib/learning-api', () => ({ fetchMasteryTopics: mock.topics }))
 vi.mock('@/lib/reading-workspace-api', () => ({ listReadingWorkspaces: mock.reading }))
@@ -214,4 +225,19 @@ it('a practice summary failure leaves the rest of the page alone', async () => {
   render(<LearningDashboard />)
   expect(await screen.findByText('Recent activity')).toBeInTheDocument()
   expect(screen.queryByText('What needs your attention')).toBeNull()
+})
+
+// Prototype learning.html: what needs attention leads, then the learner's
+// subjects; the ways to learn stay available below them.
+it('leads with what needs attention, then subjects, then the ways to learn', async () => {
+  mock.practice.mockResolvedValue({ total: 5, mistakes: 4, due: 3, overdue: 1 })
+  render(<LearningDashboard />)
+  const attention = (await screen.findByText('What needs your attention')).closest('section') as HTMLElement
+  expect(within(attention).getByText('Go review')).toBeTruthy()
+  const subjects = await screen.findByRole('heading', { level: 2, name: /My subjects/ })
+  expect(await screen.findByText('Calculus')).toBeTruthy()
+  const ways = screen.getByRole('heading', { level: 2, name: 'Ways to learn' })
+  const follows = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+  expect(follows(attention, subjects)).toBe(true)
+  expect(follows(subjects, ways)).toBe(true)
 })

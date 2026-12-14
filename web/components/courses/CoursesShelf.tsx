@@ -36,7 +36,11 @@ import { listAllSessions, type SessionSummary } from "@/lib/session-api";
  * grid lets it grow with the shelf instead of stranding an empty right-hand
  * third beside a lone toolbar button.
  */
-export default function CoursesShelf() {
+/**
+ * `section` embeds the shelf in another page (the learning overview) under an
+ * h2, as the prototype's learning.html lists the subjects there.
+ */
+export default function CoursesShelf({ variant = "page" }: { variant?: "page" | "section" } = {}) {
   const { t, i18n } = useTranslation();
   const [courses, setCourses] = useState<StudyCourse[]>([]);
   const [sessions, setSessions] = useState<SessionSummary[]>([]);
@@ -130,12 +134,20 @@ export default function CoursesShelf() {
 
   return (
     <section aria-labelledby="courses-shelf-title">
-      <PageHeader
-        titleId="courses-shelf-title"
-        title={t("My subjects")}
-        description={t("One subject's material, paths, notes and conversations, all in one place.")}
-      />
-      <LearningCoursesLink />
+      {variant === "section" ? (
+        <h2 id="courses-shelf-title" className="mb-4 font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">
+          {t("My subjects")}
+        </h2>
+      ) : (
+        <>
+          <PageHeader
+            titleId="courses-shelf-title"
+            title={t("My subjects")}
+            description={t("One subject's material, paths, notes and conversations, all in one place.")}
+          />
+          <LearningCoursesLink />
+        </>
+      )}
 
       {loading ? (
         <div className={pageGridClass(3)}>
