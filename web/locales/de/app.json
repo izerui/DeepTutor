@@ -7109,5 +7109,12 @@
   "Says in one sentence why a review answer was wrong.": "Sagt in einem Satz, warum eine Antwort bei der Wiederholung falsch war.",
   "Today's": "Heute zu tun:",
   "{{count}} things to do_one": "{{count}} Sache",
-  "{{count}} things to do_other": "{{count}} Dinge"
+  "{{count}} things to do_other": "{{count}} Dinge",
+  "Welcome back to DeepTutor": "Willkommen zurück bei DeepTutor",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "Melde dich an und mach bei den Wiederholungen und Lernpfaden von gestern weiter.",
+  "Sign up": "Registrieren",
+  "Sign in or sign up": "Anmelden oder registrieren",
+  "After signing up you get your own learning space, subjects and tutors.": "Nach der Registrierung hast du deinen eigenen Lernbereich, Fächer und Tutoren.",
+  "Show password": "Passwort anzeigen",
+  "Hide password": "Passwort verbergen"
 }

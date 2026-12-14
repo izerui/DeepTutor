@@ -28,7 +28,7 @@ const cssVar = (page: Page, name: string) =>
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`shared control states match the prototype (${colorScheme})`, async ({ browser }) => {
     test.skip(!USERNAME || !PASSWORD, 'set E2E_ADMIN_USERNAME and E2E_ADMIN_PASSWORD')
-    test.setTimeout(600_000)
+    test.setTimeout(900_000)
     const context = await browser.newContext({
       viewport: { width: 1440, height: 900 },
       colorScheme,

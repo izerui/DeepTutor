@@ -35,4 +35,13 @@ describe("toast motion", () => {
     act(() => vi.advanceTimersByTime(160));
     expect(screen.queryByText("Saved")).toBeNull();
   });
+
+  it("stacks pills at the bottom centre and marks errors apart", () => {
+    render(<ToastViewport />);
+    act(() => notify("Saved", { durationMs: 4000 }));
+    act(() => notify("Could not save", { tone: "error", durationMs: 4000 }));
+    expect(screen.getByRole("status").classList.contains("dt-toast-stack")).toBe(true);
+    expect(screen.getByText("Saved").closest(".dt-toast")?.getAttribute("data-tone")).toBe("info");
+    expect(screen.getByText("Could not save").closest(".dt-toast")?.getAttribute("data-tone")).toBe("error");
+  });
 });

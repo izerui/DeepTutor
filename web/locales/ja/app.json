@@ -7085,5 +7085,12 @@
   "Mistake reasons": "間違いの原因",
   "Says in one sentence why a review answer was wrong.": "復習で間違えた答えの原因を一文で示します。",
   "Today's": "今日やること",
-  "{{count}} things to do_other": "{{count}} 件"
+  "{{count}} things to do_other": "{{count}} 件",
+  "Welcome back to DeepTutor": "DeepTutor へおかえりなさい",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "ログインして、昨日の復習と習熟パスの続きから学びましょう。",
+  "Sign up": "登録",
+  "Sign in or sign up": "ログインまたは登録",
+  "After signing up you get your own learning space, subjects and tutors.": "登録すると、自分の学習スペース、科目、チューターが使えます。",
+  "Show password": "パスワードを表示",
+  "Hide password": "パスワードを隠す"
 }

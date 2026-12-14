@@ -7109,5 +7109,12 @@
   "Says in one sentence why a review answer was wrong.": "Egy mondatban megmondja, miért volt hibás egy ismétlés közben adott válasz.",
   "Today's": "Mai teendők:",
   "{{count}} things to do_one": "{{count}} feladat",
-  "{{count}} things to do_other": "{{count}} feladat"
+  "{{count}} things to do_other": "{{count}} feladat",
+  "Welcome back to DeepTutor": "Üdv újra a DeepTutorban",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "Jelentkezz be, és folytasd a tegnapi ismétléseket és elsajátítási utakat.",
+  "Sign up": "Regisztráció",
+  "Sign in or sign up": "Bejelentkezés vagy regisztráció",
+  "After signing up you get your own learning space, subjects and tutors.": "Regisztráció után saját tanulótered, tantárgyaid és tutoraid lesznek.",
+  "Show password": "Jelszó megjelenítése",
+  "Hide password": "Jelszó elrejtése"
 }

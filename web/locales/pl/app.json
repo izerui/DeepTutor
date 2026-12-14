@@ -7161,5 +7161,12 @@
   "{{count}} things to do_one": "{{count}} zadanie",
   "{{count}} things to do_few": "{{count}} zadania",
   "{{count}} things to do_many": "{{count}} zadań",
-  "{{count}} things to do_other": "{{count}} zadania"
+  "{{count}} things to do_other": "{{count}} zadania",
+  "Welcome back to DeepTutor": "Witaj ponownie w DeepTutor",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "Zaloguj się, aby wrócić do wczorajszych powtórek i ścieżek opanowania.",
+  "Sign up": "Zarejestruj się",
+  "Sign in or sign up": "Zaloguj się lub zarejestruj",
+  "After signing up you get your own learning space, subjects and tutors.": "Po rejestracji dostajesz własną przestrzeń nauki, przedmioty i tutorów.",
+  "Show password": "Pokaż hasło",
+  "Hide password": "Ukryj hasło"
 }

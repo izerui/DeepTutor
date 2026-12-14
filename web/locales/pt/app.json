@@ -7133,5 +7133,12 @@
   "Today's": "Para fazer hoje:",
   "{{count}} things to do_one": "{{count}} coisa",
   "{{count}} things to do_many": "{{count}} coisas",
-  "{{count}} things to do_other": "{{count}} coisas"
+  "{{count}} things to do_other": "{{count}} coisas",
+  "Welcome back to DeepTutor": "Bem-vindo de volta ao DeepTutor",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "Entre para retomar as revisões e as trilhas de domínio de ontem.",
+  "Sign up": "Cadastrar",
+  "Sign in or sign up": "Entrar ou cadastrar",
+  "After signing up you get your own learning space, subjects and tutors.": "Depois de se cadastrar, você terá seu próprio espaço de estudo, matérias e tutores.",
+  "Show password": "Mostrar senha",
+  "Hide password": "Ocultar senha"
 }

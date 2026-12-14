@@ -4,6 +4,8 @@ import { Suspense, useCallback, useState, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import { CheckCircle2 } from "lucide-react";
+import { AUTH_INPUT, AuthField, AuthModeSwitch, AuthNote, PasswordInput } from "@/components/auth/AuthCard";
 import { login, fetchAuthStatus, checkIsFirstUser } from "@/lib/auth";
 import { browserPath } from "@/lib/workspace-scope";
 import {
@@ -71,34 +73,23 @@ function LoginPageContent() {
 
   return (
     <div className="w-full max-w-sm">
-      {/* Logo / Title */}
-      <div className="text-center mb-8">
-        <h1 className="font-serif text-2xl font-semibold text-[var(--foreground)] tracking-tight">
-          DeepTutor
-        </h1>
-        <p className="mt-1 text-sm text-[var(--muted-foreground)]">
-          {t("Sign in to your account")}
+      <div className="mb-6 text-center">
+        <h1 className="font-serif text-[var(--foreground)]">{t("Welcome back to DeepTutor")}</h1>
+        <p className="mt-2 text-[16px] text-[var(--muted-foreground)]">
+          {t("Sign in to pick up yesterday's reviews and mastery paths.")}
         </p>
       </div>
 
-      {/* Registered success notice */}
-      {registered && (
-        <div className="mb-4 rounded-sm border border-success-line bg-success-surface px-4 py-3 text-sm text-success">
-          {t("Account created! Sign in to continue.")}
-        </div>
-      )}
-
-      {/* Card */}
-      <div className="bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-sm px-8 py-8">
-        <form onSubmit={handleSubmit} className="space-y-5">
-          {/* Email or username */}
-          <div>
-            <label
-              htmlFor="username"
-              className="block text-sm font-medium text-[var(--foreground)] mb-1.5"
-            >
-              {t("Email or username")}
-            </label>
+      <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-7 pb-[26px] pt-6">
+        <AuthModeSwitch mode="login" next={next} />
+        {registered && (
+          <AuthNote tone="info" icon={<CheckCircle2 size={16} strokeWidth={1.8} className="text-success" aria-hidden />}>
+            {t("Account created! Sign in to continue.")}
+          </AuthNote>
+        )}
+        {error && <AuthNote tone="bad">{error}</AuthNote>}
+        <form onSubmit={handleSubmit} className="space-y-3.5">
+          <AuthField id="username" label={t("Email or username")}>
             <input
               id="username"
               type="text"
@@ -106,72 +97,30 @@ function LoginPageContent() {
               required
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-sm border border-[var(--border)]
-                         bg-[var(--background)] text-[var(--foreground)]
-                         placeholder:text-[var(--muted-foreground)]
-                         focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent
-                         transition-shadow text-sm"
+              className={AUTH_INPUT}
               placeholder="you@example.com"
             />
-          </div>
-
-          {/* Password */}
-          <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-[var(--foreground)] mb-1.5"
-            >
-              {t("Password")}
-            </label>
-            <input
-              id="password"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3.5 py-2.5 rounded-sm border border-[var(--border)]
-                         bg-[var(--background)] text-[var(--foreground)]
-                         placeholder:text-[var(--muted-foreground)]
-                         focus:outline-none focus:ring-2 focus:ring-[var(--primary)] focus:border-transparent
-                         transition-shadow text-sm"
-              placeholder="••••••••"
-            />
-          </div>
-
-          {/* Error message */}
-          {error && (
-            <p className="text-sm text-destructive bg-destructive-soft rounded-sm px-3 py-2">
-              {error}
-            </p>
-          )}
-
-          {/* Submit */}
+          </AuthField>
+          <AuthField id="password" label={t("Password")}>
+            <PasswordInput id="password" value={password} onChange={setPassword} autoComplete="current-password" />
+          </AuthField>
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 px-4 rounded-sm font-medium text-sm
-                       bg-[var(--primary)] text-[var(--primary-foreground)]
-                       hover:opacity-90 active:opacity-80
-                       disabled:opacity-50 disabled:cursor-not-allowed
-                       transition-opacity"
+            className="mt-1.5 w-full bg-[var(--primary)] px-4 text-[15px] font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed"
           >
             {loading ? t("Signing in…") : t("Sign in")}
           </button>
         </form>
+        <p className="mt-3.5 text-center text-[13px] text-[var(--muted-foreground)]">
+          {t("Don't have an account?")}{" "}
+          <Link href={registerHref} className="font-medium text-[var(--primary)] hover:underline">
+            {t("Create one")}
+          </Link>
+        </p>
       </div>
 
-      <p className="mt-6 text-center text-sm text-[var(--muted-foreground)]">
-        {t("Don't have an account?")}{" "}
-        <Link
-          href={registerHref}
-          className="text-[var(--primary)] hover:underline font-medium"
-        >
-          {t("Create one")}
-        </Link>
-      </p>
-
-      <p className="mt-3 text-center text-xs text-[var(--muted-foreground)]">
+      <p className="mt-[18px] text-center text-[13px] text-[var(--muted-foreground)]">
         {t("DeepTutor · Agent-Native Learning")}
       </p>
     </div>

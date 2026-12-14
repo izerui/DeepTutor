@@ -6,7 +6,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
+import { actionClass, primaryClass } from "@/components/common/form-styles";
 import { PageHeader, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { marketQueryString, searchMarket, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
 
@@ -68,53 +68,66 @@ export default function MarketBrowser() {
 
   return (
     <div data-testid="market-browser">
+      {/* Prototype market.html: the search sits beside the title; tabs and sort share one bar. */}
       <PageHeader
         title={t("Learning market")}
         description={t("Find books, knowledge bases, Mastery Paths, practice sets and courses, and join to learn.")}
+        action={
+          <form
+            role="search"
+            className="relative w-full sm:w-[360px]"
+            onSubmit={(e) => {
+              e.preventDefault();
+              go({ ...query, q: words, page: 1 });
+            }}
+          >
+            <Search size={16} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
+            {/* Enter searches; the prototype has no separate button. */}
+            <input type="search" className="h-11 w-full rounded-full border border-border bg-card pl-10 pr-4 text-[14px] text-foreground shadow-[var(--shadow-control)] outline-none placeholder:text-[var(--muted-foreground)]" value={words} maxLength={100}
+              aria-label={t("Search the market")} placeholder={t("Search titles, introductions, authors and tags")}
+              onChange={(e) => setWords(e.target.value)} />
+          </form>
+        }
       />
-      {/* Follow-ups §1: "My favorites" is a tab of the market (``favorites=1`` in the address). */}
-      <div role="tablist" aria-label={t("Learning market")} className={`mb-4 ${SEGMENT_TRACK_CLASS}`}>
-        {([
-          [false, t("All")],
-          [true, t("My favorites")],
-        ] as const).map(([favorites, label]) => {
-          const on = Boolean(query.favorites) === favorites;
-          return (
-            <button key={String(favorites)} type="button" role="tab" aria-selected={on}
-              className={segmentTabClass(on)}
-              onClick={() => go({ ...query, favorites, page: 1 })}>
-              {label}
-            </button>
-          );
-        })}
-      </div>
-      <form
-        className="mb-5 flex flex-wrap items-center gap-2"
-        role="search"
-        onSubmit={(e) => {
-          e.preventDefault();
-          go({ ...query, q: words, page: 1 });
-        }}
-      >
-        <div className="relative min-w-[14rem] flex-1">
-          <Search size={14} aria-hidden className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
-          <input className={`${inputClass} pl-8`} value={words} maxLength={100} aria-label={t("Search the market")}
-            placeholder={t("Search titles, introductions, authors and tags")} onChange={(e) => setWords(e.target.value)} />
+      <div className="mb-5 flex flex-wrap items-center gap-3">
+        {/* Follow-ups §1: "My favorites" is a tab of the market (``favorites=1`` in the address). */}
+        <div role="tablist" aria-label={t("Learning market")} className={SEGMENT_TRACK_CLASS}>
+          {([
+            [false, t("All")],
+            [true, t("My favorites")],
+          ] as const).map(([favorites, label]) => {
+            const on = Boolean(query.favorites) === favorites;
+            return (
+              <button key={String(favorites)} type="button" role="tab" aria-selected={on}
+                className={segmentTabClass(on)}
+                onClick={() => go({ ...query, favorites, page: 1 })}>
+                {label}
+              </button>
+            );
+          })}
         </div>
-        <button type="submit" className={actionClass}>{t("Search")}</button>
-        <label className="flex items-center gap-1.5 text-[12.5px] text-[var(--muted-foreground)]">
-          {t("Sort")}
-          <select className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px] text-[var(--foreground)]"
-            value={query.sort ?? "newest"} onChange={(e) => go({ ...query, sort: e.target.value as SortOrder, page: 1 })}>
-            <option value="newest">{t("Newest")}</option>
-            <option value="popular">{t("Most learners")}</option>
-            <option value="rating">{t("Highest rated")}</option>
-          </select>
-        </label>
-      </form>
+        <div className="ml-auto flex items-center gap-2">
+          <span id="market-sort" className="text-[12px] text-[var(--muted-foreground)]">{t("Sort")}</span>
+          <div role="group" aria-labelledby="market-sort" className={SEGMENT_TRACK_CLASS}>
+            {([
+              ["newest", t("Newest")],
+              ["popular", t("Most learners")],
+              ["rating", t("Highest rated")],
+            ] as const).map(([sort, label]) => {
+              const on = (query.sort ?? "newest") === sort;
+              return (
+                <button key={sort} type="button" aria-pressed={on} className={segmentTabClass(on)}
+                  onClick={() => go({ ...query, sort: sort as SortOrder, page: 1 })}>
+                  {label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
 
-      <div className="flex flex-col gap-6 md:flex-row">
-        <div className="md:w-56 md:shrink-0">
+      <div className="flex flex-col gap-7 md:flex-row md:items-start">
+        <div className="md:w-[236px] md:shrink-0">
           <FacetSidebar query={query} facets={result?.facets ?? null} taxonomy={taxonomy} index={index} onChange={go} />
         </div>
         <div className="min-w-0 flex-1 space-y-3">

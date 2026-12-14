@@ -7109,5 +7109,12 @@
   "Says in one sentence why a review answer was wrong.": "Tekrarda verilen bir cevabın neden yanlış olduğunu tek cümleyle söyler.",
   "Today's": "Bugün yapılacaklar:",
   "{{count}} things to do_one": "{{count}} iş",
-  "{{count}} things to do_other": "{{count}} iş"
+  "{{count}} things to do_other": "{{count}} iş",
+  "Welcome back to DeepTutor": "DeepTutor'a tekrar hoş geldin",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "Dünkü tekrarlara ve ustalık yollarına kaldığın yerden devam etmek için giriş yap.",
+  "Sign up": "Kaydol",
+  "Sign in or sign up": "Giriş yap ya da kaydol",
+  "After signing up you get your own learning space, subjects and tutors.": "Kaydolduktan sonra kendi öğrenme alanın, derslerin ve öğretmenlerin olur.",
+  "Show password": "Şifreyi göster",
+  "Hide password": "Şifreyi gizle"
 }

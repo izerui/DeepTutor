@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import { subscribeNotifications, type Notification } from "@/lib/notifications";
 
 /**
- * Renders the toast stack in the bottom-right. Mounted once at the
+ * Renders the toast stack at the bottom centre as the prototype's pills
+ * (primary for news, destructive for errors). Mounted once at the
  * workspace layout level — every call to `notify()` from anywhere in the
  * app appears here.
  *
@@ -52,23 +53,20 @@ export default function ToastViewport() {
       role="status"
       aria-live="polite"
       aria-atomic="false"
-      className="pointer-events-none fixed bottom-6 right-6 z-[200] flex flex-col gap-2"
+      className="dt-toast-stack"
     >
       {toasts.map((toast) => (
         <div
           key={toast.id}
           data-leaving={leaving.has(toast.id) || undefined}
-          className={`dt-toast pointer-events-auto flex max-w-sm items-start gap-3 rounded-lg border px-4 py-3 shadow-lg backdrop-blur-md ${toneClass(
-            toast.tone,
-          )}`}
+          data-tone={toast.tone}
+          className="dt-toast"
         >
-          <span className="flex-1 text-[13px] leading-relaxed">
-            {toast.message}
-          </span>
+          <span className="min-w-0 flex-1 leading-snug">{toast.message}</span>
           <button
             type="button"
             onClick={() => dismiss(toast.id)}
-            className="rounded-xs p-0.5 opacity-60 transition-opacity hover:opacity-100"
+            className="-mr-1.5 shrink-0 rounded-full p-1 opacity-70 transition-opacity hover:opacity-100"
             aria-label={t("Dismiss")}
           >
             <X size={14} strokeWidth={1.8} />
@@ -77,15 +75,4 @@ export default function ToastViewport() {
       ))}
     </div>
   );
-}
-
-function toneClass(tone: Notification["tone"]): string {
-  switch (tone) {
-    case "error":
-      return "border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] text-[var(--destructive)]";
-    case "success":
-      return "border-success-line bg-success-surface text-success-foreground";
-    default:
-      return "border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_95%,transparent)] text-[var(--foreground)]";
-  }
 }

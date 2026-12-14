@@ -1099,7 +1099,8 @@ body[data-picker-open] .dt-breathing-text {
 }
 @media (min-width: 768px) {
   :root {
-    --viewer-inset: 8px;
+    /* The prototype's 16px gutter around the chat and source panels. */
+    --viewer-inset: 16px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1119,20 +1120,34 @@ body[data-picker-open] .dt-breathing-text {
 :root[data-viewer-resizing="true"] .chat-preview-shell {
   transition: none;
 }
+/* From md up the conversation is a card on the page, as in the prototype's
+   chat.html: a 16px gutter, the card shadow and 12px corners. Opening a side
+   panel narrows the card instead of padding inside it, so the two cards sit
+   side by side. */
+@media (min-width: 768px) {
+  html .chat-preview-shell {
+    position: absolute;
+    inset: var(--viewer-inset);
+    height: auto;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+    transition: right var(--viewer-dur) var(--viewer-ease);
+  }
+}
 @media (min-width: 1024px) {
   /* The wider composer-side preview drawer (pre-send attachment peek)
      gets the largest squeeze. */
-  .chat-preview-shell[data-preview-open="true"] {
-    padding-right: min(560px, 92vw);
+  html .chat-preview-shell[data-preview-open="true"] {
+    right: calc(min(560px, 92vw) + var(--viewer-inset));
   }
   /* Viewer panel (tabbed file/web preview, opened from message attachments
      or assistant links) is next-widest. Wins over the activity panel when
      both are open. Width is user-resizable, so the squeeze tracks the
      ``--viewer-width`` var the panel writes (falls back to 520px). */
-  .chat-preview-shell[data-preview-open="false"][data-viewer-open="true"] {
-    padding-right: calc(
-      min(var(--viewer-width, 520px), 92vw) + var(--viewer-inset)
-    );
+  html .chat-preview-shell[data-preview-open="false"][data-viewer-open="true"] {
+    right: calc(min(var(--viewer-width, 520px), 92vw) + 2 * var(--viewer-inset));
   }
 }
 
@@ -1164,8 +1179,8 @@ body[data-picker-open] .dt-breathing-text {
     bottom: var(--viewer-inset);
     height: auto;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--border) 75%, transparent);
-    border-radius: 16px;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
     /* md–lg: the sheet overlays the conversation, so it needs real lift. */
     box-shadow:
       0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent),
@@ -1176,9 +1191,7 @@ body[data-picker-open] .dt-breathing-text {
   /* Docked beside the squeezed column it overlaps nothing — a whisper of
      depth is enough to separate it from the page. */
   .dt-viewer-panel {
-    box-shadow:
-      0 1px 2px color-mix(in srgb, var(--foreground) 3%, transparent),
-      0 6px 20px -12px color-mix(in srgb, var(--foreground) 10%, transparent);
+    box-shadow: var(--shadow-card);
   }
 }
 
@@ -1681,7 +1694,7 @@ body:has(.dt-navigation-pending, main [aria-busy="true"]:not(button), main [data
   background: var(--surface-hover);
 }
 @keyframes dt-loading-line { from { transform: scaleX(.02); } }
-.dt-tag, .dt-segment > button { border-radius: 6px; }
+.dt-tag, .dt-segment > button, .dt-segment > a { border-radius: 6px; }
 .dark :is(.bg-primary, .bg-\[var\(--primary\)\], .bg-\[var\(--success\)\]).text-white { color: var(--primary-foreground); }
 .dt-segment > button:not([aria-selected="true"]):hover { background: var(--surface-subtle); }
 .dt-loading-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,280px),1fr)); gap: 16px; }
@@ -1761,7 +1774,9 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
 }
 .dt-auth > .max-w-sm { max-width: 440px; margin-inline: 16px; }
 .dt-auth .rounded-2xl { border-radius: 12px; box-shadow: var(--shadow-card); }
-.dt-auth h1 { letter-spacing: 0; font-size: 36px; line-height: 1.2; }
+.dt-auth h1 { letter-spacing: 0; font-size: 44px; line-height: 1.2; }
+@media (max-width: 480px) { .dt-auth h1 { font-size: 32px; } }
+.dt-auth { background: radial-gradient(1200px 520px at 50% -10%, var(--surface-subtle) 0, var(--background) 60%); }
 .dt-auth button[type="submit"] { position: relative; overflow: hidden; }
 .dt-auth button[type="submit"]:enabled::after {
   content: "";
@@ -1961,6 +1976,54 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
 @keyframes dt-toast-out { to { opacity: 0; transform: translateY(6px); } }
 @keyframes dt-mark { from { background-size: 0 38%; } }
 
+/* Market facet pills (prototype market.html `.mk-c`). */
+.dt-facet-chip {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--inset);
+  color: var(--foreground);
+  font-size: 13px;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.dt-facet-chip:hover { border-color: var(--border-hover); }
+.dt-facet-chip[aria-checked="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.dt-facet-count { margin-left: 3px; font-size: 12px; opacity: 0.7; }
+
+/* Messages: pills at the bottom centre, as the prototype's #toast. Errors use
+   the destructive fill so they are not mistaken for confirmations. */
+.dt-toast-stack {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.dt-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 560px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 14px;
+  box-shadow: var(--shadow-raised);
+}
+.dt-toast[data-tone="error"] { background: var(--destructive); color: var(--destructive-foreground); }
 /* Messages enter in 200ms and leave in 160ms. */
 .dt-toast { animation: dt-rise 0.2s ease-out; }
 .dt-toast[data-leaving] { animation: dt-toast-out 0.16s ease-in forwards; }

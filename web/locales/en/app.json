@@ -7109,5 +7109,12 @@
   "Says in one sentence why a review answer was wrong.": "Says in one sentence why a review answer was wrong.",
   "Today's": "Today's",
   "{{count}} things to do_one": "{{count}} thing to do",
-  "{{count}} things to do_other": "{{count}} things to do"
+  "{{count}} things to do_other": "{{count}} things to do",
+  "Welcome back to DeepTutor": "Welcome back to DeepTutor",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "Sign in to pick up yesterday's reviews and mastery paths.",
+  "Sign up": "Sign up",
+  "Sign in or sign up": "Sign in or sign up",
+  "After signing up you get your own learning space, subjects and tutors.": "After signing up you get your own learning space, subjects and tutors.",
+  "Show password": "Show password",
+  "Hide password": "Hide password"
 }

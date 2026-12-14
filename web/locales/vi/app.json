@@ -7085,5 +7085,12 @@
   "Mistake reasons": "Nguyên nhân sai",
   "Says in one sentence why a review answer was wrong.": "Nói trong một câu vì sao câu trả lời khi ôn tập bị sai.",
   "Today's": "Việc hôm nay:",
-  "{{count}} things to do_other": "{{count}} việc"
+  "{{count}} things to do_other": "{{count}} việc",
+  "Welcome back to DeepTutor": "Chào mừng trở lại DeepTutor",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "Đăng nhập để học tiếp phần ôn tập và lộ trình thành thạo của hôm qua.",
+  "Sign up": "Đăng ký",
+  "Sign in or sign up": "Đăng nhập hoặc đăng ký",
+  "After signing up you get your own learning space, subjects and tutors.": "Sau khi đăng ký, bạn có không gian học, môn học và gia sư của riêng mình.",
+  "Show password": "Hiện mật khẩu",
+  "Hide password": "Ẩn mật khẩu"
 }

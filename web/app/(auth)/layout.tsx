@@ -8,7 +8,7 @@ export default function AuthLayout({
 }) {
   return (
     <div className="dt-auth min-h-screen flex flex-col items-center justify-center bg-[var(--background)] px-5 py-10">
-      <div className="fixed right-5 top-5 z-40 rounded-sm border border-border bg-card shadow-[var(--shadow-control)]">
+      <div className="fixed bottom-5 right-5 z-40 rounded-full border border-border bg-card shadow-[var(--shadow-control)]">
         <ThemeToggle />
       </div>
       <div className="mb-6 flex -space-x-2.5" aria-hidden>

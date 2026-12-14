@@ -7161,5 +7161,12 @@
   "{{count}} things to do_one": "{{count}} справа",
   "{{count}} things to do_few": "{{count}} справи",
   "{{count}} things to do_many": "{{count}} справ",
-  "{{count}} things to do_other": "{{count}} справи"
+  "{{count}} things to do_other": "{{count}} справи",
+  "Welcome back to DeepTutor": "З поверненням до DeepTutor",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "Увійди, щоб продовжити вчорашні повторення та шляхи опанування.",
+  "Sign up": "Зареєструватися",
+  "Sign in or sign up": "Увійти або зареєструватися",
+  "After signing up you get your own learning space, subjects and tutors.": "Після реєстрації в тебе буде власний навчальний простір, предмети й тьютори.",
+  "Show password": "Показати пароль",
+  "Hide password": "Приховати пароль"
 }

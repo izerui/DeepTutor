@@ -182,7 +182,11 @@ it("has a My favorites tab and a Highest rated sort in the address", async () =>
   const { unmount } = render(<MarketBrowser />);
   fireEvent.click(await screen.findByRole("tab", { name: "My favorites" }));
   expect(router.replace).toHaveBeenLastCalledWith("/market?favorites=1");
-  fireEvent.change(screen.getByRole("combobox"), { target: { value: "rating" } });
+  // Sorting is a segmented switch, as in the prototype, not a native select.
+  expect(screen.queryByRole("combobox")).toBeNull();
+  const sort = within(screen.getByRole("group", { name: "Sort" }));
+  expect(sort.getByRole("button", { name: "Newest" }).getAttribute("aria-pressed")).toBe("true");
+  fireEvent.click(sort.getByRole("button", { name: "Highest rated" }));
   expect(router.replace).toHaveBeenLastCalledWith("/market?sort=rating");
   unmount();
 
@@ -190,6 +194,10 @@ it("has a My favorites tab and a Highest rated sort in the address", async () =>
   render(<MarketBrowser />);
   await waitFor(() => expect(api.searchMarket).toHaveBeenLastCalledWith(expect.objectContaining({ favorites: true, sort: "rating" })));
   expect(screen.getByRole("tab", { name: "My favorites" }).getAttribute("aria-selected")).toBe("true");
+  expect(within(screen.getByRole("group", { name: "Sort" })).getByRole("button", { name: "Highest rated" }).getAttribute("aria-pressed")).toBe("true");
+  // Search runs on Enter; the prototype shows no separate button.
+  expect(screen.queryByRole("button", { name: "Search" })).toBeNull();
+  expect(screen.getByRole("searchbox", { name: "Search the market" })).toBeTruthy();
   expect(await screen.findByText("No favorites yet. Use the heart on anything in the market to keep it here.")).toBeTruthy();
   expect(marketQueryString(parseMarketQuery(new URLSearchParams("sort=rating&favorites=1&grade=grade.1,grade.2"))))
     .toBe("grade=grade.1%2Cgrade.2&sort=rating&favorites=1");

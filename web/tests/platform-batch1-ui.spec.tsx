@@ -171,8 +171,9 @@ it("offers to clear the conditions when nothing matches", async () => {
   search.value = "tag=nothing";
   api.searchMarket.mockResolvedValue({ ...page(0), items: [] });
   render(<MarketBrowser />);
-  expect(await screen.findByText("Nothing matches these conditions.")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+  const empty = (await screen.findByText("Nothing matches these conditions.")).parentElement as HTMLElement;
+  // The filter card offers the same action in its header; this is the one in the empty results.
+  fireEvent.click(within(empty).getByRole("button", { name: "Clear filters" }));
   expect(router.replace).toHaveBeenLastCalledWith("/market");
 });
 

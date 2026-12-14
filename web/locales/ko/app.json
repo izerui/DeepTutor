@@ -6947,5 +6947,12 @@
   "Could not locate this favorite. Try reopening the source link.": "이 즐겨찾기를 찾을 수 없습니다. 원본 링크를 다시 열어 보세요.",
   "All pages": "모든 페이지",
   "Today's": "오늘 할 일",
-  "{{count}} things to do_other": "{{count}}가지"
+  "{{count}} things to do_other": "{{count}}가지",
+  "Welcome back to DeepTutor": "DeepTutor에 다시 오신 것을 환영합니다",
+  "Sign in to pick up yesterday's reviews and mastery paths.": "로그인하고 어제의 복습과 숙달 경로를 이어서 학습하세요.",
+  "Sign up": "가입",
+  "Sign in or sign up": "로그인 또는 가입",
+  "After signing up you get your own learning space, subjects and tutors.": "가입하면 나만의 학습 공간, 과목, 튜터가 생깁니다.",
+  "Show password": "비밀번호 표시",
+  "Hide password": "비밀번호 숨기기"
 }

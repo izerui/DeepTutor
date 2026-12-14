@@ -1,41 +1,40 @@
 "use client";
 
-import { ChevronDown, ChevronRight, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { ChevronDown, ChevronRight, Filter, X } from "lucide-react";
+import { Fragment, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CATALOG_KINDS, type MarketFacets, type MarketQuery, type Taxonomy } from "@/lib/catalog-api";
 
 import { kindLabel } from "./catalog-format";
-import { clearConditions, removeValue, toggleValue, type FacetKey } from "./market-query";
+import { clearConditions, hasConditions, removeValue, toggleValue, type FacetKey } from "./market-query";
 import { pickName, subjectLabel, type TaxonomyIndexEntry } from "./useTaxonomy";
 
 const TOP_TAGS = 20;
 const TOP_AUTHORS = 10;
 
-const optionClass = (on: boolean) =>
-  `flex w-full items-center gap-2 rounded-xs px-2 py-1 text-left text-[12.5px] transition-colors hover:bg-[var(--muted)] ${
-    on ? "font-medium text-[var(--primary)]" : "text-[var(--foreground)]"
-  }`;
-
+// Facet options are the prototype's pills (market.html `.mk-c`): label and count,
+// filled with the theme colour when chosen.
 function Option({ on, label, count, onToggle }: { on: boolean; label: string; count: number; onToggle: () => void }) {
   return (
-    <button type="button" role="checkbox" aria-checked={on} className={optionClass(on)} onClick={onToggle}>
-      <span aria-hidden className={`h-3 w-3 shrink-0 rounded-xxs border ${on ? "border-[var(--primary)] bg-[var(--primary)]" : "border-[var(--border)]"}`} />
-      <span className="min-w-0 flex-1 truncate">{label}</span>
-      <span className="text-[12px] text-[var(--muted-foreground)]">{count}</span>
+    <button type="button" role="checkbox" aria-checked={on} className="dt-facet-chip" onClick={onToggle}>
+      <span className="truncate">{label}</span>
+      <span className="dt-facet-count">{count}</span>
     </button>
   );
 }
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="space-y-0.5">
-      <legend className="mb-1 px-2 text-[12px] font-semibold uppercase tracking-wide text-[var(--muted-foreground)]">{title}</legend>
-      {children}
+    <fieldset className="border-t border-[var(--border-soft)] pb-1 pt-2.5">
+      <legend className="float-left mb-[7px] w-full text-[12px] text-[var(--muted-foreground)]">{title}</legend>
+      <div className="clear-left flex flex-wrap gap-1.5">{children}</div>
     </fieldset>
   );
 }
+
+const facetSearchClass =
+  "mb-1 h-8 w-full rounded-sm border border-[var(--border)] bg-[var(--card)] px-2.5 text-[13px] outline-none";
 
 /** Narrow a condition when a stage goes: subjects and grades of that stage go with it. */
 export function toggleFacet(
@@ -107,16 +106,30 @@ export function FacetSidebar({
     ? allAuthors.filter((a) => authorName(a).toLocaleLowerCase().includes(authorNeedle))
     : allAuthors.slice(0, TOP_AUTHORS);
 
+  // An empty group would leave a bare heading in the card.
+  const stageOptions = stages.filter((s) => has("stage", s.id) || count(facets?.stages, s.id) > 0);
+
   return (
-    <aside aria-label={t("Filters")} className="space-y-4" data-testid="facet-sidebar">
+    <aside aria-label={t("Filters")} className="rounded-3xl border border-[var(--border)] bg-[var(--card)] px-4 pb-4 pt-3.5 shadow-none" data-testid="facet-sidebar">
+      <div className="flex items-center gap-2 pb-2 pt-0.5 font-semibold text-[var(--foreground)]">
+        <Filter size={16} strokeWidth={1.8} aria-hidden />
+        {t("Filters")}
+        {hasConditions(query) && (
+          <button type="button" className="ml-auto text-[12px] font-normal text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline"
+            onClick={() => onChange(clearConditions(query))}>
+            {t("Clear filters")}
+          </button>
+        )}
+      </div>
+      {stageOptions.length > 0 && (
       <Group title={t("Stage")}>
-        {stages
-          .filter((s) => has("stage", s.id) || count(facets?.stages, s.id) > 0)
+        {stageOptions
           .map((s) => (
             <Option key={s.id} on={has("stage", s.id)} label={pickName(s.names, lang)} count={count(facets?.stages, s.id)}
               onToggle={() => toggle("stage", s.id)} />
           ))}
       </Group>
+      )}
 
       {subjects.length > 0 && (
         <Group title={t("Subject")}>
@@ -124,8 +137,8 @@ export function FacetSidebar({
             const children = s.children.filter((c) => has("subject", c.id) || count(facets?.subjects, c.id) > 0);
             const expanded = open[s.id] || children.some((c) => has("subject", c.id));
             return (
-              <div key={s.id}>
-                <div className="flex items-center">
+              <Fragment key={s.id}>
+                <span className="inline-flex items-center">
                   {children.length > 0 ? (
                     <button type="button" aria-expanded={expanded}
                       aria-label={t("More specific subjects of {{name}}", { name: subjectName(s.id) })}
@@ -134,20 +147,20 @@ export function FacetSidebar({
                       {expanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
                     </button>
                   ) : (
-                    <span className="w-[16px]" />
+                    null
                   )}
                   <Option on={has("subject", s.id)} label={subjectName(s.id)} count={count(facets?.subjects, s.id)}
                     onToggle={() => toggle("subject", s.id)} />
-                </div>
+                </span>
                 {expanded && (
-                  <div className="pl-5">
+                  <div className="flex w-full flex-wrap gap-1.5 pl-4">
                     {children.map((c) => (
                       <Option key={c.id} on={has("subject", c.id)} label={pickName(c.names, lang)} count={count(facets?.subjects, c.id)}
                         onToggle={() => toggle("subject", c.id)} />
                     ))}
                   </div>
                 )}
-              </div>
+              </Fragment>
             );
           })}
         </Group>
@@ -178,7 +191,7 @@ export function FacetSidebar({
 
       {(allTags.length > 0 || (query.tag ?? []).length > 0) && (
         <Group title={t("Tags")}>
-          <input className="mb-1 h-7 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 text-[12px] outline-none focus:border-[var(--ring)]"
+          <input className={facetSearchClass}
             value={tagSearch} onChange={(e) => setTagSearch(e.target.value)} aria-label={t("Search tags")} placeholder={t("Search tags")} />
           {chosenTags.map((tag) => (
             <Option key={tag} on label={tag} count={0} onToggle={() => toggle("tag", tag)} />
@@ -195,7 +208,7 @@ export function FacetSidebar({
 
       {(allAuthors.length > 0 || (query.author ?? []).length > 0) && (
         <Group title={t("Author")}>
-          <input className="mb-1 h-7 w-full rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 text-[12px] outline-none focus:border-[var(--ring)]"
+          <input className={facetSearchClass}
             value={authorSearch} onChange={(e) => setAuthorSearch(e.target.value)} aria-label={t("Search authors")} placeholder={t("Search authors")} />
           {authors.map((a) => (
             <Option key={a.id} on={has("author", a.id)} label={authorName(a)} count={a.count} onToggle={() => toggle("author", a.id)} />
