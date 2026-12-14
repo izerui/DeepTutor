@@ -1904,11 +1904,23 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
    selectors below outrank them so every page follows the prototype from one
    place. Each rule names its exceptions instead of relying on source order. */
 
-/* Cards: the prototype's card shadow and soft border. A card that opts out
+/* Cards: the prototype's card shadow, soft border and 12px corners. A card that opts out
    with `shadow-none` or names a shadow token keeps it; hover shadows win. */
 html :where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):where(:not(.shadow-none, [class*="shadow-[var"])) {
   border-color: var(--border-soft);
+  border-radius: 12px;
   box-shadow: var(--shadow-card);
+}
+
+/* Bordered single selects drop the platform look and draw the same arrow as
+   the settings selects (`.dt-select`), as the prototype's `.inp` selects do. */
+html select.border:not([multiple]) {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23909090' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 14px 14px;
+  padding-right: 2.15rem;
 }
 
 /* Pressing any button shrinks it slightly. Full-width rows, list options and
@@ -1956,6 +1968,9 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
 :is(button, a, summary).rounded-full:not([class*=" w-"], [class^="w-"], [class*=" size-"], [class^="size-"]) {
   border-radius: 8px;
 }
+/* Full-width text buttons are text buttons too (the width exclusion above is
+   for fixed-size circles). */
+:where(button, a).rounded-full.w-full { border-radius: 8px; }
 .dt-auth button[type="submit"] { border-radius: 999px; min-height: 46px; }
 
 /* Serif headings are bold, as in the prototype. */

@@ -64,7 +64,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
                 parseFloat(s.borderTopLeftRadius) >= 10
               )
             })
-            .filter(el => !/14px|18px/.test(getComputedStyle(el).boxShadow))
+            .filter(el => !/14px|18px/.test(getComputedStyle(el).boxShadow) || getComputedStyle(el).borderTopLeftRadius !== '12px')
             .map(el => el.className.toString().slice(0, 80))
         })
         expect.soft(flat, `${path} has cards without the card shadow`).toEqual([])
@@ -170,6 +170,18 @@ for (const colorScheme of ['light', 'dark'] as const) {
         expect.soft(issues, path).toEqual([])
       }
     })
+    await test.step('bordered selects drop the native look', async () => {
+      for (const path of ['/learning/practice', '/learning/books']) {
+        await open(page, path)
+        const natives = await page.evaluate(() =>
+          [...document.querySelectorAll<HTMLSelectElement>('main select.border:not([multiple])')]
+            .filter(el => getComputedStyle(el).appearance !== 'none')
+            .map(el => el.className.slice(0, 60)),
+        )
+        expect.soft(natives, `${path} native selects`).toEqual([])
+      }
+    })
+
     await test.step('motion follows docs/design/spec/motion.md', async () => {
       // Clickable cards lift 2px on hover.
       for (const path of ['/courses', '/space']) {
