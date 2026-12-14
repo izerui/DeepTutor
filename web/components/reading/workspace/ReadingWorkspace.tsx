@@ -26,6 +26,7 @@ import {
   StickyNote,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useSwitchFade } from "@/components/common/useSwitchFade";
 import { useTranslation } from "react-i18next";
 
 import type { JumpRequest } from "@/components/reading/PdfDocumentView";
@@ -236,6 +237,9 @@ export function ReadingWorkspacePage() {
   const [showMastery, setShowMastery] = useState(false);
   // Learning mode's opener comes from a hook further down; the menu reads it
   // through a ref so the item list does not depend on it.
+  // Switching to another material fades the stage in (motion.md); the first open shows directly.
+  const stageRef = useRef<HTMLDivElement>(null);
+  useSwitchFade(stageRef, activeTab?.material.material_id ?? null);
   const openLearningRef = useRef<() => void>(() => undefined);
   const collectionMenu = useMemo<WorkspaceMenuItem[]>(
     () => [
@@ -666,7 +670,7 @@ export function ReadingWorkspacePage() {
               {toolbarTrailing}
             </div>
           )}
-          <div className="relative min-h-0 flex-1">
+          <div ref={stageRef} className="relative min-h-0 flex-1">
           {!activeTab ? (
             <EmptyWorkspace onAdd={() => setShowAddSource(true)} />
           ) : activeTab.material.status === "failed" ? (

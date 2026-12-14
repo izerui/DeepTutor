@@ -136,7 +136,15 @@ export default function HomeToday({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h2 id="home-today" className="font-serif text-[28px] font-bold text-foreground md:text-[36px]">
-            {t("What to do today")}
+            {/* The prototype counts the day's items and marks the count. */}
+            {rows.length > 0 ? (
+              <>
+                {t("Today's")}{" "}
+                <span className="dt-mark">{t("{{count}} things to do", { count: rows.length })}</span>
+              </>
+            ) : (
+              t("What to do today")
+            )}
           </h2>
           <p className="mt-1 text-[14px] text-[var(--muted-foreground)]">
             {t("Due reviews first, then wrong answers, then keep learning.")}

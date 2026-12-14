@@ -196,15 +196,13 @@ export default function CoursesShelf() {
                     className="inline-flex items-center gap-1"
                   >
                     <Layers size={11} strokeWidth={1.8} />
-                    {t("Materials")}
-                    {course.resources.length}
+                    {t("Materials")} {course.resources.length}
                   </span>
                   <span
                     className="inline-flex items-center gap-1"
                   >
                     <MessagesSquare size={11} strokeWidth={1.8} />
-                    {t("Conversations")}
-                    {counts.get(course.id) ?? 0}
+                    {t("Conversations")} {counts.get(course.id) ?? 0}
                   </span>
                   {lastActive.has(course.id) ? (
                     <span className="ml-auto">

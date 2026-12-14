@@ -381,7 +381,7 @@ components:
   nav-item:
     textColor: "{colors.muted}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: 36px
     padding: 0 14px
   nav-item-hover:
@@ -419,7 +419,7 @@ components:
   button-ghost:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: 40px
   button-ghost-hover:
     backgroundColor: "{colors.surface-hover}"
@@ -427,20 +427,20 @@ components:
   button-ok:
     backgroundColor: "{colors.success}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: 40px
   button-danger:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.error}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: 40px
   button-disabled:
     backgroundColor: "{colors.surface-strong}"
     textColor: "{colors.muted}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
   icon-button:
     textColor: "{colors.muted}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     size: 30px
   text-input:
     backgroundColor: "{colors.surface}"
@@ -472,19 +472,19 @@ components:
   tag-ok:
     backgroundColor: "{colors.success-soft}"
     textColor: "{colors.success-text}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.tag}"
   tag-warn:
     backgroundColor: "{colors.warning-soft}"
     textColor: "{colors.warning-text}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.tag}"
   tag-bad:
     backgroundColor: "{colors.error-soft}"
     textColor: "{colors.error}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.tag}"
   tag-dark:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.tag}"
   fresh-tag:
     backgroundColor: "{colors.fresh-tag}"
     textColor: "{colors.fresh-text}"
@@ -580,7 +580,7 @@ components:
     backgroundColor: "{colors.surface}"
     textColor: "{colors.ink}"
     typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
+    rounded: "{rounded.sm}"
     height: 34px
   user-bubble:
     backgroundColor: "{colors.user-bubble}"
@@ -796,7 +796,7 @@ AI 刚改过的区块用 `fresh` 暖黄底，出现时用 `fresh-flash` 闪一�
 - 相邻两层不能同色，也不能只差一点点。例如不能在白卡片里放 `surface-subtle` 这种几乎看不出的颜色当一块。
 - 同一层并排的块靠边框区分。例如白面板上的白色输入框，用边框分开。
 - 例子：主页「今天该做的」是色带（0）上的内容面板（1），左侧清单是第 2 层。当前任务使用 `content-item-active` 和独立的 `content-selection-bar`，深色用对应的 `-dark` 参数。上下各留 8px，不沿外框弯曲。
-- **阴影只给浮起来的东西**：平铺的卡片没有阴影。市场卡片悬停时 `0 10px 30px rgba(60,50,30,.08)` 并上移 2px；菜单、弹出层 `0 16px 40px rgba(40,35,25,.12)`；弹窗 `0 20px 60px rgba(40,35,25,.18)`，遮罩 `rgba(27,27,26,.28)`。阴影一律是暖棕色，不用纯黑。
+- **三档阴影**：按钮和输入框用控件阴影 `--shadow-control`；卡片、统计格和提问框用卡片阴影 `--shadow-card`，边框改用较浅的 `line2`；可点卡片悬停、菜单、弹出层和弹窗用浮层阴影 `--shadow-raised`，可点卡片同时上移 2px。弹窗遮罩 `rgba(27,27,26,.28)`。浅色阴影是暖棕色，深色主题改用更深的黑色阴影，取值见 `web/app/globals.css`。
 - 产品里：卡片里的块直接写 `bg-[var(--inset)]`。`globals.css` 有一条全局规则：白卡片里用了页面底色 `bg-[var(--background)]` 的块，自动换成第 2 层颜色。
 
 ## Shapes
@@ -859,7 +859,8 @@ AI 刚改过的区块用 `fresh` 暖黄底，出现时用 `fresh-flash` 闪一�
 - 主按钮：橙色，高 40px，左右 16px，14px 字重 500。一块区域里只有一个主按钮。
 - 小按钮高 36px、14px；次要按钮使用内容表面和 `line` 边框；危险按钮红字；完成后「去下一步」可以用绿色按钮 `button-ok`。
 - 图标按钮 30px 圆形，无底色，悬停 `surface-hover`。
-- 不可用：`surface-strong` 底、`muted` 字。
+- 不可用：实心和带边框的按钮换成 `disabled` 底、`muted` 字，不整体变半透明；纯文字按钮只调淡文字。鼠标和键盘都不能触发。
+- 按下：按钮缩小到 97%，实心操作按钮 98%；整行列表项不缩放。键盘焦点统一为 2px 橙色描边，外移 2px。
 
 ### 输入 → `@docs/design/prototype/design-preview.html#input`
 - 输入框、下拉选择框高 36px、圆角 8px，聚焦橙边和 3px 光圈。多行输入框圆角 8px。
@@ -909,7 +910,7 @@ AI 刚改过的区块用 `fresh` 暖黄底，出现时用 `fresh-flash` 闪一�
 - 不用蓝色、紫色表示信息或强调，不用渐变。
 - 不用通用组件库的鲜艳颜色（如 Tailwind 的 `red-600`、`amber-500`、`emerald-500`）。
 - 不用小于 12px 的字。
-- 不在平铺的卡片上加阴影。
+- 不给卡片另配阴影，统一用卡片阴影；明确不要阴影的地方写 `shadow-none`。
 - 不写「暂无…」「确定」。
 - 不在白卡片里放几乎看不出差别的底色。
 
@@ -930,7 +931,7 @@ AI 刚改过的区块用 `fresh` 暖黄底，出现时用 `fresh-flash` 闪一�
 
 ## Known Gaps
 
-- **代码检查管到的范围**：颜色、字号（含 CSS）、组件代码里的圆角类名、「暂无」「确定」。CSS 文件里的 `border-radius`、`rgb()` 写法的颜色、随文字缩放的 `em` 字号还不查。
+- **代码检查管到的范围**：颜色、字号（含 CSS）、组件代码里的圆角类名、「暂无」「确定」。`rgb()` 写法的颜色只查是否蓝紫色（色相 190°–300°）。CSS 文件里的 `border-radius`、随文字缩放的 `em` 字号还不查。
 - **规范外颜色的两类例外**（`web/scripts/check-design-tokens.mjs` 里写明）：
   - 第三方品牌标志（聊天渠道、AI 厂商）和 AI 生成图示的配色坡道（`svg-theme.css`），属于别人的品牌或学习内容；
   - 用户自己挑的色板保留原有取值，代码里用 `design:user-palette` 注释圈出：任务颜色、日历颜色、笔记本颜色、课程封面、头像与伙伴头像底色、笔记文字颜色、笔记页头封面、阅读器的护眼 / 夜间纸色。其中几套默认色（笔记本默认靛蓝、日历默认蓝）仍是蓝紫色，原型里也没有对应页面，以后要统一时先在原型里画。

@@ -80,6 +80,11 @@ it("keeps what authors assigned apart from the learner's own learning", async ()
   // "What to do today" leads with due reviews and wrong answers, then the open lesson and the path.
   const today = within(screen.getByTestId("home-today"));
   expect(await today.findByRole("button", { name: /reviews due/, pressed: true })).toBeTruthy();
+  // The title counts the day's items and marks the count, as the prototype's "今天该做的 5 件事".
+  const items = today.getAllByRole("listitem").length;
+  const title = today.getByRole("heading", { level: 2 });
+  expect(title.textContent).toBe(`Today's ${items} things to do`);
+  expect(title.querySelector(".dt-mark")?.textContent).toBe(`${items} things to do`);
   fireEvent.click(today.getByRole("button", { name: /Essay/ }));
   expect(today.getByRole("heading", { name: "Essay" })).toBeTruthy();
   expect(today.getByRole("link", { name: "Continue learning" }).getAttribute("href")).toBe("#home-assigned");

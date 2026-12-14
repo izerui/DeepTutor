@@ -1262,7 +1262,7 @@ body[data-picker-open] .dt-breathing-text {
 }
 .textLayer ::selection {
   /* The glyphs are transparent, so the selection tint IS the affordance. */
-  background: rgb(59 130 246 / 0.32);
+  background: color-mix(in srgb, var(--highlight-yellow) 60%, transparent);
 }
 
 /* Highlight painted by `reader_goto`: pulses to catch the eye, then SETTLES at
@@ -1272,25 +1272,27 @@ body[data-picker-open] .dt-breathing-text {
    reading the answer, not in the two seconds after the page moved. A highlight
    that vanished on a timer was simply missed. */
 .dt-reader-flash {
-  background: rgb(96 165 250 / 0.3);
+  /* The page stays paper-white in both themes, so the highlighter yellow is
+     fixed rather than themed (the prototype's cited-passage marker). */
+  background: color-mix(in srgb, var(--highlight-yellow) 45%, transparent);
   animation: dt-reader-flash 1.5s ease-out forwards;
   mix-blend-mode: multiply;
 }
 @keyframes dt-reader-flash {
   0%,
   22% {
-    background: rgb(96 165 250 / 0.62);
-    box-shadow: 0 0 0 3px rgb(96 165 250 / 0.55);
+    background: color-mix(in srgb, var(--highlight-yellow) 80%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--highlight-yellow) 70%, transparent);
   }
   100% {
-    background: rgb(96 165 250 / 0.3);
-    box-shadow: 0 0 0 1px rgb(96 165 250 / 0.28);
+    background: color-mix(in srgb, var(--highlight-yellow) 45%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--highlight-yellow) 40%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .dt-reader-flash {
     animation: none;
-    box-shadow: 0 0 0 1px rgb(96 165 250 / 0.28);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--highlight-yellow) 40%, transparent);
   }
 }
 
@@ -1880,4 +1882,121 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   .dt-lift, .dt-action, .dt-theme-toggle svg { transition: none; }
   .dt-lift:hover, .dt-action:not(:disabled):active { transform: none; }
   .dt-grid-plane, .dt-meteor, .dt-home-send::before, .dt-auth button[type="submit"]::after { display: none; }
+}
+
+/* Shared control states, after docs/design/prototype/assets/interaction.css.
+   Older components spell these with scattered utility classes; the plain
+   selectors below outrank them so every page follows the prototype from one
+   place. Each rule names its exceptions instead of relying on source order. */
+
+/* Cards: the prototype's card shadow and soft border. A card that opts out
+   with `shadow-none` or names a shadow token keeps it; hover shadows win. */
+html :where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):where(:not(.shadow-none, [class*="shadow-[var"])) {
+  border-color: var(--border-soft);
+  box-shadow: var(--shadow-card);
+}
+
+/* Pressing any button shrinks it slightly. Full-width rows, list options and
+   the filled action buttons (which already scale to 98%) are left alone. */
+:is(button, [role="button"]):not(:disabled, [aria-disabled="true"], .w-full, .dt-action, [role="option"], [role="menuitem"]):active {
+  scale: 0.97;
+}
+
+/* Disabled filled and outlined buttons switch to the disabled colours rather
+   than fading the whole control. Text-only buttons keep their own dimming. */
+:is(button, a):is(:disabled, [aria-disabled="true"]):is(.bg-primary, .bg-\[var\(--primary\)\], .bg-success, .bg-\[var\(--success\)\], .bg-destructive, .bg-card.border, .bg-\[var\(--card\)\].border) {
+  background-color: var(--disabled);
+  color: var(--muted-foreground);
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 1;
+}
+
+/* Keyboard focus is one 2px outline in the ring colour, offset from the
+   control. Tailwind ring utilities would draw a second, different ring.
+   The leading `html` lifts these just above the matching utility classes. */
+html :is(button, a, summary, [role="button"], [role="tab"], [role="link"], [role="menuitem"], [role="option"], [role="switch"], [role="checkbox"], [role="radio"], [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+}
+html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-visible) {
+  --tw-ring-offset-shadow: 0 0 #0000;
+  --tw-ring-shadow: 0 0 #0000;
+}
+/* Bordered text fields: darker border on hover, ring border and a soft glow
+   on focus. Borderless fields inside composers keep their container's focus. */
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), textarea, select).border:not(:disabled):hover {
+  border-color: var(--border-hover);
+}
+:is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), textarea, select).border:focus {
+  border-color: var(--ring);
+  outline: none;
+  box-shadow: 0 0 0 3px var(--selected);
+}
+
+/* Text buttons use 8px corners. Fixed-size round buttons (icons, avatars,
+   switches, send) keep their circle; the sign-in button stays a capsule. */
+:is(button, a, summary).rounded-full:not([class*=" w-"], [class^="w-"], [class*=" size-"], [class^="size-"]) {
+  border-radius: 8px;
+}
+.dt-auth button[type="submit"] { border-radius: 999px; min-height: 46px; }
+
+/* Serif headings are bold, as in the prototype. */
+:is(h1, h2, h3, h4).font-serif,
+.font-serif :is(h1, h2, h3, h4) {
+  font-weight: 700;
+}
+
+/* The prototype never sets labels in capitals. Code-block language tags and
+   keyboard keys keep theirs. */
+.uppercase:not(.md-code-block *, kbd) {
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* Motion, after docs/design/spec/motion.md and the prototype's interaction.css. */
+@keyframes dt-rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes dt-toast-out { to { opacity: 0; transform: translateY(6px); } }
+@keyframes dt-mark { from { background-size: 0 38%; } }
+
+/* Messages enter in 200ms and leave in 160ms. */
+.dt-toast { animation: dt-rise 0.2s ease-out; }
+.dt-toast[data-leaving] { animation: dt-toast-out 0.16s ease-in forwards; }
+
+/* Modal dialogs open in 250ms. A dialog with its own entrance keeps it; one
+   that is also the full-screen backdrop only fades, so no strip shows. */
+@keyframes dt-fade { from { opacity: 0; } }
+:where([role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]) {
+  animation: dt-rise 0.25s ease-out;
+}
+:where([role="dialog"][aria-modal="true"].inset-0, [role="alertdialog"][aria-modal="true"].inset-0) {
+  animation-name: dt-fade;
+}
+
+/* The home title's count is underlined by a marker that draws in once. */
+.dt-mark {
+  background: linear-gradient(var(--warning-line), var(--warning-line)) no-repeat 0 88% / 100% 38%;
+  animation: dt-mark 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.35s backwards;
+}
+
+/* Clickable cards lift 2px on hover with the raised shadow and a darker
+   border, as the prototype's market, book and knowledge cards do. */
+@media (hover: hover) {
+  html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):not(:disabled) {
+    transition: translate 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s, color 0.15s;
+  }
+  html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):not(:disabled):hover {
+    translate: 0 -2px;
+    transform: none;
+    box-shadow: var(--shadow-raised);
+    border-color: var(--border-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-toast, .dt-mark, :where([role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]) { animation: none; }
+  html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:hover { translate: none; }
 }

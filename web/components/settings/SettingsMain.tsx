@@ -1,6 +1,7 @@
 'use client'
 
 import { PageContainer } from '@/components/layout/FeaturePage'
+import { useSwitchFade } from '@/components/common/useSwitchFade'
 import { useEffect, useRef, useState } from 'react'
 import { browserStorage } from '@/shared/storage'
 import { usePathname, useRouter } from 'next/navigation'
@@ -25,6 +26,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
   const content = useRef<HTMLDivElement>(null)
   const priorPath = useRef(pathname)
   const section = pathname.split('/')[2] || 'general'
+  useSwitchFade(content, section)
 
   useEffect(() => {
     setActiveSection(section)

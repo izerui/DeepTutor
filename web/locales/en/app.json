@@ -417,7 +417,7 @@
   "Type:": "Type:",
   "Topic": "Topic",
   "N/A": "N/A",
-  "Workspace": "WORKSPACE",
+  "Workspace": "Workspace",
   "KB": "KB",
   "Count:": "Count:",
   "Initializing": "Initializing",
@@ -7106,5 +7106,8 @@
   "What went wrong this time: {{reason}}.": "What went wrong this time: {{reason}}.",
   "Same kind of mistake as on {{date}}.": "Same kind of mistake as on {{date}}.",
   "Mistake reasons": "Mistake reasons",
-  "Says in one sentence why a review answer was wrong.": "Says in one sentence why a review answer was wrong."
+  "Says in one sentence why a review answer was wrong.": "Says in one sentence why a review answer was wrong.",
+  "Today's": "Today's",
+  "{{count}} things to do_one": "{{count}} thing to do",
+  "{{count}} things to do_other": "{{count}} things to do"
 }

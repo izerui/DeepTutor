@@ -81,6 +81,16 @@ const PALETTE_GROUPS = {
 const themeAliases = Object.entries(PALETTE_GROUPS).flatMap(([token, names]) =>
   names.split(" ").map(name => [`--${name}`, token]));
 
+/** Hue 190°–300° with clear saturation: the blue/violet family DESIGN.md rules out. */
+function isBlueViolet(r, g, b) {
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  if (max === 0 || (max - min) / max < 0.3 || max - min < 40) return false;
+  const d = max - min;
+  let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  h = (h * 60 + 360) % 360;
+  return h >= 190 && h <= 300;
+}
+
 function parseFrontMatter(md) {
   const m = md.match(/^---\n([\s\S]*?)\n---\n/);
   if (!m) throw new Error("DESIGN.md 开头没有 --- 包起来的参数块");
@@ -135,7 +145,7 @@ const USER_PALETTE = /design:user-palette(?!-end)/;
 function walk(dir, ext) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const p = join(dir, e.name);
-    if (e.isDirectory()) return SKIP_DIRS.has(e.name) ? [] : walk(p, ext);
+    if (e.isDirectory()) return SKIP_DIRS.has(e.name) || e.name.startsWith(".next") ? [] : walk(p, ext);
     return ext.test(e.name) ? [p] : [];
   });
 }
@@ -272,6 +282,10 @@ if (!PROTOTYPE_ONLY) {
           const code = line.replace(/\/\/ .*$|\/\*.*?\*\//g, "");
           for (const m of code.matchAll(/#[0-9A-Fa-f]{6}\b|(?<=["'`]|:\s?)#[0-9A-Fa-f]{3}(?=["'`;\s])/g)) {
             if (!colorSet.has(fullHex(m[0]))) problems.push(`${rel}:${i + 1} 颜色 ${m[0]} 不在 DESIGN.md 里`);
+          }
+          // rgb() 写法不对照色板，但不能是蓝紫色（DESIGN.md 不用蓝紫色表示信息或强调）
+          for (const m of code.matchAll(/rgba?\(\s*(\d{1,3})[\s,]+(\d{1,3})[\s,]+(\d{1,3})/g)) {
+            if (isBlueViolet(+m[1], +m[2], +m[3])) problems.push(`${rel}:${i + 1} 颜色 ${m[0]}) 是蓝紫色，改用规范里的颜色变量`);
           }
         }
         // 圆角类名只查组件代码（.ts/.tsx）：档位名和 DESIGN.md 一致，不写数值、不写不带档位的 rounded

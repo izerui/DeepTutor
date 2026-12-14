@@ -417,7 +417,7 @@
   "Type:": "Type :",
   "Topic": "Sujet",
   "N/A": "N/A",
-  "Workspace": "ESPACE DE TRAVAIL",
+  "Workspace": "Espace de travail",
   "KB": "BC",
   "Count:": "Nombre :",
   "Initializing": "Initialisation",
@@ -7129,5 +7129,9 @@
   "What went wrong this time: {{reason}}.": "L'erreur de cette fois : {{reason}}.",
   "Same kind of mistake as on {{date}}.": "Même type d'erreur que le {{date}}.",
   "Mistake reasons": "Causes des erreurs",
-  "Says in one sentence why a review answer was wrong.": "Explique en une phrase pourquoi une réponse de révision était fausse."
+  "Says in one sentence why a review answer was wrong.": "Explique en une phrase pourquoi une réponse de révision était fausse.",
+  "Today's": "À faire aujourd’hui :",
+  "{{count}} things to do_one": "{{count}} chose",
+  "{{count}} things to do_many": "{{count}} choses",
+  "{{count}} things to do_other": "{{count}} choses"
 }

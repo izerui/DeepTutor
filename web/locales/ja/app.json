@@ -7083,5 +7083,7 @@
   "What went wrong this time: {{reason}}.": "今回の間違いの原因：{{reason}}。",
   "Same kind of mistake as on {{date}}.": "{{date}}と同じ種類の間違いです。",
   "Mistake reasons": "間違いの原因",
-  "Says in one sentence why a review answer was wrong.": "復習で間違えた答えの原因を一文で示します。"
+  "Says in one sentence why a review answer was wrong.": "復習で間違えた答えの原因を一文で示します。",
+  "Today's": "今日やること",
+  "{{count}} things to do_other": "{{count}} 件"
 }

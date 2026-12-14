@@ -7106,5 +7106,8 @@
   "What went wrong this time: {{reason}}.": "这次的错因：{{reason}}。",
   "Same kind of mistake as on {{date}}.": "和 {{date}} 是同一类错。",
   "Mistake reasons": "错因",
-  "Says in one sentence why a review answer was wrong.": "用一句话说明复习时答错的原因。"
+  "Says in one sentence why a review answer was wrong.": "用一句话说明复习时答错的原因。",
+  "Today's": "今天该做的",
+  "{{count}} things to do_one": "{{count}} 件事",
+  "{{count}} things to do_other": "{{count}} 件事"
 }

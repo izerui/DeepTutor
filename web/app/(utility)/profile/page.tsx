@@ -101,6 +101,8 @@ async function cropToSquareBlob(file: File): Promise<Blob> {
   return blob;
 }
 
+const DEFAULT_ICON_COLOR = "amber";
+
 export default function ProfilePage() {
   const router = useRouter();
   const { t, i18n } = useTranslation();
@@ -193,18 +195,10 @@ export default function ProfilePage() {
   const hasImage = descriptor.kind === "image";
   const selectedFace = descriptor.kind === "face" ? descriptor.face : null;
   const fallback = fallbackAvatarFor(profile?.username ?? "");
-  const selectedIcon =
-    descriptor.kind === "icon"
-      ? descriptor.icon
-      : hasImage || selectedFace
-        ? null
-        : fallback.icon;
-  const selectedColor =
-    descriptor.kind === "icon"
-      ? descriptor.color
-      : hasImage || selectedFace
-        ? null
-        : fallback.color;
+  // Nothing is highlighted until the learner picks: the default avatar is the
+  // initial face, not the derived icon and colour.
+  const selectedIcon = descriptor.kind === "icon" ? descriptor.icon : null;
+  const selectedColor = descriptor.kind === "icon" ? descriptor.color : null;
   const isAdmin = profile?.role === "admin";
   const lang: Language = i18n.language?.startsWith("zh") ? "zh" : "en";
   const joinedDate = profile?.created_at ? new Date(profile.created_at) : null;
@@ -359,7 +353,9 @@ export default function ProfilePage() {
                 <div className="flex flex-wrap gap-2">
                   {AVATAR_ICON_NAMES.map((name) => {
                     const active = !hasImage && name === selectedIcon;
-                    const color = selectedColor ?? fallback.color;
+                    // Until a colour is picked, icons preview (and apply) in the warm amber
+                    // that matches the theme, not the colour hashed from the name.
+                    const color = selectedColor ?? DEFAULT_ICON_COLOR;
                     return (
                       <button
                         key={name}

@@ -7106,5 +7106,8 @@
   "What went wrong this time: {{reason}}.": "Ami most elcsúszott: {{reason}}.",
   "Same kind of mistake as on {{date}}.": "Ugyanolyan hiba, mint ekkor: {{date}}.",
   "Mistake reasons": "Hibák okai",
-  "Says in one sentence why a review answer was wrong.": "Egy mondatban megmondja, miért volt hibás egy ismétlés közben adott válasz."
+  "Says in one sentence why a review answer was wrong.": "Egy mondatban megmondja, miért volt hibás egy ismétlés közben adott válasz.",
+  "Today's": "Mai teendők:",
+  "{{count}} things to do_one": "{{count}} feladat",
+  "{{count}} things to do_other": "{{count}} feladat"
 }

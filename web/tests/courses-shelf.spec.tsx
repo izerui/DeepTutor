@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import CoursesShelf from "@/components/courses/CoursesShelf";
 import { initI18n } from "@/i18n/init";
+import { listCourses } from "@/lib/courses-api";
 
 initI18n("en");
 
@@ -31,5 +32,22 @@ describe("courses shelf", () => {
     expect(
       screen.queryByRole("button", { name: "Create your first subject" })
     ).not.toBeInTheDocument();
+  });
+
+  it("separates each count from its label on a subject card", async () => {
+    vi.mocked(listCourses).mockResolvedValueOnce([
+      {
+        id: "c1",
+        name: "Calculus",
+        description: "",
+        color: "#C65D2E",
+        status: "active",
+        resources: [{ kind: "book", id: "b1" }],
+      },
+    ] as never);
+    render(<CoursesShelf />);
+
+    expect(await screen.findByText(/Materials/)).toHaveTextContent(/^Materials 1$/);
+    expect(screen.getByText(/Conversations/)).toHaveTextContent(/^Conversations 0$/);
   });
 });

@@ -7156,5 +7156,10 @@
   "What went wrong this time: {{reason}}.": "Co tym razem poszło nie tak: {{reason}}.",
   "Same kind of mistake as on {{date}}.": "Ten sam rodzaj błędu co {{date}}.",
   "Mistake reasons": "Przyczyny błędów",
-  "Says in one sentence why a review answer was wrong.": "Wyjaśnia jednym zdaniem, dlaczego odpowiedź w powtórce była błędna."
+  "Says in one sentence why a review answer was wrong.": "Wyjaśnia jednym zdaniem, dlaczego odpowiedź w powtórce była błędna.",
+  "Today's": "Na dziś:",
+  "{{count}} things to do_one": "{{count}} zadanie",
+  "{{count}} things to do_few": "{{count}} zadania",
+  "{{count}} things to do_many": "{{count}} zadań",
+  "{{count}} things to do_other": "{{count}} zadania"
 }

@@ -44,7 +44,7 @@
   height: 34px;
   margin-left: 2px;
   padding: 0 16px !important;
-  border-radius: 999px !important;
+  border-radius: 8px !important;
   background: var(--card) !important;
   box-shadow: inset 0 0 0 1px var(--border);
   font-size: 13.5px;
@@ -58,13 +58,13 @@
   gap: 2px;
   margin-left: 6px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--muted);
 }
 .dt-cal-views button {
   height: 30px;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 13px;
   color: var(--muted-foreground);
   transition: background-color 120ms, color 120ms, box-shadow 120ms;
@@ -82,7 +82,7 @@
   height: 36px;
   margin-left: 8px;
   padding: 0 16px 0 13px !important;
-  border-radius: 999px !important;
+  border-radius: 8px !important;
   font-size: 13.5px;
   font-weight: 500;
 }
@@ -686,7 +686,8 @@ button.dt-cal-rail-link {
   font-size: 13px;
   min-width: 24px;
   height: 24px;
-  border-radius: 999px;
+  /* Plain date labels as in the prototype; only today keeps a circle. */
+  border-radius: 6px;
   padding: 0 6px;
   font-variant-numeric: tabular-nums;
   transition: background-color 120ms;
@@ -696,6 +697,7 @@ button.dt-cal-rail-link {
 }
 .dt-cal-cell[data-today] .dt-cal-cell-date {
   font-weight: 600;
+  border-radius: 999px;
 }
 /* Learning activity: one dot whose tint deepens with the day's work. */
 .dt-cal-footprint {
@@ -1550,10 +1552,13 @@ button.dt-cal-rail-link {
 
 /* 2026-12 prototype parity: today list, busy-day dots, read-only layers, ICS export. */
 .dt-cal-export {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   height: 34px;
   margin-left: 6px;
   padding: 0 13px !important;
-  border-radius: 999px !important;
+  border-radius: 8px !important;
   background: var(--card) !important;
   box-shadow: inset 0 0 0 1px var(--border);
   font-size: 13px;

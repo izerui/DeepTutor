@@ -71,6 +71,20 @@ export {
 
 const ADMIN_RING_COLOR = "#E9B754";
 
+// The prototype's default user face: a warm grey disc with the name's initial.
+// Fixed colours because avatars are not recoloured by the theme.
+const DEFAULT_FACE_BG = "#D9D1C1";
+const DEFAULT_FACE_INK = "#3C3A35";
+
+/** A Chinese name shows its last character (陈一诺 → 诺); others their first letter. */
+export function avatarInitial(username: string): string {
+  const chars = [...username.trim()];
+  const han = chars.filter((ch) => /\p{Script=Han}/u.test(ch));
+  if (han.length) return han[han.length - 1];
+  const first = chars.find((ch) => /[\p{L}\p{N}]/u.test(ch));
+  return first ? first.toLocaleUpperCase() : "?";
+}
+
 interface UserAvatarProps {
   username: string;
   /** Needed to resolve "img:" markers to an image URL. */
@@ -160,6 +174,20 @@ export function UserAvatar({
           className="h-full w-full rounded-full object-cover"
           style={ringStyle}
         />
+      ) : descriptor.kind !== "icon" ? (
+        <span
+          data-avatar-default
+          aria-hidden
+          className="flex h-full w-full items-center justify-center rounded-full font-semibold leading-none"
+          style={{
+            backgroundColor: DEFAULT_FACE_BG,
+            color: DEFAULT_FACE_INK,
+            fontSize: Math.max(12, Math.round(size * 0.41)),
+            ...ringStyle,
+          }}
+        >
+          {avatarInitial(username)}
+        </span>
       ) : (
         <span
           className="flex h-full w-full items-center justify-center rounded-full text-white"

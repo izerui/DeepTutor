@@ -326,7 +326,7 @@ export default function AdminUsersPage() {
                 <Link href="/tasks?tab=courses" className="text-[var(--primary)] hover:underline">{t("My courses")}</Link>
               </p>
             </div>
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2">
               <RegistrationToggle />
               <button
                 onClick={openCreateDialog}
@@ -426,7 +426,8 @@ export default function AdminUsersPage() {
           </div>
         )}
 
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-x-auto shadow-sm [container-type:inline-size]">
+        {/* `relative` keeps the tooltips' absolutely positioned screen-reader text inside this scroller on phones. */}
+        <div className="relative rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-x-auto shadow-sm [container-type:inline-size]">
           {loading ? (
             <div className="divide-y divide-[var(--border)]" aria-hidden>
               {[0, 1, 2].map((row) => (

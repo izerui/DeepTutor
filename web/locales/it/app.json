@@ -417,7 +417,7 @@
   "Type:": "Tipo:",
   "Topic": "Argomento",
   "N/A": "N/D",
-  "Workspace": "AREA DI LAVORO",
+  "Workspace": "Area di lavoro",
   "KB": "KB",
   "Count:": "Conteggio:",
   "Initializing": "Inizializzazione",
@@ -7129,5 +7129,9 @@
   "What went wrong this time: {{reason}}.": "Cosa è andato storto questa volta: {{reason}}.",
   "Same kind of mistake as on {{date}}.": "Stesso tipo di errore del {{date}}.",
   "Mistake reasons": "Cause degli errori",
-  "Says in one sentence why a review answer was wrong.": "Spiega in una frase perché una risposta di ripasso era sbagliata."
+  "Says in one sentence why a review answer was wrong.": "Spiega in una frase perché una risposta di ripasso era sbagliata.",
+  "Today's": "Da fare oggi:",
+  "{{count}} things to do_one": "{{count}} cosa",
+  "{{count}} things to do_many": "{{count}} cose",
+  "{{count}} things to do_other": "{{count}} cose"
 }

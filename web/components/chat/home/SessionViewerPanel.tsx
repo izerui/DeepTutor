@@ -62,6 +62,7 @@ import {
   type SessionActivity,
 } from "@/components/chat/home/SessionActivityPanel";
 import QuizFollowupTabBody from "@/components/quiz/QuizFollowupTabBody";
+import { useSwitchFade } from "@/components/common/useSwitchFade";
 import ConsultationTabBody from "@/components/chat/home/ConsultationTabBody";
 import {
   type QuizFollowupTabContext,
@@ -829,6 +830,9 @@ function SessionViewerPanelInner(
   // paste a URL or pick a local file to open as the first tab.
   const visible = open && entered;
   const activeTab = tabs.find((tab) => tab.id === activeTabId) ?? null;
+  // Switching tabs fades the body in (motion.md); opening the panel shows directly.
+  const bodyRef = useRef<HTMLDivElement>(null);
+  useSwitchFade(bodyRef, activeTabId);
 
   const openLocalFile = useCallback(
     (file: File) => {
@@ -890,7 +894,7 @@ function SessionViewerPanelInner(
           ) : null
         }
       />
-      <div className="relative min-h-0 flex-1 overflow-hidden bg-[var(--card)]">
+      <div ref={bodyRef} className="relative min-h-0 flex-1 overflow-hidden bg-[var(--card)]">
         {activeTab?.kind === "file" ? (
           <FileTabBody source={activeTab.source} />
         ) : activeTab?.kind === "web" ? (

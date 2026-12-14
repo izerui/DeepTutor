@@ -1,7 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { subscribeNotifications, type Notification } from "@/lib/notifications";
 
@@ -15,25 +15,35 @@ import { subscribeNotifications, type Notification } from "@/lib/notifications";
  * `aria-live="polite"` so assistive tech announces new toasts as they
  * arrive, without barging in on whatever the user was reading.
  */
+// Matches the 160ms exit in docs/design/spec/motion.md (`.dt-toast[data-leaving]`).
+const EXIT_MS = 160;
+
 export default function ToastViewport() {
   const { t } = useTranslation();
   const [toasts, setToasts] = useState<Notification[]>([]);
+  const [leaving, setLeaving] = useState<ReadonlySet<number>>(() => new Set());
+
+  // Mark the toast as leaving, let the exit play, then drop it.
+  const dismiss = useCallback((id: number) => {
+    setLeaving((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+    window.setTimeout(() => {
+      setToasts((prev) => prev.filter((t) => t.id !== id));
+      setLeaving((prev) => {
+        const next = new Set(prev);
+        next.delete(id);
+        return next;
+      });
+    }, EXIT_MS);
+  }, []);
 
   useEffect(() => {
     return subscribeNotifications((toast) => {
       setToasts((prev) => [...prev, toast]);
-      const timer = window.setTimeout(() => {
-        setToasts((prev) => prev.filter((t) => t.id !== toast.id));
-      }, toast.durationMs);
-      // No cleanup needed — listener stays alive for the component's life;
-      // individual setTimeouts are GC'd after they fire.
-      void timer;
+      // The listener stays alive for the component's life; the timer is
+      // collected after it fires.
+      window.setTimeout(() => dismiss(toast.id), toast.durationMs);
     });
-  }, []);
-
-  const dismiss = (id: number) => {
-    setToasts((prev) => prev.filter((t) => t.id !== id));
-  };
+  }, [dismiss]);
 
   if (toasts.length === 0) return null;
 
@@ -47,7 +57,8 @@ export default function ToastViewport() {
       {toasts.map((toast) => (
         <div
           key={toast.id}
-          className={`pointer-events-auto flex max-w-sm items-start gap-3 rounded-lg border px-4 py-3 shadow-lg backdrop-blur-md ${toneClass(
+          data-leaving={leaving.has(toast.id) || undefined}
+          className={`dt-toast pointer-events-auto flex max-w-sm items-start gap-3 rounded-lg border px-4 py-3 shadow-lg backdrop-blur-md ${toneClass(
             toast.tone,
           )}`}
         >

@@ -417,7 +417,7 @@
   "Type:": "Tür:",
   "Topic": "Konu",
   "N/A": "Yok",
-  "Workspace": "ÇALIŞMA ALANI",
+  "Workspace": "Çalışma alanı",
   "KB": "Bilgi bankası",
   "Count:": "Sayı:",
   "Initializing": "Başlatılıyor",
@@ -7106,5 +7106,8 @@
   "What went wrong this time: {{reason}}.": "Bu seferki hata: {{reason}}.",
   "Same kind of mistake as on {{date}}.": "{{date}} tarihindekiyle aynı türden bir hata.",
   "Mistake reasons": "Hata nedenleri",
-  "Says in one sentence why a review answer was wrong.": "Tekrarda verilen bir cevabın neden yanlış olduğunu tek cümleyle söyler."
+  "Says in one sentence why a review answer was wrong.": "Tekrarda verilen bir cevabın neden yanlış olduğunu tek cümleyle söyler.",
+  "Today's": "Bugün yapılacaklar:",
+  "{{count}} things to do_one": "{{count}} iş",
+  "{{count}} things to do_other": "{{count}} iş"
 }

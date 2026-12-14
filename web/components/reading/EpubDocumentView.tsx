@@ -109,6 +109,7 @@ type EpubBook = {
   destroy: () => void;
 };
 
+// design:user-palette-start (the learner picks a highlighter colour)
 const HIGHLIGHT_COLORS: Record<string, string> = {
   yellow: "rgba(250, 220, 90, 0.55)",
   green: "rgba(140, 219, 148, 0.55)",
@@ -116,6 +117,7 @@ const HIGHLIGHT_COLORS: Record<string, string> = {
   pink: "rgba(250, 161, 199, 0.55)",
   purple: "rgba(199, 174, 250, 0.55)",
 };
+// design:user-palette-end
 
 function applyEpubDisplayPreferences(
   rendition: EpubRendition,
@@ -665,7 +667,8 @@ export function EpubDocumentView({
           {},
           undefined,
           "dt-epub-jump",
-          { fill: "rgba(99, 102, 241, 0.35)" },
+          // Highlighter yellow, as the PDF jump; the iframe cannot read CSS variables.
+          { fill: "rgba(246, 215, 122, 0.55)" },
         );
         window.setTimeout(() => {
           renditionRef.current?.annotations.remove(matches[0].cfi, "highlight");

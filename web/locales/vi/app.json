@@ -417,7 +417,7 @@
   "Type:": "Loại:",
   "Topic": "Chủ đề",
   "N/A": "N/A",
-  "Workspace": "KHÔNG GIAN LÀM VIỆC",
+  "Workspace": "Không gian làm việc",
   "KB": "Cơ sở tri thức",
   "Count:": "Số lượng:",
   "Initializing": "Đang khởi tạo",
@@ -7083,5 +7083,7 @@
   "What went wrong this time: {{reason}}.": "Lần này sai ở chỗ: {{reason}}.",
   "Same kind of mistake as on {{date}}.": "Cùng loại lỗi với ngày {{date}}.",
   "Mistake reasons": "Nguyên nhân sai",
-  "Says in one sentence why a review answer was wrong.": "Nói trong một câu vì sao câu trả lời khi ôn tập bị sai."
+  "Says in one sentence why a review answer was wrong.": "Nói trong một câu vì sao câu trả lời khi ôn tập bị sai.",
+  "Today's": "Việc hôm nay:",
+  "{{count}} things to do_other": "{{count}} việc"
 }

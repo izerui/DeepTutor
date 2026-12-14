@@ -417,7 +417,7 @@
   "Type:": "Tipo:",
   "Topic": "Tópico",
   "N/A": "Não se aplica",
-  "Workspace": "ESPAÇO DE TRABALHO",
+  "Workspace": "Espaço de trabalho",
   "KB": "BC",
   "Count:": "Quantidade:",
   "Initializing": "Inicializando",
@@ -7129,5 +7129,9 @@
   "What went wrong this time: {{reason}}.": "O que deu errado desta vez: {{reason}}.",
   "Same kind of mistake as on {{date}}.": "O mesmo tipo de erro de {{date}}.",
   "Mistake reasons": "Causas dos erros",
-  "Says in one sentence why a review answer was wrong.": "Diz numa frase por que uma resposta de revisão estava errada."
+  "Says in one sentence why a review answer was wrong.": "Diz numa frase por que uma resposta de revisão estava errada.",
+  "Today's": "Para fazer hoje:",
+  "{{count}} things to do_one": "{{count}} coisa",
+  "{{count}} things to do_many": "{{count}} coisas",
+  "{{count}} things to do_other": "{{count}} coisas"
 }

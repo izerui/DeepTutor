@@ -394,7 +394,7 @@
   "Type:": "Тип:",
   "Topic": "Тема",
   "N/A": "Н/Д",
-  "Workspace": "РОБОЧА ТЕКА",
+  "Workspace": "Робоча тека",
   "KB": "БЗ",
   "Count:": "Кількість:",
   "Initializing": "Ініціалізація",
@@ -7156,5 +7156,10 @@
   "What went wrong this time: {{reason}}.": "Що цього разу пішло не так: {{reason}}.",
   "Same kind of mistake as on {{date}}.": "Та сама помилка, що й {{date}}.",
   "Mistake reasons": "Причини помилок",
-  "Says in one sentence why a review answer was wrong.": "Одним реченням пояснює, чому відповідь під час повторення була хибною."
+  "Says in one sentence why a review answer was wrong.": "Одним реченням пояснює, чому відповідь під час повторення була хибною.",
+  "Today's": "На сьогодні:",
+  "{{count}} things to do_one": "{{count}} справа",
+  "{{count}} things to do_few": "{{count}} справи",
+  "{{count}} things to do_many": "{{count}} справ",
+  "{{count}} things to do_other": "{{count}} справи"
 }
