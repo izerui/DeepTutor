@@ -104,7 +104,8 @@ export function CourseAuthorView({
             {courses.map((course) => (
               <li key={course.id}>
                 <button type="button" onClick={() => { setSelected(course.id); setLesson(null); }}
-                  className={`w-full rounded-sm px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${selected === course.id ? "bg-[var(--muted)]" : ""}`}>
+                  aria-current={selected === course.id ? "page" : undefined}
+                  className={`w-full rounded-sm px-3 py-2 text-left text-[14px] ${selected === course.id ? "dt-content-selected" : "hover:bg-muted"}`}>
                   <span className="block truncate font-medium text-[var(--foreground)]">{course.title}</span>
                   <span className="text-[12px] text-[var(--muted-foreground)]">
                     {t(STATUS_LABEL[course.status])} · {t("{{count}} lessons", { count: course.task_count })}
@@ -126,7 +127,8 @@ export function CourseAuthorView({
               {loose.map((task) => (
                 <li key={task.id}>
                   <button type="button" onClick={() => { setSelected(null); setLesson(task.id); }}
-                    className={`w-full rounded-sm px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${lesson === task.id ? "bg-[var(--muted)]" : ""}`}>
+                    aria-current={lesson === task.id ? "page" : undefined}
+                    className={`w-full rounded-sm px-3 py-2 text-left text-[14px] ${lesson === task.id ? "dt-content-selected" : "hover:bg-muted"}`}>
                     <span className="block truncate font-medium text-[var(--foreground)]">{task.title}</span>
                     <span className="text-[12px] text-[var(--muted-foreground)]">
                       {t(KIND_LABEL[task.kind])} · {t(STATUS_LABEL[task.status])}

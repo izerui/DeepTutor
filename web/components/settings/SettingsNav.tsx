@@ -103,7 +103,7 @@ export default function SettingsNav({ onNavigate }: { onNavigate?: () => void })
                         onClick={onNavigate}
                         aria-current={active ? 'page' : undefined}
                         data-tour={`tour-nav-${page.key}`}
-                        className={`flex min-h-9 items-center gap-2.5 rounded-lg border px-2.5 py-2 text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? 'border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]' : 'border-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]'}`}
+                        className={`flex min-h-[38px] items-center gap-2.5 rounded-sm px-2.5 py-2 text-[14px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? 'dt-nav-current' : 'text-foreground hover:bg-muted'}`}
                       >
                         <Icon size={15} strokeWidth={1.8} className="shrink-0" />
                         <span>

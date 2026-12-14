@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Check, ChevronDown, Clock, Folder, Lock, Settings } from "lucide-react";
@@ -28,12 +28,19 @@ import { getPracticeSummary } from "@/lib/practice-api";
 import { practiceRoute } from "@/lib/learning-routes";
 import { activeWorkspaceId, assetPath, selectWorkspace } from "@/lib/workspace-scope";
 import Tooltip from "@/shared/ui/Tooltip";
+import { ThemePicker, ThemeToggle } from "@/components/ThemeControls";
 
 const pill =
-  "inline-flex h-9 items-center gap-1.5 rounded-full px-3.5 text-[14px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]";
+  "inline-flex h-9 items-center gap-1.5 rounded-sm px-3.5 text-[14px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)]";
 const pillIdle =
   "text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]";
-const pillActive = "bg-[var(--accent)] font-semibold text-[var(--foreground)]";
+const pillActive = "bg-card font-semibold text-primary shadow-[var(--shadow-control)]";
+const compactQuery = "(max-width: 1199px)";
+function subscribeCompact(notify: () => void) {
+  const media = window.matchMedia?.(compactQuery);
+  media?.addEventListener?.("change", notify);
+  return () => media?.removeEventListener?.("change", notify);
+}
 
 function subscribeToHistory(onChange: () => void) {
   window.addEventListener("popstate", onChange);
@@ -67,6 +74,11 @@ function usePopover(pathname: string) {
   return { open, setOpen, box };
 }
 
+function PendingNavigation() {
+  const { pending } = useLinkStatus();
+  return pending ? <span aria-hidden="true" className="dt-navigation-pending" /> : null;
+}
+
 function NavLink({
   entry,
   active,
@@ -82,6 +94,7 @@ function NavLink({
   className: string;
   children: ReactNode;
 }) {
+  const [intent, setIntent] = useState(false);
   if (locked) {
     return (
       <Tooltip label={lockedTooltip}>
@@ -95,11 +108,15 @@ function NavLink({
   return (
     <Link
       href={entry.href}
-      prefetch={false}
+      prefetch={intent ? null : false}
+      onMouseEnter={() => setIntent(true)}
+      onFocus={() => setIntent(true)}
+      onTouchStart={() => setIntent(true)}
       aria-current={active ? "page" : undefined}
       className={className}
     >
       {children}
+      <PendingNavigation />
     </Link>
   );
 }
@@ -158,14 +175,18 @@ export default function TopNav() {
 
   const lockedTooltip = t("Locked — contact your administrator to get access.") as string;
   const isLocked = (entry: TopNavEntry) => (entry.requires ? !has(entry.requires) : false);
-  const activeMore = MORE_NAV.find((entry) => isTopNavActive(pathname, entry));
+  const compact = useSyncExternalStore(subscribeCompact,
+    () => window.matchMedia?.(compactQuery).matches ?? false, () => false);
+  const topEntries = compact ? TOP_NAV.slice(0, 2) : TOP_NAV;
+  const moreEntries = compact ? [...TOP_NAV.slice(2), ...MORE_NAV] : MORE_NAV;
+  const activeMore = moreEntries.find((entry) => isTopNavActive(pathname, entry));
   const settingsActive = pathname === "/settings" || pathname.startsWith("/settings/");
   // Administration has its own top-level entry, as in the prototype; the home is the same for everyone.
   const { enabled: authEnabled, isAdmin } = useAuthStatus();
   const adminActive = pathname === "/admin" || pathname.startsWith("/admin/");
 
   return (
-    <header className="flex h-[60px] shrink-0 items-center gap-6 border-b border-[var(--border)] bg-[var(--background)] px-6">
+    <header className="dt-top-nav flex h-[60px] shrink-0 items-center gap-6 border-b border-[var(--border)] bg-[var(--background)] px-6">
       <Link href="/start" prefetch={false} className="flex shrink-0 items-center gap-2.5">
         <Image
           src={assetPath("/logo.png")}
@@ -179,7 +200,7 @@ export default function TopNav() {
       </Link>
 
       <nav aria-label={t("Main navigation") as string} className="flex min-w-0 items-center gap-1">
-        {TOP_NAV.map((entry) => {
+        {topEntries.map((entry) => {
           const active = isTopNavActive(pathname, entry);
           return (
             <NavLink
@@ -203,7 +224,7 @@ export default function TopNav() {
             onClick={() => setMoreOpen((value) => !value)}
             className={`${pill} ${activeMore ? pillActive : pillIdle}`}
           >
-            {activeMore ? t(activeMore.label) : t("More")}
+            {activeMore && !compact ? t(activeMore.label) : t("More")}
             <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" />
           </button>
           {moreOpen ? (
@@ -211,7 +232,7 @@ export default function TopNav() {
               role="menu"
               className="absolute left-0 top-full z-50 mt-2 grid w-[440px] grid-cols-2 gap-1 rounded-2xl border border-[var(--border)] bg-[var(--popover)] p-2 shadow-[var(--shadow-raised)]"
             >
-              {MORE_NAV.map((entry) => {
+              {moreEntries.map((entry) => {
                 const active = isTopNavActive(pathname, entry);
                 const Icon = entry.icon;
                 return (
@@ -249,6 +270,7 @@ export default function TopNav() {
       </nav>
 
       <div className="ml-auto flex shrink-0 items-center gap-2">
+        <ThemeToggle />
         {workspaces.length > 0 ? (
           <div ref={wsBox} className="relative">
             <button
@@ -324,7 +346,7 @@ export default function TopNav() {
                   size={28}
                   suppressTitle
                 />
-                <span className="max-w-[140px] truncate">{auth.username}</span>
+                <span className="hidden max-w-[140px] truncate xl:inline">{auth.username}</span>
               </>
             ) : (
               <>
@@ -355,6 +377,7 @@ export default function TopNav() {
                 <span>{t("Settings")}</span>
               </Link>
               <AdminLink />
+              <ThemePicker />
               <LogoutButton />
               <div className="mt-1 border-t border-[var(--border)] pt-1">
                 <VersionBadge withLabel />

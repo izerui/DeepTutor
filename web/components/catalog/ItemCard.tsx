@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
 import type { CatalogEntry } from "@/lib/catalog-api";
+import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 
 import { authorHref, authorLabel, itemHref, kindLabel } from "./catalog-format";
 import { FavoriteButton } from "./FavoriteButton";
@@ -42,8 +43,9 @@ export function ItemCard({
   const rated = entry.rating != null && (entry.rating_count ?? 0) > 0;
   // The title link covers the card; the author's name links to their page above it (spec 2026-11-06 §2).
   return (
-    <div className="relative flex min-w-0 flex-col gap-1.5 rounded-lg border border-[var(--border)] p-3 transition-colors hover:border-[var(--ring)]" data-testid="market-card">
+    <div className="dt-lift relative flex min-w-0 flex-col gap-2.5 rounded-lg border border-[var(--border-soft)] bg-card p-5" data-testid="market-card">
       <span className="flex items-center gap-1.5 pr-7 text-[12px] text-[var(--muted-foreground)]">
+        <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={40} />
         <Icon size={13} aria-hidden />
         {kindLabel(entry.kind, t)}
         {entry.updated && (
@@ -59,7 +61,7 @@ export function ItemCard({
         )}
       </span>
       <Link href={itemHref(entry.kind, entry.id)}
-        className="line-clamp-2 text-[14px] font-medium text-[var(--foreground)] after:absolute after:inset-0 after:rounded-lg after:content-['']">
+        className="line-clamp-2 font-serif text-[18px] font-bold leading-snug text-foreground after:absolute after:inset-0 after:rounded-lg after:content-['']">
         {entry.title}
       </Link>
       {entry.owner_id ? (

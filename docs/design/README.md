@@ -54,7 +54,7 @@
 | 账号与管理 | 个人资料、设置、管理 |
 | 其他 | 手机端 |
 
-## 双主题原型（2026-12-12，待验收）
+## 双主题（2026-12-12，正式前端迁移中）
 
 学习路径回归：根目录执行 `CHROME_CHANNEL=chrome node docs/design/check-learning.mjs`，覆盖首页发送、聊天页码、弹窗焦点、阅读资料切换、答题、手机重练、市场 15 项详情及阅读与试读按钮的内部宽度。市场和详情共享 `prototype/assets/catalog.js`。
 
@@ -71,7 +71,7 @@
 
 交互巡检在根目录运行 `node docs/design/check-interaction-states.mjs` 和 `node docs/design/check-interaction-states.mjs --dark`，可加 `--page market` 缩小范围。沿用 Open Web Agents 的脚本，使用 `web` 的 Playwright，临时服务只提供原型和字体。`design-check.config.json` 只配置交互巡检；设计参数检查仍使用 `web` 原有脚本。
 
-视觉与交互参照 MaaS 和 Open Web Agents。保留学习任务、伙伴头像、宋体标题和对照阅读。正式实现未迁移。`prototype-overview/` 仅供历史对照。
+视觉与交互参照 MaaS 和 Open Web Agents。保留学习任务、伙伴头像、宋体标题和对照阅读。用户已确认开始迁入正式实现，范围见 `spec/gaps.md`。`prototype-overview/` 仅供历史对照。
 
 - `prototype/assets/theme.js` 在首屏绘制前读取主题；`base.css` 定义两套颜色，`interaction.css` 管理公共反馈和宽屏布局。
 - [动效规则](spec/motion.md) 记录触发条件；`frontend-effects/` 是效果词典，不是必做清单。

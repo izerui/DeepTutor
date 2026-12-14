@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 
 import { render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import ThemeScript from "@/components/ThemeScript";
 import {
@@ -31,13 +31,30 @@ function runThemeScript() {
 afterEach(() => {
   localStorage.clear();
   document.documentElement.className = "";
+  delete document.documentElement.dataset.theme;
+  vi.unstubAllGlobals();
 });
 
-describe("single warm-paper palette", () => {
-  it("resolves every legacy preference to the one palette", () => {
-    for (const legacy of ["system", "dark", "glass", "snow", "light", null] as const) {
-      expect(resolveTheme(legacy)).toBe("light");
-    }
+describe("learning themes", () => {
+  it("follows system changes unless a local preference overrides them", () => {
+    const media = Object.assign(new EventTarget(), { matches: true });
+    vi.stubGlobal("matchMedia", () => media);
+    localStorage.setItem("deeptutor-theme", "light");
+    runThemeScript();
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(initializeTheme()).toBe("dark");
+    const stop = subscribeToThemeChanges(() => {});
+    media.matches = false;
+    media.dispatchEvent(new Event("change"));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    setTheme("light");
+    media.matches = true;
+    media.dispatchEvent(new Event("change"));
+    expect(document.documentElement.dataset.theme).toBe("light");
+    setTheme("system");
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(resolveTheme("snow")).toBe("light");
+    stop();
   });
 
   it("clears palette classes left by older builds on startup", () => {
@@ -48,7 +65,7 @@ describe("single warm-paper palette", () => {
     expect(legacyClassesOnHtml()).toEqual([]);
   });
 
-  it("never applies a dark palette, even when asked for a legacy one", () => {
+  it("switches live and accepts a legacy palette", () => {
     const seen: string[] = [];
     const unsubscribe = subscribeToThemeChanges((theme) => seen.push(theme));
 
@@ -57,32 +74,32 @@ describe("single warm-paper palette", () => {
 
     expect(legacyClassesOnHtml()).toEqual([]);
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
-    expect(seen).toEqual(["light", "light"]);
+    expect(seen).toEqual(["dark", "light"]);
     unsubscribe();
   });
 });
 
 describe("theme script before hydration", () => {
-  it("removes stale palette classes and stores the single palette", () => {
+  it("paints the saved palette without replacing it", () => {
     document.documentElement.classList.add("dark", "theme-snow");
     localStorage.setItem(THEME_STORAGE_KEY, "dark");
 
     runThemeScript();
 
-    expect(legacyClassesOnHtml()).toEqual([]);
-    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("light");
+    expect(legacyClassesOnHtml()).toEqual(["dark"]);
+    expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
   });
 });
 
 describe("appearance settings", () => {
-  it("does not offer a theme picker", () => {
+  it("offers the same theme picker as the account menu", () => {
     const source = readFileSync(
       path.join(process.cwd(), "features", "settings", "sections", "AppearanceSettingsSection.tsx"),
       "utf8",
     );
 
     expect(source).not.toMatch(/ThemePreviewCard/);
-    expect(source).not.toMatch(/updateTheme/);
+    expect(source).toContain("<ThemePicker");
     expect(source).not.toMatch(/t\("Glass"\)/);
   });
 

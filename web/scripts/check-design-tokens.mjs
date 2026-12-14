@@ -64,6 +64,23 @@ const CODE_TOKEN_MAP = {
   "--bubble-user": "user-bubble",
 };
 
+// Frontend aliases share the same two palettes as the confirmed prototype.
+const PALETTE_GROUPS = {
+  bg: "background", ink: "foreground card-foreground popover-foreground secondary-foreground accent-foreground",
+  card: "card popover surface-raised", band: "secondary", btn: "primary",
+  contrast: "primary-foreground destructive-foreground", pressed: "primary-hover",
+  inset: "inset", "inset-line": "inset-border", line: "border input", line2: "border-soft",
+  hover: "surface-hover surface-well muted", selected: "accent selected bubble-user",
+  soft: "surface-subtle", strong: "border-hover", disabled: "disabled",
+  sub: "muted-foreground faint", text: "ink-secondary ink-tag", ring: "ring",
+  ok: "success success-foreground", okbg: "success-surface", goodline: "success-line",
+  warn: "warning", warnt: "warning-foreground fresh-text", warnbg: "warning-surface fresh-tag",
+  warnline: "warning-line", bad: "destructive error-text", badbg: "error-soft",
+  badline: "error-line", fresh: "fresh",
+};
+const themeAliases = Object.entries(PALETTE_GROUPS).flatMap(([token, names]) =>
+  names.split(" ").map(name => [`--${name}`, token]));
+
 function parseFrontMatter(md) {
   const m = md.match(/^---\n([\s\S]*?)\n---\n/);
   if (!m) throw new Error("DESIGN.md 开头没有 --- 包起来的参数块");
@@ -143,6 +160,18 @@ function copyProblems(line) {
 }
 
 if (WRITE) {
+  if (!PROTOTYPE_ONLY) {
+    const file = join(WEB, "app/globals.css");
+    const blocks = ["light", "dark"].map(mode => {
+      const selector = mode === "light" ? ":root" : ':root[data-theme="dark"]';
+      const declarations = themeAliases.map(([name, token]) =>
+        `    ${name}: ${colors[`prototype.${mode}.${token}`]};`);
+      return `  ${selector} {\n    color-scheme: ${mode};\n${declarations.join("\n")}\n  }`;
+    });
+    const css = readFileSync(file, "utf8");
+    writeFileSync(file, css.replace(/(\/\* PALETTES:BEGIN \*\/\n)[\s\S]*?(  \/\* PALETTES:END \*\/)/,
+      `$1${blocks.join("\n\n")}\n$2`));
+  }
   const data = {
     colors,
     typography: tokens.typography,
@@ -195,13 +224,23 @@ for (const [k, v] of Object.entries(colors)) {
 if (!PROTOTYPE_ONLY) {
   // 5：代码颜色变量
   const css = readFileSync(join(WEB, "app/globals.css"), "utf8");
-  const themeBlock = css.match(/:root\s*\{[^}]*--background:[\s\S]*?\n {2}\}/)?.[0] ?? "";
+  const light = css.match(/:root\s*\{[^}]*--background:[\s\S]*?\n {2}\}/)?.[0] ?? "";
+  const dark = css.match(/:root\[data-theme="dark"\]\s*\{[^}]*--background:[\s\S]*?\n {2}\}/)?.[0] ?? "";
+  for (const [mode, block] of Object.entries({ light, dark })) {
+    for (const [name, token] of themeAliases) {
+      const actual = block.match(new RegExp(`\\s${name}:\\s*(#[0-9a-fA-F]{6});`))?.[1];
+      const key = `prototype.${mode}.${token}`;
+      if (!actual || actual.toUpperCase() !== colors[key]?.toUpperCase())
+        problems.push(`globals.css ${mode} ${name} 与 DESIGN.md colors.${key} 不一致`);
+    }
+  }
+  const themeBlock = css.match(/\/\* FIXED:BEGIN \*\/[\s\S]*?\/\* FIXED:END \*\//)?.[0] ?? "";
   const sameName = Object.fromEntries(
     Object.keys(colors)
       .filter((k) => !k.includes(".") && new RegExp(`\\s--${k}:`).test(themeBlock) && !(`--${k}` in CODE_TOKEN_MAP))
       .map((k) => [`--${k}`, k]),
   );
-  for (const [cssVar, key] of Object.entries({ ...CODE_TOKEN_MAP, ...sameName })) {
+  for (const [cssVar, key] of Object.entries(sameName)) {
     const m = themeBlock.match(new RegExp(`\\s${cssVar}:\\s*(#[0-9a-fA-F]{6})`));
     const want = colors[key]?.toUpperCase();
     if (!m) problems.push(`globals.css 缺少 ${cssVar}（对应 DESIGN.md colors.${key}）`);

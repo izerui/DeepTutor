@@ -69,7 +69,7 @@ export default function SubjectSidebar({
                 aria-current={active ? "page" : undefined}
                 className={`flex items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-colors ${
                   active
-                    ? "border-[var(--border)] bg-[var(--card)] shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+                    ? "dt-content-selected border-transparent"
                     : "border-transparent hover:bg-[var(--secondary)]"
                 }`}
               >

@@ -75,8 +75,8 @@ export function AdminSidebar() {
           return (
             <Link key={item.href} href={item.href} prefetch={false}
               aria-current={active ? "page" : undefined}
-              className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] transition-colors ${
-                active ? "bg-[var(--accent)] font-semibold text-[var(--foreground)]" : "text-[var(--foreground)] hover:bg-[var(--secondary)]"
+              className={`flex min-h-[38px] items-center gap-2.5 rounded-sm px-2.5 py-2 text-[14px] font-medium transition-colors ${
+                active ? "dt-nav-current" : "text-foreground hover:bg-muted"
               }`}>
               <Icon size={16} strokeWidth={1.7} className="shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />
               <span className="min-w-0 truncate">{t(item.label)}</span>

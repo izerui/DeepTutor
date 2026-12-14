@@ -61,7 +61,7 @@ export function SubjectStageTabs({
     materials: [t("Materials"), t("{{count}} items", { count: counts.materials }), "text-[var(--muted-foreground)]"],
   };
   return (
-    <div role="tablist" aria-label={t("Subject stages") as string} className="inline-flex max-w-full flex-wrap gap-0.5 rounded-full bg-[var(--muted)] p-[3px]">
+    <div role="tablist" aria-label={t("Subject stages") as string} className="dt-segment inline-flex max-w-full flex-wrap gap-0.5 rounded-sm bg-muted p-[3px]">
       {SUBJECT_STAGES.map((key) => {
         const [name, status, tone] = label[key];
         const on = stage === key;
@@ -72,8 +72,8 @@ export function SubjectStageTabs({
             role="tab"
             aria-selected={on}
             onClick={() => onStage(key)}
-            className={`flex h-[34px] items-center gap-1.5 rounded-full px-3.5 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
-              on ? "bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            className={`flex min-h-[34px] items-center gap-1.5 px-3 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+              on ? "bg-card text-foreground shadow-[var(--shadow-control)]" : "text-muted-foreground hover:text-foreground"
             }`}
           >
             {name}

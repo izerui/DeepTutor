@@ -94,7 +94,7 @@ export function useSetupSync(
           );
         }
         const theme = asTheme(payload.theme);
-        if (theme) setTheme(theme);
+        if (theme && fresh.some(id => id.startsWith("interface.theme:"))) setTheme(theme);
       } catch {
         // A preference that failed to refresh is a cosmetic miss: the value is
         // stored server-side and the next load picks it up.

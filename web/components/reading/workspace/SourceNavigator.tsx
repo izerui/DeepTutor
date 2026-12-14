@@ -270,7 +270,7 @@ export function SourceNavigator({
                     key={row.bookmark_id}
                     className={`group flex items-center gap-1 rounded-sm transition ${
                       activeLocator === row.locator
-                        ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
+                        ? "dt-content-selected"
                         : "text-[var(--foreground)] hover:bg-[var(--muted)]"
                     }`}
                   >
@@ -342,9 +342,9 @@ export function SourceNavigator({
                   return (
                     <li key={candidate.material_id} className="mb-1">
                       <div
-                        className={`flex items-center gap-1 rounded-lg border transition ${
+                        className={`flex items-center gap-1 rounded-sm border transition-colors ${
                           active
-                            ? "border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                            ? "dt-content-selected border-transparent"
                             : "border-transparent text-[var(--foreground)] hover:bg-[var(--muted)]"
                         }`}
                       >
@@ -352,14 +352,14 @@ export function SourceNavigator({
                           type="button"
                           onClick={() => selectMaterial(candidate)}
                           aria-current={active ? "true" : undefined}
-                          className="flex min-w-0 flex-1 items-start gap-2 px-2.5 py-2.5 text-left"
+                          className="flex min-h-[46px] min-w-0 flex-1 items-center gap-2.5 px-2.5 py-2 text-left"
                         >
                           {busy ? (
                             <Loader2 size={14} className="mt-[3px] shrink-0 animate-spin text-[var(--muted-foreground)]" />
                           ) : (
-                            <MaterialIcon size={14} className="mt-[3px] shrink-0 text-[var(--muted-foreground)]" />
+                            <MaterialIcon size={16} className={active ? "shrink-0 text-primary" : "shrink-0 text-muted-foreground"} />
                           )}
-                          <span className={`line-clamp-2 min-w-0 text-[14px] leading-[1.45] ${active ? "font-semibold" : ""}`}>
+                          <span className="line-clamp-2 min-w-0 text-[14px] leading-[1.35]">
                             {candidate.title || candidate.filename}
                           </span>
                         </button>
@@ -419,7 +419,7 @@ export function SourceNavigator({
                                 }
                                 className={`mb-0.5 flex w-full gap-2 rounded-sm px-2 py-2 text-left transition ${
                                   activeLocator === row.locator
-                                    ? "bg-[var(--accent)] text-[var(--foreground)]"
+                                    ? "dt-content-selected"
                                     : "text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
                                 }`}
                               >
@@ -601,7 +601,7 @@ export function WorkspaceOutlineBranch({
             <div
               className={`group flex items-center gap-1 rounded-sm transition ${
                 active
-                  ? "bg-[var(--accent)] font-medium text-[var(--foreground)]"
+                  ? "dt-content-selected"
                   : "text-[var(--foreground)] hover:bg-[var(--muted)]"
               }`}
             >

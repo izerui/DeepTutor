@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
-import { PageHeader, pageGridClass, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { PageHeader, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { marketQueryString, searchMarket, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
 
 import { catalogError } from "./catalog-format";
@@ -127,7 +127,11 @@ export default function MarketBrowser() {
             </p>
           )}
           {!result && loading ? (
-            <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
+            <div aria-busy="true" className="dt-loading-grid">
+              {Array.from({length: 8}, (_, index) => (
+                <div key={index} aria-hidden className="min-h-[210px] rounded-lg border border-[var(--border-soft)]" />
+              ))}
+            </div>
           ) : result && result.items.length === 0 ? (
             !query.favorites && !hasConditions(query) ? (
               // Polish batch §4: an empty market invites the first content.
@@ -156,7 +160,7 @@ export default function MarketBrowser() {
             )
           ) : (
             <div className="dt-page-container">
-            <div className={pageGridClass(3)} aria-busy={loading}>
+            <div className="dt-loading-grid" aria-busy={loading} inert={loading}>
               {(result?.items ?? []).map((entry) => (
                 <ItemCard key={`${entry.kind}:${entry.id}`} entry={entry} nameOf={nameOf} classificationOf={classificationOf}
                   onFavoriteChanged={(favorited) => {

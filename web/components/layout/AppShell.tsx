@@ -15,6 +15,7 @@ import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useDevice } from "@/hooks/useDevice";
 import TopNav from "@/components/layout/TopNav";
+import { ThemeToggle } from "@/components/ThemeControls";
 import type { ReactNode } from "react";
 
 /* Lets the sidebar dismiss the drawer after a nav click without every layout
@@ -133,6 +134,7 @@ export default function AppShell({ sidebar, children }: AppShellProps) {
                 DeepTutor
               </span>
             </Link>
+            <div className="ml-auto"><ThemeToggle /></div>
           </div>
 
           <div className="min-h-0 flex-1 overflow-hidden">{children}</div>

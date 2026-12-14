@@ -42,7 +42,7 @@ beforeEach(() => {
   draftLocation.current = { workspaceId: "ws_test", pathname: "/chat" };
 });
 
-function Harness({ onSend = () => {} }: { onSend?: (content: string) => void }) {
+function Harness({ onSend = () => {}, takePrompt }: { onSend?: (content: string) => void; takePrompt?: () => string }) {
   const composerRef = useRef<HTMLDivElement>(null);
   const capMenuRef = useRef<HTMLDivElement>(null);
   const capBtnRef = useRef<HTMLButtonElement>(null);
@@ -51,6 +51,7 @@ function Harness({ onSend = () => {} }: { onSend?: (content: string) => void }) 
   const dragCounter = useRef(0);
   return (
     <ChatComposer
+      takePendingPrompt={takePrompt}
       composerRef={composerRef}
       capMenuRef={capMenuRef}
       capBtnRef={capBtnRef}
@@ -415,6 +416,16 @@ it("review: preserves typing when navigation precedes draft read", async () => {
   await act(async () => { resolveRead({text:"stored", attachments:[]}); });
   expect(drafts.save).toHaveBeenCalledWith({text:"stored\nnew input", attachments:[]}, "ws_test", "/chat");
 });
+it("adds a handed-off question once, alongside the stored draft, under StrictMode", async () => {
+  drafts.read.mockResolvedValue({text:"stored", attachments:[]});
+  drafts.save.mockResolvedValue(undefined);
+  const take = vi.fn(() => "question");
+  render(<StrictMode><Harness takePrompt={take} /></StrictMode>);
+  await act(async () => {});
+  expect(screen.getByRole("textbox")).toHaveValue("stored\nquestion");
+  expect(take).toHaveBeenCalledTimes(1);
+});
+
 it("review: restores the draft under StrictMode", async () => {
   drafts.read.mockResolvedValue({text:"stored", attachments:[]});
   drafts.save.mockResolvedValue(undefined);

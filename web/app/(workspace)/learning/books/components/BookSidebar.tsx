@@ -382,7 +382,7 @@ export default function BookSidebar({
                         page.parent_page_id ? "pl-6 text-[13px]" : "pl-2.5"
                       } ${
                         active
-                          ? "border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
+                          ? "dt-content-selected border-transparent"
                           : isOverview
                             ? "border-dashed border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)]"
                             : "border-transparent text-[var(--foreground)] hover:bg-[var(--muted)]"
@@ -426,7 +426,7 @@ export default function BookSidebar({
                                 aria-current={current ? "location" : undefined}
                                 className={`flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[13px] leading-snug transition ${
                                   current
-                                    ? "bg-[var(--muted)] font-medium text-[var(--foreground)]"
+                                    ? "dt-content-selected"
                                     : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                                 }`}
                               >

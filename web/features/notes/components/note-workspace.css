@@ -465,12 +465,11 @@ a.dt-note-crumb:hover {
   transition: background-color 100ms;
 }
 .dt-note-tree-row:hover {
-  background: var(--accent, var(--secondary));
+  background: var(--surface-hover);
 }
 .dt-note-tree-row.is-current {
-  border-color: var(--border);
-  background: var(--card);
-  font-weight: 600;
+  position: relative;
+  background: var(--selected);
 }
 .dt-note-tree-row a {
   display: flex;

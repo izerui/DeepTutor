@@ -13,6 +13,7 @@ import { useTranslation } from "react-i18next";
 import type { CodeBlockThemeId } from "@/components/common/code-block-themes";
 import { CODE_BLOCK_THEME_OPTIONS } from "@/components/common/code-block-themes";
 import { Toggle } from "@/components/settings/Toggle";
+import { ThemePicker } from "@/components/ThemeControls";
 import { useUiSettings } from "@/features/settings/store";
 import {
   SettingRow,
@@ -78,6 +79,7 @@ export default function AppearanceSettingsPage() {
         )}
       />
 
+      <SettingRow title={t("Theme")} control={<ThemePicker />} />
       <SettingSection
         title={t("Learning text")}
         description={t(

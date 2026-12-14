@@ -32,6 +32,28 @@ const toneText: Record<TodayRow["tone"], string> = {
   plain: "text-[var(--muted-foreground)]",
 };
 
+function TodayStat({ value, label }: { value: number; label: string }) {
+  const [initial] = useState(value);
+  const [count, setCount] = useState(value);
+  useEffect(() => {
+    if (!initial || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const start = performance.now();
+    let frame = requestAnimationFrame(tick);
+    function tick(now: number) {
+      const progress = Math.min(1, Math.max(0, (now - start) / 700));
+      setCount(Math.round(initial * (1 - (1 - progress) ** 3)));
+      if (progress < 1) frame = requestAnimationFrame(tick);
+    }
+    return () => cancelAnimationFrame(frame);
+  }, [initial]);
+  return (
+    <div className="dt-stat min-w-[96px] rounded-lg border border-border bg-card px-4 py-2.5">
+      <div className="font-serif text-[24px] font-bold leading-tight tabular-nums">{initial === value ? count : value}</div>
+      <div className="text-[12px] text-muted-foreground">{label}</div>
+    </div>
+  );
+}
+
 /**
  * "What to do today": due reviews first, then questions still wrong, then
  * open lessons from joined courses, then mastery paths to continue — the same
@@ -46,6 +68,7 @@ export default function HomeToday({
 }) {
   const { t } = useTranslation();
   const [summary, setSummary] = useState<PracticeSummary | null>(null);
+  const [selection, setSelection] = useState<string | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -103,15 +126,16 @@ export default function HomeToday({
     });
   }
 
+  const current = rows.find(row => row.key === selection) ?? rows[0];
   return (
     <section
       aria-labelledby="home-today"
-      className="rounded-4xl bg-[var(--secondary)] px-6 py-8 md:px-10"
+      className="-mx-6 bg-secondary px-6 py-8 md:-mx-9 md:px-9 md:py-12"
       data-testid="home-today"
     >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 id="home-today" className="font-serif text-[28px] font-bold text-[var(--foreground)]">
+          <h2 id="home-today" className="font-serif text-[28px] font-bold text-foreground md:text-[36px]">
             {t("What to do today")}
           </h2>
           <p className="mt-1 text-[14px] text-[var(--muted-foreground)]">
@@ -120,14 +144,8 @@ export default function HomeToday({
         </div>
         {summary ? (
           <div className="flex gap-2.5">
-            <div className="min-w-[96px] rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5">
-              <div className="font-serif text-[22px] font-bold leading-tight">{due}</div>
-              <div className="text-[12px] text-[var(--muted-foreground)]">{t("Needs Review")}</div>
-            </div>
-            <div className="min-w-[96px] rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-2.5">
-              <div className="font-serif text-[22px] font-bold leading-tight">{wrong}</div>
-              <div className="text-[12px] text-[var(--muted-foreground)]">{t("Mistakes")}</div>
-            </div>
+            <TodayStat value={due} label={t("Needs Review")} />
+            <TodayStat value={wrong} label={t("Mistakes")} />
           </div>
         ) : null}
       </div>
@@ -137,12 +155,15 @@ export default function HomeToday({
           {t("Nothing to do right now.")}
         </p>
       ) : (
-        <ul className="mt-6 grid gap-2.5 md:grid-cols-2">
+        <div className="dt-today mt-6 grid overflow-hidden rounded-lg border border-[var(--border-soft)] bg-card shadow-[var(--shadow-card)]">
+        <ul className="space-y-1 bg-[var(--inset)] p-3 md:border-r md:border-border md:p-5">
           {rows.map((row) => (
             <li key={row.key}>
-              <Link
-                href={row.href}
-                className="flex items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 transition-shadow hover:shadow-[0_8px_24px_rgba(60,50,30,0.07)]"
+              <button
+                type="button"
+                aria-pressed={current === row}
+                onClick={() => setSelection(row.key)}
+                className={`flex w-full items-center gap-3 rounded-sm border border-transparent p-2.5 text-left transition-colors ${current === row ? "dt-content-selected" : "hover:bg-muted"}`}
               >
                 <TutorFace kind={row.face} size={36} />
                 <span className="min-w-0 flex-1">
@@ -150,10 +171,19 @@ export default function HomeToday({
                   <span className={`block truncate text-[12.5px] ${toneText[row.tone]}`}>{row.detail}</span>
                 </span>
                 <ChevronRight size={16} className="text-[var(--muted-foreground)]" aria-hidden="true" />
-              </Link>
+              </button>
             </li>
           ))}
         </ul>
+        <div key={current.key} className={`min-w-0 self-center p-6 md:px-12 ${selection ? "dt-change" : ""}`}>
+          <TutorFace kind={current.face} size={52} />
+          <h3 className="mt-4 break-words font-serif text-[22px] font-bold">{current.title}</h3>
+          <p className={`mt-2 text-[14px] ${toneText[current.tone]}`}>{current.detail}</p>
+          <Link href={current.href} className="dt-action mt-5 inline-flex min-h-10 items-center gap-2 rounded-sm bg-primary px-4 text-[14px] font-medium text-primary-foreground">
+            {t("Continue learning")}<ChevronRight size={16} aria-hidden />
+          </Link>
+        </div>
+        </div>
       )}
     </section>
   );

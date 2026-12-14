@@ -86,11 +86,23 @@ await step("chat quote", async () => {
   await page.waitForURL(/\/chat\/[^/?]+/);
   await page.reload({ waitUntil: "load" });
   await passage.waitFor({ timeout: 90000 });
-  const box = await passage.boundingBox();
-  await page.mouse.move(box.x + 2, box.y + box.height / 2);
-  await page.mouse.down();
-  await page.mouse.move(box.x + box.width - 2, box.y + box.height / 2, { steps: 10 });
-  await page.mouse.up();
+  await page.evaluate(() => document.fonts.ready);
+  // The trace can finish loading above the answer while the pointer is down.
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await passage.scrollIntoViewIfNeeded();
+    const box = await passage.evaluate(el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getBoundingClientRect().toJSON();
+    });
+    await page.mouse.move(box.x + 1, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 1, box.y + box.height / 2, { steps: 10 });
+    await page.mouse.up();
+    if (await page.evaluate(() => window.getSelection()?.toString().includes("第二步"))) break;
+    await page.waitForTimeout(600);
+  }
+  check("the selected passage is the target sentence", await page.evaluate(() => window.getSelection()?.toString().includes("第二步")));
   await page.getByRole("button", { name: "Add to chat" }).first().click();
   await send("QUOTE-CHECK 为什么这里要令导数为 0？");
   await page.getByText("收到引用").first().waitFor({ timeout: 90000 });
@@ -124,8 +136,12 @@ await step("mastery question", async () => {
   await page.getByText("x 的四次方在 x=1 处的导数是多少？").first().waitFor({ timeout: 120000 });
   check("tutor poses a question card", true);
   await shot("2-question");
-  await page.getByRole("button", { name: /^[AB]\s*3$/ }).click();
-  await page.getByRole("button", { name: "Submit" }).first().click();
+  const choice = page.getByRole("button", { name: /^[AB]\s*3$/ }).last();
+  const submit = page.getByRole("button", { name: "Submit", exact: true }).last();
+  await choice.click();
+  await page.waitForTimeout(500);
+  if (!await submit.isEnabled()) await choice.click();
+  await submit.click();
   await page.waitForTimeout(8000);
   await shot("2-answered");
   const report = (await json(await api.get(`${F}/api/mastery-paths/progress/${pathId}/objectives/${kpId}`))).objective;
@@ -169,7 +185,14 @@ await step("course next step", async () => {
   await shot("4-course");
   const top = state.next_steps[0];
   check("course recommends continuing this path", top.kind === "continue_path" && top.path_id === pathId);
-  await page.getByRole("button", { name: "Keep going" }).click();
+  const todayAction = async (label) => {
+    await page.getByRole("button", { name: "Today's list" }).click();
+    const action = page.getByRole("dialog").getByRole("button", { name: label, exact: true }).first();
+    await action.waitFor();
+    return action;
+  };
+  await (await todayAction("Continue")).click();
+  await page.waitForURL(url => url.pathname.includes(pathId), {timeout: 120000});
   await page.locator("textarea").first().waitFor({ timeout: 120000 });
   await page.waitForTimeout(4000);
   await page.locator("textarea").first().fill("");
@@ -193,7 +216,7 @@ await step("course next step", async () => {
   const next = (await courseState()).next_steps[0];
   check("course prioritises the new mistake", ["practice_review", "open_mistakes"].includes(next.kind));
   await visit(`${F}/courses/${courseId}`);
-  await page.getByRole("button", { name: next.kind === "practice_review" ? "Start review" : "Work through them" }).first().waitFor();
+  await todayAction(next.kind === "practice_review" ? "Go review" : "Go work on them");
   const homePractice = page.getByRole("region", { name: "What needs your attention" }).getByRole("link", { name: /Practice/i });
   await visit(`${F}/learning`);
   await homePractice.waitFor();
@@ -207,7 +230,7 @@ await step("course next step", async () => {
   check("retrying the review counts once", reviewed.evidence.filter(item => item.evidence_id === `practice:${data.request_id}`).length === 1);
   check("course clears the new mistake after review", (await courseState()).question_bank.wrong === 0);
   await visit(`${F}/courses/${courseId}`);
-  await page.getByRole("button", { name: "Keep going" }).waitFor();
+  await todayAction("Continue");
   await visit(`${F}/learning`);
   await page.locator("#learning-recent").waitFor();
   check("learning home clears due practice after review", await homePractice.count() === 0);

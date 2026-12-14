@@ -624,33 +624,10 @@ export default function ChatWorkspace() {
     prefillInputRef.current?.(text);
   }, []);
 
-  // A message handed over by another page (Settings' "set up with DeepTutor"
-  // button). Prefilled rather than sent: the user reads what will be asked and
-  // presses enter themselves. Consumed once, so a refresh does not retype it.
-  //
-  // Retried on a short bounded schedule rather than fired once: the composer
-  // installs its prefill bridge from its own effect, and it is not mounted at
-  // all while a session is still loading. A single attempt would land on a null
-  // ref and drop the message silently — the user arrives from Settings at an
-  // empty box with no idea the button did anything.
-  useEffect(() => {
-    // Two producers: the Settings hub writes the unscoped slot, and a Course
-    // Study hand-off to chat writes the "chat" one.
-    const pending = consumePendingPrompt() || consumePendingPrompt("chat");
-    if (!pending) return;
-    let attempts = 0;
-    let timer: ReturnType<typeof setTimeout>;
-    const attempt = () => {
-      if (prefillInputRef.current) {
-        handlePrefillComposer(pending);
-        return;
-      }
-      if (attempts++ >= 20) return; // ~2s, then give up quietly
-      timer = setTimeout(attempt, 100);
-    };
-    timer = setTimeout(attempt, 0);
-    return () => clearTimeout(timer);
-  }, [handlePrefillComposer]);
+  const takePendingPrompt = useCallback(
+    () => consumePendingPrompt("chat") || consumePendingPrompt(),
+    [],
+  );
 
   // A clickable node inside an inlined visualization SVG (data-prompt) — and the
   // html widget's sendPrompt bridge — dispatch this window event; mirror it into
@@ -3053,6 +3030,7 @@ export default function ChatWorkspace() {
                 onSelectCapability={handleSelectCapability}
                 onCancelStreaming={cancelStreamingTurn}
                 prefillInputRef={prefillInputRef}
+                takePendingPrompt={takePendingPrompt}
                 queueWhileStreaming
                 inputFooter={
                   <QueuedMessages

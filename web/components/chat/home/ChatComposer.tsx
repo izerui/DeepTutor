@@ -340,6 +340,7 @@ export default memo(function ChatComposer({
   onSelectCapability,
   onCancelStreaming,
   prefillInputRef,
+  takePendingPrompt,
   queueWhileStreaming = false,
   inputFooter,
   inputPlaceholder,
@@ -509,6 +510,7 @@ export default memo(function ChatComposer({
    * without owning the composer's imperative handle directly.
    */
   prefillInputRef?: React.MutableRefObject<((text: string) => void) | null>;
+  takePendingPrompt?: () => string;
   /** Let a message be sent while a turn runs; the surface queues it. */
   queueWhileStreaming?: boolean;
   /** Shown just above the input, under any attachments (the queue). */
@@ -830,6 +832,17 @@ export default memo(function ChatComposer({
     setLastCapMenuOpen(capMenuOpen);
     if (!capMenuOpen) setMoreCapsOpen(false);
   }
+
+  // Consume only after the input is mounted. Strict Mode replays effects, so
+  // never remove the hand-off in a parent before scheduling a deferred write.
+  const checkedPrompt = useRef(false);
+  useEffect(() => {
+    const input = inputHandleRef.current;
+    if (!input || !takePendingPrompt || checkedPrompt.current) return;
+    checkedPrompt.current = true;
+    const prompt = takePendingPrompt();
+    if (prompt) input.setValue([input.getValue(), prompt].filter(Boolean).join("\n"));
+  }, [takePendingPrompt]);
 
   useEffect(() => {
     if (!prefillInputRef) return;

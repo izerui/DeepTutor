@@ -9,6 +9,7 @@ import { useTranslation } from "react-i18next";
 import { authorLabel, catalogError, itemHref, kindLabel, studyHref } from "@/components/catalog/catalog-format";
 import { formatRating } from "@/components/catalog/Reviews";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { primaryClass as primaryButton, actionClass as ghostButton } from "@/components/common/form-styles";
 import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { getCatalogItem, joinItem, type CatalogEntry } from "@/lib/catalog-api";
 
@@ -16,11 +17,7 @@ import { getCatalogItem, joinItem, type CatalogEntry } from "@/lib/catalog-api";
 export type HomeMarketEntry = Pick<CatalogEntry, "kind" | "id" | "title" | "author" | "author_role"> &
   Partial<Pick<CatalogEntry, "summary" | "learners" | "rating" | "rating_count" | "joined">>;
 
-const primaryButton =
-  "inline-flex h-8 items-center rounded-full bg-[var(--primary)] px-3.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50";
-const ghostButton =
-  "inline-flex h-8 items-center rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--secondary)]";
-const tag = "rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]";
+const tag = "dt-tag bg-muted px-2 py-0.5 text-[12px] text-muted-foreground";
 
 function MarketTile({ entry, onJoined }: { entry: HomeMarketEntry; onJoined: () => void }) {
   const { t } = useTranslation();
@@ -54,10 +51,10 @@ function MarketTile({ entry, onJoined }: { entry: HomeMarketEntry; onJoined: () 
   };
 
   return (
-    <div className="flex min-w-0 flex-col gap-2.5 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 transition-[box-shadow,transform] hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(60,50,30,0.08)]" data-testid="home-market-card">
+    <div className="dt-lift flex min-w-0 flex-col gap-2.5 rounded-lg border border-[var(--border-soft)] bg-card p-5" data-testid="home-market-card">
       <div className="flex items-start justify-between gap-2">
         <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={44} />
-        <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">{kindLabel(entry.kind, t)}</span>
+        <span className="dt-tag border border-border px-2 py-0.5 text-[12px] text-muted-foreground">{kindLabel(entry.kind, t)}</span>
       </div>
       <Link href={itemHref(entry.kind, entry.id)} className="line-clamp-2 font-serif text-[18px] font-bold leading-snug text-[var(--foreground)] hover:underline">
         {entry.title}
@@ -129,7 +126,7 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
           <Search size={16} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} aria-label={t("Search courses, books and practice sets")}
             placeholder={t("Search courses, books and practice sets")}
-            className="h-10 w-full rounded-full border border-[var(--border)] bg-[var(--card)] pl-9 pr-3 text-[13.5px] outline-none focus:border-[var(--ring)]" />
+            className="h-9 w-full rounded-sm border border-border bg-card pl-9 pr-3 text-[14px] outline-none focus:border-ring" />
         </form>
       </div>
 

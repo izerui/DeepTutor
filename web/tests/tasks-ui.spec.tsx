@@ -79,8 +79,10 @@ it("keeps what authors assigned apart from the learner's own learning", async ()
   expect(within(screen.getByRole("region", { name: "From my courses" })).getByText("Essay")).toBeTruthy();
   // "What to do today" leads with due reviews and wrong answers, then the open lesson and the path.
   const today = within(screen.getByTestId("home-today"));
-  expect(await today.findByText(/reviews due/)).toBeTruthy();
-  expect(today.getByText("Essay")).toBeTruthy();
+  expect(await today.findByRole("button", { name: /reviews due/, pressed: true })).toBeTruthy();
+  fireEvent.click(today.getByRole("button", { name: /Essay/ }));
+  expect(today.getByRole("heading", { name: "Essay" })).toBeTruthy();
+  expect(today.getByRole("link", { name: "Continue learning" }).getAttribute("href")).toBe("#home-assigned");
   expect(today.getByText("My algebra")).toBeTruthy();
   expect(screen.getByRole("heading", { name: "New in the learning market" })).toBeTruthy();
   expect(screen.getByRole("link", { name: /School handbook/ }).getAttribute("href")).toBe("/market/item?kind=book&id=b1");

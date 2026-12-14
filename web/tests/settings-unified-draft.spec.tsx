@@ -245,18 +245,18 @@ it("stages language and appearance without changing browser preferences until Ap
     await settings.updateLanguage("zh");
     await settings.updateCodeBlockShowLineNumbers(true);
   });
-  // single palette: a requested legacy theme stages as "light"
-  expect(settings.theme).toBe("light");
+  expect(settings.theme).toBe("dark");
   expect(settings.language).toBe("zh");
   expect(settings.codeBlockShowLineNumbers).toBe(true);
   expect(mocks.theme).not.toHaveBeenCalled();
   expect(writes("/api/settings/ui")).toHaveLength(0);
   await act(() => settings.discardDraft());
-  // single palette: the server's legacy "snow" normalizes to "light"
+  // The server's legacy "snow" normalizes to "light".
   expect(settings.theme).toBe("light");
-  // asking for another palette is a no-op, so nothing is left to apply
   await act(() => settings.updateTheme("dark"));
-  expect(settings.theme).toBe("light");
+  expect(settings.theme).toBe("dark");
+  await act(() => settings.applyCatalog());
+  expect(mocks.theme).toHaveBeenCalledWith("dark");
   expect(settings.draftState).toBe("clean");
 });
 

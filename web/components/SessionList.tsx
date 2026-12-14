@@ -154,8 +154,8 @@ export default function SessionList({
               tabIndex={0}
               className={`group flex items-center gap-2 rounded-sm px-2.5 py-1.5 transition-colors ${
                 active
-                  ? "bg-background/50 text-[var(--foreground)]"
-                  : "text-[var(--foreground)] hover:bg-background/40"
+                  ? "dt-session-current"
+                  : "text-foreground hover:bg-muted"
               }`}
             >
               <SessionAvatar
@@ -264,13 +264,10 @@ export default function SessionList({
                   tabIndex={0}
                   className={`group relative w-full px-3 py-2.5 text-left transition-colors duration-150 ${
                     active
-                      ? "bg-background/70 text-[var(--foreground)]"
-                      : "text-[var(--foreground)] hover:bg-background/50"
+                      ? "dt-session-current"
+                      : "text-foreground hover:bg-muted"
                   }`}
                 >
-                  {active && (
-                    <span className="absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-[var(--primary)]" />
-                  )}
                   <div className="flex items-start gap-1.5">
                     <div className="min-w-0 flex-1">
                       {isEditing ? (

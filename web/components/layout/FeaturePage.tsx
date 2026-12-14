@@ -53,7 +53,7 @@ export function FeaturePage({
   )
 }
 
-export const PAGE_TITLE_CLASS = 'dt-page-title min-w-0 break-words font-serif font-bold leading-tight tracking-[-0.01em] text-[var(--foreground)]'
+export const PAGE_TITLE_CLASS = 'dt-page-title min-w-0 break-words font-serif font-bold leading-tight text-[var(--foreground)]'
 export const PAGE_DESCRIPTION_CLASS = 'mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--muted-foreground)]'
 export const PAGE_SECTION_TITLE_CLASS = 'font-serif text-[18px] font-bold text-[var(--foreground)]'
 
@@ -95,7 +95,7 @@ export function PageHeader({
 }
 
 export function pageActionClass(variant: 'primary' | 'secondary' = 'primary') {
-  return `dt-page-action inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2 text-[13.5px] font-medium leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-60 ${
+  return `dt-page-action dt-action inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-[14px] font-medium leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-60 ${
     variant === 'primary'
       ? 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'
       : 'border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]'
@@ -109,15 +109,12 @@ export function pageGridClass(columns: 2 | 3 | 4 | 5 | 'board' = 2) {
   return `dt-page-grid dt-page-grid-${columns}`
 }
 
-/** Segmented control (2026-12 redesign): a rounded track with the chosen
- * option as a white pill. Put SEGMENT_TRACK_CLASS on the tablist and
- * segmentTabClass(selected) on each tab button. */
-export const SEGMENT_TRACK_CLASS = 'inline-flex max-w-full flex-wrap gap-0.5 rounded-full bg-[var(--muted)] p-[3px]'
+export const SEGMENT_TRACK_CLASS = 'dt-segment inline-flex max-w-full flex-wrap gap-0.5 rounded-sm bg-muted p-[3px]'
 
 export function segmentTabClass(selected: boolean) {
-  return `h-[30px] rounded-full px-3.5 text-[13px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+  return `min-h-[30px] px-3 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
     selected
-      ? 'bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]'
+      ? 'bg-card text-foreground shadow-[var(--shadow-control)]'
       : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'
   }`
 }

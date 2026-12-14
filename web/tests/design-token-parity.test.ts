@@ -7,9 +7,8 @@ const css = fs.readFileSync(
   path.resolve(process.cwd(), "app/globals.css"),
   "utf8",
 );
-// Single warm-paper palette: only :root publishes tokens.
-const selectors = [":root"];
-const retiredPalettes = [".dark", ".theme-snow", ".theme-glass"];
+const selectors = [":root", ':root[data-theme="dark"]'];
+const retiredPalettes = [".theme-snow", ".theme-glass"];
 const requiredTokens = [
   "--background",
   "--foreground",
@@ -25,6 +24,9 @@ const requiredTokens = [
   "--error-soft",
   "--surface-raised",
   "--shadow-raised",
+  "--selected",
+  "--shadow-control",
+  "--shadow-card",
 ];
 
 test("no retired palette blocks remain", () => {
@@ -41,8 +43,7 @@ test("no retired palette blocks remain", () => {
 test("the palette publishes the complete semantic token contract", () => {
   for (const selector of selectors) {
     const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    const block =
-      css.match(new RegExp(`${escaped}\\s*\\{([^}]+)\\}`))?.[1] ?? "";
+    const block = Array.from(css.matchAll(new RegExp(`${escaped}\\s*\\{([^}]+)\\}`, "g")), m => m[1]).join("\n");
     assert.ok(block, `missing theme block ${selector}`);
     for (const token of requiredTokens) {
       assert.match(
@@ -61,7 +62,7 @@ test("there is no info blue (DESIGN.md: colour only means a state)", () => {
 test("reduced-motion and keyboard focus policies are global", () => {
   assert.match(css, /prefers-reduced-motion:\s*reduce/);
   assert.match(css, /:focus-visible/);
-  assert.match(css, /--motion-fast:\s*120ms/);
+  assert.match(css, /--motion-fast:\s*150ms/);
   assert.match(css, /--motion-base:\s*180ms/);
   assert.match(css, /--motion-slow:\s*240ms/);
 });

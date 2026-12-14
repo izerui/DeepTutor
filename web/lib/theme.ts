@@ -1,81 +1,96 @@
-/**
- * Theme utilities.
- *
- * The app ships a single warm-paper palette (defined on `:root` in
- * app/globals.css). There is no dark or alternate palette, and the OS
- * light/dark preference is ignored. The exported API is kept so existing
- * callers (settings sync, Mermaid, code blocks) keep compiling: whatever they
- * ask for resolves to the one palette.
- */
-
 import { browserStorage } from "@/shared/storage";
 
-/** The only palette. */
-export type Theme = "light";
+export type Theme = "light" | "dark";
+export type ThemeMode = Theme | "system";
+export type ThemePreference = ThemeMode | "glass" | "snow";
 
-/**
- * Legacy stored / server values. Older builds could persist "system", "dark",
- * "glass" or "snow"; they are accepted and resolve to "light".
- */
-export type ThemePreference = Theme | "system" | "dark" | "glass" | "snow";
+// The previous single-palette build wrote "light" on every page load.
+export const THEME_STORAGE_KEY = "deeptutor-theme-v2";
+const query = "(prefers-color-scheme: dark)";
+const listeners = new Set<(theme: Theme) => void>();
+let transient: ThemeMode | undefined;
+let media: MediaQueryList | undefined;
 
-export const THEME_STORAGE_KEY = "deeptutor-theme";
-
-/** Classes earlier builds put on <html>; removed so no stale palette applies. */
-const LEGACY_THEME_CLASSES = ["dark", "theme-glass", "theme-snow"];
-
-type ThemeChangeListener = (theme: Theme) => void;
-const themeListeners = new Set<ThemeChangeListener>();
-
-/** Subscribe to theme changes. With one palette this only fires on setTheme. */
-export function subscribeToThemeChanges(listener: ThemeChangeListener): () => void {
-  themeListeners.add(listener);
-  return () => themeListeners.delete(listener);
+export function normalizeTheme(value: ThemePreference): ThemeMode {
+  return value === "glass" || value === "snow" ? "light" : value;
 }
 
-/** The palette is fixed, so a stored preference never changes the result. */
-export function getStoredThemePreference(): ThemePreference | null {
-  return "light";
+export function getStoredThemePreference(): ThemeMode | null {
+  if (typeof window === "undefined") return null;
+  if (transient) return transient;
+  try {
+    const mode = browserStorage.readRaw("local", THEME_STORAGE_KEY);
+    if (mode === "light" || mode === "dark" || mode === "system") return mode;
+    if (mode === "glass" || mode === "snow") return "light";
+    if (browserStorage.readRaw("local", "deeptutor-theme") === "dark") return "dark";
+  } catch { /* A private browser can block storage. */ }
+  return null;
+}
+
+export function getSystemTheme(): Theme {
+  return typeof window !== "undefined" && window.matchMedia?.(query).matches ? "dark" : "light";
+}
+
+export function resolveTheme(preference?: ThemePreference | null): Theme {
+  return !preference || preference === "system" ? getSystemTheme() : preference === "dark" ? "dark" : "light";
 }
 
 export function getStoredTheme(): Theme | null {
-  return "light";
+  const mode = getStoredThemePreference();
+  return mode ? resolveTheme(mode) : null;
 }
 
-/** Persist the single palette id, overwriting any legacy value. */
-export function saveThemeToStorage(_theme?: ThemePreference): boolean {
+export function saveThemeToStorage(theme: ThemePreference = "system"): boolean {
   if (typeof window === "undefined") return false;
   try {
-    return browserStorage.writeRaw("local", THEME_STORAGE_KEY, "light");
+    return browserStorage.writeRaw("local", THEME_STORAGE_KEY, normalizeTheme(theme));
   } catch {
-    // localStorage may be disabled or full
     return false;
   }
 }
 
-/** The OS appearance is not followed. */
-export function getSystemTheme(): Theme {
-  return "light";
-}
-
-export function resolveTheme(_preference?: ThemePreference | null): Theme {
-  return "light";
-}
-
-/** Clear any legacy palette class so only the `:root` tokens apply. */
-export function applyThemeToDocument(_theme?: Theme): void {
+export function applyThemeToDocument(theme: Theme = resolveTheme(getStoredThemePreference())) {
   if (typeof document === "undefined") return;
-  document.documentElement.classList.remove(...LEGACY_THEME_CLASSES);
+  const root = document.documentElement;
+  root.classList.remove("theme-glass", "theme-snow");
+  root.classList.toggle("dark", theme === "dark");
+  root.dataset.theme = theme;
 }
 
 export function initializeTheme(): Theme {
-  applyThemeToDocument();
-  return "light";
+  const theme = resolveTheme(getStoredThemePreference());
+  applyThemeToDocument(theme);
+  return theme;
 }
 
-/** Accepts any legacy preference; always applies and stores the one palette. */
-export function setTheme(_theme?: ThemePreference): void {
-  applyThemeToDocument();
-  saveThemeToStorage();
-  themeListeners.forEach((listener) => listener("light"));
+function refresh() {
+  const theme = initializeTheme();
+  listeners.forEach(listener => listener(theme));
+}
+
+function onStorage(event: StorageEvent) {
+  if (event.key !== null && event.key !== THEME_STORAGE_KEY) return;
+  transient = undefined;
+  refresh();
+}
+
+export function subscribeToThemeChanges(listener: (theme: Theme) => void) {
+  if (!listeners.size && typeof window !== "undefined") {
+    media = window.matchMedia?.(query);
+    media?.addEventListener?.("change", refresh);
+    window.addEventListener("storage", onStorage);
+  }
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size && typeof window !== "undefined") {
+      media?.removeEventListener?.("change", refresh);
+      window.removeEventListener("storage", onStorage);
+    }
+  };
+}
+
+export function setTheme(theme: ThemePreference = "system") {
+  transient = saveThemeToStorage(theme) ? undefined : normalizeTheme(theme);
+  refresh();
 }
