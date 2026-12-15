@@ -7168,5 +7168,7 @@
   "Sign in or sign up": "Увійти або зареєструватися",
   "After signing up you get your own learning space, subjects and tutors.": "Після реєстрації в тебе буде власний навчальний простір, предмети й тьютори.",
   "Show password": "Показати пароль",
-  "Hide password": "Приховати пароль"
+  "Hide password": "Приховати пароль",
+  "You joined": "Ви приєдналися",
+  "Listed {{when}}": "Опубліковано {{when}}"
 }

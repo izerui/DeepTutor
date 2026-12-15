@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import { actionClass, primaryClass } from "@/components/common/form-styles";
 import { PageHeader, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { marketQueryString, searchMarket, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
 
 import { catalogError } from "./catalog-format";
@@ -26,6 +27,7 @@ export default function MarketBrowser() {
   const queryKey = params?.toString() ?? "";
   const query = useMemo(() => parseMarketQuery(new URLSearchParams(queryKey)), [queryKey]);
   const { taxonomy, index, nameOf, classificationOf, language } = useTaxonomy();
+  const auth = useAuthStatus();
   const subjectNameOf = (id: string) => subjectLabel(id, index, language, (query.stage ?? []).length !== 1);
   // The newest answer, and the address it answers; older answers stay shown while loading.
   const [answer, setAnswer] = useState<{ key: string; result: MarketPage | null; error: string } | null>(null);
@@ -176,6 +178,7 @@ export default function MarketBrowser() {
             <div className="dt-loading-grid" aria-busy={loading} inert={loading}>
               {(result?.items ?? []).map((entry) => (
                 <ItemCard key={`${entry.kind}:${entry.id}`} entry={entry} nameOf={nameOf} classificationOf={classificationOf}
+                  viewerId={auth.loading ? undefined : auth.userId}
                   onFavoriteChanged={(favorited) => {
                     // On "My favorites", an item taken out leaves the list at once.
                     if (query.favorites && !favorited) {

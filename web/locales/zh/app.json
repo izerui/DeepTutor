@@ -7116,5 +7116,7 @@
   "Sign in or sign up": "登录或注册",
   "After signing up you get your own learning space, subjects and tutors.": "注册后就有自己的学习空间、科目和导师。",
   "Show password": "显示密码",
-  "Hide password": "隐藏密码"
+  "Hide password": "隐藏密码",
+  "You joined": "已加入",
+  "Listed {{when}}": "{{when}}上架"
 }

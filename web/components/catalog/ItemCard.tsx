@@ -2,12 +2,14 @@
 
 import { BookOpen, ClipboardList, Database, GraduationCap, Layers, Star, Users, type LucideIcon } from "lucide-react";
 import Link from "next/link";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import type { CatalogEntry } from "@/lib/catalog-api";
+import { joinItem, type CatalogEntry } from "@/lib/catalog-api";
+import { formatRelativeTime } from "@/lib/relative-time";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 
-import { authorHref, authorLabel, itemHref, kindLabel } from "./catalog-format";
+import { authorHref, authorLabel, catalogError, itemHref, kindLabel, studyHref } from "./catalog-format";
 import { FavoriteButton } from "./FavoriteButton";
 import { formatRating } from "./Reviews";
 
@@ -28,14 +30,37 @@ export function ItemCard({
   nameOf,
   classificationOf,
   onFavoriteChanged,
+  viewerId,
 }: {
   entry: CatalogEntry;
   nameOf: (id: string) => string;
   /** The classification line; stages, grades and subjects by name otherwise. */
   classificationOf?: (entry: CatalogEntry) => string;
   onFavoriteChanged?: (favorited: boolean) => void;
+  /** The viewer's account id; when given, the card ends with join / continue (prototype market.html). */
+  viewerId?: string | null;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const [joined, setJoined] = useState(entry.joined ?? null);
+  const [joining, setJoining] = useState(false);
+  const [joinError, setJoinError] = useState("");
+  const mine = viewerId !== undefined && Boolean(entry.owner_id) && entry.owner_id === viewerId;
+  // Paths and knowledge bases need more than the card knows to open; their introduction does.
+  const continueHref = ["course", "practice_set", "book"].includes(entry.kind)
+    ? studyHref({ kind: entry.kind, id: entry.id })
+    : itemHref(entry.kind, entry.id);
+  const join = async () => {
+    setJoining(true);
+    setJoinError("");
+    try {
+      await joinItem(entry.kind, entry.id);
+      setJoined("self");
+    } catch (err) {
+      setJoinError(catalogError(err, t));
+    } finally {
+      setJoining(false);
+    }
+  };
   const Icon = KIND_ICON[entry.kind] ?? BookOpen;
   const classification = classificationOf
     ? classificationOf(entry)
@@ -46,7 +71,7 @@ export function ItemCard({
     <div className="dt-lift relative flex min-w-0 flex-col gap-2.5 rounded-lg border border-[var(--border-soft)] bg-card p-5" data-testid="market-card">
       <span className="flex items-center gap-1.5 pr-7 text-[12px] text-[var(--muted-foreground)]">
         <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={40} />
-        <Icon size={13} aria-hidden />
+        <Icon size={13} aria-hidden className="shrink-0" />
         {kindLabel(entry.kind, t)}
         {entry.updated && (
           // Spec 2026-11-11 §7: a favorite whose content changed since one last looked.
@@ -54,9 +79,9 @@ export function ItemCard({
             {t("Has updates")}
           </span>
         )}
-        {entry.joined && (
-          <span className={`${entry.updated ? "" : "ml-auto "}rounded-full bg-success-surface px-2 py-0.5 font-medium text-success-foreground`}>
-            {t("Joined")}
+        {joined && (
+          <span className={`${entry.updated ? "" : "ml-auto "}shrink-0 whitespace-nowrap rounded-full bg-success-surface px-2 py-0.5 font-medium text-success-foreground`}>
+            {t("You joined")}
           </span>
         )}
       </span>
@@ -96,6 +121,27 @@ export function ItemCard({
           </span>
         )}
       </span>
+      {viewerId !== undefined && (
+        <div className="relative z-[1] flex items-center gap-3 pt-1">
+          {joined ? (
+            <Link href={continueHref}
+              className="inline-flex h-8 no-underline items-center rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 text-[13px] font-medium text-foreground hover:border-[var(--border-hover)]">
+              {t("Continue studying")}
+            </Link>
+          ) : !mine && (
+            <button type="button" disabled={joining} onClick={() => void join()}
+              className="inline-flex h-8 items-center rounded-sm bg-[var(--primary)] px-3 text-[13px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
+              {t("Join")}
+            </button>
+          )}
+          {entry.listed_at ? (
+            <span className="ml-auto text-[12px] text-[var(--muted-foreground)]">
+              {t("Listed {{when}}", { when: formatRelativeTime(entry.listed_at, i18n.language) })}
+            </span>
+          ) : null}
+        </div>
+      )}
+      {joinError && <p role="alert" className="relative z-[1] text-[12px] text-destructive">{joinError}</p>}
       <span className="absolute right-2 top-2 z-[1]">
         <FavoriteButton compact kind={entry.kind} itemId={entry.id} favorited={Boolean(entry.favorited)} onChanged={onFavoriteChanged} />
       </span>

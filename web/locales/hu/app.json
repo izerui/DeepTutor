@@ -7116,5 +7116,7 @@
   "Sign in or sign up": "Bejelentkezés vagy regisztráció",
   "After signing up you get your own learning space, subjects and tutors.": "Regisztráció után saját tanulótered, tantárgyaid és tutoraid lesznek.",
   "Show password": "Jelszó megjelenítése",
-  "Hide password": "Jelszó elrejtése"
+  "Hide password": "Jelszó elrejtése",
+  "You joined": "Csatlakoztál",
+  "Listed {{when}}": "Közzétéve: {{when}}"
 }

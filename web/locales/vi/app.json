@@ -7092,5 +7092,7 @@
   "Sign in or sign up": "Đăng nhập hoặc đăng ký",
   "After signing up you get your own learning space, subjects and tutors.": "Sau khi đăng ký, bạn có không gian học, môn học và gia sư của riêng mình.",
   "Show password": "Hiện mật khẩu",
-  "Hide password": "Ẩn mật khẩu"
+  "Hide password": "Ẩn mật khẩu",
+  "You joined": "Đã tham gia",
+  "Listed {{when}}": "Đăng {{when}}"
 }

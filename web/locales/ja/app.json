@@ -7092,5 +7092,7 @@
   "Sign in or sign up": "ログインまたは登録",
   "After signing up you get your own learning space, subjects and tutors.": "登録すると、自分の学習スペース、科目、チューターが使えます。",
   "Show password": "パスワードを表示",
-  "Hide password": "パスワードを隠す"
+  "Hide password": "パスワードを隠す",
+  "You joined": "参加済み",
+  "Listed {{when}}": "{{when}}に公開"
 }

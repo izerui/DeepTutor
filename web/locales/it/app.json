@@ -7140,5 +7140,7 @@
   "Sign in or sign up": "Accedi o registrati",
   "After signing up you get your own learning space, subjects and tutors.": "Dopo la registrazione avrai il tuo spazio di studio, le tue materie e i tuoi tutor.",
   "Show password": "Mostra password",
-  "Hide password": "Nascondi password"
+  "Hide password": "Nascondi password",
+  "You joined": "Iscritto",
+  "Listed {{when}}": "Pubblicato {{when}}"
 }

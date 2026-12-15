@@ -40,6 +40,18 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(card).toContainText('从定义到幂函数求导')
   })
 
+  await test.step('a market card joins in place, then continues', async () => {
+    // The showcase learner has not joined this course; leave it again afterwards.
+    const card = page.locator('.dt-loading-grid [data-testid="market-card"]').filter({ hasText: '概率论基础' }).first()
+    await card.getByRole('button', { name: 'Join', exact: true }).click()
+    await expect.soft(card.getByRole('link', { name: 'Continue studying' })).toBeVisible()
+    const href = await card.locator('a[href*="/market/item"], a[href*="kind="]').first().getAttribute('href')
+    const id = new URLSearchParams(href?.split('?')[1] ?? '').get('id') ?? ''
+    expect.soft(id).not.toBe('')
+    const left = await page.context().request.delete(`${BASE_URL}/api/catalog/items/course/${id}/join`)
+    expect.soft(left.ok()).toBe(true)
+  })
+
   await test.step('note cards use the 12px card corner', async () => {
     await open(page, '/co-writer')
     const card = page.locator('.dt-notes-card').first()
@@ -60,7 +72,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
 
   await test.step('status tags use the 6px tag corner, counts and dots stay round', async () => {
     await open(page, '/market')
-    const joined = page.getByTestId('market-card').getByText('Joined', { exact: true }).first()
+    const joined = page.getByTestId('market-card').getByText('You joined', { exact: true }).first()
     await joined.waitFor()
     expect.soft(await joined.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('6px')
     await open(page, '/partners')

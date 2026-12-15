@@ -7116,5 +7116,7 @@
   "Sign in or sign up": "Giriş yap ya da kaydol",
   "After signing up you get your own learning space, subjects and tutors.": "Kaydolduktan sonra kendi öğrenme alanın, derslerin ve öğretmenlerin olur.",
   "Show password": "Şifreyi göster",
-  "Hide password": "Şifreyi gizle"
+  "Hide password": "Şifreyi gizle",
+  "You joined": "Katıldın",
+  "Listed {{when}}": "{{when}} yayınlandı"
 }

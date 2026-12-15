@@ -6954,5 +6954,7 @@
   "Sign in or sign up": "로그인 또는 가입",
   "After signing up you get your own learning space, subjects and tutors.": "가입하면 나만의 학습 공간, 과목, 튜터가 생깁니다.",
   "Show password": "비밀번호 표시",
-  "Hide password": "비밀번호 숨기기"
+  "Hide password": "비밀번호 숨기기",
+  "You joined": "참여함",
+  "Listed {{when}}": "{{when}} 등록"
 }
