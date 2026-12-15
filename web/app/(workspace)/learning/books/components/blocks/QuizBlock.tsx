@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CheckCircle2,
+  MessageSquare,
   Eye,
   EyeOff,
   Loader2,
@@ -43,6 +44,8 @@ export interface QuizBlockProps {
   attempts?: QuizAttempt[];
   onRequestSupplement?: () => void;
   supplementing?: boolean;
+  /** Prototype book-read.html "问导师": take this question to the page's tutor. */
+  onAskTutor?: (question: string) => void;
 }
 
 export default function QuizBlock({
@@ -51,6 +54,7 @@ export default function QuizBlock({
   attempts,
   onRequestSupplement,
   supplementing = false,
+  onAskTutor,
 }: QuizBlockProps) {
   const { t } = useTranslation();
   const questions =
@@ -103,6 +107,7 @@ export default function QuizBlock({
               if (args.isCorrect === false) setGotSomethingWrong(true);
               onAttempt?.(block, args);
             }}
+            onAskTutor={onAskTutor}
           />
         ))}
       </div>
@@ -137,7 +142,9 @@ function QuizQuestionCard({
   questionId,
   previous,
   onAttempt,
+  onAskTutor,
 }: {
+  onAskTutor?: (question: string) => void;
   index: number;
   question: QuizQuestion;
   questionId: string;
@@ -270,8 +277,13 @@ function QuizQuestionCard({
       )}
 
       <div className="mt-3 flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+        {/* Prototype book-read.html: a choice is checked once picked ("检查答案");
+            open questions still reveal the model answer. */}
         <button
+          type="button"
           onClick={() => setRevealed((v) => !v)}
+          disabled={isChoice && !revealed && !selected}
           className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1 text-[13px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
         >
           {revealed ? (
@@ -279,8 +291,19 @@ function QuizQuestionCard({
           ) : (
             <Eye className="h-3.5 w-3.5" />
           )}
-          {revealed ? t("Hide answer") : t("Reveal answer")}
+          {revealed ? t("Hide answer") : isChoice ? t("Check answer") : t("Reveal answer")}
         </button>
+        {onAskTutor && (
+          <button
+            type="button"
+            onClick={() => onAskTutor(question.question || "")}
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-medium text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+          >
+            <MessageSquare className="h-3.5 w-3.5" aria-hidden />
+            {t("Ask the tutor")}
+          </button>
+        )}
+        </div>
         {revealed && correct && isChoice && (
           <span className="text-[13px] text-[var(--muted-foreground)]">
             {t("Answer")}:{" "}

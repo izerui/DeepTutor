@@ -7185,5 +7185,6 @@
   "Course views": "Vues du cours",
   "Reading progress of {{title}}": "Progression de lecture de {{title}}",
   "This chapter's quiz": "Quiz de ce chapitre",
-  "Wrong answers went to your mistakes in Practice.": "Les erreurs sont allées dans vos erreurs, dans Pratique."
+  "Wrong answers went to your mistakes in Practice.": "Les erreurs sont allées dans vos erreurs, dans Pratique.",
+  "About this question: {{question}}": "À propos de cette question : {{question}}"
 }

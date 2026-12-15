@@ -74,6 +74,8 @@ export interface BlockRendererProps {
   onOpenPage?: (pageId: string) => void;
   onQuizAttempt?: (block: Block, args: QuizAttemptArgs) => void;
   onRequestSupplement?: (block: Block) => void;
+  /** "Ask the tutor" on a quiz question. */
+  onAskTutor?: (question: string) => void;
   supplementing?: boolean;
   /** Previous quiz answers, passed through to `QuizBlock`. */
   attempts?: QuizAttempt[];
@@ -102,6 +104,7 @@ export default function BlockRenderer({
   onOpenPage,
   onQuizAttempt,
   onRequestSupplement,
+  onAskTutor,
   supplementing = false,
   attempts,
   onUpdateBody,
@@ -182,6 +185,7 @@ export default function BlockRenderer({
         <QuizBlock
           block={block}
           onAttempt={onQuizAttempt}
+          onAskTutor={onAskTutor}
           attempts={attempts}
           onRequestSupplement={
             onRequestSupplement ? () => onRequestSupplement(block) : undefined

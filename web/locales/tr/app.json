@@ -7157,5 +7157,6 @@
   "Course views": "Kurs görünümleri",
   "Reading progress of {{title}}": "{{title}} okuma ilerlemesi",
   "This chapter's quiz": "Bu bölümün testi",
-  "Wrong answers went to your mistakes in Practice.": "Yanlış cevaplar Alıştırma’daki hatalarına eklendi."
+  "Wrong answers went to your mistakes in Practice.": "Yanlış cevaplar Alıştırma’daki hatalarına eklendi.",
+  "About this question: {{question}}": "Bu soru hakkında: {{question}}"
 }

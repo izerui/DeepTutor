@@ -7129,5 +7129,6 @@
   "Course views": "Chế độ xem khóa học",
   "Reading progress of {{title}}": "Tiến độ đọc {{title}}",
   "This chapter's quiz": "Câu hỏi của chương này",
-  "Wrong answers went to your mistakes in Practice.": "Các câu sai đã vào mục lỗi sai trong Luyện tập."
+  "Wrong answers went to your mistakes in Practice.": "Các câu sai đã vào mục lỗi sai trong Luyện tập.",
+  "About this question: {{question}}": "Về câu hỏi này: {{question}}"
 }

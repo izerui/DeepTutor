@@ -7157,5 +7157,6 @@
   "Course views": "Kurzusnézetek",
   "Reading progress of {{title}}": "{{title}} olvasási állapota",
   "This chapter's quiz": "A fejezet kvíze",
-  "Wrong answers went to your mistakes in Practice.": "A hibás válaszok bekerültek a Gyakorlás hibái közé."
+  "Wrong answers went to your mistakes in Practice.": "A hibás válaszok bekerültek a Gyakorlás hibái közé.",
+  "About this question: {{question}}": "Erről a kérdésről: {{question}}"
 }

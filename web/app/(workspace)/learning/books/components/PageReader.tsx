@@ -98,6 +98,8 @@ export interface PageReaderProps {
   onDeepDive?: (topic: string, blockId: string) => Promise<void> | void;
   onOpenPage?: (pageId: string) => void;
   onQuizAttempt?: (block: Block, args: QuizAttemptArgs) => void;
+  /** "Ask the tutor" on a quiz question: hand it to the page chat. */
+  onAskTutor?: (question: string) => void;
   /** Reader asked for extra practice on a quiz they got wrong. */
   onRequestSupplement?: (block: Block) => void;
   supplementingBlockId?: string | null;
@@ -139,6 +141,7 @@ export default function PageReader({
   onDeepDive,
   onOpenPage,
   onQuizAttempt,
+  onAskTutor,
   onRequestSupplement,
   supplementingBlockId,
   regeneratingBlockId,
@@ -691,6 +694,7 @@ export default function PageReader({
                   onDeepDive={onDeepDive}
                   onOpenPage={onOpenPage}
                   onQuizAttempt={onQuizAttempt}
+                  onAskTutor={onAskTutor}
                   onRequestSupplement={onRequestSupplement}
                   supplementing={supplementingBlockId === block.id}
                   onUpdateBody={onUpdateBody}

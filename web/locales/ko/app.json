@@ -6991,5 +6991,6 @@
   "Course views": "강좌 보기",
   "Reading progress of {{title}}": "{{title}} 읽기 진행률",
   "This chapter's quiz": "이 장의 퀴즈",
-  "Wrong answers went to your mistakes in Practice.": "틀린 문제는 연습의 오답에 들어갔습니다."
+  "Wrong answers went to your mistakes in Practice.": "틀린 문제는 연습의 오답에 들어갔습니다.",
+  "About this question: {{question}}": "이 문제에 대해: {{question}}"
 }

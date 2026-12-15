@@ -84,6 +84,8 @@ export interface BookChatPanelProps {
   onBookChanged?: () => Promise<void> | void;
   initialSessionId?: string | null;
   onSessionResolved?: (sessionId: string) => void;
+  /** Text to put in the composer, e.g. a quiz question the reader asked about. */
+  draft?: { text: string; id: number } | null;
 }
 
 /**
@@ -177,11 +179,16 @@ export default function BookChatPanel({
   initialSessionId = null,
   onSessionResolved,
   onBookChanged,
+  draft = null,
 }: BookChatPanelProps) {
   const { t } = useTranslation();
   const { language: appLanguage } = useAppShell();
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(draft?.text ?? "");
+  // A new question handed over while the panel is open replaces the draft.
+  useEffect(() => {
+    if (draft?.text) setInput(draft.text);
+  }, [draft]);
   const [busy, setBusy] = useState(false);
   const [width, setWidth] = useState(360);
   const [attachments, setAttachments] = useState<PendingAttachment[]>([]);

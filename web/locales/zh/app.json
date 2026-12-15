@@ -7157,5 +7157,6 @@
   "Course views": "课程视图",
   "Reading progress of {{title}}": "《{{title}}》的阅读进度",
   "This chapter's quiz": "本章随堂题",
-  "Wrong answers went to your mistakes in Practice.": "做错的题已进入练习的错题。"
+  "Wrong answers went to your mistakes in Practice.": "做错的题已进入练习的错题。",
+  "About this question: {{question}}": "关于这道题：{{question}}"
 }

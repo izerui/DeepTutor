@@ -7129,5 +7129,6 @@
   "Course views": "コースの表示",
   "Reading progress of {{title}}": "{{title}} の読書進捗",
   "This chapter's quiz": "この章の小テスト",
-  "Wrong answers went to your mistakes in Practice.": "間違えた問題は練習の誤答に入りました。"
+  "Wrong answers went to your mistakes in Practice.": "間違えた問題は練習の誤答に入りました。",
+  "About this question: {{question}}": "この問題について：{{question}}"
 }

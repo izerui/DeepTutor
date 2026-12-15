@@ -168,6 +168,8 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
   // Phase 3 state
   const [pendingDeepDiveTopic, setPendingDeepDiveTopic] = useState<string | null>(null)
   const [chatOpen, setChatOpen] = useState(false)
+  // A quiz question handed to the page chat ("Ask the tutor"); the id lets the same question be sent twice.
+  const [chatDraft, setChatDraft] = useState<{ text: string; id: number } | null>(null)
   const [rebuildingBook, setRebuildingBook] = useState(false)
   const [resumingBook, setResumingBook] = useState(false)
   const [pausingBook, setPausingBook] = useState(false)
@@ -1372,6 +1374,10 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
                     onDeepDive={canEditBook ? (topic, blockId) => handleDeepDive(topic, blockId) : undefined}
                     onOpenPage={pageId => handleSelectPage(pageId)}
                     onQuizAttempt={(block, args) => void handleQuizAttempt(block, args)}
+                    onAskTutor={question => {
+                      setChatDraft({ text: t('About this question: {{question}}', { question }), id: Date.now() })
+                      setChatOpen(true)
+                    }}
                     onRequestSupplement={
                       canEditBook ? block => void handleRequestSupplement(block) : undefined
                     }
@@ -1446,6 +1452,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
             open={chatOpen}
             onClose={() => setChatOpen(false)}
             initialSessionId={selectedPageChatSessionId}
+            draft={chatDraft}
             onSessionResolved={sessionId => void handlePageChatSession(sessionId)}
             onBookChanged={refreshAfterEdit}
           />

@@ -7217,5 +7217,6 @@
   "Course views": "Подання курсу",
   "Reading progress of {{title}}": "Прогрес читання: {{title}}",
   "This chapter's quiz": "Тест цього розділу",
-  "Wrong answers went to your mistakes in Practice.": "Неправильні відповіді потрапили до помилок у Практиці."
+  "Wrong answers went to your mistakes in Practice.": "Неправильні відповіді потрапили до помилок у Практиці.",
+  "About this question: {{question}}": "Про це питання: {{question}}"
 }
