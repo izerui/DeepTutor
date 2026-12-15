@@ -24,7 +24,9 @@ it("keeps an explicit return to the conversation inside the Activity view", asyn
     />,
   );
 
-  const back = await screen.findByRole("button", { name: "Back to conversation" });
+  // The panel turns visible two animation frames after it mounts (its slide-in);
+  // a busy full run can take longer than the default second to get there.
+  const back = await screen.findByRole("button", { name: "Back to conversation" }, { timeout: 5000 });
   expect(back).toBeVisible();
   expect(back.parentElement).toHaveClass("sticky", "top-0");
 

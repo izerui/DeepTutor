@@ -80,7 +80,7 @@ export function CourseAuthorView({
   useEffect(refresh, [refresh]);
 
   return (
-    <div className="grid gap-5 lg:grid-cols-[300px_1fr]">
+    <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">
       <aside className="space-y-3">
         <form className="flex gap-2" onSubmit={(event) => {
           event.preventDefault();
@@ -107,10 +107,13 @@ export function CourseAuthorView({
               <li key={course.id}>
                 <button type="button" onClick={() => { setSelected(course.id); setLesson(null); }}
                   aria-current={selected === course.id ? "page" : undefined}
-                  className={`w-full rounded-sm px-3 py-2 text-left text-[14px] ${selected === course.id ? "dt-content-selected" : "hover:bg-muted"}`}>
-                  <span className="block truncate font-medium text-[var(--foreground)]">{course.title}</span>
-                  <span className="text-[12px] text-[var(--muted-foreground)]">
-                    {t(STATUS_LABEL[course.status])} · {t("{{count}} lessons", { count: course.task_count })}
+                  className={`flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-[14px] ${selected === course.id ? "dt-content-selected" : "hover:bg-muted"}`}>
+                  <TutorFace kind={faceForKey(`course:${course.id}`)} size={36} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-medium text-[var(--foreground)]">{course.title}</span>
+                    <span className="text-[12px] text-[var(--muted-foreground)]">
+                      {t(STATUS_LABEL[course.status])} · {t("{{count}} lessons", { count: course.task_count })}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -228,34 +231,39 @@ function CourseEditor({
   const addable = mine.filter((task) => task.status !== "archived" && !ids.includes(task.id));
 
   return (
-    <fieldset disabled={busy} className="space-y-4 rounded-lg border border-[var(--border)] p-4" data-testid="course-editor">
+    // Prototype courses.html, "Created": the course and its lessons in the middle,
+    // its publishing state and actions in a column beside them.
+    <fieldset disabled={busy} className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]" data-testid="course-editor">
+    <div className="min-w-0 space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5 shadow-[var(--shadow-card)]">
       <div className="space-y-1">
         <input aria-label={t("Course title")} className={`${inputClass} text-[15px] font-semibold`} defaultValue={course.title}
           disabled={!editable}
           onBlur={(e) => e.target.value.trim() && e.target.value !== course.title && void run(() => updateCourse(course.id, { title: e.target.value.trim() }))} />
-        <span className="text-[12px] text-[var(--muted-foreground)]">{t(STATUS_LABEL[course.status])}</span>
       </div>
       <textarea aria-label={t("Course description")} placeholder={t("Course description")} rows={3} className={inputClass}
         defaultValue={course.description} disabled={!editable}
         onBlur={(e) => e.target.value !== course.description && void run(() => updateCourse(course.id, { description: e.target.value }))} />
 
       <div className="space-y-2">
-        <h3 className="text-[13px] font-medium">{t("Lessons in order")}</h3>
+        <h3 id={`lessons-${course.id}`} className="text-[14px] font-semibold text-[var(--foreground)]">{t("Lessons in order")}</h3>
         <p className="text-[12px] text-[var(--muted-foreground)]">
           {t("The order is a suggestion; learners can take the lessons in any order.")}
         </p>
         {course.tasks.length === 0 ? (
           <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No lessons yet.")}</p>
         ) : (
-          <ol className="space-y-1">
+          <ol className="space-y-2" aria-labelledby={`lessons-${course.id}`}>
             {course.tasks.map((task, index) => (
-              <li key={task.id} className="flex items-center gap-2 rounded-sm border border-[var(--border)] px-2 py-1.5 text-[12.5px]">
-                <span className="w-5 text-right tabular-nums text-[var(--muted-foreground)]">{index + 1}.</span>
-                <button type="button" className="min-w-0 flex-1 truncate text-left font-medium hover:underline" onClick={() => onOpenTask(task.id)}>
-                  {task.title}
-                </button>
-                <span className="text-[12px] text-[var(--muted-foreground)]">
-                  {t(KIND_LABEL[task.kind])} · {t(STATUS_LABEL[task.status])}
+              <li key={task.id} className="flex items-center gap-3 rounded-lg border border-[var(--border-soft)] px-4 py-3 text-[13px]">
+                <span aria-hidden className="grid h-7 w-7 shrink-0 place-items-center rounded-full border border-[var(--border)] text-[12px] tabular-nums text-[var(--muted-foreground)]">{index + 1}</span>
+                <span className="min-w-0 flex-1">
+                  <button type="button" className="block max-w-full truncate text-left text-[14px] font-medium text-[var(--foreground)] hover:underline" onClick={() => onOpenTask(task.id)}>
+                    {task.title}
+                  </button>
+                  <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
+                    <span className="rounded-full border border-[var(--border)] px-1.5 py-px">{t(KIND_LABEL[task.kind])}</span>
+                    {t(STATUS_LABEL[task.status])}
+                  </span>
                 </span>
                 {/* Audit fix B §5: learners see this lesson closed until it asks for something else. */}
                 {task.target_archived && (
@@ -310,7 +318,13 @@ function CourseEditor({
           </div>
         )}
       </div>
+    </div>
 
+    <aside aria-label={t("Publishing")} className="min-w-0 space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5 shadow-[var(--shadow-card)]">
+      <h3 className="flex items-center gap-2 text-[14px] font-semibold text-[var(--foreground)]">
+        {t("Publishing")}
+        <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">{t(STATUS_LABEL[course.status])}</span>
+      </h3>
       {course.status === "draft" && (
         <>
           <p className="text-[12px] text-[var(--muted-foreground)]">
@@ -352,6 +366,7 @@ function CourseEditor({
       {/* Traceability #5: what an administrator holds goes to a learner. */}
       {isAdmin && <HandOverPanel handOver={(recipientId) => handOverCourse(course.id, recipientId)} onDone={onDeleted} />}
       {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
+    </aside>
     </fieldset>
   );
 }
