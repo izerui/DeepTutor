@@ -62,7 +62,7 @@ it("separates legacy code fences without changing code or inline literals", () =
   );
 });
 
-it("keeps the complete stem and choices visible while hiding answer evidence", async () => {
+it("shows one row per question and keeps the choices with the hidden answer evidence", async () => {
   const entry = {
     id: 1,
     question: "What does node_2 read?",
@@ -98,7 +98,11 @@ it("keeps the complete stem and choices visible while hiding answer evidence", a
     </ul>
   );
   expect(screen.getByTestId("question-stem")).toHaveTextContent("What does node_2 read?");
-  expect(screen.getByText("The previous messages").closest("details")).toBeNull();
+  // Prototype practice.html: a collapsed list is one row per question; the
+  // options wait with the answer until the learner opens it.
+  expect(screen.getByText("The previous messages").closest("details")).not.toBeNull();
+  expect(screen.getByText("The previous messages")).not.toBeVisible();
+  expect(screen.getByTestId("question-row").contains(screen.getByTestId("question-stem"))).toBe(true);
   expect(screen.queryByText(/Your pick/)).not.toBeInTheDocument();
   expect(screen.getByText("Fields are merged.")).not.toBeVisible();
   expect(screen.getByRole("link", { name: "Original Session" })).toHaveAttribute(
@@ -107,6 +111,7 @@ it("keeps the complete stem and choices visible while hiding answer evidence", a
   );
   await userEvent.click(screen.getByText("Answer and explanation"));
   await waitFor(() => expect(screen.getByText(/Your pick/)).toBeVisible());
+  expect(screen.getByText("The previous messages")).toBeVisible();
   expect(screen.getByText("Fields are merged.")).toBeVisible();
 });
 

@@ -254,9 +254,12 @@ export default function QuestionBankSection({
       ) : (
         <>
           <ul
-            className={`flex flex-col gap-2.5 transition-opacity ${
-              bank.refreshing ? "opacity-60" : ""
-            }`}
+            className={`${
+              embedded
+                ? // Prototype practice.html: one card, a row per question.
+                  "divide-y divide-[var(--border-soft)] overflow-hidden rounded-lg border border-[var(--border-soft)] bg-[var(--card)]"
+                : "flex flex-col gap-2.5"
+            } transition-opacity ${bank.refreshing ? "opacity-60" : ""}`}
           >
             {bank.items.map(entry => (
               <QuestionCard

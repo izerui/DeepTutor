@@ -176,267 +176,13 @@ export default function QuestionCard({
         ""
       : "";
 
-  return (
-    <li
-      className={`group rounded-lg border bg-[var(--card)] px-4 py-3.5 transition-all ${
-        selected
-          ? "border-[color-mix(in_srgb,var(--primary)_50%,transparent)] shadow-sm ring-1 ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]"
-          : "border-[var(--border)] hover:border-[var(--border)] hover:shadow-sm"
-      } ${disabled ? "pointer-events-none opacity-50" : ""}`}
-    >
-      <div className="flex items-start gap-3">
-        <input
-          type="checkbox"
-          checked={selected}
-          onChange={onToggleSelected}
-          aria-label={t("Select")}
-          className={`mt-1 h-3.5 w-3.5 shrink-0 cursor-pointer accent-[var(--primary)] transition-opacity ${
-            selected ? "opacity-100" : "opacity-70 hover:opacity-100"
-          }`}
-        />
-
-        <div className="min-w-0 flex-1">
-          <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
-            <span
-              className={`rounded-xs px-1.5 py-0.5 text-[12px] font-semibold ${badge.className}`}
-            >
-              {t(badge.label)}
-            </span>
-            {entry.difficulty && (
-              <span
-                className={`rounded-xs px-1.5 py-0.5 text-[12px] font-medium uppercase ${
-                  entry.difficulty === "hard"
-                    ? "bg-destructive-soft text-destructive"
-                    : entry.difficulty === "medium"
-                      ? "bg-warning-surface text-warning-foreground"
-                      : "bg-success-surface text-success"
-                }`}
-              >
-                {entry.difficulty}
-              </span>
-            )}
-            {entry.question_type && (
-              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
-                {t(QUESTION_TYPE_LABELS[entry.question_type] || entry.question_type)}
-              </span>
-            )}
-            <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
-              {t(SOURCE_LABELS[entry.source] || "Unknown Source")}
-            </span>
-            {entry.assessment_type && ASSESSMENT_TYPE_LABELS[entry.assessment_type] ? (
-              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
-                {t(ASSESSMENT_TYPE_LABELS[entry.assessment_type])}
-              </span>
-            ) : null}
-            {entry.score_trend && (
-              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
-                {t(TREND_LABELS[entry.score_trend] || "First Attempt")}
-              </span>
-            )}
-            {showReviewState && (
-              <span
-                className={`rounded-xs px-1.5 py-0.5 text-[12px] font-semibold ${
-                  entry.resolved
-                    ? "bg-success-surface text-success-foreground"
-                    : "bg-warning-surface text-warning-foreground"
-                }`}
-              >
-                {entry.resolved ? t("Resolved") : t("Needs Review")}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-1">
-          <CategoryMenu
-            categories={categories}
-            activeIds={filed.map(category => category.id)}
-            disabled={disabled}
-            onPick={onFile}
-            onUnpick={onUnfile}
-            onCreate={onCreateAndFile}
-          />
-          <Tooltip label={entry.bookmarked ? t("Remove Bookmark") : t("Bookmark")}>
-            <button
-              type="button"
-              onClick={onToggleBookmark}
-              disabled={disabled}
-              aria-label={entry.bookmarked ? t("Remove Bookmark") : t("Bookmark")}
-              className={`rounded-sm p-1.5 transition-colors disabled:opacity-40 ${
-                entry.bookmarked
-                  ? "text-[var(--primary)]"
-                  : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
-              }`}
-            >
-              <Bookmark className="h-3.5 w-3.5" fill={entry.bookmarked ? "currentColor" : "none"} />
-            </button>
-          </Tooltip>
-          {showReviewState && (
-            <Tooltip label={entry.resolved ? t("Reopen Review") : t("Mark Resolved")}>
-              <button
-                type="button"
-                onClick={onToggleResolved}
-                disabled={disabled}
-                aria-label={entry.resolved ? t("Reopen Review") : t("Mark Resolved")}
-                className={`rounded-sm p-1.5 transition-colors disabled:opacity-40 ${
-                  entry.resolved
-                    ? "text-success"
-                    : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
-                }`}
-              >
-                {entry.resolved ? (
-                  <RotateCcw className="h-3.5 w-3.5" />
-                ) : (
-                  <CheckCheck className="h-3.5 w-3.5" />
-                )}
-              </button>
-            </Tooltip>
-          )}
-          <Tooltip label={t("Delete")}>
-            <button
-              type="button"
-              onClick={onDelete}
-              disabled={disabled}
-              aria-label={t("Delete")}
-              className="rounded-sm p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-destructive-soft hover:text-destructive disabled:opacity-40"
-            >
-              <Trash2 className="h-3.5 w-3.5" />
-            </button>
-          </Tooltip>
-        </div>
-      </div>
-
-      <div
-        className="mt-3 min-w-0 text-[14px] text-foreground sm:pl-[1.625rem]"
-        data-testid="question-stem"
-      >
-        <MarkdownRenderer
-          learningTextSize={16}
-          content={practiceMarkdown(entry.question)}
-          variant="prose"
-          className="text-[14px] leading-relaxed [overflow-wrap:anywhere] [&_pre]:max-w-full [&_pre]:overflow-x-auto"
-          allowHtml={false}
-        />
-      </div>
-
-      {/* Aligned with the question text: checkbox (0.875rem) + gap (0.75rem). */}
-      <div className="mt-3 space-y-2" style={{ paddingLeft: "1.625rem" }}>
-        {hasOptions && (
-          <div className="space-y-1">
-            {Object.entries(options).map(([key, text]) => {
-              const isUserAnswer =
-                answersVisible && optionIsAnswer(key, text, entry.user_answer || "");
-              const isCorrectAnswer =
-                answersVisible && optionIsAnswer(key, text, entry.correct_answer || "");
-              const isWrongPick = isUserAnswer && result === "incorrect";
-              return (
-                <div
-                  key={key}
-                  className={`flex items-start gap-2.5 rounded-sm border px-3 py-1.5 text-[13px] ${
-                    isCorrectAnswer
-                      ? "border-success-line bg-success-surface/60"
-                      : isWrongPick
-                        ? "border-destructive-line bg-destructive-soft/60"
-                        : "border-transparent bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
-                  }`}
-                >
-                  <span
-                    className={`mt-px shrink-0 font-semibold ${
-                      isCorrectAnswer
-                        ? "text-success"
-                        : isWrongPick
-                          ? "text-destructive"
-                          : "text-[var(--muted-foreground)]"
-                    }`}
-                  >
-                    {key}.
-                  </span>
-                  <div
-                    className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${
-                      isCorrectAnswer || isWrongPick
-                        ? "text-[var(--foreground)]"
-                        : "text-[var(--muted-foreground)]"
-                    }`}
-                  >
-                    <MarkdownRenderer
-                      learningTextSize={16}
-                      content={practiceMarkdown(text)}
-                      variant="compact"
-                      className="font-sans text-[13px] [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-0"
-                      allowHtml={false}
-                    />
-                  </div>
-                  {isCorrectAnswer && (
-                    <span className="mt-px shrink-0 text-[12px] font-medium text-success">
-                      ✓ {t("Correct")}
-                    </span>
-                  )}
-                  {isWrongPick && (
-                    <span className="mt-px shrink-0 text-[12px] font-medium text-destructive">
-                      ✗ {t("Your pick")}
-                    </span>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        )}
-        <details
-          open={collapseAnswers ? undefined : true}
-          onToggle={event => setAnswersVisible(event.currentTarget.open)}
-          className="space-y-2"
-        >
-          <summary className="cursor-pointer py-1 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            {t("Answer and explanation")}
-          </summary>
-
-          {!hasOptions && (
-            <div className="grid gap-2 sm:grid-cols-2">
-              <AnswerBlock
-                label={`${t("Your Answer")}${
-                  result === "correct" ? " ✓" : result === "incorrect" ? " ✗" : ""
-                }`}
-                body={entry.user_answer}
-                tone={
-                  result === "correct" ? "correct" : result === "incorrect" ? "wrong" : "neutral"
-                }
-                isCode={isCode}
-              />
-              <AnswerBlock
-                label={t("Reference Answer")}
-                body={entry.correct_answer}
-                tone="correct"
-                isCode={isCode}
-              />
-            </div>
-          )}
-
-          {entry.explanation && (
-            <div className="rounded-sm border border-[var(--inset-border)] bg-[var(--inset)] px-3 py-2">
-              <div className="mb-1 text-[12px] font-medium uppercase tracking-wide text-ink-tag">
-                {t("Explanation")}
-              </div>
-              <div className="text-[13px] leading-relaxed text-[var(--foreground)]">
-                <MarkdownRenderer
-                  learningTextSize={16}
-                  content={entry.explanation}
-                  variant="prose"
-                  className="text-[13px] leading-relaxed"
-                  enableMath
-                />
-              </div>
-            </div>
-          )}
-
-          {!!entry.practice?.review_count && (
-            <AnswerBlock
-              label={t("Latest practice answer")}
-              body={entry.practice.last_answer || ""}
-              tone={entry.practice.last_rating === "again" ? "wrong" : "neutral"}
-              isCode={isCode}
-            />
-          )}
-        </details>
+  // Prototype practice.html: a collapsed list (the practice page) reads as one
+  // row per question — stem, where it came from, its state and actions — with
+  // the choices kept beside the answer until opened. The full card stays for
+  // the question bank in the learning space.
+  const compact = collapseAnswers;
+  // Tags, provenance and dates: under the card, or folded in with the answer in a compact row.
+  const footerRow = (
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[12px]">
           <div className="flex flex-wrap items-center gap-1.5">
             {filed.map(category => (
@@ -521,6 +267,288 @@ export default function QuestionCard({
             {new Date(entry.created_at * 1000).toLocaleString()}
           </span>
         </div>
+  );
+  const detailChips = (
+    <>
+            {entry.difficulty && (
+              <span
+                className={`rounded-xs px-1.5 py-0.5 text-[12px] font-medium uppercase ${
+                  entry.difficulty === "hard"
+                    ? "bg-destructive-soft text-destructive"
+                    : entry.difficulty === "medium"
+                      ? "bg-warning-surface text-warning-foreground"
+                      : "bg-success-surface text-success"
+                }`}
+              >
+                {entry.difficulty}
+              </span>
+            )}
+            {entry.question_type && (
+              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
+                {t(QUESTION_TYPE_LABELS[entry.question_type] || entry.question_type)}
+              </span>
+            )}
+            {entry.assessment_type && ASSESSMENT_TYPE_LABELS[entry.assessment_type] ? (
+              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
+                {t(ASSESSMENT_TYPE_LABELS[entry.assessment_type])}
+              </span>
+            ) : null}
+            {entry.score_trend && (
+              <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
+                {t(TREND_LABELS[entry.score_trend] || "First Attempt")}
+              </span>
+            )}
+    </>
+  );
+
+  const optionList = hasOptions ? (
+          <div className="space-y-1">
+            {Object.entries(options).map(([key, text]) => {
+              const isUserAnswer =
+                answersVisible && optionIsAnswer(key, text, entry.user_answer || "");
+              const isCorrectAnswer =
+                answersVisible && optionIsAnswer(key, text, entry.correct_answer || "");
+              const isWrongPick = isUserAnswer && result === "incorrect";
+              return (
+                <div
+                  key={key}
+                  className={`flex items-start gap-2.5 rounded-sm border px-3 py-1.5 text-[13px] ${
+                    isCorrectAnswer
+                      ? "border-success-line bg-success-surface/60"
+                      : isWrongPick
+                        ? "border-destructive-line bg-destructive-soft/60"
+                        : "border-transparent bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
+                  }`}
+                >
+                  <span
+                    className={`mt-px shrink-0 font-semibold ${
+                      isCorrectAnswer
+                        ? "text-success"
+                        : isWrongPick
+                          ? "text-destructive"
+                          : "text-[var(--muted-foreground)]"
+                    }`}
+                  >
+                    {key}.
+                  </span>
+                  <div
+                    className={`min-w-0 flex-1 [overflow-wrap:anywhere] ${
+                      isCorrectAnswer || isWrongPick
+                        ? "text-[var(--foreground)]"
+                        : "text-[var(--muted-foreground)]"
+                    }`}
+                  >
+                    <MarkdownRenderer
+                      learningTextSize={16}
+                      content={practiceMarkdown(text)}
+                      variant="compact"
+                      className="font-sans text-[13px] [&_p:first-child]:mt-0 [&_p:last-child]:mb-0 [&_p]:my-0"
+                      allowHtml={false}
+                    />
+                  </div>
+                  {isCorrectAnswer && (
+                    <span className="mt-px shrink-0 text-[12px] font-medium text-success">
+                      ✓ {t("Correct")}
+                    </span>
+                  )}
+                  {isWrongPick && (
+                    <span className="mt-px shrink-0 text-[12px] font-medium text-destructive">
+                      ✗ {t("Your pick")}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        ) : null;
+  const stem = (
+    <div
+      className={compact ? "min-w-0 text-[14px] font-medium text-foreground [&_*]:!font-sans" : "mt-3 min-w-0 text-[14px] text-foreground sm:pl-[1.625rem]"}
+      data-testid="question-stem"
+    >
+      <MarkdownRenderer
+        learningTextSize={16}
+        content={practiceMarkdown(entry.question)}
+        variant="prose"
+        className={`text-[14px] leading-relaxed [overflow-wrap:anywhere] [&_pre]:max-w-full [&_pre]:overflow-x-auto ${compact ? "line-clamp-2 [&_p]:my-0" : ""}`}
+        allowHtml={false}
+      />
+    </div>
+  );
+
+  return (
+    <li
+      className={`group ${compact ? "px-4 py-3" : "rounded-lg border bg-[var(--card)] px-4 py-3.5"} transition-all ${
+        selected
+          ? compact
+            ? "bg-[var(--selected)]"
+            : "border-[color-mix(in_srgb,var(--primary)_50%,transparent)] shadow-sm ring-1 ring-[color-mix(in_srgb,var(--primary)_20%,transparent)]"
+          : compact
+            ? "hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
+            : "border-[var(--border)] hover:border-[var(--border)] hover:shadow-sm"
+      } ${disabled ? "pointer-events-none opacity-50" : ""}`}
+    >
+      <div className="flex items-start gap-3" data-testid="question-row">
+        <input
+          type="checkbox"
+          checked={selected}
+          onChange={onToggleSelected}
+          aria-label={t("Select")}
+          className={`mt-1 h-3.5 w-3.5 shrink-0 cursor-pointer accent-[var(--primary)] transition-opacity ${
+            selected ? "opacity-100" : "opacity-70 hover:opacity-100"
+          }`}
+        />
+
+        <div className="min-w-0 flex-1">
+          {compact && stem}
+          <div className={compact ? "mt-1.5 flex flex-wrap items-center gap-1.5" : "mb-1.5 flex flex-wrap items-center gap-1.5"}>
+            <span
+              className={`rounded-xs px-1.5 py-0.5 text-[12px] font-semibold ${badge.className}`}
+            >
+              {t(badge.label)}
+            </span>
+            {!compact && detailChips}
+            <span className="rounded-xs bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
+              {t(SOURCE_LABELS[entry.source] || "Unknown Source")}
+            </span>
+            {showReviewState && (
+              <span
+                className={`rounded-xs px-1.5 py-0.5 text-[12px] font-semibold ${
+                  entry.resolved
+                    ? "bg-success-surface text-success-foreground"
+                    : "bg-warning-surface text-warning-foreground"
+                }`}
+              >
+                {entry.resolved ? t("Resolved") : t("Needs Review")}
+              </span>
+            )}
+          </div>
+        </div>
+
+        <div className="flex shrink-0 items-center gap-1">
+          <CategoryMenu
+            categories={categories}
+            activeIds={filed.map(category => category.id)}
+            disabled={disabled}
+            onPick={onFile}
+            onUnpick={onUnfile}
+            onCreate={onCreateAndFile}
+          />
+          <Tooltip label={entry.bookmarked ? t("Remove Bookmark") : t("Bookmark")}>
+            <button
+              type="button"
+              onClick={onToggleBookmark}
+              disabled={disabled}
+              aria-label={entry.bookmarked ? t("Remove Bookmark") : t("Bookmark")}
+              className={`rounded-sm p-1.5 transition-colors disabled:opacity-40 ${
+                entry.bookmarked
+                  ? "text-[var(--primary)]"
+                  : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
+              }`}
+            >
+              <Bookmark className="h-3.5 w-3.5" fill={entry.bookmarked ? "currentColor" : "none"} />
+            </button>
+          </Tooltip>
+          {showReviewState && (
+            <Tooltip label={entry.resolved ? t("Reopen Review") : t("Mark Resolved")}>
+              <button
+                type="button"
+                onClick={onToggleResolved}
+                disabled={disabled}
+                aria-label={entry.resolved ? t("Reopen Review") : t("Mark Resolved")}
+                className={`rounded-sm p-1.5 transition-colors disabled:opacity-40 ${
+                  entry.resolved
+                    ? "text-success"
+                    : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
+                }`}
+              >
+                {entry.resolved ? (
+                  <RotateCcw className="h-3.5 w-3.5" />
+                ) : (
+                  <CheckCheck className="h-3.5 w-3.5" />
+                )}
+              </button>
+            </Tooltip>
+          )}
+          <Tooltip label={t("Delete")}>
+            <button
+              type="button"
+              onClick={onDelete}
+              disabled={disabled}
+              aria-label={t("Delete")}
+              className="rounded-sm p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-destructive-soft hover:text-destructive disabled:opacity-40"
+            >
+              <Trash2 className="h-3.5 w-3.5" />
+            </button>
+          </Tooltip>
+        </div>
+      </div>
+
+      {!compact && stem}
+
+      {/* Aligned with the question text: checkbox (0.875rem) + gap (0.75rem). */}
+      <div className="mt-3 space-y-2" style={{ paddingLeft: "1.625rem" }}>
+        {!compact && optionList}
+        <details
+          open={collapseAnswers ? undefined : true}
+          onToggle={event => setAnswersVisible(event.currentTarget.open)}
+          className="space-y-2"
+        >
+          <summary className="cursor-pointer py-1 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+            {t("Answer and explanation")}
+          </summary>
+          {compact && optionList}
+          {compact && <div className="flex flex-wrap items-center gap-1.5">{detailChips}</div>}
+
+          {!hasOptions && (
+            <div className="grid gap-2 sm:grid-cols-2">
+              <AnswerBlock
+                label={`${t("Your Answer")}${
+                  result === "correct" ? " ✓" : result === "incorrect" ? " ✗" : ""
+                }`}
+                body={entry.user_answer}
+                tone={
+                  result === "correct" ? "correct" : result === "incorrect" ? "wrong" : "neutral"
+                }
+                isCode={isCode}
+              />
+              <AnswerBlock
+                label={t("Reference Answer")}
+                body={entry.correct_answer}
+                tone="correct"
+                isCode={isCode}
+              />
+            </div>
+          )}
+
+          {entry.explanation && (
+            <div className="rounded-sm border border-[var(--inset-border)] bg-[var(--inset)] px-3 py-2">
+              <div className="mb-1 text-[12px] font-medium uppercase tracking-wide text-ink-tag">
+                {t("Explanation")}
+              </div>
+              <div className="text-[13px] leading-relaxed text-[var(--foreground)]">
+                <MarkdownRenderer
+                  learningTextSize={16}
+                  content={entry.explanation}
+                  variant="prose"
+                  className="text-[13px] leading-relaxed"
+                  enableMath
+                />
+              </div>
+            </div>
+          )}
+
+          {!!entry.practice?.review_count && (
+            <AnswerBlock
+              label={t("Latest practice answer")}
+              body={entry.practice.last_answer || ""}
+              tone={entry.practice.last_rating === "again" ? "wrong" : "neutral"}
+              isCode={isCode}
+            />
+          )}
+          {compact && footerRow}
+        </details>
+        {!compact && footerRow}
       </div>
     </li>
   );
