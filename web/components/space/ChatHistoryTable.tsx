@@ -1,6 +1,7 @@
 "use client";
 
 import { Archive, ArchiveRestore, Loader2, RotateCcw, Trash2 } from "lucide-react";
+import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import { useTranslation } from "react-i18next";
 
 import { deriveSessionMark } from "@/components/sidebar/SessionAvatar";
@@ -96,10 +97,10 @@ export default function ChatHistoryTable({
               {t("Personal subject label")}
             </th>
             <th className={`${HEAD} hidden w-[120px] lg:table-cell`}>{t("Mode")}</th>
-            <th className={`${HEAD} hidden w-[120px] sm:table-cell`}>{t("Last activity")}</th>
+            <th className={`${HEAD} hidden w-[140px] sm:table-cell`}>{t("Last activity")}</th>
             <th className={`${HEAD} hidden w-[80px] lg:table-cell`}>{t("Messages")}</th>
-            <th className={`${HEAD} w-[90px]`}>{t("Status")}</th>
-            <th className={`${HEAD} w-[150px]`}>
+            <th className={`${HEAD} hidden w-[90px] sm:table-cell`}>{t("Status")}</th>
+            <th className={`${HEAD} w-[112px] sm:w-[190px]`}>
               <span className="sr-only">{t("Actions")}</span>
             </th>
           </tr>
@@ -140,11 +141,8 @@ export default function ChatHistoryTable({
                 <td className={`${CELL} hidden md:table-cell`}>
                   {course ? (
                     <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
-                      <span
-                        aria-hidden
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{ background: course.color || "var(--muted-foreground)" }}
-                      />
+                      {/* Prototype space.html: the subject's face, as on its card. */}
+                      <TutorFace kind={faceForKey(`subject:${course.id}`)} size={22} />
                       <span className="truncate">{course.name}</span>
                     </span>
                   ) : (
@@ -160,7 +158,7 @@ export default function ChatHistoryTable({
                 <td className={`${CELL} hidden tabular-nums text-[var(--muted-foreground)] lg:table-cell`}>
                   {session.message_count}
                 </td>
-                <td className={CELL}>{statusCell(session)}</td>
+                <td className={`${CELL} hidden sm:table-cell`}>{statusCell(session)}</td>
                 <td className={`${CELL} text-right`}>
                   <div className="inline-flex items-center justify-end gap-0.5 whitespace-nowrap">
                     {archived ? (
@@ -182,10 +180,11 @@ export default function ChatHistoryTable({
                         <button
                           type="button"
                           onClick={() => onOpen(session.session_id)}
-                          className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:bg-[var(--secondary)]"
+                          className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--border-hover)]"
                         >
-                          <RotateCcw size={13} strokeWidth={1.8} />
-                          {t("Reopen")}
+                          <RotateCcw size={13} strokeWidth={1.8} aria-hidden />
+                          {/* On a phone the title needs the width; the icon stands for Reopen. */}
+                          <span className="sr-only sm:not-sr-only">{t("Reopen")}</span>
                         </button>
                         <Tooltip label={t("Archive")} side="top">
                           <button
