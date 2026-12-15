@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test, type Locator, type Page } from '@playwright/test'
 
 // Checks that only show once pages have content. Run against a stage filled by
 // scripts/learning_e2e/showcase.mjs:
@@ -26,6 +26,17 @@ async function open(page: Page, path: string) {
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})
 }
 
+// A page whose scripts failed to load while the dev server restarted never
+// shows what we wait for: wait a minute, then open the page again once.
+async function shown(page: Page, path: string, target: Locator) {
+  try {
+    await target.waitFor({ timeout: 60_000 })
+  } catch {
+    await open(page, path)
+    await target.waitFor({ timeout: 60_000 })
+  }
+}
+
 test('pages with content keep the prototype layout', async ({ browser }) => {
   test.setTimeout(600_000)
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
@@ -38,7 +49,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   await test.step('market filters stay inside the filter card', async () => {
     await open(page, '/market')
     const aside = page.locator('aside').filter({ has: page.locator('.dt-facet-chip') }).first()
-    await aside.waitFor()
+    await shown(page, '/market', aside)
     const overflow = await aside.evaluate(el => {
       const edge = el.getBoundingClientRect().right
       return [...el.querySelectorAll('.dt-facet-chip')]
@@ -68,14 +79,14 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   await test.step('note cards use the 12px card corner', async () => {
     await open(page, '/co-writer')
     const card = page.locator('.dt-notes-card').first()
-    await card.waitFor()
+    await shown(page, '/co-writer', card)
     expect.soft(await card.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
   })
 
   await test.step('joined courses keep their distance from the subject cards', async () => {
     await open(page, '/courses')
     const joined = page.getByTestId('learning-courses')
-    await joined.waitFor()
+    await shown(page, '/courses', joined)
     const gap = await joined.evaluate(el => {
       const next = el.nextElementSibling
       return next ? next.getBoundingClientRect().top - el.getBoundingClientRect().bottom : null
@@ -86,7 +97,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   await test.step('status tags use the 6px tag corner, counts and dots stay round', async () => {
     await open(page, '/market')
     const joined = page.getByTestId('market-card').getByText('You joined', { exact: true }).first()
-    await joined.waitFor()
+    await shown(page, '/market', joined)
     expect.soft(await joined.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('6px')
     await open(page, '/partners')
     // The running-state dot beside a partner's name is a circle, not a tag.
@@ -97,7 +108,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   await test.step('learning ways and subject cards use the 12px card corner', async () => {
     await open(page, '/learning')
     const way = page.locator('main button[aria-haspopup="dialog"]').filter({ hasText: 'Mastery Path' }).first()
-    await way.waitFor()
+    await shown(page, '/learning', way)
     // The shared-layout animation writes the frame's corner as a percentage of its width.
     const corners = await way.evaluate(el => [el, el.parentElement!].map(node => {
       const raw = getComputedStyle(node).borderTopLeftRadius
@@ -106,7 +117,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     }))
     expect.soft(corners).toEqual(['12px', '12px'])
     const subject = page.getByTestId('subject-card').first()
-    await subject.waitFor()
+    await shown(page, '/learning', subject)
     expect.soft(await subject.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
     await expect.soft(subject.getByText('Recommended next')).toBeVisible()
   })
@@ -128,7 +139,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     expect.soft(id).toBeTruthy()
     await open(page, `/learning/reading/${id}`)
     const tabs = page.getByRole('tablist', { name: 'Saved reading marks' })
-    await tabs.waitFor({ timeout: 60_000 })
+    await shown(page, `/learning/reading/${id}`, tabs)
     const cut = await tabs.getByRole('tab').evaluateAll(items =>
       items.map(tab => tab.querySelector('span:last-child') as HTMLElement).filter(label => label.scrollWidth > label.clientWidth).map(label => label.textContent))
     expect.soft(cut).toEqual([])
@@ -137,7 +148,8 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
 
   await test.step('books show their covers', async () => {
     await open(page, '/learning/books')
-    const covers = page.getByTestId('book-cover')
+    // Library cards only; the "Continue reading" lead also wears a cover once a book is read.
+    const covers = page.locator('div[role="button"] [data-testid="book-cover"]')
     await expect.soft(covers).toHaveCount(2, { timeout: 30_000 })
     await expect.soft(covers.first()).toContainText(/高数错题精讲|线性代数/)
   })
@@ -145,7 +157,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   await test.step('external knowledge sources read like the prototype kb.html', async () => {
     await open(page, '/knowledge-bases')
     const source = page.getByTestId('external-source').first()
-    await source.waitFor({ timeout: 60_000 })
+    await shown(page, '/knowledge-bases', source)
     const look = await source.evaluate(el => {
       const part = (name: string) => el.querySelector(`[data-source-part="${name}"]`)
       const tile = part('icon'), name = part('name'), status = part('status'), action = part('action')

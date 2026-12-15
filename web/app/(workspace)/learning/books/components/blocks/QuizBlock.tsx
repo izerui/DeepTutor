@@ -215,13 +215,15 @@ function QuizQuestionCard({
         </div>
         {question.difficulty && (
           <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">
-            {question.difficulty}
+            {/* Stored lowercase ("easy"); the catalog words are capitalised. */}
+            {t(question.difficulty.charAt(0).toUpperCase() + question.difficulty.slice(1))}
           </span>
         )}
       </div>
 
       {isChoice && Object.keys(options).length > 0 ? (
-        <div className="mt-3 space-y-2">
+        // Prototype book-read.html: two choices to a row on a wide page.
+        <div className="mt-3 grid gap-2 sm:grid-cols-2">
           {Object.entries(options).map(([key, label]) => {
             const upperKey = key.toUpperCase();
             const isSelected = selected === upperKey;

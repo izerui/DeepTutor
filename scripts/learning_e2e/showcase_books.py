@@ -25,6 +25,9 @@ def main() -> None:
 
     from deeptutor.book.agents.ideation_agent import IdeationAgent
     from deeptutor.book.agents.page_planner import SectionArchitect
+    from deeptutor.book.agents.page_planner import _build_block as build_block
+    from deeptutor.book import compiler as book_compiler
+    from deeptutor.book.blocks.quiz import QuizGenerator
     from deeptutor.book.blocks.section import SectionGenerator
     from deeptutor.book.blocks.text import TextGenerator
     from deeptutor.book.models import BlockType
@@ -56,13 +59,18 @@ def main() -> None:
             chapters=[Chapter(title=name, order=i, summary=f"{name}。", learning_objectives=[name]) for i, name in enumerate(chapters)],
         )
 
-    # Pages are laid out by the planner's rule-based templates; only prose
-    # blocks are kept, since figures and quizzes need a model to draw or set.
+    # Pages are laid out by the planner's rule-based templates; prose and
+    # quizzes are kept (both get fixed content below), figures and other
+    # drawn blocks are dropped since they need a model.
     rule_plan = SectionArchitect.plan_blocks
-    prose = {BlockType.SECTION, BlockType.TEXT}
+    prose = {BlockType.SECTION, BlockType.TEXT, BlockType.QUIZ}
 
     def plan_prose(self, chapter, *, depth=None, allowed=None):
-        return [block for block in rule_plan(self, chapter, depth=depth, allowed=allowed) if block.type in prose]
+        blocks = [block for block in rule_plan(self, chapter, depth=depth, allowed=allowed) if block.type in prose]
+        # Every chapter ends with a quiz, as the prototype's chapters do.
+        if not any(block.type == BlockType.QUIZ for block in blocks):
+            blocks.append(build_block(BlockType.QUIZ, {"num_questions": 2}, chapter, depth=depth))
+        return blocks
 
     async def plan(self, chapter, *, exploration=None, language="en", depth=None, allowed=None):  # noqa: ARG001
         return plan_prose(self, chapter, depth=depth, allowed=allowed)
@@ -85,6 +93,28 @@ def main() -> None:
             "role": "introduction",
         }, [], {"used_rag": False}
 
+    async def write_quiz(self, ctx):
+        title = ctx.chapter.title
+        questions = [
+            {
+                "question_id": f"{ctx.block.id}_q1", "question": f"下面哪一项最能说明「{title}」的核心想法？",
+                "question_type": "choice", "options": {"A": "只看计算步骤", "B": "先看它在做什么，再算", "C": "背下公式就够了"},
+                "correct_answer": "B", "explanation": "先理解它在做什么，计算才不会出错。", "difficulty": "easy", "concentration": title,
+            },
+            {
+                "question_id": f"{ctx.block.id}_q2", "question": f"用一句话说说「{title}」和上一章的联系。",
+                "question_type": "written", "options": {}, "correct_answer": "言之有理即可。",
+                "explanation": "这一题没有唯一答案，重在把两章连起来。", "difficulty": "medium", "concentration": title,
+            },
+        ]
+        return {"questions": questions, "topic": title}, [], {"used_rag": False}
+
+    async def bridge(*, chapter_title, previous_block_summary, next_block_hint, language):  # noqa: ARG001
+        return "读完上面这一段，接着往下看。"
+
+    QuizGenerator._generate = write_quiz  # type: ignore[method-assign]
+    # The short transition between two blocks is also model-written.
+    book_compiler.generate_bridge_text = bridge
     IdeationAgent.process = ideation  # type: ignore[method-assign]
     SectionArchitect.plan_blocks = plan_prose  # type: ignore[method-assign]
     SectionArchitect.plan_blocks_async = plan  # type: ignore[method-assign]
