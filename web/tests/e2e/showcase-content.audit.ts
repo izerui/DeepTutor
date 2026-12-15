@@ -58,5 +58,37 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     expect.soft(gap).toBeGreaterThanOrEqual(16)
   })
 
+  await test.step('status tags use the 6px tag corner, counts and dots stay round', async () => {
+    await open(page, '/market')
+    const joined = page.getByTestId('market-card').getByText('Joined', { exact: true }).first()
+    await joined.waitFor()
+    expect.soft(await joined.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('6px')
+    await open(page, '/partners')
+    // The running-state dot beside a partner's name is a circle, not a tag.
+    const dot = page.locator('main span.rounded-full[class*="h-1.5"], main span.rounded-full[class*="size-1.5"]').first()
+    if (await dot.count()) expect.soft(await dot.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).not.toBe('6px')
+  })
+
+  await test.step('external knowledge sources read like the prototype kb.html', async () => {
+    await open(page, '/knowledge-bases')
+    const source = page.getByTestId('external-source').first()
+    await source.waitFor({ timeout: 60_000 })
+    const look = await source.evaluate(el => {
+      const part = (name: string) => el.querySelector(`[data-source-part="${name}"]`)
+      const tile = part('icon'), name = part('name'), status = part('status'), action = part('action')
+      if (!tile || !name || !status || !action) return 'missing parts'
+      const rect = (node: Element) => node.getBoundingClientRect()
+      return {
+        tile: `${Math.round(rect(tile).width)} ${getComputedStyle(tile).borderTopLeftRadius}`,
+        // The status follows the name on its line instead of sitting in the corner.
+        statusBesideName: rect(status).left - rect(name).right < 16 && Math.abs(rect(status).top - rect(name).top) < 8,
+        statusCorner: getComputedStyle(status).borderTopLeftRadius,
+        // The action sits on the right of the card, drawn as a small button.
+        actionOnRight: rect(el).right - rect(action).right < 24 && getComputedStyle(action).borderTopLeftRadius === '8px',
+      }
+    })
+    expect.soft(look).toEqual({ tile: '42 12px', statusBesideName: true, statusCorner: '6px', actionOnRight: true })
+  })
+
   await context.close()
 })

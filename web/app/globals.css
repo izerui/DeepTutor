@@ -2079,3 +2079,10 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
   .dt-toast, .dt-mark, :where([role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]) { animation: none; }
   html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:hover { translate: none; }
 }
+
+/* Status and type tags use the prototype's 6px tag corner (base.css `.tag`).
+   A tag here is a small padded pill span; sized circles (dots, avatars,
+   counters with a width or height) and tabular counts stay round. */
+html span.rounded-full:is(.px-1\.5, .px-2, .px-2\.5):is(.py-0\.5, .py-px, .py-\[1px\]):not(.tabular-nums, [class*=" w-"], [class^="w-"], [class*=" h-"], [class^="h-"], [class*="size-"], [class*="min-w-"]) {
+  border-radius: 6px;
+}

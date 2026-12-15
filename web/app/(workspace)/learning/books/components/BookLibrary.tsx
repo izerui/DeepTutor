@@ -139,38 +139,36 @@ export default function BookLibrary({
       title={t('Books')}
       subtitle={t('Generate, browse and study your AI-authored books.')}
       action={
-        canCreate && (
-          <button
-            type="button"
-            onClick={onNewBook}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-[13.5px] font-medium text-[var(--primary-foreground)] hover:opacity-90"
-          >
-            <Plus size={14} />
-            {t('New book')}
-          </button>
-        )
+        // Prototype books.html: the library search sits beside "New book".
+        <>
+          <div className="relative w-full sm:w-[260px]" role="search" aria-label={t('Search books')}>
+            <Search
+              size={14}
+              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
+            />
+            <input
+              type="search"
+              aria-label={t('Search books')}
+              value={query}
+              onChange={event => setQuery(event.target.value)}
+              placeholder={t('Search books')}
+              className="h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--card)] pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
+            />
+          </div>
+          {canCreate && (
+            <button
+              type="button"
+              onClick={onNewBook}
+              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-[13.5px] font-medium text-[var(--primary-foreground)] hover:opacity-90"
+            >
+              <Plus size={14} />
+              {t('New book')}
+            </button>
+          )}
+        </>
       }
     >
-      <div
-        className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3"
-        role="search"
-        aria-label={t('Search books')}
-      >
-        {control}
-        <div className="relative min-w-48 flex-1 sm:max-w-sm">
-          <Search
-            size={14}
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
-          />
-          <input
-            aria-label={t('Search books')}
-            value={query}
-            onChange={event => setQuery(event.target.value)}
-            placeholder={t('Search books')}
-            className="h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-          />
-        </div>
-      </div>
+      {control && <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">{control}</div>}
       <div>
         {/* Stats row */}
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -193,16 +191,16 @@ export default function BookLibrary({
         {/* Section heading */}
         <div className="mb-3 flex items-end justify-between">
           <div>
-            <div className="font-serif text-[18px] font-bold text-[var(--foreground)]">
-              {t('My library')}
-            </div>
-            <div className="mt-0.5 text-[13px] text-[var(--muted-foreground)]">
+            <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">
+              <span>{t('My library')}</span>
+              <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">
               {t('{{shown}} of {{total}} books', {
                 shown: filtered.length,
                 total: books.length,
               })}
               {query ? ` · ${t('matching “{{query}}”', { query })}` : ''}
-            </div>
+              </span>
+            </h2>
           </div>
         </div>
 

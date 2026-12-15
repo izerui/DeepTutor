@@ -135,7 +135,7 @@ function KbStatusTag({ kb }: { kb: KnowledgeBase }) {
   );
 }
 
-const TAG = "inline-flex h-[22px] shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-2 text-[12px] font-medium";
+const TAG = "inline-flex h-[22px] shrink-0 items-center gap-1 whitespace-nowrap rounded-tag px-2 text-[12px] font-medium";
 const CARD = "rounded-3xl border border-[var(--border)] bg-[var(--card)] transition-colors hover:border-[var(--ring)]";
 
 export default function KnowledgeHome({
@@ -245,36 +245,53 @@ export default function KnowledgeHome({
     );
   };
 
+  // Prototype kb.html `.kb-src`: an icon tile, the name with its status beside
+  // it, one line of description, and the action as a small button on the
+  // right. The whole card stays one button, so the action is drawn, not nested.
   const renderExternalSource = (source: (typeof externalSources)[number]) => (
     <button
       key={source.id}
       type="button"
+      data-testid="external-source"
       onClick={() => onOpenSource?.(source.id)}
-      className={`group flex min-w-0 flex-col gap-2 p-4 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${CARD}`}
+      className={`flex min-w-0 flex-wrap items-center gap-3.5 px-[18px] py-4 text-left sm:flex-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${CARD}`}
     >
-      <div className="flex min-w-0 items-center gap-2.5">
-        <KnowledgeEngineIcon engine={source.id} size={26} />
-        <span className="truncate text-[15px] font-semibold text-[var(--foreground)]">
-          {source.name}
+      <span
+        data-source-part="icon"
+        className="grid h-[42px] w-[42px] shrink-0 place-items-center rounded-lg bg-[var(--inset)] text-[var(--foreground)]"
+      >
+        <KnowledgeEngineIcon engine={source.id} size={22} />
+      </span>
+      <span className="min-w-0 flex-1 basis-[calc(100%-56px)] sm:basis-auto">
+        <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+          <span data-source-part="name" className="truncate text-[15px] font-semibold text-[var(--foreground)]">
+            {source.name}
+          </span>
+          {source.count > 0 ? (
+            <span data-source-part="status" className={`${TAG} bg-[var(--success-surface)] text-[var(--success-foreground)]`}>
+              <Check className="h-3 w-3" />
+              {t("{{count}} connected", { count: source.count })}
+            </span>
+          ) : (
+            <span data-source-part="status" className={`${TAG} bg-[var(--secondary)] text-[var(--muted-foreground)]`}>
+              {t("Not connected")}
+            </span>
+          )}
         </span>
-        {source.count > 0 ? (
-          <span className={`${TAG} ml-auto bg-[var(--success-surface)] text-[var(--success-foreground)]`}>
-            <Check className="h-3 w-3" />
-            {t("{{count}} connected", { count: source.count })}
-          </span>
-        ) : (
-          <span className={`${TAG} ml-auto bg-[var(--secondary)] text-[var(--muted-foreground)]`}>
-            {t("Not connected")}
-          </span>
-        )}
-      </div>
-      <p className="line-clamp-2 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-        {source.description}
-      </p>
-      <div className="mt-auto flex items-center gap-2 pt-1 text-[12px] text-[var(--muted-foreground)]">
-        <span>{source.action}</span>
-        <ChevronRight className="ml-auto h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-60" />
-      </div>
+        <span className="mt-1 line-clamp-2 block text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+          {source.description}
+        </span>
+      </span>
+      <span
+        data-source-part="action"
+        className={`ml-14 inline-flex h-8 shrink-0 items-center rounded-sm px-3 text-[13px] font-medium sm:ml-0 ${
+          source.count > 0
+            ? "border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
+            : "bg-[var(--primary)] text-[var(--primary-foreground)]"
+        }`}
+      >
+        {source.action}
+      </span>
     </button>
   );
 

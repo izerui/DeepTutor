@@ -29,6 +29,7 @@ module.exports = {
     // There is no bare `rounded`: pick a tier. Pills use `rounded-full`.
     borderRadius: {
       none: '0px',
+      tag: '6px',
       xxs: '3px',
       xs: '5px',
       sm: '8px',
