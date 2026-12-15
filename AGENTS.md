@@ -195,7 +195,7 @@ of functionality already covered by `main`.
 ## 前端设计规则
 
 先读 `docs/design/README.md`、`DESIGN.md`、`docs/design/spec/information-architecture.md` 和 `docs/design/spec/motion.md`。
-按 `docs/design/spec/decisions.md` 的已确认方向执行。不因参考工程有某个业务入口就把它搬进学习平台。
+按 `docs/design/spec/decisions.md` 的已确认方向执行：基于重构后的原型改正式代码，视觉与交互参照 MaaS 和 Open Web Agents。旧规则与最近的修改方向冲突时，以最近方向为准并删除旧规则。不因参考工程有某个业务入口就把它搬进学习平台。
 本节为唯一工作流，`CLAUDE.md` 和 `web/AGENTS.md` 只引路，保留文件名大小写。修改规则本身要有用户明确授权。
 
 ### 原型和验收
@@ -211,7 +211,7 @@ of functionality already covered by `main`.
 1. 功能新增或修改，先在 `docs/design/prototype/` 里改原型（取值参照 `DESIGN.md`），给用户看过确认。
 2. 改动涉及颜色、字号、圆角、组件样式时，同步更新 `DESIGN.md` 和 `web/app/globals.css` 的颜色变量。
 3. 再改 `web/` 里的代码：颜色用 `globals.css` 的变量，不写裸色值，不用组件库的彩色（`red-600`、`amber-500`、`sky-500` 之类）；字号只用规范档位，最小 12px；不用蓝紫色表示信息或强调。
-   2026-12-12 确认双主题方向：默认跟随系统，可选浅色、深色。当前仅原型阶段，不自动同步正式实现。新页面检查两种主题、四档宽屏和减少动效，规则见 `docs/design/spec/motion.md`，根目录运行 `node docs/design/check-themes.mjs`。
+   双主题：默认跟随系统，可选浅色、深色，正式前端同步实现。新页面检查两种主题、四档宽屏和减少动效，规则见 `docs/design/spec/motion.md`，根目录运行 `node docs/design/check-themes.mjs`。
 4. `DESIGN.md` 与原型对不上时以原型为准修正 `DESIGN.md`；代码与 `DESIGN.md` 对不上时改代码。
 5. 界面文案按 `DESIGN.md`「Voice & Content Strategy」：空状态写「还没有…」，不写「暂无」；按钮写说明结果的动词短语，不写「确定」；新文字同时补齐 13 种语言（`web/locales/*/app.json`）。
 6. 改过原型或 `DESIGN.md` 后，在 `web/` 下跑 `npm run design:check`（原型的颜色、字号、圆角都在规范里，预览页参数没过期，代码颜色变量与规范一致，产品代码不写裸色值、不用组件库彩色、不用小于 12px 的字；改了参数加 `-- --write` 重新生成预览页）和 `npm run design:lint`（Google 官方格式与对比度检查；颜色未被组件引用、不可用按钮对比度、`motion` 未识别这几类提示是预期内的）。
@@ -230,6 +230,11 @@ against the backend's records. Run it after changes to chat, mastery, practice o
 courses; extend the scenario when a new link in the loop is added. The dev
 frontend can drop the first send of a new mastery session (React strict mode);
 the scenario retries it, production does not need to.
+Run one stage at a time: with a second stage still running, the chat and
+mastery steps failed on every run (2026-12-15). To compare pages that are empty
+on a fresh stage, `KEEP=1 SCENARIO="$PWD/scripts/learning_e2e/showcase.mjs" bash
+scripts/learning_e2e/run.sh` fills one with demo content through the API, and
+`web/tests/e2e/showcase-content.audit.ts` checks it.
 
 `bash scripts/demo/run.sh` uses the same stage to record the user-facing demos
 (Chinese UI, captions, cursor) into `docs/guide/demos/`: listing → review → join

@@ -1,6 +1,6 @@
 ## DeepTutor 界面约定
 
-遵守仓库根 `../AGENTS.md`「前端设计规则」。先读 `../DESIGN.md` 和 `../docs/design/README.md`；以已确认的学习平台原型为准。双主题仍在原型阶段，未经确认不要把原型样式迁入正式界面。检查命令和验收范围由根规则统一维护。
+遵守仓库根 `../AGENTS.md`「前端设计规则」。先读 `../DESIGN.md` 和 `../docs/design/README.md`；以已确认的学习平台原型为准，按原型改正式界面（含深浅两套主题）。检查命令和验收范围由根规则统一维护。
 
 <!-- BEGIN:nextjs-agent-rules -->
 
