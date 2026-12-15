@@ -7151,5 +7151,22 @@
   "Publishing": "Publicação",
   "Recommended next": "Próximo passo recomendado",
   "Mastery Path {{done}} / {{total}}": "Trilha de domínio {{done}} / {{total}}",
-  "Start studying this subject": "Começar a estudar esta matéria"
+  "Start studying this subject": "Começar a estudar esta matéria",
+  "Mastery path map": "Mapa das trilhas de domínio",
+  "Needs reassessment": "Reavaliar",
+  "Needs reassessment {{count}}": "Reavaliar {{count}}",
+  "Mastered {{done}}/{{total}}": "Dominados {{done}}/{{total}}",
+  "Learning {{count}}": "Aprendendo {{count}}",
+  "Knowledge points of {{name}}": "Pontos de {{name}}",
+  "Next:": "A seguir:",
+  "All mastered": "Tudo dominado",
+  "Open the outline": "Abrir o roteiro",
+  "The map is still a blank page": "O mapa ainda está em branco",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "Diga o que quer dominar e escolha o material; o tutor divide com você em pontos e os ordena. Cada ponto dominado acende aqui.",
+  "Draw the first map": "Desenhar o primeiro mapa",
+  "Find a ready-made one in the market": "Encontrar uma pronta no mercado",
+  "Legend": "Legenda",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} tema · {{mastered}} / {{total}} pontos dominados",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_many": "{{count}} temas · {{mastered}} / {{total}} pontos dominados",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} temas · {{mastered}} / {{total}} pontos dominados"
 }

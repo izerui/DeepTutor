@@ -7151,5 +7151,22 @@
   "Publishing": "Publication",
   "Recommended next": "Prochaine étape conseillée",
   "Mastery Path {{done}} / {{total}}": "Parcours de maîtrise {{done}} / {{total}}",
-  "Start studying this subject": "Étudier cette matière"
+  "Start studying this subject": "Étudier cette matière",
+  "Mastery path map": "Carte des parcours de maîtrise",
+  "Needs reassessment": "À réévaluer",
+  "Needs reassessment {{count}}": "À réévaluer {{count}}",
+  "Mastered {{done}}/{{total}}": "Maîtrisé {{done}}/{{total}}",
+  "Learning {{count}}": "En cours {{count}}",
+  "Knowledge points of {{name}}": "Notions de {{name}}",
+  "Next:": "Ensuite :",
+  "All mastered": "Tout est maîtrisé",
+  "Open the outline": "Ouvrir le plan",
+  "The map is still a blank page": "La carte est encore vierge",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "Dites ce que vous voulez maîtriser et choisissez le support ; le tuteur le découpe avec vous en notions et les ordonne. Chaque notion maîtrisée s'allume ici.",
+  "Draw the first map": "Dessiner la première carte",
+  "Find a ready-made one in the market": "Trouver un parcours tout prêt sur le marché",
+  "Legend": "Légende",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} thème · {{mastered}} / {{total}} notions maîtrisées",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_many": "{{count}} thèmes · {{mastered}} / {{total}} notions maîtrisées",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} thèmes · {{mastered}} / {{total}} notions maîtrisées"
 }

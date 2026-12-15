@@ -7127,5 +7127,21 @@
   "Publishing": "Publishing",
   "Recommended next": "Recommended next",
   "Mastery Path {{done}} / {{total}}": "Mastery Path {{done}} / {{total}}",
-  "Start studying this subject": "Start studying this subject"
+  "Start studying this subject": "Start studying this subject",
+  "Mastery path map": "Mastery path map",
+  "Needs reassessment": "Needs reassessment",
+  "Needs reassessment {{count}}": "Needs reassessment {{count}}",
+  "Mastered {{done}}/{{total}}": "Mastered {{done}}/{{total}}",
+  "Learning {{count}}": "Learning {{count}}",
+  "Knowledge points of {{name}}": "Knowledge points of {{name}}",
+  "Next:": "Next:",
+  "All mastered": "All mastered",
+  "Open the outline": "Open the outline",
+  "The map is still a blank page": "The map is still a blank page",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.",
+  "Draw the first map": "Draw the first map",
+  "Find a ready-made one in the market": "Find a ready-made one in the market",
+  "Legend": "Legend",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} topic · {{mastered}} / {{total}} knowledge points mastered",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered"
 }

@@ -157,6 +157,22 @@ await seed("a subject with its reading", async () => {
   }
 });
 
+await seed("a mastery path with points marked mastered", async () => {
+  const made = await json(await learner.post(`${F}/api/mastery-paths/topics`, { data: {
+    name: "极限与连续", goal: "掌握极限的计算和连续性的判断", description: "高等数学 · 第一章",
+    modules: [
+      { name: "数列与函数的极限", knowledge_points: [{ name: "数列极限的定义" }, { name: "函数极限的性质" }, { name: "两个重要极限" }] },
+      { name: "连续与间断", knowledge_points: [{ name: "连续的定义" }, { name: "间断点的分类" }] },
+    ],
+  } }));
+  const points = made.map.modules.flatMap((module) => module.knowledge_points);
+  for (const point of points.slice(0, 2)) {
+    await json(await learner.post(`${F}/api/mastery-paths/topics/${made.path_id ?? made.metadata?.path_id}/objectives/${point.id}/override`, {
+      data: { mastered: true },
+    }));
+  }
+});
+
 await seed("learning partner", async () => {
   await json(await learner.post(`${F}/api/partners`, { data: {
     name: "数学小助教", description: "陪你复盘错题、讲解高数概念。", emoji: "📐", color: "amber", start: false,

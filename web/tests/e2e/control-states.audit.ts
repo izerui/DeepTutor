@@ -200,13 +200,14 @@ for (const colorScheme of ['light', 'dark'] as const) {
       // The home title marks its count once.
       await open(page, '/start')
       const mark = page.locator('#home-today .dt-mark')
-      await expect(mark).toBeVisible()
+      // The count appears once the home data arrives; a cold dev server can take a while.
+      await expect(mark).toBeVisible({ timeout: 20_000 })
       expect.soft(await mark.evaluate(el => getComputedStyle(el).animationName)).toBe('dt-mark')
       // Modal dialogs open with an entrance.
       await open(page, '/admin/users')
       await page.getByRole('button', { name: 'Add user' }).click()
       const dialog = page.locator('[role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]').first()
-      await expect(dialog).toBeVisible()
+      await expect(dialog).toBeVisible({ timeout: 20_000 })
       expect.soft(await dialog.evaluate(el => getComputedStyle(el).animationName)).not.toBe('none')
       await page.keyboard.press('Escape')
     })

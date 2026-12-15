@@ -7127,5 +7127,21 @@
   "Publishing": "Yayın durumu",
   "Recommended next": "Önerilen sonraki adım",
   "Mastery Path {{done}} / {{total}}": "Ustalık yolu {{done}} / {{total}}",
-  "Start studying this subject": "Bu derse çalışmaya başla"
+  "Start studying this subject": "Bu derse çalışmaya başla",
+  "Mastery path map": "Ustalık yolu haritası",
+  "Needs reassessment": "Yeniden değerlendirilmeli",
+  "Needs reassessment {{count}}": "Yeniden değerlendir {{count}}",
+  "Mastered {{done}}/{{total}}": "Öğrenildi {{done}}/{{total}}",
+  "Learning {{count}}": "Öğreniliyor {{count}}",
+  "Knowledge points of {{name}}": "{{name}} bilgi noktaları",
+  "Next:": "Sıradaki:",
+  "All mastered": "Hepsi öğrenildi",
+  "Open the outline": "Taslağı aç",
+  "The map is still a blank page": "Harita henüz boş",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "Ustalaşmak istediğini söyle ve materyali seç; eğitmen seninle birlikte onu bilgi noktalarına ayırıp sıralar. Öğrendiğin her nokta burada yanar.",
+  "Draw the first map": "İlk haritayı çiz",
+  "Find a ready-made one in the market": "Pazarda hazır bir tane bul",
+  "Legend": "Açıklama",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} konu · {{mastered}} / {{total}} bilgi noktası öğrenildi",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} konu · {{mastered}} / {{total}} bilgi noktası öğrenildi"
 }

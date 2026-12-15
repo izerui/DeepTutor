@@ -7127,5 +7127,21 @@
   "Publishing": "发布状态",
   "Recommended next": "推荐下一步",
   "Mastery Path {{done}} / {{total}}": "精通之路 {{done}}/{{total}} 关",
-  "Start studying this subject": "开始科目学习"
+  "Start studying this subject": "开始科目学习",
+  "Mastery path map": "精通之路地图",
+  "Needs reassessment": "待重新评估",
+  "Needs reassessment {{count}}": "待重新评估 {{count}}",
+  "Mastered {{done}}/{{total}}": "已掌握 {{done}}/{{total}}",
+  "Learning {{count}}": "学习中 {{count}}",
+  "Knowledge points of {{name}}": "{{name}} 的知识点",
+  "Next:": "下一步：",
+  "All mastered": "全部掌握",
+  "Open the outline": "看大纲与看板",
+  "The map is still a blank page": "地图仍是一张空白纸",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "说出想精通的东西，选好资料，导师会和你一起把它拆成一个个知识点，排出先后。掌握一个，地图上就亮一个。",
+  "Draw the first map": "绘制第一张地图",
+  "Find a ready-made one in the market": "从学习市场找一条现成的",
+  "Legend": "图例",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} 个主题 · 已掌握 {{mastered}} / {{total}} 个知识点",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} 个主题 · 已掌握 {{mastered}} / {{total}} 个知识点"
 }

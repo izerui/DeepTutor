@@ -7127,5 +7127,21 @@
   "Publishing": "Veröffentlichung",
   "Recommended next": "Empfohlen als Nächstes",
   "Mastery Path {{done}} / {{total}}": "Meisterpfad {{done}} / {{total}}",
-  "Start studying this subject": "Mit diesem Fach beginnen"
+  "Start studying this subject": "Mit diesem Fach beginnen",
+  "Mastery path map": "Meisterpfad-Karte",
+  "Needs reassessment": "Neu zu prüfen",
+  "Needs reassessment {{count}}": "Neu zu prüfen {{count}}",
+  "Mastered {{done}}/{{total}}": "Gemeistert {{done}}/{{total}}",
+  "Learning {{count}}": "In Arbeit {{count}}",
+  "Knowledge points of {{name}}": "Wissenspunkte von {{name}}",
+  "Next:": "Als Nächstes:",
+  "All mastered": "Alles gemeistert",
+  "Open the outline": "Gliederung öffnen",
+  "The map is still a blank page": "Die Karte ist noch leer",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "Sag, was du meistern willst, und wähle das Material; der Tutor zerlegt es mit dir in Wissenspunkte und ordnet sie. Jeder gemeisterte Punkt leuchtet hier auf.",
+  "Draw the first map": "Erste Karte zeichnen",
+  "Find a ready-made one in the market": "Fertigen Pfad im Markt finden",
+  "Legend": "Legende",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} Thema · {{mastered}} / {{total}} Wissenspunkte gemeistert",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} Themen · {{mastered}} / {{total}} Wissenspunkte gemeistert"
 }

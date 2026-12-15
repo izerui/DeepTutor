@@ -7127,5 +7127,21 @@
   "Publishing": "Közzététel",
   "Recommended next": "Javasolt következő lépés",
   "Mastery Path {{done}} / {{total}}": "Mesterút {{done}} / {{total}}",
-  "Start studying this subject": "Tantárgy tanulásának indítása"
+  "Start studying this subject": "Tantárgy tanulásának indítása",
+  "Mastery path map": "Mesterút-térkép",
+  "Needs reassessment": "Újraértékelendő",
+  "Needs reassessment {{count}}": "Újraértékelendő {{count}}",
+  "Mastered {{done}}/{{total}}": "Elsajátítva {{done}}/{{total}}",
+  "Learning {{count}}": "Tanulás alatt {{count}}",
+  "Knowledge points of {{name}}": "{{name}} tudáselemei",
+  "Next:": "Következő:",
+  "All mastered": "Mind elsajátítva",
+  "Open the outline": "Vázlat megnyitása",
+  "The map is still a blank page": "A térkép még üres",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "Mondd el, mit szeretnél elsajátítani, és válaszd ki az anyagot; a tutor veled együtt tudáselemekre bontja és sorba rendezi. Minden elsajátított elem itt kigyullad.",
+  "Draw the first map": "Első térkép megrajzolása",
+  "Find a ready-made one in the market": "Kész útvonal keresése a piacon",
+  "Legend": "Jelmagyarázat",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} téma · {{mastered}} / {{total}} tudáselem elsajátítva",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} téma · {{mastered}} / {{total}} tudáselem elsajátítva"
 }

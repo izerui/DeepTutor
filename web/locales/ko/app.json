@@ -6965,5 +6965,20 @@
   "Publishing": "게시 상태",
   "Recommended next": "추천 다음 단계",
   "Mastery Path {{done}} / {{total}}": "숙달 경로 {{done}}/{{total}}",
-  "Start studying this subject": "이 과목 학습 시작"
+  "Start studying this subject": "이 과목 학습 시작",
+  "Mastery path map": "숙달 경로 지도",
+  "Needs reassessment": "재평가 필요",
+  "Needs reassessment {{count}}": "재평가 {{count}}",
+  "Mastered {{done}}/{{total}}": "숙달 {{done}}/{{total}}",
+  "Learning {{count}}": "학습 중 {{count}}",
+  "Knowledge points of {{name}}": "{{name}}의 지식 요소",
+  "Next:": "다음:",
+  "All mastered": "모두 숙달",
+  "Open the outline": "개요 열기",
+  "The map is still a blank page": "지도는 아직 비어 있습니다",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "숙달하고 싶은 것을 말하고 자료를 고르면 튜터가 함께 지식 요소로 나누고 순서를 정합니다. 하나를 숙달할 때마다 여기에 불이 켜집니다.",
+  "Draw the first map": "첫 지도 그리기",
+  "Find a ready-made one in the market": "마켓에서 준비된 경로 찾기",
+  "Legend": "범례",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "주제 {{count}}개 · 지식 요소 {{mastered}} / {{total}}개 숙달"
 }

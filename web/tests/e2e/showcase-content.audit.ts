@@ -98,6 +98,16 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(subject.getByText('Recommended next')).toBeVisible()
   })
 
+  await test.step('the mastery map shows each path as a trail of its points', async () => {
+    await open(page, '/learning')
+    const map = page.getByRole('region', { name: 'Mastery path map' })
+    await expect.soft(map.getByText('1 topic · 2 / 5 knowledge points mastered')).toBeVisible()
+    const trail = map.getByRole('list', { name: 'Knowledge points of 极限与连续' })
+    expect.soft(await trail.locator('li').evaluateAll(items => items.map(li => li.getAttribute('data-state'))))
+      .toEqual(['mark', 'mark', 'todo', 'todo', 'todo'])
+    await expect.soft(map.getByRole('link', { name: 'Keep going' })).toBeVisible()
+  })
+
   await test.step('external knowledge sources read like the prototype kb.html', async () => {
     await open(page, '/knowledge-bases')
     const source = page.getByTestId('external-source').first()

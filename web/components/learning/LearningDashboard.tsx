@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { BookOpen, ChevronRight, Clock, Flag, Route } from 'lucide-react'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { MasteryMapSection } from '@/components/learning/MasteryMapSection'
 import CoursesShelf from '@/components/courses/CoursesShelf'
 import { useTranslation } from 'react-i18next'
 import { apiFetch, apiUrl } from '@/lib/api'
@@ -190,6 +191,11 @@ export function LearningDashboard() {
       <div className="mb-10">
         <CoursesShelf variant="section" />
       </div>
+      {/* Prototype learning.html: the mastery map follows the subjects. Not shown
+          when the paths could not load, so a failure never reads as "no map yet". */}
+      {!loading && !failed.includes('mastery') && (
+        <MasteryMapSection topics={sources.mastery.filter(topic => topic.metadata.status !== 'archived')} />
+      )}
       <LearningWays />
       {!loading && (
         <>

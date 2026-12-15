@@ -7103,5 +7103,20 @@
   "Publishing": "公開状態",
   "Recommended next": "おすすめの次の一歩",
   "Mastery Path {{done}} / {{total}}": "マスターパス {{done}}/{{total}}",
-  "Start studying this subject": "この科目の学習を始める"
+  "Start studying this subject": "この科目の学習を始める",
+  "Mastery path map": "マスターパスの地図",
+  "Needs reassessment": "再評価が必要",
+  "Needs reassessment {{count}}": "再評価 {{count}}",
+  "Mastered {{done}}/{{total}}": "習得 {{done}}/{{total}}",
+  "Learning {{count}}": "学習中 {{count}}",
+  "Knowledge points of {{name}}": "{{name}} の知識点",
+  "Next:": "次：",
+  "All mastered": "すべて習得",
+  "Open the outline": "アウトラインを開く",
+  "The map is still a blank page": "地図はまだ白紙です",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "習得したいことを伝えて資料を選ぶと、チューターが一緒に知識点に分けて順番を決めます。習得するたびにここが点灯します。",
+  "Draw the first map": "最初の地図を描く",
+  "Find a ready-made one in the market": "マーケットで既成のものを探す",
+  "Legend": "凡例",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} 件のテーマ · {{mastered}} / {{total}} 個の知識点を習得"
 }

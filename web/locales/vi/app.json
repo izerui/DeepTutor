@@ -7103,5 +7103,20 @@
   "Publishing": "Trạng thái xuất bản",
   "Recommended next": "Bước tiếp theo nên làm",
   "Mastery Path {{done}} / {{total}}": "Lộ trình thành thạo {{done}}/{{total}}",
-  "Start studying this subject": "Bắt đầu học môn này"
+  "Start studying this subject": "Bắt đầu học môn này",
+  "Mastery path map": "Bản đồ lộ trình thành thạo",
+  "Needs reassessment": "Cần đánh giá lại",
+  "Needs reassessment {{count}}": "Cần đánh giá lại {{count}}",
+  "Mastered {{done}}/{{total}}": "Đã thành thạo {{done}}/{{total}}",
+  "Learning {{count}}": "Đang học {{count}}",
+  "Knowledge points of {{name}}": "Điểm kiến thức của {{name}}",
+  "Next:": "Tiếp theo:",
+  "All mastered": "Đã thành thạo tất cả",
+  "Open the outline": "Mở dàn ý",
+  "The map is still a blank page": "Bản đồ vẫn còn trống",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "Nói điều bạn muốn thành thạo và chọn tài liệu; gia sư cùng bạn chia thành các điểm kiến thức và sắp xếp thứ tự. Mỗi điểm bạn thành thạo sẽ sáng lên ở đây.",
+  "Draw the first map": "Vẽ bản đồ đầu tiên",
+  "Find a ready-made one in the market": "Tìm lộ trình có sẵn trên chợ",
+  "Legend": "Chú giải",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} chủ đề · đã thành thạo {{mastered}} / {{total}} điểm kiến thức"
 }

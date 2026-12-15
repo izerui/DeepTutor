@@ -7151,5 +7151,22 @@
   "Publishing": "Pubblicazione",
   "Recommended next": "Prossimo passo consigliato",
   "Mastery Path {{done}} / {{total}}": "Percorso di padronanza {{done}} / {{total}}",
-  "Start studying this subject": "Inizia a studiare questa materia"
+  "Start studying this subject": "Inizia a studiare questa materia",
+  "Mastery path map": "Mappa dei percorsi di padronanza",
+  "Needs reassessment": "Da rivalutare",
+  "Needs reassessment {{count}}": "Da rivalutare {{count}}",
+  "Mastered {{done}}/{{total}}": "Padroneggiati {{done}}/{{total}}",
+  "Learning {{count}}": "In corso {{count}}",
+  "Knowledge points of {{name}}": "Punti di {{name}}",
+  "Next:": "Prossimo:",
+  "All mastered": "Tutto padroneggiato",
+  "Open the outline": "Apri la struttura",
+  "The map is still a blank page": "La mappa è ancora vuota",
+  "Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.": "Indica cosa vuoi padroneggiare e scegli il materiale; il tutor lo scompone con te in punti e li ordina. Ogni punto padroneggiato si illumina qui.",
+  "Draw the first map": "Disegna la prima mappa",
+  "Find a ready-made one in the market": "Trovane uno pronto nel mercato",
+  "Legend": "Legenda",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} argomento · {{mastered}} / {{total}} punti padroneggiati",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_many": "{{count}} argomenti · {{mastered}} / {{total}} punti padroneggiati",
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} argomenti · {{mastered}} / {{total}} punti padroneggiati"
 }
