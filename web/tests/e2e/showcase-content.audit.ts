@@ -81,6 +81,23 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     if (await dot.count()) expect.soft(await dot.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).not.toBe('6px')
   })
 
+  await test.step('learning ways and subject cards use the 12px card corner', async () => {
+    await open(page, '/learning')
+    const way = page.locator('main button[aria-haspopup="dialog"]').filter({ hasText: 'Mastery Path' }).first()
+    await way.waitFor()
+    // The shared-layout animation writes the frame's corner as a percentage of its width.
+    const corners = await way.evaluate(el => [el, el.parentElement!].map(node => {
+      const raw = getComputedStyle(node).borderTopLeftRadius
+      const percent = raw.match(/^([\d.]+)%/)
+      return percent ? `${Math.round((Number(percent[1]) / 100) * node.getBoundingClientRect().width)}px` : raw
+    }))
+    expect.soft(corners).toEqual(['12px', '12px'])
+    const subject = page.getByTestId('subject-card').first()
+    await subject.waitFor()
+    expect.soft(await subject.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
+    await expect.soft(subject.getByText('Recommended next')).toBeVisible()
+  })
+
   await test.step('external knowledge sources read like the prototype kb.html', async () => {
     await open(page, '/knowledge-bases')
     const source = page.getByTestId('external-source').first()

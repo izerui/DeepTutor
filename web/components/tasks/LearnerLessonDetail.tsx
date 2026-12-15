@@ -32,7 +32,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
   return (
     // Prototype courses.html, right: the lesson's tags, a serif title, what to do,
     // the author's note set off by a rule, then the way in.
-    <article className="space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5 shadow-[var(--shadow-card)]" data-testid="learner-lesson-detail">
+    <article className="space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5" data-testid="learner-lesson-detail">
       <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <SourceBadge provenance={task.provenance} />

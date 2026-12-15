@@ -163,7 +163,7 @@ export default function HomeToday({
           {t("Nothing to do right now.")}
         </p>
       ) : (
-        <div className="dt-today mt-6 grid overflow-hidden rounded-lg border border-[var(--border-soft)] bg-card shadow-[var(--shadow-card)]">
+        <div className="dt-today mt-6 grid overflow-hidden rounded-lg border border-[var(--border-soft)] bg-card">
         <ul className="space-y-1 bg-[var(--inset)] p-3 md:border-r md:border-border md:p-5">
           {rows.map((row) => (
             <li key={row.key}>

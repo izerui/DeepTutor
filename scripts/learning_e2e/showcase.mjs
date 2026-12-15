@@ -62,6 +62,7 @@ const COURSES = [
   },
 ];
 const courseIds = [];
+let readingWorkspace = "";
 const setIds = [];
 await seed("market courses (author publishes, admin approves)", async () => {
   for (const course of COURSES) {
@@ -144,6 +145,16 @@ await seed("reading material", async () => {
   await json(await learner.post(`${F}/api/reading/workspaces/${made.workspace.workspace_id}/materials`, {
     data: { material_id: material.material_id },
   }));
+  readingWorkspace = made.workspace.workspace_id;
+});
+
+await seed("a subject with its reading", async () => {
+  const made = await json(await learner.post(`${F}/api/courses`, { data: { name: "高等数学", description: "考研数学一，目标 130 分" } }));
+  if (readingWorkspace) {
+    await json(await learner.post(`${F}/api/courses/${made.course.id}/resources`, {
+      data: { kind: "reading_workspace", ref_id: readingWorkspace, label: "高等数学 · 第一章" },
+    }));
+  }
 });
 
 await seed("learning partner", async () => {

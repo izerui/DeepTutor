@@ -234,7 +234,7 @@ function CourseEditor({
     // Prototype courses.html, "Created": the course and its lessons in the middle,
     // its publishing state and actions in a column beside them.
     <fieldset disabled={busy} className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]" data-testid="course-editor">
-    <div className="min-w-0 space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5 shadow-[var(--shadow-card)]">
+    <div className="min-w-0 space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
       <div className="space-y-1">
         <input aria-label={t("Course title")} className={`${inputClass} text-[15px] font-semibold`} defaultValue={course.title}
           disabled={!editable}
@@ -320,7 +320,7 @@ function CourseEditor({
       </div>
     </div>
 
-    <aside aria-label={t("Publishing")} className="min-w-0 space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5 shadow-[var(--shadow-card)]">
+    <aside aria-label={t("Publishing")} className="min-w-0 space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
       <h3 className="flex items-center gap-2 text-[14px] font-semibold text-[var(--foreground)]">
         {t("Publishing")}
         <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">{t(STATUS_LABEL[course.status])}</span>
@@ -491,7 +491,7 @@ export function LearnerCourses({
         )}
         {active.description && <p className="whitespace-pre-line text-[13px] text-[var(--muted-foreground)]">{active.description}</p>}
         {!active.unavailable && <AnnouncementsPanel kind="course" itemId={active.id} />}
-        <div className="overflow-hidden rounded-lg border border-[var(--border-soft)] bg-[var(--card)] shadow-[var(--shadow-card)]">
+        <div className="overflow-hidden rounded-lg border border-[var(--border-soft)] bg-[var(--card)]">
           <p className="flex items-baseline gap-2 border-b border-[var(--border-soft)] px-4 py-3">
             <span className="text-[14px] font-semibold text-[var(--foreground)]">{t("Lessons")}</span>
             <span className="text-[12px] text-[var(--muted-foreground)]">{t("In the order its author set")}</span>

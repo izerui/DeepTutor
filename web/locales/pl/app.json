@@ -7176,5 +7176,8 @@
   "In the order its author set": "W kolejności ustalonej przez autora",
   "Course introduction": "Opis kursu",
   "Note from the author": "Uwaga od autora",
-  "Publishing": "Publikacja"
+  "Publishing": "Publikacja",
+  "Recommended next": "Polecany następny krok",
+  "Mastery Path {{done}} / {{total}}": "Ścieżka mistrzostwa {{done}} / {{total}}",
+  "Start studying this subject": "Zacznij naukę tego przedmiotu"
 }

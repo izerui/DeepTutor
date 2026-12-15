@@ -115,7 +115,7 @@ export default function HomeHero() {
       <form
         onSubmit={submit}
         aria-busy={opening}
-        className="mt-6 w-full max-w-[780px] rounded-lg border border-[var(--border-soft)] bg-card px-5 pb-3 pt-4 text-left shadow-[var(--shadow-card)]"
+        className="mt-6 w-full max-w-[780px] rounded-lg border border-[var(--border-soft)] bg-card px-5 pb-3 pt-4 text-left"
       >
         <label htmlFor="home-ask" className="sr-only">
           {t("What do you want to learn today?")}

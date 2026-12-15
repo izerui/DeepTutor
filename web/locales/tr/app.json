@@ -7124,5 +7124,8 @@
   "In the order its author set": "Yazarın belirlediği sırayla",
   "Course introduction": "Kurs tanıtımı",
   "Note from the author": "Yazarın notu",
-  "Publishing": "Yayın durumu"
+  "Publishing": "Yayın durumu",
+  "Recommended next": "Önerilen sonraki adım",
+  "Mastery Path {{done}} / {{total}}": "Ustalık yolu {{done}} / {{total}}",
+  "Start studying this subject": "Bu derse çalışmaya başla"
 }

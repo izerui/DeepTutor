@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import CoursesShelf from "@/components/courses/CoursesShelf";
@@ -15,6 +15,7 @@ vi.mock("@/lib/courses-api", () => ({
     )
   ),
   createCourse: vi.fn(),
+  getCourseState: vi.fn(() => new Promise(() => {})),
 }));
 
 vi.mock("@/lib/session-api", () => ({
@@ -49,5 +50,29 @@ describe("courses shelf", () => {
 
     expect(await screen.findByText(/Materials/)).toHaveTextContent(/^Materials 1$/);
     expect(screen.getByText(/Conversations/)).toHaveTextContent(/^Conversations 0$/);
+  });
+});
+
+// Prototype learning.html `.lg-sub`: a face, the goal, mastery-path progress,
+// the recommended next step, and "start studying" with a chat beside it.
+describe("subject card", () => {
+  it("shows path progress, the recommended next step and two ways in", async () => {
+    const api = await import("@/lib/courses-api");
+    vi.mocked(listCourses).mockResolvedValueOnce([
+      { id: "c1", name: "Calculus", description: "Aim for 130", color: "#C65D2E", status: "active", resources: [{ kind: "book", id: "b1" }] },
+    ] as never);
+    vi.mocked(api.getCourseState).mockResolvedValueOnce({
+      mastery: { paths: [{ path_id: "p1", name: "Limits", objectives_total: 12, objectives_mastered: 5, stage: "", weak_points: [] }] },
+      next_steps: [{ kind: "practice_review", count: 2 }],
+    } as never);
+    render(<CoursesShelf />);
+
+    const card = await screen.findByTestId("subject-card");
+    expect(await within(card).findByText("Mastery Path 5 / 12")).toBeTruthy();
+    expect(within(card).getByText("42%")).toBeTruthy();
+    expect(within(card).getByText("Recommended next")).toBeTruthy();
+    expect(within(card).getByText("2 reviews due")).toBeTruthy();
+    expect(within(card).getByRole("link", { name: "Start studying this subject" }).getAttribute("href")).toBe("/courses/c1");
+    expect(within(card).getByRole("link", { name: "Chat" }).getAttribute("href")).toContain("course=c1");
   });
 });

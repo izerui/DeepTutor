@@ -7124,5 +7124,8 @@
   "In the order its author set": "A szerző által megadott sorrendben",
   "Course introduction": "Kurzusbemutató",
   "Note from the author": "A szerző megjegyzése",
-  "Publishing": "Közzététel"
+  "Publishing": "Közzététel",
+  "Recommended next": "Javasolt következő lépés",
+  "Mastery Path {{done}} / {{total}}": "Mesterút {{done}} / {{total}}",
+  "Start studying this subject": "Tantárgy tanulásának indítása"
 }

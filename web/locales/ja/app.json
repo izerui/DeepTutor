@@ -7100,5 +7100,8 @@
   "In the order its author set": "作者が決めた順",
   "Course introduction": "コース紹介",
   "Note from the author": "作者からの説明",
-  "Publishing": "公開状態"
+  "Publishing": "公開状態",
+  "Recommended next": "おすすめの次の一歩",
+  "Mastery Path {{done}} / {{total}}": "マスターパス {{done}}/{{total}}",
+  "Start studying this subject": "この科目の学習を始める"
 }

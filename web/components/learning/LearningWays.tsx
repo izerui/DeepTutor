@@ -65,7 +65,8 @@ export function LearningWays() {
                 <motion.div
                   layoutId={sharedId('surface', surface.kind)}
                   className="group relative h-full border border-border bg-card shadow-sm transition-colors hover:border-primary/30"
-                  style={{ borderRadius: 20 }}
+                  // Prototype cards use the 12px card corner; the shared layout animates it into the dialog.
+                  style={{ borderRadius: 12 }}
                   animate={{ y: 0, scale: 1 }}
                   whileHover={reduceMotion || opened ? undefined : { y: -2 }}
                   whileTap={reduceMotion || opened ? undefined : { scale: 0.99, y: 0 }}
@@ -80,7 +81,7 @@ export function LearningWays() {
                     aria-haspopup="dialog"
                     aria-expanded={opened}
                     aria-controls={opened ? `${id}-panel` : undefined}
-                    className="relative flex h-full min-h-[196px] w-full flex-col items-start rounded-3xl p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
+                    className="relative flex h-full min-h-[196px] w-full flex-col items-start rounded-lg p-5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
                   >
                     <span className="mb-5 flex w-full items-center justify-between">
                       <motion.span

@@ -7176,5 +7176,8 @@
   "In the order its author set": "У порядку, визначеному автором",
   "Course introduction": "Опис курсу",
   "Note from the author": "Примітка автора",
-  "Publishing": "Публікація"
+  "Publishing": "Публікація",
+  "Recommended next": "Рекомендований наступний крок",
+  "Mastery Path {{done}} / {{total}}": "Шлях майстерності {{done}} / {{total}}",
+  "Start studying this subject": "Почати вивчення предмета"
 }

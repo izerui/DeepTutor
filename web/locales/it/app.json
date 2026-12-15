@@ -7148,5 +7148,8 @@
   "In the order its author set": "Nell'ordine scelto dall'autore",
   "Course introduction": "Presentazione del corso",
   "Note from the author": "Nota dell'autore",
-  "Publishing": "Pubblicazione"
+  "Publishing": "Pubblicazione",
+  "Recommended next": "Prossimo passo consigliato",
+  "Mastery Path {{done}} / {{total}}": "Percorso di padronanza {{done}} / {{total}}",
+  "Start studying this subject": "Inizia a studiare questa materia"
 }

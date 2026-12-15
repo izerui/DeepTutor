@@ -39,7 +39,7 @@ interface NextStep {
 
 type Translate = (key: string, options?: Record<string, unknown>) => string;
 
-function present(step: CourseNextStepData | undefined, t: Translate, courseId: string): NextStep {
+export function present(step: CourseNextStepData | undefined, t: Translate, courseId: string): NextStep {
   const courseChat = `/chat?course=${encodeURIComponent(courseId)}&capability=course_study`;
   switch (step?.kind) {
     case "practice_review":

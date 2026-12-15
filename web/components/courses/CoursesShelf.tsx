@@ -7,7 +7,6 @@ import { useSearchParams } from "next/navigation";
 import { browserPath } from "@/lib/workspace-scope";
 import {
   Archive,
-  ArrowRight,
   BookOpen,
   CircleAlert,
   Layers,
@@ -17,7 +16,9 @@ import {
 import { useTranslation } from "react-i18next";
 import CourseDialog, { type StartingPoint } from "@/components/courses/CourseDialog";
 import { LearningCoursesLink } from "@/components/tasks/Courses";
-import { createCourse, listCourses, type StudyCourse } from "@/lib/courses-api";
+import { createCourse, getCourseState, listCourses, type CourseState, type StudyCourse } from "@/lib/courses-api";
+import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { present } from "@/components/courses/CourseNextStep";
 import { formatRelativeTime } from "@/lib/relative-time";
 import { listAllSessions, type SessionSummary } from "@/lib/session-api";
 
@@ -176,57 +177,12 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
       ) : (
         <div className={pageGridClass(3)}>
           {active.map((course) => (
-            <Link
+            <SubjectCard
               key={course.id}
-              href={`/courses/${course.id}`}
-              className="group flex min-h-32 flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--foreground)_20%,transparent)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="flex min-w-0 items-center gap-2 font-serif text-[16px] font-semibold text-[var(--foreground)]">
-                  <span
-                    aria-hidden
-                    className="h-1.5 w-1.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: course.color }}
-                  />
-                  <span className="truncate">{course.name}</span>
-                </h3>
-                <ArrowRight
-                  size={15}
-                  className="mt-0.5 shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)] transition-transform group-hover:translate-x-0.5"
-                />
-              </div>
-              <p className="mt-1 line-clamp-2 flex-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
-                {course.description || t("A focused home for this subject.")}
-              </p>
-              {course.resources.length === 0 ? (
-                <p className="mt-3 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
-                  {t("Nothing attached yet")}
-                </p>
-              ) : (
-                <div className="mt-3 flex items-center gap-3 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
-                  <span
-                    className="inline-flex items-center gap-1"
-                  >
-                    <Layers size={11} strokeWidth={1.8} />
-                    {t("Materials")} {course.resources.length}
-                  </span>
-                  <span
-                    className="inline-flex items-center gap-1"
-                  >
-                    <MessagesSquare size={11} strokeWidth={1.8} />
-                    {t("Conversations")} {counts.get(course.id) ?? 0}
-                  </span>
-                  {lastActive.has(course.id) ? (
-                    <span className="ml-auto">
-                      {formatRelativeTime(
-                        lastActive.get(course.id) ?? 0,
-                        i18n.language,
-                      )}
-                    </span>
-                  ) : null}
-                </div>
-              )}
-            </Link>
+              course={course}
+              conversations={counts.get(course.id) ?? 0}
+              lastActive={lastActive.get(course.id)}
+            />
           ))}
 
           <button
@@ -299,5 +255,97 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
         onSave={saveCourse}
       />
     </section>
+  );
+}
+
+/** Prototype learning.html `.lg-sub`: face, goal, path progress, the next step, two ways in. */
+function SubjectCard({
+  course,
+  conversations,
+  lastActive,
+}: {
+  course: StudyCourse;
+  conversations: number;
+  lastActive?: number;
+}) {
+  const { t, i18n } = useTranslation();
+  const [state, setState] = useState<CourseState | null>(null);
+  useEffect(() => {
+    let alive = true;
+    getCourseState(course.id)
+      .then((next) => alive && setState(next))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [course.id]);
+  const paths = state?.mastery?.paths ?? [];
+  const total = paths.reduce((sum, path) => sum + path.objectives_total, 0);
+  const mastered = paths.reduce((sum, path) => sum + path.objectives_mastered, 0);
+  const percent = total ? Math.round((mastered / total) * 100) : 0;
+  const step = state?.next_steps?.[0];
+  const shown = step ? present(step, t, course.id) : null;
+  // Due reviews and open mistakes read as their count; the rest as their headline.
+  const counted = step && ["practice_review", "path_review", "open_mistakes"].includes(step.kind);
+  const tone =
+    step?.kind === "open_mistakes"
+      ? "text-destructive-text"
+      : step?.kind === "practice_review" || step?.kind === "path_review"
+        ? "text-warning-foreground"
+        : "text-[var(--foreground)]";
+  return (
+    <div data-testid="subject-card"
+      className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
+      <TutorFace kind={faceForKey(`subject:${course.id}`)} size={44} />
+      <div className="min-w-0">
+        <h3 className="truncate font-serif text-[18px] font-bold text-[var(--foreground)]">{course.name}</h3>
+        <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+          {course.description || t("A focused home for this subject.")}
+        </p>
+      </div>
+      {total > 0 && (
+        <div>
+          <div className="mb-1.5 flex items-center justify-between text-[12px] text-[var(--muted-foreground)]">
+            <span>{t("Mastery Path {{done}} / {{total}}", { done: mastered, total })}</span>
+            <span>{percent}%</span>
+          </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-[var(--muted)]" aria-hidden>
+            <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${percent}%` }} />
+          </div>
+        </div>
+      )}
+      {shown && (
+        <p className="flex min-w-0 items-baseline gap-2 rounded-sm border border-[var(--border-soft)] bg-[var(--inset)] px-3 py-2 text-[13px]">
+          <span className="shrink-0 text-[var(--muted-foreground)]">{t("Recommended next")}</span>
+          <span className={`truncate font-semibold ${tone}`}>{counted ? shown.detail : shown.headline}</span>
+        </p>
+      )}
+      {course.resources.length === 0 ? (
+        <p className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">{t("Nothing attached yet")}</p>
+      ) : (
+        <div className="flex items-center gap-3 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
+          <span className="inline-flex items-center gap-1">
+            <Layers size={11} strokeWidth={1.8} />
+            {t("Materials")} {course.resources.length}
+          </span>
+          <span className="inline-flex items-center gap-1">
+            <MessagesSquare size={11} strokeWidth={1.8} />
+            {t("Conversations")} {conversations}
+          </span>
+          {lastActive ? <span className="ml-auto">{formatRelativeTime(lastActive, i18n.language)}</span> : null}
+        </div>
+      )}
+      <div className="mt-auto flex gap-2">
+        <Link href={`/courses/${course.id}`}
+          className="inline-flex h-9 min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap rounded-sm bg-[var(--primary)] px-3 text-[13px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
+          {t("Start studying this subject")}
+        </Link>
+        <Link href={`/chat?course=${encodeURIComponent(course.id)}&capability=course_study`}
+          className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--border-hover)]">
+          <MessagesSquare size={14} strokeWidth={1.8} aria-hidden />
+          {t("Chat")}
+        </Link>
+      </div>
+    </div>
   );
 }
