@@ -15,9 +15,12 @@ async function open(page: Page, path: string) {
   for (let attempt = 1; ; attempt++) {
     try {
       await page.goto(`${BASE_URL}${path}`, { waitUntil: 'load', timeout: 60_000 })
+      // While it restarts, the browser shows its own connection-refused page.
+      if (page.url().startsWith('chrome-error://')) throw new Error(`${path}: the dev server refused the connection`)
       break
     } catch (error) {
       if (attempt >= 3) throw error
+      await page.waitForTimeout(5_000)
     }
   }
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})

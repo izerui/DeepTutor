@@ -89,6 +89,12 @@ export default function CourseDetailPage() {
   const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const [assistantSettledAt, setAssistantSettledAt] = useState(0);
   const search = useSearchParams();
+  // ``?edit=1``: a subject card's "Edit subject" opens the edit dialog here.
+  const editRequested = search?.get("edit") === "1";
+  const courseLoaded = Boolean(course);
+  useEffect(() => {
+    if (editRequested && courseLoaded) setEditOpen(true);
+  }, [editRequested, courseLoaded]);
   // Prototype learn.html: 大纲 / 学习 / 复习 / 错题 / 资料; kept in the address.
   const requestedStage = search?.get("stage") as SubjectStage | null;
   const stage: SubjectStage = requestedStage && SUBJECT_STAGES.includes(requestedStage) ? requestedStage : "outline";

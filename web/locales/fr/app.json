@@ -7180,5 +7180,7 @@
   "{{count}} attempts left_other": "Encore {{count}} tentatives",
   "Unlimited attempts": "Tentatives illimitées",
   "Score counts: best attempt": "Note retenue : meilleure tentative",
-  "Score counts: first attempt": "Note retenue : première tentative"
+  "Score counts: first attempt": "Note retenue : première tentative",
+  "Course editing": "Édition du cours",
+  "Course views": "Vues du cours"
 }

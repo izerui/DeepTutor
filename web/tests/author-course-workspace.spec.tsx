@@ -39,3 +39,17 @@ it("keeps the lessons in the middle and the course's state and actions beside th
   expect(within(lessons).getByText("Lenses")).toBeTruthy();
   expect(within(side).queryByText("Lenses")).toBeNull();
 });
+
+it("switches between editing a published course and its learning report at the top", async () => {
+  tasks.listMyCourses.mockResolvedValue([{ id: "c1", title: "Optics", status: "published", task_count: 1, updated_at: 1 }]);
+  tasks.getCourse.mockResolvedValue({
+    id: "c1", title: "Optics", description: "", status: "published", created_at: 1, updated_at: 1, published_at: 1,
+    tasks: [{ id: "t1", kind: "note", title: "Lenses", status: "published" }],
+  });
+  render(<CourseAuthorView isAdmin={false} initialCourse="c1" />);
+  const views = await screen.findByRole("navigation", { name: "Course views" });
+  expect(within(views).getByRole("link", { name: "Course editing" }).getAttribute("aria-current")).toBe("page");
+  expect(within(views).getByRole("link", { name: "Learning report" }).getAttribute("href")).toBe("/reports?kind=course&id=c1");
+  const side = screen.getByRole("complementary", { name: "Publishing" });
+  expect(within(side).queryByRole("link", { name: "Learning report" })).toBeNull();
+});

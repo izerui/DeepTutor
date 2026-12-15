@@ -7152,5 +7152,7 @@
   "{{count}} attempts left_other": "还能作答 {{count}} 次",
   "Unlimited attempts": "不限次数",
   "Score counts: best attempt": "成绩算：最好的一次",
-  "Score counts: first attempt": "成绩算：只算第一次"
+  "Score counts: first attempt": "成绩算：只算第一次",
+  "Course editing": "课程编辑",
+  "Course views": "课程视图"
 }

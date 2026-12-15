@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
 import { SourceBadge } from "@/components/common/SourceBadge";
+import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import { itemHref } from "@/components/catalog/catalog-format";
 import { AnnouncementsPanel } from "@/components/catalog/Announcements";
@@ -235,6 +236,18 @@ function CourseEditor({
     // its publishing state and actions in a column beside them.
     <fieldset disabled={busy} className="grid min-w-0 items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]" data-testid="course-editor">
     <div className="min-w-0 space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
+      {course.status === "published" && (
+        // Prototype courses.html: "课程编辑 / 学习报告" at the top of a published course.
+        <nav aria-label={t("Course views")} className={SEGMENT_TRACK_CLASS}>
+          <Link href={`/tasks?tab=courses&edit=${encodeURIComponent(course.id)}`} aria-current="page" className={segmentTabClass(true)}>
+            {t("Course editing")}
+          </Link>
+          {/* Platform batch 3 §1: how its learners are doing. */}
+          <Link href={`/reports?kind=course&id=${encodeURIComponent(course.id)}`} className={segmentTabClass(false)}>
+            {t("Learning report")}
+          </Link>
+        </nav>
+      )}
       <div className="space-y-1">
         <input aria-label={t("Course title")} className={`${inputClass} text-[15px] font-semibold`} defaultValue={course.title}
           disabled={!editable}
@@ -336,9 +349,6 @@ function CourseEditor({
       {course.status === "published" && (
         <>
           {/* Platform batch 3 §1, §3: how its learners are doing, and announcements to them. */}
-          <Link href={`/reports?kind=course&id=${encodeURIComponent(course.id)}`} className={actionClass}>
-            {t("Learning report")}
-          </Link>
           <AnnouncementsPanel kind="course" itemId={course.id} canPost />
         </>
       )}

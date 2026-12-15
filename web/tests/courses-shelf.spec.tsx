@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 import CoursesShelf from "@/components/courses/CoursesShelf";
@@ -16,6 +16,8 @@ vi.mock("@/lib/courses-api", () => ({
   ),
   createCourse: vi.fn(),
   getCourseState: vi.fn(() => new Promise(() => {})),
+  updateCourse: vi.fn(() => Promise.resolve({})),
+  deleteCourse: vi.fn(() => Promise.resolve()),
 }));
 
 vi.mock("@/lib/session-api", () => ({
@@ -74,5 +76,30 @@ describe("subject card", () => {
     expect(within(card).getByText("2 reviews due")).toBeTruthy();
     expect(within(card).getByRole("link", { name: "Start studying this subject" }).getAttribute("href")).toBe("/courses/c1");
     expect(within(card).getByRole("link", { name: "Chat" }).getAttribute("href")).toContain("course=c1");
+  });
+});
+
+// Prototype learning.html `.lg-dots`: each subject card has a menu to edit,
+// archive or delete it, without opening the subject first.
+describe("subject card menu", () => {
+  const one = [{ id: "c1", name: "Calculus", description: "", color: "#C65D2E", status: "active", resources: [] }];
+
+  it("edits on the subject page, archives in place, and deletes after confirming", async () => {
+    const api = await import("@/lib/courses-api");
+    vi.mocked(listCourses).mockResolvedValue(one as never);
+    render(<CoursesShelf />);
+    const card = await screen.findByTestId("subject-card");
+
+    fireEvent.click(within(card).getByRole("button", { name: "Subject actions" }));
+    expect(screen.getByRole("menuitem", { name: /Edit subject/ }).getAttribute("href")).toBe("/courses/c1?edit=1");
+
+    fireEvent.click(screen.getByRole("menuitem", { name: /Archive subject/ }));
+    await waitFor(() => expect(api.updateCourse).toHaveBeenCalledWith("c1", { status: "archived" }));
+
+    fireEvent.click(within(card).getByRole("button", { name: "Subject actions" }));
+    fireEvent.click(screen.getByRole("menuitem", { name: /Delete subject/ }));
+    expect(api.deleteCourse).not.toHaveBeenCalled();
+    fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete subject" }));
+    await waitFor(() => expect(api.deleteCourse).toHaveBeenCalledWith("c1"));
   });
 });

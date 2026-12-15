@@ -7152,5 +7152,7 @@
   "{{count}} attempts left_other": "Még {{count}} próbálkozás",
   "Unlimited attempts": "Korlátlan próbálkozás",
   "Score counts: best attempt": "Pontszám: a legjobb próbálkozás",
-  "Score counts: first attempt": "Pontszám: az első próbálkozás"
+  "Score counts: first attempt": "Pontszám: az első próbálkozás",
+  "Course editing": "Kurzus szerkesztése",
+  "Course views": "Kurzusnézetek"
 }

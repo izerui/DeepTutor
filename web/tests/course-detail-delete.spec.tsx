@@ -13,12 +13,13 @@ const fixture = vi.hoisted(() => ({
   push: vi.fn(),
   streaming: false,
   startNewConversation: vi.fn(),
+  search: "",
 }));
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: fixture.push, replace: vi.fn() }),
   useParams: () => ({ courseId: "course-1" }),
-  useSearchParams: () => new URLSearchParams(),
+  useSearchParams: () => new URLSearchParams(fixture.search),
 }));
 vi.mock("@/lib/learning-api", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@/lib/learning-api")>()),
@@ -87,6 +88,7 @@ beforeEach(() => {
   fixture.deleteCourse.mockImplementation(async () => undefined);
   fixture.push.mockReset();
   fixture.streaming = false;
+  fixture.search = "";
 });
 
 it("shows a visible error and stays on the course page when deletion fails", async () => {
@@ -146,4 +148,11 @@ it("re-reads the subject when an assistant turn settles", async () => {
   view.rerender(<CourseDetailPage />);
   await waitFor(() => expect(fixture.getCourseState.mock.calls.length).toBeGreaterThan(before));
   expect(fixture.getCourseState).toHaveBeenLastCalledWith("course-1", { force: true });
+});
+
+it("opens the edit dialog when a subject card's Edit leads here", async () => {
+  fixture.search = "edit=1";
+  render(<CourseDetailPage />);
+  await screen.findByRole("heading", { name: "Linear Algebra" });
+  expect(await screen.findByRole("dialog", { name: "Edit subject" })).toBeInTheDocument();
 });

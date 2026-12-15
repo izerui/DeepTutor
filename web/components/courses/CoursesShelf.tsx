@@ -1,7 +1,7 @@
 "use client";
 
 import { PageHeader, pageGridClass } from '@/components/layout/FeaturePage'
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { browserPath } from "@/lib/workspace-scope";
@@ -11,12 +11,16 @@ import {
   CircleAlert,
   Layers,
   MessagesSquare,
+  MoreHorizontal,
+  Pencil,
   Plus,
+  Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import CourseDialog, { type StartingPoint } from "@/components/courses/CourseDialog";
 import { LearningCoursesLink } from "@/components/tasks/Courses";
-import { createCourse, getCourseState, listCourses, type CourseState, type StudyCourse } from "@/lib/courses-api";
+import { createCourse, deleteCourse, getCourseState, listCourses, updateCourse, type CourseState, type StudyCourse } from "@/lib/courses-api";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import { present } from "@/components/courses/CourseNextStep";
 import { formatRelativeTime } from "@/lib/relative-time";
@@ -182,6 +186,10 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
               course={course}
               conversations={counts.get(course.id) ?? 0}
               lastActive={lastActive.get(course.id)}
+              onArchived={(archived) =>
+                setCourses((current) => current.map((item) => (item.id === archived.id ? { ...item, ...archived, status: "archived" } : item)))
+              }
+              onDeleted={(id) => setCourses((current) => current.filter((item) => item.id !== id))}
             />
           ))}
 
@@ -263,12 +271,57 @@ function SubjectCard({
   course,
   conversations,
   lastActive,
+  onArchived,
+  onDeleted,
 }: {
   course: StudyCourse;
   conversations: number;
   lastActive?: number;
+  onArchived: (course: StudyCourse) => void;
+  onDeleted: (id: string) => void;
 }) {
   const { t, i18n } = useTranslation();
+  // Prototype learning.html `.lg-dots`: edit, archive or delete from the card.
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [deleteOpen, setDeleteOpen] = useState(false);
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [actionError, setActionError] = useState("");
+  const menuRef = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (event: MouseEvent | KeyboardEvent) => {
+      if (event instanceof KeyboardEvent ? event.key === "Escape" : !menuRef.current?.contains(event.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    document.addEventListener("keydown", close);
+    return () => {
+      document.removeEventListener("mousedown", close);
+      document.removeEventListener("keydown", close);
+    };
+  }, [menuOpen]);
+  const archive = async () => {
+    setMenuOpen(false);
+    setActionError("");
+    try {
+      onArchived(await updateCourse(course.id, { status: "archived" }));
+    } catch (error) {
+      setActionError(error instanceof Error && error.message ? error.message : t("Update failed"));
+    }
+  };
+  const remove = async () => {
+    setDeleteBusy(true);
+    setActionError("");
+    try {
+      await deleteCourse(course.id);
+      setDeleteOpen(false);
+      onDeleted(course.id);
+    } catch (error) {
+      setActionError(error instanceof Error && error.message ? error.message : t("Delete failed"));
+    } finally {
+      setDeleteBusy(false);
+    }
+  };
+  const menuItem = "flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)]";
   const [state, setState] = useState<CourseState | null>(null);
   useEffect(() => {
     let alive = true;
@@ -295,7 +348,41 @@ function SubjectCard({
         : "text-[var(--foreground)]";
   return (
     <div data-testid="subject-card"
-      className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
+      className="relative flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
+      <div ref={menuRef} className="absolute right-3 top-3">
+        <button type="button" aria-label={t("Subject actions")} aria-haspopup="menu" aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+          className="grid h-8 w-8 place-items-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]">
+          <MoreHorizontal size={18} />
+        </button>
+        {menuOpen && (
+          <div role="menu" className="absolute right-0 top-9 z-20 w-44 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-1 shadow-[var(--shadow-raised)]">
+            <Link role="menuitem" href={`/courses/${course.id}?edit=1`} className={menuItem} onClick={() => setMenuOpen(false)}>
+              <Pencil size={14} aria-hidden /> {t("Edit subject")}
+            </Link>
+            <button type="button" role="menuitem" className={menuItem} onClick={() => void archive()}>
+              <Archive size={14} aria-hidden /> {t("Archive subject")}
+            </button>
+            <button type="button" role="menuitem" className={`${menuItem} text-[var(--destructive)]`}
+              onClick={() => { setMenuOpen(false); setActionError(""); setDeleteOpen(true); }}>
+              <Trash2 size={14} aria-hidden /> {t("Delete subject")}
+            </button>
+          </div>
+        )}
+      </div>
+      <ConfirmDialog
+        open={deleteOpen}
+        title={t("Delete subject?")}
+        confirmLabel={t("Delete subject")}
+        tone="danger"
+        busy={deleteBusy}
+        busyLabel={t("Deleting…")}
+        onCancel={() => setDeleteOpen(false)}
+        onConfirm={() => void remove()}
+      >
+        {t("Conversations will not be deleted. They will move to Unclassified.")}
+      </ConfirmDialog>
+      {actionError && <p role="alert" className="text-[12px] text-[var(--destructive)]">{actionError}</p>}
       <TutorFace kind={faceForKey(`subject:${course.id}`)} size={44} />
       <div className="min-w-0">
         <h3 className="truncate font-serif text-[18px] font-bold text-[var(--foreground)]">{course.name}</h3>

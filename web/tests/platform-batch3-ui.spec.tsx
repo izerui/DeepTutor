@@ -140,6 +140,7 @@ it("lets an administrator read a course report, without the author's editing lin
   expect(screen.getByRole("button", { name: "sara" })).toBeTruthy();
   // Back goes to the course's introduction, not the author's course editor.
   expect(screen.getByRole("link", { name: "Learning market" }).getAttribute("href")).toBe("/market/item?kind=course&id=crs_1");
+  expect(screen.queryByRole("navigation", { name: "Course views" })).toBeNull();
   // A practice set's results open read-only, not in its author's editor.
   expect(screen.getByRole("link", { name: "Week 1 quiz" }).getAttribute("href"))
     .toBe("/practice-sets/results?set=ps_1&course=crs_1");
@@ -272,4 +273,15 @@ it("words a content announcement notification", () => {
   const note = { id: "n", kind: "content_announcement", params: { content: "course", title: "Physics", teacher: "tina" },
     link: "/tasks?course=crs_1", count: 1, created_at: 1, read: false } as AppNotification;
   expect(notificationText(note, t)).toBe("tina posted an announcement in “Physics”");
+});
+
+it("lets the author switch from a course report back to editing it", async () => {
+  // Prototype courses.html: "课程编辑 / 学习报告" on both views of one's course.
+  search.value = "kind=course&id=crs_1";
+  catalog.getLearnerReport.mockResolvedValue(courseReport);
+  catalog.getReportPoints.mockResolvedValue(points);
+  render(<LearnerReportPage />);
+  const views = await screen.findByRole("navigation", { name: "Course views" });
+  expect(within(views).getByRole("link", { name: "Learning report" }).getAttribute("aria-current")).toBe("page");
+  expect(within(views).getByRole("link", { name: "Course editing" }).getAttribute("href")).toBe("/tasks?tab=courses&edit=crs_1");
 });

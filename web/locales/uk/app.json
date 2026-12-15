@@ -7212,5 +7212,7 @@
   "{{count}} attempts left_other": "Лишилося {{count}} спроби",
   "Unlimited attempts": "Необмежено спроб",
   "Score counts: best attempt": "Зараховується: найкраща спроба",
-  "Score counts: first attempt": "Зараховується: перша спроба"
+  "Score counts: first attempt": "Зараховується: перша спроба",
+  "Course editing": "Редагування курсу",
+  "Course views": "Подання курсу"
 }

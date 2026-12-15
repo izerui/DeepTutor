@@ -6986,5 +6986,7 @@
   "{{count}} attempts left_other": "{{count}}회 남음",
   "Unlimited attempts": "횟수 제한 없음",
   "Score counts: best attempt": "성적: 가장 좋은 회차",
-  "Score counts: first attempt": "성적: 첫 회차만"
+  "Score counts: first attempt": "성적: 첫 회차만",
+  "Course editing": "강좌 편집",
+  "Course views": "강좌 보기"
 }

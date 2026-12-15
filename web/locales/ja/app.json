@@ -7124,5 +7124,7 @@
   "{{count}} attempts left_other": "残り {{count}} 回",
   "Unlimited attempts": "回数制限なし",
   "Score counts: best attempt": "成績：最高の回",
-  "Score counts: first attempt": "成績：初回のみ"
+  "Score counts: first attempt": "成績：初回のみ",
+  "Course editing": "コース編集",
+  "Course views": "コースの表示"
 }

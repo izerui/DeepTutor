@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DownloadButton } from "@/components/common/DownloadButton";
-import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
+import { PAGE_TITLE_CLASS, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
   getLearnerDetail,
@@ -124,6 +124,19 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
   return (
     <article className="space-y-5" data-testid="learner-report">
       {back}
+      {isCourse && !isAdmin && (
+        // Prototype courses.html: "课程编辑 / 学习报告" on both views of one's course.
+        <div>
+        <nav aria-label={t("Course views")} className={SEGMENT_TRACK_CLASS}>
+          <Link href={`/tasks?tab=courses&edit=${encodeURIComponent(report.id)}`} className={segmentTabClass(false)}>
+            {t("Course editing")}
+          </Link>
+          <Link href={`/reports?kind=course&id=${encodeURIComponent(report.id)}`} aria-current="page" className={segmentTabClass(true)}>
+            {t("Learning report")}
+          </Link>
+        </nav>
+        </div>
+      )}
       <header className="space-y-1">
         <p className="text-[12px] text-[var(--muted-foreground)]">{kindLabel(report.kind, t)} · {t("Learning report")}</p>
         <h1 className={PAGE_TITLE_CLASS}>{report.title}</h1>
