@@ -9,8 +9,18 @@ const BASE_URL = process.env.WEB_BASE_URL || 'http://127.0.0.1:3020'
 const USERNAME = process.env.E2E_ADMIN_USERNAME
 const PASSWORD = process.env.E2E_ADMIN_PASSWORD
 
+// The dev server restarts itself when it nears its memory ceiling
+// (web/scripts/dev.mjs); a navigation in flight then never finishes. Waiting
+// longer does not help, so give each try a minute and open the page again.
 async function open(page: Page, path: string) {
-  await page.goto(`${BASE_URL}${path}`, { waitUntil: 'load', timeout: 180_000 })
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await page.goto(`${BASE_URL}${path}`, { waitUntil: 'load', timeout: 60_000 })
+      break
+    } catch (error) {
+      if (attempt >= 3) throw error
+    }
+  }
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})
   await page.waitForTimeout(1500)
 }
@@ -200,7 +210,11 @@ for (const colorScheme of ['light', 'dark'] as const) {
       // The home title marks its count once.
       await open(page, '/start')
       const mark = page.locator('#home-today .dt-mark')
-      // The count appears once the home data arrives; a cold dev server can take a while.
+      // The count appears once the home data arrives; a cold or restarting dev
+      // server can drop that request, so reload once before failing.
+      if (!(await mark.isVisible().catch(() => false))) {
+        await mark.waitFor({ timeout: 20_000 }).catch(() => open(page, '/start'))
+      }
       await expect(mark).toBeVisible({ timeout: 20_000 })
       expect.soft(await mark.evaluate(el => getComputedStyle(el).animationName)).toBe('dt-mark')
       // Modal dialogs open with an entrance.

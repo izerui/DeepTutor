@@ -7197,5 +7197,20 @@
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} temat · opanowano {{mastered}} / {{total}} punktów wiedzy",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_few": "{{count}} tematy · opanowano {{mastered}} / {{total}} punktów wiedzy",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_many": "{{count}} tematów · opanowano {{mastered}} / {{total}} punktów wiedzy",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} tematy · opanowano {{mastered}} / {{total}} punktów wiedzy"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} tematy · opanowano {{mastered}} / {{total}} punktów wiedzy",
+  "{{count}} questions_one": "{{count}} pytanie",
+  "{{count}} questions_few": "{{count}} pytania",
+  "{{count}} questions_many": "{{count}} pytań",
+  "{{count}} questions_other": "{{count}} pytania",
+  "At most {{count}} attempts_one": "Najwyżej {{count}} podejście",
+  "At most {{count}} attempts_few": "Najwyżej {{count}} podejścia",
+  "At most {{count}} attempts_many": "Najwyżej {{count}} podejść",
+  "At most {{count}} attempts_other": "Najwyżej {{count}} podejścia",
+  "{{count}} attempts left_one": "Zostało {{count}} podejście",
+  "{{count}} attempts left_few": "Zostały {{count}} podejścia",
+  "{{count}} attempts left_many": "Zostało {{count}} podejść",
+  "{{count}} attempts left_other": "Zostało {{count}} podejścia",
+  "Unlimited attempts": "Bez limitu podejść",
+  "Score counts: best attempt": "Liczy się: najlepsze podejście",
+  "Score counts: first attempt": "Liczy się: pierwsze podejście"
 }

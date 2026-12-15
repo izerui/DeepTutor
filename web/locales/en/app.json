@@ -7143,5 +7143,14 @@
   "Find a ready-made one in the market": "Find a ready-made one in the market",
   "Legend": "Legend",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} topic · {{mastered}} / {{total}} knowledge points mastered",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered",
+  "{{count}} questions_one": "{{count}} question",
+  "{{count}} questions_other": "{{count}} questions",
+  "At most {{count}} attempts_one": "At most {{count}} attempt",
+  "At most {{count}} attempts_other": "At most {{count}} attempts",
+  "{{count}} attempts left_one": "{{count}} attempt left",
+  "{{count}} attempts left_other": "{{count}} attempts left",
+  "Unlimited attempts": "Unlimited attempts",
+  "Score counts: best attempt": "Score counts: best attempt",
+  "Score counts: first attempt": "Score counts: first attempt"
 }

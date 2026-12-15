@@ -7118,5 +7118,11 @@
   "Draw the first map": "Vẽ bản đồ đầu tiên",
   "Find a ready-made one in the market": "Tìm lộ trình có sẵn trên chợ",
   "Legend": "Chú giải",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} chủ đề · đã thành thạo {{mastered}} / {{total}} điểm kiến thức"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} chủ đề · đã thành thạo {{mastered}} / {{total}} điểm kiến thức",
+  "{{count}} questions_other": "{{count}} câu",
+  "At most {{count}} attempts_other": "Tối đa {{count}} lần",
+  "{{count}} attempts left_other": "Còn {{count}} lần",
+  "Unlimited attempts": "Không giới hạn số lần",
+  "Score counts: best attempt": "Tính điểm: lần tốt nhất",
+  "Score counts: first attempt": "Tính điểm: chỉ lần đầu"
 }

@@ -7168,5 +7168,17 @@
   "Legend": "Legenda",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} argomento · {{mastered}} / {{total}} punti padroneggiati",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_many": "{{count}} argomenti · {{mastered}} / {{total}} punti padroneggiati",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} argomenti · {{mastered}} / {{total}} punti padroneggiati"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} argomenti · {{mastered}} / {{total}} punti padroneggiati",
+  "{{count}} questions_one": "{{count}} domanda",
+  "{{count}} questions_many": "{{count}} domande",
+  "{{count}} questions_other": "{{count}} domande",
+  "At most {{count}} attempts_one": "Al massimo {{count}} tentativo",
+  "At most {{count}} attempts_many": "Al massimo {{count}} tentativi",
+  "At most {{count}} attempts_other": "Al massimo {{count}} tentativi",
+  "{{count}} attempts left_one": "Ancora {{count}} tentativo",
+  "{{count}} attempts left_many": "Ancora {{count}} tentativi",
+  "{{count}} attempts left_other": "Ancora {{count}} tentativi",
+  "Unlimited attempts": "Tentativi illimitati",
+  "Score counts: best attempt": "Conta: il tentativo migliore",
+  "Score counts: first attempt": "Conta: il primo tentativo"
 }

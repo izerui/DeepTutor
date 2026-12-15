@@ -7143,5 +7143,14 @@
   "Find a ready-made one in the market": "Fertigen Pfad im Markt finden",
   "Legend": "Legende",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} Thema · {{mastered}} / {{total}} Wissenspunkte gemeistert",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} Themen · {{mastered}} / {{total}} Wissenspunkte gemeistert"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} Themen · {{mastered}} / {{total}} Wissenspunkte gemeistert",
+  "{{count}} questions_one": "{{count}} Frage",
+  "{{count}} questions_other": "{{count}} Fragen",
+  "At most {{count}} attempts_one": "Höchstens {{count}} Versuch",
+  "At most {{count}} attempts_other": "Höchstens {{count}} Versuche",
+  "{{count}} attempts left_one": "Noch {{count}} Versuch",
+  "{{count}} attempts left_other": "Noch {{count}} Versuche",
+  "Unlimited attempts": "Beliebig viele Versuche",
+  "Score counts: best attempt": "Es zählt: bester Versuch",
+  "Score counts: first attempt": "Es zählt: erster Versuch"
 }

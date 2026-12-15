@@ -7143,5 +7143,14 @@
   "Find a ready-made one in the market": "Pazarda hazır bir tane bul",
   "Legend": "Açıklama",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} konu · {{mastered}} / {{total}} bilgi noktası öğrenildi",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} konu · {{mastered}} / {{total}} bilgi noktası öğrenildi"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} konu · {{mastered}} / {{total}} bilgi noktası öğrenildi",
+  "{{count}} questions_one": "{{count}} soru",
+  "{{count}} questions_other": "{{count}} soru",
+  "At most {{count}} attempts_one": "En fazla {{count}} deneme",
+  "At most {{count}} attempts_other": "En fazla {{count}} deneme",
+  "{{count}} attempts left_one": "{{count}} deneme kaldı",
+  "{{count}} attempts left_other": "{{count}} deneme kaldı",
+  "Unlimited attempts": "Sınırsız deneme",
+  "Score counts: best attempt": "Puan: en iyi deneme",
+  "Score counts: first attempt": "Puan: ilk deneme"
 }

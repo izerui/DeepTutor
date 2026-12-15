@@ -8,8 +8,18 @@ test.skip(!process.env.E2E_ADMIN_USERNAME || !process.env.E2E_ADMIN_PASSWORD, 'N
 
 const BASE_URL = process.env.WEB_BASE_URL || 'http://127.0.0.1:3020'
 
+// The dev server restarts itself when it nears its memory ceiling
+// (web/scripts/dev.mjs); a navigation in flight then never finishes. Waiting
+// longer does not help, so give each try a minute and open the page again.
 async function open(page: Page, path: string) {
-  await page.goto(`${BASE_URL}${path}`, { timeout: 180_000 })
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await page.goto(`${BASE_URL}${path}`, { waitUntil: 'load', timeout: 60_000 })
+      break
+    } catch (error) {
+      if (attempt >= 3) throw error
+    }
+  }
   await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})
 }
 

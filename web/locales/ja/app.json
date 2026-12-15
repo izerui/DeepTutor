@@ -7118,5 +7118,11 @@
   "Draw the first map": "最初の地図を描く",
   "Find a ready-made one in the market": "マーケットで既成のものを探す",
   "Legend": "凡例",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} 件のテーマ · {{mastered}} / {{total}} 個の知識点を習得"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} 件のテーマ · {{mastered}} / {{total}} 個の知識点を習得",
+  "{{count}} questions_other": "{{count}} 問",
+  "At most {{count}} attempts_other": "最大 {{count}} 回",
+  "{{count}} attempts left_other": "残り {{count}} 回",
+  "Unlimited attempts": "回数制限なし",
+  "Score counts: best attempt": "成績：最高の回",
+  "Score counts: first attempt": "成績：初回のみ"
 }

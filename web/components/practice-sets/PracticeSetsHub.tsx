@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { ClipboardList, Plus } from "lucide-react";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
+import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import { SourceBadge } from "@/components/common/SourceBadge";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
@@ -288,22 +289,47 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
     );
   }
   return (
-    <ul className="grid gap-3 sm:grid-cols-2">
-      {sets.map((set) => (
-        <li key={set.id} className="space-y-1.5 rounded-lg border border-[var(--border)] p-4">
-          <p className="text-[14px] font-medium text-[var(--foreground)]">{set.title}</p>
-          <p className="flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
-            <SourceBadge provenance={set.provenance ?? { kind: "shared", name: set.teacher }} />
-            {(set.unavailable || set.unlisted) && <WithdrawnBadge unavailable={set.unavailable} />}
-            {!set.unavailable && finishedUnreviewed("practice_set", set.id) && <ReviewItLink kind="practice_set" id={set.id} />}
+    // Prototype practice-sets.html: a card per set — face, serif title, its rules
+    // as tags, the best score set large, then the way in and attempts left.
+    <ul className="grid gap-4 lg:grid-cols-2">
+      {sets.map((set) => {
+        const left = set.attempts_limit ? Math.max(0, set.attempts_limit - set.submissions) : null;
+        return (
+        <li key={set.id} className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
+          <div className="flex items-start gap-3">
+            <TutorFace kind={faceForKey(`practice_set:${set.id}`)} size={40} />
+            <div className="min-w-0">
+              <p className="truncate font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">{set.title}</p>
+              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
+                <SourceBadge provenance={set.provenance ?? { kind: "shared", name: set.teacher }} />
+                {(set.unavailable || set.unlisted) && <WithdrawnBadge unavailable={set.unavailable} />}
+                {!set.unavailable && finishedUnreviewed("practice_set", set.id) && <ReviewItLink kind="practice_set" id={set.id} />}
+              </p>
+            </div>
+          </div>
+          <p className="flex flex-wrap gap-1.5 text-[12px] text-[var(--muted-foreground)]">
+            {set.question_count ? (
+              <span className="rounded-full border border-[var(--border)] px-2 py-0.5">{t("{{count}} questions", { count: set.question_count })}</span>
+            ) : null}
+            <span className="rounded-full border border-[var(--border)] px-2 py-0.5">
+              {set.attempts_limit ? t("At most {{count}} attempts", { count: set.attempts_limit }) : t("Unlimited attempts")}
+            </span>
+            <span className="rounded-full border border-[var(--border)] px-2 py-0.5">
+              {set.score_mode === "first" ? t("Score counts: first attempt") : t("Score counts: best attempt")}
+            </span>
           </p>
-          <p className="text-[12px] text-[var(--muted-foreground)]">
-            {set.submissions === 0
-              ? t("Not answered yet")
-              : set.best_score === null
-                ? t("Submitted")
-                : t("Best score {{score}} / {{max}}", { score: set.best_score, max: set.max_score })}
-          </p>
+          {set.submissions === 0 ? (
+            <p className="text-[13px] text-[var(--muted-foreground)]">{t("Not answered yet")}</p>
+          ) : set.best_score === null ? (
+            <p className="text-[13px] text-[var(--muted-foreground)]">{t("Submitted")}</p>
+          ) : (
+            <p className="flex items-baseline gap-2 text-[13px] text-[var(--muted-foreground)]">
+              {t("Best score")}
+              <span data-testid="set-best-score" className="font-serif text-[30px] font-bold leading-none text-[var(--foreground)]">
+                {set.best_score} / {set.max_score}
+              </span>
+            </p>
+          )}
           {set.unavailable ? (
             // Polish batch §1: kept with why; one's results stay readable, nothing to answer.
             <>
@@ -317,12 +343,18 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
               )}
             </>
           ) : (
-            <button type="button" className={primaryClass} onClick={() => setSelected(set.id)}>
-              {set.submissions > 0 ? t("Answer again") : t("Start")}
-            </button>
+            <div className="mt-auto flex items-center gap-3">
+              <button type="button" className={primaryClass} onClick={() => setSelected(set.id)}>
+                {set.submissions > 0 ? t("Answer again") : t("Start")}
+              </button>
+              {left !== null && (
+                <span className="ml-auto text-[12px] text-[var(--muted-foreground)]">{t("{{count}} attempts left", { count: left })}</span>
+              )}
+            </div>
           )}
         </li>
-      ))}
+        );
+      })}
     </ul>
   );
 }

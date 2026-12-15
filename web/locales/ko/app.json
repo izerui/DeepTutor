@@ -6980,5 +6980,11 @@
   "Draw the first map": "첫 지도 그리기",
   "Find a ready-made one in the market": "마켓에서 준비된 경로 찾기",
   "Legend": "범례",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "주제 {{count}}개 · 지식 요소 {{mastered}} / {{total}}개 숙달"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "주제 {{count}}개 · 지식 요소 {{mastered}} / {{total}}개 숙달",
+  "{{count}} questions_other": "{{count}}문제",
+  "At most {{count}} attempts_other": "최대 {{count}}회",
+  "{{count}} attempts left_other": "{{count}}회 남음",
+  "Unlimited attempts": "횟수 제한 없음",
+  "Score counts: best attempt": "성적: 가장 좋은 회차",
+  "Score counts: first attempt": "성적: 첫 회차만"
 }

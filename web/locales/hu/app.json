@@ -7143,5 +7143,14 @@
   "Find a ready-made one in the market": "Kész útvonal keresése a piacon",
   "Legend": "Jelmagyarázat",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} téma · {{mastered}} / {{total}} tudáselem elsajátítva",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} téma · {{mastered}} / {{total}} tudáselem elsajátítva"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} téma · {{mastered}} / {{total}} tudáselem elsajátítva",
+  "{{count}} questions_one": "{{count}} kérdés",
+  "{{count}} questions_other": "{{count}} kérdés",
+  "At most {{count}} attempts_one": "Legfeljebb {{count}} próbálkozás",
+  "At most {{count}} attempts_other": "Legfeljebb {{count}} próbálkozás",
+  "{{count}} attempts left_one": "Még {{count}} próbálkozás",
+  "{{count}} attempts left_other": "Még {{count}} próbálkozás",
+  "Unlimited attempts": "Korlátlan próbálkozás",
+  "Score counts: best attempt": "Pontszám: a legjobb próbálkozás",
+  "Score counts: first attempt": "Pontszám: az első próbálkozás"
 }

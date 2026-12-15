@@ -261,3 +261,21 @@ it("leads an empty Created tab to making the first course", async () => {
   fireEvent.click(within(empty).getByRole("button", { name: "Create your first course" }));
   expect(document.activeElement).toBe(screen.getByPlaceholderText("New course title"));
 });
+
+// Prototype practice-sets.html: a joined set's card — face, serif title, its
+// rules as tags, the best score set large, and how many attempts are left.
+it("shows a joined set's rules, best score and attempts left like the prototype card", async () => {
+  search.value = "tab=joined";
+  sets.listMySets.mockResolvedValue([]);
+  sets.listAssigned.mockResolvedValue([
+    assignedSet({ id: "s1", title: "Limits", question_count: 20, attempts_limit: 3, score_mode: "best", submissions: 2, best_score: 14, max_score: 20 }),
+  ]);
+  render(<PracticeSetsHub />);
+  const card = (await screen.findByText("Limits")).closest("li") as HTMLElement;
+  expect(within(card).getByText("20 questions")).toBeTruthy();
+  expect(within(card).getByText("At most 3 attempts")).toBeTruthy();
+  expect(within(card).getByText("Score counts: best attempt")).toBeTruthy();
+  expect(within(card).getByTestId("set-best-score").textContent).toBe("14 / 20");
+  expect(within(card).getByText("1 attempts left")).toBeTruthy();
+  expect(within(card).getByRole("button", { name: "Answer again" })).toBeTruthy();
+});

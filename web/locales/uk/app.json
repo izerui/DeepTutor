@@ -7197,5 +7197,20 @@
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} тема · опановано {{mastered}} / {{total}} знань",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_few": "{{count}} теми · опановано {{mastered}} / {{total}} знань",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_many": "{{count}} тем · опановано {{mastered}} / {{total}} знань",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} тем · опановано {{mastered}} / {{total}} знань"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} тем · опановано {{mastered}} / {{total}} знань",
+  "{{count}} questions_one": "{{count}} питання",
+  "{{count}} questions_few": "{{count}} питання",
+  "{{count}} questions_many": "{{count}} питань",
+  "{{count}} questions_other": "{{count}} питання",
+  "At most {{count}} attempts_one": "Не більше {{count}} спроби",
+  "At most {{count}} attempts_few": "Не більше {{count}} спроб",
+  "At most {{count}} attempts_many": "Не більше {{count}} спроб",
+  "At most {{count}} attempts_other": "Не більше {{count}} спроби",
+  "{{count}} attempts left_one": "Лишилася {{count}} спроба",
+  "{{count}} attempts left_few": "Лишилося {{count}} спроби",
+  "{{count}} attempts left_many": "Лишилося {{count}} спроб",
+  "{{count}} attempts left_other": "Лишилося {{count}} спроби",
+  "Unlimited attempts": "Необмежено спроб",
+  "Score counts: best attempt": "Зараховується: найкраща спроба",
+  "Score counts: first attempt": "Зараховується: перша спроба"
 }

@@ -7143,5 +7143,14 @@
   "Find a ready-made one in the market": "从学习市场找一条现成的",
   "Legend": "图例",
   "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_one": "{{count}} 个主题 · 已掌握 {{mastered}} / {{total}} 个知识点",
-  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} 个主题 · 已掌握 {{mastered}} / {{total}} 个知识点"
+  "{{count}} topics · {{mastered}} / {{total}} knowledge points mastered_other": "{{count}} 个主题 · 已掌握 {{mastered}} / {{total}} 个知识点",
+  "{{count}} questions_one": "{{count}} 题",
+  "{{count}} questions_other": "{{count}} 题",
+  "At most {{count}} attempts_one": "最多作答 {{count}} 次",
+  "At most {{count}} attempts_other": "最多作答 {{count}} 次",
+  "{{count}} attempts left_one": "还能作答 {{count}} 次",
+  "{{count}} attempts left_other": "还能作答 {{count}} 次",
+  "Unlimited attempts": "不限次数",
+  "Score counts: best attempt": "成绩算：最好的一次",
+  "Score counts: first attempt": "成绩算：只算第一次"
 }
