@@ -28,6 +28,7 @@ def main() -> None:
     from deeptutor.book.agents.page_planner import _build_block as build_block
     from deeptutor.book import compiler as book_compiler
     from deeptutor.book.blocks.figure import FigureGenerator
+    from deeptutor.book.blocks.interactive import InteractiveGenerator
     from deeptutor.book.blocks.quiz import QuizGenerator
     from deeptutor.book.blocks.section import SectionGenerator
     from deeptutor.book.blocks.text import TextGenerator
@@ -61,14 +62,17 @@ def main() -> None:
         )
 
     # Pages are laid out by the planner's rule-based templates; prose,
-    # quizzes and figures are kept (all get fixed content below), other
-    # drawn blocks (animations, interactives) are dropped.
+    # quizzes, figures and interactives are kept (all get fixed content
+    # below); animations are dropped, since they are rendered videos.
     rule_plan = SectionArchitect.plan_blocks
-    prose = {BlockType.SECTION, BlockType.TEXT, BlockType.QUIZ, BlockType.FIGURE}
+    prose = {BlockType.SECTION, BlockType.TEXT, BlockType.QUIZ, BlockType.FIGURE, BlockType.INTERACTIVE}
 
     def plan_prose(self, chapter, *, depth=None, allowed=None):
         blocks = [block for block in rule_plan(self, chapter, depth=depth, allowed=allowed) if block.type in prose]
         # Every chapter ends with a quiz, as the prototype's chapters do.
+        # And one hands-on part, as the prototype's "拖一拖：矩阵的四个数".
+        if not any(block.type == BlockType.INTERACTIVE for block in blocks):
+            blocks.append(build_block(BlockType.INTERACTIVE, {}, chapter, depth=depth))
         if not any(block.type == BlockType.QUIZ for block in blocks):
             blocks.append(build_block(BlockType.QUIZ, {"num_questions": 2}, chapter, depth=depth))
         return blocks
@@ -130,7 +134,29 @@ def main() -> None:
             "chart_type": "",
         }, [], {"review_changed": False, "review_notes": ""}
 
+    async def build_interactive(self, ctx):
+        html = """<!doctype html><html><body style="margin:0;font:14px system-ui;color:#3C3A35;background:transparent">
+<div style="display:flex;gap:16px;align-items:center;padding:12px">
+<svg id="v" viewBox="-60 -60 120 120" width="220" height="220"></svg>
+<div><p style="margin:0 0 8px">拖动矩阵的四个数，看单位正方形怎么变。</p>
+<label>a <input id="a" type="range" min="-2" max="2" step="0.5" value="1"></label><br>
+<label>b <input id="b" type="range" min="-2" max="2" step="0.5" value="1"></label><br>
+<label>c <input id="c" type="range" min="-2" max="2" step="0.5" value="0"></label><br>
+<label>d <input id="d" type="range" min="-2" max="2" step="0.5" value="1"></label></div></div>
+<script>
+const v=document.getElementById('v');const g=id=>+document.getElementById(id).value;
+function draw(){const a=g('a'),b=g('b'),c=g('c'),d=g('d'),s=20;
+const pts=[[0,0],[a,c],[a+b,c+d],[b,d]].map(([x,y])=>`${x*s},${-y*s}`).join(' ');
+v.innerHTML='<path d="M-60 0H60M0 -60V60" stroke="#C9C2B4"/><polygon points="'+pts+'" fill="#CFE6D4" stroke="#2E7D4F" stroke-width="2"/>';}
+document.querySelectorAll('input').forEach(i=>i.oninput=draw);draw();
+</script></body></html>"""
+        return {
+            "render_type": "html", "code": {"language": "html", "content": html},
+            "description": f"拖一拖：矩阵的四个数如何把单位正方形变成平行四边形（{ctx.chapter.title}）。", "chart_type": "",
+        }, [], {"review_changed": False, "review_notes": ""}
+
     QuizGenerator._generate = write_quiz  # type: ignore[method-assign]
+    InteractiveGenerator._generate = build_interactive  # type: ignore[method-assign]
     FigureGenerator._generate = draw_figure  # type: ignore[method-assign]
     # The short transition between two blocks is also model-written.
     book_compiler.generate_bridge_text = bridge

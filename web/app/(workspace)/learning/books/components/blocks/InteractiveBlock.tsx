@@ -73,7 +73,8 @@ export default function InteractiveBlock({ block }: InteractiveBlockProps) {
   // to play with, the generated figure, and its caption under it.
   const title = (block.title || "").trim();
   return (
-    <figure className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4">
+    // Prototype book-read.html: no card around it; the page itself holds it.
+    <figure className="my-2">
       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         {title && (
           <h3 className="font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">
@@ -87,8 +88,8 @@ export default function InteractiveBlock({ block }: InteractiveBlockProps) {
       </div>
       <VisualizationViewer result={result} />
       {description && (
-        <figcaption className="mt-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-          <MarkdownRenderer content={description} variant="default" />
+        <figcaption className="mt-2 font-sans text-[12px] leading-snug text-[var(--muted-foreground)]">
+          <MarkdownRenderer content={description} variant="compact" className="font-sans text-[12px] [&_*]:!font-sans [&_*]:!text-[12px] [&_*]:!font-normal [&_p]:my-0" />
         </figcaption>
       )}
     </figure>

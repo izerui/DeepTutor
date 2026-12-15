@@ -104,7 +104,7 @@ export default function FigureBlock({ block }: FigureBlockProps) {
       </div>
       {description && (
         <figcaption className="mx-auto mt-2 max-w-[560px] text-center font-sans text-[12px] leading-snug text-[var(--muted-foreground)]">
-          <MarkdownRenderer content={description} variant="default" />
+          <MarkdownRenderer content={description} variant="compact" className="font-sans text-[12px] [&_*]:!font-sans [&_*]:!text-[12px] [&_*]:!font-normal [&_p]:my-0" />
         </figcaption>
       )}
     </figure>
