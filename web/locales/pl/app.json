@@ -7214,5 +7214,6 @@
   "Score counts: best attempt": "Liczy się: najlepsze podejście",
   "Score counts: first attempt": "Liczy się: pierwsze podejście",
   "Course editing": "Edycja kursu",
-  "Course views": "Widoki kursu"
+  "Course views": "Widoki kursu",
+  "Reading progress of {{title}}": "Postęp czytania: {{title}}"
 }

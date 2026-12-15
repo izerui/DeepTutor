@@ -184,6 +184,18 @@ await seed("a mastery path with points marked mastered", async () => {
   }
 });
 
+await seed("books built through the book engine (model steps fixed)", async () => {
+  const me = await json(await learner.get(`${F}/api/auth/profile`));
+  const stage = process.env.STAGE;
+  const { spawnSync } = await import("node:child_process");
+  const run = spawnSync(path.join(repo, ".venv/bin/python"), ["-B", path.join(repo, "scripts/learning_e2e/showcase_books.py"), me.id, me.username], {
+    cwd: stage, encoding: "utf8",
+    env: { PATH: "/usr/bin:/bin", HOME: path.join(stage, "home"), TMPDIR: stage, PYTHONPATH: stage, PYTHONDONTWRITEBYTECODE: "1",
+      PYTHONNOUSERSITE: "1", DEEPTUTOR_HOME: stage, AUTH_ENABLED: "true", DEEPTUTOR_AUTH_ENABLED: "true" },
+  });
+  if (run.status !== 0) throw new Error((run.stderr || run.stdout || "").trim().split("\n").at(-1));
+});
+
 await seed("learning partner", async () => {
   await json(await learner.post(`${F}/api/partners`, { data: {
     name: "数学小助教", description: "陪你复盘错题、讲解高数概念。", emoji: "📐", color: "amber", start: false,

@@ -7154,5 +7154,6 @@
   "Score counts: best attempt": "Pontszám: a legjobb próbálkozás",
   "Score counts: first attempt": "Pontszám: az első próbálkozás",
   "Course editing": "Kurzus szerkesztése",
-  "Course views": "Kurzusnézetek"
+  "Course views": "Kurzusnézetek",
+  "Reading progress of {{title}}": "{{title}} olvasási állapota"
 }

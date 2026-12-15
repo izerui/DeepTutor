@@ -35,6 +35,14 @@ const FACES: Record<TutorFaceKind, { color: string; eyes: Eyes }> = {
   stone: { color: "#DAD3C4", eyes: "round" },
 };
 
+/** A face's colour, for surfaces that wear it (a book's cover). */
+export function faceColor(kind: TutorFaceKind): string {
+  return (FACES[kind] ?? FACES.tutor).color;
+}
+
+/** Ink on a face colour: the colours stay light in both themes, so the ink stays dark. */
+export const FACE_INK = "#3C3A35";
+
 /** Stable face for an arbitrary key (a subject id, a title…). */
 export function faceForKey(key: string): TutorFaceKind {
   const pool: TutorFaceKind[] = ["warm", "mint", "sage", "sand", "guide", "research", "viz", "reader"];

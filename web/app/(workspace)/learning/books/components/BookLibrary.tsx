@@ -6,7 +6,6 @@ import { libraryItemKey } from '@/lib/learning-library'
 import { bookRequestRef } from '@/lib/book-sharing'
 import { SourceBadge } from '@/components/common/SourceBadge'
 import { groupByProvenance, provenanceGroupTitle } from '@/lib/provenance'
-import { LearningCardContent } from '@/components/learning/LearningCard'
 
 import {
   LearningShell,
@@ -29,6 +28,7 @@ import {
   Trash2,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { FACE_INK, faceColor, faceForKey } from '@/components/common/TutorFace'
 
 import type { Book, BookStatus } from '@/lib/book-types'
 import { formatRelativeTime } from '@/lib/relative-time'
@@ -239,33 +239,6 @@ export default function BookLibrary({
                   }}
                   className="group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] transition-all hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-md"
                 >
-                  {/* No cover art.
-                      A 112px band of gradient, radial glow, fake book-spine
-                      stripes and diagonal hatch, coloured by a hash of the
-                      book id: it took the top third of every card and said
-                      nothing about the book. What a library card owes the
-                      reader is which book this is and where they are in it,
-                      so the ornament is gone and its three working parts —
-                      status, sharing, delete — moved down to the row that
-                      already carries the facts. */}
-                  {/* Reading progress, back on the card.
-                      It went out with the cover art it happened to sit under
-                      — a real loss, because it is the one thing on the card
-                      that differs per book *and* per reader. A hairline at
-                      the top edge for the shape of it, and the number itself
-                      down in the facts row. */}
-                  {(book.reading?.percent ?? 0) > 0 && (
-                    <div
-                      className="h-[3px] w-full overflow-hidden rounded-t-lg bg-[var(--muted)]"
-                      aria-hidden
-                    >
-                      <div
-                        className="h-full bg-[var(--primary)]"
-                        style={{ width: `${book.reading?.percent ?? 0}%` }}
-                      />
-                    </div>
-                  )}
-
                   {book.can_delete !== false && (
                     <div className="absolute right-2 top-2 z-10">
                       <Tooltip label={isPendingDelete ? t('Click again to confirm') : t('Delete book')}>
@@ -296,19 +269,33 @@ export default function BookLibrary({
                     </div>
                   )}
 
-                  {/* Body */}
+                  {/* Body. Prototype books.html `.bk-card`: the cover names the
+                      book, then its title, the facts, how far one has read and
+                      the way in. */}
                   <div className="flex flex-1 flex-col gap-2 p-4">
+                    <BookCover
+                      title={book.title || t('Untitled book')}
+                      colorKey={`book:${book.id}`}
+                      author={book.provenance && book.provenance.kind !== 'own' ? book.provenance.name : ''}
+                    />
                     <WorkspaceLabel row={book} />
-                    <div className="flex items-center gap-3 pr-3">
-                      <LearningCardContent
-                        title={book.title || t('Untitled book')}
-                        subtitle={
-                          book.description ||
-                          t('No description yet. Open the book to view its outline.')
-                        }
-                        icon={<BookOpen size={19} />}
-                        progress={(book.reading?.percent ?? 0) / 100}
-                      />
+                    <div className="min-w-0 pr-1">
+                      <p className="truncate text-[15px] font-semibold text-[var(--foreground)]">
+                        {book.title || t('Untitled book')}
+                      </p>
+                      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+                        {book.description || t('No description yet. Open the book to view its outline.')}
+                      </p>
+                    </div>
+                    <div
+                      role="progressbar"
+                      aria-label={t('Reading progress of {{title}}', { title: book.title || t('Untitled book') })}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      aria-valuenow={book.reading?.percent ?? 0}
+                      className="h-1.5 overflow-hidden rounded-full bg-[var(--muted)]"
+                    >
+                      <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${book.reading?.percent ?? 0}%` }} />
                     </div>
                     <div className="mt-auto flex items-center justify-between text-[12px] text-[var(--muted-foreground)]">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -448,5 +435,29 @@ function EmptyState({ onNewBook }: { onNewBook?: () => void }) {
         )
       }
     />
+  )
+}
+
+/** Prototype books.html cover: the book's colour, its title in the serif, who
+ * wrote it when it is not one's own, and a quiet line drawing. */
+function BookCover({ title, colorKey, author }: { title: string; colorKey: string; author: string }) {
+  const { t } = useTranslation()
+  return (
+    <div
+      data-testid="book-cover"
+      aria-hidden
+      className="relative h-[150px] overflow-hidden rounded-lg"
+      style={{ background: faceColor(faceForKey(colorKey)), color: FACE_INK }}
+    >
+      <span className="absolute inset-y-0 left-0 w-2 bg-[color-mix(in_srgb,currentColor_12%,transparent)]" />
+      <p className="line-clamp-3 pl-6 pr-10 pt-4 font-serif text-[18px] font-bold leading-snug">{title}</p>
+      {author && (
+        <p className="absolute bottom-3 left-6 text-[12px] opacity-75">{t('By {{name}}', { name: author })}</p>
+      )}
+      <svg className="absolute bottom-0 right-0 opacity-40" width="96" height="96" viewBox="0 0 96 96" fill="none">
+        <path d="M20 96 96 20M44 96 96 44M68 96l28-28" stroke="currentColor" strokeWidth="1.4" />
+        <circle cx="62" cy="62" r="24" stroke="currentColor" strokeWidth="1.4" />
+      </svg>
+    </div>
   )
 }

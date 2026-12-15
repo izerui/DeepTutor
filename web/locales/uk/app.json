@@ -7214,5 +7214,6 @@
   "Score counts: best attempt": "Зараховується: найкраща спроба",
   "Score counts: first attempt": "Зараховується: перша спроба",
   "Course editing": "Редагування курсу",
-  "Course views": "Подання курсу"
+  "Course views": "Подання курсу",
+  "Reading progress of {{title}}": "Прогрес читання: {{title}}"
 }

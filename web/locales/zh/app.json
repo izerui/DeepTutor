@@ -7154,5 +7154,6 @@
   "Score counts: best attempt": "成绩算：最好的一次",
   "Score counts: first attempt": "成绩算：只算第一次",
   "Course editing": "课程编辑",
-  "Course views": "课程视图"
+  "Course views": "课程视图",
+  "Reading progress of {{title}}": "《{{title}}》的阅读进度"
 }

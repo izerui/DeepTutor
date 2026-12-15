@@ -135,6 +135,13 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(page.getByText('ε-N 定义的关键：ε 任意给定')).toBeVisible()
   })
 
+  await test.step('books show their covers', async () => {
+    await open(page, '/learning/books')
+    const covers = page.getByTestId('book-cover')
+    await expect.soft(covers).toHaveCount(2, { timeout: 30_000 })
+    await expect.soft(covers.first()).toContainText(/高数错题精讲|线性代数/)
+  })
+
   await test.step('external knowledge sources read like the prototype kb.html', async () => {
     await open(page, '/knowledge-bases')
     const source = page.getByTestId('external-source').first()
