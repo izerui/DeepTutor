@@ -44,8 +44,14 @@ export default function SectionBlock({ block }: SectionBlockProps) {
         {subsections.map((sub, idx) => {
           const body = (sub.body || "").trim();
           if (!body) return null;
+          const heading = (sub.heading || "").trim();
           return (
             <div key={idx} className="leading-relaxed">
+              {/* Prototype book-read.html: each part opens with its heading in the
+                  serif, unless the written text already starts with one. */}
+              {heading && !body.startsWith("#") && (
+                <h3 className="mb-2 font-serif text-[20px] font-bold leading-snug text-[var(--foreground)]">{heading}</h3>
+              )}
               <MarkdownRenderer content={body} variant="prose" />
             </div>
           );

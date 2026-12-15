@@ -1,5 +1,5 @@
 import React from 'react'
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { expect, it, vi } from 'vitest'
 import BookLibrary from '@/app/(workspace)/learning/books/components/BookLibrary'
 
@@ -50,7 +50,27 @@ it("gives each book a cover with its title and author", () => {
       onDeleteBook={vi.fn()}
     />
   )
-  const cover = screen.getByTestId('book-cover')
+  const cover = screen.getAllByTestId('book-cover').at(-1)!
   expect(cover.textContent).toContain('Linear algebra')
   expect(screen.getByRole('progressbar', { name: /Reading progress/ }).getAttribute('aria-valuenow')).toBe('25')
+})
+
+// Prototype books.html `.bk-hero`: the book being read leads the page.
+it("leads with the book one is reading, and offers to continue it", () => {
+  const onSelectBook = vi.fn()
+  const reading = {
+    id: "bk_1", title: "Linear algebra", description: "Matrices as maps", status: "ready", chapter_count: 4,
+    page_count: 8, updated_at: 2, created_at: 1, group: "mine", visibility: "private",
+    reading: { current_page_id: "pg_3", percent: 25, visited_pages: 2, total_pages: 8 },
+  }
+  const unread = { ...reading, id: "bk_2", title: "Series", updated_at: 3, reading: { current_page_id: "", percent: 0, visited_pages: 0, total_pages: 5 } }
+  render(
+    <BookLibrary books={[unread as never, reading as never]} loading={false} error={null} onRetry={vi.fn()} canCreate
+      onNewBook={vi.fn()} onSelectBook={onSelectBook} onDeleteBook={vi.fn()} />
+  )
+  const hero = screen.getByRole('region', { name: 'Continue reading' })
+  expect(hero.textContent).toContain('Linear algebra')
+  expect(hero.textContent).not.toContain('Series')
+  fireEvent.click(within(hero).getByRole('button', { name: 'Continue reading' }))
+  expect(onSelectBook).toHaveBeenCalledWith('bk_1', '')
 })

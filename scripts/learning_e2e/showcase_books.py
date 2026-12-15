@@ -2,10 +2,13 @@
 
 Run by showcase.mjs inside a throwaway stage (DEEPTUTOR_HOME points at it).
 Only the steps that would call a model are replaced with fixed results:
-ideation returns a fixed proposal, source exploration is skipped (the engine
-already builds a spine from the proposal alone when it fails), and synthesis
-returns a fixed spine. Everything else — the book's directory, its registry
-identity, its status and chapters — is written by the engine as usual.
+ideation returns a fixed proposal, source exploration returns an empty report
+(a book planned from a topic alone), and synthesis
+returns a fixed spine. The first book is then confirmed and compiled: pages
+are planned by the planner's own rule-based mode with text blocks only, and a
+text block's body is fixed instead of written by a model. Everything else —
+the book's directory, its registry identity, its status, chapters and pages —
+is written by the engine as usual.
 
     python -B showcase_books.py <user_id> <username>
 """
@@ -21,10 +24,14 @@ def main() -> None:
     user_id, username = sys.argv[1], sys.argv[2]
 
     from deeptutor.book.agents.ideation_agent import IdeationAgent
+    from deeptutor.book.agents.page_planner import SectionArchitect
+    from deeptutor.book.blocks.section import SectionGenerator
+    from deeptutor.book.blocks.text import TextGenerator
+    from deeptutor.book.models import BlockType
     from deeptutor.book.agents.source_explorer import SourceExplorer
     from deeptutor.book.agents.spine_synthesizer import SpineSynthesizer
     from deeptutor.book.engine import get_book_engine
-    from deeptutor.book.models import BookProposal, Chapter, Spine
+    from deeptutor.book.models import BookProposal, Chapter, ExplorationReport, Spine
     from deeptutor.multi_user.context import user_from_token_payload
     from deeptutor.multi_user.paths import user_context
 
@@ -39,7 +46,8 @@ def main() -> None:
         return BookProposal(title=title, description=description, estimated_chapters=len(chapters))
 
     async def explore(self, **_):
-        raise RuntimeError("showcase: no sources to explore")
+        # No sources to read: an empty report, as a book planned from a topic alone.
+        return ExplorationReport()
 
     async def synthesize(self, *, book_id, proposal, exploration, on_round=None):  # noqa: ARG001
         _, _, chapters = books[current["index"]]
@@ -48,7 +56,40 @@ def main() -> None:
             chapters=[Chapter(title=name, order=i, summary=f"{name}。", learning_objectives=[name]) for i, name in enumerate(chapters)],
         )
 
+    # Pages are laid out by the planner's rule-based templates; only prose
+    # blocks are kept, since figures and quizzes need a model to draw or set.
+    rule_plan = SectionArchitect.plan_blocks
+    prose = {BlockType.SECTION, BlockType.TEXT}
+
+    def plan_prose(self, chapter, *, depth=None, allowed=None):
+        return [block for block in rule_plan(self, chapter, depth=depth, allowed=allowed) if block.type in prose]
+
+    async def plan(self, chapter, *, exploration=None, language="en", depth=None, allowed=None):  # noqa: ARG001
+        return plan_prose(self, chapter, depth=depth, allowed=allowed)
+
+    async def write_text(self, ctx):
+        body = f"{ctx.chapter.title}：先用一个例子讲清楚，再留一道小题自己试试。"
+        return {"format": "markdown", "body": body, "role": "explanation"}, [], {"used_rag": False}
+
+    async def write_section(self, ctx):
+        title = ctx.chapter.title
+        return {
+            "format": "section",
+            "intro": f"这一节讲「{title}」。先看它在整本书里的位置，再一步步展开。",
+            "subsections": [
+                {"heading": f"{title}是什么", "role": "core", "focus": title, "body": f"从一个具体的例子出发，看「{title}」到底在做什么。", "target_words": 300},
+                {"heading": "常见的误解", "role": "core", "focus": title, "body": "初学时最容易把它和相近的概念混在一起，这里把区别讲清楚。", "target_words": 300},
+            ],
+            "key_takeaway": f"记住「{title}」的核心想法，下一节会用到。",
+            "focus": title,
+            "role": "introduction",
+        }, [], {"used_rag": False}
+
     IdeationAgent.process = ideation  # type: ignore[method-assign]
+    SectionArchitect.plan_blocks = plan_prose  # type: ignore[method-assign]
+    SectionArchitect.plan_blocks_async = plan  # type: ignore[method-assign]
+    TextGenerator._generate = write_text  # type: ignore[method-assign]
+    SectionGenerator._generate = write_section  # type: ignore[method-assign]
     SourceExplorer.explore = explore  # type: ignore[method-assign]
     SpineSynthesizer.synthesize = synthesize  # type: ignore[method-assign]
 
@@ -60,6 +101,10 @@ def main() -> None:
             current["index"] = index
             book, _ = await engine.create_book(user_intent=title, language="zh")
             await engine.confirm_proposal(book_id=book.id)
+            if index == 0:
+                pages = await engine.confirm_spine(book_id=book.id, auto_compile=False)
+                for page in pages:
+                    await engine.compile_page(book_id=book.id, page_id=page.id)
             print(f"BOOK {book.id} {title}")
 
     with user_context(user):

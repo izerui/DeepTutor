@@ -65,11 +65,15 @@ export function shortLabel(block: Block, fallback: string): string {
   const params = (block.params || {}) as Record<string, unknown>;
   const focus = typeof params.focus === "string" ? params.focus.trim() : "";
   if (focus) return focus;
-  const role = typeof params.role === "string" ? params.role.trim() : "";
-  if (role) return `${fallback} · ${role}`;
-  const variant =
-    typeof params.variant === "string" ? params.variant.trim() : "";
-  if (variant) return `${fallback} · ${variant}`;
+  // A generated section names itself by its first heading (prototype
+  // book-read.html: "3.1 什么是线性变换"). The planner's role and variant are
+  // internal ids ("deep_dive", "mindmap") and never shown to the reader.
+  const payload = (block.payload || {}) as Record<string, unknown>;
+  const subsections = Array.isArray(payload.subsections) ? payload.subsections : [];
+  for (const sub of subsections) {
+    const heading = sub && typeof sub === "object" ? String((sub as { heading?: unknown }).heading ?? "").trim() : "";
+    if (heading) return heading;
+  }
   return fallback;
 }
 

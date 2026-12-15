@@ -110,6 +110,15 @@ export default function BookLibrary({
     })
   }, [books, query])
 
+  // The ready book read most recently, for the "Continue reading" lead.
+  const current = useMemo(
+    () =>
+      books
+        .filter(book => book.status === 'ready' && (book.reading?.visited_pages ?? 0) > 0)
+        .sort((a, b) => b.updated_at - a.updated_at)[0] ?? null,
+    [books],
+  )
+
   const stats = useMemo(() => {
     const total = books.length
     const ready = books.filter(b => b.status === 'ready').length
@@ -170,6 +179,36 @@ export default function BookLibrary({
     >
       {control && <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">{control}</div>}
       <div>
+        {current && (
+          // Prototype books.html `.bk-hero`: the book being read leads the page.
+          <section aria-label={t('Continue reading')}
+            className="mb-6 flex flex-col gap-5 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5 sm:flex-row sm:items-center">
+            <div className="w-full shrink-0 sm:w-[120px]">
+              <BookCover title={current.title || t('Untitled book')} colorKey={`book:${current.id}`} author="" compact />
+            </div>
+            <div className="min-w-0 flex-1 space-y-2">
+              <p className="text-[12px] text-[var(--muted-foreground)]">{t('Continue reading')}</p>
+              <p className="truncate font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">{current.title || t('Untitled book')}</p>
+              {current.description && (
+                <p className="line-clamp-1 text-[13px] text-[var(--muted-foreground)]">{current.description}</p>
+              )}
+              <div className="flex max-w-md items-center gap-3">
+                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--muted)]" aria-hidden>
+                  <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${current.reading?.percent ?? 0}%` }} />
+                </div>
+                <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
+                  {t('{{percent}}% read', { percent: current.reading?.percent ?? 0 })} ({current.reading?.visited_pages ?? 0}/{current.reading?.total_pages ?? 0})
+                </span>
+              </div>
+              <button type="button"
+                onClick={() => onSelectBook(bookRequestRef(current), current.content_workspace_id ?? '')}
+                className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-[13.5px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
+                <BookOpen size={14} aria-hidden />
+                {t('Continue reading')}
+              </button>
+            </div>
+          </section>
+        )}
         {/* Stats row */}
         <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           <StatCard icon={<BookOpen size={14} />} label={t('Total books')} value={stats.total} />
@@ -440,17 +479,17 @@ function EmptyState({ onNewBook }: { onNewBook?: () => void }) {
 
 /** Prototype books.html cover: the book's colour, its title in the serif, who
  * wrote it when it is not one's own, and a quiet line drawing. */
-function BookCover({ title, colorKey, author }: { title: string; colorKey: string; author: string }) {
+function BookCover({ title, colorKey, author, compact = false }: { title: string; colorKey: string; author: string; compact?: boolean }) {
   const { t } = useTranslation()
   return (
     <div
       data-testid="book-cover"
       aria-hidden
-      className="relative h-[150px] overflow-hidden rounded-lg"
+      className={`relative overflow-hidden rounded-lg ${compact ? 'h-[150px] sm:h-[160px]' : 'h-[150px]'}`}
       style={{ background: faceColor(faceForKey(colorKey)), color: FACE_INK }}
     >
       <span className="absolute inset-y-0 left-0 w-2 bg-[color-mix(in_srgb,currentColor_12%,transparent)]" />
-      <p className="line-clamp-3 pl-6 pr-10 pt-4 font-serif text-[18px] font-bold leading-snug">{title}</p>
+      <p className={`line-clamp-3 pl-6 pt-4 font-serif font-bold leading-snug ${compact ? 'pr-4 text-[15px]' : 'pr-10 text-[18px]'}`}>{title}</p>
       {author && (
         <p className="absolute bottom-3 left-6 text-[12px] opacity-75">{t('By {{name}}', { name: author })}</p>
       )}
