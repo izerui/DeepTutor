@@ -96,10 +96,14 @@ export default function FigureBlock({ block }: FigureBlockProps) {
   };
 
   return (
-    <figure className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm">
-      <VisualizationViewer result={result} />
+    // Prototype book-read.html: no card around a figure; the drawing at a
+    // readable width in the middle of the page, its caption centred under it.
+    <figure className="my-2">
+      <div className="mx-auto w-full max-w-[560px]">
+        <VisualizationViewer result={result} />
+      </div>
       {description && (
-        <figcaption className="mt-3 font-sans text-[12.5px] leading-snug text-[var(--muted-foreground)]">
+        <figcaption className="mx-auto mt-2 max-w-[560px] text-center font-sans text-[12px] leading-snug text-[var(--muted-foreground)]">
           <MarkdownRenderer content={description} variant="default" />
         </figcaption>
       )}

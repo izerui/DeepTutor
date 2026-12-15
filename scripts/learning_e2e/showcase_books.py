@@ -27,6 +27,7 @@ def main() -> None:
     from deeptutor.book.agents.page_planner import SectionArchitect
     from deeptutor.book.agents.page_planner import _build_block as build_block
     from deeptutor.book import compiler as book_compiler
+    from deeptutor.book.blocks.figure import FigureGenerator
     from deeptutor.book.blocks.quiz import QuizGenerator
     from deeptutor.book.blocks.section import SectionGenerator
     from deeptutor.book.blocks.text import TextGenerator
@@ -59,11 +60,11 @@ def main() -> None:
             chapters=[Chapter(title=name, order=i, summary=f"{name}。", learning_objectives=[name]) for i, name in enumerate(chapters)],
         )
 
-    # Pages are laid out by the planner's rule-based templates; prose and
-    # quizzes are kept (both get fixed content below), figures and other
-    # drawn blocks are dropped since they need a model.
+    # Pages are laid out by the planner's rule-based templates; prose,
+    # quizzes and figures are kept (all get fixed content below), other
+    # drawn blocks (animations, interactives) are dropped.
     rule_plan = SectionArchitect.plan_blocks
-    prose = {BlockType.SECTION, BlockType.TEXT, BlockType.QUIZ}
+    prose = {BlockType.SECTION, BlockType.TEXT, BlockType.QUIZ, BlockType.FIGURE}
 
     def plan_prose(self, chapter, *, depth=None, allowed=None):
         blocks = [block for block in rule_plan(self, chapter, depth=depth, allowed=allowed) if block.type in prose]
@@ -112,7 +113,25 @@ def main() -> None:
     async def bridge(*, chapter_title, previous_block_summary, next_block_hint, language):  # noqa: ARG001
         return "读完上面这一段，接着往下看。"
 
+    async def draw_figure(self, ctx):
+        # A unit square sheared into a parallelogram, as the prototype's figure 3-1.
+        svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160" width="320" height="160">'
+            '<g stroke="#C9C2B4" stroke-width="1" fill="none">'
+            '<path d="M20 20v120M60 20v120M100 20v120M20 20h80M20 60h80M20 100h80M20 140h80"/>'
+            '<path d="M180 140l40-120M220 140l40-120M260 140l40-120M180 140h120M193 100h120M207 60h120"/></g>'
+            '<rect x="20" y="100" width="40" height="40" fill="#CFE6D4" stroke="#2E7D4F" stroke-width="2"/>'
+            '<path d="M180 140h40l14-40h-40z" fill="#CFE6D4" stroke="#2E7D4F" stroke-width="2"/>'
+            '<path d="M120 80q20-14 40 0" stroke="#8A8378" fill="none"/></svg>'
+        )
+        return {
+            "render_type": "svg", "code": {"language": "svg", "content": svg},
+            "description": f"「{ctx.chapter.title}」：单位正方形经过剪切变换成为平行四边形，面积不变。",
+            "chart_type": "",
+        }, [], {"review_changed": False, "review_notes": ""}
+
     QuizGenerator._generate = write_quiz  # type: ignore[method-assign]
+    FigureGenerator._generate = draw_figure  # type: ignore[method-assign]
     # The short transition between two blocks is also model-written.
     book_compiler.generate_bridge_text = bridge
     IdeationAgent.process = ideation  # type: ignore[method-assign]
