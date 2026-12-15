@@ -121,6 +121,20 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(map.getByRole('link', { name: 'Keep going' })).toBeVisible()
   })
 
+  await test.step('the reader lists its marks with both tabs readable', async () => {
+    const list = await page.context().request.get(`${BASE_URL}/api/reading/workspaces`)
+    const workspaces = (await list.json()).workspaces ?? (await list.json())
+    const id = (Array.isArray(workspaces) ? workspaces : [])[0]?.workspace_id
+    expect.soft(id).toBeTruthy()
+    await open(page, `/learning/reading/${id}`)
+    const tabs = page.getByRole('tablist', { name: 'Saved reading marks' })
+    await tabs.waitFor({ timeout: 60_000 })
+    const cut = await tabs.getByRole('tab').evaluateAll(items =>
+      items.map(tab => tab.querySelector('span:last-child') as HTMLElement).filter(label => label.scrollWidth > label.clientWidth).map(label => label.textContent))
+    expect.soft(cut).toEqual([])
+    await expect.soft(page.getByText('ε-N 定义的关键：ε 任意给定')).toBeVisible()
+  })
+
   await test.step('external knowledge sources read like the prototype kb.html', async () => {
     await open(page, '/knowledge-bases')
     const source = page.getByTestId('external-source').first()

@@ -146,6 +146,17 @@ await seed("reading material", async () => {
     data: { material_id: material.material_id },
   }));
   readingWorkspace = made.workspace.workspace_id;
+  // Marks to compare with the prototype reader: a yellow highlight with a note and a green one.
+  const marks = [
+    { locator: 3, color: "yellow", exact: "对于任意给定的正数 ε", note: "ε-N 定义的关键：ε 任意给定" },
+    { locator: 4, color: "green", exact: "sin x / x 趋于 1", note: "" },
+  ];
+  for (const mark of marks) {
+    await json(await learner.put(`${F}/api/reading/materials/${material.material_id}/annotations`, { data: {
+      locator: mark.locator, kind: mark.note ? "note" : "highlight", color: mark.color, quote: mark.exact, note: mark.note,
+      selectors: [{ type: "TextQuoteSelector", exact: mark.exact }],
+    } }));
+  }
 });
 
 await seed("a subject with its reading", async () => {

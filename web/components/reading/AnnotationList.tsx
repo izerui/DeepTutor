@@ -227,7 +227,7 @@ function ViewTab({
       role="tab"
       aria-selected={active}
       onClick={onClick}
-      className={`${segmentTabClass(active)} inline-flex min-w-0 flex-1 items-center justify-center gap-1 whitespace-nowrap px-2`}
+      className={`${segmentTabClass(active)} inline-flex min-w-0 flex-auto items-center justify-center gap-1 whitespace-nowrap !px-2`}
     >
       <Icon size={12} className="hidden shrink-0 2xl:block" />
       <span className="truncate">{label}</span>
