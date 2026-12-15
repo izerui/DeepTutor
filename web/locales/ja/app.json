@@ -7127,5 +7127,7 @@
   "Score counts: first attempt": "成績：初回のみ",
   "Course editing": "コース編集",
   "Course views": "コースの表示",
-  "Reading progress of {{title}}": "{{title}} の読書進捗"
+  "Reading progress of {{title}}": "{{title}} の読書進捗",
+  "This chapter's quiz": "この章の小テスト",
+  "Wrong answers went to your mistakes in Practice.": "間違えた問題は練習の誤答に入りました。"
 }

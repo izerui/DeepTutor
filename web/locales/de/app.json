@@ -7155,5 +7155,7 @@
   "Score counts: first attempt": "Es zählt: erster Versuch",
   "Course editing": "Kurs bearbeiten",
   "Course views": "Kursansichten",
-  "Reading progress of {{title}}": "Lesefortschritt von {{title}}"
+  "Reading progress of {{title}}": "Lesefortschritt von {{title}}",
+  "This chapter's quiz": "Quiz dieses Kapitels",
+  "Wrong answers went to your mistakes in Practice.": "Falsche Antworten stehen jetzt unter Fehler in Üben."
 }

@@ -4,6 +4,7 @@ import { pageGridClass } from '@/components/layout/FeaturePage'
 import { useLibraryFilter, WorkspaceLabel } from '@/components/learning/LibraryWorkspace'
 import { libraryItemKey } from '@/lib/learning-library'
 import { bookRequestRef } from '@/lib/book-sharing'
+import { bookApi } from '@/lib/book-api'
 import { SourceBadge } from '@/components/common/SourceBadge'
 import { groupByProvenance, provenanceGroupTitle } from '@/lib/provenance'
 
@@ -14,7 +15,7 @@ import {
   LearningSkeleton,
 } from '@/components/learning/LearningShell'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   BookOpen,
   Clock3,
@@ -207,6 +208,7 @@ export default function BookLibrary({
                 {t('Continue reading')}
               </button>
             </div>
+            <ChapterQuiz book={current} />
           </section>
         )}
         {/* Stats row */}
@@ -497,6 +499,64 @@ function BookCover({ title, colorKey, author, compact = false }: { title: string
         <path d="M20 96 96 20M44 96 96 44M68 96l28-28" stroke="currentColor" strokeWidth="1.4" />
         <circle cx="62" cy="62" r="24" stroke="currentColor" strokeWidth="1.4" />
       </svg>
+    </div>
+  )
+}
+
+type QuizMark = 'right' | 'wrong' | 'answered' | 'todo'
+
+/** Prototype books.html `.bk-hero`: the reading chapter's quiz, a mark per question. */
+function ChapterQuiz({ book }: { book: Book }) {
+  const { t } = useTranslation()
+  const [marks, setMarks] = useState<QuizMark[]>([])
+  const pageId = book.reading?.current_page_id ?? ''
+  useEffect(() => {
+    if (!pageId) return
+    let alive = true
+    bookApi
+      .get(bookRequestRef(book), { workspaceId: book.content_workspace_id ?? undefined })
+      .then(detail => {
+        const page = (detail.pages ?? []).find(item => item.id === pageId)
+        const attempts = detail.progress?.quiz_attempts ?? []
+        const next: QuizMark[] = []
+        for (const block of page?.blocks ?? []) {
+          if (block.type !== 'quiz' || block.status === 'hidden') continue
+          const questions = (block.payload?.questions as Array<{ question_id?: string }> | undefined) ?? []
+          questions.forEach((question, index) => {
+            const id = question.question_id || `${block.id}:${index + 1}`
+            const last = attempts.filter(item => item.page_id === pageId && item.question_id === id).at(-1)
+            next.push(!last ? 'todo' : last.is_correct === true ? 'right' : last.is_correct === false ? 'wrong' : 'answered')
+          })
+        }
+        // No quiz in this chapter: leave the (empty) state alone rather than re-render.
+        if (alive) setMarks(prev => (next.length === 0 && prev.length === 0 ? prev : next))
+      })
+      .catch(() => alive && setMarks(prev => (prev.length === 0 ? prev : [])))
+    return () => {
+      alive = false
+    }
+  }, [book, pageId])
+  if (marks.length === 0) return null
+  const tone: Record<QuizMark, string> = {
+    right: 'bg-[var(--success-surface)] text-[var(--success-foreground)]',
+    wrong: 'bg-[color-mix(in_srgb,var(--destructive)_12%,var(--card))] text-[var(--destructive)]',
+    answered: 'bg-[var(--muted)] text-[var(--muted-foreground)]',
+    todo: 'border border-dashed border-[var(--border-hover)]',
+  }
+  return (
+    <div className="shrink-0 space-y-2 border-t border-[var(--border-soft)] pt-4 sm:w-[230px] sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
+      <p className="text-[12px] text-[var(--muted-foreground)]">{t("This chapter's quiz")}</p>
+      <ul aria-label={t("This chapter's quiz")} className="flex flex-wrap gap-1.5">
+        {marks.map((mark, index) => (
+          <li key={index} title={mark === 'todo' ? t('Not answered yet') : undefined}
+            className={`grid h-7 min-w-[34px] place-items-center rounded-tag px-2 text-[12px] font-medium ${tone[mark]}`}>
+            {mark === 'right' ? t('Right') : mark === 'wrong' ? t('Wrong') : ''}
+          </li>
+        ))}
+      </ul>
+      {marks.includes('wrong') && (
+        <p className="text-[12px] text-[var(--muted-foreground)]">{t('Wrong answers went to your mistakes in Practice.')}</p>
+      )}
     </div>
   )
 }

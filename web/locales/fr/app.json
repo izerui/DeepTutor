@@ -7183,5 +7183,7 @@
   "Score counts: first attempt": "Note retenue : première tentative",
   "Course editing": "Édition du cours",
   "Course views": "Vues du cours",
-  "Reading progress of {{title}}": "Progression de lecture de {{title}}"
+  "Reading progress of {{title}}": "Progression de lecture de {{title}}",
+  "This chapter's quiz": "Quiz de ce chapitre",
+  "Wrong answers went to your mistakes in Practice.": "Les erreurs sont allées dans vos erreurs, dans Pratique."
 }

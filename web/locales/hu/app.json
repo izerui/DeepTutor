@@ -7155,5 +7155,7 @@
   "Score counts: first attempt": "Pontszám: az első próbálkozás",
   "Course editing": "Kurzus szerkesztése",
   "Course views": "Kurzusnézetek",
-  "Reading progress of {{title}}": "{{title}} olvasási állapota"
+  "Reading progress of {{title}}": "{{title}} olvasási állapota",
+  "This chapter's quiz": "A fejezet kvíze",
+  "Wrong answers went to your mistakes in Practice.": "A hibás válaszok bekerültek a Gyakorlás hibái közé."
 }

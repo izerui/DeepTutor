@@ -7155,5 +7155,7 @@
   "Score counts: first attempt": "成绩算：只算第一次",
   "Course editing": "课程编辑",
   "Course views": "课程视图",
-  "Reading progress of {{title}}": "《{{title}}》的阅读进度"
+  "Reading progress of {{title}}": "《{{title}}》的阅读进度",
+  "This chapter's quiz": "本章随堂题",
+  "Wrong answers went to your mistakes in Practice.": "做错的题已进入练习的错题。"
 }

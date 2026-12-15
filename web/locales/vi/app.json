@@ -7127,5 +7127,7 @@
   "Score counts: first attempt": "Tính điểm: chỉ lần đầu",
   "Course editing": "Chỉnh sửa khóa học",
   "Course views": "Chế độ xem khóa học",
-  "Reading progress of {{title}}": "Tiến độ đọc {{title}}"
+  "Reading progress of {{title}}": "Tiến độ đọc {{title}}",
+  "This chapter's quiz": "Câu hỏi của chương này",
+  "Wrong answers went to your mistakes in Practice.": "Các câu sai đã vào mục lỗi sai trong Luyện tập."
 }

@@ -203,6 +203,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await open(page, path)
         // Cards only: a bordered link without the card fill (e.g. joined-course chips) does not lift.
         const card = page.locator('main a.border:is(.rounded-lg, .rounded-3xl):is(.bg-card, [class*="bg-[var(--card)]"])').first()
+        // The cards come with the page's data; give them a moment before counting.
+        await card.waitFor({ timeout: 15_000 }).catch(() => {})
         if (!(await card.count())) continue
         await card.hover()
         await page.waitForTimeout(350)

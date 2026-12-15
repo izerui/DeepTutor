@@ -7215,5 +7215,7 @@
   "Score counts: first attempt": "Зараховується: перша спроба",
   "Course editing": "Редагування курсу",
   "Course views": "Подання курсу",
-  "Reading progress of {{title}}": "Прогрес читання: {{title}}"
+  "Reading progress of {{title}}": "Прогрес читання: {{title}}",
+  "This chapter's quiz": "Тест цього розділу",
+  "Wrong answers went to your mistakes in Practice.": "Неправильні відповіді потрапили до помилок у Практиці."
 }
