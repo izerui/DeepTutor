@@ -7118,5 +7118,10 @@
   "Show password": "Şifreyi göster",
   "Hide password": "Şifreyi gizle",
   "You joined": "Katıldın",
-  "Listed {{when}}": "{{when}} yayınlandı"
+  "Listed {{when}}": "{{when}} yayınlandı",
+  "Joined courses": "Katıldığın kurslar",
+  "Lessons": "Dersler",
+  "In the order its author set": "Yazarın belirlediği sırayla",
+  "Course introduction": "Kurs tanıtımı",
+  "Note from the author": "Yazarın notu"
 }

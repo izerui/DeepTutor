@@ -60,7 +60,7 @@ it("lists an author's course with its tasks in order and opens the one from the 
   }]);
   const open = vi.fn();
   render(<LearnerCourses courseId="crs_1" onOpenTask={open} />);
-  expect(await screen.findByText("Waves, term 1")).toBeTruthy();
+  expect(await screen.findByRole("button", { name: /Waves, term 1/ })).toBeTruthy();
   expect(screen.getByText("1 / 2 done")).toBeTruthy();
   const items = screen.getAllByRole("listitem").map((li) => li.textContent);
   expect(items[0]).toContain("Intro");

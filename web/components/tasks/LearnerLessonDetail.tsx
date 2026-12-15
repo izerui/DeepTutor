@@ -30,8 +30,10 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
   };
 
   return (
-    <article className="space-y-3 rounded-lg border border-[var(--border)] p-4" data-testid="learner-lesson-detail">
-      <header className="space-y-1.5">
+    // Prototype courses.html, right: the lesson's tags, a serif title, what to do,
+    // the author's note set off by a rule, then the way in.
+    <article className="space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5 shadow-[var(--shadow-card)]" data-testid="learner-lesson-detail">
+      <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <SourceBadge provenance={task.provenance} />
           <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px]">{t(KIND_LABEL[task.kind])}</span>
@@ -39,9 +41,24 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
             {t(STATE_LABEL[task.state])}
           </span>
         </div>
-        <h2 className="text-[16px] font-semibold text-[var(--foreground)]">{task.title}</h2>
+        <h2 className="font-serif text-[24px] font-bold leading-snug text-[var(--foreground)]">{task.title}</h2>
       </header>
-      {task.description && <p className="whitespace-pre-line text-[13px]">{task.description}</p>}
+      {task.target_title && (
+        <section className="space-y-1.5">
+          <h3 className="text-[12px] text-[var(--muted-foreground)]">{t("What to do")}</h3>
+          <p className="rounded-lg border border-[var(--border-soft)] bg-[var(--inset)] px-4 py-3 text-[14px] font-medium text-[var(--foreground)]">
+            {task.target_title}
+          </p>
+        </section>
+      )}
+      {task.description && (
+        <section className="space-y-1.5">
+          <h3 className="text-[12px] text-[var(--muted-foreground)]">{t("Note from the author")}</h3>
+          <p className="whitespace-pre-line border-l-[3px] border-[var(--border)] pl-4 text-[14px] leading-relaxed text-[var(--foreground)]">
+            {task.description}
+          </p>
+        </section>
+      )}
       {task.kind === "book" && (task.settings.chapter_titles ?? []).length > 0 && (
         <p className="text-[12.5px] text-[var(--muted-foreground)]">
           {t("Chapters: {{names}}", { names: (task.settings.chapter_titles ?? []).join(", ") })}

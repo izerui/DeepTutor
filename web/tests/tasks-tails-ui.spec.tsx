@@ -103,7 +103,7 @@ it("does not repeat a Courses heading under the page title on either tab", async
     { id: "c_9", title: "Waves", description: "", provenance: { kind: "shared", name: "tina" }, published_at: 1, tasks: [assigned()] },
   ]);
   render(<TasksHub />);
-  expect(await screen.findByText("Waves")).toBeTruthy();
+  expect(await screen.findByRole("button", { name: /Waves/ })).toBeTruthy();
   expect(screen.getByRole("heading", { level: 1, name: "My courses" })).toBeTruthy();
   expect(screen.queryByRole("heading", { name: "Courses" })).toBeNull();
   // Still a named region for assistive technology.

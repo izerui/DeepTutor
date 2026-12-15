@@ -7118,5 +7118,10 @@
   "Show password": "显示密码",
   "Hide password": "隐藏密码",
   "You joined": "已加入",
-  "Listed {{when}}": "{{when}}上架"
+  "Listed {{when}}": "{{when}}上架",
+  "Joined courses": "已加入的课程",
+  "Lessons": "课时",
+  "In the order its author set": "按作者排的顺序",
+  "Course introduction": "课程介绍",
+  "Note from the author": "作者给学习者的说明"
 }

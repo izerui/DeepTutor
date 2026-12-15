@@ -109,10 +109,11 @@ it("shows only the two course tabs and lists joined lessons inside their course"
   expect([en["Courses tab: learning"], en["Courses tab: created"]]).toEqual(["Learning", "Created"]);
   expect([zh["Courses tab: learning"], zh["Courses tab: created"]]).toEqual(["在学", "创作"]);
   expect(screen.getByRole("tab", { name: "Courses tab: learning" }).getAttribute("aria-selected")).toBe("true");
-  expect(await screen.findByText("Optics")).toBeTruthy();
+  const courses = await screen.findByTestId("learner-courses");
+  expect(within(courses).getByRole("button", { name: /Optics/ })).toBeTruthy();
   // The lesson is in its course, not repeated in a flat list.
   await waitFor(() => expect(screen.queryByText("Other lessons")).toBeNull());
-  expect(screen.queryByText("Read chapter 1")).toBeNull();
+  expect(within(courses).getAllByText("Read chapter 1")).toHaveLength(1);
 });
 
 it("opens ?task= of a joined lesson with its course open", async () => {

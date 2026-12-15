@@ -7094,5 +7094,10 @@
   "Show password": "パスワードを表示",
   "Hide password": "パスワードを隠す",
   "You joined": "参加済み",
-  "Listed {{when}}": "{{when}}に公開"
+  "Listed {{when}}": "{{when}}に公開",
+  "Joined courses": "参加中のコース",
+  "Lessons": "レッスン",
+  "In the order its author set": "作者が決めた順",
+  "Course introduction": "コース紹介",
+  "Note from the author": "作者からの説明"
 }

@@ -7170,5 +7170,10 @@
   "Show password": "Pokaż hasło",
   "Hide password": "Ukryj hasło",
   "You joined": "Dołączono",
-  "Listed {{when}}": "Opublikowano {{when}}"
+  "Listed {{when}}": "Opublikowano {{when}}",
+  "Joined courses": "Dołączone kursy",
+  "Lessons": "Lekcje",
+  "In the order its author set": "W kolejności ustalonej przez autora",
+  "Course introduction": "Opis kursu",
+  "Note from the author": "Uwaga od autora"
 }

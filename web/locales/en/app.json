@@ -7118,5 +7118,10 @@
   "Show password": "Show password",
   "Hide password": "Hide password",
   "You joined": "You joined",
-  "Listed {{when}}": "Listed {{when}}"
+  "Listed {{when}}": "Listed {{when}}",
+  "Joined courses": "Joined courses",
+  "Lessons": "Lessons",
+  "In the order its author set": "In the order its author set",
+  "Course introduction": "Course introduction",
+  "Note from the author": "Note from the author"
 }

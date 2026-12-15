@@ -7118,5 +7118,10 @@
   "Show password": "Jelszó megjelenítése",
   "Hide password": "Jelszó elrejtése",
   "You joined": "Csatlakoztál",
-  "Listed {{when}}": "Közzétéve: {{when}}"
+  "Listed {{when}}": "Közzétéve: {{when}}",
+  "Joined courses": "Felvett kurzusok",
+  "Lessons": "Leckék",
+  "In the order its author set": "A szerző által megadott sorrendben",
+  "Course introduction": "Kurzusbemutató",
+  "Note from the author": "A szerző megjegyzése"
 }

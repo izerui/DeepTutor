@@ -1,12 +1,14 @@
 "use client";
 
-import { ArrowDown, ArrowUp, Plus, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Check, Plus, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
 import { SourceBadge } from "@/components/common/SourceBadge";
+import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { itemHref } from "@/components/catalog/catalog-format";
 import { AnnouncementsPanel } from "@/components/catalog/Announcements";
 import { ReviewItLink, useFinishedUnreviewed } from "@/components/catalog/FinishedReview";
 import { ListingPanel } from "@/components/catalog/ListingPanel";
@@ -361,6 +363,8 @@ export function LearnerCourses({
   onOpenTask,
   reload = 0,
   onLoaded,
+  selectedKey = null,
+  autoOpen = false,
 }: {
   /** ``?course=`` (a notification's link): that course is shown open. */
   courseId: string | null;
@@ -370,6 +374,10 @@ export function LearnerCourses({
   /** Changes when one of the learner's lessons changed: read the courses again. */
   reload?: number;
   onLoaded?: (courses: AssignedCourse[]) => void;
+  /** The lesson shown beside the list, marked in it. */
+  selectedKey?: string | null;
+  /** Open the first unfinished lesson of the chosen course when none of its lessons is shown. */
+  autoOpen?: boolean;
 }) {
   const { t } = useTranslation();
   const [courses, setCourses] = useState<AssignedCourse[]>([]);
@@ -392,64 +400,122 @@ export function LearnerCourses({
         if (holder) setOpen((current) => current ?? holder.id);
       });
   }, [reload, onLoaded, openTaskKey]);
-  if (!courses.length) return null;
+  // Prototype courses.html: the first course is open until another is chosen.
+  const active = courses.find((course) => course.id === open) ?? courses[0];
+  const shown = active?.tasks.some((task) => task.key === selectedKey) ?? false;
+  const first = active && (active.tasks.find((task) => task.state === "open") ?? active.tasks[0]);
+  useEffect(() => {
+    if (autoOpen && !shown && first && !openTaskKey) onOpenTask(first);
+  }, [autoOpen, shown, first, openTaskKey, onOpenTask]);
+  if (!courses.length || !active) return null;
+  const doneOf = (course: AssignedCourse) => course.tasks.filter((task) => task.state === "completed").length;
+  const activeDone = doneOf(active);
   return (
-    <section className="space-y-2" aria-label={t("Courses")} data-testid="learner-courses">
-      {courses.map((course) => {
-        const done = course.tasks.filter((task) => task.state === "completed").length;
-        return (
-          <div key={course.id} className="rounded-lg border border-[var(--border)] p-3" data-testid="learner-course">
-            <button type="button" className="flex w-full flex-wrap items-center gap-2 text-left" onClick={() => setOpen(open === course.id ? null : course.id)}>
-              <span className="text-[14px] font-medium">{course.title}</span>
-              <SourceBadge provenance={course.provenance} />
-              {course.unavailable && (
-                <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]" data-testid="course-unavailable">
-                  {t("Course no longer available")}
+    <section className="grid min-w-0 gap-4 md:grid-cols-[240px_minmax(0,1fr)]" aria-label={t("Courses")} data-testid="learner-courses">
+      {/* Prototype courses.html, left: the courses one joined, with how far one got. */}
+      <nav aria-label={t("Joined courses")} className="min-w-0 space-y-1">
+        <p className="px-1 pb-1 text-[12px] text-[var(--muted-foreground)]">{t("Joined courses")}</p>
+        {courses.map((course) => {
+          const done = doneOf(course);
+          const current = course.id === active.id;
+          return (
+            <button key={course.id} type="button" aria-current={current ? "true" : undefined} data-testid="learner-course"
+              onClick={() => setOpen(course.id)}
+              className={`flex w-full min-w-0 items-start gap-3 rounded-lg border-l-[3px] px-3 py-2.5 text-left transition-colors ${
+                current ? "border-[var(--primary)] bg-[var(--selected)]" : "border-transparent hover:bg-[var(--muted)]"
+              }`}>
+              <TutorFace kind={faceForKey(`course:${course.id}`)} size={36} />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">{course.title}</span>
+                <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
+                  <span>{t("{{done}} / {{total}} done", { done, total: course.tasks.length })}</span>
+                  {course.unavailable && (
+                    <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]" data-testid="course-unavailable">
+                      {t("Course no longer available")}
+                    </span>
+                  )}
+                  {/* Polish batch §1: out of the market by its author; still studied. */}
+                  {!course.unavailable && course.unlisted && <WithdrawnBadge unavailable={null} />}
                 </span>
-              )}
-              {/* Polish batch §1: out of the market by its author; still studied. */}
-              {!course.unavailable && course.unlisted && <WithdrawnBadge unavailable={null} />}
-              <span className="text-[12px] text-[var(--muted-foreground)]">
-                {t("{{done}} / {{total}} done", { done, total: course.tasks.length })}
+                <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[var(--muted)]" aria-hidden>
+                  <span className="block h-full rounded-full bg-[var(--success)]"
+                    style={{ width: `${course.tasks.length ? Math.round((done / course.tasks.length) * 100) : 0}%` }} />
+                </span>
               </span>
             </button>
-            {!course.unavailable && finishedUnreviewed("course", course.id) && (
-              <div className="mt-1.5">
-                <ReviewItLink kind="course" id={course.id} />
-              </div>
+          );
+        })}
+      </nav>
+
+      {/* Middle: the chosen course and its lessons in its author's order. */}
+      <div className="min-w-0 space-y-3">
+        <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h2 className="min-w-0 font-serif text-[20px] font-bold leading-snug text-[var(--foreground)]">{active.title}</h2>
+          <SourceBadge provenance={active.provenance} />
+          <span className="ml-auto flex items-center gap-3">
+            <span className="hidden h-1.5 w-28 overflow-hidden rounded-full bg-[var(--muted)] sm:block" aria-hidden>
+              <span className="block h-full rounded-full bg-[var(--success)]"
+                style={{ width: `${active.tasks.length ? Math.round((activeDone / active.tasks.length) * 100) : 0}%` }} />
+            </span>
+            {!active.unavailable && (
+              <Link href={itemHref("course", active.id)}
+                className="inline-flex h-8 items-center rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--border-hover)]">
+                {t("Course introduction")}
+              </Link>
             )}
-            {course.unavailable && (
-              // Audit fix B §2: kept among what one learns, with why, instead of vanishing.
-              <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
-                {course.unavailable === "taken_down"
-                  ? t("This course was taken down. Your learning records are kept.")
-                  : t("Its author withdrew this course. Your learning records are kept.")}
-              </p>
-            )}
-            {open === course.id && (
-              <div className="mt-2 space-y-2">
-                {course.description && <p className="whitespace-pre-line text-[12.5px]">{course.description}</p>}
-                {!course.unavailable && <AnnouncementsPanel kind="course" itemId={course.id} />}
-                <ol className="space-y-1">
-                  {course.tasks.map((task, index) => (
-                    <li key={task.key}>
-                      <button type="button" className="flex w-full flex-wrap items-center gap-2 rounded-sm px-2 py-1 text-left text-[12.5px] hover:bg-[var(--muted)]"
-                        onClick={() => onOpenTask(task)}>
-                        <span className="w-5 text-right tabular-nums text-[var(--muted-foreground)]">{index + 1}.</span>
-                        <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>{t(STATE_LABEL[task.state])}</span>
-                        <span className="font-medium">{task.title}</span>
-                        {task.target_archived && (
-                          <span className="text-[12px] text-[var(--muted-foreground)]">{t("Archived by its author")}</span>
-                        )}
-                      </button>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            )}
-          </div>
-        );
-      })}
+          </span>
+        </header>
+        {!active.unavailable && finishedUnreviewed("course", active.id) && <ReviewItLink kind="course" id={active.id} />}
+        {active.unavailable && (
+          // Audit fix B §2: kept among what one learns, with why, instead of vanishing.
+          <p className="text-[12px] text-[var(--muted-foreground)]">
+            {active.unavailable === "taken_down"
+              ? t("This course was taken down. Your learning records are kept.")
+              : t("Its author withdrew this course. Your learning records are kept.")}
+          </p>
+        )}
+        {active.description && <p className="whitespace-pre-line text-[13px] text-[var(--muted-foreground)]">{active.description}</p>}
+        {!active.unavailable && <AnnouncementsPanel kind="course" itemId={active.id} />}
+        <div className="overflow-hidden rounded-lg border border-[var(--border-soft)] bg-[var(--card)] shadow-[var(--shadow-card)]">
+          <p className="flex items-baseline gap-2 border-b border-[var(--border-soft)] px-4 py-3">
+            <span className="text-[14px] font-semibold text-[var(--foreground)]">{t("Lessons")}</span>
+            <span className="text-[12px] text-[var(--muted-foreground)]">{t("In the order its author set")}</span>
+          </p>
+          <ol aria-label={t("Lessons")}>
+            {active.tasks.map((task, index) => {
+              const picked = task.key === selectedKey;
+              const finished = task.state === "completed";
+              return (
+                <li key={task.key} className="border-b border-[var(--border-soft)] last:border-b-0">
+                  <button type="button" aria-current={picked ? "true" : undefined} onClick={() => onOpenTask(task)}
+                    className={`flex w-full min-w-0 items-center gap-3 border-l-[3px] px-4 py-3 text-left transition-colors ${
+                      picked ? "border-[var(--primary)] bg-[var(--selected)]" : "border-transparent hover:bg-[var(--muted)]"
+                    }`}>
+                    <span aria-hidden className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] tabular-nums ${
+                      finished
+                        ? "bg-[var(--success)] text-[var(--primary-foreground)]"
+                        : picked
+                          ? "border-2 border-[var(--primary)] text-[var(--primary)]"
+                          : "border border-[var(--border)] text-[var(--muted-foreground)]"
+                    }`}>
+                      {finished ? <Check size={14} /> : index + 1}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">{task.title}</span>
+                      <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
+                        {t(KIND_LABEL[task.kind])}
+                        {task.target_title ? ` · ${task.target_title}` : ""}
+                        {task.target_archived ? ` · ${t("Archived by its author")}` : ""}
+                      </span>
+                    </span>
+                    <span className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>{t(STATE_LABEL[task.state])}</span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      </div>
     </section>
   );
 }

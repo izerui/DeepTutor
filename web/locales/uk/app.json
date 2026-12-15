@@ -7170,5 +7170,10 @@
   "Show password": "Показати пароль",
   "Hide password": "Приховати пароль",
   "You joined": "Ви приєдналися",
-  "Listed {{when}}": "Опубліковано {{when}}"
+  "Listed {{when}}": "Опубліковано {{when}}",
+  "Joined courses": "Курси, до яких ви приєдналися",
+  "Lessons": "Уроки",
+  "In the order its author set": "У порядку, визначеному автором",
+  "Course introduction": "Опис курсу",
+  "Note from the author": "Примітка автора"
 }

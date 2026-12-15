@@ -127,11 +127,13 @@ function JoinedView() {
   if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
   if (!tasks) return <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   const loose = inCourses ? tasks.filter((task) => !inCourses.has(task.key)) : [];
+  // Prototype courses.html: courses, the chosen course's lessons, and the lesson, side by side.
   return (
-    <div className="space-y-4">
+    <div className={selected ? "grid items-start gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(300px,380px)]" : ""}>
+    <div className="min-w-0 space-y-4">
       {taskError && <p role="alert" className="text-[12px] text-destructive">{taskError}</p>}
-      {selected && <LearnerLessonDetail key={selected.key} task={selected} onChanged={(next) => { setSelected(next); refresh(); setChanges((n) => n + 1); }} />}
-      <LearnerCourses courseId={courseParam} openTaskKey={taskParam} onOpenTask={setSelected} reload={changes} onLoaded={onCourses} />
+      <LearnerCourses courseId={courseParam} openTaskKey={taskParam} onOpenTask={setSelected} reload={changes} onLoaded={onCourses}
+        selectedKey={selected?.key ?? null} autoOpen />
       {inCourses !== null && inCourses.size === 0 && loose.length === 0 && (
         // Polish batch §4: nothing joined yet: lead to the market.
         <div className="space-y-2 rounded-lg border border-dashed border-[var(--border)] p-6 text-center" data-testid="learning-courses-empty">
@@ -155,6 +157,12 @@ function JoinedView() {
           </ul>
         </section>
       )}
+    </div>
+    {selected && (
+      <div className="min-w-0 lg:sticky lg:top-4">
+        <LearnerLessonDetail key={selected.key} task={selected} onChanged={(next) => { setSelected(next); refresh(); setChanges((n) => n + 1); }} />
+      </div>
+    )}
     </div>
   );
 }

@@ -6956,5 +6956,10 @@
   "Show password": "비밀번호 표시",
   "Hide password": "비밀번호 숨기기",
   "You joined": "참여함",
-  "Listed {{when}}": "{{when}} 등록"
+  "Listed {{when}}": "{{when}} 등록",
+  "Joined courses": "참여한 강좌",
+  "Lessons": "차시",
+  "In the order its author set": "작성자가 정한 순서",
+  "Course introduction": "강좌 소개",
+  "Note from the author": "작성자의 안내"
 }
