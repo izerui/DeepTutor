@@ -11,7 +11,7 @@ const PASSWORD = process.env.E2E_ADMIN_PASSWORD
 
 async function open(page: Page, path: string) {
   await page.goto(`${BASE_URL}${path}`, { waitUntil: 'load', timeout: 180_000 })
-  await page.waitForLoadState('networkidle', { timeout: 60_000 }).catch(() => {})
+  await page.waitForLoadState('networkidle', { timeout: 15_000 }).catch(() => {})
   await page.waitForTimeout(1500)
 }
 
@@ -183,14 +183,20 @@ for (const colorScheme of ['light', 'dark'] as const) {
     })
 
     await test.step('motion follows docs/design/spec/motion.md', async () => {
-      // Clickable cards lift 2px on hover.
+      // Clickable cards lift 2px on hover. Which pages have one depends on the
+      // stage's data, so measure every page that has a card and require one.
+      let lifted = 0
       for (const path of ['/courses', '/space']) {
         await open(page, path)
-        const card = page.locator('main a.border.rounded-lg, main a.border.rounded-3xl').first()
+        // Cards only: a bordered link without the card fill (e.g. joined-course chips) does not lift.
+        const card = page.locator('main a.border:is(.rounded-lg, .rounded-3xl):is(.bg-card, [class*="bg-[var(--card)]"])').first()
+        if (!(await card.count())) continue
         await card.hover()
         await page.waitForTimeout(350)
         expect.soft(await card.evaluate(el => getComputedStyle(el).translate), `${path} card lift`).toBe('0px -2px')
+        lifted += 1
       }
+      expect.soft(lifted, 'a clickable card to hover').toBeGreaterThan(0)
       // The home title marks its count once.
       await open(page, '/start')
       const mark = page.locator('#home-today .dt-mark')

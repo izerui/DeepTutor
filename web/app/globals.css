@@ -1995,6 +1995,7 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
 .dt-facet-chip {
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   max-width: 100%;
   height: 28px;
   padding: 0 10px;
@@ -2007,7 +2008,7 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
 }
 .dt-facet-chip:hover { border-color: var(--border-hover); }
 .dt-facet-chip[aria-checked="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
-.dt-facet-count { margin-left: 3px; font-size: 12px; opacity: 0.7; }
+.dt-facet-count { flex: none; margin-left: 3px; font-size: 12px; opacity: 0.7; }
 
 /* Messages: pills at the bottom centre, as the prototype's #toast. Errors use
    the destructive fill so they are not mistaken for confirmations. */

@@ -464,7 +464,7 @@ export function LearningCoursesLink() {
   }, []);
   if (!courses.length) return null;
   return (
-    <section className="space-y-2" data-testid="learning-courses">
+    <section className="mb-6 space-y-2" data-testid="learning-courses">
       <h2 className="text-[13px] font-semibold">{t("Courses I am learning")}</h2>
       <ul className="flex flex-wrap gap-2">
         {courses.map((course) => (

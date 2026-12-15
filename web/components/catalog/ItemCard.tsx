@@ -72,6 +72,10 @@ export function ItemCard({
         <span className="truncate text-[12px] text-[var(--muted-foreground)]">{authorLabel(entry, t)}</span>
       )}
       {classification && <span className="truncate text-[12px] text-[var(--muted-foreground)]">{classification}</span>}
+      {entry.summary && (
+        // Prototype market.html `.mk-card .ds`: two lines of the introduction.
+        <p className="line-clamp-2 text-[14px] leading-relaxed text-[var(--muted-foreground)]">{entry.summary}</p>
+      )}
       <span className="mt-auto flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
         {entry.difficulty && <span className="rounded-full bg-[var(--muted)] px-2 py-0.5">{nameOf(entry.difficulty)}</span>}
         <span className="inline-flex items-center gap-1">

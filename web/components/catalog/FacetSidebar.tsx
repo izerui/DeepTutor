@@ -26,7 +26,7 @@ function Option({ on, label, count, onToggle }: { on: boolean; label: string; co
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="border-t border-[var(--border-soft)] pb-1 pt-2.5">
+    <fieldset className="min-w-0 border-t border-[var(--border-soft)] pb-1 pt-2.5">
       <legend className="float-left mb-[7px] w-full text-[12px] text-[var(--muted-foreground)]">{title}</legend>
       <div className="clear-left flex flex-wrap gap-1.5">{children}</div>
     </fieldset>
@@ -138,11 +138,11 @@ export function FacetSidebar({
             const expanded = open[s.id] || children.some((c) => has("subject", c.id));
             return (
               <Fragment key={s.id}>
-                <span className="inline-flex items-center">
+                <span className="inline-flex min-w-0 max-w-full items-center">
                   {children.length > 0 ? (
                     <button type="button" aria-expanded={expanded}
                       aria-label={t("More specific subjects of {{name}}", { name: subjectName(s.id) })}
-                      className="rounded-xs p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
+                      className="shrink-0 rounded-xs p-0.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
                       onClick={() => setOpen((cur) => ({ ...cur, [s.id]: !expanded }))}>
                       {expanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
                     </button>
