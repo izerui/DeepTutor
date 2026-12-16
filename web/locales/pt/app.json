@@ -5783,7 +5783,6 @@
   "This version of the practice set does not exist.": "Esta versão da lista de exercícios não existe.",
   "Learners": "Estudantes",
   "The courses you are learning and the courses you created.": "Os cursos que você está estudando e os cursos que você criou.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "Responda às listas de exercícios em que você se inscreveu ou crie as suas, publique-as, coloque-as no mercado de aprendizagem e veja o desempenho dos estudantes.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "Alguns estudantes desta aula não conseguem abrir o conteúdo que ela usa. Use seu próprio conteúdo ou um conteúdo disponível no mercado.",
   "What they made stays theirs.": "O que eles criaram continua sendo deles.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "As respostas às questões discursivas e as opções escolhidas são mostradas apenas ao autor e aos administradores.",
@@ -7203,5 +7202,8 @@
   "Pick from what you have made; they go after the last lesson.": "Escolha entre o que você criou; elas entram depois da última aula.",
   "Add to course": "Adicionar ao curso",
   "Already lesson {{n}}": "Já é a aula {{n}}",
-  "You have not made any lessons yet.": "Você ainda não criou nenhuma aula."
+  "You have not made any lessons yet.": "Você ainda não criou nenhuma aula.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Conjuntos de exercícios em que você entrou pelo mercado ou por um curso. As notas seguem as regras do autor.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Os conjuntos de exercícios que você escreveu; você é o autor. Autores veem as notas, sem rankings nem comentários.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "As questões que você erra num conjunto entregue vão para seus erros e para a revisão de hoje."
 }

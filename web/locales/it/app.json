@@ -5783,7 +5783,6 @@
   "This version of the practice set does not exist.": "Questa versione della serie di esercizi non esiste.",
   "Learners": "Studenti",
   "The courses you are learning and the courses you created.": "I corsi che stai seguendo e quelli che hai creato.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "Svolgi le serie di esercizi a cui sei iscritto oppure creane di tue, pubblicale, mettile nel Mercato dell'apprendimento e guarda come sono andati gli studenti.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "Alcuni studenti di questa lezione non possono aprire i contenuti a cui rimanda. Usa contenuti tuoi o già presenti nel mercato.",
   "What they made stays theirs.": "Ciò che hanno creato resta loro.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "Le risposte alle domande aperte e le opzioni scelte sono visibili solo all'autore e agli amministratori.",
@@ -7203,5 +7202,8 @@
   "Pick from what you have made; they go after the last lesson.": "Scegli tra ciò che hai creato; verranno aggiunte dopo l'ultima lezione.",
   "Add to course": "Aggiungi al corso",
   "Already lesson {{n}}": "Già lezione {{n}}",
-  "You have not made any lessons yet.": "Non hai ancora creato lezioni."
+  "You have not made any lessons yet.": "Non hai ancora creato lezioni.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Le raccolte di esercizi a cui ti sei unito dal mercato o da un corso. I punteggi seguono le regole del loro autore.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Le raccolte di esercizi che hai scritto; ne sei l'autore. Gli autori vedono i punteggi, senza classifiche né commenti.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Le domande sbagliate in una raccolta consegnata finiscono tra i tuoi errori e nel ripasso di oggi."
 }

@@ -5743,7 +5743,6 @@
   "This version of the practice set does not exist.": "Phiên bản này của bộ bài tập không tồn tại.",
   "Learners": "Người học",
   "The courses you are learning and the courses you created.": "Các khóa học bạn đang học và các khóa học bạn đã tạo.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "Làm các bộ bài tập bạn đã đăng ký, hoặc tự soạn, xuất bản, đăng lên Chợ học tập và xem kết quả của người học.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "Một số người học của bài học này không mở được nội dung mà bài học yêu cầu. Hãy dùng nội dung của chính bạn hoặc nội dung đã có trên chợ.",
   "What they made stays theirs.": "Nội dung họ đã tạo vẫn thuộc về họ.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "Câu trả lời tự luận và các lựa chọn đã chọn chỉ hiển thị với tác giả và quản trị viên.",
@@ -7147,5 +7146,8 @@
   "Pick from what you have made; they go after the last lesson.": "Chọn từ những gì bạn đã tạo; chúng được thêm sau bài cuối cùng.",
   "Add to course": "Thêm vào khóa học",
   "Already lesson {{n}}": "Đã là bài {{n}}",
-  "You have not made any lessons yet.": "Bạn chưa tạo bài học nào."
+  "You have not made any lessons yet.": "Bạn chưa tạo bài học nào.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Các bộ luyện tập bạn đã tham gia từ chợ học tập hoặc một khóa học. Điểm tính theo quy tắc do tác giả đặt.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Các bộ luyện tập bạn đã soạn; bạn là tác giả. Tác giả xem được điểm, không xếp hạng hay nhận xét.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Những câu bạn làm sai trong bộ đã nộp sẽ vào mục câu sai và được xếp vào ôn tập hôm nay."
 }

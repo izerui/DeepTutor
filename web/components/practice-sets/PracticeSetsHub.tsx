@@ -1,11 +1,11 @@
 "use client";
-import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, PageContainer, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ClipboardList, Plus } from "lucide-react";
+import { ClipboardList, Flag, PenLine, Plus } from "lucide-react";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
@@ -29,28 +29,35 @@ import { AttemptHistory } from "./AttemptHistory";
 /**
  * Practice sets (spec 2026-10-29 §8; spec 2026-11-05): everyone writes and
  * publishes them, and answers the ones they joined.
+ *
+ * Prototype practice-sets.html: a side menu (the sets one joined, one's own,
+ * with counts, and where wrong answers go), the chosen part beside it. On a
+ * phone the menu becomes the segmented tabs above the part.
  */
 export default function PracticeSetsHub() {
-  const { t } = useTranslation();
   const { isAdmin, loading } = useAuthStatus();
   // ``?set=`` opens one directly (a notification, the market's "Continue studying", a report).
   const params = useSearchParams();
   const setParam = params?.get("set") ?? null;
 
-  if (loading) return <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
+  if (loading) return <div aria-busy="true" className="m-6 h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className={PAGE_TITLE_CLASS}>{t("Practice sets")}</h1>
-        <p className={PAGE_DESCRIPTION_CLASS}>
-          {t("Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.")}
-        </p>
-      </header>
-      <AuthorTabs key={setParam ?? ""} setParam={setParam} tabParam={params?.get("tab") ?? null}
-        courseParam={params?.get("course") ?? null} isAdmin={isAdmin} />
-    </div>
+    <AuthorTabs key={setParam ?? ""} setParam={setParam} tabParam={params?.get("tab") ?? null}
+      courseParam={params?.get("course") ?? null} isAdmin={isAdmin} />
   );
 }
+
+type Part = "mine" | "joined";
+const PARTS: { key: Part; icon: typeof Flag; label: string; description: string }[] = [
+  {
+    key: "joined", icon: Flag, label: "Practice sets I joined",
+    description: "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.",
+  },
+  {
+    key: "mine", icon: PenLine, label: "My practice sets",
+    description: "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.",
+  },
+];
 
 /**
  * The sets one joined, to answer, and one's own sets (traceability #3).
@@ -63,11 +70,13 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
   isAdmin: boolean;
 }) {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<"mine" | "joined" | null>(() =>
+  const [tab, setTab] = useState<Part | null>(() =>
     setParam ? null : tabParam === "joined" ? "joined" : tabParam === "mine" || isAdmin ? "mine" : "joined",
   );
   // The set named in the address opens once, in the tab it belongs to.
   const [openSet, setOpenSet] = useState<string | null>(setParam);
+  // How many in each part, read again on switching (a set may have been made or joined meanwhile).
+  const [counts, setCounts] = useState<Record<Part, number | null>>({ joined: null, mine: null });
 
   useEffect(() => {
     if (tab !== null || !setParam) return;
@@ -80,27 +89,89 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
     };
   }, [tab, setParam]);
 
-  if (tab === null) return <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />;
-  const tabClass = segmentTabClass;
-  const choose = (next: "mine" | "joined") => {
+  useEffect(() => {
+    let alive = true;
+    const count = (part: Part, read: () => Promise<unknown[]>) =>
+      Promise.resolve()
+        .then(read)
+        .then((rows) => alive && Array.isArray(rows) && setCounts((current) => ({ ...current, [part]: rows.length })))
+        .catch(() => {});
+    void count("joined", listAssigned);
+    void count("mine", listMySets);
+    return () => {
+      alive = false;
+    };
+  }, [tab]);
+
+  const choose = (next: Part) => {
     setOpenSet(null);
     setTab(next);
   };
+  const part = PARTS.find((item) => item.key === tab);
   return (
-    <div className="space-y-4">
-      <div role="tablist" className={SEGMENT_TRACK_CLASS}>
-        <button type="button" role="tab" aria-selected={tab === "joined"} className={tabClass(tab === "joined")} onClick={() => choose("joined")}>
-          {t("Practice sets I joined")}
-        </button>
-        <button type="button" role="tab" aria-selected={tab === "mine"} className={tabClass(tab === "mine")} onClick={() => choose("mine")}>
-          {t("My practice sets")}
-        </button>
-      </div>
-      {tab === "mine" ? (
-        <AuthorView initialSet={openSet} courseParam={openSet ? courseParam : null} />
-      ) : (
-        <JoinedView initialSet={openSet} />
-      )}
+    <div className="flex h-full min-h-0 bg-[var(--background)]">
+      <aside className="hidden w-[232px] shrink-0 flex-col border-r border-[var(--border)] px-2.5 pb-6 pt-4 md:flex">
+        <p className="px-2.5 pb-2 text-[12px] font-medium text-[var(--muted-foreground)]">{t("Practice sets")}</p>
+        <nav aria-label={t("Practice sets")} className="space-y-0.5">
+          {PARTS.map((item) => {
+            const active = tab === item.key;
+            const Icon = item.icon;
+            return (
+              <button
+                key={item.key}
+                type="button"
+                aria-current={active ? "page" : undefined}
+                onClick={() => choose(item.key)}
+                className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? "border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]" : "border-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]"}`}
+              >
+                <Icon size={15} strokeWidth={1.8} aria-hidden className="shrink-0 text-[var(--muted-foreground)]" />
+                <span className="min-w-0 flex-1 truncate">{t(item.label)}</span>
+                {counts[item.key] !== null && (
+                  <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">{counts[item.key]}</span>
+                )}
+              </button>
+            );
+          })}
+        </nav>
+        <p className="mx-2.5 mt-4 border-t border-[var(--border)] pt-4 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+          {t("Questions you get wrong in a submitted set go to your mistakes and into today's review.")}{" "}
+          <Link href="/learning/practice?tab=mistakes" className="text-[var(--foreground)] underline underline-offset-2">
+            {`${t("Practice")} › ${t("Mistakes")}`}
+          </Link>
+        </p>
+      </aside>
+
+      <main className="min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+        <PageContainer>
+          <div className="space-y-6">
+            <div role="tablist" aria-label={t("Practice sets")} className={`${SEGMENT_TRACK_CLASS} md:hidden`}>
+              {PARTS.map((item) => (
+                <button key={item.key} type="button" role="tab" aria-selected={tab === item.key}
+                  className={segmentTabClass(tab === item.key)} onClick={() => choose(item.key)}>
+                  {t(item.label)}
+                </button>
+              ))}
+            </div>
+            {tab === null ? (
+              <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
+            ) : (
+              <>
+                {part && (
+                  <header>
+                    <h1 className={PAGE_TITLE_CLASS}>{t(part.label)}</h1>
+                    <p className={PAGE_DESCRIPTION_CLASS}>{t(part.description)}</p>
+                  </header>
+                )}
+                {tab === "mine" ? (
+                  <AuthorView initialSet={openSet} courseParam={openSet ? courseParam : null} />
+                ) : (
+                  <JoinedView initialSet={openSet} />
+                )}
+              </>
+            )}
+          </div>
+        </PageContainer>
+      </main>
     </div>
   );
 }

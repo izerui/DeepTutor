@@ -5763,7 +5763,6 @@
   "This version of the practice set does not exist.": "Alıştırma setinin bu sürümü mevcut değil.",
   "Learners": "Öğrenciler",
   "The courses you are learning and the courses you created.": "Öğrendiğiniz kurslar ve oluşturduğunuz kurslar.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "Kaydolduğunuz alıştırma setlerini çözün ya da kendi setlerinizi hazırlayıp yayınlayın, Öğrenme Pazarı'na koyun ve öğrencilerin sonuçlarını görün.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "Bu dersin kullandığı içeriği bazı öğrenciler açamıyor. Kendi içeriğinizi veya pazardaki içeriği kullanın.",
   "What they made stays theirs.": "Oluşturdukları içerik kendilerinde kalır.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "Kısa cevaplı soruların yanıtları ve seçilen seçenekler yalnızca yazara ve yöneticilere gösterilir.",
@@ -7175,5 +7174,8 @@
   "Pick from what you have made; they go after the last lesson.": "Hazırladıklarından seç; son dersin ardına eklenir.",
   "Add to course": "Kursa ekle",
   "Already lesson {{n}}": "Zaten {{n}}. ders",
-  "You have not made any lessons yet.": "Henüz hiç ders hazırlamadın."
+  "You have not made any lessons yet.": "Henüz hiç ders hazırlamadın.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Öğrenme pazarından veya bir kurstan katıldığın alıştırma setleri. Puanlar, yazarının belirlediği kurallara göre hesaplanır.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Yazdığın alıştırma setleri; yazarı sensin. Yazarlar puanları görür, sıralama veya yorum yapılmaz.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Teslim ettiğin bir sette yanlış yaptığın sorular hatalarına ve bugünkü tekrara eklenir."
 }

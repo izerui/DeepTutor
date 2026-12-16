@@ -5807,7 +5807,6 @@
   "This version of the practice set does not exist.": "Ta wersja zestawu ćwiczeń nie istnieje.",
   "Learners": "Słuchacze",
   "The courses you are learning and the courses you created.": "Kursy, których się uczysz, i kursy, które utworzyłeś.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "Odpowiadaj na zestawy ćwiczeń, do których dołączyłeś, albo twórz własne, publikuj je, wystawiaj na rynku nauki i sprawdzaj, jak poradzili sobie słuchacze.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "Część słuchaczy tej lekcji nie może otworzyć tego, czego ona wymaga. Użyj własnych treści albo treści z rynku.",
   "What they made stays theirs.": "To, co stworzyli, pozostaje ich.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "Odpowiedzi na pytania otwarte i wybrane opcje widzą tylko autor i administratorzy.",
@@ -7235,5 +7234,8 @@
   "Pick from what you have made; they go after the last lesson.": "Wybierz spośród tego, co utworzyłeś; trafią za ostatnią lekcję.",
   "Add to course": "Dodaj do kursu",
   "Already lesson {{n}}": "Już lekcja {{n}}",
-  "You have not made any lessons yet.": "Nie utworzyłeś jeszcze żadnej lekcji."
+  "You have not made any lessons yet.": "Nie utworzyłeś jeszcze żadnej lekcji.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Zestawy ćwiczeń, do których dołączyłeś z rynku nauki lub kursu. Wyniki liczone są według zasad ich autora.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Zestawy ćwiczeń, które napisałeś; jesteś ich autorem. Autorzy widzą wyniki, bez rankingów i komentarzy.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Pytania, na które źle odpowiesz w oddanym zestawie, trafiają do błędów i do dzisiejszej powtórki."
 }

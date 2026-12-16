@@ -5754,7 +5754,6 @@
   "This version of the practice set does not exist.": "이 연습 세트에 해당 버전이 없습니다.",
   "Learners": "학습자",
   "The courses you are learning and the courses you created.": "수강 중인 강좌와 내가 만든 강좌입니다.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "신청한 연습 세트를 풀거나, 직접 만들어 게시하고 학습 마켓에 등록한 뒤 학습자들의 결과를 확인하세요.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "일부 학습자가 이 차시에 필요한 콘텐츠를 열 수 없습니다. 내 콘텐츠나 마켓에 등록된 콘텐츠를 사용하세요.",
   "What they made stays theirs.": "그들이 만든 콘텐츠는 계속 그들의 소유로 남습니다.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "서술형 문제 답안과 선택한 보기는 작성자와 관리자에게만 표시됩니다.",
@@ -7147,5 +7146,8 @@
   "Pick from what you have made; they go after the last lesson.": "직접 만든 것 중에서 고르세요. 마지막 수업 뒤에 추가됩니다.",
   "Add to course": "코스에 추가",
   "Already lesson {{n}}": "이미 {{n}}번째 수업",
-  "You have not made any lessons yet.": "아직 만든 수업이 없습니다."
+  "You have not made any lessons yet.": "아직 만든 수업이 없습니다.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "학습 마켓이나 코스에서 참여한 연습 세트입니다. 점수는 출제자가 정한 규칙을 따릅니다.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "직접 만든 연습 세트이며, 당신이 출제자입니다. 출제자는 점수를 볼 수 있지만 순위나 평가는 하지 않습니다.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "제출한 세트에서 틀린 문제는 오답으로 들어가 오늘의 복습에 추가됩니다."
 }

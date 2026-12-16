@@ -5743,7 +5743,6 @@
   "This version of the practice set does not exist.": "この練習セットのこのバージョンは存在しません。",
   "Learners": "学習者",
   "The courses you are learning and the courses you created.": "受講中のコースと、作成したコース。",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "受講中の練習セットに解答したり、自分で作成して公開し、学習マーケットに掲載して、学習者の結果を確認したりできます。",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "このレッスンが参照しているコンテンツを開けない学習者がいます。自分のコンテンツか、マーケットに掲載されているコンテンツを使用してください。",
   "What they made stays theirs.": "その人が作成したものは、引き続きその人のものです。",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "記述式問題の解答と選んだ選択肢は、作成者と管理者にのみ表示されます。",
@@ -7147,5 +7146,8 @@
   "Pick from what you have made; they go after the last lesson.": "自分が作ったものから選びます。最後のレッスンの後に追加されます。",
   "Add to course": "コースに追加",
   "Already lesson {{n}}": "すでに第{{n}}課",
-  "You have not made any lessons yet.": "まだレッスンを作っていません。"
+  "You have not made any lessons yet.": "まだレッスンを作っていません。",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "学習マーケットやコースから参加した練習セットです。成績は作成者が決めたルールで計算されます。",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "あなたが作った練習セットで、あなたが作成者です。作成者は成績を見られますが、順位付けや講評はしません。",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "提出したセットで間違えた問題は、間違えた問題に入り、今日の復習に並びます。"
 }

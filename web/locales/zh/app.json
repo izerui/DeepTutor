@@ -5763,7 +5763,6 @@
   "This version of the practice set does not exist.": "这套练习没有这个版本。",
   "Learners": "学习者",
   "The courses you are learning and the courses you created.": "你在学的课程，以及你创作的课程。",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "做你加入的练习集，也可以自己出题、发布、上架到学习市场，并查看学习者的完成情况。",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "课时引用了部分学习者打不开的内容，请改用自己的内容或已在市场上架的内容。",
   "What they made stays theirs.": "他们做过的内容仍归他们自己。",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "主观题答案和学习者选的选项只给作者和管理员看。",
@@ -7175,5 +7174,8 @@
   "Pick from what you have made; they go after the last lesson.": "从你做过的内容里挑，加在课程最后。",
   "Add to course": "加入课程",
   "Already lesson {{n}}": "已是第 {{n}} 课",
-  "You have not made any lessons yet.": "你还没有做过课时。"
+  "You have not made any lessons yet.": "你还没有做过课时。",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "从学习市场或课程里加入的练习集。成绩按出题人设的规则算。",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "你出的练习集，你就是作者。作者能看成绩，不做排名或点评。",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "交卷后，做错的题会自动进错题，排进今日复习。"
 }

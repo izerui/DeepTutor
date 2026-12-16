@@ -5763,7 +5763,6 @@
   "This version of the practice set does not exist.": "A feladatsornak nincs ilyen verziója.",
   "Learners": "Tanulók",
   "The courses you are learning and the courses you created.": "A kurzusok, amelyeket tanul, és amelyeket létrehozott.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "Oldja meg a feladatsorokat, amelyekre jelentkezett, vagy írjon sajátot, tegye közzé, vegye fel a tanulási piactérre, és nézze meg, hogyan teljesítettek a tanulók.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "A lecke egyes tanulók számára nem megnyitható tartalomra hivatkozik. Használjon saját tartalmat vagy a piactéren elérhető tartalmat.",
   "What they made stays theirs.": "Amit létrehoztak, az az övék marad.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "A kifejtős kérdésekre adott válaszokat és a kiválasztott opciókat csak a szerző és az adminisztrátorok látják.",
@@ -7175,5 +7174,8 @@
   "Pick from what you have made; they go after the last lesson.": "Válassz az általad készítettek közül; az utolsó lecke után kerülnek.",
   "Add to course": "Hozzáadás a kurzushoz",
   "Already lesson {{n}}": "Már a(z) {{n}}. lecke",
-  "You have not made any lessons yet.": "Még nem készítettél leckét."
+  "You have not made any lessons yet.": "Még nem készítettél leckét.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "A tanulási piacról vagy kurzusból felvett feladatsorok. A pontozás a szerző szabályait követi.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Az általad írt feladatsorok; te vagy a szerzőjük. A szerzők látják a pontokat, rangsor és értékelés nélkül.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "A beadott sorban elrontott kérdések a hibáid közé és a mai ismétlésbe kerülnek."
 }

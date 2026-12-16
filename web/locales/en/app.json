@@ -5763,7 +5763,6 @@
   "This version of the practice set does not exist.": "This version of the practice set does not exist.",
   "Learners": "Learners",
   "The courses you are learning and the courses you created.": "The courses you are learning and the courses you created.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.",
   "What they made stays theirs.": "What they made stays theirs.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "Answers to short-answer questions and the options picked are shown only to the author and administrators.",
@@ -7175,5 +7174,8 @@
   "Pick from what you have made; they go after the last lesson.": "Pick from what you have made; they go after the last lesson.",
   "Add to course": "Add to course",
   "Already lesson {{n}}": "Already lesson {{n}}",
-  "You have not made any lessons yet.": "You have not made any lessons yet."
+  "You have not made any lessons yet.": "You have not made any lessons yet.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Questions you get wrong in a submitted set go to your mistakes and into today's review."
 }

@@ -116,6 +116,23 @@ it("opens practice sets on what a learner joined, next to their own sets", async
   expect(screen.getByText("take set_x")).toBeTruthy();
 });
 
+it("lays practice sets out like the prototype: a side menu with counts, the part's own heading (practice-sets.html)", async () => {
+  practice.listAssigned.mockResolvedValue([assignedSet(), assignedSet({ id: "set_y", title: "Decimals" })]);
+  practice.listMySets.mockResolvedValue([{ id: "set_own", title: "Mine", status: "draft", current_revision: 0 }]);
+  render(<PracticeSetsHub />);
+  const menu = await screen.findByRole("navigation", { name: "Practice sets" });
+  const joined = within(menu).getByRole("button", { name: /Practice sets I joined/ });
+  await waitFor(() => expect(joined.textContent).toContain("2"));
+  expect(joined.getAttribute("aria-current")).toBe("page");
+  expect(within(menu).getByRole("button", { name: /My practice sets/ }).textContent).toContain("1");
+  expect(screen.getByRole("heading", { level: 1, name: "Practice sets I joined" })).toBeTruthy();
+  // Wrong answers go to the practice page's mistakes (prototype ps-tip).
+  expect(screen.getByRole("link", { name: "Practice › Mistakes" }).getAttribute("href")).toBe("/learning/practice?tab=mistakes");
+  fireEvent.click(within(menu).getByRole("button", { name: /My practice sets/ }));
+  expect(await screen.findByRole("heading", { level: 1, name: "My practice sets" })).toBeTruthy();
+  expect(within(menu).getByRole("button", { name: /My practice sets/ }).getAttribute("aria-current")).toBe("page");
+});
+
 it("opens a sent set from its link for a learner", async () => {
   search.value = "set=set_r";
   practice.listAssigned.mockResolvedValue([]);

@@ -5763,7 +5763,6 @@
   "This version of the practice set does not exist.": "Diese Version des Übungssets gibt es nicht.",
   "Learners": "Lernende",
   "The courses you are learning and the courses you created.": "Die Kurse, die du lernst, und die Kurse, die du erstellt hast.",
-  "Answer the practice sets you joined, or write your own, publish them, put them in the learning market, and see how learners did.": "Beantworte die Übungssets, denen du beigetreten bist, oder schreibe eigene, veröffentliche sie, stelle sie in den Lernmarkt und sieh, wie es den Lernenden ergangen ist.",
   "Some learners of this lesson cannot open what it asks for. Use your own content or content in the market.": "Einige Lernende dieser Lektion können nicht öffnen, was sie verlangt. Verwende eigene Inhalte oder Inhalte aus dem Lernmarkt.",
   "What they made stays theirs.": "Was die Person erstellt hat, bleibt ihr.",
   "Answers to short-answer questions and the options picked are shown only to the author and administrators.": "Antworten auf offene Fragen und die gewählten Optionen sehen nur die Person, die das Übungsset erstellt hat, und Administratoren.",
@@ -7175,5 +7174,8 @@
   "Pick from what you have made; they go after the last lesson.": "Wähle aus deinen Inhalten; sie kommen nach der letzten Lektion.",
   "Add to course": "Zum Kurs hinzufügen",
   "Already lesson {{n}}": "Bereits Lektion {{n}}",
-  "You have not made any lessons yet.": "Du hast noch keine Lektionen erstellt."
+  "You have not made any lessons yet.": "Du hast noch keine Lektionen erstellt.",
+  "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Übungssets, denen du über den Lernmarkt oder einen Kurs beigetreten bist. Die Punkte folgen den Regeln ihres Autors.",
+  "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Die Übungssets, die du geschrieben hast; du bist ihr Autor. Autoren sehen die Punkte, ohne Ranglisten oder Kommentare.",
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Fragen, die du in einem abgegebenen Set falsch beantwortest, landen bei deinen Fehlern und in der heutigen Wiederholung."
 }
