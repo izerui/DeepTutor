@@ -10,7 +10,20 @@ const BR = {
   flip: false,
   cardDone: [],
   gen: null, // 正在生成的章节下标
+  vid: "a", // 动画讲解块的原型方案：a 播放器 + 要点，b 播放器 + 讲稿，c 收起成一行
+  vt: 0, // 动画播放到的秒数
+  playing: false,
+  vopen: false, // 方案 c 是否已展开
 };
+
+/* 动画讲解（书里的视频块）：一段 1:24 的剪切变换讲解，旁白分四段 */
+const BR_VID = { title: "动画 3-1　剪切变换：把正方形一步步推成平行四边形", len: 84 };
+const BR_VSEG = [
+  [0, "先看单位正方形和它的两条边 i、j。"],
+  [18, "把 j 往右推，i 不动：这一步就是剪切。"],
+  [46, "网格线仍然平行且等距，所以它是线性变换。"],
+  [70, "面积没有变：det A = 1。"],
+];
 
 const BR_CH = [
   ["向量与线性组合", "read"],
@@ -107,6 +120,30 @@ const BR_CARDS = [
   .br-chnav button[disabled]{opacity:.4;cursor:not-allowed}
   .br-chnav .k{font-size:12px;color:var(--sub);display:flex;align-items:center;gap:4px}
   .br-side{width:390px}
+  .br-vid{margin:6px 0 20px;font-family:var(--sans)}
+  .br-vid .cap{font-size:12.5px;color:var(--sub);margin-top:6px;text-align:center}
+  .br-vbox{position:relative;aspect-ratio:16/9;background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer}
+  .br-vbox:hover{border-color:var(--strong)}
+  .br-vbox:hover .br-vplay{transform:translate(-50%,-50%) scale(1.06)}
+  .br-vbox svg.sc{position:absolute;inset:0;width:100%;height:100%}
+  .br-vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--btn);color:var(--contrast);display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+  .br-vtime{position:absolute;right:10px;bottom:10px;font-size:12px;padding:2px 8px;border-radius:6px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+  .br-vbar{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--line)}
+  .br-vbar i{display:block;height:100%;background:var(--ok)}
+  .br-vsay{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);max-width:86%;font-size:13.5px;padding:4px 10px;border-radius:8px;background:var(--card);color:var(--ink);text-align:center}
+  .br-vpts{margin-top:12px;display:flex;flex-direction:column;gap:4px}
+  .br-vpts button{display:flex;align-items:baseline;gap:10px;text-align:left;padding:6px 8px;border-radius:8px;font-size:14px;line-height:1.5}
+  .br-vpts button:hover{background:var(--hover)}
+  .br-vpts button.on{background:var(--okbg)}
+  .br-vpts .t{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;flex:none;width:34px}
+  .br-vtwo{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
+  .br-vtwo .br-vpts{margin-top:0;max-height:230px;overflow:auto}
+  .br-vrow{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+  .br-vrow .th{position:relative;width:120px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);flex:none}
+  .br-vrow .th svg{position:absolute;inset:0;width:100%;height:100%}
+  .br-proto{position:fixed;right:14px;bottom:14px;opacity:.9;z-index:95;display:flex;align-items:center;gap:4px;height:34px;padding:0 4px 0 12px;border-radius:999px;background:#2A2926;color:#EAE6DC;font-size:12.5px;font-family:var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.18)}
+  .br-proto button{height:26px;padding:0 10px;border-radius:999px;color:#EAE6DC;font-size:12.5px}
+  .br-proto button.on{background:var(--bg);color:var(--ink)}
   .br-side .ccard{display:flex;flex-direction:column}
   `;
   document.head.appendChild(s);
@@ -179,6 +216,7 @@ PAGES["book-read"] = {
   },
 
   paper() {
+    this.proto();
     const box = document.getElementById("br-paper");
     const pager = { set innerHTML(h) { document.getElementById("br-pager").innerHTML = (h ? `<div class="br-pnav">${h}</div>` : "") + PAGES["book-read"].chnav(); } };
     document.getElementById("br-scroll").scrollTop = 0;
@@ -212,7 +250,8 @@ PAGES["book-read"] = {
         <div class="br-def"><b>定义</b>映射 <span class="math">T</span> 称为线性变换，如果对任意向量 <span class="math">u, v</span> 和数 <span class="math">c</span>，都有<br><span class="math">T</span>(<span class="math">u + v</span>) = <span class="math">T</span>(<span class="math">u</span>) + <span class="math">T</span>(<span class="math">v</span>)，<span class="math">T</span>(<span class="math">cu</span>) = <span class="math">cT</span>(<span class="math">u</span>)。</div>
         <p>好消息是，平面上的线性变换只需要记住两件事：基向量 <span class="math">i</span> = (1, 0) 去了哪里，<span class="math">j</span> = (0, 1) 去了哪里。把这两个新位置当成两列写下来，就是这个变换的矩阵。</p>
         <figure class="br-fig">${this.fig()}<figcaption>图 3-1　剪切变换 A = [ 1 1 ; 0 1 ] 把单位正方形变成平行四边形，面积不变</figcaption></figure>
-        <p>图中 <span class="math">i</span> 没动，<span class="math">j</span> 被推到 (1, 1)。网格线仍然平行且等距，这正是“线性”的样子。下一页你可以自己拖动矩阵的四个数，看平面怎么变。</p>`;
+        <p>图中 <span class="math">i</span> 没动，<span class="math">j</span> 被推到 (1, 1)。网格线仍然平行且等距，这正是“线性”的样子。下一页你可以自己拖动矩阵的四个数，看平面怎么变。</p>
+        <div id="br-vid">${this.vid()}</div>`;
     } else if (BR.page === 1) {
       box.innerHTML = `${pn}<h2>3.2 拖一拖：矩阵的四个数</h2>
         <div class="br-inter">
@@ -236,6 +275,53 @@ PAGES["book-read"] = {
         <div class="br-fc ${BR.flip ? "flip" : ""}" data-a="br-flip"><div class="in"><div class="fa"><div class="muted small" style="font-family:var(--sans);margin-bottom:10px">问题</div><div class="t">${f}</div><div class="muted small" style="font-family:var(--sans);margin-top:14px">点击显示答案</div></div><div class="fa fb"><div class="small" style="font-family:var(--sans);margin-bottom:10px;color:var(--ok)">答案</div><div class="t">${b}</div></div></div></div>
         <div class="row" style="justify-content:center;font-family:var(--sans)"><button class="btn ghost" data-a="br-card" data-v="0" ${BR.flip ? "" : "disabled"}>再练</button><button class="btn" data-a="br-card" data-v="1" ${BR.flip ? "" : "disabled"}>记住了</button></div>`;
     }
+  },
+
+  proto() {
+    let el = document.getElementById("br-proto");
+    if (!el) { el = document.createElement("div"); el.id = "br-proto"; el.className = "br-proto"; document.getElementById("pg-book-read")?.appendChild(el); }
+    el.style.display = BR.ch === 2 && BR.page === 0 ? "" : "none";
+    el.innerHTML = `原型开关 · 动画讲解<span style="width:6px"></span>${[["a", "A 播放器 + 要点"], ["b", "B 播放器 + 讲稿"], ["c", "C 收起成一行"]].map((x) => `<button class="${x[0] === BR.vid ? "on" : ""}" data-a="br-vid" data-k="${x[0]}">${x[1]}</button>`).join("")}`;
+  },
+
+  scene(small) {
+    // 动画的当前一帧：j 随时间被推出去，正方形变成平行四边形
+    const k = Math.min(1, Math.max(0, (BR.vt - 18) / 28));
+    const S = small ? 18 : 64, ox = small ? 42 : 240, oy = small ? 50 : 168;
+    const P = (x, y) => `${ox + (x + k * y) * S},${oy - y * S}`;
+    return `<svg class="sc" viewBox="0 0 ${small ? 120 : 560} ${small ? 68 : 315}" preserveAspectRatio="xMidYMid meet">
+      <polygon points="${P(0, 0)} ${P(1, 0)} ${P(1, 1)} ${P(0, 1)}" fill="var(--okbg)" stroke="var(--ok)" stroke-width="${small ? 1.2 : 2}"/>
+      <line x1="${ox}" y1="${oy}" x2="${ox + S}" y2="${oy}" stroke="var(--ok)" stroke-width="${small ? 1.6 : 3}"/>
+      <line x1="${ox}" y1="${oy}" x2="${ox + k * S}" y2="${oy - S}" stroke="var(--warn)" stroke-width="${small ? 1.6 : 3}"/></svg>`;
+  },
+
+  player() {
+    const t = Math.floor(BR.vt), mm = (n) => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
+    const seg = [...BR_VSEG].reverse().find((x) => BR.vt >= x[0]);
+    return `<div class="br-vbox" data-a="br-play" role="button" aria-label="${BR.playing ? "暂停" : "播放"}讲解动画">${this.scene(false)}
+      ${BR.playing ? "" : `<span class="br-vplay">${ic("play", 22)}</span>`}
+      ${BR.vt > 0 ? `<span class="br-vsay">${seg[1]}</span>` : ""}
+      <span class="br-vtime">${mm(t)} / ${mm(BR_VID.len)}</span><span class="br-vbar"><i style="width:${(BR.vt / BR_VID.len) * 100}%"></i></span></div>`;
+  },
+
+  points(title) {
+    const cur = [...BR_VSEG].reverse().find((x) => BR.vt >= x[0]);
+    return `<div class="br-vpts">${title ? `<div class="muted small" style="margin:0 0 2px 8px">${title}</div>` : ""}${BR_VSEG.map((x) => `<button class="${BR.vt > 0 && x === cur ? "on" : ""}" data-a="br-seek" data-t="${x[0]}"><span class="t">${Math.floor(x[0] / 60)}:${String(x[0] % 60).padStart(2, "0")}</span><span>${x[1]}</span></button>`).join("")}</div>`;
+  },
+
+  vid() {
+    if (BR.vid === "b") {
+      return `<div class="br-vid"><div class="br-vtwo"><div>${this.player()}<div class="cap" style="text-align:left">${BR_VID.title}</div></div>${this.points("讲稿 · 点一句跳到那里")}</div></div>`;
+    }
+    if (BR.vid === "c" && !BR.vopen) {
+      return `<div class="br-vid"><div class="br-vrow"><span class="th">${this.scene(true)}</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${BR_VID.title.replace("动画 3-1　", "")}</div><div class="muted small">讲解动画 · 1:24 · 带旁白</div></div><button class="btn sm" data-a="br-vopen">${ic("play", 14)}播放讲解</button></div></div>`;
+    }
+    return `<div class="br-vid">${this.player()}<div class="cap">${BR_VID.title}</div>${BR.vid === "a" ? this.points("要点 · 点一下跳到那里") : ""}</div>`;
+  },
+
+  vidRedraw() {
+    const box = document.getElementById("br-vid");
+    if (box) box.innerHTML = this.vid();
   },
 
   quiz(q, i) {
@@ -313,6 +399,10 @@ function brReply(q) {
 function brPop() { const p = document.getElementById("br-pop"); if (p) p.remove(); }
 
 Object.assign(HANDLERS, {
+  "br-vid": (b) => { BR.vid = b.dataset.k; BR.vopen = false; BR.playing = false; BR.vt = 0; PAGES["book-read"].proto(); PAGES["book-read"].vidRedraw(); },
+  "br-vopen": () => { BR.vopen = true; BR.playing = true; brVidRun(); PAGES["book-read"].vidRedraw(); },
+  "br-play": () => { BR.playing = !BR.playing; if (BR.vt >= BR_VID.len) BR.vt = 0; brVidRun(); PAGES["book-read"].vidRedraw(); },
+  "br-seek": (b) => { BR.vt = +b.dataset.t; BR.playing = true; brVidRun(); PAGES["book-read"].vidRedraw(); },
   "br-ch": (b) => { BR.ch = +b.dataset.i; BR.page = 0; brPop(); PAGES["book-read"].all(); },
   "br-goto": (b) => { BR.ch = 2; BR.page = +b.dataset.p; BR_DONE[0] = true; brPop(); PAGES["book-read"].all(); },
   "br-prevpg": () => { if (BR.page > 0) { BR.page -= 1; PAGES["book-read"].all(); } },
@@ -429,3 +519,15 @@ document.addEventListener("mouseup", (e) => {
   }, 0);
 });
 document.addEventListener("mousedown", (e) => { if (e.target.closest && e.target.closest(".br-pop")) e.preventDefault(); });
+
+/* 模拟播放：每 0.5 秒前进 0.5 秒（原型里压成 4 倍速，方便看到要点切换） */
+let brVidTimer = null;
+function brVidRun() {
+  if (brVidTimer) return;
+  brVidTimer = setInterval(() => {
+    if (!BR.playing || !document.getElementById("br-vid")) { clearInterval(brVidTimer); brVidTimer = null; return; }
+    BR.vt = Math.min(BR_VID.len, BR.vt + 2);
+    if (BR.vt >= BR_VID.len) BR.playing = false;
+    PAGES["book-read"].vidRedraw();
+  }, 500);
+}
