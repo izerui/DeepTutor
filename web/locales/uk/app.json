@@ -7223,5 +7223,9 @@
   "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Вийти з «{{title}}»? Твої відповіді, помилки й засвоєння лишаться в предметах, і після повернення продовжиш.",
   "Undo done": "Скасувати виконання",
   "Only a lesson you marked done yourself can be undone.": "Скасувати можна лише урок, який ти сам позначив виконаним.",
-  "Practice once": "Потренуватися раз"
+  "Practice once": "Потренуватися раз",
+  "Join practice set": "Приєднатися до набору вправ",
+  "Add to bookshelf": "Додати на книжкову полицю",
+  "Add to my materials": "Додати до моїх матеріалів",
+  "Use this path": "Використати цей шлях"
 }

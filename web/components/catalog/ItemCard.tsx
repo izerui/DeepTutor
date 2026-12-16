@@ -131,7 +131,7 @@ export function ItemCard({
           ) : !mine && (
             <button type="button" disabled={joining} onClick={() => void join()}
               className="inline-flex h-8 items-center rounded-sm bg-[var(--primary)] px-3 text-[13px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
-              {t("Join")}
+              {joinLabel(entry.kind, t)}
             </button>
           )}
           {entry.listed_at ? (
@@ -147,4 +147,20 @@ export function ItemCard({
       </span>
     </div>
   );
+}
+
+/** Prototype catalog.js `MK_ACT`: the card's join button says what joining does for this kind. */
+function joinLabel(kind: CatalogEntry["kind"], t: (key: string) => string): string {
+  switch (kind) {
+    case "practice_set":
+      return t("Join practice set");
+    case "book":
+      return t("Add to bookshelf");
+    case "knowledge_base":
+      return t("Add to my materials");
+    case "mastery_path":
+      return t("Use this path");
+    default:
+      return t("Join");
+  }
 }

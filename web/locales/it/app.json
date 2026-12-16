@@ -7191,5 +7191,9 @@
   "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Lasciare «{{title}}»? Risposte, errori e padronanza restano nelle tue materie, e se rientri riprendi da dove eri.",
   "Undo done": "Annulla completamento",
   "Only a lesson you marked done yourself can be undone.": "Puoi annullare solo una lezione che hai segnato tu come completata.",
-  "Practice once": "Esercitati una volta"
+  "Practice once": "Esercitati una volta",
+  "Join practice set": "Unisciti alla raccolta di esercizi",
+  "Add to bookshelf": "Aggiungi alla libreria",
+  "Add to my materials": "Aggiungi ai miei materiali",
+  "Use this path": "Usa questo percorso"
 }

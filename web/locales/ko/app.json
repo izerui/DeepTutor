@@ -7135,5 +7135,9 @@
   "Improve this block": "이 블록 다듬기",
   "Fix mistakes and fill gaps in this block, and suggest the improved block as an edit.": "이 블록의 오류를 고치고 빠진 부분을 채운 뒤, 개선된 블록을 수정 제안으로 보여 줘.",
   "Check the facts in this block and comment on anything wrong.": "이 블록의 사실을 확인하고 틀린 부분에 댓글을 달아 줘.",
-  "Practice once": "한 번 연습"
+  "Practice once": "한 번 연습",
+  "Join practice set": "연습 세트 참여",
+  "Add to bookshelf": "책장에 추가",
+  "Add to my materials": "내 자료에 추가",
+  "Use this path": "이 경로 사용"
 }

@@ -7135,5 +7135,9 @@
   "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "「{{title}}」を退出しますか？解答・間違い・習得の記録は科目に残り、再参加すれば続きから学べます。",
   "Undo done": "完了を取り消す",
   "Only a lesson you marked done yourself can be undone.": "自分で完了にした課時だけ取り消せます。",
-  "Practice once": "1回練習"
+  "Practice once": "1回練習",
+  "Join practice set": "練習セットに参加",
+  "Add to bookshelf": "本棚に追加",
+  "Add to my materials": "自分の資料に追加",
+  "Use this path": "この道を使う"
 }

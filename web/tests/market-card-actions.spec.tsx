@@ -47,3 +47,20 @@ it("continues what one joined and offers nothing on one's own item", () => {
   expect(screen.queryByRole("button", { name: "Join" })).toBeNull();
   expect(screen.queryByRole("link", { name: "Continue studying" })).toBeNull();
 });
+
+it("names the join action by what the item is (prototype catalog.js MK_ACT)", async () => {
+  api.joinItem.mockResolvedValue({ joined: "self" });
+  const cases: [CatalogEntry["kind"], string][] = [
+    ["course", "Join"],
+    ["practice_set", "Join practice set"],
+    ["book", "Add to bookshelf"],
+    ["knowledge_base", "Add to my materials"],
+    ["mastery_path", "Use this path"],
+  ];
+  for (const [kind, label] of cases) {
+    const { unmount } = render(<ItemCard entry={entry({ kind, id: `${kind}-1` })} nameOf={nameOf} viewerId="me" />);
+    fireEvent.click(screen.getByRole("button", { name: label }));
+    await waitFor(() => expect(api.joinItem).toHaveBeenCalledWith(kind, `${kind}-1`));
+    unmount();
+  }
+});

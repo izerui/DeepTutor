@@ -7163,5 +7163,9 @@
   "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "退出「{{title}}」？你做过的题、错题和知识点掌握记录保留在科目里，之后重新加入可以接着学。",
   "Undo done": "取消完成",
   "Only a lesson you marked done yourself can be undone.": "只有你自己标为完成的课时才能取消完成。",
-  "Practice once": "练一次"
+  "Practice once": "练一次",
+  "Join practice set": "加入练习集",
+  "Add to bookshelf": "加入书架",
+  "Add to my materials": "添加到资料",
+  "Use this path": "用这条路径"
 }
