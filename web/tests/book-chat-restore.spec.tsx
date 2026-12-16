@@ -56,3 +56,11 @@ it("clears the page conversation and does not bring it back on the next visit", 
   expect(screen.getByText(/Ask a question about this page/)).toBeVisible();
   expect(fixture.session).not.toHaveBeenCalled();
 });
+
+// Prototype book-read.html: the panel beside a book page is "本页导师".
+it("names itself the page tutor", () => {
+  render(<BookChatPanel book={{ id: "same", language: "en" } as Book}
+    requestedRef="book:same" page={{ id: "page" } as Page} open onClose={vi.fn()} />);
+  expect(screen.getByText("Page tutor")).toBeVisible();
+  expect(screen.queryByText("Page Chat")).toBeNull();
+});

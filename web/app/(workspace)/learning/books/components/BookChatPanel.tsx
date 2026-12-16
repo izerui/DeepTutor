@@ -610,7 +610,7 @@ export default function BookChatPanel({
         <TutorFace kind="reader" size={32} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[15px] font-semibold text-[var(--foreground)]">
-            {t("Page Chat")}
+            {t("Page tutor")}
           </div>
           {page?.title && (
             <div className="truncate text-[12.5px] text-[var(--muted-foreground)]">
