@@ -7179,5 +7179,7 @@
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "你出的练习集，你就是作者。作者能看成绩，不做排名或点评。",
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "交卷后，做错的题会自动进错题，排进今日复习。",
   "Wrong {{count}} times_one": "错 {{count}} 次",
-  "Wrong {{count}} times_other": "错 {{count}} 次"
+  "Wrong {{count}} times_other": "错 {{count}} 次",
+  "The map did not load": "地图没加载出来",
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "网络中断或服务暂时不可用，你的进度不会丢。"
 }

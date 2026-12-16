@@ -122,3 +122,20 @@ it("keeps the map when the author's paths cannot be read", async () => {
   expect(screen.getByTestId("mastery-map-row")).toBeTruthy();
   expect(screen.queryByRole("link", { name: "Learning report" })).toBeNull();
 });
+
+it("holds the map's place while loading, and says it did not load with a retry (prototype learning.html)", () => {
+  const { rerender } = render(<MasteryMapSection topics={[]} state="loading" />);
+  const section = screen.getByRole("region", { name: "Mastery path map" });
+  expect(within(section).getByText("Loading…")).toBeTruthy();
+  expect(within(section).getAllByTestId("mastery-map-skeleton")).toHaveLength(2);
+  expect(within(section).queryByText("The map is still a blank page")).toBeNull();
+
+  const retry = vi.fn();
+  rerender(<MasteryMapSection topics={[]} state="error" onRetry={retry} />);
+  const banner = screen.getByRole("alert");
+  expect(within(banner).getByText("The map did not load")).toBeTruthy();
+  expect(within(banner).getByText("The network dropped or the service is briefly unavailable. Your progress is safe.")).toBeTruthy();
+  expect(screen.queryByText("The map is still a blank page")).toBeNull();
+  fireEvent.click(within(banner).getByRole("button", { name: "Retry" }));
+  expect(retry).toHaveBeenCalledTimes(1);
+});

@@ -7208,5 +7208,7 @@
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Les questions ratées dans une série rendue vont dans vos erreurs et dans la révision du jour.",
   "Wrong {{count}} times_one": "{{count}} erreur",
   "Wrong {{count}} times_many": "{{count}} erreurs",
-  "Wrong {{count}} times_other": "{{count}} erreurs"
+  "Wrong {{count}} times_other": "{{count}} erreurs",
+  "The map did not load": "La carte n'a pas pu se charger",
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Le réseau a été coupé ou le service est momentanément indisponible. Votre progression est conservée."
 }

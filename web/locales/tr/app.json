@@ -7179,5 +7179,7 @@
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Yazdığın alıştırma setleri; yazarı sensin. Yazarlar puanları görür, sıralama veya yorum yapılmaz.",
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Teslim ettiğin bir sette yanlış yaptığın sorular hatalarına ve bugünkü tekrara eklenir.",
   "Wrong {{count}} times_one": "{{count}} kez yanlış",
-  "Wrong {{count}} times_other": "{{count}} kez yanlış"
+  "Wrong {{count}} times_other": "{{count}} kez yanlış",
+  "The map did not load": "Harita yüklenemedi",
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Ağ bağlantısı kesildi veya hizmet kısa süreliğine kullanılamıyor. İlerlemen kaybolmaz."
 }

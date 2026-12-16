@@ -123,6 +123,17 @@ it('a failed source preserves other activities and user titles are never transla
   await waitFor(() => expect(screen.queryByRole('alert')).toBeNull())
 })
 
+it('the mastery map says it did not load, never that there is no map, and retries', async () => {
+  mock.topics.mockRejectedValue(new Error('offline'))
+  render(<LearningDashboard />)
+  const map = await screen.findByRole('region', { name: 'Mastery path map' })
+  expect(await within(map).findByText('The map did not load')).toBeInTheDocument()
+  expect(within(map).queryByText('The map is still a blank page')).toBeNull()
+  mock.topics.mockResolvedValue([])
+  fireEvent.click(within(map).getByRole('button', { name: 'Retry' }))
+  expect(await within(map).findByText('The map is still a blank page')).toBeInTheDocument()
+})
+
 it('a failed refresh keeps already loaded work visible', async () => {
   render(<LearningDashboard />)
   await screen.findByRole('link', { name: /Home/ })

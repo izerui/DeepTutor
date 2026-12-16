@@ -5,6 +5,7 @@ import { Fragment, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { InlineAlert } from "@/shared/ui/InlineAlert";
 import type { MapKnowledgePoint, MasteryTopic } from "@/lib/learning-api";
 import { MASTERY_HOME, masteryTopicRoute } from "@/lib/learning-routes";
 import { DEFAULT_MASTERY_MODE, masterySessionRoute } from "@/lib/mastery-mode";
@@ -37,7 +38,16 @@ const BUTTON = "inline-flex h-8 flex-1 items-center justify-center whitespace-no
  * counts, its knowledge points as a trail grouped by module, the next one, and
  * the ways in. With no path yet, a blank map invites drawing the first.
  */
-export function MasteryMapSection({ topics }: { topics: MasteryTopic[] }) {
+export function MasteryMapSection({
+  topics,
+  state = "ready",
+  onRetry,
+}: {
+  topics: MasteryTopic[];
+  /** Prototype learning.html: the map's own loading rows and its failure banner. */
+  state?: "ready" | "loading" | "error";
+  onRetry?: () => void;
+}) {
   const { t } = useTranslation();
   // Paths this account authored and published: their rows add the author's
   // report and an update (prototype learning.html). Unread, the rows simply
@@ -72,7 +82,10 @@ export function MasteryMapSection({ topics }: { topics: MasteryTopic[] }) {
     <section aria-label={t("Mastery path map")} className="mb-10">
       <h2 id="mastery-map-title" className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">
         <span>{t("Mastery path map")}</span>
-        {topics.length > 0 && (
+        {state === "loading" && (
+          <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">{t("Loading…")}</span>
+        )}
+        {state === "ready" && topics.length > 0 && (
           <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">
             {t("{{count}} topics · {{mastered}} / {{total}} knowledge points mastered", {
               count: topics.length,
@@ -82,7 +95,27 @@ export function MasteryMapSection({ topics }: { topics: MasteryTopic[] }) {
           </span>
         )}
       </h2>
-      {topics.length === 0 ? (
+      {state === "loading" ? (
+        <div aria-busy="true" className="flex flex-col gap-3">
+          {[0, 1].map((key) => (
+            <div key={key} data-testid="mastery-map-skeleton" className="h-24 animate-pulse rounded-lg border border-[var(--border-soft)] bg-[var(--muted)]" />
+          ))}
+        </div>
+      ) : state === "error" ? (
+        <InlineAlert
+          role="alert"
+          tone="warning"
+          title={t("The map did not load")}
+          action={onRetry && (
+            <button type="button" onClick={onRetry}
+              className={`${BUTTON} flex-none border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--border-hover)]`}>
+              {t("Retry")}
+            </button>
+          )}
+        >
+          {t("The network dropped or the service is briefly unavailable. Your progress is safe.")}
+        </InlineAlert>
+      ) : topics.length === 0 ? (
         <div className="flex flex-col gap-6 rounded-3xl border-[1.5px] border-dashed border-[var(--border-hover)] bg-[var(--inset)] p-8 sm:flex-row sm:items-center sm:p-10">
           <div>
             <h3 className="mb-1.5 font-serif text-[24px] font-bold text-[var(--foreground)]">{t("The map is still a blank page")}</h3>

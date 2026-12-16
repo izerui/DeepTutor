@@ -7208,5 +7208,7 @@
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "As questões que você erra num conjunto entregue vão para seus erros e para a revisão de hoje.",
   "Wrong {{count}} times_one": "{{count}} erro",
   "Wrong {{count}} times_many": "{{count}} erros",
-  "Wrong {{count}} times_other": "{{count}} erros"
+  "Wrong {{count}} times_other": "{{count}} erros",
+  "The map did not load": "O mapa não carregou",
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "A rede caiu ou o serviço está temporariamente indisponível. Seu progresso está salvo."
 }

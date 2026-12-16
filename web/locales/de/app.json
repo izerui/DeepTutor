@@ -7179,5 +7179,7 @@
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Die Übungssets, die du geschrieben hast; du bist ihr Autor. Autoren sehen die Punkte, ohne Ranglisten oder Kommentare.",
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Fragen, die du in einem abgegebenen Set falsch beantwortest, landen bei deinen Fehlern und in der heutigen Wiederholung.",
   "Wrong {{count}} times_one": "{{count}}-mal falsch",
-  "Wrong {{count}} times_other": "{{count}}-mal falsch"
+  "Wrong {{count}} times_other": "{{count}}-mal falsch",
+  "The map did not load": "Die Karte wurde nicht geladen",
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Die Verbindung ist abgebrochen oder der Dienst ist kurz nicht erreichbar. Dein Fortschritt bleibt erhalten."
 }

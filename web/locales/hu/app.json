@@ -7179,5 +7179,7 @@
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Az általad írt feladatsorok; te vagy a szerzőjük. A szerzők látják a pontokat, rangsor és értékelés nélkül.",
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "A beadott sorban elrontott kérdések a hibáid közé és a mai ismétlésbe kerülnek.",
   "Wrong {{count}} times_one": "{{count}} hiba",
-  "Wrong {{count}} times_other": "{{count}} hiba"
+  "Wrong {{count}} times_other": "{{count}} hiba",
+  "The map did not load": "A térkép nem töltődött be",
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Megszakadt a hálózat, vagy a szolgáltatás átmenetileg nem érhető el. A haladásod megmarad."
 }

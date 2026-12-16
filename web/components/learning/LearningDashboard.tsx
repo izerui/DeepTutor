@@ -191,11 +191,14 @@ export function LearningDashboard() {
       <div className="mb-10">
         <CoursesShelf variant="section" />
       </div>
-      {/* Prototype learning.html: the mastery map follows the subjects. Not shown
-          when the paths could not load, so a failure never reads as "no map yet". */}
-      {!loading && !failed.includes('mastery') && (
-        <MasteryMapSection topics={sources.mastery.filter(topic => topic.metadata.status !== 'archived')} />
-      )}
+      {/* Prototype learning.html: the mastery map follows the subjects, with its
+          own loading rows; when the paths could not load and none are known it
+          says so with a retry, so a failure never reads as "no map yet". */}
+      <MasteryMapSection
+        topics={sources.mastery.filter(topic => topic.metadata.status !== 'archived')}
+        state={loading ? 'loading' : failed.includes('mastery') && sources.mastery.length === 0 ? 'error' : 'ready'}
+        onRetry={() => setReload(value => value + 1)}
+      />
       <LearningWays />
       {!loading && (
         <>
