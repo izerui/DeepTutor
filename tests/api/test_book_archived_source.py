@@ -77,8 +77,13 @@ def archive_env(shared_env, monkeypatch, tmp_path):
     from deeptutor.api.main import app
     from deeptutor.services.workspace.activity import WorkspaceActivityMiddleware
 
-    runtime = Path(os.environ["DEEPTUTOR_HOME"]).resolve()
-    assert str(runtime).startswith("/private/tmp/deeptutor-verify.")
+    # These cases check that nothing escapes a throwaway runtime, so they only
+    # run inside one (.superpowers/run-isolated-tests.sh). Under a plain
+    # pytest run they skip with the reason instead of failing on setup.
+    home = os.environ.get("DEEPTUTOR_HOME", "")
+    if not home or not str(Path(home).resolve()).startswith("/private/tmp/deeptutor-verify."):
+        pytest.skip("needs DEEPTUTOR_HOME set to an isolated /private/tmp/deeptutor-verify.* runtime (.superpowers/run-isolated-tests.sh)")
+    runtime = Path(home).resolve()
     assert tmp_path.resolve().is_relative_to(runtime)
     seen = []
     install = auth._install_request_workspace
