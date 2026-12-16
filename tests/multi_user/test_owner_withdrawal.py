@@ -427,9 +427,9 @@ async def test_course_state_explains_withdrawn_kbs_and_books(
         return {kind: {} for kind in courses.COURSE_RESOURCE_KINDS}
 
     async def no_sessions(_course_id):
-        return [], []
+        return {"active": 0, "archived": 0, "recent": []}, set()
 
-    async def no_questions(_session_ids):
+    async def no_questions(_session_ids, _course_id=""):
         return {"total": 0, "wrong": 0, "weak_categories": []}
 
     monkeypatch.setattr(courses, "get_course_service", lambda: service)

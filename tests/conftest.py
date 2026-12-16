@@ -347,6 +347,24 @@ def _isolate_application_container():
 
 
 @pytest.fixture(autouse=True)
+def _auth_off_unless_a_test_turns_it_on(monkeypatch):
+    """Tests start with sign-in off, as a fresh install has it.
+
+    ``AUTH_ENABLED`` is read once from the developer's own
+    ``data/user/settings/auth.json``; with sign-in on there, every test that
+    calls an admin route without a token got 401 on that machine only (51 in
+    ``test_knowledge_router.py``). A test that needs sign-in sets it itself,
+    which overrides this.
+    """
+    from deeptutor.api.routers import auth as auth_router
+    from deeptutor.services import auth as auth_service
+
+    for module in (auth_service, auth_router):
+        monkeypatch.setattr(module, "AUTH_ENABLED", False)
+        monkeypatch.setattr(module, "POCKETBASE_ENABLED", False)
+
+
+@pytest.fixture(autouse=True)
 def _restore_process_env():
     """Undo environment a test left behind outside monkeypatch's reach.
 

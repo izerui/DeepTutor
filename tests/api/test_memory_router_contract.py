@@ -367,6 +367,11 @@ def test_apply_ops_preferences_is_rejected(client: TestClient) -> None:
 def test_put_settings_roundtrip(
     client: TestClient, isolated_settings: type[_FakeConfigManager]
 ) -> None:
+    # The settings live in the deployment's shared main.yaml: only an admin
+    # writes them (learners get 403: tests/multi_user/test_settings_for_learners.py).
+    from deeptutor.api.routers.memory import require_admin
+
+    client.app.dependency_overrides[require_admin] = lambda: None
     res = client.put("/api/memory/settings", json={"update": {"l2_budget": 55}})
     assert res.status_code == 200
     body = res.json()
