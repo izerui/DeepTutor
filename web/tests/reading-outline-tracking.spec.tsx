@@ -1,5 +1,5 @@
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { ReaderPane } from "@/components/reading/ReaderPane";
 import { initI18n } from "@/i18n/init";
@@ -71,6 +71,12 @@ vi.mock("@/components/reading/EpubDocumentView", () => ({
     </button>
   ),
 }));
+
+// A test that turns the book into an EPUB puts it back, whatever order they run in.
+const textMaterial = { ...material };
+afterEach(() => {
+  Object.assign(material, textMaterial);
+});
 
 describe("the reading outline", () => {
   it("hears about a page turned in the document, not only a row clicked", async () => {

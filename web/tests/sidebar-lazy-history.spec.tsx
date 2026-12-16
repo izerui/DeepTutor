@@ -51,6 +51,10 @@ vi.mock("@/components/sidebar/VersionBadge", () => ({
 }));
 
 it("loads conversation history while navigation remains usable, then preserves session actions", async () => {
+  // The history list loads lazily and stays loaded for the rest of the file;
+  // a fresh copy of the shell makes this test see its first load whatever ran before.
+  vi.resetModules();
+  const { SidebarShell } = await import("@/components/sidebar/SidebarShell");
   device.isMobile = true;
   const onSelect = vi.fn();
   const onRename = vi.fn();

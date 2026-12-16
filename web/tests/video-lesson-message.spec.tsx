@@ -84,7 +84,7 @@ describe("video lesson result delivery", () => {
     expect(screen.queryByTitle("Calculus")).toBeNull();
   });
 
-  it("shows the pipeline stages while the lesson is being made", () => {
+  it("shows the pipeline stages while the lesson is being made", async () => {
     const running: StreamEvent[] = [
       { ...event("stage_start", 1), stage: "code_generation" },
       { ...event("progress", 2, {}, "Writing the explainer animation."), stage: "code_generation" },
@@ -93,7 +93,8 @@ describe("video lesson result delivery", () => {
       { ...event("progress", 5, {}, "Compiling the animation and checking its frames."), stage: "render_check" },
     ];
     const { rerender } = render(<AssistantMessage msg={{ capability: "video_lesson", content: "", events: running }} isStreaming />);
-    const panel = screen.getByTestId("video-lesson-progress");
+    // Wait for it: the panel loads lazily, and an earlier test may not have loaded it yet.
+    const panel = await screen.findByTestId("video-lesson-progress");
     expect(panel).toHaveTextContent("Compiling the animation and checking its frames.");
     const states = Array.from(panel.querySelectorAll("li")).map((li) => li.getAttribute("data-state"));
     expect(states).toEqual(["done", "running", "pending"]);

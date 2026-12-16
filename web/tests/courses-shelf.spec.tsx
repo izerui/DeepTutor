@@ -26,6 +26,10 @@ vi.mock("@/lib/session-api", () => ({
 
 describe("courses shelf", () => {
   it("shows an authorization failure instead of an empty shelf", async () => {
+    // Stated here, not only as the mock's default: another test sets a lasting value.
+    vi.mocked(listCourses).mockRejectedValueOnce(
+      new Error("This learning account cannot use the reading surface.")
+    );
     render(<CoursesShelf />);
 
     const alert = await screen.findByRole("alert");
