@@ -5243,7 +5243,6 @@
   "Learning report": "学习报告",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "答对 {{correct}} · 部分正确 {{partial}} · 答错 {{incorrect}}",
   "Everyone": "全部",
-  "Add a question": "添加题目",
   "Add at least one question before publishing.": "发布前请至少添加一道题。",
   "Answer again": "再做一次",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "归档这个练习集？学习者将无法再作答，成绩会保留。",
@@ -7191,5 +7190,8 @@
   "After submitting": "交卷之后",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "作答者能看到每题对错和解析；做错的题自动进他们自己的错题。解答题由 AI 按你写的参考答案评分。",
   "Who can take it": "谁能做",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "发布后可以放进课程当课时，或在学习市场申请上架。"
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "发布后可以放进课程当课时，或在学习市场申请上架。",
+  "Add single choice": "添加单选",
+  "Add fill in the blank": "添加填空",
+  "Add written answer": "添加解答"
 }

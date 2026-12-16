@@ -5263,7 +5263,6 @@
   "Learning report": "Relatório de aprendizagem",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "{{correct}} certas · {{partial}} parciais · {{incorrect}} erradas",
   "Everyone": "Todos",
-  "Add a question": "Adicionar questão",
   "Add at least one question before publishing.": "Adicione pelo menos uma questão antes de publicar.",
   "Answer again": "Responder novamente",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "Arquivar esta lista de exercícios? Os estudantes não poderão mais respondê-la; os resultados são mantidos.",
@@ -7220,5 +7219,8 @@
   "After submitting": "Depois de entregar",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Os alunos veem cada resposta corrigida com explicação; os erros vão para os erros deles. Respostas dissertativas são avaliadas pela IA com base na sua resposta de referência.",
   "Who can take it": "Quem pode fazer",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "Depois de publicar, coloque-o num curso como aula ou anuncie-o no mercado de aprendizagem."
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Depois de publicar, coloque-o num curso como aula ou anuncie-o no mercado de aprendizagem.",
+  "Add single choice": "Adicionar escolha única",
+  "Add fill in the blank": "Adicionar preencher lacunas",
+  "Add written answer": "Adicionar resposta dissertativa"
 }

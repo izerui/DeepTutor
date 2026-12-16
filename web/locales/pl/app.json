@@ -5287,7 +5287,6 @@
   "Learning report": "Raport nauki",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "{{correct}} poprawne · {{partial}} częściowe · {{incorrect}} błędne",
   "Everyone": "Wszyscy",
-  "Add a question": "Dodaj pytanie",
   "Add at least one question before publishing.": "Przed publikacją dodaj co najmniej jedno pytanie.",
   "Answer again": "Odpowiedz ponownie",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "Zarchiwizować ten zestaw ćwiczeń? Słuchacze nie będą mogli już odpowiadać; wyniki zostaną zachowane.",
@@ -7253,5 +7252,8 @@
   "After submitting": "Po oddaniu",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Uczący się widzą ocenę każdej odpowiedzi z wyjaśnieniem; ich błędy trafiają do ich własnych błędów. Odpowiedzi opisowe ocenia AI według twojej odpowiedzi wzorcowej.",
   "Who can take it": "Kto może go rozwiązać",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "Po opublikowaniu dodaj go do kursu jako lekcję albo zgłoś na rynek nauki."
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Po opublikowaniu dodaj go do kursu jako lekcję albo zgłoś na rynek nauki.",
+  "Add single choice": "Dodaj jednokrotny wybór",
+  "Add fill in the blank": "Dodaj uzupełnianie luk",
+  "Add written answer": "Dodaj odpowiedź opisową"
 }

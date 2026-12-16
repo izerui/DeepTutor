@@ -5287,7 +5287,6 @@
   "Learning report": "Звіт про навчання",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "{{correct}} правильних · {{partial}} частково · {{incorrect}} помилкових",
   "Everyone": "Усі",
-  "Add a question": "Додати питання",
   "Add at least one question before publishing.": "Перед публікацією додайте хоча б одне питання.",
   "Answer again": "Відповісти ще раз",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "Архівувати цей набір вправ? Слухачі більше не зможуть відповідати; результати збережуться.",
@@ -7253,5 +7252,8 @@
   "After submitting": "Після здачі",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Учні бачать оцінку кожної відповіді з поясненням; їхні помилки потрапляють до їхніх власних помилок. Розгорнуті відповіді ШІ оцінює за вашою еталонною відповіддю.",
   "Who can take it": "Хто може пройти",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "Після публікації додайте його до курсу як урок або виставте на навчальному ринку."
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Після публікації додайте його до курсу як урок або виставте на навчальному ринку.",
+  "Add single choice": "Додати одиночний вибір",
+  "Add fill in the blank": "Додати заповнення пропусків",
+  "Add written answer": "Додати розгорнуту відповідь"
 }

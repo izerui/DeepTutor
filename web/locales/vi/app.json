@@ -5223,7 +5223,6 @@
   "Learning report": "Báo cáo học tập",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "{{correct}} đúng · {{partial}} đúng một phần · {{incorrect}} sai",
   "Everyone": "Tất cả",
-  "Add a question": "Thêm câu hỏi",
   "Add at least one question before publishing.": "Hãy thêm ít nhất một câu hỏi trước khi xuất bản.",
   "Answer again": "Làm lại",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "Lưu trữ bộ bài tập này? Người học sẽ không thể làm bài nữa; kết quả vẫn được giữ lại.",
@@ -7162,5 +7161,8 @@
   "After submitting": "Sau khi nộp bài",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Người làm bài thấy từng câu đúng sai kèm lời giải; câu sai tự vào mục câu sai của họ. Câu tự luận do AI chấm theo đáp án mẫu của bạn.",
   "Who can take it": "Ai có thể làm",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "Sau khi xuất bản, có thể đưa vào khóa học làm bài học hoặc đăng lên chợ học tập."
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Sau khi xuất bản, có thể đưa vào khóa học làm bài học hoặc đăng lên chợ học tập.",
+  "Add single choice": "Thêm câu một lựa chọn",
+  "Add fill in the blank": "Thêm câu điền vào chỗ trống",
+  "Add written answer": "Thêm câu tự luận"
 }

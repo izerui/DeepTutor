@@ -5234,7 +5234,6 @@
   "Learning report": "학습 보고서",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "정답 {{correct}} · 부분 정답 {{partial}} · 오답 {{incorrect}}",
   "Everyone": "전체",
-  "Add a question": "문제 추가",
   "Add at least one question before publishing.": "게시하기 전에 문제를 하나 이상 추가하세요.",
   "Answer again": "다시 풀기",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "이 연습 세트를 보관하시겠어요? 학습자는 더 이상 풀 수 없으며 결과는 유지됩니다.",
@@ -7162,5 +7161,8 @@
   "After submitting": "제출한 뒤",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "풀이자는 문제마다 정답 여부와 해설을 보고, 틀린 문제는 자신의 오답으로 들어갑니다. 서술형은 AI가 작성한 모범 답안을 기준으로 채점합니다.",
   "Who can take it": "누가 풀 수 있나요",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "게시한 뒤 코스의 수업으로 넣거나 학습 마켓에 등록 신청할 수 있습니다."
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "게시한 뒤 코스의 수업으로 넣거나 학습 마켓에 등록 신청할 수 있습니다.",
+  "Add single choice": "단일 선택 추가",
+  "Add fill in the blank": "빈칸 채우기 추가",
+  "Add written answer": "서술형 추가"
 }

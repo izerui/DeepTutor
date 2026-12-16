@@ -5243,7 +5243,6 @@
   "Learning report": "Learning report",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong",
   "Everyone": "Everyone",
-  "Add a question": "Add a question",
   "Add at least one question before publishing.": "Add at least one question before publishing.",
   "Answer again": "Answer again",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "Archive this practice set? Learners can no longer answer it; results are kept.",
@@ -7191,5 +7190,8 @@
   "After submitting": "After submitting",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.",
   "Who can take it": "Who can take it",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "After publishing, put it in a course as a lesson or list it in the learning market."
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "After publishing, put it in a course as a lesson or list it in the learning market.",
+  "Add single choice": "Add single choice",
+  "Add fill in the blank": "Add fill in the blank",
+  "Add written answer": "Add written answer"
 }

@@ -5243,7 +5243,6 @@
   "Learning report": "Öğrenme raporu",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "{{correct}} doğru · {{partial}} kısmen doğru · {{incorrect}} yanlış",
   "Everyone": "Herkes",
-  "Add a question": "Soru ekle",
   "Add at least one question before publishing.": "Yayınlamadan önce en az bir soru ekleyin.",
   "Answer again": "Yeniden cevapla",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "Bu alıştırma seti arşivlensin mi? Öğrenciler artık cevaplayamaz; sonuçlar saklanır.",
@@ -7191,5 +7190,8 @@
   "After submitting": "Teslim ettikten sonra",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Öğrenciler her cevabın doğru ya da yanlış olduğunu açıklamasıyla görür; yanlışları kendi hatalarına eklenir. Yazılı cevapları yapay zekâ, senin örnek cevabına göre puanlar.",
   "Who can take it": "Kimler çözebilir",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "Yayımladıktan sonra bir kursa ders olarak ekleyebilir ya da öğrenme pazarında listeleyebilirsin."
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Yayımladıktan sonra bir kursa ders olarak ekleyebilir ya da öğrenme pazarında listeleyebilirsin.",
+  "Add single choice": "Tek seçimli ekle",
+  "Add fill in the blank": "Boşluk doldurma ekle",
+  "Add written answer": "Yazılı cevap ekle"
 }

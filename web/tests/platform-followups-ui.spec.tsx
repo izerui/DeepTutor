@@ -341,6 +341,20 @@ it("keeps the questions on the left and the answering rules beside them, scoring
   await waitFor(() => expect(practice.updateSet.mock.calls[0][1]).toMatchObject({ score_mode: "first" }));
 });
 
+it("adds a question of the kind its button names (prototype: 添加单选 / 添加填空 / 添加解答)", async () => {
+  const draft = { id: "ps_1", title: "Week 1 quiz", description: "", status: "draft", current_revision: 0,
+    reveal: "after_submit", created_at: 1, updated_at: 1, questions: [] };
+  practice.getSet.mockResolvedValue(draft);
+  practice.updateSet.mockResolvedValue(draft);
+  render(<SetEditor setId="ps_1" onChanged={vi.fn()} onDeleted={vi.fn()} />);
+  fireEvent.click(await screen.findByRole("button", { name: "Add single choice" }));
+  fireEvent.click(screen.getByRole("button", { name: "Add fill in the blank" }));
+  fireEvent.click(screen.getByRole("button", { name: "Add written answer" }));
+  const kinds = screen.getAllByRole("combobox", { name: "Question type" }).map((select) => (select as HTMLSelectElement).value);
+  expect(kinds).toEqual(["choice", "fill_in_blank", "written"]);
+  expect(screen.queryByRole("button", { name: "Add a question" })).toBeNull();
+});
+
 // ── downloads with the sign-in credentials ──
 
 it("downloads through the authenticated fetch and saves the blob under the server's name", async () => {

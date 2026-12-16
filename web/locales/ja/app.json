@@ -5223,7 +5223,6 @@
   "Learning report": "学習レポート",
   "{{correct}} correct · {{partial}} partial · {{incorrect}} wrong": "正解 {{correct}}・部分正解 {{partial}}・不正解 {{incorrect}}",
   "Everyone": "全員",
-  "Add a question": "問題を追加",
   "Add at least one question before publishing.": "公開する前に、問題を 1 問以上追加してください。",
   "Answer again": "もう一度解く",
   "Archive this practice set? Learners can no longer answer it; results are kept.": "この練習セットをアーカイブしますか？学習者は解答できなくなりますが、結果は保持されます。",
@@ -7162,5 +7161,8 @@
   "After submitting": "提出したあと",
   "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "解答者は各問の正誤と解説を見られ、間違えた問題は自分の間違えた問題に入ります。記述式は AI があなたの模範解答に沿って採点します。",
   "Who can take it": "誰が解けるか",
-  "After publishing, put it in a course as a lesson or list it in the learning market.": "公開後は、コースのレッスンにしたり、学習マーケットに出品申請したりできます。"
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "公開後は、コースのレッスンにしたり、学習マーケットに出品申請したりできます。",
+  "Add single choice": "単一選択を追加",
+  "Add fill in the blank": "穴埋めを追加",
+  "Add written answer": "記述式を追加"
 }

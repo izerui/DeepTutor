@@ -39,15 +39,22 @@ const TYPE_LABELS: Record<PracticeQuestionType, string> = {
   coding: "Coding",
 };
 
-const blankQuestion = (): PracticeQuestion => ({
+const blankQuestion = (kind: PracticeQuestionType = "choice"): PracticeQuestion => ({
   question_id: "",
   question: "",
-  question_type: "choice",
-  options: { A: "", B: "", C: "", D: "" },
+  question_type: kind,
+  options: kind === "choice" || kind === "multi_choice" ? { A: "", B: "", C: "", D: "" } : {},
   correct_answer: "",
   explanation: "",
   points: 1,
 });
+
+/** Prototype practice-sets.html: one button per common kind; each question's own type menu offers the rest. */
+const ADD_KINDS: [PracticeQuestionType, string][] = [
+  ["choice", "Add single choice"],
+  ["fill_in_blank", "Add fill in the blank"],
+  ["written", "Add written answer"],
+];
 
 /** An author's practice set: draft, publish and report (spec 2026-10-29 §8). */
 export function SetEditor({
@@ -203,10 +210,12 @@ export function SetEditor({
               ))}
             </ol>
             <div className="flex flex-wrap gap-2 border-t border-[var(--border)] pt-3">
-              <button type="button" className={actionClass} onClick={() => addQuestions([blankQuestion()])}>
-                <Plus size={13} />
-                {t("Add a question")}
-              </button>
+              {ADD_KINDS.map(([kind, label]) => (
+                <button key={kind} type="button" className={actionClass} onClick={() => addQuestions([blankQuestion(kind)])}>
+                  <Plus size={13} />
+                  {t(label)}
+                </button>
+              ))}
               <button type="button" className={actionClass} onClick={() => setPicking(true)}>
                 <BookOpen size={13} />
                 {t("Pick from my question bank")}
