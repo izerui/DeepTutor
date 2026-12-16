@@ -182,6 +182,34 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect(dialog).toBeHidden()
   })
 
+  await test.step('an author adds existing lessons from a dialog', async () => {
+    // The showcase author made three courses of one lesson each.
+    const author = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+    const signIn = await author.request.post(`${BASE_URL}/api/auth/login`, {
+      data: { username: 'wang', password: process.env.E2E_ADMIN_PASSWORD },
+    })
+    expect(signIn.ok()).toBe(true)
+    const { courses } = await (await author.request.get(`${BASE_URL}/api/tasks/courses/mine`)).json()
+    const authorPage = await author.newPage()
+    const path = `/tasks?tab=courses&edit=${encodeURIComponent(courses[0].id)}`
+    await open(authorPage, path)
+    const button = authorPage.getByRole('button', { name: /^(添加已有课时|Add an existing lesson)$/ })
+    await shown(authorPage, path, button)
+    await button.click()
+    const dialog = authorPage.getByRole('dialog', { name: /^(添加已有课时|Add an existing lesson)$/ })
+    await expect(dialog.getByRole('checkbox').first()).toBeVisible({ timeout: 30_000 })
+    expect.soft(await dialog.getByRole('checkbox', { disabled: true }).count()).toBe(1)
+    expect.soft(await dialog.getByRole('checkbox', { disabled: false }).count()).toBeGreaterThanOrEqual(2)
+    const add = dialog.getByRole('button', { name: /^(加入课程|Add to course)$/ })
+    await expect.soft(add).toBeDisabled()
+    await dialog.getByRole('checkbox', { disabled: false }).first().check()
+    await expect.soft(add).toBeEnabled()
+    // Leave the showcase as it was.
+    await dialog.getByRole('button', { name: /^(取消|Cancel)$/ }).click()
+    await expect(dialog).toBeHidden()
+    await author.close()
+  })
+
   await test.step('books show their covers', async () => {
     await open(page, '/learning/books')
     // Library cards only; the "Continue reading" lead also wears a cover once a book is read.

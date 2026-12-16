@@ -39,6 +39,7 @@ import { serverMessage } from "@/lib/server-message";
 
 import { HandOverPanel } from "./HandOver";
 import { LessonEditor } from "./LessonEditor";
+import { AddExistingLessons } from "./AddExistingLessons";
 import { KIND_LABEL, STATE_LABEL, STATE_TONE } from "./task-format";
 
 const STATUS_LABEL = { draft: "Draft", published: "Published", archived: "Withdrawn" } as const;
@@ -195,7 +196,7 @@ function CourseEditor({
   const { t } = useTranslation();
   const [course, setCourse] = useState<CourseDetail | null>(null);
   const [mine, setMine] = useState<MyTask[]>([]);
-  const [pick, setPick] = useState("");
+  const [adding, setAdding] = useState(false);
   const [kind, setKind] = useState<TaskKind>("practice_set");
   const [newTitle, setNewTitle] = useState("");
   const [error, setError] = useState("");
@@ -206,7 +207,7 @@ function CourseEditor({
     listMyTasks().then(setMine).catch(() => setMine([]));
   }, [courseId, t]);
 
-  const run = async (action: () => Promise<CourseDetail | unknown>) => {
+  const run = async (action: () => Promise<CourseDetail | unknown>): Promise<boolean> => {
     setBusy(true);
     setError("");
     try {
@@ -214,8 +215,10 @@ function CourseEditor({
       if (next && typeof next === "object" && "tasks" in next) setCourse(next as CourseDetail);
       else setCourse(await getCourse(courseId));
       onChanged();
+      return true;
     } catch (err) {
       setError(errorText(err, t));
+      return false;
     } finally {
       setBusy(false);
     }
@@ -230,7 +233,6 @@ function CourseEditor({
     void run(() => updateCourse(course.id, { task_ids: next }));
   };
   const kinds: TaskKind[] = ["practice_set", "mastery_path", "book", "note"];
-  const addable = mine.filter((task) => task.status !== "archived" && !ids.includes(task.id));
 
   return (
     // Prototype courses.html, "Created": the course and its lessons in the middle,
@@ -320,16 +322,18 @@ function CourseEditor({
           </form>
         )}
         {editable && (
-          <div className="flex flex-wrap gap-2">
-            <select aria-label={t("Add an existing lesson")} className={`${inputClass} w-auto`} value={pick} onChange={(e) => setPick(e.target.value)}>
-              <option value="">{t("Add an existing lesson…")}</option>
-              {addable.map((task) => <option key={task.id} value={task.id}>{task.title}</option>)}
-            </select>
-            <button type="button" className={actionClass} disabled={!pick}
-              onClick={() => { const id = pick; setPick(""); void run(() => updateCourse(course.id, { task_ids: [...ids, id] })); }}>
-              {t("Add")}
-            </button>
-          </div>
+          <button type="button" className={`${actionClass} inline-flex items-center gap-1.5`} onClick={() => setAdding(true)}>
+            <Plus size={14} aria-hidden />
+            {t("Add an existing lesson")}
+          </button>
+        )}
+        {adding && (
+          <AddExistingLessons
+            lessons={mine}
+            courseLessonIds={ids}
+            onAdd={(picked) => run(() => updateCourse(course.id, { task_ids: [...ids, ...picked] }))}
+            onClose={() => setAdding(false)}
+          />
         )}
       </div>
     </div>

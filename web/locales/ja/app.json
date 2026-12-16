@@ -5374,7 +5374,6 @@
   "This lesson completes itself when you do what it asks.": "このレッスンは、課題をやり終えると自動的に完了になります。",
   "This lesson is closed.": "このレッスンは終了しました。",
   "Add an existing lesson": "既存のレッスンを追加",
-  "Add an existing lesson…": "既存のレッスンを追加…",
   "Add new lesson": "新しいレッスンを追加",
   "Announcements": "お知らせ",
   "Course description": "コースの説明",
@@ -7144,5 +7143,9 @@
   "Attempt {{n}}": "{{n}}回目",
   "Not graded yet": "未採点",
   "Best": "最高",
-  "First": "初回"
+  "First": "初回",
+  "Pick from what you have made; they go after the last lesson.": "自分が作ったものから選びます。最後のレッスンの後に追加されます。",
+  "Add to course": "コースに追加",
+  "Already lesson {{n}}": "すでに第{{n}}課",
+  "You have not made any lessons yet.": "まだレッスンを作っていません。"
 }

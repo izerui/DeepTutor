@@ -5394,7 +5394,6 @@
   "This lesson completes itself when you do what it asks.": "This lesson completes itself when you do what it asks.",
   "This lesson is closed.": "This lesson is closed.",
   "Add an existing lesson": "Add an existing lesson",
-  "Add an existing lesson…": "Add an existing lesson…",
   "Add new lesson": "Add new lesson",
   "Announcements": "Announcements",
   "Course description": "Course description",
@@ -7172,5 +7171,9 @@
   "Attempt {{n}}": "Attempt {{n}}",
   "Not graded yet": "Not graded yet",
   "Best": "Best",
-  "First": "First"
+  "First": "First",
+  "Pick from what you have made; they go after the last lesson.": "Pick from what you have made; they go after the last lesson.",
+  "Add to course": "Add to course",
+  "Already lesson {{n}}": "Already lesson {{n}}",
+  "You have not made any lessons yet.": "You have not made any lessons yet."
 }

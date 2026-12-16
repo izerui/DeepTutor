@@ -5394,7 +5394,6 @@
   "This lesson completes itself when you do what it asks.": "这个课时在你学完要求的内容后会自动标为已学完。",
   "This lesson is closed.": "这个课时已关闭。",
   "Add an existing lesson": "添加已有课时",
-  "Add an existing lesson…": "添加已有课时…",
   "Add new lesson": "新建课时并加入",
   "Announcements": "公告",
   "Course description": "课程说明",
@@ -7172,5 +7171,9 @@
   "Attempt {{n}}": "第 {{n}} 次",
   "Not graded yet": "还没评分",
   "Best": "最好",
-  "First": "首次"
+  "First": "首次",
+  "Pick from what you have made; they go after the last lesson.": "从你做过的内容里挑，加在课程最后。",
+  "Add to course": "加入课程",
+  "Already lesson {{n}}": "已是第 {{n}} 课",
+  "You have not made any lessons yet.": "你还没有做过课时。"
 }

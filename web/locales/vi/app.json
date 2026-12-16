@@ -5374,7 +5374,6 @@
   "This lesson completes itself when you do what it asks.": "Bài học này tự hoàn thành khi bạn làm xong những gì được yêu cầu.",
   "This lesson is closed.": "Bài học này đã đóng.",
   "Add an existing lesson": "Thêm bài học có sẵn",
-  "Add an existing lesson…": "Thêm bài học có sẵn…",
   "Add new lesson": "Thêm bài học mới",
   "Announcements": "Thông báo chung",
   "Course description": "Mô tả khóa học",
@@ -7144,5 +7143,9 @@
   "Attempt {{n}}": "Lần {{n}}",
   "Not graded yet": "Chưa chấm điểm",
   "Best": "Tốt nhất",
-  "First": "Lần đầu"
+  "First": "Lần đầu",
+  "Pick from what you have made; they go after the last lesson.": "Chọn từ những gì bạn đã tạo; chúng được thêm sau bài cuối cùng.",
+  "Add to course": "Thêm vào khóa học",
+  "Already lesson {{n}}": "Đã là bài {{n}}",
+  "You have not made any lessons yet.": "Bạn chưa tạo bài học nào."
 }

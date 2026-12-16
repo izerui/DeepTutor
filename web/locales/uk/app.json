@@ -5438,7 +5438,6 @@
   "This lesson completes itself when you do what it asks.": "Цей урок завершиться сам, коли ви виконаєте те, що він вимагає.",
   "This lesson is closed.": "Цей урок закрито.",
   "Add an existing lesson": "Додати наявний урок",
-  "Add an existing lesson…": "Додати наявний урок…",
   "Add new lesson": "Додати новий урок",
   "Announcements": "Оголошення",
   "Course description": "Опис курсу",
@@ -7232,5 +7231,9 @@
   "Attempt {{n}}": "Спроба {{n}}",
   "Not graded yet": "Ще не оцінено",
   "Best": "Найкраща",
-  "First": "Перша"
+  "First": "Перша",
+  "Pick from what you have made; they go after the last lesson.": "Виберіть із того, що ви створили; вони додаються після останнього уроку.",
+  "Add to course": "Додати до курсу",
+  "Already lesson {{n}}": "Уже урок {{n}}",
+  "You have not made any lessons yet.": "Ви ще не створили жодного уроку."
 }

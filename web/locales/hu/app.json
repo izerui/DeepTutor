@@ -5394,7 +5394,6 @@
   "This lesson completes itself when you do what it asks.": "Ez a lecke magától teljesítetté válik, amikor elvégzi, amit kér.",
   "This lesson is closed.": "Ez a lecke lezárult.",
   "Add an existing lesson": "Meglévő lecke hozzáadása",
-  "Add an existing lesson…": "Meglévő lecke hozzáadása…",
   "Add new lesson": "Új lecke hozzáadása",
   "Announcements": "Közlemények",
   "Course description": "Kurzus leírása",
@@ -7172,5 +7171,9 @@
   "Attempt {{n}}": "{{n}}. próbálkozás",
   "Not graded yet": "Még nincs értékelve",
   "Best": "Legjobb",
-  "First": "Első"
+  "First": "Első",
+  "Pick from what you have made; they go after the last lesson.": "Válassz az általad készítettek közül; az utolsó lecke után kerülnek.",
+  "Add to course": "Hozzáadás a kurzushoz",
+  "Already lesson {{n}}": "Már a(z) {{n}}. lecke",
+  "You have not made any lessons yet.": "Még nem készítettél leckét."
 }

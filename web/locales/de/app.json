@@ -5394,7 +5394,6 @@
   "This lesson completes itself when you do what it asks.": "Diese Lektion schließt sich von selbst ab, wenn du erledigst, was sie verlangt.",
   "This lesson is closed.": "Diese Lektion ist geschlossen.",
   "Add an existing lesson": "Vorhandene Lektion hinzufügen",
-  "Add an existing lesson…": "Vorhandene Lektion hinzufügen…",
   "Add new lesson": "Neue Lektion hinzufügen",
   "Announcements": "Ankündigungen",
   "Course description": "Kursbeschreibung",
@@ -7172,5 +7171,9 @@
   "Attempt {{n}}": "Versuch {{n}}",
   "Not graded yet": "Noch nicht bewertet",
   "Best": "Bestes",
-  "First": "Erster"
+  "First": "Erster",
+  "Pick from what you have made; they go after the last lesson.": "Wähle aus deinen Inhalten; sie kommen nach der letzten Lektion.",
+  "Add to course": "Zum Kurs hinzufügen",
+  "Already lesson {{n}}": "Bereits Lektion {{n}}",
+  "You have not made any lessons yet.": "Du hast noch keine Lektionen erstellt."
 }

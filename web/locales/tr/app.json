@@ -5394,7 +5394,6 @@
   "This lesson completes itself when you do what it asks.": "Bu ders, istediklerini yaptığınızda kendiliğinden tamamlanır.",
   "This lesson is closed.": "Bu ders kapatıldı.",
   "Add an existing lesson": "Mevcut bir ders ekle",
-  "Add an existing lesson…": "Mevcut bir ders ekle…",
   "Add new lesson": "Yeni ders ekle",
   "Announcements": "Duyurular",
   "Course description": "Kurs açıklaması",
@@ -7172,5 +7171,9 @@
   "Attempt {{n}}": "{{n}}. deneme",
   "Not graded yet": "Henüz puanlanmadı",
   "Best": "En iyi",
-  "First": "İlk"
+  "First": "İlk",
+  "Pick from what you have made; they go after the last lesson.": "Hazırladıklarından seç; son dersin ardına eklenir.",
+  "Add to course": "Kursa ekle",
+  "Already lesson {{n}}": "Zaten {{n}}. ders",
+  "You have not made any lessons yet.": "Henüz hiç ders hazırlamadın."
 }

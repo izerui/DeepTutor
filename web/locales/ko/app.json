@@ -5385,7 +5385,6 @@
   "This lesson completes itself when you do what it asks.": "요구한 학습을 마치면 이 차시는 자동으로 완료됩니다.",
   "This lesson is closed.": "이 차시는 종료되었습니다.",
   "Add an existing lesson": "기존 차시 추가",
-  "Add an existing lesson…": "기존 차시 추가…",
   "Add new lesson": "새 차시 추가",
   "Announcements": "공지",
   "Course description": "강좌 설명",
@@ -7144,5 +7143,9 @@
   "Attempt {{n}}": "{{n}}번째",
   "Not graded yet": "아직 채점되지 않음",
   "Best": "최고",
-  "First": "첫 시도"
+  "First": "첫 시도",
+  "Pick from what you have made; they go after the last lesson.": "직접 만든 것 중에서 고르세요. 마지막 수업 뒤에 추가됩니다.",
+  "Add to course": "코스에 추가",
+  "Already lesson {{n}}": "이미 {{n}}번째 수업",
+  "You have not made any lessons yet.": "아직 만든 수업이 없습니다."
 }
