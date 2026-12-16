@@ -7149,5 +7149,6 @@
   "You have not made any lessons yet.": "まだレッスンを作っていません。",
   "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "学習マーケットやコースから参加した練習セットです。成績は作成者が決めたルールで計算されます。",
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "あなたが作った練習セットで、あなたが作成者です。作成者は成績を見られますが、順位付けや講評はしません。",
-  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "提出したセットで間違えた問題は、間違えた問題に入り、今日の復習に並びます。"
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "提出したセットで間違えた問題は、間違えた問題に入り、今日の復習に並びます。",
+  "Wrong {{count}} times_other": "{{count}} 回間違い"
 }

@@ -224,6 +224,8 @@ export interface NotebookEntry {
   result?: AssessmentResult;
   mastery_path_id?: string;
   knowledge_point_id?: string;
+  /** The linked knowledge point's name; empty when none or its path is gone. */
+  knowledge_point_name?: string;
   attempt_count?: number;
   hints_used?: number;
   confidence?: number | null;
@@ -244,6 +246,8 @@ export interface NotebookEntry {
     review_count: number;
     last_answer: string | null;
     last_rating: "again" | "hard" | "good" | "easy" | null;
+    /** Every wrong answer: the first (or each recorded attempt not fully right) and each review marked again. */
+    wrong_count?: number;
   } | null;
 }
 

@@ -7177,5 +7177,7 @@
   "You have not made any lessons yet.": "You have not made any lessons yet.",
   "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.",
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.",
-  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Questions you get wrong in a submitted set go to your mistakes and into today's review."
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Questions you get wrong in a submitted set go to your mistakes and into today's review.",
+  "Wrong {{count}} times_one": "Wrong {{count}} time",
+  "Wrong {{count}} times_other": "Wrong {{count}} times"
 }

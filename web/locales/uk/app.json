@@ -7237,5 +7237,9 @@
   "You have not made any lessons yet.": "Ви ще не створили жодного уроку.",
   "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Набори вправ, до яких ви приєдналися з навчального ринку або курсу. Бали рахуються за правилами автора.",
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Набори вправ, які ви написали; ви їхній автор. Автори бачать бали, без рейтингів і коментарів.",
-  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Питання, на які ви відповіли неправильно в зданому наборі, потрапляють до помилок і в сьогоднішнє повторення."
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Питання, на які ви відповіли неправильно в зданому наборі, потрапляють до помилок і в сьогоднішнє повторення.",
+  "Wrong {{count}} times_one": "{{count}} помилка",
+  "Wrong {{count}} times_few": "{{count}} помилки",
+  "Wrong {{count}} times_many": "{{count}} помилок",
+  "Wrong {{count}} times_other": "{{count}} помилки"
 }

@@ -7237,5 +7237,9 @@
   "You have not made any lessons yet.": "Nie utworzyłeś jeszcze żadnej lekcji.",
   "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Zestawy ćwiczeń, do których dołączyłeś z rynku nauki lub kursu. Wyniki liczone są według zasad ich autora.",
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Zestawy ćwiczeń, które napisałeś; jesteś ich autorem. Autorzy widzą wyniki, bez rankingów i komentarzy.",
-  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Pytania, na które źle odpowiesz w oddanym zestawie, trafiają do błędów i do dzisiejszej powtórki."
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Pytania, na które źle odpowiesz w oddanym zestawie, trafiają do błędów i do dzisiejszej powtórki.",
+  "Wrong {{count}} times_one": "{{count}} błąd",
+  "Wrong {{count}} times_few": "{{count}} błędy",
+  "Wrong {{count}} times_many": "{{count}} błędów",
+  "Wrong {{count}} times_other": "{{count}} błędu"
 }

@@ -7149,5 +7149,6 @@
   "You have not made any lessons yet.": "Bạn chưa tạo bài học nào.",
   "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Các bộ luyện tập bạn đã tham gia từ chợ học tập hoặc một khóa học. Điểm tính theo quy tắc do tác giả đặt.",
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Các bộ luyện tập bạn đã soạn; bạn là tác giả. Tác giả xem được điểm, không xếp hạng hay nhận xét.",
-  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Những câu bạn làm sai trong bộ đã nộp sẽ vào mục câu sai và được xếp vào ôn tập hôm nay."
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Những câu bạn làm sai trong bộ đã nộp sẽ vào mục câu sai và được xếp vào ôn tập hôm nay.",
+  "Wrong {{count}} times_other": "Sai {{count}} lần"
 }

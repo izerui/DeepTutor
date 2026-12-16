@@ -265,3 +265,31 @@ it("lets a list row start a round with just that question (prototype: 练一次)
   );
   expect(screen.queryByRole("button", { name: "Practice once" })).not.toBeInTheDocument();
 });
+
+it("reads source · knowledge point · times wrong on a row (prototype practice.html)", () => {
+  const entry = {
+    id: 8,
+    question: "Differentiate sin(x²)",
+    question_type: "short",
+    options: {},
+    correct_answer: "2x cos(x²)",
+    user_answer: "cos(x²)",
+    result: "incorrect",
+    source: "mastery_path",
+    mastery_path_id: "p1",
+    knowledge_point_id: "kp1",
+    knowledge_point_name: "Chain rule",
+    practice: { is_mistake: 1, due_at: 0, review_count: 1, last_answer: null, last_rating: "again", wrong_count: 2 },
+    categories: [],
+    created_at: 100,
+    updated_at: 100,
+  } as unknown as NotebookEntry;
+  render(
+    <ul>
+      <QuestionCard entry={entry} collapseAnswers categories={[]} selected={false} disabled={false}
+        onToggleSelected={vi.fn()} onToggleBookmark={vi.fn()} onToggleResolved={vi.fn()} onDelete={vi.fn()}
+        onFile={vi.fn()} onUnfile={vi.fn()} onCreateAndFile={vi.fn()} />
+    </ul>
+  );
+  expect(screen.getByTestId("question-facts").textContent).toBe("Chain rule · Wrong 2 times");
+});

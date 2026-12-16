@@ -184,6 +184,11 @@ export default function QuestionCard({
   // the choices kept beside the answer until opened. The full card stays for
   // the question bank in the learning space.
   const compact = collapseAnswers;
+  const wrongCount = Number(entry.practice?.wrong_count ?? 0);
+  const facts = [
+    entry.knowledge_point_name?.trim() ?? "",
+    wrongCount > 0 ? t("Wrong {{count}} times", { count: wrongCount }) : "",
+  ].filter(Boolean);
   // Tags, provenance and dates: under the card, or folded in with the answer in a compact row.
   const footerRow = (
         <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-[12px]">
@@ -423,6 +428,12 @@ export default function QuestionCard({
                 }`}
               >
                 {entry.resolved ? t("Resolved") : t("Needs Review")}
+              </span>
+            )}
+            {facts.length > 0 && (
+              // Prototype practice.html: 来源 · 知识点 · 错 N 次 — the source is the tag before.
+              <span data-testid="question-facts" className="text-[12px] text-[var(--muted-foreground)]">
+                {facts.join(" · ")}
               </span>
             )}
           </div>

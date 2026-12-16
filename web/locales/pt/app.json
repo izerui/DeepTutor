@@ -7205,5 +7205,8 @@
   "You have not made any lessons yet.": "Você ainda não criou nenhuma aula.",
   "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "Conjuntos de exercícios em que você entrou pelo mercado ou por um curso. As notas seguem as regras do autor.",
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "Os conjuntos de exercícios que você escreveu; você é o autor. Autores veem as notas, sem rankings nem comentários.",
-  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "As questões que você erra num conjunto entregue vão para seus erros e para a revisão de hoje."
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "As questões que você erra num conjunto entregue vão para seus erros e para a revisão de hoje.",
+  "Wrong {{count}} times_one": "{{count}} erro",
+  "Wrong {{count}} times_many": "{{count}} erros",
+  "Wrong {{count}} times_other": "{{count}} erros"
 }

@@ -458,6 +458,9 @@ class SQLiteSessionStore:
                 CREATE INDEX IF NOT EXISTS idx_assessment_attempts_linkage
                     ON assessment_attempts(mastery_path_id, knowledge_point_id, occurred_at DESC);
 
+                CREATE INDEX IF NOT EXISTS idx_assessment_attempts_entry
+                    ON assessment_attempts(notebook_entry_id);
+
                 CREATE TABLE IF NOT EXISTS reading_quiz_pending (
                     material_id TEXT NOT NULL,
                     locator INTEGER NOT NULL,
@@ -1125,6 +1128,9 @@ class SQLiteSessionStore:
             conn.execute(
                 "CREATE INDEX idx_assessment_attempts_linkage "
                 "ON assessment_attempts(mastery_path_id, knowledge_point_id, occurred_at DESC)"
+            )
+            conn.execute(
+                "CREATE INDEX idx_assessment_attempts_entry ON assessment_attempts(notebook_entry_id)"
             )
             conn.commit()
         except Exception:
@@ -4327,7 +4333,15 @@ class SQLiteSessionStore:
                 (SELECT e.answer FROM practice_review_events e WHERE e.entry_id=r.entry_id
                  ORDER BY e.reviewed_at DESC, e.rowid DESC LIMIT 1) AS last_answer,
                 (SELECT e.rating FROM practice_review_events e WHERE e.entry_id=r.entry_id
-                 ORDER BY e.reviewed_at DESC, e.rowid DESC LIMIT 1) AS last_rating
+                 ORDER BY e.reviewed_at DESC, e.rowid DESC LIMIT 1) AS last_rating,
+                -- Every wrong answer (prototype practice.html 错 N 次): the recorded
+                -- attempts not fully right, or the first wrong answer where none is
+                -- recorded (chat quizzes, practice sets, imports), plus each review
+                -- marked again. A question has review state once it was ever wrong.
+                MAX(1, (SELECT COUNT(*) FROM assessment_attempts a WHERE a.notebook_entry_id=r.entry_id
+                        AND a.result NOT IN ('correct', 'ungraded')))
+                  + (SELECT COUNT(*) FROM practice_review_events e WHERE e.entry_id=r.entry_id
+                     AND e.rating='again') AS wrong_count
                 FROM practice_review_state r WHERE r.entry_id IN ({placeholders})""",  # nosec B608
             entry_ids,
         ).fetchall()

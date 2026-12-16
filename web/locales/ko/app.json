@@ -7149,5 +7149,6 @@
   "You have not made any lessons yet.": "아직 만든 수업이 없습니다.",
   "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.": "학습 마켓이나 코스에서 참여한 연습 세트입니다. 점수는 출제자가 정한 규칙을 따릅니다.",
   "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.": "직접 만든 연습 세트이며, 당신이 출제자입니다. 출제자는 점수를 볼 수 있지만 순위나 평가는 하지 않습니다.",
-  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "제출한 세트에서 틀린 문제는 오답으로 들어가 오늘의 복습에 추가됩니다."
+  "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "제출한 세트에서 틀린 문제는 오답으로 들어가 오늘의 복습에 추가됩니다.",
+  "Wrong {{count}} times_other": "{{count}}번 틀림"
 }

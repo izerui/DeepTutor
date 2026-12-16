@@ -772,3 +772,65 @@ def test_mistake_reason_columns_are_added_to_existing_review_history(bank):
         assert row["answer"] == "A" and row["mistake_reason"] is None
     version = repo.state(entry["id"])["version"]
     repo.review(entry["id"], "after-upgrade-0001", version, "again", "A")
+
+
+def _wrong_count(client, entry_id):
+    items = client.get("/bank/entries").json()["items"]
+    row = next(item for item in items if item["id"] == entry_id)
+    return (row.get("practice") or {}).get("wrong_count")
+
+
+def test_bank_rows_count_every_wrong_answer(bank):
+    """Prototype practice.html 错 N 次: the first wrong answer and each review marked again."""
+    store, repo, client = bank
+    entry = seed(store)
+    # Answered wrong where no attempt is recorded (a chat quiz, a practice set, an import): once.
+    assert _wrong_count(client, entry["id"]) == 1
+    for request in ("again_1", "again_2"):
+        state = repo.state(entry["id"])
+        repo.review(entry["id"], request, state["version"], "again", "A")
+    state = repo.state(entry["id"])
+    repo.review(entry["id"], "good_1", state["version"], "good", "B")
+    assert _wrong_count(client, entry["id"]) == 3
+
+    # Where attempts are recorded (mastery, reading, books), each one not fully right counts.
+    other = seed(store, question_id="q2", question="3 + 3?")
+    with sqlite3.connect(store.db_path) as conn:
+        for index, result in enumerate(("incorrect", "partial", "correct")):
+            conn.execute(
+                "INSERT INTO assessment_attempts (attempt_id, notebook_entry_id, origin_ref, question_id, source,"
+                " assessment_type, result, occurred_at, assessment_json) VALUES (?, ?, 'lesson', 'q2', 'mastery_path',"
+                " 'check', ?, ?, '{}')",
+                (f"attempt_{index}", other["id"], result, 100 + index),
+            )
+    assert _wrong_count(client, other["id"]) == 2
+
+    # Never wrong: nothing to count.
+    right = seed(store, question_id="q3", question="1 + 1?", user_answer="B", is_correct=True)
+    assert _wrong_count(client, right["id"]) is None
+
+
+def test_bank_rows_name_their_knowledge_point(bank, monkeypatch, tmp_path):
+    """Prototype practice.html: a row reads 来源 · 知识点 · 错 N 次; the point is named, read once per path."""
+    from deeptutor.learning.models import KnowledgePoint, KnowledgeType, LearningModule, LearningProgress
+    from deeptutor.learning.storage import LearningStore
+    from deeptutor.services.practice import insight
+
+    store, _, client = bank
+    learning = LearningStore(root=tmp_path / "learning")
+    learning.save(LearningProgress(book_id="path-1", modules=[LearningModule(
+        id="m1", name="M", order=0, knowledge_points=[
+            KnowledgePoint(id="kp-1", name="Chain rule", type=KnowledgeType.MEMORY, module_id="m1"),
+            KnowledgePoint(id="kp-2", name="Product rule", type=KnowledgeType.MEMORY, module_id="m1"),
+        ])], knowledge_types={"kp-1": KnowledgeType.MEMORY, "kp-2": KnowledgeType.MEMORY}))
+    loads = []
+    real_load = learning.load
+    monkeypatch.setattr(learning, "load", lambda path_id: loads.append(path_id) or real_load(path_id))
+    monkeypatch.setattr(insight, "_learning_store", lambda: learning)
+    seed(store, mastery_path_id="path-1", knowledge_point_id="kp-1")
+    seed(store, question_id="q2", question="d/dx uv?", mastery_path_id="path-1", knowledge_point_id="kp-2")
+    seed(store, question_id="q3", question="Gone?", mastery_path_id="path-gone", knowledge_point_id="kp-9")
+    seed(store, question_id="q4", question="Plain?")
+    names = {item["question"]: item["knowledge_point_name"] for item in client.get("/bank/entries").json()["items"]}
+    assert names == {"2 + 2?": "Chain rule", "d/dx uv?": "Product rule", "Gone?": "", "Plain?": ""}
+    assert sorted(loads) == ["path-1", "path-gone"]  # each path is read once; a missing one names nothing

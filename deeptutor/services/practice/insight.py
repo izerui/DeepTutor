@@ -119,6 +119,41 @@ def tag_mastery(conn: sqlite3.Connection, entry: dict) -> dict | None:
     }
 
 
+def _learning_store():
+    from deeptutor.learning.storage import LearningStore
+
+    return LearningStore()
+
+
+def knowledge_point_names(links: set[tuple[str, str]]) -> dict[tuple[str, str], str]:
+    """Names of the linked knowledge points, reading each mastery path once.
+
+    A path that is gone or unreadable names nothing; the bank row then shows
+    its source alone (prototype practice.html: 来源 · 知识点 · 错 N 次).
+    """
+    names: dict[tuple[str, str], str] = {}
+    wanted: dict[str, set[str]] = {}
+    for path_id, kp_id in links:
+        if path_id and kp_id:
+            wanted.setdefault(path_id, set()).add(kp_id)
+    if not wanted:
+        return names
+    store = _learning_store()
+    for path_id, kp_ids in wanted.items():
+        try:
+            progress = store.load(path_id)
+        except Exception:
+            logger.warning("Mastery path %s could not be read for its point names", path_id, exc_info=True)
+            continue
+        if progress is None:
+            continue
+        for module in progress.modules:
+            for kp in module.knowledge_points:
+                if kp.id in kp_ids:
+                    names[(path_id, kp.id)] = kp.name
+    return names
+
+
 def path_mastery(path_id: str, kp_id: str, now: float | None = None) -> dict | None:
     """The linked objective's own gate and recent attempts, plus its place on the path."""
     try:

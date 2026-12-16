@@ -4,6 +4,7 @@ Question Notebook API — persists quiz questions, bookmarks, and categories.
 
 from __future__ import annotations
 
+import asyncio
 import base64 as _b64
 from hashlib import sha256 as _sha256
 import logging
@@ -71,6 +72,8 @@ class NotebookEntryItem(BaseModel):
     result: AssessmentResult | str = ""
     mastery_path_id: str = ""
     knowledge_point_id: str = ""
+    # Prototype practice.html 来源 · 知识点: the linked point's name, empty when none or unreadable.
+    knowledge_point_name: str = ""
     course_id: str = ""
     attempt_count: int = 1
     hints_used: int = 0
@@ -403,6 +406,17 @@ async def list_entries(
         limit=limit,
         offset=offset,
     )
+    from deeptutor.services.practice.insight import knowledge_point_names
+
+    links = {
+        (str(item.get("mastery_path_id") or ""), str(item.get("knowledge_point_id") or ""))
+        for item in listing["items"]
+    }
+    names = await asyncio.to_thread(knowledge_point_names, links)
+    for item in listing["items"]:
+        item["knowledge_point_name"] = names.get(
+            (str(item.get("mastery_path_id") or ""), str(item.get("knowledge_point_id") or "")), ""
+        )
     return NotebookEntryListResponse(
         items=[NotebookEntryItem(**item) for item in listing["items"]],
         total=listing["total"],

@@ -165,6 +165,8 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     const row = page.getByTestId('question-row').first()
     await shown(page, '/learning/practice?tab=mistakes', row)
     const stem = ((await row.getByTestId('question-stem').innerText()) || '').trim().slice(0, 12)
+    // Prototype practice.html: how many times it went wrong (answered wrong once in the showcase).
+    await expect.soft(row.getByTestId('question-facts')).toHaveText(/错 1 次|Wrong 1 time/)
     await row.getByRole('button', { name: /^(练一次|Practice once)$/ }).click()
     await expect(page.getByText(/还剩 1 道|1 remaining/)).toBeVisible({ timeout: 30_000 })
     await expect.soft(page.getByText(stem, { exact: false }).first()).toBeVisible()
