@@ -132,6 +132,20 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(map.getByRole('link', { name: 'Keep going' })).toBeVisible()
   })
 
+  await test.step("the author's own published path offers its report and an update", async () => {
+    await open(page, '/learning')
+    const row = page.getByTestId('mastery-map-row').filter({ hasText: '极限与连续' }).first()
+    await shown(page, '/learning', row)
+    const report = row.getByRole('link', { name: /^(学习报告|Learning report)$/ })
+    await expect(report).toBeVisible({ timeout: 30_000 })
+    expect.soft(await report.getAttribute('href')).toMatch(/\/reports\?kind=mastery_path&id=/)
+    await row.getByRole('button', { name: /^(发布更新|Publish update)$/ }).click()
+    const dialog = page.getByRole('dialog')
+    await expect(dialog).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(dialog).toBeHidden()
+  })
+
   await test.step('the reader lists its marks with both tabs readable', async () => {
     const list = await page.context().request.get(`${BASE_URL}/api/reading/workspaces`)
     const workspaces = (await list.json()).workspaces ?? (await list.json())

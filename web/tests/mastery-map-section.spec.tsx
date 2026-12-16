@@ -1,5 +1,5 @@
-import { render, screen, within } from "@testing-library/react";
-import { expect, it, vi } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { beforeEach, expect, it, vi } from "vitest";
 
 // Prototype learning.html "精通之路地图": one row per path — what it is and how
 // far along, a trail of its knowledge points by module, the next one, and the
@@ -9,6 +9,18 @@ vi.mock("react-i18next", () => ({
     t: (key: string, values?: Record<string, unknown>) =>
       key.replace(/\{\{(\w+)\}\}/g, (_: string, name: string) => String(values?.[name] ?? "")),
   }),
+}));
+
+const { teaching } = vi.hoisted(() => ({ teaching: { listAuthorTemplates: vi.fn() } }));
+vi.mock("@/lib/teaching-api", async () => ({
+  ...(await vi.importActual<typeof import("@/lib/teaching-api")>("@/lib/teaching-api")),
+  ...teaching,
+}));
+// The publish dialog has its own tests; here it only has to open for the right path.
+vi.mock("@/components/space/learning/PublishTemplateDialog", () => ({
+  PublishTemplateDialog: ({ topic, template }: { topic: { path_id: string }; template?: { id: string } }) => (
+    <div role="dialog" aria-label="Publish">{`${topic.path_id}:${template?.id}`}</div>
+  ),
 }));
 
 import { MasteryMapSection } from "@/components/learning/MasteryMapSection";
@@ -36,6 +48,11 @@ const topic = (id: string, name: string, points: ReturnType<typeof point>[][], e
   },
   ...extra,
 }) as unknown as MasteryTopic;
+
+beforeEach(() => {
+  teaching.listAuthorTemplates.mockReset();
+  teaching.listAuthorTemplates.mockResolvedValue([]);
+});
 
 it("draws each path as a trail of its points with the next one and the ways in", () => {
   const limits = topic("p1", "Limits", [
@@ -68,4 +85,40 @@ it("invites drawing the first map when there is no path", () => {
   expect(screen.getByText("The map is still a blank page")).toBeTruthy();
   expect(screen.getByRole("link", { name: "Draw the first map" })).toBeTruthy();
   expect(screen.getByRole("link", { name: "Find a ready-made one in the market" }).getAttribute("href")).toContain("/market");
+});
+
+it("offers the author of a published path its report and an update (prototype learning.html author row)", async () => {
+  const mine = topic("p1", "Limits", [[point("a1", "learning")]]);
+  const draft = topic("p2", "Series", [[point("c1", "learning")]]);
+  const joined = topic("p3", "Vectors", [[point("v1", "learning")]], {
+    origin: { kind: "teacher_template", template_id: "t9", revision: 1, teacher_name: "wang", update_notice: null, materials_available: null },
+  } as Partial<MasteryTopic>);
+  const template = (id: string, path: string, revision: number) => ({
+    id, owner_user_id: "me", owner_name: "me", is_owner: true, title: id, description: "", status: revision ? "published" : "draft",
+    current_revision: revision, draft_path_id: path, draft_workspace_id: "", assigned_count: 0, materials_unavailable: [],
+    created_at: 1, updated_at: 1,
+  });
+  teaching.listAuthorTemplates.mockResolvedValue([template("t1", "p1", 2), template("t2", "p2", 0)]);
+  render(<MasteryMapSection topics={[mine, draft, joined]} />);
+  const [first, second, third] = screen.getAllByTestId("mastery-map-row").map((row) => within(row));
+  const report = await first.findByRole("link", { name: "Learning report" });
+  expect(report.getAttribute("href")).toBe("/reports?kind=mastery_path&id=t1");
+  fireEvent.click(first.getByRole("button", { name: "Publish update" }));
+  expect(screen.getByRole("dialog", { name: "Publish" }).textContent).toBe("p1:t1");
+  // Never published, or someone else's path one joined: the learner's ways in only.
+  await waitFor(() => expect(teaching.listAuthorTemplates).toHaveBeenCalledTimes(1));
+  for (const row of [second, third]) {
+    expect(row.queryByRole("link", { name: "Learning report" })).toBeNull();
+    expect(row.queryByRole("button", { name: "Publish update" })).toBeNull();
+    expect(row.getByRole("link", { name: "Open the outline" })).toBeTruthy();
+  }
+  expect(first.getByRole("link", { name: "Open the outline" })).toBeTruthy();
+});
+
+it("keeps the map when the author's paths cannot be read", async () => {
+  teaching.listAuthorTemplates.mockRejectedValue(new Error("offline"));
+  render(<MasteryMapSection topics={[topic("p1", "Limits", [[point("a1", "learning")]])]} />);
+  await waitFor(() => expect(teaching.listAuthorTemplates).toHaveBeenCalled());
+  expect(screen.getByTestId("mastery-map-row")).toBeTruthy();
+  expect(screen.queryByRole("link", { name: "Learning report" })).toBeNull();
 });

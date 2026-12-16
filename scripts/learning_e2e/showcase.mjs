@@ -182,6 +182,13 @@ await seed("a mastery path with points marked mastered", async () => {
       data: { mastered: true },
     }));
   }
+  // Published by its author, so the learning page's map shows the author's report and update.
+  const T = `${F}/api/mastery-paths/teaching/templates`;
+  const template = await json(await learner.post(T, { data: { path_id: made.path_id ?? made.metadata?.path_id, workspace_id: "" } }));
+  const preview = await json(await learner.post(`${T}/${template.id}/publish/preview`));
+  await json(await learner.post(`${T}/${template.id}/publish`, {
+    data: { draft_revision: preview.draft_revision, kp_decisions: {}, kb_choices: {}, book_choices: {} },
+  }));
 });
 
 await seed("books built through the book engine (model steps fixed)", async () => {

@@ -1,13 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { Fragment } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import type { MapKnowledgePoint, MasteryTopic } from "@/lib/learning-api";
 import { MASTERY_HOME, masteryTopicRoute } from "@/lib/learning-routes";
 import { DEFAULT_MASTERY_MODE, masterySessionRoute } from "@/lib/mastery-mode";
+import { listAuthorTemplates, type AuthorTemplate } from "@/lib/teaching-api";
+import { PublishTemplateDialog } from "@/components/space/learning/PublishTemplateDialog";
+import { isAuthorInstance, templateForTopic } from "@/components/space/learning/teaching";
 
 /** A knowledge point's mark on the trail (prototype learning.html `LG_ST`). */
 type PointState = "ok" | "mark" | "cur" | "re" | "todo";
@@ -36,6 +39,33 @@ const BUTTON = "inline-flex h-8 flex-1 items-center justify-center whitespace-no
  */
 export function MasteryMapSection({ topics }: { topics: MasteryTopic[] }) {
   const { t } = useTranslation();
+  // Paths this account authored and published: their rows add the author's
+  // report and an update (prototype learning.html). Unread, the rows simply
+  // keep the learner's ways in.
+  const [templates, setTemplates] = useState<AuthorTemplate[]>([]);
+  const [publishing, setPublishing] = useState<{ topic: MasteryTopic; template: AuthorTemplate } | null>(null);
+  const trigger = useRef<HTMLElement | null>(null);
+  const [reads, setReads] = useState(0);
+  useEffect(() => {
+    let active = true;
+    listAuthorTemplates()
+      .then((next) => {
+        const owned = next.filter((template) => template.is_owner);
+        // Most learners author nothing: leave the empty list as it is.
+        if (active) setTemplates((current) => (owned.length || current.length ? owned : current));
+      })
+      .catch(() => {
+        if (active) setTemplates((current) => (current.length ? [] : current));
+      });
+    return () => {
+      active = false;
+    };
+  }, [reads]);
+  const authorOf = (topic: MasteryTopic) => {
+    if (isAuthorInstance(topic)) return undefined;
+    const template = templateForTopic(templates, topic);
+    return template && template.current_revision > 0 ? template : undefined;
+  };
   const points = topics.flatMap((topic) => topic.map.modules.flatMap((module) => module.knowledge_points));
   const mastered = points.filter((point) => point.status === "mastered").length;
   return (
@@ -81,15 +111,46 @@ export function MasteryMapSection({ topics }: { topics: MasteryTopic[] }) {
             ))}
           </ul>
           <div className="flex flex-col gap-3">
-            {topics.map((topic) => <MapRow key={topic.path_id} topic={topic} />)}
+            {topics.map((topic) => (
+              <MapRow
+                key={topic.path_id}
+                topic={topic}
+                template={authorOf(topic)}
+                onPublish={(template, button) => {
+                  trigger.current = button;
+                  setPublishing({ topic, template });
+                }}
+              />
+            ))}
           </div>
         </>
+      )}
+      {publishing && (
+        <PublishTemplateDialog
+          topic={publishing.topic}
+          template={publishing.template}
+          returnFocusRef={trigger}
+          onClose={() => setPublishing(null)}
+          onPublished={() => {
+            setPublishing(null);
+            setReads((n) => n + 1);
+          }}
+        />
       )}
     </section>
   );
 }
 
-function MapRow({ topic }: { topic: MasteryTopic }) {
+function MapRow({
+  topic,
+  template,
+  onPublish,
+}: {
+  topic: MasteryTopic;
+  /** Set when this account authored and published the path. */
+  template?: AuthorTemplate;
+  onPublish: (template: AuthorTemplate, trigger: HTMLButtonElement) => void;
+}) {
   const { t } = useTranslation();
   const { map } = topic;
   const all = map.modules.flatMap((module) => module.knowledge_points);
@@ -98,7 +159,8 @@ function MapRow({ topic }: { topic: MasteryTopic }) {
   const learning = states.filter((state) => state === "cur").length;
   const reassess = states.filter((state) => state === "re").length;
   const name = map.name || topic.name;
-  let index = 0;
+  // Where each module's points start in `states` (one flat list for the whole path).
+  const starts = map.modules.map((_, i) => map.modules.slice(0, i).reduce((n, m) => n + m.knowledge_points.length, 0));
   return (
     <div data-testid="mastery-map-row"
       className="grid items-center gap-x-6 gap-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] px-5 py-[18px] lg:grid-cols-[260px_minmax(0,1fr)_220px]">
@@ -137,8 +199,7 @@ function MapRow({ topic }: { topic: MasteryTopic }) {
             <Fragment key={module.id}>
               {moduleIndex > 0 && <span className="dt-map-gap" aria-hidden />}
               {module.knowledge_points.map((point, pointIndex) => {
-                const state = states[index];
-                index += 1;
+                const state = states[starts[moduleIndex] + pointIndex];
                 return (
                   <li key={point.id} data-state={state} className="flex items-center" title={`${point.name} · ${t(LEGEND.find(([key]) => key === state)?.[1] ?? "")}`}>
                     {pointIndex > 0 && <span className="dt-map-link" data-done={state === "ok" || state === "mark" ? "true" : undefined} aria-hidden />}
@@ -176,6 +237,19 @@ function MapRow({ topic }: { topic: MasteryTopic }) {
             </Link>
           )}
         </div>
+        {template && (
+          // Wraps in languages whose two labels outgrow the 220px column.
+          <div className="flex flex-wrap gap-1.5">
+            <Link href={`/reports?kind=mastery_path&id=${encodeURIComponent(template.id)}`}
+              className={`${BUTTON} border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--border-hover)]`}>
+              {t("Learning report")}
+            </Link>
+            <button type="button" onClick={(event) => onPublish(template, event.currentTarget)}
+              className={`${BUTTON} border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--border-hover)]`}>
+              {t("Publish update")}
+            </button>
+          </div>
+        )}
         <Link href={masteryTopicRoute(topic.path_id, topic.content_workspace_id)}
           className="self-center text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           {t("Open the outline")}
