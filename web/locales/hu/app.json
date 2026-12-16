@@ -5527,7 +5527,6 @@
   "Newest": "Legújabb",
   "Nobody receives it until they join from the learning market.": "Senki sem kapja meg, amíg nem jelentkezik rá a tanulási piactéren.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Senki sem kapja meg, amíg nem jelentkezik rá a tanulási piactéren. Ha nyilvános, lent felveheti a piactérre.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Senki sem kapja meg, amíg nem jelentkezik rá a tanulási piactéren. Közzététel után lent felveheti a piactérre.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Senki sem kapja meg, amíg nem jelentkezik rá a tanulási piactéren. Közzététel után a Kezelés menüben veheti fel a piactérre.",
   "Not approved": "Elutasítva",
   "Not approved: {{reason}}": "Elutasítva: {{reason}}",
@@ -7185,5 +7184,12 @@
   "New practice set": "Új feladatsor",
   "Not published yet; only you can see it.": "Még nincs közzétéve; csak te látod.",
   "learners answered it": "tanuló válaszolt rá",
-  "Scores": "Eredmények"
+  "Scores": "Eredmények",
+  "Answering rules": "Kitöltési szabályok",
+  "Encourages practice; suits everyday revision.": "Ösztönzi a gyakorlást; a mindennapi ismétléshez illik.",
+  "Shows the real level; suits a mock exam.": "A valódi szintet mutatja; próbavizsgához illik.",
+  "After submitting": "Beadás után",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "A tanulók minden választ értékelve és magyarázattal látnak; a hibáik a saját hibáik közé kerülnek. A kifejtős válaszokat az MI a mintaválaszod alapján pontozza.",
+  "Who can take it": "Ki töltheti ki",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Közzététel után leckeként kurzusba teheted, vagy felkínálhatod a tanulási piacon."
 }

@@ -5507,7 +5507,6 @@
   "Newest": "新着順",
   "Nobody receives it until they join from the learning market.": "学習マーケットから受講登録した人だけが受け取れます。自動的に配布されることはありません。",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "学習マーケットから受講登録した人だけが受け取れます。公開後に下で掲載してください。",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "学習マーケットから受講登録した人だけが受け取れます。公開後に下で掲載してください。",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "学習マーケットから受講登録した人だけが受け取れます。公開後に「管理」から掲載してください。",
   "Not approved": "却下",
   "Not approved: {{reason}}": "却下：{{reason}}",
@@ -7156,5 +7155,12 @@
   "New practice set": "新しい練習セット",
   "Not published yet; only you can see it.": "まだ公開していません。あなただけが見られます。",
   "learners answered it": "人が解答済み",
-  "Scores": "成績"
+  "Scores": "成績",
+  "Answering rules": "解答ルール",
+  "Encourages practice; suits everyday revision.": "練習を促します。普段の復習向きです。",
+  "Shows the real level; suits a mock exam.": "本当の実力がわかります。模擬試験向きです。",
+  "After submitting": "提出したあと",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "解答者は各問の正誤と解説を見られ、間違えた問題は自分の間違えた問題に入ります。記述式は AI があなたの模範解答に沿って採点します。",
+  "Who can take it": "誰が解けるか",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "公開後は、コースのレッスンにしたり、学習マーケットに出品申請したりできます。"
 }

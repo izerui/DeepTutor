@@ -5527,7 +5527,6 @@
   "Newest": "最新上架",
   "Nobody receives it until they join from the learning market.": "加入的人才能收到，没有人会自动收到。",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "加入的人才能收到。公开后在下方上架。",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "加入的人才能收到。发布后在下方上架。",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "加入的人才能收到。发布后在「管理」里上架。",
   "Not approved": "已驳回",
   "Not approved: {{reason}}": "已驳回：{{reason}}",
@@ -7185,5 +7184,12 @@
   "New practice set": "新建练习集",
   "Not published yet; only you can see it.": "还没发布，只有你看得到。",
   "learners answered it": "人作答过",
-  "Scores": "成绩"
+  "Scores": "成绩",
+  "Answering rules": "作答规则",
+  "Encourages practice; suits everyday revision.": "鼓励多练，适合平时巩固。",
+  "Shows the real level; suits a mock exam.": "看真实水平，适合模拟考。",
+  "After submitting": "交卷之后",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "作答者能看到每题对错和解析；做错的题自动进他们自己的错题。解答题由 AI 按你写的参考答案评分。",
+  "Who can take it": "谁能做",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "发布后可以放进课程当课时，或在学习市场申请上架。"
 }

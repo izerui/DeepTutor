@@ -5527,7 +5527,6 @@
   "Newest": "Neueste",
   "Nobody receives it until they join from the learning market.": "Niemand erhält es, bis er im Lernmarkt beitritt.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Niemand erhält es, bis er im Lernmarkt beitritt. Stelle es unten ein, sobald es öffentlich ist.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Niemand erhält es, bis er im Lernmarkt beitritt. Stelle es unten ein, sobald es veröffentlicht ist.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Niemand erhält es, bis er im Lernmarkt beitritt. Stelle es nach dem Veröffentlichen unter „Verwalten“ ein.",
   "Not approved": "Nicht freigegeben",
   "Not approved: {{reason}}": "Nicht freigegeben: {{reason}}",
@@ -7185,5 +7184,12 @@
   "New practice set": "Neues Übungsset",
   "Not published yet; only you can see it.": "Noch nicht veröffentlicht; nur du siehst es.",
   "learners answered it": "Lernende haben es beantwortet",
-  "Scores": "Ergebnisse"
+  "Scores": "Ergebnisse",
+  "Answering rules": "Regeln zum Beantworten",
+  "Encourages practice; suits everyday revision.": "Ermutigt zum Üben; passt zur täglichen Wiederholung.",
+  "Shows the real level; suits a mock exam.": "Zeigt das echte Niveau; passt zur Probeprüfung.",
+  "After submitting": "Nach der Abgabe",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Lernende sehen jede Antwort bewertet und mit Erklärung; ihre Fehler landen in ihren eigenen Fehlern. Freie Antworten bewertet die KI anhand deiner Musterlösung.",
+  "Who can take it": "Wer es machen kann",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Nach dem Veröffentlichen kannst du es als Lektion in einen Kurs legen oder im Lernmarkt anbieten."
 }

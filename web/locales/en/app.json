@@ -5527,7 +5527,6 @@
   "Newest": "Newest",
   "Nobody receives it until they join from the learning market.": "Nobody receives it until they join from the learning market.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Nobody receives it until they join from the learning market. List it below once it is public.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Nobody receives it until they join from the learning market. List it below once it is published.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Nobody receives it until they join from the learning market. List it from Manage once it is published.",
   "Not approved": "Not approved",
   "Not approved: {{reason}}": "Not approved: {{reason}}",
@@ -7185,5 +7184,12 @@
   "New practice set": "New practice set",
   "Not published yet; only you can see it.": "Not published yet; only you can see it.",
   "learners answered it": "learners answered it",
-  "Scores": "Scores"
+  "Scores": "Scores",
+  "Answering rules": "Answering rules",
+  "Encourages practice; suits everyday revision.": "Encourages practice; suits everyday revision.",
+  "Shows the real level; suits a mock exam.": "Shows the real level; suits a mock exam.",
+  "After submitting": "After submitting",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.",
+  "Who can take it": "Who can take it",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "After publishing, put it in a course as a lesson or list it in the learning market."
 }

@@ -5547,7 +5547,6 @@
   "Newest": "Mais recentes",
   "Nobody receives it until they join from the learning market.": "Ninguém recebe isto até se inscrever pelo mercado de aprendizagem.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Ninguém recebe isto até se inscrever pelo mercado de aprendizagem. Coloque no mercado abaixo quando estiver público.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Ninguém recebe isto até se inscrever pelo mercado de aprendizagem. Coloque no mercado abaixo quando estiver publicado.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Ninguém recebe isto até se inscrever pelo mercado de aprendizagem. Coloque no mercado em Gerenciar quando estiver publicado.",
   "Not approved": "Não aprovado",
   "Not approved: {{reason}}": "Não aprovado: {{reason}}",
@@ -7214,5 +7213,12 @@
   "New practice set": "Novo conjunto de exercícios",
   "Not published yet; only you can see it.": "Ainda não publicado; só você pode vê-lo.",
   "learners answered it": "alunos responderam",
-  "Scores": "Notas"
+  "Scores": "Notas",
+  "Answering rules": "Regras de resposta",
+  "Encourages practice; suits everyday revision.": "Incentiva a prática; serve para revisões do dia a dia.",
+  "Shows the real level; suits a mock exam.": "Mostra o nível real; serve para um simulado.",
+  "After submitting": "Depois de entregar",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Os alunos veem cada resposta corrigida com explicação; os erros vão para os erros deles. Respostas dissertativas são avaliadas pela IA com base na sua resposta de referência.",
+  "Who can take it": "Quem pode fazer",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Depois de publicar, coloque-o num curso como aula ou anuncie-o no mercado de aprendizagem."
 }

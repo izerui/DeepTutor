@@ -5571,7 +5571,6 @@
   "Newest": "Найновіші",
   "Nobody receives it until they join from the learning market.": "Ніхто не отримає це, доки не приєднається з ринку навчання.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Ніхто не отримає це, доки не приєднається з ринку навчання. Розмістіть нижче, коли це стане публічним.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Ніхто не отримає це, доки не приєднається з ринку навчання. Розмістіть нижче після публікації.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Ніхто не отримає це, доки не приєднається з ринку навчання. Після публікації розмістіть у розділі «Керувати».",
   "Not approved": "Відхилено",
   "Not approved: {{reason}}": "Відхилено: {{reason}}",
@@ -7247,5 +7246,12 @@
   "New practice set": "Новий набір вправ",
   "Not published yet; only you can see it.": "Ще не опубліковано; бачите лише ви.",
   "learners answered it": "учнів відповіли",
-  "Scores": "Результати"
+  "Scores": "Результати",
+  "Answering rules": "Правила відповідей",
+  "Encourages practice; suits everyday revision.": "Заохочує до практики; підходить для щоденного повторення.",
+  "Shows the real level; suits a mock exam.": "Показує реальний рівень; підходить для пробного іспиту.",
+  "After submitting": "Після здачі",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Учні бачать оцінку кожної відповіді з поясненням; їхні помилки потрапляють до їхніх власних помилок. Розгорнуті відповіді ШІ оцінює за вашою еталонною відповіддю.",
+  "Who can take it": "Хто може пройти",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Після публікації додайте його до курсу як урок або виставте на навчальному ринку."
 }

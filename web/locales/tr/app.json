@@ -5527,7 +5527,6 @@
   "Newest": "En yeni",
   "Nobody receives it until they join from the learning market.": "Öğrenme Pazarı'ndan kaydolana kadar kimse bunu almaz.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Öğrenme Pazarı'ndan kaydolana kadar kimse bunu almaz. Herkese açık olduğunda aşağıdan listeleyin.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Öğrenme Pazarı'ndan kaydolana kadar kimse bunu almaz. Yayınlandığında aşağıdan listeleyin.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Öğrenme Pazarı'ndan kaydolana kadar kimse bunu almaz. Yayınlandığında Yönet bölümünden listeleyin.",
   "Not approved": "Onaylanmadı",
   "Not approved: {{reason}}": "Onaylanmadı: {{reason}}",
@@ -7185,5 +7184,12 @@
   "New practice set": "Yeni alıştırma seti",
   "Not published yet; only you can see it.": "Henüz yayımlanmadı; yalnızca sen görebilirsin.",
   "learners answered it": "öğrenci cevapladı",
-  "Scores": "Puanlar"
+  "Scores": "Puanlar",
+  "Answering rules": "Cevaplama kuralları",
+  "Encourages practice; suits everyday revision.": "Alıştırmayı teşvik eder; günlük tekrara uygundur.",
+  "Shows the real level; suits a mock exam.": "Gerçek seviyeyi gösterir; deneme sınavına uygundur.",
+  "After submitting": "Teslim ettikten sonra",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Öğrenciler her cevabın doğru ya da yanlış olduğunu açıklamasıyla görür; yanlışları kendi hatalarına eklenir. Yazılı cevapları yapay zekâ, senin örnek cevabına göre puanlar.",
+  "Who can take it": "Kimler çözebilir",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Yayımladıktan sonra bir kursa ders olarak ekleyebilir ya da öğrenme pazarında listeleyebilirsin."
 }

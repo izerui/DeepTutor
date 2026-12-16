@@ -5513,7 +5513,6 @@
   "Newest": "Les plus récents",
   "Nobody receives it until they join from the learning market.": "Personne ne le reçoit avant de le rejoindre depuis le marché.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Personne ne le reçoit avant de le rejoindre depuis le marché. Publiez-le ci-dessous une fois public.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Personne ne le reçoit avant de le rejoindre depuis le marché. Publiez-le ci-dessous une fois mis en ligne.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Personne ne le reçoit avant de le rejoindre depuis le marché. Une fois mis en ligne, publiez-le depuis Gérer.",
   "Not approved": "Refusé",
   "Not approved: {{reason}}": "Refusé : {{reason}}",
@@ -7214,5 +7213,12 @@
   "New practice set": "Nouvelle série d'exercices",
   "Not published yet; only you can see it.": "Pas encore publiée ; vous seul la voyez.",
   "learners answered it": "apprenants y ont répondu",
-  "Scores": "Notes"
+  "Scores": "Notes",
+  "Answering rules": "Règles de réponse",
+  "Encourages practice; suits everyday revision.": "Encourage la pratique ; convient aux révisions courantes.",
+  "Shows the real level; suits a mock exam.": "Montre le niveau réel ; convient à un examen blanc.",
+  "After submitting": "Après la remise",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Les apprenants voient chaque réponse corrigée avec son explication ; leurs erreurs vont dans leurs propres erreurs. Les réponses rédigées sont notées par l'IA selon votre réponse de référence.",
+  "Who can take it": "Qui peut la faire",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Après publication, ajoutez-la à un cours comme leçon ou proposez-la sur le marché d'apprentissage."
 }

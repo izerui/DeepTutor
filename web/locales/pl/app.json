@@ -5571,7 +5571,6 @@
   "Newest": "Najnowsze",
   "Nobody receives it until they join from the learning market.": "Nikt tego nie otrzyma, dopóki nie dołączy z rynku nauki.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Nikt tego nie otrzyma, dopóki nie dołączy z rynku nauki. Wystaw to poniżej, gdy będzie publiczne.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Nikt tego nie otrzyma, dopóki nie dołączy z rynku nauki. Wystaw to poniżej po opublikowaniu.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Nikt tego nie otrzyma, dopóki nie dołączy z rynku nauki. Po opublikowaniu wystaw to w sekcji Zarządzaj.",
   "Not approved": "Odrzucono",
   "Not approved: {{reason}}": "Odrzucono: {{reason}}",
@@ -7247,5 +7246,12 @@
   "New practice set": "Nowy zestaw ćwiczeń",
   "Not published yet; only you can see it.": "Jeszcze nieopublikowany; widzisz go tylko ty.",
   "learners answered it": "uczących się odpowiedziało",
-  "Scores": "Wyniki"
+  "Scores": "Wyniki",
+  "Answering rules": "Zasady odpowiadania",
+  "Encourages practice; suits everyday revision.": "Zachęca do ćwiczeń; pasuje do codziennych powtórek.",
+  "Shows the real level; suits a mock exam.": "Pokazuje rzeczywisty poziom; pasuje do egzaminu próbnego.",
+  "After submitting": "Po oddaniu",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Uczący się widzą ocenę każdej odpowiedzi z wyjaśnieniem; ich błędy trafiają do ich własnych błędów. Odpowiedzi opisowe ocenia AI według twojej odpowiedzi wzorcowej.",
+  "Who can take it": "Kto może go rozwiązać",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Po opublikowaniu dodaj go do kursu jako lekcję albo zgłoś na rynek nauki."
 }

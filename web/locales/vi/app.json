@@ -5507,7 +5507,6 @@
   "Newest": "Mới nhất",
   "Nobody receives it until they join from the learning market.": "Chỉ những ai đăng ký học từ Chợ học tập mới nhận được nội dung này.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Chỉ những ai đăng ký học từ Chợ học tập mới nhận được nội dung này. Sau khi công khai, hãy đăng lên chợ ở bên dưới.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Chỉ những ai đăng ký học từ Chợ học tập mới nhận được nội dung này. Sau khi xuất bản, hãy đăng lên chợ ở bên dưới.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Chỉ những ai đăng ký học từ Chợ học tập mới nhận được nội dung này. Sau khi xuất bản, hãy đăng lên chợ trong mục Quản lý.",
   "Not approved": "Không được duyệt",
   "Not approved: {{reason}}": "Không được duyệt: {{reason}}",
@@ -7156,5 +7155,12 @@
   "New practice set": "Bộ luyện tập mới",
   "Not published yet; only you can see it.": "Chưa xuất bản; chỉ bạn nhìn thấy.",
   "learners answered it": "người học đã làm",
-  "Scores": "Điểm"
+  "Scores": "Điểm",
+  "Answering rules": "Quy tắc làm bài",
+  "Encourages practice; suits everyday revision.": "Khuyến khích luyện nhiều; hợp để ôn tập hằng ngày.",
+  "Shows the real level; suits a mock exam.": "Cho thấy trình độ thật; hợp cho bài thi thử.",
+  "After submitting": "Sau khi nộp bài",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Người làm bài thấy từng câu đúng sai kèm lời giải; câu sai tự vào mục câu sai của họ. Câu tự luận do AI chấm theo đáp án mẫu của bạn.",
+  "Who can take it": "Ai có thể làm",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Sau khi xuất bản, có thể đưa vào khóa học làm bài học hoặc đăng lên chợ học tập."
 }

@@ -5547,7 +5547,6 @@
   "Newest": "Più recenti",
   "Nobody receives it until they join from the learning market.": "Nessuno lo riceve finché non si iscrive dal mercato dell'apprendimento.",
   "Nobody receives it until they join from the learning market. List it below once it is public.": "Nessuno lo riceve finché non si iscrive dal mercato dell'apprendimento. Una volta reso pubblico, mettilo nel mercato qui sotto.",
-  "Nobody receives it until they join from the learning market. List it below once it is published.": "Nessuno lo riceve finché non si iscrive dal mercato dell'apprendimento. Una volta pubblicato, mettilo nel mercato qui sotto.",
   "Nobody receives it until they join from the learning market. List it from Manage once it is published.": "Nessuno lo riceve finché non si iscrive dal mercato dell'apprendimento. Una volta pubblicato, mettilo nel mercato da Gestisci.",
   "Not approved": "Non approvato",
   "Not approved: {{reason}}": "Non approvato: {{reason}}",
@@ -7214,5 +7213,12 @@
   "New practice set": "Nuova raccolta di esercizi",
   "Not published yet; only you can see it.": "Non ancora pubblicata; solo tu puoi vederla.",
   "learners answered it": "studenti hanno risposto",
-  "Scores": "Punteggi"
+  "Scores": "Punteggi",
+  "Answering rules": "Regole di risposta",
+  "Encourages practice; suits everyday revision.": "Incoraggia la pratica; adatta al ripasso quotidiano.",
+  "Shows the real level; suits a mock exam.": "Mostra il livello reale; adatta a una simulazione d'esame.",
+  "After submitting": "Dopo la consegna",
+  "Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.": "Gli studenti vedono ogni risposta corretta con la spiegazione; gli errori finiscono tra i loro errori. Le risposte aperte sono valutate dall'IA secondo la tua risposta di riferimento.",
+  "Who can take it": "Chi può farla",
+  "After publishing, put it in a course as a lesson or list it in the learning market.": "Dopo la pubblicazione, inseriscila in un corso come lezione o proponila nel mercato."
 }

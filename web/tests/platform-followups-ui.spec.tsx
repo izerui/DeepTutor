@@ -318,6 +318,29 @@ it("has no deadline or answer-timing setting, saves none and publishes for joine
   expect(saved).not.toHaveProperty("reveal");
 });
 
+// ── the editor laid out like the prototype (practice-sets.html 我出的练习 · 编辑) ──
+
+it("keeps the questions on the left and the answering rules beside them, scoring chosen by its reason", async () => {
+  const draft = { id: "ps_1", title: "Week 1 quiz", description: "", status: "draft", current_revision: 0,
+    reveal: "after_submit", created_at: 1, updated_at: 1, attempts_limit: null, score_mode: "best",
+    questions: [{ question_id: "q1", question: "1 + 1", question_type: "short_answer", options: {}, correct_answer: "2", points: 1 }] };
+  practice.getSet.mockResolvedValue(draft);
+  practice.updateSet.mockResolvedValue({ ...draft, score_mode: "first" });
+  render(<SetEditor setId="ps_1" onChanged={vi.fn()} onDeleted={vi.fn()} />);
+  const rules = await screen.findByRole("complementary", { name: "Answering rules" });
+  expect(within(rules).getByText("Draft")).toBeTruthy();
+  const best = within(rules).getByRole("radio", { name: /The best attempt/ }) as HTMLInputElement;
+  expect(best.checked).toBe(true);
+  expect(within(rules).getByText("Encourages practice; suits everyday revision.")).toBeTruthy();
+  expect(within(rules).getByText("Shows the real level; suits a mock exam.")).toBeTruthy();
+  expect(within(rules).getByText("After submitting")).toBeTruthy();
+  fireEvent.click(within(rules).getByRole("radio", { name: /Only the first attempt/ }));
+  expect(screen.queryByRole("complementary", { name: "Questions" })).toBeNull();
+  expect(screen.getByDisplayValue("1 + 1")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+  await waitFor(() => expect(practice.updateSet.mock.calls[0][1]).toMatchObject({ score_mode: "first" }));
+});
+
 // ── downloads with the sign-in credentials ──
 
 it("downloads through the authenticated fetch and saves the blob under the server's name", async () => {

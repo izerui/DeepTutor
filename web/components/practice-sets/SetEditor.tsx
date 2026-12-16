@@ -124,11 +124,15 @@ export function SetEditor({
     patch({ questions: draft.questions.map((q, i) => (i === index ? question : q)) });
   const addQuestions = (questions: PracticeQuestion[]) => patch({ questions: [...draft.questions, ...questions] });
 
+  const published = saved.current_revision > 0;
   return (
+    // Prototype practice-sets.html 我出的练习 · 编辑: the title, its state and the
+    // save / publish actions on top; the questions on the left; the answering
+    // rules, what happens after submitting and who can take it on the right.
     <fieldset disabled={busy} className="min-w-0 space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <input
-          className={`${inputClass} max-w-md text-[15px] font-semibold`}
+          className={`${inputClass} h-12 min-w-0 basis-full border-transparent bg-transparent font-serif text-[24px] font-bold sm:flex-1 sm:basis-0`}
           value={draft.title}
           maxLength={200}
           aria-label={t("Title")}
@@ -154,126 +158,157 @@ export function SetEditor({
             }
           >
             <Send size={13} />
-            {saved.current_revision > 0 ? t("Publish new version") : t("Publish")}
+            {published ? t("Publish new version") : t("Publish")}
           </button>
         </div>
       </div>
       <p className={hintClass}>
-        {saved.current_revision > 0
+        {published
           ? t("Published v{{revision}}. Changes reach learners only after you publish a new version; earlier submissions keep their version.", { revision: saved.current_revision })
           : t("Draft. Learners see nothing until you publish.")}
       </p>
-      {saved.current_revision === 0 && (
-        <p className={hintClass}>
-          {t("Nobody receives it until they join from the learning market. List it below once it is published.")}
-        </p>
-      )}
       {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
       {notice && <p role="status" className="text-[12px] text-[var(--muted-foreground)]">{notice}</p>}
-      {courseId && saved.status === "published" && saved.current_revision > 0 && (
+      {courseId && saved.status === "published" && published && (
         <AddToCourse courseId={courseId} setId={setId} />
       )}
 
-      <section className={sectionClass}>
-        <textarea
-          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-3 text-[13px]"
-          rows={2}
-          maxLength={4000}
-          placeholder={t("Instructions for learners (optional)")}
-          value={draft.description}
-          onChange={(e) => patch({ description: e.target.value })}
-        />
-        <div className="flex flex-wrap gap-4 text-[12.5px]">
-          <label className="flex items-center gap-2">
-            {t("Attempts allowed")}
-            <input
-              type="number"
-              min={1}
-              max={100}
-              placeholder={t("No limit")}
-              className="h-8 w-24 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
-              value={draft.attempts_limit ?? ""}
-              onChange={(e) => patch({ attempts_limit: e.target.value ? Math.max(1, Math.min(100, Number(e.target.value))) : null })}
+      <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_300px]">
+        <div className="min-w-0 space-y-4">
+          <section className={sectionClass}>
+            <textarea
+              className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-3 text-[13px]"
+              rows={2}
+              maxLength={4000}
+              aria-label={t("Instructions for learners (optional)")}
+              placeholder={t("Instructions for learners (optional)")}
+              value={draft.description}
+              onChange={(e) => patch({ description: e.target.value })}
             />
-          </label>
-          <label className="flex items-center gap-2">
-            {t("Score counts")}
-            <select
-              className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
-              value={draft.score_mode ?? "best"}
-              onChange={(e) => patch({ score_mode: e.target.value as ScoreMode })}
-            >
-              <option value="best">{t("The best attempt")}</option>
-              <option value="first">{t("Only the first attempt")}</option>
-            </select>
-          </label>
+          </section>
+
+          <section className={sectionClass}>
+            <h3 className={titleClass}>
+              {t("Questions")} <span className="text-[var(--muted-foreground)]">({draft.questions.length})</span>
+            </h3>
+            <ol className="space-y-3">
+              {draft.questions.map((question, index) => (
+                <QuestionEditor
+                  key={`${question.question_id}-${index}`}
+                  index={index}
+                  question={question}
+                  onChange={(next) => setQuestion(index, next)}
+                  onRemove={() => patch({ questions: draft.questions.filter((_, i) => i !== index) })}
+                />
+              ))}
+            </ol>
+            <div className="flex flex-wrap gap-2 border-t border-[var(--border)] pt-3">
+              <button type="button" className={actionClass} onClick={() => addQuestions([blankQuestion()])}>
+                <Plus size={13} />
+                {t("Add a question")}
+              </button>
+              <button type="button" className={actionClass} onClick={() => setPicking(true)}>
+                <BookOpen size={13} />
+                {t("Pick from my question bank")}
+              </button>
+            </div>
+            <GeneratePanel onGenerated={addQuestions} onError={setError} />
+          </section>
+
+          {published && <SetResults setId={setId} />}
         </div>
-      </section>
 
-      <section className={sectionClass}>
-        <h3 className={titleClass}>
-          {t("Questions")} <span className="text-[var(--muted-foreground)]">({draft.questions.length})</span>
-        </h3>
-        <ol className="space-y-3">
-          {draft.questions.map((question, index) => (
-            <QuestionEditor
-              key={`${question.question_id}-${index}`}
-              index={index}
-              question={question}
-              onChange={(next) => setQuestion(index, next)}
-              onRemove={() => patch({ questions: draft.questions.filter((_, i) => i !== index) })}
-            />
-          ))}
-        </ol>
-        <div className="flex flex-wrap gap-2 border-t border-[var(--border)] pt-3">
-          <button type="button" className={actionClass} onClick={() => addQuestions([blankQuestion()])}>
-            <Plus size={13} />
-            {t("Add a question")}
-          </button>
-          <button type="button" className={actionClass} onClick={() => setPicking(true)}>
-            <BookOpen size={13} />
-            {t("Pick from my question bank")}
-          </button>
-        </div>
-        <GeneratePanel onGenerated={addQuestions} onError={setError} />
-      </section>
+        <aside aria-label={t("Answering rules")} className="min-w-0 space-y-4">
+          <section className={sectionClass}>
+            <h3 className={`${titleClass} flex items-center gap-2`}>
+              {t("Answering rules")}
+              <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${saved.status === "published"
+                ? "bg-success-surface text-success-foreground" : "bg-[var(--muted)] text-[var(--muted-foreground)]"}`}>
+                {t(saved.status === "published" ? "Published" : saved.status === "archived" ? "Archived" : "Draft")}
+              </span>
+            </h3>
+            <label className="block space-y-1 text-[13px]">
+              <span className="block text-[var(--muted-foreground)]">{t("Attempts allowed")}</span>
+              <input
+                type="number"
+                min={1}
+                max={100}
+                placeholder={t("No limit")}
+                className="h-9 w-28 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2"
+                value={draft.attempts_limit ?? ""}
+                onChange={(e) => patch({ attempts_limit: e.target.value ? Math.max(1, Math.min(100, Number(e.target.value))) : null })}
+              />
+            </label>
+            <fieldset className="space-y-2">
+              <legend className="mb-1 text-[13px] text-[var(--muted-foreground)]">{t("Score counts")}</legend>
+              {([
+                ["best", "The best attempt", "Encourages practice; suits everyday revision."],
+                ["first", "Only the first attempt", "Shows the real level; suits a mock exam."],
+              ] as [ScoreMode, string, string][]).map(([mode, label, reason]) => {
+                const chosen = (draft.score_mode ?? "best") === mode;
+                return (
+                  <label key={mode} className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2.5 text-[13px] transition-colors ${chosen
+                    ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_6%,var(--card))]" : "border-[var(--border)] hover:border-[var(--border-hover)]"}`}>
+                    <input type="radio" name={`score-mode-${setId}`} className="mt-0.5 accent-[var(--primary)]" checked={chosen}
+                      onChange={() => patch({ score_mode: mode })} />
+                    <span>
+                      <span className="block font-semibold text-[var(--foreground)]">{t(label)}</span>
+                      <span className="block text-[12px] text-[var(--muted-foreground)]">{t(reason)}</span>
+                    </span>
+                  </label>
+                );
+              })}
+            </fieldset>
+          </section>
 
-      {saved.current_revision > 0 && (
-        <section className={sectionClass}>
-          <ListingPanel kind="practice_set" itemId={setId} onChanged={onChanged} />
-        </section>
-      )}
+          <section className={sectionClass}>
+            <h3 className={titleClass}>{t("After submitting")}</h3>
+            <p className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+              {t("Learners see each answer marked with its explanation; their wrong answers go to their own mistakes. Written answers are graded by AI against your reference answer.")}
+            </p>
+          </section>
 
-      {saved.current_revision > 0 && <SetResults setId={setId} />}
+          <section className={sectionClass}>
+            <h3 className={titleClass}>{t("Who can take it")}</h3>
+            {published ? (
+              <ListingPanel kind="practice_set" itemId={setId} onChanged={onChanged} />
+            ) : (
+              <p className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+                {t("After publishing, put it in a course as a lesson or list it in the learning market.")}
+              </p>
+            )}
+          </section>
 
-      <div className="flex flex-wrap gap-2">
-        {saved.current_revision === 0 ? (
-          <button
-            type="button"
-            className={actionClass}
-            onClick={() => {
-              if (window.confirm(t("Delete this practice set?"))) void run(() => deleteSet(setId).then(onDeleted));
-            }}
-          >
-            <Trash2 size={13} />
-            {t("Delete")}
-          </button>
-        ) : (
-          saved.status !== "archived" && (
-            <button
-              type="button"
-              className={actionClass}
-              onClick={() => {
-                if (window.confirm(t("Archive this practice set? Learners can no longer answer it; results are kept."))) {
-                  void run(() => archiveSet(setId));
-                }
-              }}
-            >
-              <Archive size={13} />
-              {t("Archive")}
-            </button>
-          )
-        )}
+          <div className="flex flex-wrap gap-2">
+            {saved.current_revision === 0 ? (
+              <button
+                type="button"
+                className={actionClass}
+                onClick={() => {
+                  if (window.confirm(t("Delete this practice set?"))) void run(() => deleteSet(setId).then(onDeleted));
+                }}
+              >
+                <Trash2 size={13} />
+                {t("Delete")}
+              </button>
+            ) : (
+              saved.status !== "archived" && (
+                <button
+                  type="button"
+                  className={actionClass}
+                  onClick={() => {
+                    if (window.confirm(t("Archive this practice set? Learners can no longer answer it; results are kept."))) {
+                      void run(() => archiveSet(setId));
+                    }
+                  }}
+                >
+                  <Archive size={13} />
+                  {t("Archive")}
+                </button>
+              )
+            )}
+          </div>
+        </aside>
       </div>
 
       <QuestionBankPicker
