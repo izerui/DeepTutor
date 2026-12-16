@@ -10,7 +10,8 @@ from deeptutor.api import main as api_main
 def test_cors_allows_remote_http_origins_when_auth_disabled(
     monkeypatch,
 ) -> None:
-    monkeypatch.delenv("AUTH_ENABLED", raising=False)
+    # Explicitly off: the developer's own auth settings file may turn it on.
+    monkeypatch.setenv("AUTH_ENABLED", "false")
     monkeypatch.delenv("CORS_ORIGIN", raising=False)
     monkeypatch.delenv("CORS_ORIGINS", raising=False)
     monkeypatch.setenv("FRONTEND_PORT", "3782")
