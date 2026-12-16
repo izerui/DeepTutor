@@ -5266,7 +5266,6 @@
   "Not submitted": "제출 안 함",
   "Option keys, e.g. B or A,C": "선택지 기호(예: B 또는 A,C)",
   "Partly correct": "부분 정답",
-  "Pick a practice set or create one.": "연습 세트를 선택하거나 새로 만드세요.",
   "Pick from my question bank": "내 문제 은행에서 고르기",
   "Points": "배점",
   "Practice set not found.": "연습 세트를 찾을 수 없습니다.",
@@ -7152,5 +7151,10 @@
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "제출한 세트에서 틀린 문제는 오답으로 들어가 오늘의 복습에 추가됩니다.",
   "Wrong {{count}} times_other": "{{count}}번 틀림",
   "The map did not load": "지도를 불러오지 못했습니다",
-  "The network dropped or the service is briefly unavailable. Your progress is safe.": "네트워크가 끊겼거나 서비스를 잠시 사용할 수 없습니다. 진행 상황은 그대로 남아 있습니다."
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "네트워크가 끊겼거나 서비스를 잠시 사용할 수 없습니다. 진행 상황은 그대로 남아 있습니다.",
+  "Back to my practice sets": "내 연습 세트로 돌아가기",
+  "New practice set": "새 연습 세트",
+  "Not published yet; only you can see it.": "아직 게시하지 않았습니다. 나만 볼 수 있습니다.",
+  "learners answered it": "명이 풀었습니다",
+  "Scores": "성적"
 }

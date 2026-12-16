@@ -5255,7 +5255,6 @@
   "Not submitted": "未提出",
   "Option keys, e.g. B or A,C": "選択肢の記号（例：B または A,C）",
   "Partly correct": "部分正解",
-  "Pick a practice set or create one.": "練習セットを選択するか、新規作成してください。",
   "Pick from my question bank": "マイ問題バンクから選ぶ",
   "Points": "配点",
   "Practice set not found.": "練習セットが見つかりません。",
@@ -7152,5 +7151,10 @@
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "提出したセットで間違えた問題は、間違えた問題に入り、今日の復習に並びます。",
   "Wrong {{count}} times_other": "{{count}} 回間違い",
   "The map did not load": "マップを読み込めませんでした",
-  "The network dropped or the service is briefly unavailable. Your progress is safe.": "ネットワークが切れたか、サービスが一時的に利用できません。進捗は失われません。"
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "ネットワークが切れたか、サービスが一時的に利用できません。進捗は失われません。",
+  "Back to my practice sets": "自分の練習セットに戻る",
+  "New practice set": "新しい練習セット",
+  "Not published yet; only you can see it.": "まだ公開していません。あなただけが見られます。",
+  "learners answered it": "人が解答済み",
+  "Scores": "成績"
 }

@@ -5275,7 +5275,6 @@
   "Not submitted": "Nincs beküldve",
   "Option keys, e.g. B or A,C": "Válaszbetűk, pl. B vagy A,C",
   "Partly correct": "Részben helyes",
-  "Pick a practice set or create one.": "Válasszon egy feladatsort, vagy hozzon létre egyet.",
   "Pick from my question bank": "Választás a kérdésbankomból",
   "Points": "Pontszám",
   "Practice set not found.": "A feladatsor nem található.",
@@ -7181,5 +7180,10 @@
   "Wrong {{count}} times_one": "{{count}} hiba",
   "Wrong {{count}} times_other": "{{count}} hiba",
   "The map did not load": "A térkép nem töltődött be",
-  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Megszakadt a hálózat, vagy a szolgáltatás átmenetileg nem érhető el. A haladásod megmarad."
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Megszakadt a hálózat, vagy a szolgáltatás átmenetileg nem érhető el. A haladásod megmarad.",
+  "Back to my practice sets": "Vissza a feladatsoraimhoz",
+  "New practice set": "Új feladatsor",
+  "Not published yet; only you can see it.": "Még nincs közzétéve; csak te látod.",
+  "learners answered it": "tanuló válaszolt rá",
+  "Scores": "Eredmények"
 }

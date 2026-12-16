@@ -5319,7 +5319,6 @@
   "Not submitted": "Не надіслано",
   "Option keys, e.g. B or A,C": "Літери варіантів, напр. B або A,C",
   "Partly correct": "Частково правильно",
-  "Pick a practice set or create one.": "Виберіть набір або створіть новий.",
   "Pick from my question bank": "Вибрати з мого банку питань",
   "Points": "Бали",
   "Practice set not found.": "Набір вправ не знайдено.",
@@ -7243,5 +7242,10 @@
   "Wrong {{count}} times_many": "{{count}} помилок",
   "Wrong {{count}} times_other": "{{count}} помилки",
   "The map did not load": "Мапу не вдалося завантажити",
-  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Мережа перервалася або сервіс тимчасово недоступний. Ваш прогрес збережено."
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Мережа перервалася або сервіс тимчасово недоступний. Ваш прогрес збережено.",
+  "Back to my practice sets": "Назад до моїх наборів вправ",
+  "New practice set": "Новий набір вправ",
+  "Not published yet; only you can see it.": "Ще не опубліковано; бачите лише ви.",
+  "learners answered it": "учнів відповіли",
+  "Scores": "Результати"
 }

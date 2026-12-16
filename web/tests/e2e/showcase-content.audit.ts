@@ -212,6 +212,18 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await author.close()
   })
 
+  await test.step("one's own practice sets are cards that open the editor", async () => {
+    await open(page, '/practice-sets?tab=mine')
+    const card = page.getByTestId('my-set-card').filter({ hasText: '极限计算专项' })
+    await shown(page, '/practice-sets?tab=mine', card)
+    await expect.soft(card).toContainText(/还没发布|Not published yet/)
+    await card.getByRole('button', { name: /^(编辑|Edit)$/ }).click()
+    const back = page.getByRole('button', { name: /^(返回我出的练习|Back to my practice sets)$/ })
+    await expect(back).toBeVisible({ timeout: 30_000 })
+    await back.click()
+    await expect(page.getByTestId('my-set-card').first()).toBeVisible()
+  })
+
   await test.step('books show their covers', async () => {
     await open(page, '/learning/books')
     // Library cards only; the "Continue reading" lead also wears a cover once a book is read.

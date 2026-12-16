@@ -5295,7 +5295,6 @@
   "Not submitted": "Não enviado",
   "Option keys, e.g. B or A,C": "Letras das opções, ex.: B ou A,C",
   "Partly correct": "Parcialmente correta",
-  "Pick a practice set or create one.": "Escolha uma lista de exercícios ou crie uma.",
   "Pick from my question bank": "Escolher do meu banco de questões",
   "Points": "Pontos",
   "Practice set not found.": "Lista de exercícios não encontrada.",
@@ -7210,5 +7209,10 @@
   "Wrong {{count}} times_many": "{{count}} erros",
   "Wrong {{count}} times_other": "{{count}} erros",
   "The map did not load": "O mapa não carregou",
-  "The network dropped or the service is briefly unavailable. Your progress is safe.": "A rede caiu ou o serviço está temporariamente indisponível. Seu progresso está salvo."
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "A rede caiu ou o serviço está temporariamente indisponível. Seu progresso está salvo.",
+  "Back to my practice sets": "Voltar aos meus conjuntos de exercícios",
+  "New practice set": "Novo conjunto de exercícios",
+  "Not published yet; only you can see it.": "Ainda não publicado; só você pode vê-lo.",
+  "learners answered it": "alunos responderam",
+  "Scores": "Notas"
 }

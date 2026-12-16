@@ -133,6 +133,32 @@ it("lays practice sets out like the prototype: a side menu with counts, the part
   expect(within(menu).getByRole("button", { name: /My practice sets/ }).getAttribute("aria-current")).toBe("page");
 });
 
+it("shows one's own sets as cards that open the editor full width (prototype practice-sets.html 我出的练习)", async () => {
+  search.value = "tab=mine";
+  practice.listAssigned.mockResolvedValue([]);
+  practice.listMySets.mockResolvedValue([
+    { id: "set_pub", title: "Limits drill", status: "published", current_revision: 2, attempts_limit: 3, score_mode: "first", submitted_students: 4 },
+    { id: "set_draft", title: "Series draft", status: "draft", current_revision: 0, attempts_limit: null, score_mode: "best" },
+  ]);
+  render(<PracticeSetsHub />);
+  const cards = await screen.findAllByTestId("my-set-card");
+  expect(cards).toHaveLength(2);
+  const published = within(cards[0]);
+  expect(published.getByText("Limits drill")).toBeTruthy();
+  expect(published.getByText("Published")).toBeTruthy();
+  expect(published.getByText("At most 3 attempts · Score counts: first attempt")).toBeTruthy();
+  expect(published.getByText("4")).toBeTruthy();
+  expect(published.getByRole("link", { name: "Scores" }).getAttribute("href")).toBe("/practice-sets/results?set=set_pub");
+  const draft = within(cards[1]);
+  expect(draft.getByText("Not published yet; only you can see it.")).toBeTruthy();
+  expect(draft.queryByRole("link", { name: "Scores" })).toBeNull();
+  fireEvent.click(draft.getByRole("button", { name: "Edit" }));
+  expect(screen.getByText("edit set_draft")).toBeTruthy();
+  expect(screen.queryByTestId("my-set-card")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Back to my practice sets" }));
+  expect(await screen.findAllByTestId("my-set-card")).toHaveLength(2);
+});
+
 it("opens a sent set from its link for a learner", async () => {
   search.value = "set=set_r";
   practice.listAssigned.mockResolvedValue([]);

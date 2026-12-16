@@ -5275,7 +5275,6 @@
   "Not submitted": "未提交",
   "Option keys, e.g. B or A,C": "选项字母，如 B 或 A,C",
   "Partly correct": "部分正确",
-  "Pick a practice set or create one.": "选择或新建一个练习集。",
   "Pick from my question bank": "从我的题库挑题",
   "Points": "分值",
   "Practice set not found.": "找不到这个练习集。",
@@ -7181,5 +7180,10 @@
   "Wrong {{count}} times_one": "错 {{count}} 次",
   "Wrong {{count}} times_other": "错 {{count}} 次",
   "The map did not load": "地图没加载出来",
-  "The network dropped or the service is briefly unavailable. Your progress is safe.": "网络中断或服务暂时不可用，你的进度不会丢。"
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "网络中断或服务暂时不可用，你的进度不会丢。",
+  "Back to my practice sets": "返回我出的练习",
+  "New practice set": "新建练习集",
+  "Not published yet; only you can see it.": "还没发布，只有你看得到。",
+  "learners answered it": "人作答过",
+  "Scores": "成绩"
 }

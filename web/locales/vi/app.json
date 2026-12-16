@@ -5255,7 +5255,6 @@
   "Not submitted": "Chưa nộp",
   "Option keys, e.g. B or A,C": "Ký hiệu đáp án, ví dụ B hoặc A,C",
   "Partly correct": "Đúng một phần",
-  "Pick a practice set or create one.": "Chọn một bộ bài tập hoặc tạo mới.",
   "Pick from my question bank": "Chọn từ ngân hàng câu hỏi của tôi",
   "Points": "Điểm",
   "Practice set not found.": "Không tìm thấy bộ bài tập.",
@@ -7152,5 +7151,10 @@
   "Questions you get wrong in a submitted set go to your mistakes and into today's review.": "Những câu bạn làm sai trong bộ đã nộp sẽ vào mục câu sai và được xếp vào ôn tập hôm nay.",
   "Wrong {{count}} times_other": "Sai {{count}} lần",
   "The map did not load": "Không tải được bản đồ",
-  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Mạng bị gián đoạn hoặc dịch vụ tạm thời không khả dụng. Tiến độ của bạn vẫn được giữ."
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Mạng bị gián đoạn hoặc dịch vụ tạm thời không khả dụng. Tiến độ của bạn vẫn được giữ.",
+  "Back to my practice sets": "Quay lại bộ luyện tập của tôi",
+  "New practice set": "Bộ luyện tập mới",
+  "Not published yet; only you can see it.": "Chưa xuất bản; chỉ bạn nhìn thấy.",
+  "learners answered it": "người học đã làm",
+  "Scores": "Điểm"
 }

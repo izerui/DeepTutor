@@ -209,68 +209,91 @@ function AuthorView({ initialSet, courseParam }: { initialSet: string | null; co
     }
   };
 
+  if (selected) {
+    // Prototype practice-sets.html: the editor takes the page, with a way back to the cards.
+    return (
+      <div className="space-y-3">
+        <button type="button" className={actionClass} onClick={() => { setSelected(null); refresh(); }}>
+          {t("Back to my practice sets")}
+        </button>
+        <SetEditor key={selected} setId={selected} onChanged={refresh} onDeleted={() => { setSelected(null); refresh(); }}
+          // Follow-ups §3: ``&course=`` (from a course's report) goes with that set, so it can be added to the course.
+          courseId={courseParam && selected === initialSet ? courseParam : null} />
+      </div>
+    );
+  }
   return (
-    <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
-      <aside className="space-y-3">
-        <form
-          className="flex gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (title.trim()) void create();
-          }}
-        >
-          <input
-            className={inputClass}
-            value={title}
-            maxLength={200}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder={t("New practice set title")}
-          />
-          <button type="submit" className={primaryClass} disabled={!title.trim()} aria-label={t("Create")}>
-            <Plus size={14} />
-          </button>
-        </form>
-        {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
-        {sets === null ? (
-          <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
-        ) : sets.length === 0 ? (
-          <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No practice sets yet.")}</p>
-        ) : (
-          <ul className="space-y-1">
-            {sets.map((set) => (
-              <li key={set.id}>
-                <button
-                  type="button"
-                  onClick={() => setSelected(set.id)}
-                  className={`w-full rounded-sm px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)] ${
-                    selected === set.id ? "bg-[var(--muted)]" : ""
-                  }`}
-                >
-                  <span className="block truncate font-medium text-[var(--foreground)]">{set.title}</span>
-                  <span className="text-[12px] text-[var(--muted-foreground)]">
+    <div className="space-y-4">
+      <form
+        className="flex max-w-md gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (title.trim()) void create();
+        }}
+      >
+        <input
+          className={inputClass}
+          value={title}
+          maxLength={200}
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder={t("New practice set title")}
+          aria-label={t("New practice set title")}
+        />
+        <button type="submit" className={`${primaryClass} inline-flex shrink-0 items-center gap-1.5`} disabled={!title.trim()}>
+          <Plus size={14} aria-hidden />
+          {t("New practice set")}
+        </button>
+      </form>
+      {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
+      {sets === null ? (
+        <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
+      ) : sets.length === 0 ? (
+        <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
+          <ClipboardList size={16} className="mr-2" aria-hidden />
+          {t("No practice sets yet.")}
+        </div>
+      ) : (
+        // Prototype practice-sets.html 我出的练习: a card per set — face, serif
+        // title, its rules, published or draft, how many answered, edit and scores.
+        <ul className="grid gap-4 lg:grid-cols-2">
+          {sets.map((set) => {
+            const published = set.status === "published";
+            return (
+              <li key={set.id} data-testid="my-set-card" className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
+                <div className="flex items-start gap-3">
+                  <TutorFace kind={faceForKey(`practice_set:${set.id}`)} size={40} />
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">{set.title}</p>
+                    <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
+                      {`${set.attempts_limit ? t("At most {{count}} attempts", { count: set.attempts_limit }) : t("Unlimited attempts")} · ${
+                        set.score_mode === "first" ? t("Score counts: first attempt") : t("Score counts: best attempt")}`}
+                    </p>
+                  </div>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium ${published
+                    ? "bg-success-surface text-success-foreground" : "bg-[var(--muted)] text-[var(--muted-foreground)]"}`}>
                     {t(statusLabel[set.status])}
-                    {set.current_revision > 0 && ` · v${set.current_revision}`}
-                    {set.submitted_students ? ` · ${t("{{count}} submitted", { count: set.submitted_students })}` : ""}
                   </span>
-                </button>
+                </div>
+                {published ? (
+                  <p className="flex items-baseline gap-2 text-[13px] text-[var(--muted-foreground)]">
+                    <span className="font-serif text-[30px] font-bold leading-none text-[var(--foreground)]">{set.submitted_students ?? 0}</span>
+                    {t("learners answered it")}
+                  </p>
+                ) : (
+                  <p className="text-[13px] text-[var(--muted-foreground)]">{t("Not published yet; only you can see it.")}</p>
+                )}
+                <div className="mt-auto flex items-center gap-3">
+                  <button type="button" className={actionClass} onClick={() => setSelected(set.id)}>{t("Edit")}</button>
+                  {published && (
+                    <Link href={`/practice-sets/results?set=${encodeURIComponent(set.id)}`} className={actionClass}>{t("Scores")}</Link>
+                  )}
+                </div>
               </li>
-            ))}
-          </ul>
-        )}
-        {isAdmin && <WithdrawSection />}
-      </aside>
-      <section className="min-w-0">
-        {selected ? (
-          <SetEditor key={selected} setId={selected} onChanged={refresh} onDeleted={() => { setSelected(null); refresh(); }}
-            // Follow-ups §3: ``&course=`` (from a course's report) goes with that set, so it can be added to the course.
-            courseId={courseParam && selected === initialSet ? courseParam : null} />
-        ) : (
-          <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
-            <ClipboardList size={16} className="mr-2" />
-            {t("Pick a practice set or create one.")}
-          </div>
-        )}
-      </section>
+            );
+          })}
+        </ul>
+      )}
+      {isAdmin && <WithdrawSection />}
     </div>
   );
 }

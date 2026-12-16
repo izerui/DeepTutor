@@ -5275,7 +5275,6 @@
   "Not submitted": "Gönderilmedi",
   "Option keys, e.g. B or A,C": "Seçenek harfleri, ör. B veya A,C",
   "Partly correct": "Kısmen doğru",
-  "Pick a practice set or create one.": "Bir alıştırma seti seçin veya yeni bir tane oluşturun.",
   "Pick from my question bank": "Soru bankamdan seç",
   "Points": "Puan",
   "Practice set not found.": "Alıştırma seti bulunamadı.",
@@ -7181,5 +7180,10 @@
   "Wrong {{count}} times_one": "{{count}} kez yanlış",
   "Wrong {{count}} times_other": "{{count}} kez yanlış",
   "The map did not load": "Harita yüklenemedi",
-  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Ağ bağlantısı kesildi veya hizmet kısa süreliğine kullanılamıyor. İlerlemen kaybolmaz."
+  "The network dropped or the service is briefly unavailable. Your progress is safe.": "Ağ bağlantısı kesildi veya hizmet kısa süreliğine kullanılamıyor. İlerlemen kaybolmaz.",
+  "Back to my practice sets": "Alıştırma setlerime dön",
+  "New practice set": "Yeni alıştırma seti",
+  "Not published yet; only you can see it.": "Henüz yayımlanmadı; yalnızca sen görebilirsin.",
+  "learners answered it": "öğrenci cevapladı",
+  "Scores": "Puanlar"
 }
