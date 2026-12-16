@@ -7158,5 +7158,7 @@
   "Reading progress of {{title}}": "《{{title}}》的阅读进度",
   "This chapter's quiz": "本章随堂题",
   "Wrong answers went to your mistakes in Practice.": "做错的题已进入练习的错题。",
-  "About this question: {{question}}": "关于这道题：{{question}}"
+  "About this question: {{question}}": "关于这道题：{{question}}",
+  "Leave course": "退出课程",
+  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "退出「{{title}}」？你做过的题、错题和知识点掌握记录保留在科目里，之后重新加入可以接着学。"
 }

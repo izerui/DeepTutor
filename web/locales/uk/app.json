@@ -7218,5 +7218,7 @@
   "Reading progress of {{title}}": "Прогрес читання: {{title}}",
   "This chapter's quiz": "Тест цього розділу",
   "Wrong answers went to your mistakes in Practice.": "Неправильні відповіді потрапили до помилок у Практиці.",
-  "About this question: {{question}}": "Про це питання: {{question}}"
+  "About this question: {{question}}": "Про це питання: {{question}}",
+  "Leave course": "Вийти з курсу",
+  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Вийти з «{{title}}»? Твої відповіді, помилки й засвоєння лишаться в предметах, і після повернення продовжиш."
 }

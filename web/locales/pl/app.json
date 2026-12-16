@@ -7218,5 +7218,7 @@
   "Reading progress of {{title}}": "Postęp czytania: {{title}}",
   "This chapter's quiz": "Quiz z tego rozdziału",
   "Wrong answers went to your mistakes in Practice.": "Błędne odpowiedzi trafiły do błędów w Ćwiczeniach.",
-  "About this question: {{question}}": "O tym pytaniu: {{question}}"
+  "About this question: {{question}}": "O tym pytaniu: {{question}}",
+  "Leave course": "Opuść kurs",
+  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Opuścić „{{title}}”? Twoje odpowiedzi, błędy i opanowanie zostają w przedmiotach, a po ponownym dołączeniu kontynuujesz."
 }

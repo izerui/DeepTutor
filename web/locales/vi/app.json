@@ -7130,5 +7130,7 @@
   "Reading progress of {{title}}": "Tiến độ đọc {{title}}",
   "This chapter's quiz": "Câu hỏi của chương này",
   "Wrong answers went to your mistakes in Practice.": "Các câu sai đã vào mục lỗi sai trong Luyện tập.",
-  "About this question: {{question}}": "Về câu hỏi này: {{question}}"
+  "About this question: {{question}}": "Về câu hỏi này: {{question}}",
+  "Leave course": "Rời khóa học",
+  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Rời “{{title}}”? Câu trả lời, lỗi sai và mức thành thạo vẫn nằm trong môn học của bạn, tham gia lại là học tiếp."
 }

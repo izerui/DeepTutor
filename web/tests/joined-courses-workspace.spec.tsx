@@ -15,6 +15,7 @@ const { tasks, search, t } = vi.hoisted(() => ({
   t: (key: string, values?: Record<string, unknown>) =>
     key.replace(/\{\{(\w+)\}\}/g, (_: string, name: string) => String(values?.[name] ?? "")),
 }));
+const leave = vi.hoisted(() => vi.fn());
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t, i18n: { language: "en" } }) }));
 vi.mock("@/hooks/useAuthStatus", () => ({ useAuthStatus: () => ({ isAdmin: false, enabled: true, loading: false }) }));
 vi.mock("next/navigation", () => ({
@@ -29,6 +30,7 @@ vi.mock("@/lib/tasks-api", async () => ({
 vi.mock("@/lib/catalog-api", async () => ({
   ...(await vi.importActual<typeof import("@/lib/catalog-api")>("@/lib/catalog-api")),
   listFinishedUnreviewed: vi.fn(() => Promise.resolve([])),
+  leaveItem: leave,
 }));
 vi.mock("@/components/catalog/Announcements", () => ({ AnnouncementsPanel: () => null }));
 
@@ -72,4 +74,20 @@ it("switches the lessons and the lesson with the chosen course", async () => {
   await waitFor(() => expect(within(lessons).getAllByRole("listitem").map((li) => li.textContent)).toEqual([expect.stringContaining("Sound")]));
   const detail = await screen.findByTestId("learner-lesson-detail");
   await waitFor(() => expect(within(detail).getByRole("heading", { name: "Sound" })).toBeTruthy());
+});
+
+// Prototype courses.html: "退出课程" sits in the chosen course's header; one's
+// records stay, and the course leaves the list.
+it("leaves the chosen course from its header after confirming", async () => {
+  leave.mockReset().mockResolvedValue({ ok: true });
+  const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+  render(<TasksHub />);
+  await screen.findByRole("navigation", { name: "Joined courses" });
+  tasks.listAssignedCourses.mockResolvedValue([course("c2", "Waves", [lesson("b1", "Sound")])]);
+  fireEvent.click(await screen.findByRole("button", { name: "Leave course" }));
+  expect(confirm).toHaveBeenCalled();
+  await waitFor(() => expect(leave).toHaveBeenCalledWith("course", "c1"));
+  const nav = await screen.findByRole("navigation", { name: "Joined courses" });
+  await waitFor(() => expect(within(nav).queryByRole("button", { name: /Optics/ })).toBeNull());
+  confirm.mockRestore();
 });

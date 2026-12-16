@@ -7158,5 +7158,7 @@
   "Reading progress of {{title}}": "{{title}} olvasási állapota",
   "This chapter's quiz": "A fejezet kvíze",
   "Wrong answers went to your mistakes in Practice.": "A hibás válaszok bekerültek a Gyakorlás hibái közé.",
-  "About this question: {{question}}": "Erről a kérdésről: {{question}}"
+  "About this question: {{question}}": "Erről a kérdésről: {{question}}",
+  "Leave course": "Kilépés a kurzusból",
+  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Kilépsz innen: „{{title}}”? A válaszaid, hibáid és tudásszinted a tantárgyaidban marad, és újracsatlakozva folytathatod."
 }

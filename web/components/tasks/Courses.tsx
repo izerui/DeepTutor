@@ -9,8 +9,9 @@ import { actionClass, inputClass, primaryClass } from "@/components/common/form-
 import { SourceBadge } from "@/components/common/SourceBadge";
 import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
-import { itemHref } from "@/components/catalog/catalog-format";
+import { catalogError, itemHref } from "@/components/catalog/catalog-format";
 import { AnnouncementsPanel } from "@/components/catalog/Announcements";
+import { leaveItem } from "@/lib/catalog-api";
 import { ReviewItLink, useFinishedUnreviewed } from "@/components/catalog/FinishedReview";
 import { ListingPanel } from "@/components/catalog/ListingPanel";
 import { WithdrawnBadge } from "@/components/catalog/Withdrawn";
@@ -415,6 +416,24 @@ export function LearnerCourses({
   }
   // Spec 2026-11-11 §2: a finished course one has not reviewed asks for a review.
   const finishedUnreviewed = useFinishedUnreviewed(reload);
+  // Prototype courses.html: "Leave course" in the chosen course's header.
+  const [left, setLeft] = useState(0);
+  const [leaving, setLeaving] = useState(false);
+  const [leaveError, setLeaveError] = useState("");
+  const leaveCourse = async (course: AssignedCourse) => {
+    if (!window.confirm(t("Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.", { title: course.title }))) return;
+    setLeaving(true);
+    setLeaveError("");
+    try {
+      await leaveItem("course", course.id);
+      setOpen(null);
+      setLeft((n) => n + 1);
+    } catch (err) {
+      setLeaveError(catalogError(err, t));
+    } finally {
+      setLeaving(false);
+    }
+  };
   useEffect(() => {
     listAssignedCourses()
       .catch(() => [] as AssignedCourse[])
@@ -424,7 +443,7 @@ export function LearnerCourses({
         const holder = openTaskKey ? rows.find((course) => course.tasks.some((task) => task.key === openTaskKey)) : undefined;
         if (holder) setOpen((current) => current ?? holder.id);
       });
-  }, [reload, onLoaded, openTaskKey]);
+  }, [reload, left, onLoaded, openTaskKey]);
   // Prototype courses.html: the first course is open until another is chosen.
   const active = courses.find((course) => course.id === open) ?? courses[0];
   const shown = active?.tasks.some((task) => task.key === selectedKey) ?? false;
@@ -488,8 +507,13 @@ export function LearnerCourses({
                 {t("Course introduction")}
               </Link>
             )}
+            <button type="button" disabled={leaving} onClick={() => void leaveCourse(active)}
+              className="inline-flex h-8 items-center rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 text-[13px] font-medium text-destructive hover:border-[var(--border-hover)] disabled:cursor-not-allowed disabled:opacity-50">
+              {t("Leave course")}
+            </button>
           </span>
         </header>
+        {leaveError && <p role="alert" className="text-[12px] text-destructive">{leaveError}</p>}
         {!active.unavailable && finishedUnreviewed("course", active.id) && <ReviewItLink kind="course" id={active.id} />}
         {active.unavailable && (
           // Audit fix B §2: kept among what one learns, with why, instead of vanishing.
