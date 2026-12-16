@@ -18,3 +18,11 @@ it("keeps it behind the button on narrower screens", () => {
   expect(tutorStartsOpen(screenOf(1024))).toBe(false);
   expect(tutorStartsOpen(screenOf(375))).toBe(false);
 });
+
+// The floating button clears the chapter footer, and only rises when there is one.
+it("lifts the tutor button above the chapter footer only when the page has one", async () => {
+  const { tutorButtonLift } = await import("@/app/(workspace)/learning/books/components/tutor-dock");
+  expect(tutorButtonLift({ previous: null, next: { id: "b" } })).toBe("bottom-24");
+  expect(tutorButtonLift({ previous: { id: "a" }, next: null })).toBe("bottom-24");
+  expect(tutorButtonLift({ previous: null, next: null })).toBe("bottom-4");
+});

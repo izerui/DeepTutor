@@ -156,7 +156,8 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
 
   await test.step('a book animation plays like the prototype book-read.html', async () => {
     await open(page, '/learning/books')
-    await page.getByRole('button', { name: 'Continue reading' }).first().click()
+    // A fresh stage has no reading yet, so open the finished book from its library card.
+    await page.locator('div[role="button"]').filter({ has: page.locator('[data-testid="book-cover"]') }).filter({ hasText: '线性代数' }).first().click()
     const video = page.locator('video').first()
     // The clip sits on the first chapter (made with ffmpeg by showcase_books.py).
     if (!(await video.isVisible({ timeout: 30_000 }).catch(() => false))) {
