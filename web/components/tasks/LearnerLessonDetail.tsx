@@ -1,11 +1,12 @@
 "use client";
 
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { SourceBadge } from "@/components/common/SourceBadge";
-import { markTaskDone, type AssignedTask } from "@/lib/tasks-api";
+import { markTaskDone, undoTaskDone, type AssignedTask } from "@/lib/tasks-api";
 
 import { KIND_LABEL, STATE_LABEL, STATE_TONE, targetHref } from "./task-format";
 
@@ -77,21 +78,40 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
             : t("This lesson is closed. Your own results stay here.")}
         </p>
       )}
-      {href && !closed && (
-        <Link href={href} className="inline-flex rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)]">
-          {task.target_title ? t("Open “{{title}}”", { title: task.target_title }) : t("Open")}
-        </Link>
-      )}
-      {task.kind === "note" && !closed && task.state !== "completed" && (
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => void run(() => markTaskDone(task.key))}
-          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
-        >
-          {t("Mark as done")}
-        </button>
-      )}
+      {/* Prototype courses.html: open it, and mark it done oneself — any lesson,
+          also before what it asks is met (user decision 2026-12-16). */}
+      {(href && !closed) || (!closed && task.state !== "completed") || task.self_reported ? (
+        <div className="flex flex-wrap items-center gap-2">
+          {href && !closed && (
+            <Link href={href} className="inline-flex rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)]">
+              {task.target_title ? t("Open “{{title}}”", { title: task.target_title }) : t("Open")}
+            </Link>
+          )}
+          {!closed && task.state !== "completed" && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void run(() => markTaskDone(task.key))}
+              className={task.kind === "note"
+                ? "rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
+                : "inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--border-hover)] disabled:opacity-50"}
+            >
+              {task.kind !== "note" && <Check size={14} aria-hidden />}
+              {t("Mark as done")}
+            </button>
+          )}
+          {task.state === "completed" && task.self_reported && (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void run(() => undoTaskDone(task.key))}
+              className="rounded-sm px-2 py-1.5 text-[13px] text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-50"
+            >
+              {t("Undo done")}
+            </button>
+          )}
+        </div>
+      ) : null}
       {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </article>
   );

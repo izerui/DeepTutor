@@ -198,6 +198,51 @@ def test_book_tasks_complete_when_every_chosen_page_was_opened(as_account, teach
     assert _entry(as_account, "sara", task["id"])["state"] == "completed"
 
 
+def _book_lesson(as_account, teaching_books, monkeypatch, visited):
+    from deeptutor.book.models import Chapter, Progress, Spine
+
+    spine = Spine(book_id=teaching_books.public.book_id, chapters=[Chapter(id="c1", title="Light", page_ids=["p1", "p2"])])
+    monkeypatch.setattr("deeptutor.multi_user.book_access.engine_for",
+                        lambda record: SimpleNamespace(load_spine=lambda book_id: spine))
+    monkeypatch.setattr("deeptutor.multi_user.book_access.resolve_book", lambda ref: SimpleNamespace(
+        load_progress=lambda book_id: Progress(book_id=book_id, visited_page_ids=list(visited))))
+    with as_account("tom"):
+        task = TaskService().create("book", "Read about light")
+        TaskService().update(task["id"], target_id=teaching_books.public.book_id, settings={"chapter_ids": ["c1"]})
+    _in_course(task["id"], owner="tom")
+    return task["id"]
+
+
+def test_any_lesson_can_be_marked_done_by_the_learner_and_undone(as_account, teaching_books, monkeypatch):
+    # Prototype courses.html (user decision 2026-12-16): "标为完成" for every
+    # lesson, also before its requirement is met, and "取消完成" afterwards.
+    task_id = _book_lesson(as_account, teaching_books, monkeypatch, visited=[])
+    entry = _entry(as_account, "sara", task_id)
+    assert entry["state"] == "open" and entry["self_reported"] is False
+    with as_account("sara"):
+        done = LearnerTasks().mark_done(task_id)
+    assert done["state"] == "completed" and done["self_reported"] is True
+    with as_account("tom"):
+        sara = next(s for s in TaskService().detail(task_id)["students"] if s["username"] == "sara")
+    assert sara["completed"] and sara["self_reported"]  # the author's report tells the two apart
+    with as_account("sara"):
+        assert LearnerTasks().undo_done(task_id)["state"] == "open"
+    with as_account("tom"):
+        sara = next(s for s in TaskService().detail(task_id)["students"] if s["username"] == "sara")
+    assert not sara["completed"]
+
+
+def test_a_lesson_that_completed_itself_is_not_undone(as_account, teaching_books, monkeypatch):
+    from deeptutor.tasks.service import TaskError
+
+    task_id = _book_lesson(as_account, teaching_books, monkeypatch, visited=["p1", "p2"])
+    entry = _entry(as_account, "sara", task_id)
+    assert entry["state"] == "completed" and entry["self_reported"] is False
+    with as_account("sara"), pytest.raises(TaskError):
+        LearnerTasks().undo_done(task_id)
+    assert _entry(as_account, "sara", task_id)["state"] == "completed"
+
+
 # ── account events ─────────────────────────────────────────
 
 

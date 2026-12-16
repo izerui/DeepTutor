@@ -7160,5 +7160,7 @@
   "Wrong answers went to your mistakes in Practice.": "Wrong answers went to your mistakes in Practice.",
   "About this question: {{question}}": "About this question: {{question}}",
   "Leave course": "Leave course",
-  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin."
+  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.",
+  "Undo done": "Undo done",
+  "Only a lesson you marked done yourself can be undone.": "Only a lesson you marked done yourself can be undone."
 }

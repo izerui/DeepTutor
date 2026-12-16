@@ -680,6 +680,8 @@ class LearnerTasks:
             "settings": settings,
             "state": state,
             "completed_at": completion["completed_at"] if completion else None,
+            # Marked done by the learner rather than by meeting what it asks: only that can be undone.
+            "self_reported": bool(completion and completion["self_reported"]),
             "provenance": provenance(author_id, self.actor),
             "teacher_id": author_id,
         }
@@ -720,12 +722,26 @@ class LearnerTasks:
         raise TaskNotFound("Lesson not found.")
 
     def mark_done(self, task_id: str) -> dict[str, Any]:
+        """The learner marks a lesson done (prototype courses.html, user decision
+        2026-12-16): any lesson, also before what it asks is met; the author's
+        report shows it as self-reported."""
         entry = self.get(task_id)
-        if entry["kind"] != "note":
-            raise TaskError("This lesson completes itself when you do what it asks.")
         if entry["state"] == "closed":
             raise TaskConflict("This lesson is closed.")
         self._record_completion(task_id, self_reported=True)
+        return self.get(task_id)
+
+    def undo_done(self, task_id: str) -> dict[str, Any]:
+        """Take back one's own "done". A lesson that completed itself by meeting
+        what it asks stays completed."""
+        entry = self.get(task_id)
+        if entry["state"] != "completed" or not entry["self_reported"]:
+            raise TaskError("Only a lesson you marked done yourself can be undone.")
+        with db.write() as conn:
+            conn.execute(
+                "DELETE FROM task_completions WHERE task_key = ? AND student_id = ? AND self_reported = 1",
+                (task_id, self.actor.id),
+            )
         return self.get(task_id)
 
 # ── account events ─────────────────────────────────────────

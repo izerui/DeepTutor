@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor, within } from "@testing-library/rea
 import { beforeEach, expect, it, vi } from "vitest";
 
 const { api, notes, t } = vi.hoisted(() => ({
-  api: { markTaskDone: vi.fn(), getHome: vi.fn(), getAssignedTask: vi.fn(), listAssignedTasks: vi.fn() },
+  api: { markTaskDone: vi.fn(), undoTaskDone: vi.fn(), getHome: vi.fn(), getAssignedTask: vi.fn(), listAssignedTasks: vi.fn() },
   notes: { listNotifications: vi.fn(), unreadNotifications: vi.fn(), markNotificationsRead: vi.fn() },
   t: (key: string, values?: Record<string, unknown>) =>
     key.replace(/\{\{(\w+)\}\}/g, (_: string, name: string) => String(values?.[name] ?? "")),
@@ -93,4 +93,28 @@ it("keeps what authors assigned apart from the learner's own learning", async ()
   expect(screen.getByRole("link", { name: /School handbook/ }).getAttribute("href")).toBe("/market/item?kind=book&id=b1");
   expect(screen.getByRole("heading", { name: "What I am learning" })).toBeTruthy();
   expect(within(screen.getByRole("region", { name: "What I am learning" })).getByText("My algebra")).toBeTruthy();
+});
+
+// Prototype courses.html (user decision 2026-12-16): any lesson can be marked
+// done by the learner, and what they marked themselves can be undone.
+const practice: AssignedTask = { ...note, key: "task_2", task_id: "task_2", kind: "practice_set", title: "Drill", target_id: "set_1", target_title: "Drill set" };
+
+it("marks a lesson of any kind done", async () => {
+  api.markTaskDone.mockResolvedValue({ ...practice, state: "completed", completed_at: 1, self_reported: true });
+  const changed = vi.fn();
+  render(<LearnerLessonDetail task={practice} onChanged={changed} />);
+  fireEvent.click(screen.getByRole("button", { name: "Mark as done" }));
+  await waitFor(() => expect(api.markTaskDone).toHaveBeenCalledWith("task_2"));
+});
+
+it("undoes a done the learner marked, not one the lesson reached itself", async () => {
+  api.undoTaskDone.mockResolvedValue({ ...practice, state: "open" });
+  const changed = vi.fn();
+  const { rerender } = render(<LearnerLessonDetail task={{ ...practice, state: "completed", completed_at: 1, self_reported: true }} onChanged={changed} />);
+  expect(screen.queryByRole("button", { name: "Mark as done" })).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Undo done" }));
+  await waitFor(() => expect(api.undoTaskDone).toHaveBeenCalledWith("task_2"));
+  expect(changed.mock.calls[0][0].state).toBe("open");
+  rerender(<LearnerLessonDetail task={{ ...practice, state: "completed", completed_at: 1, self_reported: false }} onChanged={changed} />);
+  expect(screen.queryByRole("button", { name: "Undo done" })).toBeNull();
 });

@@ -165,6 +165,11 @@ async def mark_done(task_id: str):
     return {"task": await _call(LearnerTasks().mark_done, task_id)}
 
 
+@router.post("/assigned/{task_id}/undone")
+async def undo_done(task_id: str):
+    return {"task": await _call(LearnerTasks().undo_done, task_id)}
+
+
 @router.get("/{task_id}")
 async def get_task(task_id: str):
     return {"task": await _call(TaskService().detail, task_id)}

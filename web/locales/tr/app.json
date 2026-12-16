@@ -7160,5 +7160,7 @@
   "Wrong answers went to your mistakes in Practice.": "Yanlış cevaplar Alıştırma’daki hatalarına eklendi.",
   "About this question: {{question}}": "Bu soru hakkında: {{question}}",
   "Leave course": "Kurstan ayrıl",
-  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "“{{title}}” kursundan ayrılınsın mı? Cevapların, hataların ve hâkimiyetin derslerinde kalır; yeniden katılırsan kaldığın yerden sürersin."
+  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "“{{title}}” kursundan ayrılınsın mı? Cevapların, hataların ve hâkimiyetin derslerinde kalır; yeniden katılırsan kaldığın yerden sürersin.",
+  "Undo done": "Tamamlandıyı geri al",
+  "Only a lesson you marked done yourself can be undone.": "Yalnızca kendin tamamlandı olarak işaretlediğin ders geri alınabilir."
 }

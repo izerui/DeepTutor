@@ -66,6 +66,8 @@ export interface AssignedTask {
   settings: TaskSettings;
   state: TaskState;
   completed_at: number | null;
+  /** Marked done by the learner rather than by meeting what it asks: only that can be undone. */
+  self_reported?: boolean;
   provenance: Provenance;
 }
 
@@ -114,6 +116,9 @@ export const getAssignedTask = (key: string) =>
   call<{ task: AssignedTask }>(`/assigned/${key.split("/").map(encodeURIComponent).join("/")}`).then((r) => r.task);
 export const markTaskDone = (taskId: string) =>
   call<{ task: AssignedTask }>(`/assigned${id(taskId)}/done`, send("POST")).then((r) => r.task);
+/** Take back a "done" the learner marked themselves (prototype courses.html "取消完成"). */
+export const undoTaskDone = (taskId: string) =>
+  call<{ task: AssignedTask }>(`/assigned${id(taskId)}/undone`, send("POST")).then((r) => r.task);
 
 export interface HomeData {
   /** Platform batch 3 §3: the newest announcements of what one joined. */

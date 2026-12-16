@@ -7188,5 +7188,7 @@
   "Wrong answers went to your mistakes in Practice.": "Le risposte sbagliate sono finite tra gli errori in Pratica.",
   "About this question: {{question}}": "Su questa domanda: {{question}}",
   "Leave course": "Lascia il corso",
-  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Lasciare «{{title}}»? Risposte, errori e padronanza restano nelle tue materie, e se rientri riprendi da dove eri."
+  "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Lasciare «{{title}}»? Risposte, errori e padronanza restano nelle tue materie, e se rientri riprendi da dove eri.",
+  "Undo done": "Annulla completamento",
+  "Only a lesson you marked done yourself can be undone.": "Puoi annullare solo una lezione che hai segnato tu come completata."
 }
