@@ -75,8 +75,11 @@ export function shortLabel(block: Block, fallback: string): string {
     if (heading) return heading;
   }
   // A figure or an interactive part is named by what it shows: the first
-  // clause of its description (prototype: "3.2 拖一拖：矩阵的四个数").
-  const description = typeof payload.description === "string" ? payload.description.trim() : "";
+  // clause of its description (prototype: "3.2 拖一拖：矩阵的四个数"). An
+  // animation's description is its learning goal, so it is named by its
+  // summary instead (prototype: "动画 3-1　剪切变换…").
+  const summary = block.type === "animation" && typeof payload.summary === "string" ? payload.summary.trim() : "";
+  const description = summary || (typeof payload.description === "string" ? payload.description.trim() : "");
   const clause = description.split(/[，。,.;；(（\n]/)[0].trim();
   if (clause) return clause.length > 24 ? `${clause.slice(0, 23)}…` : clause;
   return fallback;

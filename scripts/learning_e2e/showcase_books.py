@@ -27,7 +27,16 @@ def main() -> None:
     from deeptutor.book.agents.page_planner import SectionArchitect
     from deeptutor.book.agents.page_planner import _build_block as build_block
     from deeptutor.book import compiler as book_compiler
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+    from pathlib import Path
+
+    from deeptutor.book.blocks.animation import AnimationGenerator
     from deeptutor.book.blocks.figure import FigureGenerator
+    from deeptutor.book.media import media_url, publish_file
+    from deeptutor.book.storage import get_book_storage
     from deeptutor.book.blocks.interactive import InteractiveGenerator
     from deeptutor.book.blocks.quiz import QuizGenerator
     from deeptutor.book.blocks.section import SectionGenerator
@@ -62,10 +71,13 @@ def main() -> None:
         )
 
     # Pages are laid out by the planner's rule-based templates; prose,
-    # quizzes, figures and interactives are kept (all get fixed content
-    # below); animations are dropped, since they are rendered videos.
+    # quizzes, figures, interactives and animations are kept (all get fixed
+    # content below; the animation is a short clip made by ffmpeg, so it is
+    # only added when ffmpeg is installed).
+    # The stage runs with a bare PATH; look where package managers put ffmpeg too.
+    ffmpeg = shutil.which("ffmpeg", path=f"{os.environ.get('PATH', '')}:/opt/homebrew/bin:/usr/local/bin")
     rule_plan = SectionArchitect.plan_blocks
-    prose = {BlockType.SECTION, BlockType.TEXT, BlockType.QUIZ, BlockType.FIGURE, BlockType.INTERACTIVE}
+    prose = {BlockType.SECTION, BlockType.TEXT, BlockType.QUIZ, BlockType.FIGURE, BlockType.INTERACTIVE, BlockType.ANIMATION}
 
     def plan_prose(self, chapter, *, depth=None, allowed=None):
         blocks = [block for block in rule_plan(self, chapter, depth=depth, allowed=allowed) if block.type in prose]
@@ -73,6 +85,11 @@ def main() -> None:
         # And one hands-on part, as the prototype's "拖一拖：矩阵的四个数".
         if not any(block.type == BlockType.INTERACTIVE for block in blocks):
             blocks.append(build_block(BlockType.INTERACTIVE, {}, chapter, depth=depth))
+        # And one animated explanation, as the prototype's "动画 3-1".
+        if not ffmpeg:
+            blocks = [block for block in blocks if block.type != BlockType.ANIMATION]
+        elif not any(block.type == BlockType.ANIMATION for block in blocks):
+            blocks.append(build_block(BlockType.ANIMATION, {}, chapter, depth=depth))
         if not any(block.type == BlockType.QUIZ for block in blocks):
             blocks.append(build_block(BlockType.QUIZ, {"num_questions": 2}, chapter, depth=depth))
         return blocks
@@ -155,6 +172,29 @@ document.querySelectorAll('input').forEach(i=>i.oninput=draw);draw();
             "description": f"拖一拖：矩阵的四个数如何把单位正方形变成平行四边形（{ctx.chapter.title}）。", "chart_type": "",
         }, [], {"review_changed": False, "review_notes": ""}
 
+    async def render_animation(self, ctx):
+        # A six-second clip: a green square on the page's soft ground.
+        with tempfile.TemporaryDirectory() as tmp:
+            clip = Path(tmp) / "clip.mp4"
+            subprocess.run(
+                [ffmpeg, "-loglevel", "error", "-y", "-f", "lavfi", "-i", "color=c=0xF8F6F4:s=640x360:d=6",
+                 "-vf", "drawbox=x='120+t*40':y=140:w=80:h=80:color=0x2E7D4F:t=fill",
+                 "-pix_fmt", "yuv420p", str(clip)],
+                check=True,
+            )
+            publish_file(ctx.storage or get_book_storage(), ctx.book_id, ctx.block.id, clip, "clip.mp4")
+        url = media_url(ctx.book_id, ctx.page.id, ctx.block.id, "clip.mp4")
+        title = ctx.chapter.title
+        return {
+            "render_type": "video",
+            "artifacts": [{"type": "video", "url": url, "filename": "clip.mp4", "content_type": "video/mp4"}],
+            "video_url": url, "filename": "clip.mp4", "media": ["clip.mp4"],
+            "summary": f"动画：「{title}」里正方形怎样一步步变成平行四边形。",
+            "key_points": ["底边不动，上边整体向右推", "推得越远，平行四边形越斜", "高和底都没变，所以面积不变"],
+            "description": title,
+        }, [], {"retry_attempts": 0, "quality": "low", "visual_review": None}
+
+    AnimationGenerator._generate = render_animation  # type: ignore[method-assign]
     QuizGenerator._generate = write_quiz  # type: ignore[method-assign]
     InteractiveGenerator._generate = build_interactive  # type: ignore[method-assign]
     FigureGenerator._generate = draw_figure  # type: ignore[method-assign]

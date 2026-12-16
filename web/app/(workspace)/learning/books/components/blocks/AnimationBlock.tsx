@@ -38,6 +38,9 @@ export default function AnimationBlock({ block, bookId, pageId }: AnimationBlock
   const rawVideoUrl = String(payload.video_url || "");
   const summary = String(payload.summary || "");
   const description = String(payload.description || "");
+  const keyPoints = (Array.isArray(payload.key_points) ? payload.key_points : [])
+    .map((point) => String(point || "").trim())
+    .filter(Boolean);
   const artifacts = (payload.artifacts as Artifact[] | undefined) || [];
 
   if (!rawVideoUrl && artifacts.length === 0) {
@@ -61,8 +64,8 @@ export default function AnimationBlock({ block, bookId, pageId }: AnimationBlock
     String(payload.filename || "") || artifacts[0]?.filename || "";
 
   return (
-    <figure className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm">
-      <div className="relative overflow-hidden rounded-lg bg-black">
+    <figure>
+      <div className="relative overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] transition-colors hover:border-[var(--border-hover)]">
         {isVideo ? (
           <video
             src={primary}
@@ -108,12 +111,25 @@ export default function AnimationBlock({ block, bookId, pageId }: AnimationBlock
         )}
       </div>
       {(summary || description) && (
-        <figcaption className="mt-3 text-xs leading-snug text-[var(--muted-foreground)]">
+        <figcaption className="mt-2 font-sans !text-[12px] leading-snug text-[var(--muted-foreground)]">
           <MarkdownRenderer
             content={summary || description}
-            variant="default"
+            variant="compact"
+            className="font-sans text-[12px] [&_*]:!font-sans [&_*]:!text-[12px] [&_*]:!font-normal [&_p]:my-0"
           />
         </figcaption>
+      )}
+      {keyPoints.length > 0 && (
+        <ul className="mt-3 flex flex-col gap-1">
+          {keyPoints.map((point, index) => (
+            <li
+              key={index}
+              className="flex items-baseline gap-2.5 rounded-sm px-2 py-1.5 text-[14px] leading-normal text-[var(--foreground)]"
+            >
+              {point}
+            </li>
+          ))}
+        </ul>
       )}
     </figure>
   );

@@ -154,6 +154,24 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(covers.first()).toContainText(/高数错题精讲|线性代数/)
   })
 
+  await test.step('a book animation plays like the prototype book-read.html', async () => {
+    await open(page, '/learning/books')
+    await page.getByRole('button', { name: 'Continue reading' }).first().click()
+    const video = page.locator('video').first()
+    // The clip sits on the first chapter (made with ffmpeg by showcase_books.py).
+    if (!(await video.isVisible({ timeout: 30_000 }).catch(() => false))) {
+      await page.getByText('向量与线性组合', { exact: true }).first().click()
+    }
+    await video.waitFor({ timeout: 30_000 })
+    await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).readyState), { timeout: 30_000 }).toBeGreaterThan(0)
+    const look = await video.evaluate(el => ({
+      radius: getComputedStyle(el.parentElement!).borderTopLeftRadius,
+      card: getComputedStyle(el.closest('figure')!).borderTopWidth,
+      points: el.closest('figure')!.querySelectorAll('li').length,
+    }))
+    expect.soft(look).toEqual({ radius: '12px', card: '0px', points: 3 })
+  })
+
   await test.step('external knowledge sources read like the prototype kb.html', async () => {
     await open(page, '/knowledge-bases')
     const source = page.getByTestId('external-source').first()
