@@ -239,3 +239,32 @@ it("words the four listing notifications", () => {
   expect(notificationText(note("listing_taken_down", { title: "Waves", reason: "Outdated" }), t))
     .toBe("“Waves” was taken out of the market: Outdated");
 });
+
+// Prototype market.html: the list narrows while one types, no Enter needed.
+it("searches as one types, once the typing pauses", async () => {
+  search.value = "kind=book";
+  api.searchMarket.mockResolvedValue(page());
+  render(<MarketBrowser />);
+  await screen.findByText("Book 0");
+  router.replace.mockClear();
+  fireEvent.change(screen.getByRole("searchbox", { name: "Search the market" }), { target: { value: "alg" } });
+  expect(router.replace).not.toHaveBeenCalled();
+  await waitFor(() => expect(router.replace).toHaveBeenLastCalledWith("/market?q=alg&kind=book"), { timeout: 2000 });
+});
+
+it("waits for an input method to finish composing before searching", async () => {
+  search.value = "";
+  api.searchMarket.mockResolvedValue(page());
+  render(<MarketBrowser />);
+  await screen.findByText("Book 0");
+  router.replace.mockClear();
+  const box = screen.getByRole("searchbox", { name: "Search the market" });
+  fireEvent.compositionStart(box);
+  fireEvent.change(box, { target: { value: "dai" } });
+  await new Promise((done) => setTimeout(done, 500));
+  expect(router.replace).not.toHaveBeenCalled();
+  fireEvent.change(box, { target: { value: "代数" } });
+  fireEvent.compositionEnd(box);
+  await waitFor(() => expect(router.replace).toHaveBeenLastCalledWith("/market?q=%E4%BB%A3%E6%95%B0"), { timeout: 2000 });
+  expect(router.replace).toHaveBeenCalledTimes(1);
+});

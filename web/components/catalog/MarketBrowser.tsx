@@ -3,7 +3,7 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { actionClass, primaryClass } from "@/components/common/form-styles";
@@ -57,6 +57,23 @@ export default function MarketBrowser() {
     router.replace(qs ? `${pathname}?${qs}` : pathname);
   };
 
+  // Prototype market.html: the list narrows while one types. Wait for a pause,
+  // and for an input method to finish composing, before changing the address.
+  const composing = useRef(false);
+  const [composed, setComposed] = useState(0);
+  const latest = useRef({ query, go });
+  useEffect(() => {
+    latest.current = { query, go };
+  });
+  useEffect(() => {
+    if (composing.current || words.trim() === (latest.current.query.q ?? "").trim()) return;
+    const timer = window.setTimeout(() => {
+      const { query: current, go: apply } = latest.current;
+      apply({ ...current, q: words, page: 1 });
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [words, composed]);
+
   const authorNames = useMemo(
     () => Object.fromEntries((result?.facets.authors ?? []).map((a) => [a.id, a.role === "admin" || !a.name ? t("Platform") : a.name])),
     [result, t],
@@ -84,10 +101,12 @@ export default function MarketBrowser() {
             }}
           >
             <Search size={16} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
-            {/* Enter searches; the prototype has no separate button. */}
+            {/* Typing searches after a pause; Enter searches at once. The prototype has no separate button. */}
             <input type="search" className="h-11 w-full rounded-full border border-border bg-card pl-10 pr-4 text-[14px] text-foreground shadow-[var(--shadow-control)] outline-none placeholder:text-[var(--muted-foreground)]" value={words} maxLength={100}
               aria-label={t("Search the market")} placeholder={t("Search titles, introductions, authors and tags")}
-              onChange={(e) => setWords(e.target.value)} />
+              onChange={(e) => setWords(e.target.value)}
+              onCompositionStart={() => { composing.current = true; }}
+              onCompositionEnd={() => { composing.current = false; setComposed((n) => n + 1); }} />
           </form>
         }
       />
