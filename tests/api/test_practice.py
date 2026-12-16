@@ -812,7 +812,12 @@ def test_bank_rows_count_every_wrong_answer(bank):
 
 def test_bank_rows_name_their_knowledge_point(bank, monkeypatch, tmp_path):
     """Prototype practice.html: a row reads 来源 · 知识点 · 错 N 次; the point is named, read once per path."""
-    from deeptutor.learning.models import KnowledgePoint, KnowledgeType, LearningModule, LearningProgress
+    from deeptutor.learning.models import (
+        KnowledgePoint,
+        KnowledgeType,
+        LearningModule,
+        LearningProgress,
+    )
     from deeptutor.learning.storage import LearningStore
     from deeptutor.services.practice import insight
 
