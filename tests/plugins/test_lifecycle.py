@@ -172,3 +172,11 @@ def test_install_env_keeps_windows_system_variables_only(monkeypatch, tmp_path) 
 
     assert {key: env.get(key) for key in windows} == {key: os.environ[key] for key in windows}
     assert "DEEPTUTOR_TEST_PROVIDER_KEY" not in env
+
+
+def test_isolated_install_never_uses_a_user_site_install(monkeypatch):
+    """A developer's pip.conf with ``user = true`` must not break a plugin's own venv:
+    pip refuses ``--user`` inside a virtualenv, so the install pins it off."""
+    monkeypatch.setenv("PIP_USER", "1")
+    env = lifecycle._clean_env()
+    assert env["PIP_USER"] == "0"

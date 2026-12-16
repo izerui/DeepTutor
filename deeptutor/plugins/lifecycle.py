@@ -384,6 +384,10 @@ def _clean_env() -> dict[str, str]:
             env[key] = os.environ[key]
     env["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
     env["PYTHONDONTWRITEBYTECODE"] = "1"
+    # The install targets the plugin's own venv. A host pip.conf with
+    # ``user = true`` would make pip refuse it ("User site-packages are not
+    # visible in this virtualenv"); the environment setting overrides the file.
+    env["PIP_USER"] = "0"
     return env
 
 
