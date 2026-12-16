@@ -46,6 +46,7 @@ import PageReader from './components/PageReader'
 import { chapterQuizCount, chapterSections } from './components/chapter-outline'
 import LearningCapturePanel from './components/LearningCapturePanel'
 import SpineEditor from './components/SpineEditor'
+import { tutorStartsOpen } from './components/tutor-dock'
 import type { QuizAttemptArgs } from './components/blocks/QuizBlock'
 
 /**
@@ -168,6 +169,11 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
   // Phase 3 state
   const [pendingDeepDiveTopic, setPendingDeepDiveTopic] = useState<string | null>(null)
   const [chatOpen, setChatOpen] = useState(false)
+  // On a desktop the tutor sits beside the page from the start (prototype
+  // book-read.html); after that it stays as the reader leaves it.
+  useEffect(() => {
+    if (tutorStartsOpen()) setChatOpen(true)
+  }, [])
   // A quiz question handed to the page chat ("Ask the tutor"); the id lets the same question be sent twice.
   const [chatDraft, setChatDraft] = useState<{ text: string; id: number } | null>(null)
   const [rebuildingBook, setRebuildingBook] = useState(false)

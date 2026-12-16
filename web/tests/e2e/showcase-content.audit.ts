@@ -172,6 +172,13 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     expect.soft(look).toEqual({ radius: '12px', card: '0px', points: 3 })
   })
 
+  await test.step('the page tutor sits beside a book page on a desktop', async () => {
+    // Prototype book-read.html: contents, text and tutor side by side.
+    const tutor = page.getByPlaceholder(/Ask about this page|询问本页/)
+    await expect.soft(tutor).toBeVisible({ timeout: 30_000 })
+    await expect.soft(page.getByRole('button', { name: 'Chat', exact: true })).toHaveCount(0)
+  })
+
   await test.step('the book footer keeps its parts apart on a phone', async () => {
     await page.setViewportSize({ width: 375, height: 800 })
     await page.reload()
