@@ -2677,8 +2677,11 @@ export default function ChatWorkspace() {
                   </div>
                 </div>
               ) : !hasMessages ? (
-                <div className="flex w-full flex-1 min-h-0 items-end justify-center pb-14 animate-fade-in px-6">
-                  <div className="w-full max-w-[960px] flex flex-col items-center justify-center gap-4">
+                // Sits at the bottom when there is room; on a short screen it keeps its
+                // own height (the spacer under the composer gives way first) instead of
+                // running up under the chat bar or down under the composer.
+                <div className="flex w-full flex-1 flex-col items-center pb-14 pt-4 animate-fade-in px-6">
+                  <div className="mt-auto w-full max-w-[960px] flex flex-col items-center justify-center gap-4">
                     <div className="flex" aria-hidden="true">
                       {(["tutor", "solve", "guide", "quiz"] as const).map((kind, index) => (
                         <span
@@ -2689,7 +2692,7 @@ export default function ChatWorkspace() {
                         </span>
                       ))}
                     </div>
-                    <h1 className="text-center font-serif text-[44px] font-bold leading-[1.15] tracking-[-0.01em] text-[var(--foreground)]">
+                    <h1 className="text-center font-serif text-[28px] font-bold leading-[1.15] sm:text-[44px] tracking-[-0.01em] text-[var(--foreground)]">
                       {t(welcomeGreeting)}
                     </h1>
                   </div>

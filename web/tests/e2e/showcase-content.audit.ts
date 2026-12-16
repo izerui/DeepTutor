@@ -164,6 +164,8 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
       await page.getByText('向量与线性组合', { exact: true }).first().click()
     }
     await video.waitFor({ timeout: 30_000 })
+    // The browser may hold off loading a video that is off screen.
+    await video.scrollIntoViewIfNeeded()
     await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).readyState), { timeout: 30_000 }).toBeGreaterThan(0)
     const look = await video.evaluate(el => ({
       radius: getComputedStyle(el.parentElement!).borderTopLeftRadius,
@@ -202,6 +204,22 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     const chat = await page.getByRole('button', { name: 'Chat', exact: true }).boundingBox()
     const bar = await footer.boundingBox()
     expect.soft(chat && bar && chat.y + chat.height <= bar.y).toBe(true)
+    await page.setViewportSize({ width: 1440, height: 900 })
+  })
+
+  await test.step('a new chat on a phone shows its greeting below the chat bar', async () => {
+    // A short phone (375×640): the greeting is picked at random, the longest wraps to three lines.
+    await page.setViewportSize({ width: 375, height: 640 })
+    await open(page, '/chat')
+    const greeting = page.getByRole('heading', { level: 1 })
+    await shown(page, '/chat', greeting)
+    const title = page.getByText('New chat', { exact: true }).first()
+    const [heading, bar] = [await greeting.boundingBox(), await title.boundingBox()]
+    // The greeting starts below the bar's title instead of running up under it.
+    expect.soft(heading && bar && heading.y >= bar.y + bar.height).toBe(true)
+    // …and ends above the composer instead of running down under it.
+    const composer = await page.getByPlaceholder('How can I help you today?').boundingBox()
+    expect.soft(heading && composer && heading.y + heading.height <= composer.y).toBe(true)
     await page.setViewportSize({ width: 1440, height: 900 })
   })
 
