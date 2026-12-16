@@ -1436,7 +1436,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
         {displayView === 'reader' && !chatOpen && (
           <button
             onClick={() => setChatOpen(true)}
-            className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] shadow-lg hover:opacity-90"
+            className="absolute bottom-24 right-4 inline-flex items-center gap-2 rounded-full bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] shadow-lg hover:opacity-90"
           >
             <MessageSquare className="h-4 w-4" />
             {t('Chat')}

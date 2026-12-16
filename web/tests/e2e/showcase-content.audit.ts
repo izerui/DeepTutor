@@ -172,6 +172,31 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     expect.soft(look).toEqual({ radius: '12px', card: '0px', points: 3 })
   })
 
+  await test.step('the book footer keeps its parts apart on a phone', async () => {
+    await page.setViewportSize({ width: 375, height: 800 })
+    await page.reload()
+    const footer = page.locator('footer').filter({ hasText: /Previous chapter|Next chapter/ }).last()
+    await footer.waitFor({ timeout: 30_000 })
+    // Every text in the footer (chapter names, labels, progress) sits clear of the others.
+    const overlaps = await footer.evaluate(el => {
+      const texts = [...el.querySelectorAll('span, p')].filter(node =>
+        node.children.length === 0 && node.textContent?.trim() && node.getClientRects().length > 0 && getComputedStyle(node).visibility !== 'hidden' && !node.closest('.sr-only'))
+      const hits: string[] = []
+      texts.forEach((a, i) => texts.slice(i + 1).forEach(b => {
+        const box = (n: Element) => { const g = document.createRange(); g.selectNodeContents(n); return g.getBoundingClientRect() }
+        const r = box(a), q = box(b)
+        if (r.left < q.right - 1 && q.left < r.right - 1 && r.top < q.bottom - 1 && q.top < r.bottom - 1) hits.push(`${a.textContent} / ${b.textContent}`)
+      }))
+      return hits
+    })
+    expect.soft(overlaps).toEqual([])
+    // The floating Chat button stays clear of the footer it would cover.
+    const chat = await page.getByRole('button', { name: 'Chat', exact: true }).boundingBox()
+    const bar = await footer.boundingBox()
+    expect.soft(chat && bar && chat.y + chat.height <= bar.y).toBe(true)
+    await page.setViewportSize({ width: 1440, height: 900 })
+  })
+
   await test.step('external knowledge sources read like the prototype kb.html', async () => {
     await open(page, '/knowledge-bases')
     const source = page.getByTestId('external-source').first()

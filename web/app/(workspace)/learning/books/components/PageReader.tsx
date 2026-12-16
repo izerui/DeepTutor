@@ -778,14 +778,15 @@ export default function PageReader({
               </span>
               {chapterHasScroll && (
                 <div className="flex items-center gap-2">
-                  <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">
+                  {/* On a phone the bar alone says it: the text would squeeze the chapter buttons. */}
+                  <span className="hidden text-[12px] tabular-nums text-[var(--muted-foreground)] sm:inline">
                     {t("Chapter progress: {{percent}}%", {
                       percent: readingPercent,
                     })}
                   </span>
                   <progress
                     data-testid="chapter-progress"
-                    className="h-1.5 w-24 overflow-hidden rounded-full accent-[var(--success)] [&::-webkit-progress-bar]:bg-[var(--muted)] [&::-webkit-progress-value]:bg-[var(--success)]"
+                    className="h-1.5 w-12 overflow-hidden rounded-full accent-[var(--success)] sm:w-24 [&::-webkit-progress-bar]:bg-[var(--muted)] [&::-webkit-progress-value]:bg-[var(--success)]"
                     max={100}
                     value={readingPercent}
                     aria-label={t("Chapter progress: {{percent}}%", {
@@ -847,7 +848,7 @@ function NavButton({
         >
           {!isNext && <ChevronLeft className="h-3.5 w-3.5 shrink-0" />}
           <span className="min-w-0">
-            <span className="block text-[12px] text-[var(--muted-foreground)]">
+            <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
               {label}
             </span>
             <span className="block truncate">{page.title}</span>
