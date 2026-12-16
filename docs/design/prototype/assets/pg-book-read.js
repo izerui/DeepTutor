@@ -10,10 +10,8 @@ const BR = {
   flip: false,
   cardDone: [],
   gen: null, // 正在生成的章节下标
-  vid: "a", // 动画讲解块的原型方案：a 播放器 + 要点，b 播放器 + 讲稿，c 收起成一行
-  vt: 0, // 动画播放到的秒数
+  vt: 0, // 动画讲解播放到的秒数（2026-12-16 选定：播放器 + 带时间点的要点）
   playing: false,
-  vopen: false, // 方案 c 是否已展开
 };
 
 /* 动画讲解（书里的视频块）：一段 1:24 的剪切变换讲解，旁白分四段 */
@@ -136,14 +134,6 @@ const BR_CARDS = [
   .br-vpts button:hover{background:var(--hover)}
   .br-vpts button.on{background:var(--okbg)}
   .br-vpts .t{font-size:12px;color:var(--sub);font-variant-numeric:tabular-nums;flex:none;width:34px}
-  .br-vtwo{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}
-  .br-vtwo .br-vpts{margin-top:0;max-height:230px;overflow:auto}
-  .br-vrow{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
-  .br-vrow .th{position:relative;width:120px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--soft);flex:none}
-  .br-vrow .th svg{position:absolute;inset:0;width:100%;height:100%}
-  .br-proto{position:fixed;right:14px;bottom:14px;opacity:.9;z-index:95;display:flex;align-items:center;gap:4px;height:34px;padding:0 4px 0 12px;border-radius:999px;background:#2A2926;color:#EAE6DC;font-size:12.5px;font-family:var(--sans);box-shadow:0 6px 18px rgba(0,0,0,.18)}
-  .br-proto button{height:26px;padding:0 10px;border-radius:999px;color:#EAE6DC;font-size:12.5px}
-  .br-proto button.on{background:var(--bg);color:var(--ink)}
   .br-side .ccard{display:flex;flex-direction:column}
   `;
   document.head.appendChild(s);
@@ -216,7 +206,6 @@ PAGES["book-read"] = {
   },
 
   paper() {
-    this.proto();
     const box = document.getElementById("br-paper");
     const pager = { set innerHTML(h) { document.getElementById("br-pager").innerHTML = (h ? `<div class="br-pnav">${h}</div>` : "") + PAGES["book-read"].chnav(); } };
     document.getElementById("br-scroll").scrollTop = 0;
@@ -277,13 +266,6 @@ PAGES["book-read"] = {
     }
   },
 
-  proto() {
-    let el = document.getElementById("br-proto");
-    if (!el) { el = document.createElement("div"); el.id = "br-proto"; el.className = "br-proto"; document.getElementById("pg-book-read")?.appendChild(el); }
-    el.style.display = BR.ch === 2 && BR.page === 0 ? "" : "none";
-    el.innerHTML = `原型开关 · 动画讲解<span style="width:6px"></span>${[["a", "A 播放器 + 要点"], ["b", "B 播放器 + 讲稿"], ["c", "C 收起成一行"]].map((x) => `<button class="${x[0] === BR.vid ? "on" : ""}" data-a="br-vid" data-k="${x[0]}">${x[1]}</button>`).join("")}`;
-  },
-
   scene(small) {
     // 动画的当前一帧：j 随时间被推出去，正方形变成平行四边形
     const k = Math.min(1, Math.max(0, (BR.vt - 18) / 28));
@@ -310,13 +292,7 @@ PAGES["book-read"] = {
   },
 
   vid() {
-    if (BR.vid === "b") {
-      return `<div class="br-vid"><div class="br-vtwo"><div>${this.player()}<div class="cap" style="text-align:left">${BR_VID.title}</div></div>${this.points("讲稿 · 点一句跳到那里")}</div></div>`;
-    }
-    if (BR.vid === "c" && !BR.vopen) {
-      return `<div class="br-vid"><div class="br-vrow"><span class="th">${this.scene(true)}</span><div style="flex:1;min-width:0"><div style="font-weight:600;font-size:14px">${BR_VID.title.replace("动画 3-1　", "")}</div><div class="muted small">讲解动画 · 1:24 · 带旁白</div></div><button class="btn sm" data-a="br-vopen">${ic("play", 14)}播放讲解</button></div></div>`;
-    }
-    return `<div class="br-vid">${this.player()}<div class="cap">${BR_VID.title}</div>${BR.vid === "a" ? this.points("要点 · 点一下跳到那里") : ""}</div>`;
+    return `<div class="br-vid">${this.player()}<div class="cap">${BR_VID.title}</div>${this.points("要点 · 点一下跳到那里")}</div>`;
   },
 
   vidRedraw() {
@@ -399,8 +375,6 @@ function brReply(q) {
 function brPop() { const p = document.getElementById("br-pop"); if (p) p.remove(); }
 
 Object.assign(HANDLERS, {
-  "br-vid": (b) => { BR.vid = b.dataset.k; BR.vopen = false; BR.playing = false; BR.vt = 0; PAGES["book-read"].proto(); PAGES["book-read"].vidRedraw(); },
-  "br-vopen": () => { BR.vopen = true; BR.playing = true; brVidRun(); PAGES["book-read"].vidRedraw(); },
   "br-play": () => { BR.playing = !BR.playing; if (BR.vt >= BR_VID.len) BR.vt = 0; brVidRun(); PAGES["book-read"].vidRedraw(); },
   "br-seek": (b) => { BR.vt = +b.dataset.t; BR.playing = true; brVidRun(); PAGES["book-read"].vidRedraw(); },
   "br-ch": (b) => { BR.ch = +b.dataset.i; BR.page = 0; brPop(); PAGES["book-read"].all(); },
