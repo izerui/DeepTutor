@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 
 // Platform batch 1: listing, market filters, joining, review, notifications.
@@ -261,7 +261,8 @@ it("waits for an input method to finish composing before searching", async () =>
   const box = screen.getByRole("searchbox", { name: "Search the market" });
   fireEvent.compositionStart(box);
   fireEvent.change(box, { target: { value: "dai" } });
-  await new Promise((done) => setTimeout(done, 500));
+  // Under act: links on the page settle while we wait out the debounce.
+  await act(() => new Promise((done) => setTimeout(done, 500)));
   expect(router.replace).not.toHaveBeenCalled();
   fireEvent.change(box, { target: { value: "代数" } });
   fireEvent.compositionEnd(box);
