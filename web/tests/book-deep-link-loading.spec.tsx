@@ -190,7 +190,8 @@ describe("book deep-link loading", () => {
     render(<BookPage />);
     expect(await screen.findByTestId("page-reader")).toHaveAttribute("data-book-id", "book:book-1");
     expect(fixture.get).toHaveBeenCalledWith("book:book-1", { includeBlocks: false, workspaceId: "" });
-    expect(fixture.markVisited).toHaveBeenCalledWith("book:book-1", "page-1");
+    // The visit is recorded by an effect after the reader shows, not with it.
+    await waitFor(() => expect(fixture.markVisited).toHaveBeenCalledWith("book:book-1", "page-1"));
   });
   it("deletes unregistered local collisions without querying foreign references", async () => {
     render(<BookPage />);
