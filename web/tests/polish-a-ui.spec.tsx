@@ -279,3 +279,35 @@ it("shows a joined set's rules, best score and attempts left like the prototype 
   expect(within(card).getByText("1 attempts left")).toBeTruthy();
   expect(within(card).getByRole("button", { name: "Answer again" })).toBeTruthy();
 });
+
+it("lists each attempt of a joined set with its score, first and best (prototype practice-sets.html 作答记录)", async () => {
+  search.value = "tab=joined";
+  sets.listMySets.mockResolvedValue([]);
+  sets.listAssigned.mockResolvedValue([
+    assignedSet({ id: "done", title: "Done", submissions: 3, best_score: 9, max_score: 10 }),
+    assignedSet({ id: "fresh", title: "Fresh", submissions: 0, best_score: null }),
+  ]);
+  sets.takeSet.mockResolvedValue({
+    ...assignedSet({ id: "done" }), answers_revealed: true, questions: [], latest_revision: 1, latest_results: [],
+    submissions: [
+      { id: "a", revision: 1, submitted_at: 1_700_000_000, score: 6, max_score: 10 },
+      { id: "b", revision: 1, submitted_at: 1_700_100_000, score: 9, max_score: 10 },
+      { id: "c", revision: 1, submitted_at: 1_700_200_000, score: null, max_score: 10 },
+    ],
+  } as TakeView);
+  render(<PracticeSetsHub />);
+  const fresh = (await screen.findByText("Fresh")).closest("li") as HTMLElement;
+  expect(within(fresh).queryByRole("button", { name: "Answer history" })).toBeNull();
+  const done = screen.getByText("Done").closest("li") as HTMLElement;
+  fireEvent.click(within(done).getByRole("button", { name: "Answer history" }));
+  const dialog = await screen.findByRole("dialog", { name: "Answer history" });
+  await waitFor(() => expect(sets.takeSet).toHaveBeenCalledWith("done"));
+  const rows = await within(dialog).findAllByTestId("attempt-row");
+  expect(rows.map((row) => row.textContent)).toEqual([
+    expect.stringMatching(/Attempt 1.*6 \/ 10.*First/),
+    expect.stringMatching(/Attempt 2.*9 \/ 10.*Best/),
+    expect.stringMatching(/Attempt 3.*Not graded yet/),
+  ]);
+  fireEvent.click(within(dialog).getAllByRole("button", { name: "Close" }).at(-1) as HTMLElement);
+  await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+});

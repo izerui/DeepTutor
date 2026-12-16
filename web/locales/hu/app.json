@@ -7167,5 +7167,10 @@
   "Join practice set": "Csatlakozás a feladatsorhoz",
   "Add to bookshelf": "Hozzáadás a könyvespolchoz",
   "Add to my materials": "Hozzáadás az anyagaimhoz",
-  "Use this path": "Ezt az utat használom"
+  "Use this path": "Ezt az utat használom",
+  "Answer history": "Válaszelőzmények",
+  "Attempt {{n}}": "{{n}}. próbálkozás",
+  "Not graded yet": "Még nincs értékelve",
+  "Best": "Legjobb",
+  "First": "Első"
 }

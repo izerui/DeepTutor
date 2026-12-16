@@ -7227,5 +7227,10 @@
   "Join practice set": "Приєднатися до набору вправ",
   "Add to bookshelf": "Додати на книжкову полицю",
   "Add to my materials": "Додати до моїх матеріалів",
-  "Use this path": "Використати цей шлях"
+  "Use this path": "Використати цей шлях",
+  "Answer history": "Історія відповідей",
+  "Attempt {{n}}": "Спроба {{n}}",
+  "Not graded yet": "Ще не оцінено",
+  "Best": "Найкраща",
+  "First": "Перша"
 }

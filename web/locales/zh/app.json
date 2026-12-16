@@ -7167,5 +7167,10 @@
   "Join practice set": "加入练习集",
   "Add to bookshelf": "加入书架",
   "Add to my materials": "添加到资料",
-  "Use this path": "用这条路径"
+  "Use this path": "用这条路径",
+  "Answer history": "作答记录",
+  "Attempt {{n}}": "第 {{n}} 次",
+  "Not graded yet": "还没评分",
+  "Best": "最好",
+  "First": "首次"
 }

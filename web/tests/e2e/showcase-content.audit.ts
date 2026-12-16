@@ -156,6 +156,18 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(page.getByText(stem, { exact: false }).first()).toBeVisible()
   })
 
+  await test.step('a joined practice set lists its attempts', async () => {
+    await open(page, '/practice-sets?tab=joined')
+    const history = page.getByRole('button', { name: /^(作答记录|Answer history)$/ }).first()
+    await shown(page, '/practice-sets?tab=joined', history)
+    await history.click()
+    const dialog = page.getByRole('dialog', { name: /^(作答记录|Answer history)$/ })
+    await expect(dialog.getByTestId('attempt-row').first()).toContainText(/第 1 次|Attempt 1/, { timeout: 30_000 })
+    await expect.soft(dialog.getByTestId('attempt-row').first()).toContainText(/\d+ \/ \d+/)
+    await dialog.getByRole('button', { name: /^(关闭|Close)$/ }).last().click()
+    await expect(dialog).toBeHidden()
+  })
+
   await test.step('books show their covers', async () => {
     await open(page, '/learning/books')
     // Library cards only; the "Continue reading" lead also wears a cover once a book is read.

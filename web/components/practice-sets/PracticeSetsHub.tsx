@@ -24,6 +24,7 @@ import { ReviewItLink, useFinishedUnreviewed } from "@/components/catalog/Finish
 import { WithdrawnBadge, withdrawnText } from "@/components/catalog/Withdrawn";
 import { SetEditor } from "./SetEditor";
 import { TakeSet } from "./TakeSet";
+import { AttemptHistory } from "./AttemptHistory";
 
 /**
  * Practice sets (spec 2026-10-29 §8; spec 2026-11-05): everyone writes and
@@ -257,6 +258,7 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
   // Spec 2026-11-11 §2: read again on coming back from answering a set.
   const [visits, setVisits] = useState(0);
   const finishedUnreviewed = useFinishedUnreviewed(visits);
+  const [historyOf, setHistoryOf] = useState<AssignedSet | null>(null);
 
   const refresh = useCallback(() => {
     listAssigned()
@@ -291,6 +293,8 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
   return (
     // Prototype practice-sets.html: a card per set — face, serif title, its rules
     // as tags, the best score set large, then the way in and attempts left.
+    <>
+    {historyOf && <AttemptHistory set={historyOf} onClose={() => setHistoryOf(null)} />}
     <ul className="grid gap-4 lg:grid-cols-2">
       {sets.map((set) => {
         const left = set.attempts_limit ? Math.max(0, set.attempts_limit - set.submissions) : null;
@@ -347,6 +351,11 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
               <button type="button" className={primaryClass} onClick={() => setSelected(set.id)}>
                 {set.submissions > 0 ? t("Answer again") : t("Start")}
               </button>
+              {set.submissions > 0 && (
+                <button type="button" className={actionClass} onClick={() => setHistoryOf(set)}>
+                  {t("Answer history")}
+                </button>
+              )}
               {left !== null && (
                 <span className="ml-auto text-[12px] text-[var(--muted-foreground)]">{t("{{count}} attempts left", { count: left })}</span>
               )}
@@ -356,5 +365,6 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
         );
       })}
     </ul>
+    </>
   );
 }

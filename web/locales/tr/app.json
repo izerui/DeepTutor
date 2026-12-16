@@ -7167,5 +7167,10 @@
   "Join practice set": "Alıştırma setine katıl",
   "Add to bookshelf": "Kitaplığa ekle",
   "Add to my materials": "Materyallerime ekle",
-  "Use this path": "Bu yolu kullan"
+  "Use this path": "Bu yolu kullan",
+  "Answer history": "Cevap geçmişi",
+  "Attempt {{n}}": "{{n}}. deneme",
+  "Not graded yet": "Henüz puanlanmadı",
+  "Best": "En iyi",
+  "First": "İlk"
 }

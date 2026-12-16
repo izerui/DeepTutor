@@ -7195,5 +7195,10 @@
   "Join practice set": "Rejoindre la série d'exercices",
   "Add to bookshelf": "Ajouter à la bibliothèque",
   "Add to my materials": "Ajouter à mes ressources",
-  "Use this path": "Suivre ce parcours"
+  "Use this path": "Suivre ce parcours",
+  "Answer history": "Historique des réponses",
+  "Attempt {{n}}": "Tentative {{n}}",
+  "Not graded yet": "Pas encore noté",
+  "Best": "Meilleur",
+  "First": "Premier"
 }

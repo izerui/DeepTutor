@@ -7139,5 +7139,10 @@
   "Join practice set": "練習セットに参加",
   "Add to bookshelf": "本棚に追加",
   "Add to my materials": "自分の資料に追加",
-  "Use this path": "この道を使う"
+  "Use this path": "この道を使う",
+  "Answer history": "解答履歴",
+  "Attempt {{n}}": "{{n}}回目",
+  "Not graded yet": "未採点",
+  "Best": "最高",
+  "First": "初回"
 }
