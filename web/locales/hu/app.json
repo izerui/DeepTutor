@@ -7162,5 +7162,6 @@
   "Leave course": "Kilépés a kurzusból",
   "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Kilépsz innen: „{{title}}”? A válaszaid, hibáid és tudásszinted a tantárgyaidban marad, és újracsatlakozva folytathatod.",
   "Undo done": "Kész visszavonása",
-  "Only a lesson you marked done yourself can be undone.": "Csak a saját magad által késznek jelölt lecke vonható vissza."
+  "Only a lesson you marked done yourself can be undone.": "Csak a saját magad által késznek jelölt lecke vonható vissza.",
+  "Practice once": "Gyakorlás egyszer"
 }

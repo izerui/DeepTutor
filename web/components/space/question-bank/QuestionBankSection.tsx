@@ -279,6 +279,7 @@ export default function QuestionBankSection({
                 onFile={categoryId => bank.fileEntries([entry.id], categoryId)}
                 onUnfile={categoryId => bank.unfileEntries([entry.id], categoryId)}
                 onCreateAndFile={name => bank.fileIntoNewCategory([entry.id], name)}
+                onPractice={onPractice && embedded ? () => onPractice([entry.id]) : undefined}
               />
             ))}
           </ul>

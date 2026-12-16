@@ -7222,5 +7222,6 @@
   "Leave course": "Вийти з курсу",
   "Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.": "Вийти з «{{title}}»? Твої відповіді, помилки й засвоєння лишаться в предметах, і після повернення продовжиш.",
   "Undo done": "Скасувати виконання",
-  "Only a lesson you marked done yourself can be undone.": "Скасувати можна лише урок, який ти сам позначив виконаним."
+  "Only a lesson you marked done yourself can be undone.": "Скасувати можна лише урок, який ти сам позначив виконаним.",
+  "Practice once": "Потренуватися раз"
 }

@@ -222,3 +222,46 @@ it("shows an error and permits retry instead of presenting failed data as zero",
   await screen.findByText("Mastery Path");
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
+
+it("lets a list row start a round with just that question (prototype: 练一次)", async () => {
+  const entry = {
+    id: 7,
+    question: "Derivative of x^x",
+    question_type: "short",
+    options: {},
+    correct_answer: "x^x(ln x + 1)",
+    user_answer: "x·x^(x-1)",
+    result: "incorrect",
+    source: "import",
+    categories: [],
+    created_at: 100,
+    updated_at: 100,
+  } as unknown as NotebookEntry;
+  const onPractice = vi.fn();
+  const handlers = {
+    categories: [],
+    selected: false,
+    disabled: false,
+    onToggleSelected: vi.fn(),
+    onToggleBookmark: vi.fn(),
+    onToggleResolved: vi.fn(),
+    onDelete: vi.fn(),
+    onFile: vi.fn(),
+    onUnfile: vi.fn(),
+    onCreateAndFile: vi.fn(),
+  };
+  const { rerender } = render(
+    <ul>
+      <QuestionCard entry={entry} collapseAnswers {...handlers} onPractice={onPractice} />
+    </ul>
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Practice once" }));
+  expect(onPractice).toHaveBeenCalledTimes(1);
+  // Outside the practice page (no practice entry) the row has no such button.
+  rerender(
+    <ul>
+      <QuestionCard entry={entry} collapseAnswers {...handlers} />
+    </ul>
+  );
+  expect(screen.queryByRole("button", { name: "Practice once" })).not.toBeInTheDocument();
+});

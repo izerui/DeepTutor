@@ -78,6 +78,8 @@ interface QuestionCardProps {
   onFile: (categoryId: number) => Promise<boolean>;
   onUnfile: (categoryId: number) => Promise<boolean>;
   onCreateAndFile: (name: string) => Promise<boolean>;
+  /** Practice page only: start a round with just this question (prototype: 练一次). */
+  onPractice?: () => void;
 }
 
 function AnswerBlock({
@@ -149,6 +151,7 @@ export default function QuestionCard({
   onFile,
   onUnfile,
   onCreateAndFile,
+  onPractice,
 }: QuestionCardProps) {
   const { t } = useTranslation();
   const [answersVisible, setAnswersVisible] = useState(!collapseAnswers);
@@ -426,6 +429,16 @@ export default function QuestionCard({
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
+          {onPractice && (
+            <button
+              type="button"
+              onClick={onPractice}
+              disabled={disabled}
+              className="mr-1 rounded-sm border border-[var(--border)] px-2.5 py-1 text-[12px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:opacity-40"
+            >
+              {t("Practice once")}
+            </button>
+          )}
           <CategoryMenu
             categories={categories}
             activeIds={filed.map(category => category.id)}

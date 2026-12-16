@@ -146,6 +146,16 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(page.getByText('ε-N 定义的关键：ε 任意给定')).toBeVisible()
   })
 
+  await test.step('a mistake row practises just that question', async () => {
+    await open(page, '/learning/practice?tab=mistakes')
+    const row = page.getByTestId('question-row').first()
+    await shown(page, '/learning/practice?tab=mistakes', row)
+    const stem = ((await row.getByTestId('question-stem').innerText()) || '').trim().slice(0, 12)
+    await row.getByRole('button', { name: /^(练一次|Practice once)$/ }).click()
+    await expect(page.getByText(/还剩 1 道|1 remaining/)).toBeVisible({ timeout: 30_000 })
+    await expect.soft(page.getByText(stem, { exact: false }).first()).toBeVisible()
+  })
+
   await test.step('books show their covers', async () => {
     await open(page, '/learning/books')
     // Library cards only; the "Continue reading" lead also wears a cover once a book is read.
