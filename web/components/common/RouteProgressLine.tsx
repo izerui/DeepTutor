@@ -5,10 +5,13 @@
  *
  * 进度线本体是 globals.css 的 body::before，由 .dt-navigation-pending
  * （顶部导航 useLinkStatus）、aria-busy 和 data-loading-skeleton 触发。
- * 这里补上程序化跳转（router.push / 前进后退）的触发：包装
- * history.pushState/replaceState，pathname 变化时在 body 上置
- * data-route-pending，CSS 选择器据此显示进度线；pathname 渲染完成后
- * 双 rAF 清除，进度线补满淡出。query-only 变化不算导航。
+ * 这里补两类信号：
+ * - history.pushState 包装：pathname 变化才置 body[data-route-pending]
+ *   （router.push 在提交时才写 pushState；等待期由 aria-busy/骨架的
+ *   触发器补足，见终审裁决）
+ * - popstate：前进/后退且 pathname 变化才置标记
+ * query-only 变化（如市场筛选、阅读工作区的会话地址校正）不算导航。
+ * 组件卸载还原被包装的方法；跳转被取消时由看门狗兜底清除。
  */
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
@@ -20,7 +23,8 @@ const WATCHDOG_MS = 4000;
 
 let installed = 0;
 let originalPush: typeof history.pushState | null = null;
-let originalReplace: typeof history.replaceState | null = null;
+let wrappedPush: typeof history.pushState | null = null;
+let lastPathname = "";
 let watchdog: ReturnType<typeof setTimeout> | null = null;
 
 function markPending() {
@@ -29,41 +33,44 @@ function markPending() {
   watchdog = setTimeout(() => document.body.removeAttribute(PENDING_ATTR), WATCHDOG_MS);
 }
 
-function restore() {
-  if (watchdog) {
-    clearTimeout(watchdog);
-    watchdog = null;
-  }
-  document.body.removeAttribute(PENDING_ATTR);
-  if (originalPush) history.pushState = originalPush;
-  if (originalReplace) history.replaceState = originalReplace;
-  originalPush = null;
-  originalReplace = null;
-}
-
 export default function RouteProgressLine() {
   const pathname = usePathname();
   const firstPathname = useRef(true);
 
   useEffect(() => {
     installed += 1;
+    if (typeof process !== 'undefined' && process.env.VITEST) console.error('DBG install', {installed, path: location.pathname});
     if (installed === 1) {
+      lastPathname = location.pathname;
       originalPush = history.pushState;
-      originalReplace = history.replaceState;
-      const watch = (original: typeof history.pushState, args: Parameters<typeof history.pushState>) => {
+      window.addEventListener("popstate", onPopState);
+      wrappedPush = function pushStateWrapper(
+        this: History,
+        ...args: Parameters<typeof history.pushState>
+      ) {
         const was = location.pathname;
-        original.apply(history, args);
+        originalPush!.apply(this, args);
+        lastPathname = location.pathname;
         if (location.pathname !== was) markPending();
-      };
-      history.pushState = ((...args: Parameters<typeof history.pushState>) =>
-        watch(originalPush!, args)) as typeof history.pushState;
-      history.replaceState = ((...args: Parameters<typeof history.replaceState>) =>
-        watch(originalReplace as typeof history.pushState, args as Parameters<typeof history.pushState>)) as typeof history.replaceState;
-      window.addEventListener("popstate", markPending);
+      } as typeof history.pushState;
+      history.pushState = wrappedPush;
     }
     return () => {
       installed -= 1;
-      if (installed === 0) restore();
+      if (typeof process !== 'undefined' && process.env.VITEST) console.error('DBG cleanup', {installed});
+      if (installed === 0) {
+        window.removeEventListener("popstate", onPopState);
+        if (history.pushState === wrappedPush) {
+          history.pushState = originalPush!;
+        }
+        wrappedPush = null;
+        originalPush = null;
+        if (watchdog) {
+          clearTimeout(watchdog);
+          watchdog = null;
+        }
+        document.body.removeAttribute(PENDING_ATTR);
+      }
     };
   }, []);
 
@@ -85,4 +92,13 @@ export default function RouteProgressLine() {
   }, [pathname]);
 
   return null;
+}
+
+function onPopState() {
+  if (typeof process !== 'undefined' && process.env.VITEST) console.error('DBG popstate', {path: location.pathname, last: lastPathname});
+  // query-only 回退（市场筛选、阅读地址校正）不算导航；pathname 变了才算。
+  if (location.pathname !== lastPathname) {
+    lastPathname = location.pathname;
+    markPending();
+  }
 }

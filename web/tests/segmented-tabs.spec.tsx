@@ -106,3 +106,27 @@ describe("SegmentedTabs fill", () => {
     container.remove(); plain.unmount();
   });
 });
+
+describe("SegmentedTabs 终审修复", () => {
+  it("未选中项用次要文字色并悬停变色，按钮内容纵向居中", () => {
+    render(<SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />);
+    const unselected = screen.getByRole("tab", { name: "到期" });
+    expect(unselected.className).toContain("text-[var(--muted-foreground)]");
+    expect(unselected.className).toContain("hover:text-[var(--foreground)]");
+    expect(unselected.className).toContain("inline-flex");
+    expect(unselected.className).toContain("items-center");
+    const selected = screen.getByRole("tab", { name: "全部" });
+    expect(selected.className).toContain("text-[var(--foreground)]");
+  });
+
+  it("选中项不在 items 中时隐藏指示条（不悬空）", () => {
+    const { container, rerender } = render(
+      <SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />,
+    );
+    expect(container.querySelector(".dt-seg-ind")?.getAttribute("style")).not.toContain("opacity: 0");
+    rerender(
+      <SegmentedTabs items={items.slice(0, 2)} value="gone" onChange={() => {}} ariaLabel="视图" />,
+    );
+    expect(container.querySelector(".dt-seg-ind")?.getAttribute("style")).toContain("opacity: 0");
+  });
+});

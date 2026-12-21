@@ -67,11 +67,7 @@ export function AnnotationList({
 
   return (
     <div className="flex h-full min-h-0 flex-col">
-      <div
-        role="tablist"
-        aria-label={t("Saved reading marks")}
-        className="shrink-0 px-3 pb-2 pt-3"
-      >
+      <div className="shrink-0 px-3 pb-2 pt-3">
         <SegmentedTabs
           className="w-full flex-nowrap"
           ariaLabel={t("Saved reading marks")}

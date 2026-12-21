@@ -9,7 +9,6 @@
  * 不播滑动（指示条直接出现）；offsetLeft/Top 支持按钮换行的多行排布。
  */
 import {
-  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -50,25 +49,47 @@ export function SegmentedTabs({
   const listRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
   const hasPositioned = useRef(false);
+  const prevValue = useRef(value);
   const [rect, setRect] = useState<SegRect | null>(null);
   const [anim, setAnim] = useState(false);
+  // resize / 字体晚加载 → 触发一次重渲染，由布局 effect 统一重测
+  const [, bump] = useState(0);
 
-  const measure = useCallback(() => {
+  const sameRect = (a: SegRect, b: SegRect) =>
+    a.left === b.left && a.top === b.top && a.width === b.width && a.height === b.height;
+
+  // 每次渲染都重测（items 增减、文案宽度变化、换行都会引发渲染）；
+  // 位置没变就不 setState，避免「重测 → 渲染 → 重测」死循环；
+  // 选中项不在 items 里时隐藏指示条，不悬空。
+  useLayoutEffect(() => {
     const button = buttonRefs.current.get(value);
-    if (!button || !button.isConnected) return;
-    setRect({
+    if (!button || !button.isConnected) {
+      setRect((prev) => (prev === null ? prev : null));
+      return;
+    }
+    const next = {
       left: button.offsetLeft,
       top: button.offsetTop,
       width: button.offsetWidth,
       height: button.offsetHeight,
-    });
-  }, [value]);
-
-  useLayoutEffect(() => {
-    measure();
-    setAnim(hasPositioned.current);
+    };
+    setRect((prev) => (prev && sameRect(prev, next) ? prev : next));
+    // 首次定位不播滑动；此后 value 变化才播（测量引发的普通重渲染不重置过渡）
+    if (value !== prevValue.current) {
+      prevValue.current = value;
+      setAnim(true);
+    }
     hasPositioned.current = true;
-  }, [measure]);
+  });
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const observer = new ResizeObserver(() => bump((n) => n + 1));
+    observer.observe(list);
+    if (document.fonts?.ready) document.fonts.ready.then(() => bump((n) => n + 1));
+    return () => observer.disconnect();
+  }, []);
 
   // 方向键在可用项间循环（motion.md 分段与页签行为的标准 ARIA 补充）。
   const onKeyDown = (event: ReactKeyboardEvent) => {
@@ -85,21 +106,12 @@ export function SegmentedTabs({
     buttonRefs.current.get(next.key)?.focus();
   };
 
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list) return;
-    const observer = new ResizeObserver(() => measure());
-    observer.observe(list);
-    if (document.fonts?.ready) document.fonts.ready.then(() => measure());
-    return () => observer.disconnect();
-  }, [measure]);
-
   return (
     <div
       ref={listRef}
       role="tablist"
-      onKeyDown={onKeyDown}
       aria-label={ariaLabel}
+      onKeyDown={onKeyDown}
       data-slide=""
       className={`dt-segment relative inline-flex max-w-full flex-wrap gap-0.5 rounded-sm bg-muted p-[3px] ${className ?? ""}`}
     >
@@ -127,9 +139,11 @@ export function SegmentedTabs({
           onClick={() => {
             if (!item.disabled && item.key !== value) onChange(item.key);
           }}
-          className={`relative min-h-[30px] px-3 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
-            fill ? "flex-auto justify-center" : ""
-          }`}
+          className={`relative inline-flex items-center justify-center gap-1.5 whitespace-nowrap min-h-[30px] px-3 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+            item.key === value
+              ? "text-[var(--foreground)]"
+              : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+          } ${fill ? "flex-auto" : ""}`}
         >
           {item.icon}
           {item.label}
