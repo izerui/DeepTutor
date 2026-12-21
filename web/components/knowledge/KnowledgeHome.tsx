@@ -1,6 +1,7 @@
 "use client";
 
-import { FeaturePage, PageHeader, PAGE_SECTION_TITLE_CLASS, pageActionClass, pageGridClass, SEGMENT_TRACK_CLASS, segmentTabClass } from '@/components/layout/FeaturePage'
+import { FeaturePage, PageHeader, PAGE_SECTION_TITLE_CLASS, pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
+import { SegmentedTabs } from '@/components/ui/SegmentedTabs'
 import { groupKnowledgeBases, knowledgeBaseRef } from "@/lib/knowledge-helpers";
 import { groupByProvenance, provenanceGroupTitle } from "@/lib/provenance";
 import KbSourceTags, { kbProvenance } from "./KbSourceTags";
@@ -312,50 +313,39 @@ export default function KnowledgeHome({
           : undefined}
         />
 
-        <div
-          role="tablist"
-          aria-label={t("Knowledge Center")}
-          className={`mt-6 ${SEGMENT_TRACK_CLASS}`}
-        >
-          {[
+        <SegmentedTabs
+          className="mt-6"
+          ariaLabel={t("Knowledge Center")}
+          idFor={(key) => `${key}-tab`}
+          items={[
             {
-              id: "knowledge-bases" as const,
-              label: t("Knowledge bases"),
-              count: kbs.length,
-              icon: Database,
-            },
-            {
-              id: "knowledge-engines" as const,
-              label: t("Knowledge engines"),
-              count: providers.length + (onOpenSource ? externalSources.length : 0),
-              icon: Cpu,
-            },
-          ].map((item) => {
-            const active = activeSection === item.id;
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                id={`${item.id}-tab`}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                aria-controls={`${item.id}-panel`}
-                onClick={() => onSectionChange(item.id)}
-                className={`min-w-0 ${segmentTabClass(active)}`}
-              >
+              key: "knowledge-bases",
+              label: (
                 <span className="flex items-center gap-2 text-[13px] font-medium">
-                  <Icon className="h-4 w-4 shrink-0" strokeWidth={1.7} />
-                  <span className="truncate">{item.label}</span>
+                  <Database className="h-4 w-4 shrink-0" strokeWidth={1.7} />
+                  <span className="truncate">{t("Knowledge bases")}</span>
                   <span className="rounded-full bg-[var(--background)] px-1.5 py-0.5 text-[12px] font-normal text-[var(--muted-foreground)]">
-                    {item.count}
+                    {kbs.length}
                   </span>
                 </span>
-
-              </button>
-            );
-          })}
-        </div>
+              ),
+            },
+            {
+              key: "knowledge-engines",
+              label: (
+                <span className="flex items-center gap-2 text-[13px] font-medium">
+                  <Cpu className="h-4 w-4 shrink-0" strokeWidth={1.7} />
+                  <span className="truncate">{t("Knowledge engines")}</span>
+                  <span className="rounded-full bg-[var(--background)] px-1.5 py-0.5 text-[12px] font-normal text-[var(--muted-foreground)]">
+                    {providers.length + (onOpenSource ? externalSources.length : 0)}
+                  </span>
+                </span>
+              ),
+            },
+          ]}
+          value={activeSection}
+          onChange={(key) => onSectionChange(key as typeof activeSection)}
+        />
 
         {activeSection === "knowledge-bases" ? (
           <section

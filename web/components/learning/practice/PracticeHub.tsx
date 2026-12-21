@@ -15,7 +15,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import Modal from '@/components/common/Modal'
-import { PageContainer, SEGMENT_TRACK_CLASS, segmentTabClass } from '@/components/layout/FeaturePage'
+import { PageContainer } from '@/components/layout/FeaturePage'
+import { SegmentedTabs } from '@/components/ui/SegmentedTabs'
 import { QuestionBankSection } from '@/components/space/question-bank'
 import { useChatWorkspaces } from '@/hooks/useChatWorkspaces'
 import { listCourses, type StudyCourse } from '@/lib/courses-api'
@@ -217,20 +218,12 @@ export function PracticeHub() {
       <main className="min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
         <PageContainer>
           <div className="mb-5 space-y-3 md:hidden">
-            <div role="tablist" aria-label={t('Practice')} className={SEGMENT_TRACK_CLASS}>
-              {TABS.map(item => (
-                <button
-                  key={item.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === item.key}
-                  onClick={() => go({ tab: item.key })}
-                  className={segmentTabClass(tab === item.key)}
-                >
-                  {t(item.label)}
-                </button>
-              ))}
-            </div>
+            <SegmentedTabs
+              ariaLabel={t('Practice')}
+              items={TABS.map(item => ({ key: item.key, label: t(item.label) }))}
+              value={tab}
+              onChange={(key) => go({ tab: key as Tab })}
+            />
             {scopeSelect}
           </div>
           {creation.dialog}

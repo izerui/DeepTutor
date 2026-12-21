@@ -35,7 +35,7 @@ describe("SegmentedTabs", () => {
     const ind = container.querySelector(".dt-seg-ind");
     expect(ind).not.toBeNull();
     expect(ind).toHaveAttribute("aria-hidden", "true");
-    expect(screen.getByRole("tablist")).toContainElement(ind);
+    expect(screen.getByRole("tablist")).toContainElement(ind as HTMLElement);
   });
 
   it("初始渲染无滑动类，切换后播放 220ms 过渡", async () => {
@@ -53,5 +53,41 @@ describe("SegmentedTabs", () => {
     expect(tab).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(tab);
     expect(onChange).not.toHaveBeenCalled();
+  });
+});
+
+describe("SegmentedTabs 键盘与 id", () => {
+  it("ArrowRight/ArrowLeft 循环切换并触发 onChange", async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<SegmentedTabs items={items} value="all" onChange={onChange} ariaLabel="视图" />);
+    screen.getByRole("tab", { name: "全部" }).focus();
+    await userEvent.keyboard("{ArrowRight}");
+    expect(onChange).toHaveBeenLastCalledWith("due");
+    // 组件是受控的：父级更新 value 后 ArrowLeft 才从新值计算
+    rerender(<SegmentedTabs items={items} value="due" onChange={onChange} ariaLabel="视图" />);
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(onChange).toHaveBeenLastCalledWith("all");
+  });
+
+  it("idFor 给按钮设置 id，供 tabpanel 的 aria-labelledby 使用", () => {
+    render(
+      <SegmentedTabs
+        items={items}
+        value="all"
+        onChange={() => {}}
+        ariaLabel="视图"
+        idFor={(key) => `tab-${key}`}
+      />,
+    );
+    expect(screen.getByRole("tab", { name: "全部" })).toHaveAttribute("id", "tab-all");
+  });
+
+  it("disabled 项不参与方向键循环", async () => {
+    const onChange = vi.fn();
+    const locked = [...items, { key: "admin", label: "管理", disabled: true }];
+    render(<SegmentedTabs items={locked} value="all" onChange={onChange} ariaLabel="视图" />);
+    screen.getByRole("tab", { name: "全部" }).focus();
+    await userEvent.keyboard("{ArrowLeft}");
+    expect(onChange).toHaveBeenLastCalledWith("done");
   });
 });

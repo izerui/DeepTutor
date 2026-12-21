@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import { actionClass, primaryClass } from "@/components/common/form-styles";
 import { PageHeader, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { marketQueryString, searchMarket, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
 
@@ -112,21 +113,15 @@ export default function MarketBrowser() {
       />
       <div className="mb-5 flex flex-wrap items-center gap-3">
         {/* Follow-ups §1: "My favorites" is a tab of the market (``favorites=1`` in the address). */}
-        <div role="tablist" aria-label={t("Learning market")} className={SEGMENT_TRACK_CLASS}>
-          {([
-            [false, t("All")],
-            [true, t("My favorites")],
-          ] as const).map(([favorites, label]) => {
-            const on = Boolean(query.favorites) === favorites;
-            return (
-              <button key={String(favorites)} type="button" role="tab" aria-selected={on}
-                className={segmentTabClass(on)}
-                onClick={() => go({ ...query, favorites, page: 1 })}>
-                {label}
-              </button>
-            );
-          })}
-        </div>
+        <SegmentedTabs
+          ariaLabel={t("Learning market")}
+          items={[
+            { key: "all", label: t("All") },
+            { key: "favorites", label: t("My favorites") },
+          ]}
+          value={Boolean(query.favorites) ? "favorites" : "all"}
+          onChange={(key) => go({ ...query, favorites: key === "favorites", page: 1 })}
+        />
         <div className="ml-auto flex items-center gap-2">
           <span id="market-sort" className="text-[12px] text-[var(--muted-foreground)]">{t("Sort")}</span>
           <div role="group" aria-labelledby="market-sort" className={SEGMENT_TRACK_CLASS}>

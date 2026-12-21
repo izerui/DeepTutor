@@ -1,5 +1,6 @@
 "use client";
-import { PAGE_TITLE_CLASS, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
@@ -314,18 +315,18 @@ export default function ReviewDesk() {
         </Link>
         <AdminNav refresh={refresh} />
         <h1 className={`mb-5 ${PAGE_TITLE_CLASS}`}>{t("Listing review")}</h1>
-        <div role="tablist" className={`mb-4 ${SEGMENT_TRACK_CLASS}`}>
-          {(["pending", "listed", "reports"] as Tab[]).map((key) => (
-            <button key={key} type="button" role="tab" aria-selected={tab === key}
-              className={segmentTabClass(tab === key)}
-              onClick={() => {
-                setTab(key);
-                setSelected(null);
-              }}>
-              {key === "pending" ? t("Waiting for review") : key === "listed" ? t("In the market") : t("Reported content")}
-            </button>
-          ))}
-        </div>
+        <SegmentedTabs
+          className="mb-4"
+          items={(["pending", "listed", "reports"] as Tab[]).map((key) => ({
+            key,
+            label: key === "pending" ? t("Waiting for review") : key === "listed" ? t("In the market") : t("Reported content"),
+          }))}
+          value={tab}
+          onChange={(key) => {
+            setTab(key as Tab);
+            setSelected(null);
+          }}
+        />
         {tab === "reports" ? (
           <FlagQueue onChanged={() => setRefresh((v) => v + 1)} />
         ) : (

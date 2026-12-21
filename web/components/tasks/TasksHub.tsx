@@ -1,5 +1,6 @@
 "use client";
-import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -70,17 +71,16 @@ function CourseTabs({ isAdmin }: { isAdmin: boolean }) {
     setNotMine(false);
     setTab(tabFor(params, isAdmin));
   }
-  const tabClass = segmentTabClass;
   return (
     <div className="space-y-4">
-      <div role="tablist" className={SEGMENT_TRACK_CLASS}>
-        <button type="button" role="tab" aria-selected={tab === "joined"} className={tabClass(tab === "joined")} onClick={() => setTab("joined")}>
-          {t("Courses tab: learning")}
-        </button>
-        <button type="button" role="tab" aria-selected={tab === "courses"} className={tabClass(tab === "courses")} onClick={() => setTab("courses")}>
-          {t("Courses tab: created")}
-        </button>
-      </div>
+      <SegmentedTabs
+        items={[
+          { key: "joined", label: t("Courses tab: learning") },
+          { key: "courses", label: t("Courses tab: created") },
+        ]}
+        value={tab}
+        onChange={(key) => setTab(key as Tab)}
+      />
       {tab === "courses" ? (
         <CourseAuthorView key={`${ownLesson ?? ""}:${ownCourse ?? ""}`} isAdmin={isAdmin} initialLesson={ownLesson}
           initialCourse={ownCourse}

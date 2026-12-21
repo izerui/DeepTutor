@@ -1,6 +1,6 @@
 "use client";
 
-import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -229,38 +229,24 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
               </p>
             </section>
           )}
-          <div
-            role="tablist"
-            aria-label={t("Practice collections")}
-            className={`mb-5 ${SEGMENT_TRACK_CLASS}`}
-          >
-            {(["bank", "mistakes"] as const).map(view => (
-              <button
-                key={view}
-                id={`practice-tab-${view}`}
-                type="button"
-                role="tab"
-                aria-selected={tab === view}
-                tabIndex={tab === view ? 0 : -1}
-                onKeyDown={event => {
-                  if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-                    event.preventDefault();
-                    const next = view === "bank" ? "mistakes" : "bank";
-                    switchTab(next);
-                    document.getElementById(`practice-tab-${next}`)?.focus();
-                  }
-                }}
-                aria-controls="practice-collection"
-                onClick={() => switchTab(view)}
-                className={segmentTabClass(tab === view)}
-              >
-                {view === "bank" ? t("Question Bank") : t("Mistakes")}
-                <span className="ml-2 text-xs tabular-nums text-muted-foreground">
-                  {summary ? (view === "bank" ? summary.total : summary.mistakes) : "—"}
-                </span>
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            className="mb-5"
+            ariaLabel={t("Practice collections")}
+            idFor={key => `practice-tab-${key}`}
+            items={(["bank", "mistakes"] as const).map(view => ({
+              key: view,
+              label: (
+                <>
+                  {view === "bank" ? t("Question Bank") : t("Mistakes")}
+                  <span className="ml-2 text-xs tabular-nums text-muted-foreground">
+                    {summary ? (view === "bank" ? summary.total : summary.mistakes) : "—"}
+                  </span>
+                </>
+              ),
+            }))}
+            value={tab}
+            onChange={key => switchTab(key as "bank" | "mistakes")}
+          />
           <div id="practice-collection" role="tabpanel" aria-labelledby={`practice-tab-${tab}`}>
             <QuestionBankSection
               key={`${tab}:${courseId}:${revision}`}

@@ -1,5 +1,6 @@
 "use client";
-import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, PageContainer, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, PageContainer } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -144,14 +145,13 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
       <main className="min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
         <PageContainer>
           <div className="space-y-6">
-            <div role="tablist" aria-label={t("Practice sets")} className={`${SEGMENT_TRACK_CLASS} md:hidden`}>
-              {PARTS.map((item) => (
-                <button key={item.key} type="button" role="tab" aria-selected={tab === item.key}
-                  className={segmentTabClass(tab === item.key)} onClick={() => choose(item.key)}>
-                  {t(item.label)}
-                </button>
-              ))}
-            </div>
+            <SegmentedTabs
+              className="md:hidden"
+              ariaLabel={t("Practice sets")}
+              items={PARTS.map((item) => ({ key: item.key, label: t(item.label) }))}
+              value={tab ?? ""}
+              onChange={(key) => choose(key as Part)}
+            />
             {tab === null ? (
               <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
             ) : (

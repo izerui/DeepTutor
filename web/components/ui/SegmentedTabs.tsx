@@ -32,12 +32,16 @@ export function SegmentedTabs({
   onChange,
   ariaLabel,
   className,
+  idFor,
 }: {
   items: SegmentedTabItem[];
   value: string;
   onChange: (key: string) => void;
-  ariaLabel: string;
+  /** 可选：现有页面多数 tablist 没有 aria-label；不强加，避免新增文案。 */
+  ariaLabel?: string;
   className?: string;
+  /** 可选：按钮 id 生成器，供 tabpanel 的 aria-labelledby 指回页签。 */
+  idFor?: (key: string) => string;
 }) {
   const listRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -62,6 +66,21 @@ export function SegmentedTabs({
     hasPositioned.current = true;
   }, [measure]);
 
+  // 方向键在可用项间循环（motion.md 分段与页签行为的标准 ARIA 补充）。
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const usable = items.filter((item) => !item.disabled);
+    if (!usable.length) return;
+    const index = usable.findIndex((item) => item.key === value);
+    const next =
+      usable[
+        (index + (event.key === "ArrowRight" ? 1 : usable.length - 1)) % usable.length
+      ];
+    onChange(next.key);
+    buttonRefs.current.get(next.key)?.focus();
+  };
+
   useEffect(() => {
     const list = listRef.current;
     if (!list) return;
@@ -75,6 +94,7 @@ export function SegmentedTabs({
     <div
       ref={listRef}
       role="tablist"
+      onKeyDown={onKeyDown}
       aria-label={ariaLabel}
       data-slide=""
       className={`dt-segment relative inline-flex max-w-full flex-wrap gap-0.5 rounded-sm bg-muted p-[3px] ${className ?? ""}`}
@@ -95,6 +115,7 @@ export function SegmentedTabs({
             if (el) buttonRefs.current.set(item.key, el);
             else buttonRefs.current.delete(item.key);
           }}
+          id={idFor?.(item.key)}
           type="button"
           role="tab"
           aria-selected={item.key === value}
