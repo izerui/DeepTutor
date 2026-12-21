@@ -77,7 +77,7 @@ export function SubjectStageTabs({
         };
       })}
       value={stage}
-      onChange={(key) => onStage(key as SubjectStage)}
+      onChange={onStage}
     />
   );
 }

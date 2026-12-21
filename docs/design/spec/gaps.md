@@ -32,13 +32,12 @@
 | --- | --- | --- |
 | 市场 | `.dt-loading-grid` 真布局占位 | 已符合，不动 |
 | 书籍 | `LearningSkeleton` 真布局占位 | 已符合，不动 |
-| 我的课程（TasksHub） | 裸 160px 脉冲块 ×2 | 换 `SkeletonCard` 行状骨架 ×2 |
-| 练习队列（PracticeHub） | 裸 320px 脉冲块 | 换 `SkeletonCard` ×2 |
-| 练习集列表（PracticeHub） | 裸 160px 脉冲块 | 换 `SkeletonCardGrid` |
-| 练习集进入（PracticeSetsHub） | 裸 96px 脉冲块 | 换 `SkeletonCard` |
-| 课程卡（Courses.tsx） | 裸 96px 脉冲块 | 换 `SkeletonCardGrid` |
+| 我的课程（TasksHub） | 裸 160px 脉冲块 ×2 | 两行课程占位 |
+| 练习队列（PracticeHub） | 裸 320px 脉冲块 | 两块题目占位 |
+| 练习集列表（PracticeHub） | 裸 160px 脉冲块 | 按表格列排布 |
+| 练习集进入（PracticeSetsHub） | 裸 96px 脉冲块 | 入口单块，列表随实际卡片切换一列或两列 |
+| 课程侧栏（Courses.tsx） | 裸 96px 脉冲块 | 单列头像和两行文字 |
 | 知识库 | 仅按钮级转圈（非首屏等待） | 无需处理 |
 | NotebookRecordRow 等局部开关 | 局部小等待 | 不属于首屏等待区，不动 |
 
-未覆盖（记留待下轮）：学习空间各面板、管理端表格、日历的深页等待态未逐一面核；
-`SkeletonCardGrid` 目前固定 3 列网格，市场以外的卡片页如有不同列数需求需扩展列数参数。
+未覆盖（记留待下轮）：学习空间各面板、管理端表格、日历的深页等待态未逐一面核。

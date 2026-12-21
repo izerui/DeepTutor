@@ -17,7 +17,8 @@ import {
 import Modal from '@/components/common/Modal'
 import { PageContainer } from '@/components/layout/FeaturePage'
 import { SegmentedTabs } from '@/components/ui/SegmentedTabs'
-import { SkeletonCard, SkeletonCardGrid } from '@/components/ui/Skeleton'
+import { LoadingCard, LoadingRows } from '@/shared/ui/LoadingRows'
+import { Skeleton } from '@/shared/ui/Skeleton'
 import { QuestionBankSection } from '@/components/space/question-bank'
 import { useChatWorkspaces } from '@/hooks/useChatWorkspaces'
 import { listCourses, type StudyCourse } from '@/lib/courses-api'
@@ -223,7 +224,7 @@ export function PracticeHub() {
               ariaLabel={t('Practice')}
               items={TABS.map(item => ({ key: item.key, label: t(item.label) }))}
               value={tab}
-              onChange={(key) => go({ tab: key as Tab })}
+              onChange={tab => go({ tab })}
             />
             {scopeSelect}
           </div>
@@ -379,13 +380,7 @@ function TodayReview({
   }, [courseId, workspace, round, linked])
 
   if (error) return <LearningErrorState message={error} onRetry={nextRound} />
-  if (!queue)
-    return (
-      <div aria-busy="true" className="space-y-3">
-        <SkeletonCard lines={2} />
-        <SkeletonCard lines={2} />
-      </div>
-    )
+  if (!queue) return <LoadingRows><LoadingCard lines={2} /></LoadingRows>
   if (!queue.length) {
     const open = summary?.open_mistakes ?? 0
     return (
@@ -424,7 +419,15 @@ function TodayReview({
 
 function JoinedSets({ sets }: { sets: AssignedSet[] | null }) {
   const { t } = useTranslation()
-  if (!sets) return <div aria-busy="true"><SkeletonCardGrid count={3} /></div>
+  if (!sets) return (
+    <LoadingRows count={3} className="divide-y divide-border rounded-2xl border border-border bg-card">
+      <div className="flex items-center justify-between px-4 py-4">
+        <Skeleton className="h-3 w-2/5 animate-none" />
+        <Skeleton className="h-3 w-1/5 animate-none" />
+        <Skeleton className="h-5 w-12 animate-none" />
+      </div>
+    </LoadingRows>
+  )
   if (!sets.length)
     return (
       <div className="rounded-2xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">

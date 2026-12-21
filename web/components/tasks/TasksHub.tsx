@@ -1,7 +1,7 @@
 "use client";
 import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS } from "@/components/layout/FeaturePage";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
-import { SkeletonCard } from "@/components/ui/Skeleton";
+import { LoadingCard, LoadingRows } from "@/shared/ui/LoadingRows";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -24,13 +24,7 @@ import { KIND_LABEL, STATE_LABEL, STATE_TONE } from "./task-format";
 export default function TasksHub() {
   const { t } = useTranslation();
   const { isAdmin, loading } = useAuthStatus();
-  if (loading)
-    return (
-      <div aria-busy="true" className="space-y-3">
-        <SkeletonCard lines={1} />
-        <SkeletonCard lines={1} />
-      </div>
-    );
+  if (loading) return <LoadingRows><LoadingCard /></LoadingRows>;
   return (
     <div className="space-y-6">
       <header>
@@ -86,7 +80,7 @@ function CourseTabs({ isAdmin }: { isAdmin: boolean }) {
           { key: "courses", label: t("Courses tab: created") },
         ]}
         value={tab}
-        onChange={(key) => setTab(key as Tab)}
+        onChange={setTab}
       />
       {tab === "courses" ? (
         <CourseAuthorView key={`${ownLesson ?? ""}:${ownCourse ?? ""}`} isAdmin={isAdmin} initialLesson={ownLesson}
@@ -132,13 +126,7 @@ function JoinedView() {
     [],
   );
   if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
-  if (!tasks)
-    return (
-      <div aria-busy="true" className="space-y-3">
-        <SkeletonCard lines={1} />
-        <SkeletonCard lines={1} />
-      </div>
-    );
+  if (!tasks) return <LoadingRows><LoadingCard /></LoadingRows>;
   const loose = inCourses ? tasks.filter((task) => !inCourses.has(task.key)) : [];
   // Prototype courses.html: courses, the chosen course's lessons, and the lesson, side by side.
   return (

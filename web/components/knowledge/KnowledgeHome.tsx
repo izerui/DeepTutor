@@ -344,7 +344,7 @@ export default function KnowledgeHome({
             },
           ]}
           value={activeSection}
-          onChange={(key) => onSectionChange(key as typeof activeSection)}
+          onChange={onSectionChange}
         />
 
         {activeSection === "knowledge-bases" ? (

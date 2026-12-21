@@ -30,19 +30,19 @@ describe("SegmentedTabs", () => {
     expect(screen.getByRole("tab", { name: "全部" })).toHaveAttribute("aria-selected", "false");
   });
 
-  it("指示条 .dt-seg-ind 在 tablist 内且 aria-hidden", () => {
-    const { container } = render(<SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />);
-    const ind = container.querySelector(".dt-seg-ind");
-    expect(ind).not.toBeNull();
-    expect(ind).toHaveAttribute("aria-hidden", "true");
-    expect(screen.getByRole("tablist")).toContainElement(ind as HTMLElement);
-  });
-
-  it("初始渲染无滑动类，切换后播放 220ms 过渡", async () => {
-    const { rerender, container } = render(<SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />);
-    expect(container.querySelector(".dt-seg-ind")).not.toHaveClass("dt-seg-ind--anim");
+  it("切换时只移动选中底色，重绘不重播", () => {
+    const { rerender } = render(<SegmentedTabs items={items} value="all" onChange={() => {}} />);
+    const [old, next] = screen.getAllByRole("tab");
+    old.getBoundingClientRect = () => new DOMRect(0, 0, 60, 30);
+    next.getBoundingClientRect = () => new DOMRect(10, 32, 80, 30);
+    next.animate = vi.fn();
     rerender(<SegmentedTabs items={items} value="due" onChange={() => {}} ariaLabel="视图" />);
-    expect(container.querySelector(".dt-seg-ind")).toHaveClass("dt-seg-ind--anim");
+    rerender(<SegmentedTabs items={[...items]} value="due" onChange={() => {}} />);
+    expect(next.animate).toHaveBeenCalledTimes(1);
+    expect(next.animate).toHaveBeenCalledWith(
+      [{ transform: "translate(-10px, -32px) scaleX(0.75)" }, { transform: "none" }],
+      expect.objectContaining({ duration: 220, pseudoElement: "::before" }),
+    );
   });
 
   it("disabled 项不可点击也不触发 onChange", async () => {
@@ -50,7 +50,7 @@ describe("SegmentedTabs", () => {
     const locked = [...items, { key: "admin", label: "管理", disabled: true }];
     render(<SegmentedTabs items={locked} value="all" onChange={onChange} ariaLabel="视图" />);
     const tab = screen.getByRole("tab", { name: "管理" });
-    expect(tab).toHaveAttribute("aria-disabled", "true");
+    expect(tab).toBeDisabled();
     await userEvent.click(tab);
     expect(onChange).not.toHaveBeenCalled();
   });
@@ -93,17 +93,15 @@ describe("SegmentedTabs 键盘与 id", () => {
 });
 
 describe("SegmentedTabs fill", () => {
-  it("fill 让按钮平分行宽（flex-auto + 居中）", () => {
-    const { container } = render(
+  it("fill 让按钮平分行宽", () => {
+    const { rerender } = render(
       <SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" fill />,
     );
     const tab = screen.getByRole("tab", { name: "全部" });
-    expect(tab.className).toContain("flex-auto");
+    expect(tab.className).toContain("flex-1");
     expect(tab.className).toContain("justify-center");
-    const plain = render(<SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />);
-    const plainTab = plain.container.querySelector('[role="tab"]');
-    expect(plainTab?.className).not.toContain("flex-auto");
-    container.remove(); plain.unmount();
+    rerender(<SegmentedTabs items={items} value="all" onChange={() => {}} />);
+    expect(tab).not.toHaveClass("flex-1");
   });
 });
 
@@ -116,17 +114,18 @@ describe("SegmentedTabs 终审修复", () => {
     expect(unselected.className).toContain("inline-flex");
     expect(unselected.className).toContain("items-center");
     const selected = screen.getByRole("tab", { name: "全部" });
-    expect(selected.className).toContain("text-[var(--foreground)]");
+    expect(selected).toHaveClass("text-foreground");
   });
 
   it("选中项不在 items 中时隐藏指示条（不悬空）", () => {
-    const { container, rerender } = render(
+    const { rerender } = render(
       <SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />,
     );
-    expect(container.querySelector(".dt-seg-ind")?.getAttribute("style")).not.toContain("opacity: 0");
+    expect(screen.getByRole("tab", { selected: true })).toHaveAttribute("tabindex", "0");
     rerender(
       <SegmentedTabs items={items.slice(0, 2)} value="gone" onChange={() => {}} ariaLabel="视图" />,
     );
-    expect(container.querySelector(".dt-seg-ind")?.getAttribute("style")).toContain("opacity: 0");
+    expect(screen.queryByRole("tab", { selected: true })).toBeNull();
+    expect(screen.getAllByRole("tab").map(tab => tab.tabIndex)).toEqual([0, -1]);
   });
 });

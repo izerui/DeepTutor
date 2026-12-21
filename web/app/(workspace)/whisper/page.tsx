@@ -344,7 +344,7 @@ export default function WhisperPage() {
               label: value === "visitor" ? t("visitor") : t("trainee"),
             }))}
             value={seat}
-            onChange={(key) => switchSeat(key as typeof seat)}
+            onChange={switchSeat}
           />
           {!connected && (
             <span className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)]">

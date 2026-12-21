@@ -2,6 +2,7 @@
 
 import { LazyMotion } from "framer-motion";
 import { useEffect, type ReactNode } from "react";
+import { slideSelection } from "./slideSelection";
 
 const loadFeatures = () => import("./motion-features").then((mod) => mod.default);
 
@@ -41,7 +42,7 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
     }
     function slide(event: MouseEvent) {
       if (reduced?.matches || !(event.target instanceof Element)) return;
-      const group = event.target.closest(".dt-segment,.dt-theme-picker");
+      const group = event.target.closest(".dt-segment:not([role=tablist]),.dt-theme-picker");
       const selected = "[aria-selected=true], [aria-pressed=true], [aria-current=page]";
       const old = group?.querySelector(selected);
       if (!old || !group || old.contains(event.target as Node)) return;
@@ -50,12 +51,7 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
       frame = requestAnimationFrame(() => {
         const next = group.querySelector(selected);
         if (!next || next === old || reduced?.matches) return;
-        const after = next.getBoundingClientRect();
-        if (!after.width || Math.abs(before.top - after.top) > 2) return;
-        next.animate?.([
-          { transform:`translateX(${before.left - after.left}px) scaleX(${before.width / after.width})` },
-          { transform:"none" },
-        ], {duration:220, easing:"cubic-bezier(.4,0,.2,1)", pseudoElement:"::before"});
+        slideSelection(before, next);
       });
     }
     document.addEventListener("pointerdown", ripple, options);

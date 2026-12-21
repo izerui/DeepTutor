@@ -112,11 +112,11 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
           <SegmentedTabs
             ariaLabel={t("Filter by kind")}
             items={["", ...kinds].map((k) => ({
-              key: k || "all",
+              key: k,
               label: k ? kindLabel(k, t) : t("All"),
             }))}
-            value={kind || "all"}
-            onChange={(key) => setKind(key === "all" ? "" : key)}
+            value={kind}
+            onChange={setKind}
           />
         )}
         <form role="search" className="relative ml-auto w-full sm:w-[280px]"

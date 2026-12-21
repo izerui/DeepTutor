@@ -317,13 +317,14 @@ export default function ReviewDesk() {
         <h1 className={`mb-5 ${PAGE_TITLE_CLASS}`}>{t("Listing review")}</h1>
         <SegmentedTabs
           className="mb-4"
-          items={(["pending", "listed", "reports"] as Tab[]).map((key) => ({
-            key,
-            label: key === "pending" ? t("Waiting for review") : key === "listed" ? t("In the market") : t("Reported content"),
-          }))}
+          items={[
+            { key: "pending", label: t("Waiting for review") },
+            { key: "listed", label: t("In the market") },
+            { key: "reports", label: t("Reported content") },
+          ]}
           value={tab}
           onChange={(key) => {
-            setTab(key as Tab);
+            setTab(key);
             setSelected(null);
           }}
         />

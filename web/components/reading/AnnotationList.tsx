@@ -85,7 +85,7 @@ export function AnnotationList({
             },
           ]}
           value={view}
-          onChange={(key) => setView(key as typeof view)}
+          onChange={setView}
         />
       </div>
 

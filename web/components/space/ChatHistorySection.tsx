@@ -80,7 +80,7 @@ export default function ChatHistorySection({
   const [courses, setCourses] = useState<StudyCourse[]>([]);
   const [courseFilter, setCourseFilter] = useState("all");
   const [kindFilter, setKindFilter] = useState("all");
-  const [archiveFilter, setArchiveFilter] = useState("active");
+  const [archiveFilter, setArchiveFilter] = useState<"active" | "archived" | "all">("active");
   // "table" is the 2026-12 prototype; "grouped" keeps the organised list with
   // its rename / pin / move-to-subject menu.
   const [view, setView] = useState<"table" | "grouped">("table");
@@ -394,7 +394,7 @@ export default function ChatHistorySection({
                 { key: "all", label: t("All") },
               ]}
               value={archiveFilter}
-              onChange={(key) => setArchiveFilter(key as typeof archiveFilter)}
+              onChange={setArchiveFilter}
             />
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -407,7 +407,7 @@ export default function ChatHistorySection({
                   { key: "unclassified", label: t("Unclassified") },
                 ]}
                 value={courseFilter}
-                onChange={(key) => setCourseFilter(key)}
+                onChange={setCourseFilter}
               />
             ) : null}
             <SegmentedTabs
@@ -418,7 +418,7 @@ export default function ChatHistorySection({
                 { key: "grouped", label: t("Grouped") },
               ]}
               value={view}
-              onChange={(key) => setView(key as typeof view)}
+              onChange={setView}
             />
           </div>
         </div>

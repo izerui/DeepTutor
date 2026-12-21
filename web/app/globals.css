@@ -1759,23 +1759,6 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   transform-origin: left center;
 }
 
-.dt-segment[data-slide] { position: relative; }
-.dt-segment[data-slide] > [aria-selected="true"]::before { display: none; }
-.dt-seg-ind {
-  position: absolute;
-  z-index: -1;
-  border-radius: 6px;
-  background: var(--card);
-  box-shadow: var(--shadow-control);
-  pointer-events: none;
-}
-.dt-seg-ind--anim {
-  transition: left .22s cubic-bezier(.4,0,.2,1), top .22s cubic-bezier(.4,0,.2,1),
-    width .22s cubic-bezier(.4,0,.2,1), height .22s cubic-bezier(.4,0,.2,1);
-}
-@media (prefers-reduced-motion: reduce) {
-  .dt-seg-ind--anim { transition: none; }
-}
 :where(.dt-action,.dt-home-hero button) { position: relative; overflow: hidden; --tap-x: 50%; --tap-y: 50%; }
 :where(.dt-action,.dt-home-hero button)::after {
   content: "";
@@ -2150,24 +2133,4 @@ input[type="search"]::-webkit-search-cancel-button {
 }
 input[type="search"]::-webkit-search-cancel-button:hover {
   background-color: var(--foreground);
-}
-
-/* 顶部路由进度线：程序化跳转的触发标记（线本体是上方 body::before），
-   query-only 参与变化不算导航（组件只按 pathname 判断）。 */
-body[data-route-pending]::before {
-  opacity: 1;
-  transform: scaleX(.75);
-  transition: none;
-  animation: dt-loading-line 1.4s cubic-bezier(.1,.6,.2,1);
-}
-
-/* 骨架屏原语：静态占位（无动画，减少动效下天然成立），颜色取等待区的
-   次级层，形状由组件组合（motion.md「加载与重试」按真实布局占位）。 */
-.dt-skel {
-  display: block;
-  background: var(--border-soft);
-  border-radius: 6px;
-}
-.dt-skel-card .dt-skel {
-  background: var(--muted);
 }

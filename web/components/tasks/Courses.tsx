@@ -6,7 +6,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
-import { SkeletonCardGrid } from "@/components/ui/Skeleton";
+import { LoadingRows } from "@/shared/ui/LoadingRows";
+import { Skeleton } from "@/shared/ui/Skeleton";
 import { SourceBadge } from "@/components/common/SourceBadge";
 import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
@@ -100,7 +101,15 @@ export function CourseAuthorView({
         </form>
         {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
         {courses === null ? (
-          <div aria-busy="true"><SkeletonCardGrid count={3} /></div>
+          <LoadingRows count={3} className="space-y-1">
+            <div className="flex items-center gap-3 px-3 py-2">
+              <Skeleton className="size-9 animate-none rounded-full" />
+              <div className="flex-1 space-y-2">
+                <Skeleton className="h-3 w-3/4 animate-none" />
+                <Skeleton className="h-2.5 w-1/2 animate-none" />
+              </div>
+            </div>
+          </LoadingRows>
         ) : courses.length === 0 ? (
           <p className="text-[12.5px] text-[var(--muted-foreground)]">
             {t("No courses yet. A course puts its lessons in order.")}

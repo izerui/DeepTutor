@@ -618,7 +618,7 @@ export default function SubjectOutline({
             label: key === "archive" ? t("Archive") : t("Board"),
           }))}
           value={view}
-          onChange={(key) => setView(key as "archive" | "board")}
+          onChange={setView}
         />
         <span className="text-[12px] text-[var(--muted-foreground)]">
           {view === "archive" ? t("Open any section to see or change it. The course assistant can change it too.") : t("By status. Open a card to start, pass or reassess it.")}

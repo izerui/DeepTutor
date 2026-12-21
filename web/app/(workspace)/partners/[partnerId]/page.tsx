@@ -600,7 +600,7 @@ function PartnerDetail() {
             label,
           }))}
           value={activeTab}
-          onChange={(key) => setTab(key as Tab)}
+          onChange={setTab}
         />
 
         <div className="flex min-w-0 flex-1 items-center justify-end gap-1">

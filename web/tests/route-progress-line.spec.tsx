@@ -1,97 +1,80 @@
-import { render, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-
-const pathnameRef = { current: "/" };
-vi.mock("next/navigation", () => ({
-  usePathname: () => pathnameRef.current,
-}));
-
+import { act, render } from "@testing-library/react";
+import { startTransition, Suspense, useState } from "react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { onRouterTransitionStart } from "@/instrumentation-client";
 import RouteProgressLine from "@/components/common/RouteProgressLine";
 
-beforeEach(() => {
-  pathnameRef.current = "/";
-  history.replaceState(null, "", "/");
-  document.body.removeAttribute("data-route-pending");
+const route = vi.hoisted(() => ({ path: "/" }));
+vi.mock("next/navigation", () => ({ usePathname: () => route.path }));
+const start = (href: string) => act(() => onRouterTransitionStart(href));
+const pending = () => document.querySelector(".dt-navigation-pending");
+
+afterEach(() => {
+  route.path = "/";
+  vi.useRealTimers();
 });
 
-const pendingAttr = () => document.body.hasAttribute("data-route-pending");
-
-describe("RouteProgressLine", () => {
-  it("程序化 pushState 改变 pathname 时置 pending 标记", () => {
-    render(<RouteProgressLine />);
-    history.pushState(null, "", "/learning");
-    expect(pendingAttr()).toBe(true);
+describe("Route progress", () => {
+  it("appears while the destination is suspended in the router transition", () => {
+    const waiting = new Promise<void>(() => {});
+    function Page() {
+      const [loading, setLoading] = useState(false);
+      if (loading) throw waiting;
+      return <button onClick={() => startTransition(() => {
+        onRouterTransitionStart("/tasks");
+        setLoading(true);
+      })}>Go</button>;
+    }
+    const { getByRole } = render(
+      <><RouteProgressLine /><Suspense fallback={null}><Page /></Suspense></>,
+    );
+    act(() => getByRole("button").click());
+    expect(pending()).toBeInTheDocument();
   });
 
-  it("query-only 变化不算导航", () => {
-    render(<RouteProgressLine />);
-    history.pushState(null, "", "/?workspace=1");
-    expect(pendingAttr()).toBe(false);
-  });
-
-  it("pathname 渲染完成后清除标记", async () => {
+  it("starts before a push commits and clears on commit without wrapping history", () => {
+    const push = history.pushState;
     const { rerender } = render(<RouteProgressLine />);
-    history.pushState(null, "", "/learning");
-    expect(pendingAttr()).toBe(true);
-    pathnameRef.current = "/learning";
+    expect(history.pushState).toBe(push);
+    expect(pending()).toBeNull();
+    start("/learning");
+    expect(pending()).toBeInTheDocument();
+    route.path = "/learning";
     rerender(<RouteProgressLine />);
-    await waitFor(() => expect(pendingAttr()).toBe(false));
+    expect(pending()).toBeNull();
   });
 
-  it("不改 pathname 的合成 popstate 不置标记", () => {
+  it("compares traversal URLs to the rendered route, even after the address changed", () => {
+    route.path = "/learning";
     render(<RouteProgressLine />);
-    window.dispatchEvent(new PopStateEvent("popstate"));
-    expect(pendingAttr()).toBe(false);
+    start(location.href);
+    expect(pending()).toBeInTheDocument();
   });
 
-  it("卸载后清除标记并还原 history 方法", () => {
-    const orig = history.pushState;
-    const { unmount } = render(<RouteProgressLine />);
-    history.pushState(null, "", "/learning");
-    expect(pendingAttr()).toBe(true);
-    unmount();
-    expect(pendingAttr()).toBe(false);
-    expect(history.pushState).toBe(orig);
-  });
-});
-
-describe("RouteProgressLine 终审修复", () => {
-  it("popstate 且 pathname 变化才置标记", async () => {
-    const { unmount } = render(<RouteProgressLine />);
-    history.pushState(null, "", "/a");
-    expect(pendingAttr()).toBe(true);
-    document.body.removeAttribute("data-route-pending");
-    const popOnce = () =>
-      new Promise<void>((resolve) =>
-        window.addEventListener("popstate", () => resolve(), { once: true }),
-      );
-    const popped = popOnce();
-    history.back();
-    await popped;
-    expect(pendingAttr()).toBe(true);
-    unmount();
-  });
-
-  it("popstate 不改 pathname（query-only 回退）不置标记", () => {
+  it("ignores query, hash, external URLs and local address corrections", () => {
     render(<RouteProgressLine />);
-    // 用 replaceState 模拟同 pathname 的回退，避免 jsdom history 跨测试共享栈的污染
-    history.replaceState(null, "", "/?y=1");
-    window.dispatchEvent(new PopStateEvent("popstate"));
-    expect(pendingAttr()).toBe(false);
+    for (const href of ["/?workspace=1", "/#notes", "https://other.invalid/page"]) {
+      start(href);
+      expect(pending()).toBeNull();
+    }
+    history.replaceState(null, "", "/reading/session");
+    expect(pending()).toBeNull();
+    history.replaceState(null, "", "/");
   });
 
-  it("replaceState 原地改写不触发进度线（阅读工作区地址校正场景）", () => {
-    render(<RouteProgressLine />);
-    history.pushState(null, "", "/reading/ws1");
-    document.body.removeAttribute("data-route-pending");
-    history.replaceState(null, "", "/reading/ws1/sessions/9");
-    expect(pendingAttr()).toBe(false);
-  });
-
-  it("卸载后 popstate 不再置标记", async () => {
+  it("expires only the most recent abandoned transition and cleans up on unmount", () => {
+    vi.useFakeTimers();
     const { unmount } = render(<RouteProgressLine />);
+    start("/learning");
+    act(() => vi.advanceTimersByTime(3000));
+    start("/tasks");
+    act(() => vi.advanceTimersByTime(1000));
+    expect(pending()).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(3000));
+    expect(pending()).toBeNull();
+    start("/practice");
     unmount();
-    window.dispatchEvent(new PopStateEvent("popstate"));
-    expect(pendingAttr()).toBe(false);
+    start("/tasks");
+    expect(vi.getTimerCount()).toBe(0);
   });
 });

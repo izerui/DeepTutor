@@ -128,7 +128,7 @@ export default function KbDocumentsTab({
           ),
         }))}
         value={mode}
-        onChange={(key) => setMode(key as "table" | "browse")}
+        onChange={setMode}
       />
       {mode === "table" ? (
         <div className="min-h-0 flex-1 overflow-y-auto pb-2">

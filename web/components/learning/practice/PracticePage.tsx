@@ -245,7 +245,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
               ),
             }))}
             value={tab}
-            onChange={key => switchTab(key as "bank" | "mistakes")}
+            onChange={switchTab}
           />
           <div id="practice-collection" role="tabpanel" aria-labelledby={`practice-tab-${tab}`}>
             <QuestionBankSection
