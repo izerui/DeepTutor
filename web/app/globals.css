@@ -1758,6 +1758,24 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   pointer-events: none;
   transform-origin: left center;
 }
+
+.dt-segment[data-slide] { position: relative; }
+.dt-segment[data-slide] > [aria-selected="true"]::before { display: none; }
+.dt-seg-ind {
+  position: absolute;
+  z-index: -1;
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow: var(--shadow-control);
+  pointer-events: none;
+}
+.dt-seg-ind--anim {
+  transition: left .22s cubic-bezier(.4,0,.2,1), top .22s cubic-bezier(.4,0,.2,1),
+    width .22s cubic-bezier(.4,0,.2,1), height .22s cubic-bezier(.4,0,.2,1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .dt-seg-ind--anim { transition: none; }
+}
 :where(.dt-action,.dt-home-hero button) { position: relative; overflow: hidden; --tap-x: 50%; --tap-y: 50%; }
 :where(.dt-action,.dt-home-hero button)::after {
   content: "";

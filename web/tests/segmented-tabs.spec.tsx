@@ -1,0 +1,57 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
+
+const items = [
+  { key: "all", label: "全部" },
+  { key: "due", label: "到期" },
+  { key: "done", label: "完成" },
+];
+
+describe("SegmentedTabs", () => {
+  it("渲染 role=tablist 与 tab，aria-selected 匹配 value", () => {
+    render(<SegmentedTabs items={items} value="due" onChange={() => {}} ariaLabel="视图" />);
+    const list = screen.getByRole("tablist", { name: "视图" });
+    expect(list).toBeInTheDocument();
+    const tabs = screen.getAllByRole("tab");
+    expect(tabs).toHaveLength(3);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "false");
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+  });
+
+  it("点击未选中项触发 onChange(key) 且选中态切换", async () => {
+    const onChange = vi.fn();
+    const { rerender } = render(<SegmentedTabs items={items} value="all" onChange={onChange} ariaLabel="视图" />);
+    await userEvent.click(screen.getByRole("tab", { name: "完成" }));
+    expect(onChange).toHaveBeenCalledWith("done");
+    rerender(<SegmentedTabs items={items} value="done" onChange={onChange} ariaLabel="视图" />);
+    expect(screen.getByRole("tab", { name: "完成" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "全部" })).toHaveAttribute("aria-selected", "false");
+  });
+
+  it("指示条 .dt-seg-ind 在 tablist 内且 aria-hidden", () => {
+    const { container } = render(<SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />);
+    const ind = container.querySelector(".dt-seg-ind");
+    expect(ind).not.toBeNull();
+    expect(ind).toHaveAttribute("aria-hidden", "true");
+    expect(screen.getByRole("tablist")).toContainElement(ind);
+  });
+
+  it("初始渲染无滑动类，切换后播放 220ms 过渡", async () => {
+    const { rerender, container } = render(<SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />);
+    expect(container.querySelector(".dt-seg-ind")).not.toHaveClass("dt-seg-ind--anim");
+    rerender(<SegmentedTabs items={items} value="due" onChange={() => {}} ariaLabel="视图" />);
+    expect(container.querySelector(".dt-seg-ind")).toHaveClass("dt-seg-ind--anim");
+  });
+
+  it("disabled 项不可点击也不触发 onChange", async () => {
+    const onChange = vi.fn();
+    const locked = [...items, { key: "admin", label: "管理", disabled: true }];
+    render(<SegmentedTabs items={locked} value="all" onChange={onChange} ariaLabel="视图" />);
+    const tab = screen.getByRole("tab", { name: "管理" });
+    expect(tab).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(tab);
+    expect(onChange).not.toHaveBeenCalled();
+  });
+});
