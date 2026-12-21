@@ -7,7 +7,7 @@ import { ChevronDown, ExternalLink, PenLine, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Modal from "@/components/common/Modal";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
-import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { PASS_STANDARDS, PassStandardControl } from "@/components/space/learning/PassStandardControl";
 import { BASELINE_INTERVALS } from "@/components/space/learning/ReviewTrail";
 import { isAuthorInstance } from "@/components/space/learning/teaching";
@@ -611,13 +611,15 @@ export default function SubjectOutline({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
-        <div role="tablist" aria-label={t("Outline view") as string} className={SEGMENT_TRACK_CLASS}>
-          {(["archive", "board"] as const).map((key) => (
-            <button key={key} type="button" role="tab" aria-selected={view === key} onClick={() => setView(key)} className={segmentTabClass(view === key)}>
-              {key === "archive" ? t("Archive") : t("Board")}
-            </button>
-          ))}
-        </div>
+        <SegmentedTabs
+          ariaLabel={t("Outline view") as string}
+          items={(["archive", "board"] as const).map((key) => ({
+            key,
+            label: key === "archive" ? t("Archive") : t("Board"),
+          }))}
+          value={view}
+          onChange={(key) => setView(key as "archive" | "board")}
+        />
         <span className="text-[12px] text-[var(--muted-foreground)]">
           {view === "archive" ? t("Open any section to see or change it. The course assistant can change it too.") : t("By status. Open a card to start, pass or reassess it.")}
         </span>

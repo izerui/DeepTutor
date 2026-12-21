@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { Check, Lock } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import Modal from "@/components/common/Modal";
 import type { CourseState, CourseTodayItem } from "@/lib/courses-api";
 import { startMasteryObjective } from "@/lib/learning-api";
@@ -61,27 +62,23 @@ export function SubjectStageTabs({
     materials: [t("Materials"), t("{{count}} items", { count: counts.materials }), "text-[var(--muted-foreground)]"],
   };
   return (
-    <div role="tablist" aria-label={t("Subject stages") as string} className="dt-segment inline-flex max-w-full flex-wrap gap-0.5 rounded-sm bg-muted p-[3px]">
-      {SUBJECT_STAGES.map((key) => {
+    <SegmentedTabs
+      ariaLabel={t("Subject stages") as string}
+      items={SUBJECT_STAGES.map((key) => {
         const [name, status, tone] = label[key];
-        const on = stage === key;
-        return (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={on}
-            onClick={() => onStage(key)}
-            className={`flex min-h-[34px] items-center gap-1.5 px-3 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
-              on ? "bg-card text-foreground shadow-[var(--shadow-control)]" : "text-muted-foreground hover:text-foreground"
-            }`}
-          >
-            {name}
-            <span className={`text-[12px] font-normal ${tone}`}>{status}</span>
-          </button>
-        );
+        return {
+          key,
+          label: (
+            <>
+              {name}
+              <span className={`text-[12px] font-normal ${tone}`}>{status}</span>
+            </>
+          ),
+        };
       })}
-    </div>
+      value={stage}
+      onChange={(key) => onStage(key as SubjectStage)}
+    />
   );
 }
 

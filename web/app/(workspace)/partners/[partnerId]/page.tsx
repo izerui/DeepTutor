@@ -52,11 +52,8 @@ import {
 import PartnerAvatar from "@/components/partners/PartnerAvatar";
 import PartnerSummaryCard from "@/components/partners/PartnerSummaryCard";
 import { notifyPartnersChanged, PartnerStatus } from "@/components/partners/PartnersRail";
-import {
-  pageActionClass,
-  SEGMENT_TRACK_CLASS,
-  segmentTabClass,
-} from "@/components/layout/FeaturePage";
+import { pageActionClass } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import PartnerChat from "@/components/partners/PartnerChat";
 import PartnerChannels from "@/components/partners/PartnerChannels";
 import PartnerConfigure from "@/components/partners/PartnerConfigure";
@@ -594,21 +591,17 @@ function PartnerDetail() {
           </div>
         </div>
 
-        <nav role="tablist" aria-label={partner.name} className={`flex justify-self-center ${SEGMENT_TRACK_CLASS} order-last w-full justify-center md:order-none md:w-auto`}>
-          {tabs.map(({ key, label, icon: Icon }) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === key}
-              onClick={() => setTab(key)}
-              className={`${segmentTabClass(activeTab === key)} inline-flex items-center gap-1.5`}
-            >
-              <Icon className="h-3.5 w-3.5" />
-              {label}
-            </button>
-          ))}
-        </nav>
+        <SegmentedTabs
+          ariaLabel={partner.name}
+          className="order-last w-full justify-center justify-self-center md:order-none md:w-auto"
+          items={tabs.map(({ key, label, icon: Icon }) => ({
+            key,
+            icon: <Icon className="h-3.5 w-3.5" />,
+            label,
+          }))}
+          value={activeTab}
+          onChange={(key) => setTab(key as Tab)}
+        />
 
         <div className="flex min-w-0 flex-1 items-center justify-end gap-1">
           <Tooltip label={t("Link a chat account")}>

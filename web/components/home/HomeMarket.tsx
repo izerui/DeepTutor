@@ -10,7 +10,7 @@ import { authorLabel, catalogError, itemHref, kindLabel, studyHref } from "@/com
 import { formatRating } from "@/components/catalog/Reviews";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import { primaryClass as primaryButton, actionClass as ghostButton } from "@/components/common/form-styles";
-import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { getCatalogItem, joinItem, type CatalogEntry } from "@/lib/catalog-api";
 
 /** What the home receives for each new listing (the full market entry; older servers send fewer fields). */
@@ -109,13 +109,15 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
 
       <div className="flex flex-wrap items-center gap-2">
         {kinds.length > 0 && (
-          <div role="tablist" aria-label={t("Filter by kind")} className={SEGMENT_TRACK_CLASS}>
-            {["", ...kinds].map((k) => (
-              <button key={k || "all"} type="button" role="tab" aria-selected={kind === k} className={segmentTabClass(kind === k)} onClick={() => setKind(k)}>
-                {k ? kindLabel(k, t) : t("All")}
-              </button>
-            ))}
-          </div>
+          <SegmentedTabs
+            ariaLabel={t("Filter by kind")}
+            items={["", ...kinds].map((k) => ({
+              key: k || "all",
+              label: k ? kindLabel(k, t) : t("All"),
+            }))}
+            value={kind || "all"}
+            onChange={(key) => setKind(key === "all" ? "" : key)}
+          />
         )}
         <form role="search" className="relative ml-auto w-full sm:w-[280px]"
           onSubmit={(e) => {

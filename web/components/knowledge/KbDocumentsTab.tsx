@@ -11,7 +11,6 @@ import {
   Search,
   Upload,
 } from "lucide-react";
-import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { apiFetch } from "@/shared/api/client";
 import {
   listKnowledgeBaseFiles,
@@ -31,6 +30,7 @@ import {
 import type { TaskState } from "@/hooks/useKnowledgeProgress";
 import FileDropZone from "./FileDropZone";
 import KbFilesTab from "./KbFilesTab";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 
 /** A file's index state as the table shows it. */
 export type KbDocState =
@@ -116,26 +116,20 @@ export default function KbDocumentsTab({
 
   return (
     <div className="flex h-full min-h-0 flex-col gap-3">
-      <div
-        role="tablist"
-        aria-label={t("Documents")}
-        className={`self-start ${SEGMENT_TRACK_CLASS}`}
-      >
-        {(["table", "browse"] as const).map((key) => (
-          <button
-            key={key}
-            type="button"
-            role="tab"
-            aria-selected={mode === key}
-            onClick={() => setMode(key)}
-            className={segmentTabClass(mode === key)}
-          >
+      <SegmentedTabs
+        className="self-start"
+        ariaLabel={t("Documents")}
+        items={(["table", "browse"] as const).map((key) => ({
+          key,
+          label: (
             <span className="text-[13px] font-medium">
               {key === "table" ? t("Table") : t("Browse and preview")}
             </span>
-          </button>
-        ))}
-      </div>
+          ),
+        }))}
+        value={mode}
+        onChange={(key) => setMode(key as "table" | "browse")}
+      />
       {mode === "table" ? (
         <div className="min-h-0 flex-1 overflow-y-auto pb-2">
           <KbDocumentsTable
