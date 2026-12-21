@@ -6,6 +6,7 @@ import "@/shared/ui/menu-popover.css";
 import ThemeScript from "@/components/ThemeScript";
 import ToastViewport from "@/components/common/ToastViewport";
 import MotionProvider from "@/components/common/MotionProvider";
+import RouteProgressLine from "@/components/common/RouteProgressLine";
 import SettingsReturnTracker from "@/components/settings/SettingsReturnTracker";
 import { WorkspaceNavigation } from "@/components/workspaces/WorkspaceNavigation";
 import { AppShellProvider } from "@/context/AppShellContext";
@@ -64,6 +65,7 @@ export default function RootLayout({
         <AppShellProvider>
           <SettingsReturnTracker />
           <WorkspaceNavigation />
+          <RouteProgressLine />
           <MotionProvider>
             <I18nClientBridge>{children}</I18nClientBridge>
           </MotionProvider>
