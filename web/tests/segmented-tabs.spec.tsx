@@ -91,3 +91,18 @@ describe("SegmentedTabs 键盘与 id", () => {
     expect(onChange).toHaveBeenLastCalledWith("done");
   });
 });
+
+describe("SegmentedTabs fill", () => {
+  it("fill 让按钮平分行宽（flex-auto + 居中）", () => {
+    const { container } = render(
+      <SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" fill />,
+    );
+    const tab = screen.getByRole("tab", { name: "全部" });
+    expect(tab.className).toContain("flex-auto");
+    expect(tab.className).toContain("justify-center");
+    const plain = render(<SegmentedTabs items={items} value="all" onChange={() => {}} ariaLabel="视图" />);
+    const plainTab = plain.container.querySelector('[role="tab"]');
+    expect(plainTab?.className).not.toContain("flex-auto");
+    container.remove(); plain.unmount();
+  });
+});

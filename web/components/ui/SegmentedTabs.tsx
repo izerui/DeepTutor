@@ -14,6 +14,7 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
 
@@ -33,6 +34,7 @@ export function SegmentedTabs({
   ariaLabel,
   className,
   idFor,
+  fill,
 }: {
   items: SegmentedTabItem[];
   value: string;
@@ -42,6 +44,8 @@ export function SegmentedTabs({
   className?: string;
   /** 可选：按钮 id 生成器，供 tabpanel 的 aria-labelledby 指回页签。 */
   idFor?: (key: string) => string;
+  /** 可选：按钮平分整行宽度（工作区面板的整宽页签）。 */
+  fill?: boolean;
 }) {
   const listRef = useRef<HTMLDivElement>(null);
   const buttonRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -67,7 +71,7 @@ export function SegmentedTabs({
   }, [measure]);
 
   // 方向键在可用项间循环（motion.md 分段与页签行为的标准 ARIA 补充）。
-  const onKeyDown = (event: React.KeyboardEvent) => {
+  const onKeyDown = (event: ReactKeyboardEvent) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     const usable = items.filter((item) => !item.disabled);
@@ -123,7 +127,9 @@ export function SegmentedTabs({
           onClick={() => {
             if (!item.disabled && item.key !== value) onChange(item.key);
           }}
-          className="relative min-h-[30px] px-3 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          className={`relative min-h-[30px] px-3 text-[14px] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
+            fill ? "flex-auto justify-center" : ""
+          }`}
         >
           {item.icon}
           {item.label}

@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Tooltip from "@/shared/ui/Tooltip";
-import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import {
   ANNOTATION_SWATCH,
   type AnnotationColor,
@@ -72,20 +72,25 @@ export function AnnotationList({
         aria-label={t("Saved reading marks")}
         className="shrink-0 px-3 pb-2 pt-3"
       >
-        <div className={`${SEGMENT_TRACK_CLASS} flex w-full flex-nowrap`}>
-        <ViewTab
-          active={view === "annotations"}
-          icon={Highlighter}
-          label={t("Annotations")}
-          onClick={() => setView("annotations")}
+        <SegmentedTabs
+          className="w-full flex-nowrap"
+          ariaLabel={t("Saved reading marks")}
+          fill
+          items={[
+            {
+              key: "annotations",
+              icon: <Highlighter size={12} className="shrink-0" />,
+              label: t("Annotations"),
+            },
+            {
+              key: "citations",
+              icon: <Bookmark size={12} className="shrink-0" />,
+              label: t("Citations"),
+            },
+          ]}
+          value={view}
+          onChange={(key) => setView(key as typeof view)}
         />
-        <ViewTab
-          active={view === "citations"}
-          icon={Bookmark}
-          label={t("Citations")}
-          onClick={() => setView("citations")}
-        />
-        </div>
       </div>
 
       {!visibleAnnotations.length ? (
@@ -210,27 +215,3 @@ export function AnnotationList({
   );
 }
 
-function ViewTab({
-  active,
-  icon: Icon,
-  label,
-  onClick,
-}: {
-  active: boolean;
-  icon: typeof Highlighter;
-  label: string;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="tab"
-      aria-selected={active}
-      onClick={onClick}
-      className={`${segmentTabClass(active)} inline-flex min-w-0 flex-auto items-center justify-center gap-1 whitespace-nowrap !px-2`}
-    >
-      <Icon size={12} className="hidden shrink-0 2xl:block" />
-      <span className="truncate">{label}</span>
-    </button>
-  );
-}

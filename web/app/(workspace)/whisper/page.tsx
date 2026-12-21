@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { SegmentedTabs } from '@/components/ui/SegmentedTabs';
 import { Ear, Loader2 } from "lucide-react";
 import WhisperComposer from "@/components/whisper/WhisperComposer";
 import WhisperMessageList from "@/components/whisper/WhisperMessageList";
@@ -336,31 +337,15 @@ export default function WhisperPage() {
           >
             {t("New room")}
           </button>
-          <div
-            role="tablist"
-            aria-label={t("Seat")}
-            className="inline-flex rounded-lg border border-[var(--border)] bg-[var(--background)] p-0.5"
-          >
-            {(["visitor", "trainee"] as const).map((value) => {
-              const active = seat === value;
-              return (
-                <button
-                  key={value}
-                  type="button"
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => switchSeat(value)}
-                  className={`rounded-md px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
-                    active
-                      ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-                      : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                  }`}
-                >
-                  {value === "visitor" ? t("visitor") : t("trainee")}
-                </button>
-              );
-            })}
-          </div>
+          <SegmentedTabs
+            ariaLabel={t("Seat")}
+            items={(["visitor", "trainee"] as const).map((value) => ({
+              key: value,
+              label: value === "visitor" ? t("visitor") : t("trainee"),
+            }))}
+            value={seat}
+            onChange={(key) => switchSeat(key as typeof seat)}
+          />
           {!connected && (
             <span className="inline-flex items-center gap-1 text-[12px] text-[var(--muted-foreground)]">
               <Loader2 className="h-3 w-3 animate-spin" />

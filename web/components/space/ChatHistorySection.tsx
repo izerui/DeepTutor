@@ -1,9 +1,6 @@
 "use client";
 
-import {
-  SEGMENT_TRACK_CLASS,
-  segmentTabClass,
-} from '@/components/layout/FeaturePage'
+import { SegmentedTabs } from '@/components/ui/SegmentedTabs'
 import { navigateTask } from "@/lib/workspace-scope";
 import { sessionWorkspaceId } from "@/lib/session-api";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -388,80 +385,41 @@ export default function ChatHistorySection({
               <option value="chat">{t("Main conversations")}</option>
               <option value="selection_tutor">{t("Tutor threads")}</option>
             </select>
-            <div
-              role="tablist"
-              aria-label={t("Filter by archive status")}
-              className={`${SEGMENT_TRACK_CLASS} sm:ml-auto`}
-            >
-              {(
-                [
-                  ["active", t("Ongoing")],
-                  ["archived", `${t("Archived")} ${archivedCount}`],
-                  ["all", t("All")],
-                ] as const
-              ).map(([value, label]) => (
-                <button
-                  key={value}
-                  type="button"
-                  role="tab"
-                  aria-selected={archiveFilter === value}
-                  onClick={() => setArchiveFilter(value)}
-                  className={segmentTabClass(archiveFilter === value)}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+            <SegmentedTabs
+              className="sm:ml-auto"
+              ariaLabel={t("Filter by archive status")}
+              items={[
+                { key: "active", label: t("Ongoing") },
+                { key: "archived", label: `${t("Archived")} ${archivedCount}` },
+                { key: "all", label: t("All") },
+              ]}
+              value={archiveFilter}
+              onChange={(key) => setArchiveFilter(key as typeof archiveFilter)}
+            />
           </div>
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             {subjectOptions.length > 0 ? (
-              <div
-                role="tablist"
-                aria-label={t("Filter by subject")}
-                className={SEGMENT_TRACK_CLASS}
-              >
-                {[
-                  { id: "all", name: t("All") },
-                  ...subjectOptions.map((c) => ({ id: c.id, name: c.name })),
-                  { id: "unclassified", name: t("Unclassified") },
-                ].map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={courseFilter === option.id}
-                    onClick={() => setCourseFilter(option.id)}
-                    className={segmentTabClass(courseFilter === option.id)}
-                  >
-                    {option.name}
-                  </button>
-                ))}
-              </div>
+              <SegmentedTabs
+                ariaLabel={t("Filter by subject")}
+                items={[
+                  { key: "all", label: t("All") },
+                  ...subjectOptions.map((c) => ({ key: c.id, label: c.name })),
+                  { key: "unclassified", label: t("Unclassified") },
+                ]}
+                value={courseFilter}
+                onChange={(key) => setCourseFilter(key)}
+              />
             ) : null}
-            <div
-              role="tablist"
-              aria-label={t("History layout")}
-              className={`${SEGMENT_TRACK_CLASS} ml-auto`}
-            >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "table"}
-                onClick={() => setView("table")}
-                className={segmentTabClass(view === "table")}
-              >
-                {t("Table")}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={view === "grouped"}
-                onClick={() => setView("grouped")}
-                className={segmentTabClass(view === "grouped")}
-              >
-                {t("Grouped")}
-              </button>
-            </div>
+            <SegmentedTabs
+              className="ml-auto"
+              ariaLabel={t("History layout")}
+              items={[
+                { key: "table", label: t("Table") },
+                { key: "grouped", label: t("Grouped") },
+              ]}
+              value={view}
+              onChange={(key) => setView(key as typeof view)}
+            />
           </div>
         </div>
 
