@@ -1,6 +1,7 @@
 "use client";
 import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, PageContainer } from "@/components/layout/FeaturePage";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
+import { SkeletonCard } from "@/components/ui/Skeleton";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -153,7 +154,7 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
               onChange={(key) => choose(key as Part)}
             />
             {tab === null ? (
-              <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
+              <div aria-busy="true"><SkeletonCard lines={1} /></div>
             ) : (
               <>
                 {part && (
@@ -246,7 +247,7 @@ function AuthorView({ initialSet, courseParam }: { initialSet: string | null; co
       </form>
       {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
       {sets === null ? (
-        <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
+        <div aria-busy="true"><SkeletonCard lines={1} /></div>
       ) : sets.length === 0 ? (
         <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
           <ClipboardList size={16} className="mr-2" aria-hidden />
@@ -372,7 +373,7 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
     );
   }
   if (error) return <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>;
-  if (sets === null) return <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />;
+  if (sets === null) return <div aria-busy="true"><SkeletonCard lines={1} /></div>;
   if (sets.length === 0) {
     // Polish batch §4: an empty list leads to the market.
     return (

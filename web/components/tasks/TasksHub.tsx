@@ -1,6 +1,7 @@
 "use client";
 import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS } from "@/components/layout/FeaturePage";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
+import { SkeletonCard } from "@/components/ui/Skeleton";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -23,7 +24,13 @@ import { KIND_LABEL, STATE_LABEL, STATE_TONE } from "./task-format";
 export default function TasksHub() {
   const { t } = useTranslation();
   const { isAdmin, loading } = useAuthStatus();
-  if (loading) return <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
+  if (loading)
+    return (
+      <div aria-busy="true" className="space-y-3">
+        <SkeletonCard lines={1} />
+        <SkeletonCard lines={1} />
+      </div>
+    );
   return (
     <div className="space-y-6">
       <header>
@@ -125,7 +132,13 @@ function JoinedView() {
     [],
   );
   if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
-  if (!tasks) return <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
+  if (!tasks)
+    return (
+      <div aria-busy="true" className="space-y-3">
+        <SkeletonCard lines={1} />
+        <SkeletonCard lines={1} />
+      </div>
+    );
   const loose = inCourses ? tasks.filter((task) => !inCourses.has(task.key)) : [];
   // Prototype courses.html: courses, the chosen course's lessons, and the lesson, side by side.
   return (

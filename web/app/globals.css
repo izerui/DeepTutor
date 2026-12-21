@@ -2160,3 +2160,14 @@ body[data-route-pending]::before {
   transition: none;
   animation: dt-loading-line 1.4s cubic-bezier(.1,.6,.2,1);
 }
+
+/* 骨架屏原语：静态占位（无动画，减少动效下天然成立），颜色取等待区的
+   次级层，形状由组件组合（motion.md「加载与重试」按真实布局占位）。 */
+.dt-skel {
+  display: block;
+  background: var(--border-soft);
+  border-radius: 6px;
+}
+.dt-skel-card .dt-skel {
+  background: var(--muted);
+}

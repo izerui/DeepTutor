@@ -17,6 +17,7 @@ import {
 import Modal from '@/components/common/Modal'
 import { PageContainer } from '@/components/layout/FeaturePage'
 import { SegmentedTabs } from '@/components/ui/SegmentedTabs'
+import { SkeletonCard, SkeletonCardGrid } from '@/components/ui/Skeleton'
 import { QuestionBankSection } from '@/components/space/question-bank'
 import { useChatWorkspaces } from '@/hooks/useChatWorkspaces'
 import { listCourses, type StudyCourse } from '@/lib/courses-api'
@@ -378,7 +379,13 @@ function TodayReview({
   }, [courseId, workspace, round, linked])
 
   if (error) return <LearningErrorState message={error} onRetry={nextRound} />
-  if (!queue) return <div aria-busy="true" className="h-80 animate-pulse rounded-2xl bg-[var(--inset)]" />
+  if (!queue)
+    return (
+      <div aria-busy="true" className="space-y-3">
+        <SkeletonCard lines={2} />
+        <SkeletonCard lines={2} />
+      </div>
+    )
   if (!queue.length) {
     const open = summary?.open_mistakes ?? 0
     return (
@@ -417,7 +424,7 @@ function TodayReview({
 
 function JoinedSets({ sets }: { sets: AssignedSet[] | null }) {
   const { t } = useTranslation()
-  if (!sets) return <div aria-busy="true" className="h-40 animate-pulse rounded-2xl bg-[var(--inset)]" />
+  if (!sets) return <div aria-busy="true"><SkeletonCardGrid count={3} /></div>
   if (!sets.length)
     return (
       <div className="rounded-2xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
