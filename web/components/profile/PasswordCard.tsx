@@ -72,7 +72,7 @@ export function PasswordCard({ onChanged }: { onChanged?: () => void }) {
       <button
         type="submit"
         disabled={busy || !current || next.length < 8 || !confirm}
-        className="rounded-full bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] disabled:opacity-50"
+        className="rounded-sm bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] disabled:opacity-50"
       >
         {t("Change password")}
       </button>

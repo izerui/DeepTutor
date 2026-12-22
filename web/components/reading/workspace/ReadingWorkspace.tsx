@@ -439,7 +439,7 @@ export function ReadingWorkspacePage() {
         <p className="mt-3 text-[14px] font-medium">{error}</p>
         <Link
           href={scopedUrl(READING_HOME)}
-          className="mt-5 rounded-full bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)]"
+          className="mt-5 rounded-sm bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)]"
         >
           {t("Back to library")}
         </Link>

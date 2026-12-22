@@ -540,7 +540,7 @@ export default function SkillsSection() {
               <button
                 onClick={() => void handleCreateTag()}
                 disabled={!newTagDraft.trim()}
-                className="inline-flex items-center gap-1 rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-30"
+                className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-30"
               >
                 <Plus size={12} strokeWidth={2.2} />
                 {t("Add")}
@@ -976,7 +976,7 @@ export default function SkillsSection() {
               <button
                 onClick={() => void handleSave()}
                 disabled={editor.saving}
-                className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--foreground)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {editor.saving && (
                   <Loader2 size={12} className="animate-spin" />

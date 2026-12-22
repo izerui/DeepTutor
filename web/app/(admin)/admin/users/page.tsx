@@ -873,7 +873,7 @@ export default function AdminUsersPage() {
               <button
                 type="submit"
                 disabled={createSubmitting}
-                className="rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-sm font-medium text-[var(--background)] hover:opacity-90 disabled:opacity-40"
+                className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-sm font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-40"
               >
                 {createSubmitting ? t("Creating…") : t("Create")}
               </button>
@@ -977,7 +977,7 @@ export default function AdminUsersPage() {
               <button
                 type="submit"
                 disabled={importSubmitting || !importFile}
-                className="flex items-center gap-1.5 rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-sm font-medium text-[var(--background)] hover:opacity-90 disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-sm font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-40"
               >
                 <Upload size={14} />
                 {importSubmitting ? t("Importing…") : t("Import")}

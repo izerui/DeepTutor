@@ -636,7 +636,7 @@ export default function PersonasSection() {
               <button
                 onClick={() => void handleSave()}
                 disabled={editor.saving}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--action)] px-4 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {editor.saving && (
                   <Loader2 size={12} className="animate-spin" />

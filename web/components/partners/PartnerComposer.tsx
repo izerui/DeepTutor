@@ -603,7 +603,7 @@ export const PartnerComposer = memo(function PartnerComposer({
               type="button"
               onClick={onStop}
               aria-label={t("Stop")}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--foreground)] text-[var(--background)] transition-opacity hover:opacity-90"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition-opacity hover:opacity-90"
             >
               <Square className="h-3 w-3" strokeWidth={2.2} fill="currentColor" />
             </button>

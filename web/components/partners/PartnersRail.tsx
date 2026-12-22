@@ -134,7 +134,7 @@ export default function PartnersRail() {
     >
       <Link
         href="/partners/new"
-        className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[var(--action)] text-[14px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+        className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] text-[14px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
       >
         <Plus className="h-4 w-4" />
         {t("New partner")}

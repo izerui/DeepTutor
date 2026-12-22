@@ -237,7 +237,7 @@ export function SettingsTourOverlay() {
           <button
             type="button"
             onClick={advanceTour}
-            className="inline-flex items-center gap-1 rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-80"
+            className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-80"
           >
             {isLast ? t("Got it") : t("Next")}
             <ChevronRight className="h-3 w-3" />

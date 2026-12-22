@@ -512,7 +512,7 @@ function PartnerDetail() {
           type="button"
           onClick={() => void toggleRunning()}
           disabled={lifecycleBusy}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--action)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
         >
           {lifecycleBusy ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />

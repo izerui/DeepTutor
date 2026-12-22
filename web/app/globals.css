@@ -1968,7 +1968,7 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 .dt-facet-chip:hover { border-color: var(--border-hover); }
-.dt-facet-chip[aria-checked="true"] { background: var(--action); color: var(--action-foreground); border-color: var(--action); }
+.dt-facet-chip[aria-checked="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
 .dt-facet-count { flex: none; margin-left: 3px; font-size: 12px; opacity: 0.7; }
 
 /* Messages: pills at the bottom centre, as the prototype's #toast. Errors use

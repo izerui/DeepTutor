@@ -178,7 +178,7 @@ const MasteryHandoff = memo(function MasteryHandoff({
             <button
               type="button"
               onClick={go}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
             >
               {resuming ? (
                 <RotateCcw size={12} strokeWidth={2} />

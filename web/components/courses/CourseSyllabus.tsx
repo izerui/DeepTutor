@@ -171,7 +171,7 @@ export default function CourseSyllabus({
               type="button"
               onClick={save}
               disabled={saving}
-              className="rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {saving ? t("Saving") : t("Save")}
             </button>

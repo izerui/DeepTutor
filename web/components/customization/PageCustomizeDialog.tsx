@@ -256,7 +256,7 @@ export default function PageCustomizeDialog({
                         key={key}
                         aria-pressed={group === key}
                         onClick={() => setGroup(key)}
-                        className={`rounded-full px-3 py-1.5 text-xs transition-colors ${group === key ? 'bg-action text-action-foreground' : 'bg-muted/60 text-muted-foreground hover:bg-muted'}`}
+                        className={`rounded-full px-3 py-1.5 text-xs transition-colors ${group === key ? 'bg-foreground text-background' : 'bg-muted/60 text-muted-foreground hover:bg-muted'}`}
                       >
                         {t(`starters.${key}`)}
                       </button>

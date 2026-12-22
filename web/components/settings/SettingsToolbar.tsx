@@ -73,7 +73,7 @@ export function SettingsToolbar() {
             type="button"
             onClick={applyCatalog}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--foreground)] px-3 py-2 text-xs font-medium text-[var(--background)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-2 text-xs font-medium text-[var(--action-foreground)] disabled:opacity-40"
           >
             {applying ? (
               <Loader2 size={14} className="animate-spin" />

@@ -291,7 +291,7 @@ export default function KnowledgeBaseDetail({
             <button
               type="button"
               onClick={() => setSection("add")}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
             >
               <Upload className="h-3.5 w-3.5" />
               {t("Upload")}

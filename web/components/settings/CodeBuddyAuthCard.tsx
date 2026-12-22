@@ -188,7 +188,7 @@ export function CodeBuddyAuthCard() {
             type="button"
             onClick={() => void startLogin()}
             disabled={working}
-            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--foreground)] px-3 py-1.5 text-[12px] text-[var(--background)] disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1.5 text-[12px] text-[var(--action-foreground)] disabled:opacity-50"
           >
             {working ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

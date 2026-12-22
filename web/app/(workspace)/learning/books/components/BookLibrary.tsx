@@ -169,7 +169,7 @@ export default function BookLibrary({
             <button
               type="button"
               onClick={onNewBook}
-              className="inline-flex h-9 items-center gap-1.5 rounded-full bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] hover:opacity-90"
+              className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] hover:opacity-90"
             >
               <Plus size={14} />
               {t('New book')}
@@ -406,7 +406,7 @@ export default function BookLibrary({
                         e.stopPropagation()
                         onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')
                       }}
-                      className="mt-2 inline-flex items-center justify-center gap-1 rounded-full bg-[var(--action)] px-4 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+                      className="mt-2 inline-flex items-center justify-center gap-1 rounded-sm bg-[var(--action)] px-4 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
                     >
                       <GraduationCap size={13} />
                       {/* Reading position is persisted, so the card can say

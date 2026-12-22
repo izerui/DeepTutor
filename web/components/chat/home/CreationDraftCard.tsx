@@ -267,7 +267,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
             {saved ? (
               <Link
                 href={def.href}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[12px] font-medium text-[var(--background)]"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12px] font-medium text-[var(--action-foreground)]"
               >
                 {t(def.manageLabelKey)}
               </Link>
@@ -276,7 +276,7 @@ export const CreationDraftCard = memo(function CreationDraftCard({
                 type="button"
                 disabled={saving || !name.trim() || !description.trim() || !content.trim()}
                 onClick={approve}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[12px] font-medium text-[var(--background)] transition disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12px] font-medium text-[var(--action-foreground)] transition disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {saving ? <Loader2 size={13} className="animate-spin" /> : null}
                 {approval === "update"

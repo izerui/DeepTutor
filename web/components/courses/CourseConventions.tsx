@@ -75,7 +75,7 @@ export default function CourseConventions({
             type="button"
             onClick={save}
             disabled={saving}
-            className="shrink-0 rounded-sm bg-[var(--foreground)] px-3 py-1.5 text-[12px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="shrink-0 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {saving ? t("Saving") : t("Save")}
           </button>

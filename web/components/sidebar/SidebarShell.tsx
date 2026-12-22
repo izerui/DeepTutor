@@ -270,7 +270,7 @@ showSessions &&
             href="/chat"
             prefetch={false}
             onClick={handleHomeClick}
-            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
           >
             <Plus size={15} strokeWidth={2} />
             {t("New chat")}

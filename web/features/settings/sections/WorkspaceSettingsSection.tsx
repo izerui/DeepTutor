@@ -16,7 +16,7 @@ import {
 
 type RunAction = (action: () => Promise<unknown>) => Promise<boolean>
 const actionClass = 'inline-flex items-center justify-center gap-1.5 rounded-sm px-2.5 py-2 text-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-50'
-const primaryClass = 'inline-flex items-center justify-center gap-1.5 rounded-sm bg-[var(--foreground)] px-3 py-2 text-sm text-[var(--background)] disabled:opacity-50'
+const primaryClass = 'inline-flex items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-2 text-sm text-[var(--action-foreground)] disabled:opacity-50'
 
 function WorkspaceRow({ row, run, busy }: { row: ChatWorkspaceRegistration; run: RunAction; busy: boolean }) {
   const { t } = useTranslation()

@@ -163,7 +163,7 @@ export default function SubagentTabBody({
             onClick={busy ? stop : () => void send()}
             disabled={!busy && (!draft.trim() || !name)}
             aria-label={busy ? t("Stop") : t("Send")}
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--foreground)] text-[var(--background)] transition-opacity disabled:opacity-40"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-sm bg-[var(--action)] text-[var(--action-foreground)] transition-opacity disabled:opacity-40"
           >
             {busy ? (
               <Square size={13} fill="currentColor" />

@@ -168,7 +168,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
                 onClick={() =>
                   router.push(`/partners/${encodeURIComponent(createdId)}`)
                 }
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[12px] font-medium text-[var(--background)]"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12px] font-medium text-[var(--action-foreground)]"
               >
                 <Check size={13} /> {t("Open partner")}
               </button>
@@ -177,7 +177,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
                 type="button"
                 disabled={creating || !name.trim() || !soul.trim()}
                 onClick={confirm}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--foreground)] px-3.5 py-2 text-[12px] font-medium text-[var(--background)] transition disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12px] font-medium text-[var(--action-foreground)] transition disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {creating ? (
                   <Loader2 size={13} className="animate-spin" />

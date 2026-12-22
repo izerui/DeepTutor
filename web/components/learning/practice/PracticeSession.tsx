@@ -124,7 +124,7 @@ export function PracticeSession({
       <button
         type="button"
         onClick={onClose}
-        className="mt-6 rounded-full bg-action px-5 py-2.5 text-sm text-action-foreground"
+        className="mt-6 rounded-sm bg-action px-5 py-2.5 text-sm text-action-foreground"
       >
         {backLabel ?? t('Back to practice')}
       </button>
@@ -581,7 +581,7 @@ function PracticeTurn({
                 type="button"
                 disabled={busy || (choiceMode && !answer)}
                 onClick={() => void reveal()}
-                className="rounded-full bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+                className="rounded-sm bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
               >
                 {busy ? t('Checking…') : t('Submit and see the answer')}
               </button>
@@ -694,7 +694,7 @@ function PracticeTurn({
                         type="button"
                         disabled={busy || conflict}
                         onClick={() => void rate('good')}
-                        className="rounded-full bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+                        className="rounded-sm bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
                       >
                         {t('Mastered · Next question')}
                       </button>
@@ -713,7 +713,7 @@ function PracticeTurn({
                         type="button"
                         disabled={busy || conflict}
                         onClick={() => void rate('again')}
-                        className="rounded-full bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+                        className="rounded-sm bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
                       >
                         {t('Practice again this round')}
                       </button>

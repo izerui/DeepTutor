@@ -143,7 +143,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
                 if (saved) returnToApp()
                 else setLeaveFailed(true)
               }}
-              className="rounded-sm bg-[var(--foreground)] px-3 py-2 text-sm text-[var(--background)] disabled:opacity-40"
+              className="rounded-sm bg-[var(--action)] px-3 py-2 text-sm text-[var(--action-foreground)] disabled:opacity-40"
             >
               {t('Save draft and return')}
             </button>

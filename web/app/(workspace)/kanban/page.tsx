@@ -147,7 +147,7 @@ export default function KanbanPage() {
           />
           <button
             disabled={busy || !board || !title.trim()}
-            className="flex shrink-0 items-center gap-1.5 rounded-full bg-action px-4 py-2 text-[13px] font-medium text-action-foreground transition-colors hover:opacity-90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60"
+            className="flex shrink-0 items-center gap-1.5 rounded-sm bg-action px-4 py-2 text-[13px] font-medium text-action-foreground transition-colors hover:opacity-90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60"
             type="submit"
           >
             <Plus size={15} strokeWidth={1.8} /> {t('kanban.add')}
@@ -276,7 +276,7 @@ export default function KanbanPage() {
                           <div className="mt-2 flex gap-2">
                             <button
                               disabled={busy || !draftTitle.trim()}
-                              className="flex items-center gap-1 rounded-full bg-action px-3.5 py-1.5 text-[13px] font-semibold text-action-foreground disabled:opacity-40"
+                              className="flex items-center gap-1 rounded-sm bg-action px-3.5 py-1.5 text-[13px] font-semibold text-action-foreground disabled:opacity-40"
                               type="submit"
                             >
                               <Check size={14} /> {t('kanban.save')}
@@ -444,7 +444,7 @@ function CardMoves({
           type="button"
           disabled={busy}
           aria-label={`${card.title}: ${t('kanban.moveTo')} ${label(forward)}`}
-          className={`ml-auto inline-flex min-h-8 items-center gap-1 rounded-full px-3 text-[13px] font-medium transition-colors disabled:opacity-40 ${forward === 'archived' ? 'text-muted-foreground hover:bg-[var(--muted)] hover:text-foreground' : 'bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90'}`}
+          className={`ml-auto inline-flex min-h-8 items-center gap-1 rounded-sm px-3 text-[13px] font-medium transition-colors disabled:opacity-40 ${forward === 'archived' ? 'text-muted-foreground hover:bg-[var(--muted)] hover:text-foreground' : 'bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90'}`}
           onClick={() => onMove(forward)}
         >
           <span className="text-left">{t('Move to {{column}}', { column: label(forward) })}</span>

@@ -237,7 +237,7 @@ function GoalEditor({ value, onSave }: { value: string; onSave: (description: st
                 setBusy(false);
               }
             }}
-            className="rounded-full bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)] disabled:opacity-50"
+            className="rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)] disabled:opacity-50"
           >
             {t("Save goal")}
           </button>
@@ -573,7 +573,7 @@ export default function SubjectOutline({
           </p>
           <Link
             href={`${MASTERY_HOME}?course=${encodeURIComponent(courseId)}&create=1`}
-            className="mt-4 inline-flex rounded-full bg-[var(--action)] px-4 py-2 text-[13px] font-medium text-[var(--action-foreground)]"
+            className="mt-4 inline-flex rounded-sm bg-[var(--action)] px-4 py-2 text-[13px] font-medium text-[var(--action-foreground)]"
           >
             {t("New Mastery Path")}
           </Link>

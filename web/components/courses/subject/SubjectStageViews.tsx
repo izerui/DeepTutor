@@ -125,7 +125,7 @@ export function SubjectStudy({ state, courseId }: { state: CourseState | null; c
         {steps?.pending ? (
           <p className="mt-3 text-[12px] text-[var(--muted-foreground)]">{t("A question is waiting for your answer in the session.")}</p>
         ) : null}
-        <button type="button" onClick={continueStudy} className="mt-4 rounded-full bg-[var(--action)] px-5 py-2.5 text-[13px] font-medium text-[var(--action-foreground)]">
+        <button type="button" onClick={continueStudy} className="mt-4 rounded-sm bg-[var(--action)] px-5 py-2.5 text-[13px] font-medium text-[var(--action-foreground)]">
           {t("Continue studying")}
         </button>
       </div>
@@ -188,7 +188,7 @@ export function SubjectReview({
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-[14px] font-semibold">{t("Levels to review on {{name}}", { name: path.name })}</p>
             {dueCount ? (
-              <Link href={masterySessionRoute(path.path_id, "review", courseId)} className="rounded-full bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]">
+              <Link href={masterySessionRoute(path.path_id, "review", courseId)} className="rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]">
                 {t("Review {{count}} levels", { count: dueCount })}
               </Link>
             ) : null}
@@ -217,7 +217,7 @@ export function SubjectReview({
         <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-[14px] font-semibold">{t("Questions due in this subject")}</p>
-            <Link href={practiceRoute(new URLSearchParams({ course: courseId }))} className="rounded-full bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]">
+            <Link href={practiceRoute(new URLSearchParams({ course: courseId }))} className="rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]">
               {t("Review {{count}} questions", { count: questions.length })}
             </Link>
           </div>
@@ -257,7 +257,7 @@ export function SubjectMistakes({ courseId, state }: { courseId: string; state?:
         <p className="text-[12px] text-[var(--muted-foreground)]">{t("A mistake is closed when a review answers it right.")}</p>
         <Link
           href={practiceRoute(new URLSearchParams({ course: courseId, tab: "mistakes" }))}
-          className="shrink-0 rounded-full bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]"
+          className="shrink-0 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]"
         >
           {t("Work on them in Practice")}
         </Link>

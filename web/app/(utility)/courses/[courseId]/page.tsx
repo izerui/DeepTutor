@@ -442,7 +442,7 @@ export default function CourseDetailPage() {
             <button
               type="button"
               onClick={() => setTodayOpen(true)}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] hover:opacity-90"
+              className="inline-flex h-10 items-center gap-2 rounded-sm bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] hover:opacity-90"
             >
               <ListChecks size={16} />
               {t("Today's list")}
