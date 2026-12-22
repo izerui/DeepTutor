@@ -21,6 +21,7 @@ import { useTranslation } from "react-i18next";
 import CourseAssistantPanel from "@/components/courses/CourseAssistantPanel";
 import CourseConventions from "@/components/courses/CourseConventions";
 import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { pageActionClass } from "@/components/layout/FeaturePage";
 import { useCourseStudySession } from "@/hooks/useCourseStudySession";
 import CourseDialog from "@/components/courses/CourseDialog";
 import SubjectOutline from "@/components/courses/subject/SubjectOutline";
@@ -391,14 +392,18 @@ export default function CourseDetailPage() {
       <SubjectSidebar courses={courses} courseId={courseId} overviews={overviews} week={state?.week} />
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex min-h-16 shrink-0 flex-wrap items-center gap-3 border-b border-[var(--border)] px-5 py-3">
+        {/* Object page (navigation-and-layout §5 C): a back link that names
+            the area, the subject's title row with its one primary and "⋯" at
+            the far right, and the stage tabs on their own row below. */}
+        <header className="shrink-0 border-b border-[var(--border)] px-5 pt-3">
           <Link
             href="/courses"
-            aria-label={t("My subjects") as string}
-            className="flex h-9 w-9 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           >
-            <ArrowLeft size={17} strokeWidth={1.8} />
+            <ArrowLeft className="h-3.5 w-3.5" />
+            {t("My subjects")}
           </Link>
+          <div className="mt-2 flex flex-wrap items-center gap-3">
           <TutorFace kind={faceForKey(course.id)} size={40} />
           <div className="min-w-0 flex-1 basis-40">
             <div className="flex items-center gap-2">
@@ -424,28 +429,25 @@ export default function CourseDetailPage() {
                 .join(" · ")}
             </p>
           </div>
-          <div className="shrink-0">
-            <SubjectStageTabs state={state} stage={stage} onStage={setStage} />
-          </div>
           <div className="relative flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setTodayOpen(true)}
+              className={pageActionClass("primary")}
+            >
+              <ListChecks size={16} />
+              {t("Today's list")}
+            </button>
             <button
               type="button"
               onClick={() => setMenuOpen((open) => !open)}
               ref={menuTriggerRef}
-              className="grid h-9 w-9 place-items-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+              className="grid size-11 place-items-center rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
               aria-label={t("Subject actions")}
               aria-haspopup="menu"
               aria-expanded={menuOpen}
             >
               <MoreHorizontal size={17} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setTodayOpen(true)}
-              className="inline-flex h-10 items-center gap-2 rounded-sm bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] hover:opacity-90"
-            >
-              <ListChecks size={16} />
-              {t("Today's list")}
             </button>
             {menuOpen ? (
               <div className="absolute right-0 top-11 z-20 w-72 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-[13px] shadow-xl">
@@ -567,6 +569,10 @@ export default function CourseDetailPage() {
                 </button>
               </div>
             ) : null}
+          </div>
+          </div>
+          <div className="mt-3 -mb-px overflow-x-auto pb-2">
+            <SubjectStageTabs state={state} stage={stage} onStage={setStage} />
           </div>
         </header>
 

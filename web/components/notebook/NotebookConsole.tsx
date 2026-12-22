@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import Tooltip from '@/shared/ui/Tooltip'
+import { MoreMenu } from '@/shared/ui/MoreMenu'
 import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
 import NotebookRecordRow, { recordBadgeLabel } from '@/components/notebook/NotebookRecordRow'
 import NotebookRecordDetail from '@/components/notebook/NotebookRecordDetail'
@@ -347,13 +348,13 @@ export default function NotebookConsole({
           </Link>
 
           <div className="flex items-center justify-between">
-            <h1 className="flex items-center gap-1.5 font-serif text-[18px] font-bold text-[var(--foreground)]">
+            <h2 className="flex items-center gap-1.5 font-serif text-[18px] font-bold text-[var(--foreground)]">
               <NotebookPen size={14} strokeWidth={1.7} />
               {t('Notebooks')}
               <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 font-sans text-[12px] font-normal tabular-nums text-[var(--muted-foreground)]">
                 {scopedNotebooks.length}
               </span>
-            </h1>
+            </h2>
             <Tooltip label={t('New notebook')} side="top">
               <button
                 type="button"
@@ -654,9 +655,9 @@ export default function NotebookConsole({
                   style={{ backgroundColor: selected?.color || '#6366F1' /* design:user-palette */ }}
                 />
                 <div className="min-w-[60%] flex-1 md:min-w-0">
-                  <h2 className="truncate font-serif text-[28px] font-bold leading-tight text-[var(--foreground)]">
+                  <h1 className="truncate font-serif text-[28px] font-bold leading-tight text-[var(--foreground)]">
                     {selected?.name}
-                  </h2>
+                  </h1>
                   {selected?.description && (
                     <p className="mt-1 truncate text-[14px] text-[var(--muted-foreground)]">
                       {selected.description}
@@ -666,19 +667,15 @@ export default function NotebookConsole({
                 <span className="shrink-0 text-[13px] tabular-nums text-[var(--muted-foreground)]">
                   {selected?.records.length ?? 0} {t('records')}
                 </span>
-                <div className="flex shrink-0 items-center gap-2">
-                  <HeaderAction
-                    label={t('Export as Markdown')}
-                    icon={Download}
-                    onClick={() => void handleExport()}
-                  />
-                  <HeaderAction
-                    label={t('Delete notebook')}
-                    icon={Trash2}
-                    tone="danger"
-                    onClick={() => setConfirmingDelete(true)}
-                  />
-                </div>
+                {/* Rare actions live in "⋯", deleting last (navigation-and-layout §4). */}
+                <MoreMenu
+                  label={t('More actions')}
+                  testId="notebook-more"
+                  items={[
+                    { key: 'export', label: t('Export as Markdown'), icon: <Download size={14} />, onSelect: () => void handleExport() },
+                    { key: 'delete', label: t('Delete notebook'), icon: <Trash2 size={14} />, danger: true, onSelect: () => setConfirmingDelete(true) },
+                  ]}
+                />
               </div>
 
               {(selected?.records.length ?? 0) > 8 && (
@@ -786,33 +783,6 @@ export default function NotebookConsole({
         </p>
       </ConfirmDialog>
     </div>
-  )
-}
-
-function HeaderAction({
-  label,
-  icon: Icon,
-  onClick,
-  tone = 'default',
-}: {
-  label: string
-  icon: typeof Pencil
-  onClick: () => void
-  tone?: 'default' | 'danger'
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`inline-flex h-8 items-center gap-1.5 rounded-full border bg-[var(--card)] px-3 text-[13px] font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
-        tone === 'danger'
-          ? 'border-[color-mix(in_srgb,var(--destructive)_35%,var(--border))] text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_6%,transparent)]'
-          : 'border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)]'
-      }`}
-    >
-      <Icon size={14} />
-      {label}
-    </button>
   )
 }
 

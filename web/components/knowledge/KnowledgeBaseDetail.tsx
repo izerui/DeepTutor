@@ -7,6 +7,7 @@ import type { EmbeddingModelSelection } from "@/features/knowledge/model/types";
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { pageActionClass } from "@/components/layout/FeaturePage";
 import LightRagEmbeddingWarning from "./LightRagEmbeddingWarning";
 import {
   ArrowLeft,
@@ -42,6 +43,7 @@ import {
 } from "@/lib/knowledge-helpers";
 import type { TaskState } from "@/hooks/useKnowledgeProgress";
 import type { HistoryEntry } from "@/hooks/useKnowledgeHistory";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import KbStatusBadge from "./KbStatusBadge";
 import KbTaskLogs from "./KbTaskLogs";
 import KbIndexingRun from "./KbIndexingRun";
@@ -123,16 +125,18 @@ const SECTION_CHROME: Record<
   settings: { label: "Overview", Icon: LayoutDashboard },
 };
 
-/** The first tabs; the rest add sources and sit after a divider. */
-const PRIMARY_SECTIONS = new Set<KbDetailSection>([
-  "files",
-  "versions",
-  "history",
-  "logs",
-  "settings",
-  "devices",
-  "kiwix",
-]);
+/**
+ * Four tabs at most (navigation-and-layout §5 C): what is in it, where it
+ * comes from, what happened to it, and its settings. A tab holding several
+ * sections shows them as a second, smaller switch. Section keys stay the
+ * URL's `?tab=` values, so old links still land on the right section.
+ */
+const SECTION_GROUPS: Array<{ key: string; label: string; sections: KbDetailSection[] }> = [
+  { key: "documents", label: "Documents", sections: ["files", "devices", "kiwix"] },
+  { key: "sources", label: "Sources", sections: ["add", "folders", "github", "web"] },
+  { key: "activity", label: "Activity", sections: ["history", "versions", "logs"] },
+  { key: "settings", label: "Overview", sections: ["settings"] },
+];
 
 export default function KnowledgeBaseDetail({
   kb,
@@ -236,6 +240,11 @@ export default function KnowledgeBaseDetail({
   // Switching to a KB without the selected section (a MarginNote library has
   // no Files tab) falls back to its first, instead of rendering nothing.
   const activeSection = sections.includes(section) ? section : sections[0];
+  const groups = SECTION_GROUPS.map((group) => ({
+    ...group,
+    sections: group.sections.filter((key) => sections.includes(key)),
+  })).filter((group) => group.sections.length > 0);
+  const activeGroup = groups.find((group) => group.sections.includes(activeSection));
   const docCount = kbDocCount(kb);
   const versionCount = kb.statistics?.index_versions?.length ?? 0;
 
@@ -287,16 +296,6 @@ export default function KnowledgeBaseDetail({
             </div>
           </div>
           <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-          {sections.includes("add") && (
-            <button
-              type="button"
-              onClick={() => setSection("add")}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
-            >
-              <Upload className="h-3.5 w-3.5" />
-              {t("Upload")}
-            </button>
-          )}
           {canRetry && (
             <Tooltip label={t(
                 "Retry indexing from the documents already stored in this knowledge base.",
@@ -305,7 +304,7 @@ export default function KnowledgeBaseDetail({
                 type="button"
                 onClick={handleRetry}
                 disabled={retrySubmitting || isReindexingLocally}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[13.5px] font-medium text-[var(--destructive)] transition-colors hover:bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] disabled:opacity-50"
+                className="dt-page-action inline-flex shrink-0 items-center gap-2 rounded-sm border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[14px] font-medium text-[var(--destructive)] transition-colors hover:bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] disabled:opacity-50"
               >
                 {retrySubmitting || isReindexingLocally ? (
                   <Loader2 className="h-3 w-3 animate-spin" />
@@ -322,42 +321,51 @@ export default function KnowledgeBaseDetail({
               </button>
             </Tooltip>
           )}
+          {sections.includes("add") && (
+            <button
+              type="button"
+              onClick={() => setSection("add")}
+              className={pageActionClass("primary")}
+            >
+              <Upload className="h-3.5 w-3.5" />
+              {t("Upload")}
+            </button>
+          )}
           </div>
         </div>
 
-        {/* Section nav */}
-        <nav className="mt-5 flex gap-1 overflow-x-auto border-b border-[var(--border)]">
-          {sections.map((key, index) => {
-            const { label, Icon } = SECTION_CHROME[key];
-            const active = activeSection === key;
-            const startsSources =
-              !PRIMARY_SECTIONS.has(key) &&
-              index > 0 &&
-              PRIMARY_SECTIONS.has(sections[index - 1]);
+        {/* Section nav: up to four tabs, then the sections of the open one. */}
+        <nav aria-label={t("Knowledge base")} className="mt-5 flex gap-1 overflow-x-auto border-b border-[var(--border)]">
+          {groups.map((group) => {
+            const active = group.key === activeGroup?.key;
+            const { Icon } = SECTION_CHROME[group.sections[0]];
             return (
-              <span key={key} className="flex shrink-0 items-stretch">
-              {startsSources && (
-                <span
-                  aria-hidden
-                  className="mx-2 my-2.5 w-px bg-[var(--border)]"
-                />
-              )}
               <button
+                key={group.key}
                 type="button"
-                onClick={() => setSection(key)}
+                aria-current={active ? "page" : undefined}
+                onClick={() => setSection(group.sections[0])}
                 className={`-mb-px inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2.5 text-[14px] font-medium transition-colors ${
                   active
-                    ? "border-b-2 border-[var(--primary)] text-[var(--foreground)]"
+                    ? "border-b-2 border-[var(--foreground)] text-[var(--foreground)]"
                     : "border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 }`}
               >
                 <Icon size={13} />
-                {t(label)}
+                {t(group.label)}
               </button>
-              </span>
             );
           })}
         </nav>
+        {activeGroup && activeGroup.sections.length > 1 && (
+          <SegmentedTabs
+            className="mt-3"
+            ariaLabel={t(activeGroup.label) as string}
+            items={activeGroup.sections.map((key) => ({ key, label: t(SECTION_CHROME[key].label) }))}
+            value={activeSection}
+            onChange={(key) => setSection(key as KbDetailSection)}
+          />
+        )}
         </div>
       </div>
 

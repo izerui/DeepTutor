@@ -88,7 +88,8 @@ it("shows live detailed logs on the default Files tab and keeps them visible whe
     "aria-valuenow",
     "35",
   );
-  fireEvent.click(screen.getByRole("button", { name: "Index versions" }));
+  fireEvent.click(screen.getByRole("button", { name: "Activity" }));
+  fireEvent.click(screen.getByRole("tab", { name: "Index versions" }));
   expect(screen.getByText("Stored versions")).toBeVisible();
   expect(
     screen.getByText("Extracted 12 pages from textbook.pdf"),

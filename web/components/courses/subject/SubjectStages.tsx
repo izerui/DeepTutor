@@ -64,6 +64,8 @@ export function SubjectStageTabs({
   return (
     <SegmentedTabs
       ariaLabel={t("Subject stages") as string}
+      // One row that scrolls sideways on phones rather than three wrapped rows.
+      className="max-w-none flex-nowrap"
       items={SUBJECT_STAGES.map((key) => {
         const [name, status, tone] = label[key];
         return {

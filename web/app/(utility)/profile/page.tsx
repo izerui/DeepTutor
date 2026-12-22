@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createElement } from "react";
-import { ArrowLeft, ImageUp, KeyRound, LogOut, ShieldCheck, Trash2 } from "lucide-react";
+import { ImageUp, KeyRound, LogOut, ShieldCheck, Trash2 } from "lucide-react";
+import { Skeleton } from "@/shared/ui/Skeleton";
 import { useTranslation } from "react-i18next";
 import { fetchAuthStatus, logout } from "@/lib/auth";
 import { browserPath } from "@/lib/workspace-scope";
@@ -209,19 +210,12 @@ export default function ProfilePage() {
 
   return (
     <FeaturePage>
-        {/* Header */}
-        <div>
-          <Link
-            href="/"
-            className="mb-4 inline-flex items-center gap-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-          >
-            <ArrowLeft size={16} />
-            {t("Back")}
-          </Link>
-          {!profile ? (
-            <PageHeader title={t("My profile")} description={t("View your account and personalize your avatar")} />
-          ) : null}
-        </div>
+        {/* One header: the person is the title. It is reached from the
+            account menu, so there is no back link; while loading, a skeleton
+            of the same header holds its place. */}
+        {!profile && !loading ? (
+          <PageHeader title={t("My profile")} description={t("View your account and personalize your avatar")} />
+        ) : null}
 
         {error && (
           <div role="alert" className="mb-4 rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--destructive)]">
@@ -230,8 +224,18 @@ export default function ProfilePage() {
         )}
 
         {loading ? (
-          <div className="flex items-center justify-center rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6 py-16 text-sm text-[var(--muted-foreground)]">
-            {t("Loading…")}
+          <div role="status" aria-label={t("Loading…")}>
+            <div className="mb-6 flex items-center gap-5">
+              <Skeleton className="size-20 rounded-full" />
+              <div className="space-y-2">
+                <Skeleton className="h-8 w-48" />
+                <Skeleton className="h-4 w-32" />
+              </div>
+            </div>
+            <div className="grid items-start gap-4 lg:grid-cols-2">
+              <Skeleton className="h-64 rounded-3xl" />
+              <Skeleton className="h-64 rounded-3xl" />
+            </div>
           </div>
         ) : !profile ? null : (
           <>
