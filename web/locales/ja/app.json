@@ -7234,5 +7234,10 @@
   "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "この機能は AI を使いますが、あなたのアカウントではまだ有効になっていません。管理者に有効化を依頼してください。有効になればすぐ使えます。",
   "Browse the learning market meanwhile": "先に学習マーケットを見る",
   "Change standard": "基準を変更",
-  "Just listed": "新着"
+  "Just listed": "新着",
+  "Who is learning the courses and Mastery Paths you made, and how far they are. Read-only: their own study, chats and notes stay theirs.": "あなたが作ったコースや習熟パスを誰が学んでいて、どこまで進んでいるか。閲覧のみで、学習者の個人の学習・チャット・ノートは見えません。",
+  "Nothing to report on yet": "まだレポートにできる内容がありません",
+  "List a course or Mastery Path you made in the learning market. Once people join, their progress shows here.": "作ったコースや習熟パスを学習マーケットに公開しましょう。誰かが参加すると、ここで進み具合が見られます。",
+  "Go to my courses": "マイコースへ",
+  "View report": "レポートを見る"
 }

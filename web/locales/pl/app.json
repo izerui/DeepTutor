@@ -7325,5 +7325,10 @@
   "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "Ta część korzysta z AI, które nie jest jeszcze włączone dla twojego konta. Poproś administratora o włączenie; otworzy się od razu.",
   "Browse the learning market meanwhile": "W międzyczasie przejrzyj rynek nauki",
   "Change standard": "Zmień próg",
-  "Just listed": "Nowość"
+  "Just listed": "Nowość",
+  "Who is learning the courses and Mastery Paths you made, and how far they are. Read-only: their own study, chats and notes stay theirs.": "Kto uczy się Twoich kursów i ścieżek opanowania i jak daleko doszedł. Tylko do odczytu: ich własna nauka, czaty i notatki pozostają prywatne.",
+  "Nothing to report on yet": "Na razie nie ma czego pokazać",
+  "List a course or Mastery Path you made in the learning market. Once people join, their progress shows here.": "Wystaw kurs lub ścieżkę opanowania na rynku nauki. Gdy ktoś dołączy, zobaczysz tu jego postępy.",
+  "Go to my courses": "Przejdź do moich kursów",
+  "View report": "Zobacz raport"
 }

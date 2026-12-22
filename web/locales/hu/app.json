@@ -7263,5 +7263,10 @@
   "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "Ez a rész MI-t használ, ami a fiókodhoz még nincs bekapcsolva. Kérd meg az adminisztrátort, hogy kapcsolja be; utána azonnal megnyílik.",
   "Browse the learning market meanwhile": "Addig nézd meg a tanulási piacot",
   "Change standard": "Szint módosítása",
-  "Just listed": "Új"
+  "Just listed": "Új",
+  "Who is learning the courses and Mastery Paths you made, and how far they are. Read-only: their own study, chats and notes stay theirs.": "Kik tanulják az általad készített kurzusokat és elsajátítási útvonalakat, és hol tartanak. Csak olvasható: a saját tanulásuk, beszélgetéseik és jegyzeteik az övék maradnak.",
+  "Nothing to report on yet": "Még nincs miről jelentést mutatni",
+  "List a course or Mastery Path you made in the learning market. Once people join, their progress shows here.": "Tegyél közzé egy kurzust vagy elsajátítási útvonalat a tanulási piactéren. Ha valaki csatlakozik, itt látod a haladását.",
+  "Go to my courses": "Ugrás a kurzusaimhoz",
+  "View report": "Jelentés megnyitása"
 }

@@ -12,7 +12,7 @@ import { ThemeToggle } from "@/components/ThemeControls";
 import { assetPath } from "@/lib/workspace-scope";
 import Tooltip from "@/shared/ui/Tooltip";
 import { AccountMenu } from "./AccountMenu";
-import { DESTINATIONS, RELATED, areaFor, destinationFor } from "./nav-model";
+import { DESTINATIONS, areaFor, destinationFor } from "./nav-model";
 
 const iconButton =
   "flex h-9 w-9 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]";
@@ -35,9 +35,6 @@ export function AppHeader({
   const { has } = useCapabilityAccess();
   const here = destinationFor(pathname);
   const area = areaFor(pathname);
-  // Siblings in the same area, never the page itself; the area's own page is
-  // already the first step of the trail on its siblings.
-  const related = ((area && RELATED[area.key]) || []).filter((key) => key !== here?.key);
   const onChat = area?.key === "chat";
   const chat = DESTINATIONS.chat;
 
@@ -63,21 +60,6 @@ export function AppHeader({
         ) : null}
         {here ? <strong className="truncate text-[15px] font-semibold text-[var(--foreground)]">{t(here.label)}</strong> : null}
       </nav>
-
-      {related.length ? (
-        <nav aria-label={t("Related pages") as string} className="flex min-w-0 items-center max-lg:hidden">
-          {related.map((key) => (
-            <Link
-              key={key}
-              href={DESTINATIONS[key].href}
-              prefetch={false}
-              className="flex min-h-[34px] items-center rounded-sm px-2.5 text-[14px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
-            >
-              {t(DESTINATIONS[key].label)}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
 
       <div className="ml-auto flex shrink-0 items-center gap-1.5 md:gap-2.5">
         <Tooltip label={`${t("Search")} (⌘K)`}>

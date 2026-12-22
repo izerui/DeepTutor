@@ -168,7 +168,7 @@ body{--rail:208px}
 .rail .wsbtn{background:var(--card);font-weight:500;height:40px;flex-shrink:0;padding:0 12px;margin:6px 0 24px;gap:10px;border-color:var(--line2)}
 .rail .wsbtn svg:last-child{margin-left:auto}
 .rail .navs,.rail-foot{display:flex;flex-direction:column;gap:5px;margin:0}
-.rail :is(.navs,.study-ways,.rail-foot) a,.related a,.mentor-link,.search-hits a,.lesson-grid aside :is(a,button),.study-links a{
+.rail :is(.navs,.study-ways,.rail-foot) a,.mentor-link,.search-hits a,.lesson-grid aside :is(a,button),.study-links a{
   display:flex;align-items:center;gap:12px;padding:0 14px;min-height:42px;border-radius:8px;color:var(--text);font-weight:500}
 .rail .navs a{font-size:15px}
 .rail .navs small{display:none}
@@ -181,14 +181,12 @@ body{--rail:208px}
 .rail .study-ways b{font-weight:500}
 .rail .study-ways small{display:none}
 .rail-foot{margin-top:auto}
-.rail a:not(.brand):hover,.topnav .related a:hover,.nav-r button:hover,.rail .wsbtn:hover,.lesson-grid aside :is(a,button):hover,.search-hits a:hover,.study-links a:hover{background:var(--hover);color:var(--ink)}
+.rail a:not(.brand):hover,.nav-r button:hover,.rail .wsbtn:hover,.lesson-grid aside :is(a,button):hover,.search-hits a:hover,.study-links a:hover{background:var(--hover);color:var(--ink)}
 .rail a[aria-current]{background:var(--mint);color:var(--leaf);font-weight:600}
-.trail,.related,.page .nav-r,.desk-title,.resume-action,.answer-actions,.desk-row,.desk-row>button,.desk-row>a,.desk-title a,.recent-strip,.resource-link,.library-tools a,.lesson-meta{display:flex;align-items:center;gap:10px}
+.trail,.page .nav-r,.desk-title,.resume-action,.answer-actions,.desk-row,.desk-row>button,.desk-row>a,.desk-title a,.recent-strip,.resource-link,.library-tools a,.lesson-meta{display:flex;align-items:center;gap:10px}
 .trail{color:var(--sub);white-space:nowrap}
 .trail a:hover,.page .desk-title a:hover,.page .answer-actions a:hover,.page .lesson-body article>a:not(.btn):hover{color:var(--btn);text-decoration:underline}
 .trail strong{color:var(--ink);font-size:15px}
-.related{margin-left:12px;gap:0}
-.topnav .related a{padding-inline:10px;color:var(--sub);font-size:13px;min-height:34px}
 .page .nav-r{gap:10px}
 .topnav .mentor-link{border:1px solid var(--line2);min-height:36px;gap:8px}
 .topnav .mentor-link:hover{border-color:var(--leaf);color:var(--leaf);background:var(--mint)}
@@ -381,12 +379,12 @@ body{--rail:208px}
 @media(min-width:1101px){
   body:is([data-page=read],[data-page=book-read],[data-page=notes],[data-page=chat],[data-page=learn],[data-page=courses],[data-page=partners],[data-page=calendar],[data-page=flow],[data-page=admin],[data-page=settings],[data-page=space]){--rail:72px}
   .page:has(>.bwrap,>.cwrap,>.bcols) .rail{padding-inline:10px}
-  .page:is(#pg-chat,#pg-learn,#pg-notes,#pg-read,#pg-book-read,#pg-courses,#pg-partners,#pg-calendar,#pg-flow,#pg-admin,#pg-settings,#pg-space) .rail :is(.brand span,.wsbtn,.rail-ways h3,.study-ways span,.rail-foot,.navs span){display:none}
+  .page:is(#pg-chat,#pg-learn,#pg-notes,#pg-read,#pg-book-read,#pg-courses,#pg-partners,#pg-calendar,#pg-flow,#pg-admin,#pg-settings,#pg-space) .rail :is(.brand span,.wsbtn,.rail-ways h3,.study-ways span,.rail-foot,.navs span,.rail-children){display:none}
 }
 @media(min-width:841px) and (max-width:1100px){
   body{--rail:70px;--page-gutter:20px}
   .rail{padding-inline:9px}
-  .rail :is(.brand span,.wsbtn,.rail-ways h3,.study-ways span,.rail-foot,.navs span){display:none}
+  .rail :is(.brand span,.wsbtn,.rail-ways h3,.study-ways span,.rail-foot,.navs span,.rail-children){display:none}
 }
 @media(max-width:1150px){
   .desk{grid-template-columns:minmax(0,1.25fr) minmax(286px,1fr);gap:24px}
@@ -411,9 +409,7 @@ body{--rail:208px}
   .study-next .btn{width:100%}
   .page .bchat .composer,.page .pt-chat .composer,.page .cside .composer{width:auto}
   .joined-list a{gap:8px}
-  .rail .navs span,.rail-ways,.rail-foot,.rail .wsbtn,.trail,.related:empty{display:none}
-  .related:not(:empty){position:absolute;top:52px;left:0;right:0;justify-content:center;background:var(--soft);height:36px;margin:0}
-  .topnav:has(.related:not(:empty)){margin-bottom:36px}
+  .rail .navs span,.rail-ways,.rail-foot,.rail .wsbtn,.trail,.rail .rail-children{display:none}
   .page .nav-r{gap:2px}
   .page .nav-r button{min-width:40px;min-height:44px;justify-content:center}
   .nav-r .mentor-link{font-size:13px;padding-inline:8px;margin-inline:4px;min-height:36px}
@@ -492,3 +488,26 @@ body{--rail:208px}
 .ai-locked-card h2{margin:0;font-size:16px}
 .ai-locked-card p{margin:0;font-size:14px;line-height:1.6}
 .ai-locked-ic{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--inset);color:var(--sub)}
+/* 同级页面切换候选方案（shell.js applyNavMode）。 */
+.rail-children{display:flex;flex-direction:column;gap:2px;margin:2px 0 4px 30px;padding-left:10px;border-left:1px solid var(--line2)}
+.rail-children a{display:flex;align-items:center;min-height:34px;padding:0 10px;border-radius:6px;font-size:14px;color:var(--sub);text-decoration:none}
+.rail-children a:hover{background:var(--hover);color:var(--ink)}
+.rail-children a[aria-current=page]{background:var(--mint);color:var(--ink);font-weight:600}
+/* 学习报告索引 */
+.rp-wrap{padding:36px var(--page-gutter,36px) 90px}
+.rp-head{margin-bottom:24px}
+.rp-head h1{font:700 30px/1.3 var(--serif);margin:0 0 8px}
+.rp-head p{margin:0;color:var(--sub);font-size:14px;max-width:640px}
+.rp-list{list-style:none;margin:0;padding:0;overflow:hidden}
+.rp-list li+li{border-top:1px solid var(--line2)}
+.rp-list a{display:flex;align-items:center;gap:14px;padding:14px 18px;color:inherit;text-decoration:none;transition:background .15s}
+.rp-list a:hover{background:var(--hover)}
+.rp-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rp-main b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rp-main small{font-size:13px;color:var(--sub)}
+.rp-go{display:inline-flex;align-items:center;gap:2px;font-size:13px;font-weight:600;color:var(--ink)}
+.rp-empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:48px 24px;text-align:center;color:var(--sub)}
+.rp-empty b{color:var(--ink);font-size:15px}
+.rp-empty span{max-width:440px;font-size:14px}
+.rp-empty .btn{margin-top:8px}
+@media(max-width:640px){.rp-list a{flex-wrap:wrap}.rp-go{display:none}}

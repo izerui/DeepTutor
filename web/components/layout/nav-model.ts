@@ -35,8 +35,8 @@ import {
 /**
  * The one map of where things live (docs/design/spec/navigation-and-layout.md).
  *
- * Every rendered navigation surface — the rail, the header's location and
- * related links, the phone tab bar and the command palette — reads from here,
+ * Every rendered navigation surface — the rail and its children, the header's
+ * location, the phone tab bar and the command palette — reads from here,
  * so an entry is declared once and cannot drift between them. A destination
  * owns the route prefixes listed in `routes`; the longest matching prefix wins,
  * which is how /learning/books belongs to Books while /learning itself is
@@ -127,13 +127,13 @@ export const STUDY_WAYS = RAIL_GROUPS[1].items
 /** Phone tab bar; the last slot opens the rail itself. */
 export const MOBILE_TABS: readonly DestinationKey[] = ['desk', 'learning', 'chat', 'market']
 
-/** Sibling pages offered in the header beside the location (at most three).
+/** Pages that open under their area in the left rail (decision 2026-12-22,
+ * prototype option C): the area's own page shows as "Overview" first. The
+ * header names only where you are; it no longer lists siblings beside it.
  * Twin pages with their own switch beside the title (calendar ↔ task board)
- * are left out, so the same way across is not offered twice. */
-export const RELATED: Partial<Record<DestinationKey, readonly DestinationKey[]>> = {
+ * stay out. Partners is reached from chat, agents from the account menu. */
+export const RAIL_CHILDREN: Partial<Record<DestinationKey, readonly DestinationKey[]>> = {
   learning: ['courses', 'subjects', 'reports'],
-  chat: ['partners'],
-  space: ['agents'],
 }
 
 /** Account menu, below the profile: the personal places one rarely needs from the rail. */

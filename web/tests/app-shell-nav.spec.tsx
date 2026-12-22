@@ -165,6 +165,39 @@ describe("AppRail", () => {
   });
 });
 
+// Decision 2026-12-22 (prototype option C): an area's pages open under it in the
+// rail; the header names where you are and no longer lists siblings beside it.
+describe("rail children", () => {
+  it("opens My learning's pages under it while you are there, the current one marked", () => {
+    fixture.pathname = "/tasks";
+    render(<AppRail compact={false} canExpand />);
+    const kids = screen.getByTestId("rail-children-learning");
+    for (const label of ["Overview", "My courses", "My subjects", "Learning reports"]) expect(kids).toHaveTextContent(label);
+    expect(within(kids).getByRole("link", { name: "My courses" })).toHaveAttribute("aria-current", "page");
+    expect(within(kids).getByRole("link", { name: "Overview" })).not.toHaveAttribute("aria-current");
+    expect(screen.getByRole("link", { name: "My learning" })).not.toHaveAttribute("aria-current");
+  });
+
+  it("keeps them folded elsewhere and in the icon rail", () => {
+    fixture.pathname = "/start";
+    const elsewhere = render(<AppRail compact={false} canExpand />);
+    expect(screen.queryByTestId("rail-children-learning")).toBeNull();
+    elsewhere.unmount();
+    fixture.pathname = "/tasks";
+    render(<AppRail compact canExpand />);
+    expect(screen.queryByTestId("rail-children-learning")).toBeNull();
+  });
+
+  it("keeps the pages that need no AI reachable when My learning is locked", () => {
+    fixture.llm = false;
+    fixture.pathname = "/start";
+    render(<AppRail compact={false} canExpand />);
+    const kids = screen.getByTestId("rail-children-learning");
+    expect(within(kids).queryByText("Overview")).toBeNull();
+    expect(within(kids).getByRole("link", { name: "My subjects" })).toHaveAttribute("href", "/courses");
+  });
+});
+
 describe("AccountMenu", () => {
   it("puts profile, personal places and sign-out in the account menu", async () => {
     render(<AccountMenu />);

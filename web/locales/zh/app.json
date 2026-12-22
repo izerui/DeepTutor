@@ -7263,5 +7263,10 @@
   "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "这部分要用到 AI，你的账号还没开通。请联系管理员开通，开通后这里就能直接使用。",
   "Browse the learning market meanwhile": "先去逛逛学习市场",
   "Change standard": "更改标准",
-  "Just listed": "新上架"
+  "Just listed": "新上架",
+  "Who is learning the courses and Mastery Paths you made, and how far they are. Read-only: their own study, chats and notes stay theirs.": "你做的课程和精通之路有谁在学、学到哪里。只读，看不到学习者的私下学习、聊天和笔记。",
+  "Nothing to report on yet": "还没有可以看报告的内容",
+  "List a course or Mastery Path you made in the learning market. Once people join, their progress shows here.": "把你做的课程或精通之路上架到学习市场，有人加入后，这里就能看到大家的进度。",
+  "Go to my courses": "去我的课程",
+  "View report": "看报告"
 }

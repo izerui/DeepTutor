@@ -5,13 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Lock, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import type { MouseEventHandler } from "react";
 
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { useCapabilityAccess } from "@/components/access/CapabilityAccessContext";
 import { assetPath } from "@/lib/workspace-scope";
 import Tooltip from "@/shared/ui/Tooltip";
 import { NavItem } from "./NavItem";
-import { DESTINATIONS, RAIL_FOOT, RAIL_GROUPS, STUDY_WAYS, areaFor, type DestinationKey } from "./nav-model";
+import { DESTINATIONS, RAIL_CHILDREN, RAIL_FOOT, RAIL_GROUPS, STUDY_WAYS, areaFor, destinationFor, type DestinationKey } from "./nav-model";
 import { PageCustomizeButton } from "@/components/customization/PageCustomizeButton";
 import { usePracticeDue, useVisibleWays } from "./shell-state";
 import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
@@ -36,27 +37,54 @@ export function AppRail({
   const { t } = useTranslation();
   const pathname = usePathname();
   const area = areaFor(pathname);
+  const here = destinationFor(pathname);
   const due = usePracticeDue(pathname);
   const { enabled: authEnabled, isAdmin } = useAuthStatus();
   const ways = useVisibleWays();
+  const { has } = useCapabilityAccess();
   const visible = (key: DestinationKey) => !DESTINATIONS[key].adminOnly || (authEnabled && isAdmin);
-  const item = (key: DestinationKey) => (
-    <li key={key}>
-      <NavItem
-        entry={DESTINATIONS[key]}
-        active={area?.key === key}
-        layout={compact ? "compact" : "rail"}
-        badge={key === "practice" && due > 0 ? due : undefined}
-        onNavigate={(event) => {
-          if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) onNavigate?.();
-        }}
-      />
-    </li>
-  );
+  const navigate: MouseEventHandler<HTMLAnchorElement> = (event) => {
+    if (!(event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)) onNavigate?.();
+  };
+  const item = (key: DestinationKey) => {
+    const kids = RAIL_CHILDREN[key];
+    const need = DESTINATIONS[key].requires;
+    const locked = need ? !has(need) : false;
+    // Its pages open under it while you are in the area; a locked area keeps
+    // the pages that do not need the lock reachable.
+    const open = Boolean(kids && !compact && (area?.key === key || locked));
+    return (
+      <li key={key}>
+        <NavItem
+          entry={DESTINATIONS[key]}
+          active={area?.key === key && !open}
+          layout={compact ? "compact" : "rail"}
+          badge={key === "practice" && due > 0 ? due : undefined}
+          onNavigate={navigate}
+        />
+        {open && kids ? (
+          <ul aria-label={t(DESTINATIONS[key].label) as string} data-testid={`rail-children-${key}`}
+            className="mb-1 ml-[22px] mt-1 flex flex-col gap-0.5 border-l border-[var(--border-soft)] pl-2.5 [&_.dt-nav-item>svg:first-child]:hidden">
+            {locked ? null : (
+              <li>
+                <NavItem entry={DESTINATIONS[key]} active={here?.key === key} layout="menu" onNavigate={navigate}>
+                  {t("Overview")}
+                </NavItem>
+              </li>
+            )}
+            {kids.map((kid) => (
+              <li key={kid}>
+                <NavItem entry={DESTINATIONS[kid]} active={here?.key === kid} layout="menu" onNavigate={navigate} />
+              </li>
+            ))}
+          </ul>
+        ) : null}
+      </li>
+    );
+  };
   const toggleLabel = t(compact ? "Expand sidebar" : "Collapse sidebar") as string;
   // One explanation for every lock in the rail, instead of a row of locks that
   // each say "contact your administrator" only on hover.
-  const { has } = useCapabilityAccess();
   const railKeys = [...RAIL_GROUPS.flatMap((group) => (group.id === "ways" ? ways : group.items)), ...RAIL_FOOT];
   const anyLocked = railKeys.some((key) => {
     const need = DESTINATIONS[key].requires;

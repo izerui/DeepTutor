@@ -33,13 +33,13 @@ const FILES = {
   partners: "partners.html", calendar: "calendar.html", courses: "courses.html",
   settings: "settings.html", profile: "profile.html",
   admin: "admin.html", mobile: "mobile.html",
-  library:"library.html", lesson:"lesson.html",
+  library:"library.html", lesson:"lesson.html", reports:"reports.html",
 };
 
 /* 导航与层级见 docs/design/spec/navigation-and-layout.md：主区三项、学习方式四项、我的资料两项，每个去处只出现一次。 */
 const NAVS = [
   { k:"home", t:"学习桌", short:"学习桌", icon:"home", children:[] },
-  { k:"learning", t:"我的学习", short:"在学", icon:"layers", children:["learn","lesson","flow","courses"] },
+  { k:"learning", t:"我的学习", short:"在学", icon:"layers", children:["learn","lesson","flow","courses","reports"] },
   { k:"market", t:"学习市场", short:"市场", icon:"grid", children:["market-detail"] },
 ];
 const MATERIALS = [
@@ -50,7 +50,7 @@ const SURFACES = {
   home:"学习桌", learning:"我的学习", library:"资料与笔记", market:"学习市场",
   practice:"练习与错题", chat:"问导师", learn:"学习大纲", lesson:"随堂学习", flow:"制定学习计划",
   read:"精读资料", books:"我的书架", "book-read":"读书", notes:"笔记", kb:"知识库",
-  partners:"学习伙伴", calendar:"学习日历", courses:"我的课程", "practice-sets":"整套练习",
+  partners:"学习伙伴", calendar:"学习日历", courses:"我的课程", reports:"学习报告", "practice-sets":"整套练习",
   "market-detail":"内容介绍", space:"学习记录与工具", settings:"设置", profile:"个人资料", admin:"平台管理",
 };
 const MASTERY="learning#plan";
@@ -83,11 +83,6 @@ function syncNavigation(){
   if(title)title.textContent=page==="learning"&&location.hash==="#plan"?"精通之路":SURFACES[page];
 }
 addEventListener("hashchange",syncNavigation);
-/* 相关页面只放同一区域里的兄弟页（最多三个），不重复侧栏里已有的去处。 */
-const RELATED = {
-  learning:["courses"], courses:["learning"], chat:["partners"], partners:["chat"],
-  practice:["practice-sets"], "practice-sets":["practice"], space:["profile"], profile:["space"],
-};
 const surfaceLink=(p,label=SURFACES[p])=>`<a href="${FILES[p]}">${label}</a>`;
 const isIntroduction=()=>document.body.dataset.page==="home"&&new URLSearchParams(location.search).get("start")==="new";
 function coverFor(key) {
@@ -112,7 +107,6 @@ function topnav(on, opts = {}) {
       </div>
     </aside>
     <div class="trail">${group&&group.k!==page?surfaceLink(group.k)+ic("chev",14):!group?surfaceLink("home","学习桌")+ic("chev",14):""}<strong>${SURFACES[page]}</strong></div>
-    <nav class="related">${(RELATED[page]||[]).map(p=>surfaceLink(p)).join("")}</nav>
     <div class="nav-r">
       <button class="ibtn launch" data-a="more" aria-label="搜索学习内容" title="搜索学习内容">${ic("search",18)}</button>
       ${appearance.toggle()}
@@ -297,6 +291,25 @@ function applyAiOff(el,p){
     <a class="btn ghost" href="market.html">先去逛逛学习市场</a></div></div>`);
 }
 
+/* 「我的学习」下面的页面在左栏展开成子项（2026-12-22 用户选定方案 C）：顶栏只写现在在哪，
+   不再并排列兄弟页。只在进入这一区域时展开；第一项「概览」就是区域首页。
+   原型没有单独的「我的科目」页（科目卡片在「我的学习」里），这一项只作占位。 */
+const RAIL_CHILDREN={learning:["learning","courses","subjects","reports"]};
+const CHILD_LABEL={learning:"概览",courses:"我的课程",subjects:"我的科目",reports:"学习报告"};
+const childHref=k=>FILES[k]||({subjects:"learning.html"})[k];
+/* 父项带锁（账号没开通 AI）时子项一直列出、去掉「概览」，因为课程和报告不用 AI。 */
+function applyRailChildren(el){
+  const p=document.body.dataset.page;
+  Object.entries(RAIL_CHILDREN).forEach(([area,kids])=>{
+    const parent=el.querySelector(`.rail .navs a[data-section="${area}"]:not(.tab-only)`);
+    if(!parent)return;
+    const locked=parent.classList.contains("locked");
+    if(!locked&&!kids.includes(p))return;
+    parent.removeAttribute("aria-current");
+    parent.insertAdjacentHTML("afterend",`<div class="rail-children" role="group" aria-label="${SURFACES[area]}">${kids.filter(k=>!(locked&&k===area)).map(k=>`<a href="${childHref(k)}" ${k===p?'aria-current="page"':""}>${CHILD_LABEL[k]}</a>`).join("")}</div>`);
+  });
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   // 动态生成的表单也要同步禁用状态，不覆盖控件原有的 disabled。
   const syncDisabled = el => {
@@ -323,6 +336,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (PAGES[p] && el) PAGES[p].render(el);
   syncNavigation();
   if (el) applyAiOff(el, p);
+  if (el) applyRailChildren(el, p);
   if (el) setupCompactPanels(el,p);
   if (!document.querySelector(".theme-toggle")) {
     document.body.insertAdjacentHTML("beforeend", appearance.toggle("standalone"));

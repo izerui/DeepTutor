@@ -1,20 +1,23 @@
 "use client";
 
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChartColumn, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DownloadButton } from "@/components/common/DownloadButton";
-import { PAGE_TITLE_CLASS, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { PageHeader, PAGE_TITLE_CLASS, SEGMENT_TRACK_CLASS, pageActionClass, segmentTabClass } from "@/components/layout/FeaturePage";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
   getLearnerDetail,
   getLearnerReport,
   getReportPoints,
   downloadReport,
+  listMyListings,
   REPORT_KINDS,
+  type CatalogEntry,
   type LearnerDetail,
   type LearnerReport as Report,
   type LearnerRow,
@@ -22,7 +25,7 @@ import {
   type ReportPoints,
 } from "@/lib/catalog-api";
 
-import { catalogError, itemHref, kindLabel } from "./catalog-format";
+import { catalogError, itemHref, kindLabel, STATUS_TONE, statusLabel } from "./catalog-format";
 
 const cell = "px-2 py-1.5 text-left text-[12.5px]";
 const selectClass = "h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2";
@@ -75,11 +78,85 @@ export default function LearnerReportPage() {
   const params = useSearchParams();
   const kind = params?.get("kind") ?? "";
   const id = params?.get("id") ?? "";
-  const { t } = useTranslation();
-  if (!REPORT_KINDS.includes(kind as ReportKind) || !id) {
-    return <p className="text-[13px] text-[var(--muted-foreground)]">{t("Not found.")}</p>;
-  }
+  if (!kind && !id) return <ReportIndex />;
+  if (!REPORT_KINDS.includes(kind as ReportKind) || !id) return <ReportNotFound />;
   return <LearnerReportView key={`${kind}:${id}`} kind={kind as ReportKind} itemId={id} />;
+}
+
+function ReportNotFound() {
+  const { t } = useTranslation();
+  return <p className="text-[13px] text-[var(--muted-foreground)]">{t("Not found.")}</p>;
+}
+
+const reportHref = (entry: Pick<CatalogEntry, "kind" | "id">) =>
+  `/reports?kind=${encodeURIComponent(entry.kind)}&id=${encodeURIComponent(entry.id)}`;
+
+/**
+ * ``/reports`` on its own, reached from the rail (decision 2026-12-22,
+ * prototype reports.html): the author's courses and Mastery Paths, one row
+ * each, leading to that item's report. Only listed items can have learners.
+ */
+export function ReportIndex() {
+  const { t } = useTranslation();
+  const [rows, setRows] = useState<CatalogEntry[] | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let alive = true;
+    listMyListings()
+      .then((next) => alive && setRows(next.filter((entry) => REPORT_KINDS.includes(entry.kind as ReportKind))))
+      .catch((err) => alive && setError(catalogError(err, t)));
+    return () => {
+      alive = false;
+    };
+  }, [t]);
+
+  return (
+    <section data-testid="report-index">
+      <PageHeader
+        title={t("Learning reports")}
+        description={t("Who is learning the courses and Mastery Paths you made, and how far they are. Read-only: their own study, chats and notes stay theirs.")}
+      />
+      {error && <p role="alert" className="text-[13px] text-destructive">{error}</p>}
+      {rows === null ? (
+        !error && <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
+      ) : rows.length === 0 ? (
+        <div data-testid="report-index-empty"
+          className="flex flex-col items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-6 py-12 text-center">
+          <ChartColumn size={24} aria-hidden className="text-[var(--muted-foreground)]" />
+          <p className="text-[15px] font-semibold text-[var(--foreground)]">{t("Nothing to report on yet")}</p>
+          <p className="max-w-md text-[14px] text-[var(--muted-foreground)]">
+            {t("List a course or Mastery Path you made in the learning market. Once people join, their progress shows here.")}
+          </p>
+          <Link href="/tasks?tab=courses" className={`${pageActionClass("secondary")} mt-2`}>{t("Go to my courses")}</Link>
+        </div>
+      ) : (
+        <ul className="divide-y divide-[var(--border)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
+          {rows.map((entry) => (
+            <li key={`${entry.kind}:${entry.id}`}>
+              <Link href={reportHref(entry)} data-testid="report-index-row"
+                className="flex flex-wrap items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-[var(--secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]">
+                <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={36} />
+                <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                  <span className="truncate text-[15px] font-semibold text-[var(--foreground)]">{entry.title}</span>
+                  <span className="text-[13px] text-[var(--muted-foreground)]">
+                    {kindLabel(entry.kind, t)} · {t("{{count}} learners", { count: entry.learners ?? 0 })}
+                    {entry.recent_learners ? ` · ${t("{{count}} joined in the last 7 days", { count: entry.recent_learners })}` : ""}
+                  </span>
+                </span>
+                <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[entry.status] ?? ""}`}>
+                  {statusLabel(entry.status, t)}
+                </span>
+                <span className="hidden items-center gap-0.5 text-[13px] font-semibold text-[var(--foreground)] sm:inline-flex">
+                  {t("View report")}
+                  <ChevronRight size={14} aria-hidden />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
 }
 
 export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: string }) {

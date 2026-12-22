@@ -7292,5 +7292,10 @@
   "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "Questa parte usa l’IA, non ancora attiva per il tuo account. Chiedi all’amministratore di attivarla; si aprirà subito dopo.",
   "Browse the learning market meanwhile": "Intanto esplora il mercato",
   "Change standard": "Cambia criterio",
-  "Just listed": "Appena pubblicato"
+  "Just listed": "Appena pubblicato",
+  "Who is learning the courses and Mastery Paths you made, and how far they are. Read-only: their own study, chats and notes stay theirs.": "Chi segue i corsi e i percorsi di padronanza che hai creato, e a che punto è. Sola lettura: lo studio personale, le chat e le note restano private.",
+  "Nothing to report on yet": "Ancora niente da mostrare",
+  "List a course or Mastery Path you made in the learning market. Once people join, their progress shows here.": "Pubblica un corso o un percorso di padronanza nel mercato dell’apprendimento. Quando qualcuno si iscrive, qui vedrai i progressi.",
+  "Go to my courses": "Vai ai miei corsi",
+  "View report": "Vedi il report"
 }

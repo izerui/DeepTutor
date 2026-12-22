@@ -7234,5 +7234,10 @@
   "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "이 기능은 AI를 사용하는데, 계정에 아직 켜져 있지 않습니다. 관리자에게 켜 달라고 요청하세요. 켜지면 바로 열립니다.",
   "Browse the learning market meanwhile": "그동안 학습 마켓 둘러보기",
   "Change standard": "기준 변경",
-  "Just listed": "새로 등록됨"
+  "Just listed": "새로 등록됨",
+  "Who is learning the courses and Mastery Paths you made, and how far they are. Read-only: their own study, chats and notes stay theirs.": "내가 만든 강좌와 숙달 경로를 누가 배우고 있고 어디까지 했는지 보여 줍니다. 읽기 전용이며 학습자의 개인 학습, 채팅, 노트는 보이지 않습니다.",
+  "Nothing to report on yet": "아직 볼 수 있는 보고서가 없습니다",
+  "List a course or Mastery Path you made in the learning market. Once people join, their progress shows here.": "내가 만든 강좌나 숙달 경로를 학습 마켓에 올리세요. 누군가 참여하면 여기에서 진도를 볼 수 있습니다.",
+  "Go to my courses": "내 강좌로 이동",
+  "View report": "보고서 보기"
 }
