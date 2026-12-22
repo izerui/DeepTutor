@@ -86,7 +86,8 @@ export function SessionCamp({
             <button
               type="button"
               onClick={() => openStudy()}
-              className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--action)] px-3.5 text-xs font-medium text-[var(--action-foreground)]"
+              // The page header already holds the path's one primary.
+              className="mt-4 inline-flex h-9 items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 text-xs font-medium text-[var(--foreground)] hover:bg-[var(--secondary)]"
             >
               <Plus className="h-3.5 w-3.5" />
               {t("Begin learning")}

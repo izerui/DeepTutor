@@ -57,6 +57,7 @@ export function CourseAuthorView({
   initialLesson = null,
   initialCourse = null,
   createRequest = 0,
+  onCreateHandled,
   onLessonMissing,
 }: {
   isAdmin: boolean;
@@ -68,6 +69,8 @@ export function CourseAuthorView({
   onLessonMissing?: () => void;
   /** Bumped by the page header's "Create a course": focus the title field. */
   createRequest?: number;
+  /** Called once the request is served, so it is not served again on a remount. */
+  onCreateHandled?: () => void;
 }) {
   const { t } = useTranslation();
   const [courses, setCourses] = useState<CourseSummary[] | null>(null);
@@ -87,8 +90,10 @@ export function CourseAuthorView({
   }, [t]);
   useEffect(refresh, [refresh]);
   useEffect(() => {
-    if (createRequest) titleInput.current?.focus();
-  }, [createRequest]);
+    if (!createRequest) return;
+    titleInput.current?.focus();
+    onCreateHandled?.();
+  }, [createRequest, onCreateHandled]);
 
   return (
     <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">

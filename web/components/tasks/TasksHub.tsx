@@ -40,7 +40,7 @@ export default function TasksHub() {
           </button>
         }
       />
-      <CourseTabs isAdmin={isAdmin} createRequest={createRequest} />
+      <CourseTabs isAdmin={isAdmin} createRequest={createRequest} onCreateHandled={() => setCreateRequest(0)} />
     </div>
   );
 }
@@ -62,7 +62,7 @@ function tabFor(params: URLSearchParams | null, isAdmin: boolean): Tab {
   return "joined";
 }
 
-function CourseTabs({ isAdmin, createRequest = 0 }: { isAdmin: boolean; createRequest?: number }) {
+function CourseTabs({ isAdmin, createRequest = 0, onCreateHandled }: { isAdmin: boolean; createRequest?: number; onCreateHandled?: () => void }) {
   const { t } = useTranslation();
   const params = useSearchParams();
   const taskParam = params.get("task");
@@ -82,7 +82,7 @@ function CourseTabs({ isAdmin, createRequest = 0 }: { isAdmin: boolean; createRe
   const [handledCreate, setHandledCreate] = useState(createRequest);
   if (createRequest !== handledCreate) {
     setHandledCreate(createRequest);
-    setTab("courses");
+    if (createRequest) setTab("courses");
   }
   return (
     <div className="space-y-4">
@@ -96,7 +96,7 @@ function CourseTabs({ isAdmin, createRequest = 0 }: { isAdmin: boolean; createRe
       />
       {tab === "courses" ? (
         <CourseAuthorView key={`${ownLesson ?? ""}:${ownCourse ?? ""}`} isAdmin={isAdmin} initialLesson={ownLesson}
-          initialCourse={ownCourse} createRequest={createRequest}
+          initialCourse={ownCourse} createRequest={createRequest} onCreateHandled={onCreateHandled}
           onLessonMissing={() => { setNotMine(true); setTab("joined"); }} />
       ) : (
         <JoinedView />

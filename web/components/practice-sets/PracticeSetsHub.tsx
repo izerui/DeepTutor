@@ -179,7 +179,7 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
                   />
                 )}
                 {tab === "mine" ? (
-                  <AuthorView initialSet={openSet} courseParam={openSet ? courseParam : null} createRequest={createRequest} />
+                  <AuthorView initialSet={openSet} courseParam={openSet ? courseParam : null} createRequest={createRequest} onCreateHandled={() => setCreateRequest(0)} />
                 ) : (
                   <JoinedView initialSet={openSet} />
                 )}
@@ -198,7 +198,7 @@ const statusLabel: Record<PracticeSetSummary["status"], string> = {
   archived: "Archived",
 };
 
-function AuthorView({ initialSet, courseParam, createRequest = 0 }: { initialSet: string | null; courseParam: string | null; createRequest?: number }) {
+function AuthorView({ initialSet, courseParam, createRequest = 0, onCreateHandled }: { initialSet: string | null; courseParam: string | null; createRequest?: number; onCreateHandled?: () => void }) {
   const { t } = useTranslation();
   const { isAdmin } = useAuthStatus();
   const [sets, setSets] = useState<PracticeSetSummary[] | null>(null);
@@ -219,7 +219,8 @@ function AuthorView({ initialSet, courseParam, createRequest = 0 }: { initialSet
     setSelected(null);
     // After the editor (if one was open) has given way to the list.
     requestAnimationFrame(() => titleInput.current?.focus());
-  }, [createRequest]);
+    onCreateHandled?.();
+  }, [createRequest, onCreateHandled]);
 
   const create = async () => {
     try {
