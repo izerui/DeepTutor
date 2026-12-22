@@ -253,13 +253,14 @@ it("leads an empty Learning tab and an empty joined-sets list to the market", as
   );
 });
 
-it("leads an empty Created tab to making the first course", async () => {
+it("leads an empty Created tab to the title field without a duplicate create button", async () => {
   tasks.listMyCourses.mockResolvedValue([]);
   tasks.listMyTasks.mockResolvedValue([]);
   render(<CourseAuthorView isAdmin={false} />);
   const empty = await screen.findByTestId("created-courses-empty");
-  fireEvent.click(within(empty).getByRole("button", { name: "Create your first course" }));
-  expect(document.activeElement).toBe(screen.getByPlaceholderText("New course title"));
+  expect(within(empty).getByText("You have not created a course yet. Give it a title, then add lessons.")).toBeTruthy();
+  expect(within(empty).queryByRole("button")).toBeNull();
+  expect(screen.getByPlaceholderText("New course title")).toBeTruthy();
 });
 
 // Prototype practice-sets.html: a joined set's card — face, serif title, its

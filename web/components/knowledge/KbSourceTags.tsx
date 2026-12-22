@@ -39,9 +39,11 @@ export default function KbSourceTags({
     <>
       {showDefault && kb.is_default && (
         <span
-          className={`${KB_TAG_CLASS} bg-[var(--primary)] text-[var(--primary-foreground)]`}
+          // A property like "Mine" and "Private", not a state: keep it quiet so a
+          // real state beside it (an indexing error) is what stands out.
+          className={`${KB_TAG_CLASS} border border-[var(--border)] text-[var(--foreground)]`}
         >
-          <Star className="h-3 w-3" fill="currentColor" />
+          <Star className="h-3 w-3 text-[var(--primary)]" fill="currentColor" />
           {t("Default")}
         </span>
       )}

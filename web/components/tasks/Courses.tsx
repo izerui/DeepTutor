@@ -184,12 +184,11 @@ export function CourseAuthorView({
           <CourseEditor key={selected} courseId={selected} isAdmin={isAdmin} onChanged={refresh}
             onOpenTask={setLesson} onDeleted={() => { setSelected(null); refresh(); }} />
         ) : courses !== null && courses.length === 0 ? (
-          // Polish batch §4: nothing created yet: lead to making the first course.
+          // Nothing created yet. The header's "Create a course" and the title
+          // field beside this are the ways in; a third button here only moved
+          // focus to that field.
           <div className="flex h-40 flex-col items-center justify-center gap-3 rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]" data-testid="created-courses-empty">
             <p>{t("You have not created a course yet. Give it a title, then add lessons.")}</p>
-            <button type="button" className={primaryClass} onClick={() => titleInput.current?.focus()}>
-              {t("Create your first course")}
-            </button>
           </div>
         ) : (
           <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
