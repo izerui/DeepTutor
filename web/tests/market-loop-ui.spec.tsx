@@ -146,12 +146,13 @@ it("its author sees Open and the numbers, and no favorite or report", async () =
   render(<ItemIntro />);
   expect((await screen.findByTestId("item-open")).getAttribute("href")).toBe("/tasks?tab=courses&edit=c_1");
   expect(screen.queryByTestId("favorite-button")).toBeNull();
-  expect(screen.queryByRole("button", { name: "Report this" })).toBeNull();
+  fireEvent.click(screen.getByTestId("item-more"));
+  expect(screen.queryByRole("menuitem", { name: "Report this" })).toBeNull();
   const card = screen.getByTestId("item-stats");
   for (const text of ["Learners12", "Joined in the last 7 days3", "Finished it4", "Average rating4.3", "Reviews8", "Unanswered reviews2"]) {
     expect(card.textContent).toContain(text);
   }
-  expect(screen.getByRole("link", { name: "Learning report" })).toBeTruthy();
+  expect(screen.getByRole("menuitem", { name: "Learning report" })).toBeTruthy();
 });
 
 it("other learners see neither the numbers nor Open, and keep the favorite", async () => {

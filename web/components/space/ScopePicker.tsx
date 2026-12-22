@@ -121,7 +121,7 @@ export default function ScopePicker({
                   aria-pressed={checked}
                   className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                     checked
-                      ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+                      ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                       : "border-[var(--border)] bg-transparent hover:border-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
                   }`}
                 >

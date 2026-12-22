@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, renderHook, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 
 // Platform batch 1: listing, market filters, joining, review, notifications.
@@ -36,7 +36,7 @@ vi.mock("@/lib/catalog-api", async () => ({
 }));
 
 import { ListingPanel } from "@/components/catalog/ListingPanel";
-import { JoinButton } from "@/components/catalog/JoinButton";
+import { JoinButton, useLeaveItem } from "@/components/catalog/JoinButton";
 import MarketBrowser from "@/components/catalog/MarketBrowser";
 import { ReviewDetail } from "@/components/catalog/ReviewDesk";
 import { parseMarketQuery } from "@/components/catalog/market-query";
@@ -192,10 +192,23 @@ it("joins, then offers to go study and to leave", async () => {
 
   rerender(<JoinButton item={detail({ joined: "self" })} onChanged={changed} />);
   expect(screen.getByRole("link", { name: "Continue studying" }).getAttribute("href")).toBe("/practice-sets?set=set_1");
+  // Leaving moved to the page's "⋯" menu: the primary stays alone.
+  expect(screen.queryByRole("button", { name: "Leave" })).toBeNull();
+});
+
+it("leaves from the menu, only what one joined oneself", async () => {
   vi.spyOn(window, "confirm").mockReturnValue(true);
   api.leaveItem.mockResolvedValue({ joined: null });
-  fireEvent.click(screen.getByRole("button", { name: "Leave" }));
-  await waitFor(() => expect(api.leaveItem).toHaveBeenCalledWith("practice_set", "set_1"));
+  const changed = vi.fn();
+  const { result, rerender } = renderHook(({ item }) => useLeaveItem(item, changed), {
+    initialProps: { item: detail({ joined: "self" }) },
+  });
+  expect(result.current.canLeave).toBe(true);
+  await act(() => result.current.leave());
+  expect(api.leaveItem).toHaveBeenCalledWith("practice_set", "set_1");
+  expect(changed).toHaveBeenCalled();
+  rerender({ item: detail({ joined: "course" }) });
+  expect(result.current.canLeave).toBe(false);
 });
 
 it("shows no join button where the account cannot join, nor to the author", () => {

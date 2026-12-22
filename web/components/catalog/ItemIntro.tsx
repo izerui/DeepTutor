@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowLeft, Star, Users } from "lucide-react";
+import { ArrowLeft, ChartColumn, Flag, LogOut, Settings2, Star, Users } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { actionClass, primaryClass } from "@/components/common/form-styles";
-import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
+import { PAGE_TITLE_CLASS, pageActionClass } from "@/components/layout/FeaturePage";
+import { MoreMenu } from "@/shared/ui/MoreMenu";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
   CATALOG_KINDS,
@@ -27,7 +27,7 @@ import { CatalogPreview } from "./CatalogPreview";
 import { FavoriteButton } from "./FavoriteButton";
 import { FeaturedRow } from "./FeaturedRows";
 import { FinishedBanner, ProgressLine, StatsCard } from "./ItemProgress";
-import { JoinButton } from "./JoinButton";
+import { JoinButton, useLeaveItem } from "./JoinButton";
 import { ListingPanel } from "./ListingPanel";
 import { ReportForm } from "./ReportForm";
 import { formatRating, ReviewsSection } from "./Reviews";
@@ -86,6 +86,7 @@ export default function ItemIntro() {
       .catch((err) => setError(catalogError(err, t)));
   }, [kind, id, t]);
   useEffect(load, [load]);
+  const leaving = useLeaveItem(item, load);
 
   /** To the reviews, with the first star of the rating form in focus. */
   const openReviewForm = () => {
@@ -118,65 +119,94 @@ export default function ItemIntro() {
   const askReview = Boolean(item.progress?.finished && !item.reviewed && item.can_review && !later);
   // Platform batch 3 §3: a course's or a path's announcements, for who joined it and its author.
   const hasLearners = REPORT_KINDS.includes(item.kind as ReportKind);
+  const canReport = Boolean(item.can_report && !authorView && !item.reported && !reporting);
+  const reportHref = `/reports?kind=${encodeURIComponent(item.kind)}&id=${encodeURIComponent(item.id)}`;
+  const details = (classification || item.difficulty || item.tags.length > 0) && (
+    <dl className="grid gap-x-6 gap-y-2 text-[12.5px] sm:grid-cols-[max-content_1fr] lg:grid-cols-1">
+      {classification && (
+        <>
+          <dt className="text-[var(--muted-foreground)]">{t("Classification")}</dt>
+          <dd>{classification}</dd>
+        </>
+      )}
+      {item.difficulty && (
+        <>
+          <dt className="text-[var(--muted-foreground)]">{t("Difficulty")}</dt>
+          <dd>{nameOf(item.difficulty)}</dd>
+        </>
+      )}
+      {item.tags.length > 0 && (
+        <>
+          <dt className="text-[var(--muted-foreground)]">{t("Tags")}</dt>
+          <dd className="flex flex-wrap gap-1">
+            {item.tags.map((tag) => (
+              <Link key={tag} href={`/market?tag=${encodeURIComponent(tag)}`} className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] hover:underline">
+                #{tag}
+              </Link>
+            ))}
+          </dd>
+        </>
+      )}
+    </dl>
+  );
   return (
-    <article className="space-y-5" data-testid="item-intro">
+    <article data-testid="item-intro">
       {back}
-      {askReview && <FinishedBanner title={item.title} onRate={openReviewForm} onLater={() => setLater(true)} />}
-      <header className="space-y-2">
-        <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
-          <span>{kindLabel(item.kind, t)}</span>
-          {item.status !== "listed" && (
-            <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
+      {askReview && <div className="mb-5"><FinishedBanner title={item.title} onRate={openReviewForm} onLater={() => setLater(true)} /></div>}
+      {/* Template C (navigation-and-layout §5): title, status and progress; one
+          primary on the right of the header row, favorite beside it, the rest in "⋯". */}
+      <header data-page-header className="dt-page-header mb-6 flex min-w-0 flex-col gap-4">
+        <div className="min-w-0 space-y-2">
+          <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
+            <span>{kindLabel(item.kind, t)}</span>
+            {item.status !== "listed" && (
+              <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
+            )}
+          </p>
+          <h1 className={PAGE_TITLE_CLASS}>{item.title}</h1>
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-[var(--muted-foreground)]">
+            <Link href={authorHref(item.owner_id)} className="text-[var(--primary)] hover:underline">{authorLabel(item, t)}</Link>
+            <span className="inline-flex items-center gap-1"><Users size={12} aria-hidden />{t("{{count}} learners", { count: item.learners ?? 0 })}</span>
+            {item.rating != null && (item.rating_count ?? 0) > 0 && (
+              <span className="inline-flex items-center gap-1" data-testid="intro-rating">
+                <Star size={12} aria-hidden className="text-warning" fill="currentColor" />
+                {t("{{rating}} ({{count}} reviews)", { rating: formatRating(item.rating), count: item.rating_count })}
+              </span>
+            )}
+            {item.updated_at ? <span>{t("Updated {{date}}", { date: formatDay(item.updated_at) })}</span> : null}
+            {item.joined === "course" && !item.closed ? <span>{t("Joined through a course")}</span> : null}
+            {item.reported && <span data-testid="item-reported">{t("Reported. An administrator will look at it.")}</span>}
+          </p>
+        </div>
+        <div data-page-actions className="flex max-w-full shrink-0 flex-wrap items-center gap-2">
+          {/* Spec 2026-11-11 §5: one does not keep one's own content in one's favorites. */}
+          {!authorView && (item.status === "listed" || item.favorited) && (
+            <FavoriteButton key={`${item.kind}:${item.id}:${Boolean(item.favorited)}`} kind={item.kind} itemId={item.id} favorited={Boolean(item.favorited)} />
           )}
-        </p>
-        <h1 className={PAGE_TITLE_CLASS}>{item.title}</h1>
-        <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-[var(--muted-foreground)]">
-          <Link href={authorHref(item.owner_id)} className="text-[var(--primary)] hover:underline">{authorLabel(item, t)}</Link>
-          <span className="inline-flex items-center gap-1"><Users size={12} aria-hidden />{t("{{count}} learners", { count: item.learners ?? 0 })}</span>
-          {item.rating != null && (item.rating_count ?? 0) > 0 && (
-            <span className="inline-flex items-center gap-1" data-testid="intro-rating">
-              <Star size={12} aria-hidden className="text-warning" fill="currentColor" />
-              {t("{{rating}} ({{count}} reviews)", { rating: formatRating(item.rating), count: item.rating_count })}
-            </span>
+          <MoreMenu
+            label={t("More actions")}
+            testId="item-more"
+            items={[
+              item.mine && { key: "manage", label: t("Manage listing"), icon: <Settings2 size={14} />, onSelect: () => setManaging((v) => !v) },
+              // Spec 2026-11-05: administrators read every report too (read-only).
+              (item.mine || isAdmin) && hasLearners && { key: "report", label: t("Learning report"), icon: <ChartColumn size={14} />, href: reportHref },
+              // Audit fix B §1: anyone but its author reports it; an administrator decides.
+              canReport && { key: "flag", label: t("Report this"), icon: <Flag size={14} />, onSelect: () => setReporting(true) },
+              leaving.canLeave && { key: "leave", label: t("Leave"), icon: <LogOut size={14} />, danger: true, onSelect: () => void leaving.leave() },
+            ]}
+          />
+          <JoinButton item={item} onChanged={load} />
+          {/* Spec 2026-11-11 §5: its author goes straight to the editor (or the content itself). */}
+          {item.open && (
+            <Link href={openHref(item.open)} className={pageActionClass("primary")} data-testid="item-open">{t("Open")}</Link>
           )}
-          {item.updated_at ? <span>{t("Updated {{date}}", { date: formatDay(item.updated_at) })}</span> : null}
-        </p>
+        </div>
       </header>
+      {leaving.error && <p role="alert" className="mb-4 text-[12px] text-destructive">{leaving.error}</p>}
 
+      <div className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+      <div className="min-w-0 space-y-5">
       {item.progress && item.joined && !item.closed && <ProgressLine progress={item.progress} />}
-      <div className="flex flex-wrap items-center gap-2">
-        <JoinButton item={item} onChanged={load} />
-        {/* Spec 2026-11-11 §5: its author goes straight to the editor (or the content itself). */}
-        {item.open && (
-          <Link href={openHref(item.open)} className={primaryClass} data-testid="item-open">{t("Open")}</Link>
-        )}
-        {/* Spec 2026-11-11 §5: one does not keep one's own content in one's favorites. */}
-        {!authorView && (item.status === "listed" || item.favorited) && (
-          <FavoriteButton key={`${item.kind}:${item.id}:${Boolean(item.favorited)}`} kind={item.kind} itemId={item.id} favorited={Boolean(item.favorited)} />
-        )}
-        {item.mine && (
-          <button type="button" className={actionClass} aria-expanded={managing} onClick={() => setManaging((v) => !v)}>
-            {t("Manage listing")}
-          </button>
-        )}
-        {/* Spec 2026-11-05: administrators read every report too (read-only). */}
-        {(item.mine || isAdmin) && hasLearners && (
-          <Link href={`/reports?kind=${encodeURIComponent(item.kind)}&id=${encodeURIComponent(item.id)}`} className={actionClass}>
-            {t("Learning report")}
-          </Link>
-        )}
-        {/* Audit fix B §1: anyone but its author reports it; an administrator decides. */}
-        {item.can_report && !authorView && !item.reported && !reporting && (
-          <button type="button" className={actionClass} onClick={() => setReporting(true)}>
-            {t("Report this")}
-          </button>
-        )}
-        {item.reported && (
-          <span className="text-[12px] text-[var(--muted-foreground)]" data-testid="item-reported">
-            {t("Reported. An administrator will look at it.")}
-          </span>
-        )}
-      </div>
       {reporting && (
         <ReportForm
           label={t("Report this content")}
@@ -197,33 +227,6 @@ export default function ItemIntro() {
 
       {item.summary && <p className="whitespace-pre-line text-[13.5px] leading-relaxed">{item.summary}</p>}
 
-      <dl className="grid gap-x-6 gap-y-2 text-[12.5px] sm:grid-cols-[max-content_1fr]">
-        {classification && (
-          <>
-            <dt className="text-[var(--muted-foreground)]">{t("Classification")}</dt>
-            <dd>{classification}</dd>
-          </>
-        )}
-        {item.difficulty && (
-          <>
-            <dt className="text-[var(--muted-foreground)]">{t("Difficulty")}</dt>
-            <dd>{nameOf(item.difficulty)}</dd>
-          </>
-        )}
-        {item.tags.length > 0 && (
-          <>
-            <dt className="text-[var(--muted-foreground)]">{t("Tags")}</dt>
-            <dd className="flex flex-wrap gap-1">
-              {item.tags.map((tag) => (
-                <Link key={tag} href={`/market?tag=${encodeURIComponent(tag)}`} className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] hover:underline">
-                  #{tag}
-                </Link>
-              ))}
-            </dd>
-          </>
-        )}
-      </dl>
-
       <section aria-label={t("Preview")}>
         <CatalogPreview kind={item.kind} itemId={item.id} preview={item.preview ?? {}} canTry={Boolean(item.can_try)} />
       </section>
@@ -232,6 +235,14 @@ export default function ItemIntro() {
         onRated={(next) => setItem((cur) => (cur ? { ...cur, rating: next.average, rating_count: next.count, reviewed: Boolean(next.mine) } : cur))} />
 
       <NextRow kind={item.kind} itemId={item.id} joined={Boolean(item.joined)} nameOf={nameOf} classificationOf={classificationOf} />
+      </div>
+      {/* Object information: a 320px column on wide screens, below the body on phones. */}
+      {details && (
+        <aside aria-label={t("Details")} className="min-w-0 lg:sticky lg:top-6 lg:self-start lg:rounded-lg lg:border lg:border-[var(--border)] lg:bg-[var(--card)] lg:p-4">
+          {details}
+        </aside>
+      )}
+      </div>
     </article>
   );
 }

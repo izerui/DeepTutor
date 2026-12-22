@@ -468,7 +468,7 @@ export default function MyAgentsPicker({
                                   <div
                                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-all ${
                                       selected
-                                        ? "scale-105 border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+                                        ? "scale-105 border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                                         : "border-[var(--border)] text-transparent"
                                     }`}
                                   >
@@ -559,7 +559,7 @@ function TriCheck({
       className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
         state === "none"
           ? "border-[var(--border)] bg-transparent hover:border-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
-          : "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+          : "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
       }`}
     >
       {state === "all" ? (
@@ -612,7 +612,7 @@ function PreviewPane({
           onClick={onToggleSelect}
           className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
             selected
-              ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+              ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
               : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           }`}
         >
@@ -664,7 +664,7 @@ function Chip({
       onClick={onClick}
       className={`inline-flex max-w-[200px] items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
         active
-          ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+          ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
           : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >

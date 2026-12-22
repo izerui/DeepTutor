@@ -1,6 +1,7 @@
 "use client";
 
-import { PageContainer, PAGE_DESCRIPTION_CLASS } from '@/components/layout/FeaturePage'
+import { PageContainer, PAGE_DESCRIPTION_CLASS, pageActionClass } from '@/components/layout/FeaturePage'
+import { MoreMenu } from '@/shared/ui/MoreMenu'
 import { scopedUrl } from "@/lib/workspace-scope";
 import { MASTERY_HOME, masterySessionRoute as existingMasterySessionRoute, masterySessionsRoute } from "@/lib/learning-routes";
 
@@ -16,7 +17,6 @@ import {
   LayoutGrid,
   List,
   Loader2,
-  MoreHorizontal,
   PencilRuler,
   Radio,
   RotateCcw,
@@ -116,9 +116,12 @@ export default function MasteryTopicPage() {
     setEditorOpen(true);
   };
 
+  // Menu items unmount on select: focus goes back to the "⋯" that opened them.
+  const moreTrigger = () =>
+    document.querySelector<HTMLElement>('[data-testid="mastery-more"]');
   const openConfirmation = (
     action: "reset" | "delete",
-    trigger: HTMLButtonElement,
+    trigger: HTMLElement | null,
   ) => {
     confirmTriggerRef.current = trigger;
     setConfirmAction(action);
@@ -477,57 +480,18 @@ export default function MasteryTopicPage() {
     // be three tiny scrollers.
     <main className="mastery-shell flex h-full flex-col overflow-y-auto [scrollbar-gutter:stable]">
       <PageContainer className="flex flex-none flex-col pb-10 lg:min-h-0 lg:flex-1">
-        <div className="flex items-center justify-between gap-3">
-          <Link
-            href={scopedUrl(MASTERY_HOME)}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            {t("Mastery Path")}
-          </Link>
-          <div className="flex items-center gap-2">
-            {!authorLocked && (
-              <button
-                type="button"
-                onClick={(event) => openEditor(event.currentTarget)}
-                className="inline-flex h-8 items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-2.5 text-[12px] font-medium text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]"
-              >
-                <PencilRuler className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{t("Edit modules")}</span>
-              </button>
-            )}
-            <details className="relative">
-              <summary className="flex h-8 w-8 cursor-pointer list-none items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)]">
-                <MoreHorizontal className="h-4 w-4" />
-                <span className="sr-only">{t("More actions")}</span>
-              </summary>
-              <div className="absolute right-0 z-20 mt-2 w-44 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-1.5 text-xs shadow-xl">
-                <button
-                  type="button"
-                  onClick={(event) =>
-                    openConfirmation("reset", event.currentTarget)
-                  }
-                  className="flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left hover:bg-[var(--accent)]"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" /> {t("Reset progress")}
-                </button>
-                {!authorLocked && (
-                  <button
-                    type="button"
-                    onClick={(event) =>
-                      openConfirmation("delete", event.currentTarget)
-                    }
-                    className="flex w-full items-center gap-2 rounded-sm px-2.5 py-2 text-left text-destructive hover:bg-destructive-soft"
-                  >
-                    <Trash2 className="h-3.5 w-3.5" /> {t("Delete topic")}
-                  </button>
-                )}
-              </div>
-            </details>
-          </div>
-        </div>
+        <Link
+          href={scopedUrl(MASTERY_HOME)}
+          className="inline-flex items-center gap-1.5 self-start text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" />
+          {t("Mastery Path")}
+        </Link>
 
-        <header className="dt-page-header mt-5 mb-6 flex flex-col gap-4">
+        {/* Template C (navigation-and-layout §5): title, standard and progress
+            on the left; the one primary at the right of the header row with
+            "Edit modules" beside it and the rest in "⋯". */}
+        <header data-page-header className="dt-page-header mt-5 mb-6 flex flex-col gap-4">
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-3">
               <div className="min-w-0">
@@ -571,72 +535,60 @@ export default function MasteryTopicPage() {
                 ))}
               </div>
             )}
-          </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
-            <span className="text-[13px] tabular-nums text-[var(--muted-foreground)]">
-              {topic.map.counts.mastered}/{topic.map.counts.total}{" "}
-              {t("knowledge points")}
-            </span>
-            <span className="h-3 w-px bg-[var(--border)]" aria-hidden="true" />
-            <div className="flex items-center gap-2">
-              <div className="h-1 w-24 overflow-hidden rounded-full bg-[var(--muted)]">
-                <div
-                  className="h-full rounded-full bg-[var(--action)] transition-[width] duration-500"
-                  style={{ width: `${progress}%` }}
-                />
-              </div>
-              <span className="text-[13px] font-medium tabular-nums text-[var(--foreground)]">
-                {progress}%
+          <div className="mt-4 flex flex-wrap items-center gap-3" data-testid="mastery-progress">
+              <span className="text-[13px] tabular-nums text-[var(--muted-foreground)]">
+                {topic.map.counts.mastered}/{topic.map.counts.total}{" "}
+                {t("knowledge points")}
               </span>
-            </div>
-          </div>
-        </header>
-
-        <section className="mt-6 flex flex-col gap-3 border-y border-[var(--border)] py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
-          <div className="flex min-w-0 items-baseline gap-3">
-            <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
-              {t("Next up")}
-            </span>
-            <div className="min-w-0">
-              <div className="truncate text-[14px] font-medium text-[var(--foreground)]">
-                {needsRouteRepair
-                  ? t("Design the outline")
-                  : topic.next.knowledge_point_name ||
-                    t("Celebrate completion")}
+              <span className="h-3 w-px bg-[var(--border)]" aria-hidden="true" />
+              <div className="flex items-center gap-2">
+                <div className="h-1 w-24 overflow-hidden rounded-full bg-[var(--muted)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--action)] transition-[width] duration-500"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+                <span className="text-[13px] font-medium tabular-nums text-[var(--foreground)]">
+                  {progress}%
+                </span>
               </div>
-              <p className="mt-0.5 truncate text-[12px] text-[var(--muted-foreground)]">
-                {needsRouteRepair
-                  ? t(
-                      "This goal has no outline yet. Open a session and the tutor will design one with you.",
-                    )
-                  : nextCopy}
-              </p>
             </div>
           </div>
-          {needsRouteRepair ? (
-            <button
-              type="button"
-              onClick={(event) => openEditor(event.currentTarget)}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[13px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
-            >
-              <PencilRuler className="h-4 w-4" />
-              {t("Add modules")}
-              <ArrowRight className="h-3.5 w-3.5" />
-            </button>
-          ) : (
-            <div className="flex shrink-0 flex-wrap items-center gap-2">
-              {topic.next.action === "answer_pending" && (
-                // The question's conversation may be gone, so "answer it" can
-                // lead nowhere. Only the learner may abandon a question.
-                <button
-                  type="button"
-                  disabled={skipBusy}
-                  onClick={() => void handleSkipPending()}
-                  className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[13px] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] disabled:opacity-60"
-                >
-                  {skipBusy ? t("Skipping…") : t("Skip this one")}
-                </button>
-              )}
+          <div data-page-actions className="flex max-w-full shrink-0 flex-wrap items-center gap-2">
+            {!authorLocked && !needsRouteRepair && (
+              <button
+                type="button"
+                onClick={(event) => openEditor(event.currentTarget)}
+                className={pageActionClass("secondary")}
+              >
+                <PencilRuler className="h-4 w-4" />
+                {t("Edit modules")}
+              </button>
+            )}
+            <MoreMenu
+              label={t("More actions")}
+              testId="mastery-more"
+              items={[
+                { key: "reset", label: t("Reset progress"), icon: <RotateCcw className="h-3.5 w-3.5" />, onSelect: () => openConfirmation("reset", moreTrigger()) },
+                !authorLocked && { key: "delete", label: t("Delete topic"), icon: <Trash2 className="h-3.5 w-3.5" />, danger: true, onSelect: () => openConfirmation("delete", moreTrigger()) },
+              ]}
+            />
+            {needsRouteRepair ? (
+              <Link
+                onClick={() =>
+                  setPendingPrompt(
+                    masteryOpeningMessage("outline", t),
+                    MASTERY_OPENING_SCOPE,
+                  )
+                }
+                href={masterySessionRoute(pathId, "outline")}
+                className={pageActionClass("primary")}
+                data-testid="mastery-continue"
+              >
+                {t("Design the outline with the tutor")}
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            ) : (
               <Link
                 onClick={() => {
                   if (topic.next.action === "review") {
@@ -657,7 +609,8 @@ export default function MasteryTopicPage() {
                       ? masterySessionRoute(pathId, "review")
                       : masterySessionsRoute(pathId)
                 }
-                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[13px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
+                className={pageActionClass("primary")}
+                data-testid="mastery-continue"
               >
                 {nextCta
                   ? zh
@@ -668,16 +621,47 @@ export default function MasteryTopicPage() {
                     : t("Begin first waypoint")}
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
+            )}
+          </div>
+        </header>
+
+        {/* What the primary leads to; the button itself sits in the header. */}
+        {!needsRouteRepair && (
+          <section aria-label={t("Next up")} className="flex flex-col gap-3 border-y border-[var(--border)] py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div className="flex min-w-0 items-baseline gap-3">
+              <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
+                {t("Next up")}
+              </span>
+              <div className="min-w-0">
+                <div className="truncate text-[14px] font-medium text-[var(--foreground)]">
+                  {topic.next.knowledge_point_name || t("Celebrate completion")}
+                </div>
+                <p className="mt-0.5 truncate text-[12px] text-[var(--muted-foreground)]">
+                  {nextCopy}
+                </p>
+              </div>
             </div>
-          )}
-        </section>
+            {topic.next.action === "answer_pending" && (
+              // The question's conversation may be gone, so "answer it" can
+              // lead nowhere. Only the learner may abandon a question.
+              <button
+                type="button"
+                disabled={skipBusy}
+                onClick={() => void handleSkipPending()}
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[13px] text-[var(--muted-foreground)] transition hover:text-[var(--foreground)] disabled:opacity-60"
+              >
+                {skipBusy ? t("Skipping…") : t("Skip this one")}
+              </button>
+            )}
+          </section>
+        )}
         {skipError && (
           <p role="alert" className="mt-2 text-[12px] text-[var(--destructive)]">
             {skipError}
           </p>
         )}
 
-        <div className="mt-6 grid flex-none grid-cols-1 items-start gap-7 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-stretch">
+        <div className="mt-6 grid flex-none grid-cols-1 items-start gap-7 lg:min-h-0 lg:flex-1 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-stretch">
           {needsRouteRepair ? (
             // A goal starts without an outline: the first session is where the
             // tutor asks about the learner and designs one with them. Writing
@@ -693,23 +677,10 @@ export default function MasteryTopicPage() {
                   "Open a session and the tutor will read your materials, ask what you already know and how much time you have, then design the outline with you.",
                 )}
               </p>
-              <Link
-                onClick={() =>
-                  setPendingPrompt(
-                    masteryOpeningMessage("outline", t),
-                    MASTERY_OPENING_SCOPE,
-                  )
-                }
-                href={masterySessionRoute(pathId, "outline")}
-                className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-sm font-medium text-[var(--action-foreground)] transition hover:opacity-90"
-              >
-                {t("Design the outline with the tutor")}
-                <ArrowRight className="h-4 w-4" />
-              </Link>
               <button
                 type="button"
                 onClick={(event) => openEditor(event.currentTarget)}
-                className="mt-3 inline-flex h-9 items-center gap-2 rounded-lg px-3 text-[13px] text-[var(--muted-foreground)] transition hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+                className={`mt-5 ${pageActionClass("secondary")}`}
               >
                 <PencilRuler className="h-3.5 w-3.5" />
                 {t("Write the modules myself")}

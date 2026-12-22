@@ -600,7 +600,7 @@ function DropdownRow({
       <span
         className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-xxs border ${
           active
-            ? "border-[var(--action)] bg-[var(--action)] text-white"
+            ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
             : "border-[var(--border)] bg-transparent"
         }`}
       >

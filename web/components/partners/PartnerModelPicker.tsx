@@ -62,7 +62,7 @@ function Row({
       <span
         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
           selected
-            ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+            ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
             : "border-[var(--border)]"
         }`}
       >

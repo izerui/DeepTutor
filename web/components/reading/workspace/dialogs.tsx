@@ -99,7 +99,7 @@ export function ConversationLinkDialog({
                 <span
                   className={`flex size-4 items-center justify-center rounded-xs border ${
                     checked
-                      ? "border-[var(--border)] bg-[var(--action)] text-[var(--action-foreground)]"
+                      ? "border-[var(--border)] bg-[var(--foreground)] text-[var(--background)]"
                       : "border-[var(--border)]"
                   }`}
                 >

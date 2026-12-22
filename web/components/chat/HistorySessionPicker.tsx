@@ -310,7 +310,7 @@ export default function HistorySessionPicker({
                         <span
                           className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-xs border transition-colors ${
                             selected
-                              ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+                              ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                               : "border-[var(--border)] text-transparent group-hover:border-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]"
                           }`}
                         >

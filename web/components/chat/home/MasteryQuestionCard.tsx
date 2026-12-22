@@ -61,7 +61,7 @@ function OptionRow({
   // colour the verdict gives it. The row never becomes a coloured block.
   const marker =
     state === "correct" || state === "picked"
-      ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+      ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
       : state === "wrong"
         ? "border-[var(--destructive)] bg-[var(--destructive)] text-[var(--destructive-foreground)]"
         : "border-[var(--border)] text-[var(--muted-foreground)] group-hover:border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] group-hover:text-[var(--foreground)]";

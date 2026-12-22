@@ -836,7 +836,7 @@ export default function QuizViewer({
             const baseChip =
               "flex h-6 w-6 items-center justify-center rounded-full text-[12px] font-semibold transition-all";
             const chipClass = isCurrent
-              ? `${baseChip} bg-[var(--action)] text-white shadow-sm`
+              ? `${baseChip} bg-[var(--foreground)] text-[var(--background)] shadow-sm`
               : correctness === "correct"
                 ? `${baseChip} bg-success-surface text-success-foreground hover:bg-success-surface`
                 : correctness === "incorrect"
@@ -1016,7 +1016,7 @@ export default function QuizViewer({
                   <span
                     className={`mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[12px] font-bold ${
                       isSelected && !showFeedback
-                        ? "border-[var(--action)] bg-[var(--action)] text-white"
+                        ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                         : showFeedback && isCorrectOption
                           ? "border-success bg-success text-white"
                           : showFeedback && isSelected && !isCorrectOption

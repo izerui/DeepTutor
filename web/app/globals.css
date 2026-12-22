@@ -15,6 +15,7 @@
 .dt-page-action,
 [data-page-actions] > button,
 [data-page-actions] > a,
+[data-page-actions] > span > button,
 [data-page-actions] > div > button,
 [data-page-actions] > div > a {
   min-height: 44px;
@@ -22,6 +23,11 @@
   font-weight: 500;
   line-height: 18px;
 }
+/* Header "⋯" matches the buttons beside it. On narrow pages the primary
+   takes the rest of the row (navigation-and-layout §4). */
+[data-page-actions] [aria-haspopup="menu"] { min-height: 44px; min-width: 44px; }
+[data-page-actions] .dt-page-primary,
+[data-page-actions] > span:has(> .dt-page-primary) { flex: 1 1 auto; }
 
 .dt-page-grid {
   display: grid;
@@ -52,8 +58,12 @@
   .dt-page-action,
   [data-page-actions] > button,
   [data-page-actions] > a,
+  [data-page-actions] > span > button,
   [data-page-actions] > div > button,
   [data-page-actions] > div > a { min-height: 38px; }
+  [data-page-actions] [aria-haspopup="menu"] { min-height: 38px; min-width: 38px; }
+  [data-page-actions] .dt-page-primary,
+  [data-page-actions] > span:has(> .dt-page-primary) { flex: 0 0 auto; }
 }
 
 @container feature-page (min-width: 800px) {

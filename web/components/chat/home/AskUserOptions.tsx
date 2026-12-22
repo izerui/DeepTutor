@@ -1311,7 +1311,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
                   className={
                     "flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[12px] " +
                     (answered
-                      ? "bg-[var(--action)] text-[var(--action-foreground)]"
+                      ? "bg-[var(--foreground)] text-[var(--background)]"
                       : "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]")
                   }
                 >
@@ -1504,7 +1504,7 @@ const QuestionBody = memo(function QuestionBody({
                   className={
                     "flex h-6 w-6 shrink-0 items-center justify-center rounded-xs text-[12px] font-semibold tabular-nums transition-colors " +
                     (isPicked
-                      ? "bg-[var(--action)] text-[var(--action-foreground)]"
+                      ? "bg-[var(--foreground)] text-[var(--background)]"
                       : "bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]")
                   }
                 >

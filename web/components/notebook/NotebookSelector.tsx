@@ -186,7 +186,7 @@ export default function NotebookSelector({
                                     <div
                                       className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                                         isSelected
-                                          ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+                                          ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                                           : "border-[var(--border)]"
                                       }`}
                                     >

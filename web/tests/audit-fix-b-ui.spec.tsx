@@ -92,7 +92,8 @@ afterEach(() => {
 it("a learner reports content with a reason and a note, once", async () => {
   api.getCatalogItem.mockResolvedValue(item());
   render(<ItemIntro />);
-  fireEvent.click(await screen.findByRole("button", { name: "Report this" }));
+  fireEvent.click(await screen.findByTestId("item-more"));
+  fireEvent.click(screen.getByRole("menuitem", { name: "Report this" }));
   const form = screen.getByTestId("report-form");
   const send = within(form).getByRole("button", { name: "Send report" });
   expect(send).toBeDisabled(); // a reason first
@@ -102,7 +103,8 @@ it("a learner reports content with a reason and a note, once", async () => {
   fireEvent.click(send);
   await waitFor(() => expect(api.reportItem).toHaveBeenCalledWith("practice_set", "ps_1", "other", "Copied from a textbook."));
   expect(await screen.findByTestId("item-reported")).toBeTruthy();
-  expect(screen.queryByRole("button", { name: "Report this" })).toBeNull();
+  // Nothing else to offer a learner who has not joined: the "⋯" goes away.
+  expect(screen.queryByTestId("item-more")).toBeNull();
 });
 
 it("authors and administrators are not offered a report of the item", async () => {

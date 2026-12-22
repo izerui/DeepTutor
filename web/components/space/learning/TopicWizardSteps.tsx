@@ -340,7 +340,7 @@ function SourceRow({
         <span
           className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border ${
             active
-              ? 'border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]'
+              ? 'border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]'
               : 'border-[var(--input)]'
           }`}
         >

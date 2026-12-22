@@ -570,7 +570,7 @@ export default function SaveToNotebookModal({
                       <span
                         className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-xs border transition-colors ${
                           selected
-                            ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+                            ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                             : "border-[var(--border)] text-transparent"
                         }`}
                       >
@@ -676,7 +676,7 @@ export default function SaveToNotebookModal({
                           <span
                             className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                               selected
-                                ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+                                ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                                 : "border-[var(--border)] text-transparent"
                             }`}
                             style={{ width: 18, height: 18 }}

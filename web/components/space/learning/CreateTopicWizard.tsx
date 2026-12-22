@@ -181,7 +181,7 @@ export function CreateTopicWizard({
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-full text-[12px] font-semibold ${
                       active || done
-                        ? "bg-[var(--action)] text-[var(--action-foreground)]"
+                        ? "bg-[var(--foreground)] text-[var(--background)]"
                         : "bg-[var(--muted)] text-[var(--muted-foreground)]"
                     }`}
                   >

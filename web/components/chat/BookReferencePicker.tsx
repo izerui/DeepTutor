@@ -338,7 +338,7 @@ export default function BookReferencePicker({
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                             allSelected
-                              ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+                              ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                               : "border-[var(--border)] text-transparent"
                           }`}
                         >
@@ -383,7 +383,7 @@ export default function BookReferencePicker({
                                 <span
                                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                                     checked
-                                      ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
+                                      ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                                       : "border-[var(--border)] text-transparent"
                                   }`}
                                 >
