@@ -210,7 +210,7 @@ export function PracticeHub() {
         <button
           type="button"
           onClick={creation.begin}
-          className="mx-2.5 mt-4 inline-flex h-9 items-center justify-center gap-2 rounded-full border border-border bg-[var(--card)] text-[13px] hover:bg-[var(--secondary)]"
+          className="mx-2.5 mt-4 inline-flex h-9 items-center justify-center gap-2 rounded-sm border border-border bg-[var(--card)] text-[13px] hover:bg-[var(--secondary)]"
         >
           <Upload size={14} />
           {t('Import questions')}

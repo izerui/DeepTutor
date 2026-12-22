@@ -54,7 +54,7 @@ export async function notesFlow({ learner }) {
     await page.getByText("我在末尾提了一段补充，请查看后决定是否接受。", { exact: true }).first().waitFor({ timeout: 90000 });
     await page.waitForTimeout(1500);
     await flow.say("打开笔记助手让它帮忙补充。它只提出修改建议，笔记本身还没变。", { feature: "笔记助手", hold: 3200 });
-    await flow.click(page.getByRole("button", { name: T("Accept"), exact: true }));
+    await flow.click(page.getByRole("button", { name: T("Accept"), exact: true }).first());
     await page.waitForFunction(async ({ front, id }) => {
       const response = await fetch(`${front}/api/documents/${id}`);
       return (await response.json()).content?.includes("判断极值：看导数在驻点两侧是否变号");
