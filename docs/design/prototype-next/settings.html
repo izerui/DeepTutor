@@ -60,7 +60,8 @@
     </section>
 
     <section class="sec" id="s-model">
-      <div class="readout r3"><div><div class="l">今天用了</div><div class="v">62%</div><div class="d">明早 6 点恢复</div></div><div><div class="l">大约还能问</div><div class="v">30<small>个问题</small></div><div class="d">按你平时的问题长度估的</div></div><div><div class="l">近 7 天平均</div><div class="v">48%</div><div class="d">没有哪天用完</div></div></div>
+      <div id="aiNote" data-ai="off" style="margin-top:16px"></div>
+      <div class="readout r3" data-ai="on"><div><div class="l">今天用了</div><div class="v">62%</div><div class="d">明早 6 点恢复</div></div><div><div class="l">大约还能问</div><div class="v">30<small>个问题</small></div><div class="d">按你平时的问题长度估的</div></div><div><div class="l">近 7 天平均</div><div class="v">48%</div><div class="d">没有哪天用完</div></div></div>
       <div class="panel">
         <div class="it"><div><b>平常用的模型</b></div><select class="fsel" aria-label="模型"><option>通用模型</option><option>推理模型（慢一点，算题更准）</option></select></div>
         <div class="it"><div><b>算题时自动换推理模型</b></div><button class="sw" role="switch" aria-checked="true" aria-label="自动换推理模型"></button></div>
@@ -82,6 +83,7 @@
 </div>
 <script src="assets/shell.js"></script>
 <script>
+  document.getElementById("aiNote").innerHTML = DT.AI_NOTE;
   const NAMES = { profile: "个人资料", general: "外观和语言", study: "学习习惯", memory: "导师记得的事", model: "模型和用量", advanced: "高级" };
   function show(s) {
     if (!NAMES[s]) s = "general";

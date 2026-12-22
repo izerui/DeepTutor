@@ -47,10 +47,21 @@
     logout: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/>',
     megaphone: '<path d="M4 10v4h3l6 4V6L7 10z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>',
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.2 3.4-5 6.5-5s5.5 1.8 6.5 5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 15c2 .6 3.2 2.3 3.5 5"/>',
+    eye: '<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7z"/><circle cx="12" cy="12" r="3"/>',
+    up: '<path d="m6 15 6-6 6 6"/>',
+    grip: '<path d="M9 6h.01M15 6h.01M9 12h.01M15 12h.01M9 18h.01M15 18h.01"/>',
     trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   };
   const I = (k, cls = "ic") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[k] || ""}</svg>`;
   const body = document.body, page = body.dataset.page || "";
+  // 未开通 AI 的账号：地址加 ?ai=off 进入，本次浏览一直保持；?ai=on 恢复
+  const aiq = new URLSearchParams(location.search).get("ai");
+  try { if (aiq === "off") sessionStorage.setItem("dt.ai", "off"); if (aiq === "on") sessionStorage.removeItem("dt.ai"); } catch { /* 本地文件可能禁用存储 */ }
+  const aiOff = (() => { try { return sessionStorage.getItem("dt.ai") === "off"; } catch { return aiq === "off"; } })();
+  body.classList.toggle("ai-off", aiOff);
+  const AI_NOTE = `<div class="ai-note">${'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'}<div><b>你的账号还没开通 AI</b><p>等管理员开通后，问导师、讲解、出题才能用。课程、资料和错题本照常能用，学习市场里的内容也能直接学。</p><a class="btn btn-outline btn-xs" href="market.html">去学习市场</a></div></div>`;
 
   const NAV = [
     ["学习", [["today", "今天", "index.html"], ["learning", "我的学习", "learning.html"], ["book", "错题本", "mistakes.html", 6], ["ask", "问导师", "ask.html"], ["library", "资料库", "library.html"]]],
@@ -59,7 +70,7 @@
     ["作者", [["mine", "我做的", "mine.html"]]],
     ["管理", [["admin", "平台管理", "admin.html"]]],
   ];
-  const DRAWN = ["index.html", "learning.html", "study.html", "mistakes.html", "ask.html", "library.html", "market.html", "calendar.html", "mine.html", "settings.html", "admin.html"];
+  const DRAWN = ["login.html", "partners.html", "editor.html", "writing.html", "paper.html", "kb.html", "index.html", "learning.html", "study.html", "mistakes.html", "ask.html", "library.html", "market.html", "calendar.html", "mine.html", "settings.html", "admin.html"];
 
   const crumb = (body.dataset.crumb || "").split("|").filter(Boolean);
   const crumbHtml = crumb.map((c, i) => {
@@ -72,7 +83,8 @@
   <aside class="sb" aria-label="导航">
     <div class="sb-head"><a class="brand" href="index.html"><img src="../../../web/public/logo-ver2.png" alt=""><span>Deep<em>Tutor</em></span></a></div>
     <nav class="sb-nav">${NAV.map(([g, items]) => `<div class="sb-gt"><span class="sb-label">${g}</span></div>` + items.map(([k, t, h, b]) =>
-      `<a class="sb-item ${k === page ? "on" : ""}" href="${h}" data-tip="${t}" ${k === page ? 'aria-current="page"' : ""}>${I(k)}<span class="sb-label">${t}</span>${b ? `<span class="badge" aria-label="${b} 道到期">${b}</span>` : ""}</a>`).join("")).join("")}</nav>
+      `<a class="sb-item ${k === page ? "on" : ""}" href="${h}" data-tip="${t}" ${k === page ? 'aria-current="page"' : ""}>${I(k)}<span class="sb-label">${t}</span>${b ? `<span class="badge" aria-label="${b} 道到期">${b}</span>` : ""}${k === "ask" && aiOff ? `<span class="lock" title="还没开通">${I("lock")}</span>` : ""}</a>`).join("")).join("")}</nav>
+    ${aiOff ? `<div class="sb-ai">${I("lock")}<span class="sb-label">AI 还没开通，<a href="ask.html">看说明</a></span></div>` : ""}
     <div class="sb-foot">
       <a class="sb-item ${page === "settings" ? "on" : ""}" href="settings.html" data-tip="设置">${I("settings")}<span class="sb-label">设置</span></a>
       <button class="sb-item collapse-btn" data-tip="展开导航">${I("fold")}<span class="sb-label">折叠导航</span></button>
@@ -92,7 +104,7 @@
   </header>`;
 
   const ACTIONS = [["接着学：两个重要极限", "study.html", "route", "学习路线 · 第 3 关"], ["复习 6 道到期错题", "mistakes.html", "book", "错题本"], ["开始新的学习", "learning.html#new", "plus", "让导师排一条学习路线"], ["导入资料", "library.html#import", "upload", "资料库"], ["问导师", "ask.html", "tutor", "新对话"]];
-  const GO = [["今天", "index.html", "today"], ["我的学习", "learning.html", "learning"], ["错题本", "mistakes.html", "book"], ["问导师", "ask.html", "ask"], ["资料库", "library.html", "library"], ["学习市场", "market.html", "market"], ["日历", "calendar.html", "calendar"], ["我做的", "mine.html", "mine"], ["设置", "settings.html", "settings"], ["导师记得的事", "settings.html#memory", "settings"], ["平台管理", "admin.html", "admin"]];
+  const GO = [["今天", "index.html", "today"], ["我的学习", "learning.html", "learning"], ["错题本", "mistakes.html", "book"], ["问导师", "ask.html", "ask"], ["学习伙伴", "partners.html", "users"], ["资料库", "library.html", "library"], ["学习市场", "market.html", "market"], ["日历", "calendar.html", "calendar"], ["我做的", "mine.html", "mine"], ["设置", "settings.html", "settings"], ["导师记得的事", "settings.html#memory", "settings"], ["平台管理", "admin.html", "admin"]];
   const FIND = [["两个重要极限", "study.html", "route", "知识点 · 高等数学"], ["导数入门十分钟", "learning.html#course", "learning", "课程 · 在学"], ["高等数学-函数与极限.md", "library.html", "file", "资料"], ["极限计算专项", "market.html", "market", "学习市场 · 210 人在学"]];
   const extra = `
   <div class="cmdk-mask" id="cmdk" role="dialog" aria-label="搜索"><div class="cmdk"><input id="cmdkIn" placeholder="搜课程、知识点、笔记，或输入想做的事">
@@ -100,7 +112,7 @@
     <div class="gl">内容</div>${FIND.map((a) => `<a href="${a[1]}">${I(a[2])}${a[0]}<small>${a[3]}</small></a>`).join("")}
     <div class="gl">页面</div>${GO.map((a) => `<a href="${a[1]}">${I(a[2])}${a[0]}</a>`).join("")}</div></div></div>
   <div class="menu" id="meMenu" role="menu"><div class="mh"><b>林知远</b><span>考研数学一 · lin@example.com</span></div>
-    <a href="settings.html#profile" role="menuitem">${I("user")}个人资料</a><a href="settings.html" role="menuitem">${I("settings")}设置<small>外观、语言</small></a><a href="settings.html#memory" role="menuitem">${I("tutor")}导师记得的事</a><hr><a href="#" role="menuitem">${I("logout")}退出登录</a></div>
+    <a href="settings.html#profile" role="menuitem">${I("user")}个人资料</a><a href="settings.html" role="menuitem">${I("settings")}设置<small>外观、语言</small></a><a href="settings.html#memory" role="menuitem">${I("tutor")}导师记得的事</a><hr><a href="login.html" role="menuitem">${I("logout")}退出登录</a></div>
   <div class="menu" id="ntfMenu" role="menu" style="width:320px"><div class="mh"><b>通知</b><span>2 条未读</span></div>
     <a class="ntf" href="mistakes.html"><b>6 道错题今天到期</b><small>做对的往后推，做错的明天再来 · 07:00</small></a>
     <a class="ntf" href="mine.html"><b>「特征值十讲」还在审核</b><small>通常一天内有结果 · 昨天</small></a>
@@ -116,6 +128,9 @@
   con.innerHTML = sb + `<div class="cmain">${top}</div>`;
   body.prepend(con);
   con.querySelector(".cmain").appendChild(pageEl);
+  // 手机底栏：五个主入口（学习市场从今天、我的学习进，或用搜索）
+  const TABS = [["today", "今天", "index.html"], ["learning", "我的学习", "learning.html"], ["book", "错题本", "mistakes.html"], ["ask", "问导师", "ask.html"], ["library", "资料库", "library.html"]];
+  con.querySelector(".cmain").insertAdjacentHTML("beforeend", `<nav class="tabbar" aria-label="主入口">${TABS.map(([k, t, h]) => `<a href="${h}" class="${k === page ? "on" : ""}" ${k === page ? 'aria-current="page"' : ""}>${I(k)}<span>${t}</span>${k === "book" ? '<em aria-label="6 道到期">6</em>' : ""}</a>`).join("")}</nav>`);
   body.insertAdjacentHTML("beforeend", extra);
 
   const $ = (s) => document.querySelector(s);
@@ -193,6 +208,7 @@
 
   // 对话：DT.chat(容器, { msgs:[["t"|"m", 文字, 引用?]], quick:[...], ref, ask, reply, placeholder })
   function chat(threadEl, footEl, o) {
+    if (aiOff) { threadEl.innerHTML = AI_NOTE; footEl.innerHTML = ""; return; }
     const who = `<span class="who">${I("tutor")}</span>`;
     const row = (m) => m[0] === "t" ? `<div class="msg">${who}<div class="bd">${m[1]}</div></div>` : `<div class="msg mine"><div class="bd">${m[2] ? `<span class="quote">${m[2]}</span>` : ""}${m[1]}</div></div>`;
     threadEl.innerHTML = o.msgs.map(row).join("") + (o.quick ? `<div class="quick">${o.quick.map((q) => `<button class="btn btn-outline btn-xs">${q}</button>`).join("")}</div>` : "");
@@ -222,5 +238,5 @@
   // 图标占位：<i data-i="file"></i>
   document.querySelectorAll("[data-i]").forEach((e) => (e.outerHTML = I(e.dataset.i)));
 
-  window.DT = { setTheme, I, toast, chat, openSheet, openDrawer: openD, narrow };
+  window.DT = { aiOff, AI_NOTE, setTheme, I, toast, chat, openSheet, openDrawer: openD, narrow };
 })();

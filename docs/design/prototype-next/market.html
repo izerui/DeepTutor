@@ -78,7 +78,7 @@
       <div class="dsec"><h4>作者</h4><div style="display:flex;gap:10px;align-items:center"><span class="avatar">${x.by[0]}</span><div><b style="font-size:14px">${x.by}</b><div class="mfg" style="font-size:12px">做了 3 门内容 · ${x.tutor ? "设置了小老师，学的时候可以问" : "没有设置小老师，由导师回答"}</div></div></div></div>`;
     det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
     det.querySelector("#fav").addEventListener("click", (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); DT.toast(on ? "收藏了" : "取消收藏"); });
-    det.querySelector("#try")?.addEventListener("click", () => location.href = "study.html#course");
+    det.querySelector("#try")?.addEventListener("click", () => location.href = "study.html?trial=1#course");
     det.querySelector("#join")?.addEventListener("click", () => { x.joined = 1; x.n++; render(); DT.toast(`已加入，放在「我的学习 → ${x.s}」里`); });
     if (user) DT.openSheet();
   }

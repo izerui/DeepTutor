@@ -91,7 +91,7 @@
       <div class="dsec"><h4>上架</h4><div class="path"><div><span class="pd ok">${I("check")}</span><span><b>保存修改</b></span><span class="e"></span></div><div><span class="pd ${r.st.includes("审核") ? "now" : live ? "ok" : ""}">${live ? I("check") : 2}</span><span><b>提交审核</b><small>通常一天内有结果</small></span><span class="e"></span></div><div><span class="pd ${live ? "ok" : ""}">${live ? I("check") : 3}</span><span><b>通过后上架</b><small>改过的内容再审一次，通过后自动换成新版本</small></span><span class="e"></span></div></div></div>
       <div class="dsec"><h4>这门内容的</h4>
         <a class="link-row" href="#" data-rep data-silent="1">${I("filter")}<span><b>学习报告</b><small>${live ? "进度、作答、加入的人" : "上架后才有"}</small></span>${I("chev")}</a>
-        <a class="link-row" href="#">${I("pen")}<span><b>编辑内容</b><small>6 节，可以让导师先写一稿</small></span>${I("chev")}</a>
+        <a class="link-row" href="editor.html">${I("pen")}<span><b>编辑内容</b><small>6 节，可以让导师先写一稿</small></span>${I("chev")}</a>
         <a class="link-row" href="market.html">${I("market")}<span><b>在学习市场里看</b><small>学习者看到的样子</small></span>${I("chev")}</a></div>
       <div class="dsec"><div class="dacts">${live ? '<button class="btn btn-outline btn-xs" data-t="改动已提交审核">提交修改去审核</button><button class="btn btn-ghost btn-xs" data-t="已下架，已加入的人还能接着学">下架</button>' : '<button class="btn btn-primary btn-xs" data-t="已提交审核">提交审核</button>'}</div></div>`;
     det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));

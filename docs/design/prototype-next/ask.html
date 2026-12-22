@@ -47,9 +47,10 @@
   <main class="pmain">
     <div class="chead"><div class="ph">
       <div class="ph-t"><h1 style="font-size:20px">sin 3x / x 为什么是 3</h1><div class="lsum"><span><span class="sdot calc"></span> 高等数学</span><span>今天 10:12</span></div></div>
-      <div class="ph-act"><select class="fsel" aria-label="和谁聊"><option>导师</option><option>数学小助教（学习伙伴）</option><option>王一舟的小老师</option></select><button class="btn btn-outline btn-sm save" onclick="DT.toast('整段对话收进笔记本了')">收进笔记本</button><button class="btn btn-primary btn-sm" id="newC"><i data-i="plus"></i>新对话</button><button class="ib line side-toggle keep" aria-label="收起或展开对话记录"></button></div>
+      <div class="ph-act"><select class="fsel" aria-label="和谁聊" data-ai="on"><option>导师</option><option>数学小助教（学习伙伴）</option><option>王一舟的小老师</option><option value="manage">管理学习伙伴…</option></select><button class="btn btn-outline btn-sm save" onclick="DT.toast('整段对话收进笔记本了')">收进笔记本</button><button class="btn btn-primary btn-sm" id="newC" data-ai="on"><i data-i="plus"></i>新对话</button><button class="ib line side-toggle keep" aria-label="收起或展开对话记录"></button></div>
     </div></div>
-    <div class="chat" id="chat"><div class="thread" id="thread">
+    <div class="chat" data-ai="off"><div class="thread" id="aiNote"></div></div>
+    <div class="chat" id="chat" data-ai="on"><div class="thread" id="thread">
       <div class="msg mine"><div class="bd"><span class="quote">引用讲义「两个重要极限」：弧长是 x，竖线是 sin x</span>那 sin 3x / x 为什么是 3？代进去不也是 0/0 吗？</div></div>
       <div class="msg"><span class="who"><i data-i="tutor"></i></span><div class="bd">
         <p>是 0/0，所以要变形。关键是让分子和分母里的「那个小量」一样：</p>
@@ -62,7 +63,7 @@
       <div class="msg mine"><div class="bd">那 sin 2x / 3x 呢？</div></div>
       <div class="msg"><span class="who"><i data-i="tutor"></i></span><div class="bd">你先按口诀凑一下，写出来给我看。提示：分子是 2x，分母要凑出 2x，会多出一个什么系数？</div></div>
     </div></div>
-    <div class="cbar"><div class="composer">
+    <div class="cbar" data-ai="on"><div class="composer">
       <div class="ctx"><span class="tag tag-acc">带上：两个重要极限</span><button class="tag tag-line" style="border-style:dashed;cursor:pointer">+ 资料</button><button class="tag tag-line" style="border-style:dashed;cursor:pointer">+ 笔记本</button></div>
       <textarea id="ta" placeholder="问导师。可以粘贴题目、拖入图片，或者 @ 一份资料" aria-label="问导师"></textarea>
       <div class="cr"><div class="seg" style="padding:2px"><button class="on" style="height:26px;font-size:13px">讲解</button><button style="height:26px;font-size:13px">出题</button><button style="height:26px;font-size:13px">联网查</button><button style="height:26px;font-size:13px">深入研究</button></div><span style="flex:1"></span><select class="fsel mdl" style="height:30px;font-size:13px" aria-label="模型"><option>通用模型</option><option>推理模型</option></select><button class="btn btn-primary btn-xs" id="send">发送</button></div>
@@ -92,6 +93,8 @@
 </div>
 <script src="assets/shell.js"></script>
 <script>
+  document.getElementById("aiNote").innerHTML = DT.AI_NOTE;
+  document.querySelector('select[aria-label="和谁聊"]').addEventListener("change", (e) => { if (e.target.value === "manage") location.href = "partners.html"; });
   document.querySelector(".dclose").innerHTML = DT.I("close");
   const th = document.getElementById("thread"), chat = document.getElementById("chat"), ta = document.getElementById("ta");
   const who = `<span class="who">${DT.I("tutor")}</span>`;

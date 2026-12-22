@@ -29,7 +29,7 @@
       <div class="ph-t"><h1>错题本</h1><div class="lsum"><span>没过的<b>12</b></span><span>今天到期<b id="dueN">6</b></span><span>练会的<b>23</b></span></div></div>
       <div class="ph-act"><button class="btn btn-outline btn-sm" onclick="DT.toast('拍照或选文件，导师会认出题目并归到知识点')"><i data-i="upload"></i>导入题目</button><button class="btn btn-primary btn-sm" id="startRv">开始复习 <span class="count">6</span></button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
     </div>
-    <div class="tabs" role="tablist" id="tabs"><button class="on" data-t="due">到期复习 <em>6</em></button><button data-t="all">全部没过的 <em>12</em></button><button data-t="paper">练习卷 <em>2</em></button><button data-t="done">练会的 <em>23</em></button></div>
+    <div class="tabs" role="tablist" id="tabs"><button class="on" data-t="due">到期复习 <em>6</em></button><button data-t="all">全部没过的 <em>12</em></button><button data-t="paper">练习卷 <em>3</em></button><button data-t="done">练会的 <em>23</em></button></div>
 
     <div class="tv on" id="t-list">
       <div class="toolbar">
@@ -44,9 +44,10 @@
     </div>
     <div class="tv" id="t-paper">
       <div class="tblwrap"><table class="tbl"><thead><tr><th>练习卷</th><th class="hm">题数</th><th class="hm">上次成绩</th><th class="r"></th></tr></thead><tbody>
-        <tr><td class="t2"><b>极限第 3 关专练</b><small>导师按你的错法出的 · 高等数学</small></td><td class="hm">8 道</td><td class="hm">5 / 8 · 12 月 20 日</td><td class="r"><button class="btn btn-outline btn-xs">再做一遍</button></td></tr>
-        <tr><td class="t2"><b>考前 30 分钟</b><small>从没过的题里挑 · 混合</small></td><td class="hm">15 道</td><td class="hm mfg">还没做过</td><td class="r"><button class="btn btn-outline btn-xs">开始</button></td></tr>
-      </tbody></table><div class="tfoot"><span>共 2 张</span><button class="btn btn-primary btn-xs" onclick="DT.toast('说说范围，导师来出卷')">让导师出一张新卷子</button></div></div>
+        <tr><td class="t2"><b>极限第 3 关专练</b><small>导师按你的错法出的 · 高等数学 · 不限次数</small></td><td class="hm">8 道</td><td class="hm">5 / 8 · 12 月 20 日</td><td class="r"><a class="btn btn-outline btn-xs" href="paper.html">再做一遍</a></td></tr>
+        <tr><td class="t2"><b>小测：基本求导</b><small>王一舟出的 · 课程「导数入门十分钟」· 可做 2 次，取最高分</small></td><td class="hm">10 道</td><td class="hm">7 / 10 · 还能做 1 次</td><td class="r"><a class="btn btn-outline btn-xs" href="paper.html">再做一次</a></td></tr>
+        <tr><td class="t2"><b>考前 30 分钟</b><small>从没过的题里挑 · 混合 · 不限次数</small></td><td class="hm">15 道</td><td class="hm mfg">还没做过</td><td class="r"><a class="btn btn-outline btn-xs" href="paper.html">开始</a></td></tr>
+      </tbody></table><div class="tfoot"><span>共 3 张</span><button class="btn btn-primary btn-xs" onclick="DT.toast('说说范围，导师来出卷')">让导师出一张新卷子</button></div></div>
     </div>
   </main>
   <aside class="side detail" id="det" aria-label="这道题"></aside>
@@ -133,6 +134,9 @@
     if (tab === "done") { document.getElementById("t-list").classList.add("on"); tab = "all"; DT.toast("练会的 23 道，这里先显示没过的"); }
     render();
   }));
+  // 地址尾巴直达页签（#paper 等）；已在本页时地址变了也响应
+  const fromHash = () => { const b = document.querySelector(`#tabs [data-t="${location.hash.slice(1)}"]`); if (b) b.click(); };
+  window.addEventListener("hashchange", fromHash);
   document.getElementById("startRv").addEventListener("click", () => { document.querySelector('#tabs [data-t="due"]').click(); const f = Q.find((y) => y.due && !y.done); pick(f.id, true); setTimeout(() => det.querySelector("#ans")?.focus(), 60); });
   document.addEventListener("keydown", (e) => {
     if (!["ArrowDown", "ArrowUp"].includes(e.key) || e.target.closest("input,textarea,select")) return;
@@ -140,6 +144,7 @@
     const n = ids[Math.max(0, Math.min(ids.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]; if (n) { e.preventDefault(); pick(n, true); }
   });
   render();
+  fromHash();
 </script>
 </body>
 </html>

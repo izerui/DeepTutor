@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>编辑 · 导数入门十分钟 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .tv { display: none; } .tv.on { display: block; }
+  .ord { display: flex; gap: 2px; justify-content: flex-end; }
+  .ord .ib { width: 30px; height: 30px; }
+  .no { width: 24px; height: 24px; border-radius: 50%; background: var(--muted); color: var(--fg-2); display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+  .addrow td { padding: 10px 16px; }
+  .form2 { display: grid; gap: 16px; max-width: 720px; }
+  .form2 .panel { margin-top: 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  textarea.field { height: auto; padding: 8px 12px; line-height: 1.6; }
+  .prev { border: 1px solid var(--border-soft); border-radius: 8px; padding: 12px; background: var(--muted-2); font-size: 13px; line-height: 1.7; color: var(--fg-2); }
+  .ann { padding: 12px 0; border-top: 1px solid var(--border-soft); }
+  .ann:first-child { border-top: 0; padding-top: 0; }
+  .ann b { font-weight: 500; } .ann small { display: block; color: var(--mfg); font-size: 12px; }
+  .pubbar { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin-top: 12px; border-radius: 12px; border: 1px solid var(--border-soft); background: var(--card); box-shadow: var(--sh-card); }
+  .pubbar .t { flex: 1; min-width: 0; font-size: 14px; }
+  .pubbar small { display: block; color: var(--mfg); font-size: 13px; }
+  @media (max-width: 640px) { .two { grid-template-columns: 1fr; } .pubbar { flex-wrap: wrap; } }
+</style>
+</head>
+<body data-page="mine" data-crumb="作者|我做的>mine.html|导数入门十分钟" data-ctx="正在编辑的课程「导数入门十分钟」" data-quick="帮我把第 4 节写一稿|这门课还缺什么">
+<div class="page">
+  <main class="pmain">
+    <div class="ph">
+      <div class="ph-t"><h1>导数入门十分钟</h1><div class="lsum"><span class="tag tag-ok">上架中</span><span>课程</span><span>6 节</span><span id="saved">刚刚自动保存</span></div></div>
+      <div class="ph-act"><a class="btn btn-outline btn-sm" href="study.html#course"><i data-i="eye"></i>按学习者看</a><button class="btn btn-primary btn-sm" id="submit">提交更新</button><button class="ib line side-toggle" aria-label="收起或展开课时编辑"></button></div>
+    </div>
+    <div class="pubbar"><i data-i="megaphone"></i><div class="t">改动先存成草稿，已加入的 128 人还在学旧版。<small>提交更新后管理员再看一遍，通过后自动换成新版，学习进度保留。</small></div><a class="btn btn-ghost btn-xs" href="mine.html">学习报告</a></div>
+
+    <div class="tabs" id="tabs"><button class="on" data-t="lessons">课时 <em>6</em></button><button data-t="intro">介绍和市场显示</button><button data-t="tutor">小老师</button><button data-t="ann">公告 <em>2</em></button><button data-t="pub">上架和撤回</button></div>
+
+    <div class="tv on" id="t-lessons">
+      <div class="tblwrap"><table class="tbl"><thead><tr><th style="width:44px"></th><th>课时</th><th class="hm">类型</th><th>情况</th><th class="r">顺序</th></tr></thead><tbody id="tb"></tbody></table>
+        <div class="tfoot"><span id="cnt"></span><span>学习者按这个顺序学，上一节答对才打开下一节</span></div></div>
+      <div class="dacts" style="margin-top:12px"><button class="btn btn-outline btn-sm" id="add"><i data-i="plus"></i>加一节</button><button class="btn btn-outline btn-sm" id="aiAdd" data-ai="on"><i data-i="spark"></i>让导师按目录写几节</button></div>
+    </div>
+
+    <div class="tv" id="t-intro"><div class="form2" style="margin-top:16px">
+      <section class="panel"><div class="panel-h"><h3>在学习市场里怎么显示</h3></div><div class="panel-b" style="display:grid;gap:14px">
+        <div><label class="flabel" for="i1">一句话介绍</label><input class="field" id="i1" value="每节十分钟，从切线讲到复合函数求导。"></div>
+        <div><label class="flabel" for="i2">详细介绍</label><textarea class="field" id="i2" rows="4">适合刚开始学导数的人。每节先用图讲清楚是什么，再练 3 道题，答对两道往下走。学完能独立做课本上的基本求导题。</textarea></div>
+        <div class="two"><div><label class="flabel" for="i3">科目</label><select class="field" id="i3"><option>高等数学</option><option>线性代数</option><option>概率论</option></select></div><div><label class="flabel" for="i4">标签</label><input class="field" id="i4" value="考研、入门"></div></div>
+        <div class="two"><div><label class="flabel" for="i5">谁能加入</label><select class="field" id="i5"><option>所有人</option><option>知道链接的人</option></select></div><div><label class="flabel" for="i6">大约学多久</label><input class="field" id="i6" value="1 小时"></div></div>
+        <div><span class="flabel">封面</span><div style="display:flex;gap:12px;align-items:center"><div style="width:120px;height:72px;border-radius:8px;background:center/cover url('../../../web/public/illustrations/calculus.webp');border:1px solid var(--border-soft)"></div><button class="btn btn-outline btn-xs">换一张</button></div></div>
+      </div></section>
+    </div></div>
+
+    <div class="tv" id="t-tutor"><div class="form2" style="margin-top:16px">
+      <section class="panel"><div class="panel-h"><h3>小老师</h3><button class="sw" role="switch" aria-checked="true" aria-label="开启小老师"></button></div><div class="panel-b" style="display:grid;gap:14px">
+        <p class="mfg" style="font-size:14px">学习者学这门课时问的问题，由小老师按你的要求回答。不开的话，由他们自己的导师回答。</p>
+        <div><label class="flabel" for="t1">怎么回答</label><textarea class="field" id="t1" rows="3">先问学习者的想法，再给提示；不要一上来就给答案。只讲这门课范围内的内容，超出的提醒去问导师。</textarea></div>
+        <div><span class="flabel">回答时参考</span><label style="display:flex;gap:8px;align-items:center;font-size:14px"><input type="checkbox" checked>这门课的全部课时</label><label style="display:flex;gap:8px;align-items:center;font-size:14px;margin-top:6px"><input type="checkbox">我的资料：高等数学-函数与极限.md</label></div>
+        <p class="mfg" style="font-size:13px">你看不到学习者和小老师的对话，只在学习报告里看到大家常问什么。</p>
+      </div></section>
+    </div></div>
+
+    <div class="tv" id="t-ann"><div class="form2" style="margin-top:16px">
+      <section class="panel"><div class="panel-h"><h3>发一条公告</h3></div><div class="panel-b" style="display:grid;gap:12px">
+        <textarea class="field" id="annT" rows="3" placeholder="已加入的人会在这门课的页面顶上看到，比如：第 4 节换了例题"></textarea>
+        <div><button class="btn btn-primary btn-sm" id="annGo">发出去</button></div>
+      </div></section>
+      <section class="panel"><div class="panel-h"><h3>发过的</h3></div><div class="panel-b" id="annL">
+        <div class="ann"><b>第 3 节加了一道图像题</b><small>12 月 18 日 · 128 人可见</small></div>
+        <div class="ann"><b>欢迎加入。每节十分钟，卡住了直接问小老师。</b><small>12 月 1 日 · 上架时</small></div>
+      </div></section>
+    </div></div>
+
+    <div class="tv" id="t-pub"><div class="form2" style="margin-top:16px">
+      <section class="panel"><div class="panel-h"><h3>现在的情况</h3></div><div class="panel-b">
+        <div class="path">
+          <div class="pd ok"><b>保存草稿</b><small>12 月 18 日</small></div>
+          <div class="pd ok"><b>管理员审核通过</b><small>12 月 1 日</small></div>
+          <div class="pd ok"><b>上架中</b><small>128 人在学，学完 46%</small></div>
+        </div>
+      </div></section>
+      <section class="panel"><div class="panel-h"><h3>撤回或删除</h3></div><div class="panel-b" style="display:grid;gap:12px">
+        <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="font-weight:500">从学习市场撤回</b><p class="mfg" style="font-size:13px">新的人看不到也加不了；已加入的 128 人可以学完，进度保留。</p></div><button class="btn btn-outline btn-sm" id="wd">撤回</button></div>
+        <div style="display:flex;gap:12px;align-items:center;border-top:1px solid var(--border-soft);padding-top:12px"><div style="flex:1"><b style="font-weight:500">删除这门课</b><p class="mfg" style="font-size:13px">要先撤回。删除后学习者那边显示「作者已删除」，他们的错题和笔记还在。</p></div><button class="btn btn-ghost btn-sm" disabled title="先撤回才能删除">删除</button></div>
+      </div></section>
+    </div></div>
+  </main>
+  <aside class="side detail" id="det" aria-label="编辑课时"></aside>
+</div>
+<script src="assets/shell.js"></script>
+<script>
+  const I = DT.I, $ = (s) => document.querySelector(s);
+  const L = [
+    { t: "导数是什么：切线的斜率", k: "讲义", c: "图 2 张 · 题 3 道", s: "已上架", body: "曲线上一点的切线，斜率就是这一点的导数。先看图：割线越来越短，最后贴住曲线……" },
+    { t: "从定义算导数", k: "讲义", c: "题 3 道", s: "已上架", body: "f′(x) = lim(Δx→0) [f(x+Δx) − f(x)] / Δx。用它算 x² 的导数……" },
+    { t: "基本求导公式", k: "讲义", c: "表 1 张 · 题 5 道", s: "改过，未提交", body: "常数的导数是 0；xⁿ 的导数是 n·xⁿ⁻¹；sin x 的导数是 cos x……" },
+    { t: "四则运算求导", k: "讲义", c: "还没写", s: "草稿", body: "" },
+    { t: "复合函数求导", k: "视频", c: "8 分钟 · 题 3 道", s: "已上架", body: "视频：链式法则，一层一层剥洋葱。" },
+    { t: "小测：基本求导", k: "练习卷", c: "10 题 · 可做 2 次 · 取最高分", s: "已上架", body: "" },
+  ];
+  const tag = (s) => s === "已上架" ? '<span class="tag tag-ok">已上架</span>' : s === "草稿" ? '<span class="tag">草稿</span>' : `<span class="tag tag-acc">${s}</span>`;
+  const tb = $("#tb"), det = $("#det"); let sel = 0;
+  function render() {
+    tb.innerHTML = L.map((l, i) => `<tr class="click" data-i="${i}"><td><span class="no">${i + 1}</span></td><td class="t2"><b>${l.t}</b><small>${l.c}</small></td><td class="hm"><span class="tag">${l.k}</span></td><td>${tag(l.s)}</td>
+      <td class="r"><div class="ord"><button class="ib up" aria-label="上移" ${i === 0 ? "disabled" : ""}>${I("up")}</button><button class="ib dn" aria-label="下移" ${i === L.length - 1 ? "disabled" : ""}>${I("down")}</button></div></td></tr>`).join("");
+    $("#cnt").textContent = `共 ${L.length} 节 · ${L.filter((l) => l.s !== "已上架").length} 节有没提交的改动`;
+    tb.querySelectorAll("tr").forEach((tr) => {
+      const i = +tr.dataset.i;
+      tr.addEventListener("click", (e) => { if (!e.target.closest(".ord")) pick(i, true); });
+      tr.querySelector(".up").addEventListener("click", () => move(i, -1));
+      tr.querySelector(".dn").addEventListener("click", () => move(i, 1));
+    });
+    pick(Math.min(sel, L.length - 1));
+  }
+  function move(i, d) { const j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; sel = j; render(); saved(); DT.toast(`「${L[j].t}」移到第 ${j + 1} 节`); }
+  function saved() { $("#saved").textContent = "刚刚自动保存"; }
+  function pick(i, user) {
+    sel = i; const l = L[i];
+    tb.querySelectorAll("tr").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
+    det.innerHTML = `<div class="dhead"><div class="t"><h2>第 ${i + 1} 节</h2><span style="display:flex;gap:6px;align-items:center">${tag(l.s)}<button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div><div class="m">改完自动保存成草稿</div></div>
+      <div class="dsec"><label class="flabel" for="lt">标题</label><input class="field" id="lt" value="${l.t}">
+        <div class="two" style="margin-top:12px"><div><label class="flabel" for="lk">类型</label><select class="field" id="lk">${["讲义", "视频", "练习卷", "资料"].map((k) => `<option ${k === l.k ? "selected" : ""}>${k}</option>`).join("")}</select></div><div><label class="flabel" for="lp">过关要求</label><select class="field" id="lp"><option>答对 2 / 3</option><option>全部答对</option><option>看完就行</option></select></div></div></div>
+      <div class="dsec"><h4>内容${l.k === "讲义" ? '<button class="btn btn-ghost btn-xs" data-ai="on" id="draft">' + I("spark") + '让导师写一稿</button>' : ""}</h4>${l.body ? `<div class="prev">${l.body}</div>` : '<div class="empty" style="padding:16px 0"><b>这一节还没有内容</b><p>自己写，或者让导师按标题先写一稿，你再改。</p></div>'}<button class="btn btn-outline btn-xs" style="margin-top:10px">打开编辑</button></div>
+      ${l.k === "练习卷" ? `<div class="dsec"><h4>练习卷规则</h4><div class="kv"><span>题数</span><span>10 题</span><span>可做几次</span><span>2 次</span><span>成绩</span><span>取最高的一次</span></div></div>` : `<div class="dsec"><h4>随堂题<small>学习者答对才往下</small></h4><div class="kv"><span>题数</span><span>${(l.c.match(/题 (\d+)/) || [0, 0])[1]} 道</span><span>出错时</span><span>收进学习者的错题本</span></div><button class="btn btn-outline btn-xs" style="margin-top:10px">编辑题目</button></div>`}
+      <div class="dsec"><div class="dacts"><button class="btn btn-ghost btn-sm" id="rm">移除这一节</button></div></div>`;
+    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
+    det.querySelector("#lt").addEventListener("input", (e) => { l.t = e.target.value; if (l.s === "已上架") l.s = "改过，未提交"; tb.querySelector(`tr[data-i="${i}"] b`).textContent = l.t; $("#saved").textContent = "正在保存…"; clearTimeout(window._sv); window._sv = setTimeout(() => { saved(); tb.querySelector(`tr[data-i="${i}"] td:nth-child(5)`).innerHTML = tag(l.s); }, 600); });
+    det.querySelector("#draft")?.addEventListener("click", () => { DT.toast("导师在写，大约半分钟，写好放进这一节的草稿"); });
+    det.querySelector("#rm").addEventListener("click", () => { const t = l.t; L.splice(i, 1); sel = Math.max(0, i - 1); render(); DT.toast(`移除了「${t}」，提交更新前都能在草稿里找回`); });
+    if (user) DT.openSheet();
+  }
+  $("#add").addEventListener("click", () => { L.push({ t: "新的一节", k: "讲义", c: "还没写", s: "草稿", body: "" }); sel = L.length - 1; render(); det.querySelector("#lt").select(); });
+  $("#aiAdd").addEventListener("click", () => DT.toast("导师按目录写几节草稿，大约 1 分钟，写好会出现在列表里"));
+  $("#submit").addEventListener("click", () => DT.toast("提交了，管理员通常一天内看完；通过后自动换成新版"));
+  $("#annGo").addEventListener("click", () => { const v = $("#annT").value.trim(); if (!v) { $("#annT").focus(); return; } $("#annL").insertAdjacentHTML("afterbegin", `<div class="ann"><b>${v.replace(/</g, "&lt;")}</b><small>刚刚 · 128 人可见</small></div>`); $("#annT").value = ""; DT.toast("公告发出去了"); });
+  $("#wd").addEventListener("click", () => DT.toast("撤回前会再问你一次；已加入的人可以学完"));
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".tv").forEach((v) => v.classList.toggle("on", v.id === "t-" + b.dataset.t));
+    document.querySelector(".page").classList.toggle("no-side", b.dataset.t !== "lessons");
+  }));
+  document.querySelectorAll(".panel-h .sw").forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-checked", b.getAttribute("aria-checked") !== "true"); DT.toast(b.getAttribute("aria-checked") === "true" ? "开了小老师" : "关了小老师，学习者的问题由他们自己的导师回答"); }));
+  render();
+</script>
+</body>
+</html>

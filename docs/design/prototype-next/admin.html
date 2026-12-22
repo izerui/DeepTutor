@@ -52,7 +52,7 @@
   function pick(i, user) {
     const r = R[i]; tb.querySelectorAll("tr").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
     det.innerHTML = `<div class="dhead"><div class="t"><h2>${r.n}</h2><span style="display:flex;gap:6px">${r.s}<button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div><div class="m">${r.k} · ${r.by} · ${r.t} 提交</div></div>
-      <div class="dsec"><h4>内容预览</h4><div class="prev">${r.p}</div><button class="btn btn-outline btn-xs" style="margin-top:10px" onclick="DT.toast('预览页还没画')">打开完整内容</button></div>
+      <div class="dsec"><h4>内容预览</h4><div class="prev">${r.p}</div><a class="btn btn-outline btn-xs" style="margin-top:10px" href="study.html?review=1#course">打开完整内容</a></div>
       <div class="dsec"><h4>看一遍<small>只看内容，不看作者是谁</small></h4><div class="chk"><label><input type="checkbox" checked>内容和学习有关</label><label><input type="checkbox" checked>没有广告和外部引流</label><label><input type="checkbox">题目答案核对过</label></div></div>
       <div class="dsec"><h4>退回时写原因</h4><textarea class="field" rows="3" placeholder="作者会看到这段话，写清楚要改哪里"></textarea></div>
       <div class="dsec"><div class="dacts"><button class="btn btn-primary btn-sm" data-t="通过了，已上架">通过并上架</button><button class="btn btn-outline btn-sm" data-t="退回了，作者会收到原因">退回</button></div></div>`;

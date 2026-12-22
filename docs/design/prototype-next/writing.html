@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>写作 · 用自己的话讲一遍：什么是极限 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .pmain { display: flex; flex-direction: column; padding: 0; }
+  .wbar { display: flex; align-items: center; gap: 4px; padding: 8px 20px; border-bottom: 1px solid var(--border-soft); background: var(--card); flex-wrap: wrap; }
+  .wbar .ib { width: 32px; height: 32px; font-weight: 600; font-size: 14px; }
+  .wbar .sep { width: 1px; height: 20px; background: var(--border-soft); margin: 0 6px; }
+  .wbar .st { margin-left: auto; font-size: 13px; color: var(--mfg); }
+  .paper { flex: 1; overflow: auto; background: var(--card); }
+  .doc { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; }
+  .doc h1 { font-size: 26px; line-height: 1.35; outline: none; }
+  .doc .meta { color: var(--mfg); font-size: 13px; margin: 6px 0 20px; }
+  .doc .body { font-size: 16px; line-height: 1.85; outline: none; }
+  .doc .body p { margin: 0 0 14px; padding: 2px 6px; margin-left: -6px; border-radius: 6px; }
+  .doc .body p.flag { background: var(--accent-2); box-shadow: inset 3px 0 0 var(--brand); }
+  .doc .body h2 { font-size: 18px; margin: 24px 0 10px; }
+  .doc .f { font: italic 17px "Times New Roman", serif; }
+  .pop { position: fixed; z-index: 50; display: none; gap: 2px; background: var(--dark); border-radius: 8px; padding: 3px; box-shadow: var(--sh-pop); }
+  .pop.on { display: flex; }
+  .pop button { border: 0; background: transparent; color: var(--on-dark); font-size: 13px; padding: 5px 9px; border-radius: 6px; white-space: nowrap; }
+  .pop button:hover { background: var(--dark-2); }
+  .sug { border: 1px solid var(--border-soft); border-radius: 10px; padding: 12px; margin-bottom: 10px; background: var(--card); }
+  .sug.on { border-color: var(--accent-line-strong); background: var(--accent-2); }
+  .sug .w { font-size: 12px; color: var(--mfg); display: flex; justify-content: space-between; }
+  .sug p { font-size: 14px; margin: 6px 0 10px; }
+  .sug .dacts .btn { height: 28px; }
+  .cmp { display: grid; gap: 8px; font-size: 14px; }
+  .cmp div { padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border-soft); }
+  .cmp .old { background: var(--muted-2); color: var(--fg-2); text-decoration: line-through; text-decoration-color: var(--line-hover); }
+  .cmp .new { background: var(--ok-bg); border-color: var(--ok-line); }
+  .cmp small { display: block; font-size: 12px; color: var(--mfg); margin-bottom: 2px; text-decoration: none; }
+  .rv { display: none; } .rv.on { display: block; }
+  @media (max-width: 640px) { .wbar .opt-hide { display: none; } .doc { padding: 20px 16px 60px; } }
+</style>
+</head>
+<body data-page="library" data-crumb="学习|资料库>library.html#write|用自己的话讲一遍：什么是极限" data-ctx="你正在写的「用自己的话讲一遍：什么是极限」" data-quick="帮我看看哪里讲得不对|给第二段补一个例子">
+<div class="page">
+  <main class="pmain">
+    <div class="wbar" role="toolbar" aria-label="格式">
+      <button class="ib" title="标题" aria-label="标题">H</button><button class="ib" title="加粗" aria-label="加粗"><b>B</b></button><button class="ib opt-hide" title="列表" aria-label="列表"><i data-i="filter"></i></button><button class="ib opt-hide" title="插入公式" aria-label="插入公式"><span class="f" style="font-size:15px">fx</span></button>
+      <span class="sep"></span>
+      <button class="btn btn-ghost btn-xs" id="ref"><i data-i="file"></i>引用资料</button>
+      <span class="st" id="st">已保存 · 820 字</span>
+      <button class="btn btn-outline btn-xs" id="exp"><i data-i="download"></i>导出</button>
+      <button class="ib line side-toggle keep" aria-label="收起或展开导师的建议"></button>
+    </div>
+    <div class="paper"><article class="doc">
+      <h1 contenteditable="true" spellcheck="false">用自己的话讲一遍：什么是极限</h1>
+      <div class="meta">高等数学 · 引用了「高等数学-函数与极限.md」1.2 节</div>
+      <div class="body" id="body" contenteditable="true" spellcheck="false">
+        <p data-p="1">极限说的是：当 x 越来越接近某个数时，f(x) 也越来越接近另一个数 A，我们就说 f(x) 的极限是 A。</p>
+        <p data-p="2">比如 x 趋于 0 时，sin x / x 越来越接近 1。代进去是 0/0，没有意义，但我们关心的不是 x 等于 0 时怎样，而是 x 靠近 0 时怎样。</p>
+        <h2>为什么要用 ε 和 δ</h2>
+        <p data-p="3">「越来越接近」说得不够严格。ε-δ 的意思是：你随便给一个很小的误差 ε，我总能找到一个范围 δ，只要 x 落在这个范围里，f(x) 和 A 的差就小于 ε。</p>
+        <p data-p="4">可以把它想成一个游戏：你提要求，我来回应。只要每次都能回应上，极限就是 A。</p>
+      </div>
+    </article></div>
+  </main>
+  <aside class="side detail" aria-label="导师的建议">
+    <div class="dhead" style="padding-bottom:0"><div class="t"><h2 style="font-size:15px">导师</h2><button class="ib dclose" aria-label="关闭"></button></div>
+      <div class="tabs" style="margin-top:8px;border:0" id="rt"><button class="on" data-r="sug">建议 <em id="sn">2</em></button><button data-r="ai">改写</button><button data-r="chat">问导师</button></div></div>
+    <div class="rv on" id="r-sug" style="padding:16px 20px">
+      <div id="sugs"></div>
+      <button class="btn btn-outline btn-sm" id="more" data-ai="on" style="width:100%"><i data-i="spark"></i>再看一遍全文</button>
+    </div>
+    <div class="rv" id="r-ai" style="padding:16px 20px">
+      <div id="aiEmpty"><div class="empty" style="padding:24px 0"><div class="ei"><i data-i="pen"></i></div><b>还没有改写</b><p>在文章里选中一段，点「改写更清楚」「扩写」或「缩短」，导师的版本会放在这里，你决定用不用。</p></div></div>
+      <div id="aiRes" style="display:none"></div>
+    </div>
+    <div class="rv" id="r-chat"><div class="thread" id="ct" style="padding:16px 20px;min-height:280px"></div><div id="cf" style="padding:0 20px 16px"></div></div>
+  </aside>
+</div>
+<div class="pop" id="pop" role="toolbar" aria-label="对选中的文字"><button data-a="clear">改写更清楚</button><button data-a="long">扩写</button><button data-a="short">缩短</button><button data-a="ask">问导师</button></div>
+<script src="assets/shell.js"></script>
+<script>
+  const I = DT.I, $ = (s) => document.querySelector(s), body = $("#body");
+  const SUG = [
+    { p: 1, t: "「越来越接近」不够准：极限不要求 f(x) 真的等于 A，也不要求一直在变近。可以加一句「不一定能等于」。", fix: "极限说的是：当 x 越来越接近某个数时（但不等于它），f(x) 能和另一个数 A 要多近有多近，我们就说 f(x) 的极限是 A。f(x) 不一定能等于 A。" },
+    { p: 4, t: "这个比喻很好。可以点明谁先出手：ε 先给，δ 后找，顺序不能反。", fix: "可以把它想成一个游戏：你先提要求（给 ε），我再回应（找 δ）。顺序不能反。只要你提什么要求我都能回应上，极限就是 A。" },
+  ];
+  const sugs = $("#sugs");
+  function renderSug() {
+    sugs.innerHTML = SUG.length ? SUG.map((s, i) => `<div class="sug" data-i="${i}"><div class="w"><span>第 ${s.p} 段</span><span>导师</span></div><p>${s.t}</p><div class="dacts"><button class="btn btn-primary btn-xs ok">照这个改</button><button class="btn btn-ghost btn-xs no">不用</button></div></div>`).join("") : '<div class="empty" style="padding:24px 0"><b>建议都处理完了</b><p>想再听听意见，点下面「再看一遍全文」。</p></div>';
+    $("#sn").textContent = SUG.length;
+    sugs.querySelectorAll(".sug").forEach((el) => {
+      const s = SUG[+el.dataset.i], para = body.querySelector(`[data-p="${s.p}"]`);
+      el.addEventListener("mouseenter", () => { para.classList.add("flag"); el.classList.add("on"); });
+      el.addEventListener("mouseleave", () => { para.classList.remove("flag"); el.classList.remove("on"); });
+      el.addEventListener("click", (e) => { if (!e.target.closest("button")) para.scrollIntoView({ block: "center", behavior: "smooth" }); });
+      el.querySelector(".ok").addEventListener("click", () => { para.textContent = s.fix; para.classList.remove("flag"); SUG.splice(+el.dataset.i, 1); renderSug(); saved(); DT.toast(`第 ${s.p} 段改好了，想撤回按 ⌘Z`); });
+      el.querySelector(".no").addEventListener("click", () => { para.classList.remove("flag"); SUG.splice(+el.dataset.i, 1); renderSug(); });
+    });
+  }
+  function saved() { const n = body.textContent.replace(/\s/g, "").length; $("#st").textContent = `已保存 · ${n} 字`; }
+  body.addEventListener("input", () => { $("#st").textContent = "正在保存…"; clearTimeout(window._sv); window._sv = setTimeout(saved, 700); });
+
+  // 选中文字后的浮条
+  const pop = $("#pop"); let range = null;
+  document.addEventListener("selectionchange", () => {
+    const s = getSelection();
+    if (!s.rangeCount || s.isCollapsed || !body.contains(s.anchorNode)) { if (!pop.matches(":hover")) pop.classList.remove("on"); return; }
+    range = s.getRangeAt(0).cloneRange();
+    const r = range.getBoundingClientRect();
+    pop.classList.add("on");
+    pop.style.left = Math.max(8, Math.min(r.left + r.width / 2 - pop.offsetWidth / 2, innerWidth - pop.offsetWidth - 8)) + "px";
+    pop.style.top = Math.max(64, r.top - pop.offsetHeight - 8) + "px";
+  });
+  const tabTo = (k) => { document.querySelectorAll("#rt button").forEach((b) => b.classList.toggle("on", b.dataset.r === k)); document.querySelectorAll(".rv").forEach((v) => v.classList.toggle("on", v.id === "r-" + k)); if (DT.narrow()) document.body.classList.add("sheet-on"); else document.body.classList.remove("side-off"); };
+  document.querySelectorAll("#rt button").forEach((b) => b.addEventListener("click", () => tabTo(b.dataset.r)));
+  pop.querySelectorAll("button").forEach((b) => b.addEventListener("mousedown", (e) => e.preventDefault()));
+  pop.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    const txt = range ? range.toString() : ""; pop.classList.remove("on");
+    if (DT.aiOff) { DT.toast("账号还没开通 AI，等管理员开通后才能用"); return; }
+    if (b.dataset.a === "ask") { tabTo("chat"); document.querySelector("#cf textarea").value = `「${txt}」这样说对吗？`; document.querySelector("#cf textarea").focus(); return; }
+    const NEW = { clear: "只要 x 落在 δ 范围里，f(x) 和 A 的差就一定小于你给的 ε。", long: txt + "举个例子：要让 |2x − 2| < 0.1，只要 |x − 1| < 0.05 就行，这里 ε = 0.1，δ = 0.05。", short: "你给误差 ε，我找范围 δ，范围里的 f(x) 都离 A 不到 ε。" }[b.dataset.a];
+    const lab = { clear: "改写更清楚", long: "扩写", short: "缩短" }[b.dataset.a];
+    tabTo("ai");
+    $("#aiEmpty").style.display = "none"; const box = $("#aiRes"); box.style.display = "block";
+    box.innerHTML = `<div class="mfg" style="font-size:13px;margin-bottom:8px">${lab} · 导师在写…</div><div class="sk" style="height:60px"></div>`;
+    setTimeout(() => {
+      box.innerHTML = `<div class="mfg" style="font-size:13px;margin-bottom:8px">${lab} · 参考了你引用的 1.2 节</div><div class="cmp"><div class="old"><small>原来</small>${txt}</div><div class="new"><small>导师的版本</small>${NEW}</div></div><div class="dacts" style="margin-top:12px"><button class="btn btn-primary btn-sm" id="use">用这版</button><button class="btn btn-outline btn-sm" id="again">再换一版</button><button class="btn btn-ghost btn-sm" id="drop">不用</button></div>`;
+      $("#use").addEventListener("click", () => { if (range) { range.deleteContents(); range.insertNode(document.createTextNode(NEW)); } saved(); box.style.display = "none"; $("#aiEmpty").style.display = ""; DT.toast("换上了，想撤回按 ⌘Z"); });
+      $("#again").addEventListener("click", () => DT.toast("导师在换一种说法"));
+      $("#drop").addEventListener("click", () => { box.style.display = "none"; $("#aiEmpty").style.display = ""; });
+    }, 900);
+  }));
+  $("#more").addEventListener("click", () => DT.toast("导师在读全文，新的建议会出现在这里"));
+  $("#ref").addEventListener("click", () => DT.toast("从资料库选资料，导师写建议时会参考它"));
+  $("#exp").addEventListener("click", () => DT.toast("导出成 Markdown 了；也可以导出 PDF 或收进笔记本"));
+  DT.chat($("#ct"), $("#cf"), { msgs: [["t", "写的时候卡住了直接问。我能看到全文和你引用的资料。"]], quick: ["这篇哪里讲得不对", "帮我想个结尾"], reply: "第一段把「接近」和「等于」混在一起了，第 2 段的例子正好能说明区别：x 不等于 0，但 sin x / x 可以要多接近 1 就多接近。" });
+  document.querySelectorAll(".dclose").forEach((b) => { if (!b.innerHTML.trim()) b.innerHTML = I("close"); });
+  renderSug(); saved();
+</script>
+</body>
+</html>

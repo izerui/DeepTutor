@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习伙伴 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .tv { display: none; } .tv.on { display: block; }
+  .pa { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; background: var(--accent); color: var(--primary-hover); border: 1px solid var(--avatar-line); }
+  .pa.b { background: var(--muted); color: var(--fg-2); border-color: var(--border); }
+  .pa.lg { width: 44px; height: 44px; font-size: 16px; }
+  .nmc { display: flex; gap: 10px; align-items: center; min-width: 0; }
+  .st { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--fg-2); white-space: nowrap; }
+  .st::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--border); }
+  .st.run::before { background: var(--ok); }
+  .tl { display: grid; gap: 8px; }
+  .tl label { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .tl label span { flex: 1; min-width: 0; }
+  .tl small { display: block; color: var(--mfg); font-size: 12px; }
+  .ro { padding: 10px 12px; border-radius: 8px; background: var(--muted-2); border: 1px solid var(--border-soft); font-size: 13px; color: var(--fg-2); }
+  .stack { display: flex; }
+  .stack .pa { width: 26px; height: 26px; font-size: 12px; margin-left: -6px; border: 2px solid var(--card); }
+  .stack .pa:first-child { margin-left: 0; }
+  .steps { display: flex; gap: 6px; padding: 14px 20px 0; }
+  .steps i { flex: 1; height: 4px; border-radius: 2px; background: var(--muted); }
+  .steps i.on { background: var(--primary); }
+  .wz { display: none; } .wz.on { display: grid; gap: 16px; }
+  .opts.two { grid-template-columns: 1fr 1fr; }
+</style>
+</head>
+<body data-page="ask" data-crumb="学习|问导师>ask.html|学习伙伴" data-ctx="学习伙伴" data-state="ready">
+<div class="page">
+  <main class="pmain">
+    <div class="ph">
+      <div class="ph-t"><h1>学习伙伴</h1><div class="lsum"><span>我的<b>4</b></span><span>运行中<b>2</b></span><span>群组<b>2</b></span></div></div>
+      <div class="ph-act"><button class="btn btn-outline btn-sm" id="newG"><i data-i="users"></i>新建群组</button><button class="btn btn-primary btn-sm" id="newP" data-ai="on"><i data-i="plus"></i>新建伙伴</button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+    </div>
+    <p class="mfg" style="margin-top:8px">伙伴是按你的要求定制的导师：说话的方式、用的模型、能查的资料都可以改。在「问导师」里切换和谁聊。</p>
+    <div class="tabs" id="tabs"><button class="on" data-t="mine">我的伙伴 <em>4</em></button><button data-t="shared">共享给我的 <em>1</em></button><button data-t="groups">群组 <em>2</em></button></div>
+
+    <div class="tv on" id="t-list">
+      <div class="tblwrap" data-st="ready"><table class="tbl"><thead><tr><th>伙伴</th><th class="hm">怎么教你</th><th class="hm">模型</th><th class="hm">在哪能找到</th><th class="r">状态</th></tr></thead><tbody id="tb"></tbody></table><div class="tfoot"><span id="cnt"></span><span>停止的伙伴不会回消息，之前的对话都还在</span></div></div>
+      <div class="tblwrap" data-st="empty"><div class="empty"><div class="ei"><i data-i="users"></i></div><b>还没有学习伙伴</b><p>导师之外，你可以再做一个专门陪你刷题、拆长难句或者聊心态的伙伴。</p><div class="acts"><button class="btn btn-primary btn-sm" onclick="document.getElementById('newP').click()">新建伙伴</button></div></div></div>
+    </div>
+    <div class="tv" id="t-groups">
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>群组</th><th>成员</th><th class="hm">怎么回答</th><th class="r"></th></tr></thead><tbody id="gb"></tbody></table><div class="tfoot"><span>一次问多位伙伴</span><span></span></div></div>
+    </div>
+  </main>
+  <aside class="side detail" id="det" aria-label="伙伴详情"></aside>
+</div>
+
+<div class="modal-mask" id="wiz" role="dialog" aria-modal="true" aria-labelledby="wzT">
+  <div class="modal">
+    <div class="steps" id="wzS"><i class="on"></i><i></i><i></i><i></i></div>
+    <div class="mh2"><h3 id="wzT">新建伙伴 · 名字</h3><p id="wzP">先起个名字，说一句它是做什么的。</p></div>
+    <div class="mb">
+      <div class="wz on" data-w="1">
+        <div><label class="flabel" for="pn">名字</label><input class="field" id="pn" value="概率小助教"></div>
+        <div><label class="flabel" for="pd">它是做什么的</label><input class="field" id="pd" value="陪我刷概率论，讲题前先问我的思路"></div>
+        <div><label class="flabel" for="pl">用什么语言回答</label><select class="field" id="pl"><option>中文</option><option>English</option><option>中英对照</option></select></div>
+      </div>
+      <div class="wz" data-w="2">
+        <div><span class="flabel">怎么教你</span><div class="opts two" role="radiogroup">
+          <button class="opt on" role="radio" aria-checked="true"><b>耐心陪练</b><small>先让你自己做，卡住了一步步提示，不直接给答案</small></button>
+          <button class="opt" role="radio" aria-checked="false"><b>追问到底</b><small>连续提问，逼你讲清每一步为什么</small></button>
+          <button class="opt" role="radio" aria-checked="false"><b>严格考官</b><small>按阅卷标准扣分，指出每个失分点</small></button>
+          <button class="opt" role="radio" aria-checked="false"><b>过来人学长</b><small>语气轻松，聊进度和心态，偶尔督促</small></button>
+        </div></div>
+        <div><label class="flabel" for="px">补充要求<span class="mfg" style="font-weight:400">（可不填）</span></label><textarea class="field" id="px" rows="2" style="height:auto;padding:8px 12px">叫我知远。我做错时先问我怎么想的，再指出问题。</textarea></div>
+      </div>
+      <div class="wz" data-w="3">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label class="flabel" for="pm">主模型</label><select class="field" id="pm"><option>通用模型</option><option>推理模型</option></select></div><div><label class="flabel" for="pf">备用模型</label><select class="field" id="pf"><option>不用备用</option><option selected>通用模型（轻量）</option></select></div></div>
+        <p class="mfg" style="font-size:13px;margin-top:-8px">主模型出错或超时，自动换备用的，对话不中断。</p>
+        <div><span class="flabel">能做什么</span><div class="tl">
+          <label><span>出题和判分<small>按知识点出题</small></span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="出题和判分"></button></label>
+          <label><span>查资料库<small>回答带上出处和页码</small></span><button type="button" class="sw" role="switch" aria-checked="true" aria-label="查资料库"></button></label>
+          <label><span>联网查<small>查资料、查最新考情</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="联网查"></button></label>
+          <label><span>算数和画图<small>算数值、画函数图</small></span><button type="button" class="sw" role="switch" aria-checked="false" aria-label="算数和画图"></button></label>
+        </div></div>
+      </div>
+      <div class="wz" data-w="4">
+        <div><span class="flabel">查哪些资料</span><div class="tl">
+          <label><input type="checkbox" checked><span>概率论例题.docx<small>资料 · 6 页</small></span></label>
+          <label><input type="checkbox"><span>考研数学真题 2010–2024<small>知识库 · 15 套</small></span></label>
+          <label><input type="checkbox"><span>我的笔记本 · 概率<small>笔记 · 8 条</small></span></label>
+        </div></div>
+        <div><span class="flabel">在哪能找到它<span class="mfg" style="font-weight:400">（可跳过，以后再接）</span></span><div class="tl">
+          <label><span>网页<small>在「问导师」里切换</small></span><span class="tag tag-ok">一直可用</span></label>
+          <label><span>微信<small>扫码绑定后，在微信里给它发消息</small></span><button type="button" class="btn btn-outline btn-xs">绑定</button></label>
+          <label><span>飞书 / 钉钉 / 邮件<small>按需接入</small></span><button type="button" class="btn btn-outline btn-xs">接入</button></label>
+        </div></div>
+      </div>
+    </div>
+    <div class="mf"><button class="btn btn-ghost btn-sm" id="wzX" style="margin-right:auto">先不建</button><button class="btn btn-outline btn-sm" id="wzB">上一步</button><button class="btn btn-primary btn-sm" id="wzN">下一步</button></div>
+  </div>
+</div>
+
+<div class="proto"><span>原型状态</span><button class="on" data-s="ready">有伙伴</button><button data-s="empty">还没有</button></div>
+<script src="assets/shell.js"></script>
+<script>
+  const I = DT.I, $ = (s) => document.querySelector(s);
+  const P = [
+    { id: "ada", n: "高数陪练", c: "高", d: "陪你刷题，追问你的思路", soul: "追问到底", m: "推理模型", fb: "通用模型", ch: "网页 · 微信", run: 1, tools: [1, 1, 0, 1], kb: ["高等数学 · 同济七版（上册）", "考研数学真题 2010–2024"], x: "讲题前先让我说思路；洛必达和等价无穷小要对比着讲。", chats: 18 },
+    { id: "mo", n: "墨墨", c: "墨", d: "英语阅读搭子，专拆长难句", soul: "耐心陪练", m: "通用模型", fb: "不用备用", ch: "网页", run: 1, tools: [0, 1, 1, 0], kb: ["英语一阅读真题 2010–2024"], x: "中英对照。先给主干，再拆从句。", chats: 9 },
+    { id: "lin", n: "老林", c: "林", d: "考研规划与心态，周末陪你复盘", soul: "过来人学长", m: "通用模型", fb: "不用备用", ch: "网页 · 飞书", run: 0, tools: [0, 0, 0, 0], kb: [], x: "每周日晚上提醒我复盘。", chats: 4 },
+    { id: "kai", n: "线代小凯", c: "凯", d: "线性代数答疑，偏几何直观", soul: "耐心陪练", m: "通用模型", fb: "通用模型（轻量）", ch: "网页", run: 0, tools: [1, 1, 0, 1], kb: ["我的笔记本 · 线性代数"], x: "讲线性代数先给几何图像，再给代数推导。", chats: 6 },
+  ];
+  const S = [{ id: "jy", n: "数学教研组的答疑助手", c: "教", d: "王一舟共享 · 只读", soul: "严格考官", m: "推理模型", fb: "通用模型", ch: "网页", run: 1, tools: [1, 1, 0, 1], kb: ["考研数学真题 2010–2024"], x: "", shared: "王一舟", chats: 2 }];
+  const G = [
+    { n: "洛必达讨论组", mem: ["高", "凯", "教"], mode: "交叉辩论", md: "先各自立论，再互相挑错，最后一起给结论" },
+    { n: "英语早读会", mem: ["墨", "林"], mode: "依次补充", md: "按顺序回答，后面的只补前面没说到的" },
+  ];
+  const TOOLS = [["出题和判分", "按知识点出题"], ["查资料库", "回答带出处和页码"], ["联网查", "查资料、查最新考情"], ["算数和画图", "算数值、画函数图"]];
+  let tab = "mine", cur = null;
+  const tb = $("#tb"), det = $("#det");
+  const list = () => tab === "shared" ? S : P;
+  function render() {
+    const L = list();
+    tb.innerHTML = L.map((p, i) => `<tr class="click" data-i="${i}"><td><div class="nmc"><span class="pa ${p.shared ? "b" : ""}">${p.c}</span><span class="t2"><b>${p.n}</b><small>${p.d}</small></span></div></td><td class="hm"><span class="tag">${p.soul}</span></td><td class="hm">${p.m}</td><td class="hm">${p.ch}</td><td class="r"><span class="st ${p.run ? "run" : ""}">${p.run ? "运行中" : "已停止"}</span></td></tr>`).join("");
+    $("#cnt").textContent = `共 ${L.length} 个`;
+    tb.querySelectorAll("tr").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true)));
+    pick(0);
+  }
+  function pick(i, user) {
+    const p = list()[i]; if (!p) { det.innerHTML = ""; return; } cur = p;
+    tb.querySelectorAll("tr").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
+    const ro = !!p.shared;
+    det.innerHTML = `<div class="dhead"><div class="t"><div class="nmc"><span class="pa lg ${ro ? "b" : ""}">${p.c}</span><div><h2>${p.n}</h2><div class="m">${p.d}</div></div></div><button class="ib dclose" aria-label="关闭">${I("close")}</button></div>
+      <div class="dacts" style="margin-top:12px"><a class="btn btn-primary btn-sm" href="ask.html" data-ai="on" ${p.run ? "" : 'aria-disabled="true"'}>${I("ask")}和${p.n}聊</a>${ro ? "" : `<button class="btn btn-outline btn-sm" id="run">${p.run ? "停止" : "开始"}</button>`}<span class="st ${p.run ? "run" : ""}" style="margin-left:auto;align-self:center">${p.run ? "运行中" : "已停止"}</span></div></div>
+      ${ro ? `<div class="dsec"><div class="ro">这是${p.shared}共享给你的伙伴。可以和它聊，但不能改设置、不能开停、不能接到你的微信。</div><button class="btn btn-outline btn-xs" style="margin-top:10px" id="dup">复制一份自己改</button></div>` : ""}
+      ${!p.run && !ro ? `<div class="dsec"><div class="ro">${p.n}已停止，点「开始」后才会回消息。之前的 ${p.chats} 次对话都还在。</div></div>` : ""}
+      <div class="dsec"><h4>怎么教你${ro ? "" : '<button class="btn btn-ghost btn-xs ed">改</button>'}</h4><div class="kv"><span>方式</span><span>${p.soul}</span><span>补充要求</span><span>${p.x || "没写"}</span></div></div>
+      <div class="dsec"><h4>用哪个模型${ro ? "" : '<button class="btn btn-ghost btn-xs ed">改</button>'}</h4><div class="kv"><span>主模型</span><span>${p.m}</span><span>备用</span><span>${p.fb}</span></div><p class="mfg" style="font-size:12px;margin-top:8px">主模型出错或超时，自动换备用的，对话不中断。</p></div>
+      <div class="dsec"><h4>能做什么<small>改完从下一条消息起生效</small></h4><div class="tl">${TOOLS.map((t, k) => `<label><span>${t[0]}<small>${t[1]}</small></span><button type="button" class="sw" role="switch" aria-checked="${!!p.tools[k]}" aria-label="${t[0]}" ${ro ? "disabled" : ""}></button></label>`).join("")}</div>${ro ? "" : `<button class="btn btn-outline btn-xs" style="margin-top:10px" id="mcp">${I("link")}接一个外部工具</button>`}</div>
+      <div class="dsec"><h4>查哪些资料<small>回答带出处</small></h4>${p.kb.length ? `<div class="tl">${p.kb.map((k) => `<label>${I("db")}<span>${k}</span></label>`).join("")}</div>` : '<p class="mfg" style="font-size:13px">还没有挂资料，只用它自己知道的回答。</p>'}${ro ? "" : '<button class="btn btn-outline btn-xs" style="margin-top:10px">选资料</button>'}</div>
+      <div class="dsec"><h4>在哪能找到它</h4><div class="kv"><span>网页</span><span>在「问导师」里切换</span><span>微信</span><span>${p.ch.includes("微信") ? '<span class="tag tag-ok">已绑定</span>' : ro ? "共享伙伴不接入" : '<button class="btn btn-outline btn-xs">扫码绑定</button>'}</span><span>飞书</span><span>${p.ch.includes("飞书") ? '<span class="tag tag-ok">已接入</span>' : ro ? "—" : '<button class="btn btn-outline btn-xs">接入</button>'}</span></div></div>
+      ${ro ? "" : `<div class="dsec"><div class="dacts"><button class="btn btn-ghost btn-sm" id="share">共享给别人</button><button class="btn btn-ghost btn-sm" id="del">删除伙伴</button></div></div>`}`;
+    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
+    det.querySelector("#run")?.addEventListener("click", () => { p.run = p.run ? 0 : 1; DT.toast(p.run ? `${p.n}开始了` : `${p.n}停了，之前的对话都还在`); render(); pick(i); });
+    det.querySelector("#dup")?.addEventListener("click", () => DT.toast("复制好了，在「我的伙伴」里改"));
+    det.querySelector("#mcp")?.addEventListener("click", () => DT.toast("在「设置 → 高级 → 连接」里添加，再回来勾选"));
+    det.querySelector("#share")?.addEventListener("click", () => DT.toast("共享链接复制了，对方只能聊，不能改"));
+    det.querySelector("#del")?.addEventListener("click", () => DT.toast(`删除前会再问你一次；${p.n}的对话会一起删掉`));
+    det.querySelectorAll(".ed").forEach((b) => b.addEventListener("click", () => { openWiz(b.closest(".dsec").querySelector("h4").textContent.startsWith("怎么") ? 2 : 3, p); }));
+    det.querySelectorAll(".sw:not([disabled])").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); b.setAttribute("aria-checked", b.getAttribute("aria-checked") !== "true"); DT.toast("改好了，下一条消息起生效"); }));
+    det.querySelector('a[aria-disabled="true"]')?.addEventListener("click", (e) => { e.preventDefault(); DT.toast(`${p.n}已停止，先点「开始」`); });
+    if (user) DT.openSheet();
+  }
+  function renderGroups() {
+    $("#gb").innerHTML = G.map((g, i) => `<tr class="click" data-g="${i}"><td class="t2"><b>${g.n}</b><small>${g.md}</small></td><td><span class="stack">${g.mem.map((m) => `<span class="pa">${m}</span>`).join("")}</span></td><td class="hm"><span class="tag">${g.mode}</span></td><td class="r"><a class="btn btn-outline btn-xs" href="ask.html" data-ai="on">去群里问</a></td></tr>`).join("");
+    const pickG = (i, user) => {
+      const g = G[i]; $("#gb").querySelectorAll("tr").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.g === i));
+      det.innerHTML = `<div class="dhead"><div class="t"><h2>${g.n}</h2><button class="ib dclose" aria-label="关闭">${I("close")}</button></div><div class="m">${g.mem.length} 位伙伴</div></div>
+        <div class="dsec"><h4>怎么回答</h4><div class="opts" style="grid-template-columns:1fr" role="radiogroup">${[["并行回答", "每位同时各答一遍，最快"], ["依次补充", "后面的只补前面没说到的"], ["交叉辩论", "先各自立论，再互相挑错，最后给结论"]].map(([a, b]) => `<button class="opt ${a === g.mode ? "on" : ""}" role="radio" aria-checked="${a === g.mode}"><b>${a}</b><small>${b}</small></button>`).join("")}</div></div>
+        <div class="dsec"><h4>成员<button class="btn btn-ghost btn-xs">加一位</button></h4><div class="tl">${g.mem.map((m) => { const p = [...P, ...S].find((x) => x.c === m); return `<label><span class="pa">${m}</span><span>${p.n}<small>${p.soul}</small></span><button type="button" class="btn btn-ghost btn-xs">移出</button></label>`; }).join("")}</div></div>
+        <div class="dsec"><div class="dacts"><a class="btn btn-primary btn-sm" href="ask.html" data-ai="on">去群里问</a><button class="btn btn-ghost btn-sm">解散群组</button></div></div>`;
+      det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
+      det.querySelectorAll(".opt").forEach((o) => o.addEventListener("click", () => { det.querySelectorAll(".opt").forEach((x) => { x.classList.toggle("on", x === o); x.setAttribute("aria-checked", x === o); }); g.mode = o.querySelector("b").textContent; DT.toast(`改成「${g.mode}」了`); }));
+      if (user) DT.openSheet();
+    };
+    $("#gb").querySelectorAll("tr").forEach((tr) => tr.addEventListener("click", (e) => { if (!e.target.closest("a")) pickG(+tr.dataset.g, true); }));
+    pickG(0);
+  }
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); tab = b.dataset.t;
+    $("#t-list").classList.toggle("on", tab !== "groups"); $("#t-groups").classList.toggle("on", tab === "groups");
+    tab === "groups" ? renderGroups() : render();
+  }));
+  // 新建向导：四步
+  const wiz = $("#wiz"), T = [["名字", "先起个名字，说一句它是做什么的。"], ["怎么教你", "选一种教法，再补几句你的要求。"], ["模型和本事", "用哪个模型、能做哪些事。"], ["资料和去处", "它能查哪些资料，在哪能找到它。"]];
+  let step = 1;
+  function showStep() {
+    wiz.querySelectorAll(".wz").forEach((w) => w.classList.toggle("on", +w.dataset.w === step));
+    wiz.querySelectorAll("#wzS i").forEach((x, k) => x.classList.toggle("on", k < step));
+    $("#wzT").textContent = (wiz.dataset.edit ? "改设置 · " : "新建伙伴 · ") + T[step - 1][0]; $("#wzP").textContent = T[step - 1][1];
+    $("#wzB").style.visibility = step > 1 ? "visible" : "hidden";
+    $("#wzN").textContent = wiz.dataset.edit ? "保存" : step < 4 ? "下一步" : "建好，开始聊";
+  }
+  function openWiz(s = 1, p) { step = s; if (p) { wiz.dataset.edit = "1"; $("#pn").value = p.n; } else delete wiz.dataset.edit; showStep(); wiz.classList.add("on"); }
+  $("#newP").addEventListener("click", () => openWiz());
+  $("#wzX").addEventListener("click", () => wiz.classList.remove("on"));
+  wiz.addEventListener("click", (e) => { if (e.target === wiz) wiz.classList.remove("on"); });
+  $("#wzB").addEventListener("click", () => { step = Math.max(1, step - 1); showStep(); });
+  $("#wzN").addEventListener("click", () => {
+    if (wiz.dataset.edit) { wiz.classList.remove("on"); DT.toast("保存了，下一条消息起生效"); return; }
+    if (step === 1 && !$("#pn").value.trim()) { $("#pn").focus(); DT.toast("先给伙伴起个名字"); return; }
+    if (step < 4) { step++; showStep(); return; }
+    P.push({ id: "new", n: $("#pn").value.trim(), c: $("#pn").value.trim()[0], d: $("#pd").value, soul: wiz.querySelector(".wz[data-w='2'] .opt.on b").textContent, m: $("#pm").value, fb: $("#pf").value, ch: "网页", run: 1, tools: [1, 1, 0, 0], kb: ["概率论例题.docx"], x: $("#px").value, chats: 0 });
+    wiz.classList.remove("on"); document.querySelector('#tabs [data-t="mine"]').click(); pick(P.length - 1); DT.toast(`${$("#pn").value.trim()}建好了，在「问导师」里能切到它`);
+  });
+  wiz.querySelectorAll(".opts .opt").forEach((o) => o.addEventListener("click", () => { o.parentElement.querySelectorAll(".opt").forEach((x) => { x.classList.toggle("on", x === o); x.setAttribute("aria-checked", x === o); }); }));
+  wiz.querySelectorAll(".sw").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); b.setAttribute("aria-checked", b.getAttribute("aria-checked") !== "true"); }));
+  $("#newG").addEventListener("click", () => DT.toast("选两位以上伙伴，再定怎么回答"));
+  if (location.hash === "#new") openWiz();
+  window.addEventListener("hashchange", () => { if (location.hash === "#new") openWiz(); });
+  render();
+</script>
+</body>
+</html>

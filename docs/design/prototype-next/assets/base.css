@@ -21,7 +21,7 @@
   --ok: #21763C; --ok-bg: #DFF6E2; --ok-line: #9ECBA6;
   --warn: #9B4805;
   --err: #BE2323; --err-bg: #FFE9E5; --err-line: #F6C3BC;
-  --dark: #1B1816; --dark-2: #272320; --on-dark: #EAE7E4; --on-dark-muted: #B1A9A3;
+  --dark: #1B1816; --dark-2: #272320; --on-dark: #EAE7E4; --on-dark-muted: #B1A9A3; --on-dark-accent: #F4B581; --line-dark: #3B3734;
   /* 科目身份色（取自图表模型色，同一科目处处同色） */
   --s-calc: #C55F1D; --s-linalg: #362F2A; --s-prob: #E7AA5B; --s-eng: #8A4431; --s-other: #E4DDD6;
   --bar: #D5A687;
@@ -115,7 +115,7 @@ kbd { font: 12px var(--sans); padding: 1px 6px; border-radius: 4px; background: 
 .page { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) var(--side-w, var(--dw)); }
 .page.rail { --side-w: var(--rw); }
 .page.no-side, body.side-off .page { grid-template-columns: minmax(0, 1fr); }
-body.side-off .side { display: none; }
+body.side-off .side, .page.no-side > .side, .page.no-side .side-toggle { display: none; }
 .pmain { min-width: 0; min-height: 0; overflow: auto; padding: 20px 20px 48px; }
 .page.rail .pmain { padding: 24px 24px 48px; }
 .page.no-side .pmain { padding: 20px 32px 48px; }
@@ -171,13 +171,20 @@ body.side-off .side { display: none; }
 .btn-sm { height: 36px; padding: 0 12px; }
 .btn-xs { height: 30px; padding: 0 10px; font-size: 13px; border-radius: 6px; }
 .btn-block { width: 100%; }
-.btn[disabled] { background: var(--primary-disabled); cursor: not-allowed; }
+/* 禁用：按种类分开。主色按钮换成禁用底色；描边、文字、图标按钮变淡、悬停不再变化 */
+.btn[disabled], .ib[disabled] { cursor: not-allowed; }
+.btn-primary[disabled], .btn-primary[disabled]:hover { background: var(--primary-disabled); }
+.btn-outline[disabled], .btn-ghost[disabled], .ib[disabled] { opacity: .45; }
+.btn-outline[disabled]:hover { background: var(--card); }
+.btn-ghost[disabled]:hover, .ib[disabled]:hover { background: transparent; color: var(--mfg); }
 .btn .count { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px; background: color-mix(in srgb, var(--on-primary) 20%, transparent); font-size: 12px; display: grid; place-items: center; }
 
 .seg { display: inline-flex; gap: 2px; background: var(--muted); border-radius: 8px; padding: 3px; }
 .seg button { height: 30px; padding: 0 12px; border: 0; border-radius: 6px; background: transparent; font-size: 14px; color: var(--fg-2); white-space: nowrap; }
 .seg button:hover { background: var(--ctl-hover); }
 .seg button.on { background: var(--card); color: var(--fg); font-weight: 600; box-shadow: var(--sh-1); }
+/* 深色里面板比控件底更暗，选中格改用更亮一档，层次才对 */
+:root[data-theme="dark"] .seg button.on { background: var(--line-hover); }
 
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border-soft); margin-top: 16px; overflow-x: auto; scrollbar-width: none; }
 .tabs button { height: 40px; padding: 0 12px; border: 0; background: transparent; font-size: 14px; color: var(--fg-2); border-bottom: 2px solid transparent; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 500; }
@@ -352,7 +359,7 @@ body.drawer-open .drawer-mask { display: block; }
 body:has(.console.collapsed) .proto { left: 80px; }
 .proto span { color: var(--on-dark-muted); padding: 0 8px; }
 .proto button { border: 0; background: transparent; color: var(--on-dark); padding: 5px 9px; border-radius: 6px; font-size: 12px; }
-.proto button.on { background: var(--dark-2); color: #fff; box-shadow: inset 0 0 0 1px #3B3734; }
+.proto button.on { background: var(--dark-2); color: #fff; box-shadow: inset 0 0 0 1px var(--line-dark); }
 
 .sb-mask { display: none; }
 
@@ -375,6 +382,23 @@ body:has(.console.collapsed) .proto { left: 80px; }
   --sh-card: 0 1px 2px rgba(0,0,0,.25), 0 4px 14px rgba(0,0,0,.2);
   --sh-pop: 0 2px 6px rgba(0,0,0,.3), 0 14px 36px rgba(0,0,0,.45);
 }
+
+/* 未开通 AI 的账号（?ai=off） */
+body.ai-off [data-ai="on"], body:not(.ai-off) [data-ai="off"] { display: none !important; }
+.ai-note { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border: 1px solid var(--accent-line); background: var(--accent-2); border-radius: 12px; }
+.ai-note > .ic { width: 20px; height: 20px; color: var(--primary); flex: none; margin-top: 2px; }
+.ai-note b { display: block; font-size: 15px; }
+.ai-note p { margin: 4px 0 10px; color: var(--fg-2); font-size: 14px; }
+.sb-item .lock { margin-left: auto; color: var(--mfg); display: grid; }
+.sb-item .lock .ic { width: 14px; height: 14px; }
+.sb-ai { margin: 0 10px 8px; padding: 8px 10px; border-radius: 8px; background: var(--accent-2); border: 1px solid var(--accent-line); font-size: 13px; color: var(--fg-2); display: flex; gap: 8px; align-items: center; }
+.sb-ai > .ic { width: 16px; height: 16px; color: var(--primary); flex: none; }
+.sb-ai a { color: var(--primary); font-weight: 500; }
+.console.collapsed .sb-ai { justify-content: center; padding: 8px 0; }
+body.ai-off .pill.use { display: none; }
+
+/* 手机底栏：只在 ≤640 出现，占主区最下一行，不盖内容 */
+.tabbar { display: none; }
 @media (max-width: 1180px) { :root { --rw: 288px; } .gsearch { width: 220px; } }
 /* ≤1080：详情栏改为底部抽屉；信息栏落到主栏下方 */
 @media (max-width: 1080px) {
@@ -425,5 +449,12 @@ body:has(.console.collapsed) .proto { left: 80px; }
   .proto { left: auto; right: 8px; bottom: 8px; }
   .ask-pill .lbl { display: none; }
   .ask-pill { width: 36px; padding: 0; justify-content: center; }
+  .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); flex: none; background: var(--card); border-top: 1px solid var(--border-soft); padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar a { height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; color: var(--mfg); position: relative; }
+  .tabbar a .ic { width: 20px; height: 20px; }
+  .tabbar a.on { color: var(--primary); font-weight: 600; }
+  .tabbar em { position: absolute; top: 6px; left: calc(50% + 6px); font-style: normal; font-size: 12px; line-height: 16px; min-width: 16px; padding: 0 4px; border-radius: 999px; background: var(--primary); color: var(--on-primary); text-align: center; }
+  .proto { bottom: 72px; }
+  .toast { bottom: 76px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

@@ -23,7 +23,7 @@
       <div class="ph-t"><h1>资料库</h1><div class="lsum"><span>资料<b>14</b></span><span>笔记<b>38</b></span><span class="use">已用 186 MB / 2 GB<span class="bar"><i style="width:9%"></i></span></span></div></div>
       <div class="ph-act"><button class="btn btn-outline btn-sm" id="wNote"><i data-i="pen"></i>写笔记</button><button class="btn btn-primary btn-sm" id="imp"><i data-i="upload"></i>导入资料</button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
     </div>
-    <div class="tabs" id="tabs"><button class="on" data-t="docs">资料 <em>14</em></button><button data-t="notes">笔记本 <em>38</em></button><button data-t="write">写作 <em>2</em></button><button data-t="kb">知识库 <em>3</em></button></div>
+    <div class="tabs" id="tabs"><button class="on" data-t="docs">资料 <em>14</em></button><button data-t="notes">笔记本 <em>38</em></button><button data-t="write">写作 <em>2</em></button><button data-t="kb">知识库 <em>4</em></button></div>
     <div class="toolbar">
       <select class="fsel" aria-label="科目"><option>全部科目</option><option>高等数学</option><option>线性代数</option><option>概率论</option><option>没分科目的</option></select>
       <select class="fsel" aria-label="类型" id="ftype"><option>全部类型</option><option>文件</option><option>网页</option><option>视频</option></select>
@@ -31,6 +31,20 @@
       <div class="seg" style="margin-left:auto"><button class="on">最近打开</button><button>名称</button></div>
     </div>
     <div class="tblwrap" data-st="ready"><table class="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table><div class="tfoot"><span id="cnt"></span><span>导师回答问题时会引用这里的资料，并标出出处</span></div></div>
+    <div id="kbx" style="display:none">
+      <section class="panel"><div class="panel-h"><h3>知识引擎</h3><span class="mfg" style="font-size:13px">新建知识库时选一个；不同知识库可以用不同的引擎</span></div><div class="panel-b" style="padding:0">
+        <table class="tbl"><tbody>
+          <tr><td class="t2"><b>图谱和向量</b><small>本地 · 资料不离开这台电脑 · 适合教材和讲义这类概念多、互相引用的资料</small></td><td class="hm">3 个知识库在用</td><td class="r"><span class="tag tag-ok">能用</span></td></tr>
+          <tr><td class="t2"><b>按目录找页码</b><small>本地 · 不切块，适合长 PDF 和真题汇编</small></td><td class="hm">1 个在用</td><td class="r"><span class="tag tag-ok">能用</span></td></tr>
+          <tr><td class="t2"><b>学校服务器</b><small>管理员配置 · 能识别扫描件和表格</small></td><td class="hm">1 个在用</td><td class="r"><span class="tag tag-acc">连接不稳定</span></td></tr>
+          <tr><td class="t2"><b>腾讯 ima</b><small>云端 · 把你在 ima 里整理的资料接进来</small></td><td class="hm">—</td><td class="r"><button class="btn btn-outline btn-xs" onclick="DT.toast('登录 ima 账号后就能选资料')">连接</button></td></tr>
+        </tbody></table></div></section>
+      <section class="panel"><div class="panel-h"><h3>外部知识源</h3><span class="mfg" style="font-size:13px">别的软件里的资料直接接进来查，不用重新导入</span></div><div class="panel-b" style="padding:0">
+        <table class="tbl"><tbody>
+          <tr><td class="t2"><b>MarginNote 学习集</b><small>摘录、脑图和卡片都能被查到</small></td><td class="r"><button class="btn btn-primary btn-xs" onclick="DT.toast('选这台电脑上的 MarginNote 4 学习集')">连接</button></td></tr>
+          <tr><td class="t2"><b>离线百科</b><small>已挂载 1 个：中文维基百科 · 数学与自然科学（2.1 GB）</small></td><td class="r"><button class="btn btn-outline btn-xs" onclick="DT.toast('选一个 ZIM 文件')">再加一个</button></td></tr>
+        </tbody></table></div></section>
+    </div>
     <div class="tblwrap" data-st="empty"><div class="empty"><div class="ei"><i data-i="library"></i></div><b>还没有资料</b><p>导入 PDF、Word、Markdown、图片、网页或视频链接。打开就能边读边问，导师也会用它们出题。</p><div class="acts"><button class="btn btn-primary btn-sm">导入资料</button><button class="btn btn-outline btn-sm">写一条笔记</button></div></div></div>
   </main>
   <aside class="side detail" id="det" aria-label="详情"></aside>
@@ -53,7 +67,7 @@
   const DATA = {
     docs: { head: "<tr><th>名称</th><th class='hm'>科目</th><th class='hm'>读到</th><th class='r hm'>划线</th><th class='r'>最近打开</th></tr>", rows: [
       { id: "d1", ic: "file", n: "高等数学-函数与极限.md", sub: "Markdown · 12 页", s: "高等数学", c: "calc", p: 40, h: 3, t: "昨天", prev: "1.2 函数的极限　设函数 f(x) 在点 x₀ 的某去心邻域内有定义。如果存在常数 A，对任意给定的正数 ε，总存在正数 δ……", open: "study.html#doc" },
-      { id: "d2", ic: "play", n: "极限的直观理解", sub: "视频 · 18 分钟 · 自动生成字幕", s: "高等数学", c: "calc", p: 35, h: 0, t: "周日", prev: "0:00 从数列说起　6:20 函数靠近一个点　11:05 sin x / x 的图像", open: "study.html#doc" },
+      { id: "d2", ic: "play", n: "极限的直观理解", sub: "视频 · 18 分钟 · 自动生成字幕", s: "高等数学", c: "calc", p: 35, h: 0, t: "周日", prev: "0:00 从数列说起　6:20 函数靠近一个点　11:05 sin x / x 的图像", open: "study.html#video" },
       { id: "d3", ic: "file", n: "线性代数-第五章.pdf", sub: "PDF · 48 页", s: "线性代数", c: "linalg", p: 0, h: 0, t: "12 月 15 日", prev: "第五章 相似矩阵及二次型　§1 向量的内积、长度及正交性……", open: "study.html#doc" },
       { id: "d4", ic: "file", n: "条件概率例题.docx", sub: "Word · 6 页", s: "概率论", c: "prob", p: 100, h: 2, t: "12 月 13 日", prev: "例 1　袋中有 5 个红球 3 个白球，不放回地取两次……", open: "study.html#doc" },
       { id: "d5", ic: "link", n: "MIT 18.01 Lecture 3", sub: "网页 · ocw.mit.edu", s: "没分科目", c: "oth", p: 10, h: 0, t: "12 月 10 日", prev: "Derivatives of products, quotients, sine, and cosine……", open: "study.html#doc" },
@@ -68,10 +82,11 @@
       { id: "w1", ic: "pen", n: "用自己的话讲一遍：什么是极限", sub: "和导师一起写，导师给了 2 条修改建议", words: "820 字", t: "今天" },
       { id: "w2", ic: "pen", n: "考研数学复习计划", sub: "草稿", words: "1,240 字", t: "12 月 1 日" },
     ] },
-    kb: { head: "<tr><th>知识库</th><th class='hm'>资料</th><th class='hm'>状态</th><th class='r'>更新</th></tr>", rows: [
-      { id: "k1", ic: "db", n: "考研数学一", sub: "回答问题时默认先查这里", cntd: "9 份", st: '<span class="tag tag-ok">能用</span>', t: "今天" },
-      { id: "k2", ic: "db", n: "线性代数笔记", sub: "", cntd: "4 份", st: '<span class="tag tag-acc">正在整理，还要 2 分钟</span>', t: "刚刚" },
-      { id: "k3", ic: "db", n: "真题", sub: "", cntd: "1 份", st: '<span class="tag tag-ok">能用</span>', t: "12 月 10 日" },
+    kb: { head: "<tr><th>知识库</th><th class='hm'>资料</th><th class='hm'>引擎</th><th>状态</th><th class='r'>更新</th></tr>", rows: [
+      { id: "k1", ic: "db", n: "考研数学一", sub: "默认 · 回答问题时先查这里", cntd: "9 份", eng: "本地 · 图谱和向量", st: '<span class="tag tag-ok">能用</span>', t: "今天", state: "ok" },
+      { id: "k2", ic: "db", n: "考研英语外刊精读", sub: "私有", cntd: "24 篇", eng: "本地 · 图谱和向量", st: '<span class="tag tag-acc">正在更新 15 / 24</span>', t: "刚刚", state: "run" },
+      { id: "k3", ic: "db", n: "线代讲义扫描版", sub: "私有", cntd: "2 份", eng: "学校服务器 · 能识别扫描件", st: '<span class="tag tag-err">1 份没整理好</span>', t: "今天 09:12", state: "fail" },
+      { id: "k4", ic: "db", n: "高等数学 · 同济七版（上册）", sub: "来自学习市场 · 只读", cntd: "412 页", eng: "本地 · 按目录找页码", st: '<span class="tag tag-ok">能用</span>', t: "11 月 20 日", state: "ok", ro: 1 },
     ] },
   };
   let tab = "docs", sel = "d1";
@@ -87,10 +102,12 @@
       const row = tab === "docs" ? nm + sub + `<td class="hm"><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="width:80px"><i style="width:${r.p}%"></i></span><span class="mfg" style="font-size:12px">${r.p}%</span></span></td><td class="r hm">${r.h || '<span class="mfg">—</span>'}</td><td class="r nowrap">${r.t}</td>`
         : tab === "notes" ? nm + sub + `<td class="hm mfg">${r.from}</td><td class="r nowrap">${r.t}</td>`
         : tab === "write" ? nm + `<td class="hm">${r.words}</td><td class="r nowrap">${r.t}</td>`
-        : nm + `<td class="hm">${r.cntd}</td><td class="hm">${r.st}</td><td class="r nowrap">${r.t}</td>`;
+        : nm + `<td class="hm">${r.cntd}</td><td class="hm mfg">${r.eng}</td><td>${r.st}</td><td class="r nowrap">${r.t}</td>`;
       return `<tr class="click ${r.id === sel ? "sel" : ""}" data-id="${r.id}">${row}</tr>`;
     }).join("") || `<tr><td colspan="5"><div class="empty" style="padding:40px 0"><div class="ei">${I("search")}</div><b>没找到「${q}」</b><p>换个关键词，或者问导师：它会在全部资料里找。</p></div></td></tr>`;
     document.getElementById("cnt").textContent = `共 ${L.length} 项`;
+    document.getElementById("kbx").style.display = tab === "kb" ? "" : "none";
+    document.querySelector('.tblwrap[data-st="ready"] .tfoot span:last-child').textContent = tab === "kb" ? "问导师时会查这里，回答带出处" : "导师回答问题时会引用这里的资料，并标出出处";
     tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => pick(tr.dataset.id, true)));
     pick(sel);
   }
@@ -103,8 +120,11 @@
       <div class="dsec"><h4>用它做点什么</h4><div class="dacts"><button class="btn btn-outline btn-xs" data-t="导师在用这份资料出题">出几道题</button><button class="btn btn-outline btn-xs" data-t="已放进我的学习 → ${r.s}">放进我的学习</button><button class="btn btn-outline btn-xs" data-t="已加入知识库「考研数学一」">加入知识库</button></div></div>
       <div class="dsec"><div class="kv"><span>科目</span><span>${r.s}</span><span>导入</span><span>12 月 1 日</span><span>大小</span><span>2.4 MB</span></div><div class="dacts" style="margin-top:12px"><button class="btn btn-ghost btn-xs" data-t="已删除，30 天内可以在回收站找回">删除</button></div></div>`;
     else if (tab === "notes") body = `<div class="dsec"><h4>内容</h4><p style="font-size:15px">${r.n}${r.sub ? "。" + r.sub : ""}</p></div><div class="dsec"><div class="kv"><span>来自</span><span>${r.from}</span><span>科目</span><span>${r.s}</span><span>时间</span><span>${r.t}</span></div></div><div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" data-t="做成记忆卡片了">做成记忆卡片</button><button class="btn btn-outline btn-xs" data-t="已导出到 Anki">导出到 Anki</button><button class="btn btn-ghost btn-xs" data-t="已删除">删除</button></div></div>`;
-    else if (tab === "write") body = `<div class="dsec"><h4>导师的建议<small>2 条</small></h4><div class="hlrow">第一段「越来越接近」不够准，可以加一句：不一定能等于。<small>第 1 段</small></div><div class="hlrow">举一个 sin x / x 的例子会更好懂。<small>第 2 段</small></div><button class="btn btn-primary btn-block" style="margin-top:8px" onclick="DT.toast('写作页还没画')">接着写</button></div>`;
-    else body = `<div class="dsec"><h4>里面的资料<small>${r.cntd}</small></h4><p class="mfg" style="font-size:13px">高等数学-函数与极限.md、线性代数-第五章.pdf、条件概率例题.docx 等</p></div><div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" data-t="选资料加进这个知识库">加资料</button><button class="btn btn-outline btn-xs" data-t="已设为默认">设为默认</button></div></div>`;
+    else if (tab === "write") body = `<div class="dsec"><h4>导师的建议<small>2 条</small></h4><div class="hlrow">第一段「越来越接近」不够准，可以加一句：不一定能等于。<small>第 1 段</small></div><div class="hlrow">举一个 sin x / x 的例子会更好懂。<small>第 2 段</small></div><a class="btn btn-primary btn-block" style="margin-top:8px" href="writing.html">接着写</a></div>`;
+    else body = `${r.state === "fail" ? `<div class="dsec"><div class="notice" style="margin:0;background:var(--err-bg);border-color:var(--err-line);color:var(--err)">第 2 份 PDF 的文字识别超时，学校服务器没有响应。已整理好的第 1 份照常能查。</div><div class="dacts" style="margin-top:10px"><button class="btn btn-primary btn-xs" data-t="重新整理第 2 份，好了会通知你">重试</button><a class="btn btn-outline btn-xs" href="kb.html#log">看任务日志</a></div></div>` : r.state === "run" ? `<div class="dsec"><h4>正在更新<small>还要约 3 分钟</small></h4><div class="bar"><i style="width:62%"></i></div><p class="mfg" style="font-size:13px;margin-top:8px">更新期间，已整理好的部分照常能查。</p></div>` : ""}
+      <div class="dsec"><a class="btn btn-primary btn-block" href="kb.html${r.ro ? "?ro=1" : ""}">打开知识库</a></div>
+      <div class="dsec"><div class="kv"><span>资料</span><span>${r.cntd}</span><span>引擎</span><span>${r.eng}</span><span>谁能用</span><span>${r.ro ? "作者维护，你只能查" : r.sub.includes("私有") ? "只有你" : "只有你"}</span><span>默认</span><span>${r.id === "k1" ? "是，问导师时先查它" : r.ro ? "—" : '<button class="alink" data-t="设好了，问导师时先查它">设为默认</button>'}</span></div></div>
+      ${r.ro ? '<div class="dsec"><p class="mfg" style="font-size:13px">这个知识库来自学习市场，由作者维护，你不能往里加资料。</p></div>' : '<div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" data-t="选资料加进来，加完自动整理">加资料</button><button class="btn btn-ghost btn-xs" data-t="删除前会再问你一次">删除</button></div></div>'}`;
     det.innerHTML = `<div class="dhead"><div class="t"><h2>${r.n}</h2><button class="ib dclose" aria-label="关闭">${I("close")}</button></div><div class="m">${r.sub || ""}</div></div>${body}`;
     det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
     det.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登录 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  body { overflow: auto; }
+  .auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; }
+  /* 左：深色品牌区。只讲在这里怎么学，不放其他学习者的动态 */
+  .brandside { background: var(--dark); color: var(--on-dark); padding: 40px 56px; display: flex; flex-direction: column; }
+  .brandside .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; letter-spacing: -.015em; color: var(--on-dark); }
+  .brandside .brand img { width: 26px; height: 26px; }
+  .brandside .brand em { font-style: normal; color: var(--on-dark-accent); }
+  .brandside .mid { flex: 1; display: flex; flex-direction: column; justify-content: center; max-width: 460px; }
+  .brandside h2 { font-size: 32px; line-height: 1.35; font-weight: 600; letter-spacing: -.01em; }
+  .brandside .sub { color: var(--on-dark-muted); font-size: 15px; margin-top: 10px; }
+  .loop { margin-top: 32px; display: grid; gap: 2px; border: 1px solid var(--line-dark); border-radius: 12px; overflow: hidden; }
+  .loop div { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 14px 16px; background: var(--dark-2); }
+  .loop i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--line-dark); color: var(--on-dark-accent); display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+  .loop b { display: block; font-weight: 500; }
+  .loop small { color: var(--on-dark-muted); font-size: 13px; }
+  .brandside .foot { color: var(--on-dark-muted); font-size: 12px; }
+
+  /* 右：表单 */
+  .formside { display: grid; place-items: center; padding: 40px 24px; position: relative; }
+  .form { width: 380px; max-width: 100%; }
+  .form h1 { font-size: 28px; line-height: 1.3; font-weight: 600; }
+  .form .lead { color: var(--mfg); font-size: 15px; margin: 6px 0 24px; }
+  .form .seg { width: 100%; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 20px; }
+  .fld { margin-bottom: 14px; }
+  .fld label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+  .inp { height: 44px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid var(--input); border-radius: 8px; background: var(--card); }
+  .inp:hover { border-color: var(--line-hover); }
+  .inp:focus-within { border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }
+  .inp .ic { width: 16px; height: 16px; color: var(--mfg); flex: none; }
+  .inp input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; color: var(--fg); }
+  .inp button { border: 0; background: transparent; color: var(--mfg); font-size: 13px; padding: 4px; border-radius: 6px; }
+  .inp button:hover { color: var(--fg); }
+  .fld.bad .inp { border-color: var(--err); }
+  .fld .why { display: none; color: var(--err); font-size: 13px; margin-top: 6px; }
+  .fld.bad .why { display: block; }
+  .row2 { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin: 4px 0 20px; }
+  .row2 label { display: flex; gap: 6px; align-items: center; color: var(--fg-2); }
+  .row2 a { color: var(--primary); font-weight: 500; }
+  .go { width: 100%; height: 44px; font-size: 15px; }
+  .alt { text-align: center; color: var(--mfg); font-size: 13px; margin-top: 16px; }
+  .alert { display: none; gap: 8px; padding: 10px 12px; border-radius: 8px; background: var(--err-bg); border: 1px solid var(--err-line); color: var(--err); font-size: 13px; margin-bottom: 16px; }
+  .alert.on { display: flex; }
+  .reg { display: none; }
+  .form.is-reg .reg { display: block; }
+  .form.is-reg .login-only { display: none; }
+  .tt { position: absolute; right: 20px; bottom: 20px; }
+  @media (max-width: 960px) {
+    .auth { grid-template-columns: 1fr; }
+    .brandside { padding: 24px; }
+    .brandside .mid, .brandside .foot { display: none; }
+    .formside { align-items: start; padding: 32px 20px 80px; }
+  }
+</style>
+</head>
+<body>
+<div class="auth">
+  <section class="brandside" aria-label="DeepTutor">
+    <a class="brand" href="index.html"><img src="../../../web/public/logo-ver2.png" alt=""><span>Deep<em>Tutor</em></span></a>
+    <div class="mid">
+      <h2>学一点，懂一点，<br>错过的题记得住。</h2>
+      <p class="sub">导师知道你学到哪、错在哪，按你的节奏往下带。</p>
+      <div class="loop">
+        <div><i>1</i><span><b>边读边问</b><small>讲义、课程、你导入的资料，看不懂的地方选中就能问</small></span></div>
+        <div><i>2</i><span><b>错的题自动收好</b><small>每道错题记下原因，归到对应的知识点</small></span></div>
+        <div><i>3</i><span><b>到期再做一遍</b><small>答对往后推，答错明天再来，连续答对两次算练会</small></span></div>
+      </div>
+    </div>
+    <div class="foot">DeepTutor · 学习平台</div>
+  </section>
+
+  <section class="formside">
+    <form class="form" id="f" novalidate>
+      <h1 id="ttl">欢迎回来</h1>
+      <p class="lead" id="lead">登录后接着上次学到的地方。</p>
+      <div class="seg" data-own role="tablist" aria-label="登录或注册"><button type="button" class="on" data-m="login" role="tab" aria-selected="true">登录</button><button type="button" data-m="reg" role="tab" aria-selected="false">注册</button></div>
+      <div class="alert" id="alert" role="alert"></div>
+      <div class="fld reg"><label for="nm">名字</label><div class="inp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><input id="nm" autocomplete="name" placeholder="别人在学习市场里看到的名字"></div><div class="why">写一个名字</div></div>
+      <div class="fld" id="fe"><label for="em">邮箱</label><div class="inp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg><input id="em" type="email" autocomplete="email" placeholder="you@example.com"></div><div class="why">邮箱格式不对，少了 @ 或后缀</div></div>
+      <div class="fld" id="fp"><label for="pw">密码</label><div class="inp"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><input id="pw" type="password" autocomplete="current-password" placeholder="至少 8 位"><button type="button" id="eye" aria-pressed="false">显示</button></div><div class="why">密码至少 8 位</div></div>
+      <div class="row2 login-only"><label><input type="checkbox" checked>记住我</label><a href="#" id="forgot">忘记密码</a></div>
+      <p class="reg mfg" style="font-size:13px;margin:4px 0 20px">注册后就是学习者。做了课程或学习路线、上架到学习市场，你就是它的作者。</p>
+      <button class="btn btn-primary go" id="go" type="submit">登录</button>
+      <p class="alt login-only">还没有账号？<a href="#" id="toReg" style="color:var(--primary);font-weight:500">注册一个</a></p>
+    </form>
+    <button class="ib line tt" id="tt" type="button"></button>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<div class="proto"><span>原型状态</span><button class="on" data-s="ok">正常</button><button data-s="wrong">密码不对</button><button data-s="down">服务连不上</button></div>
+<script>
+  const $ = (s) => document.querySelector(s), f = $("#f");
+  let mode = "login", scenario = "ok";
+  function setMode(m) {
+    mode = m; f.classList.toggle("is-reg", m === "reg");
+    f.querySelectorAll(".seg button").forEach((b) => { b.classList.toggle("on", b.dataset.m === m); b.setAttribute("aria-selected", b.dataset.m === m); });
+    $("#ttl").textContent = m === "reg" ? "注册账号" : "欢迎回来";
+    $("#lead").textContent = m === "reg" ? "注册后去学习市场挑内容，或者告诉导师你想学什么。" : "登录后接着上次学到的地方。";
+    $("#go").textContent = m === "reg" ? "注册并开始学习" : "登录";
+    $("#pw").autocomplete = m === "reg" ? "new-password" : "current-password";
+    $("#alert").classList.remove("on"); f.querySelectorAll(".fld").forEach((x) => x.classList.remove("bad"));
+  }
+  f.querySelectorAll(".seg button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.m)));
+  $("#toReg").addEventListener("click", (e) => { e.preventDefault(); setMode("reg"); });
+  $("#forgot").addEventListener("click", (e) => { e.preventDefault(); toast("重设密码的链接发到你的邮箱了"); });
+  $("#eye").addEventListener("click", (e) => { const show = $("#pw").type === "password"; $("#pw").type = show ? "text" : "password"; e.currentTarget.textContent = show ? "隐藏" : "显示"; e.currentTarget.setAttribute("aria-pressed", show); });
+  // 即时校验：离开输入框时检查
+  $("#em").addEventListener("blur", () => $("#fe").classList.toggle("bad", !!$("#em").value && !/^\S+@\S+\.\S+$/.test($("#em").value)));
+  $("#pw").addEventListener("blur", () => $("#fp").classList.toggle("bad", !!$("#pw").value && $("#pw").value.length < 8));
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const okE = /^\S+@\S+\.\S+$/.test($("#em").value), okP = $("#pw").value.length >= 8;
+    $("#fe").classList.toggle("bad", !okE); $("#fp").classList.toggle("bad", !okP);
+    if (!okE) return $("#em").focus(); if (!okP) return $("#pw").focus();
+    const al = $("#alert");
+    if (scenario === "wrong" && mode === "login") { al.textContent = "邮箱或密码不对。连续错 5 次会锁 15 分钟，可以点「忘记密码」重设。"; al.classList.add("on"); return; }
+    if (scenario === "down") { al.textContent = "连不上服务，可能是网络断了。你的学习记录不受影响，稍后再试。"; al.classList.add("on"); return; }
+    const b = $("#go"); b.disabled = true; b.textContent = mode === "reg" ? "正在注册…" : "正在登录…";
+    setTimeout(() => { location.href = "index.html"; }, 700);
+  });
+  function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), 2400); }
+  // 主题按钮：没有导航的页面放右下角
+  const tt = $("#tt");
+  const paint = () => { const dark = document.documentElement.dataset.theme === "dark"; tt.innerHTML = dark ? '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></svg>' : '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.5A9 9 0 1 1 11.5 3a7 7 0 0 0 9.5 9.5z"/></svg>'; tt.title = dark ? "切换到浅色" : "切换到深色"; tt.setAttribute("aria-label", tt.title); };
+  tt.addEventListener("click", () => DTTheme.toggle()); DTTheme.onChange(paint); paint();
+  document.querySelectorAll(".proto button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".proto button").forEach((x) => x.classList.toggle("on", x === b)); scenario = b.dataset.s; $("#alert").classList.remove("on"); }));
+</script>
+</body>
+</html>

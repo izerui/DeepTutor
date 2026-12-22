@@ -58,12 +58,66 @@
   .note { padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 8px; font-size: 14px; margin-bottom: 8px; }
   .note small { display: block; font-size: 12px; color: var(--mfg); margin-top: 4px; }
   .view { display: none; } .view.on { display: block; }
+  /* 阅读：左边目录，右边正文 */
+  .reader { display: grid; grid-template-columns: 188px minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 16px; }
+  .toc { position: sticky; top: 0; font-size: 13px; }
+  .toc a { display: flex; justify-content: space-between; gap: 6px; padding: 6px 10px; border-radius: 6px; color: var(--fg-2); }
+  .toc a:hover { background: var(--muted); }
+  .toc a.on { background: var(--accent); color: var(--fg); font-weight: 600; box-shadow: inset 3px 0 0 var(--primary); }
+  .toc a small { color: var(--mfg); font-weight: 400; font-size: 12px; }
+  .toc .tt { font-size: 12px; color: var(--mfg); padding: 0 10px 6px; }
+  .rbar { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 12px; border-bottom: 1px solid var(--border-soft); }
+  .rbar .mfg { font-size: 13px; margin-right: auto; }
+  .paperc { transition: background .2s var(--ease); }
+  .paperc.warm { background: var(--accent-2); }
+  .paperc .prose { padding: 20px 28px 28px; }
+  .paperc.big .prose { font-size: 18px; }
+  .paperc h3 { font-size: 18px; color: var(--fg); margin: 4px 0 10px; }
+  /* 两种划线：黄色批注、绿色划线（和正式阅读器一致） */
+  .mk-y { background: color-mix(in srgb, var(--s-prob) 30%, transparent); border-radius: 2px; }
+  .mk-g { border-bottom: 2px solid var(--ok); background: var(--ok-bg); }
+  .mk-y[data-note]::after { content: "注"; font: 600 12px/1 var(--sans); color: var(--warn); vertical-align: super; margin-left: 1px; }
+  .pop { position: fixed; z-index: 50; display: none; gap: 2px; background: var(--dark); border-radius: 8px; padding: 3px; box-shadow: var(--sh-pop); }
+  .pop.on { display: flex; }
+  .pop button { border: 0; background: transparent; color: var(--on-dark); font-size: 13px; padding: 5px 9px; border-radius: 6px; white-space: nowrap; display: inline-flex; gap: 5px; align-items: center; }
+  .pop button:hover { background: var(--dark-2); }
+  .pop i.sw2 { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .ann { padding: 10px 12px; border-left: 3px solid var(--s-prob); background: var(--card); border-radius: 0 8px 8px 0; margin-bottom: 8px; font-size: 14px; border-top: 1px solid var(--border-soft); border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); cursor: pointer; }
+  .ann.g { border-left-color: var(--ok); }
+  .ann small { display: block; color: var(--mfg); font-size: 12px; margin-top: 4px; }
+  .ann .nt { display: block; margin-top: 6px; color: var(--fg); }
+  .agrp { font-size: 12px; color: var(--mfg); margin: 12px 0 6px; }
+  .agrp:first-child { margin-top: 0; }
+  /* 书里的交互插图：拖动向量看矩阵怎么拉伸 */
+  .fig { display: grid; grid-template-columns: 260px 1fr; gap: 20px; align-items: center; margin: 16px 0; padding: 16px; border-radius: 10px; background: var(--muted-2); border: 1px solid var(--border-soft); }
+  .fig svg { width: 100%; height: auto; background: var(--card); border-radius: 8px; border: 1px solid var(--border-soft); touch-action: none; }
+  .fig .cap { font-size: 14px; color: var(--fg-2); }
+  .fig .cap b { color: var(--fg); }
+  .fig input[type=range] { width: 100%; accent-color: var(--primary); }
+  .fig .read { font: 15px "Times New Roman", serif; margin-top: 8px; color: var(--fg); }
+  .fig .yes { color: var(--ok); font-weight: 600; font-family: var(--sans); font-size: 13px; }
+  /* 视频 */
+  .player { position: relative; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: center/cover url('../../../web/public/illustrations/calculus.webp'); margin-top: 16px; }
+  .player::after { content: ""; position: absolute; inset: 0; background: rgba(27,24,22,.35); }
+  .player .pl { position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; border: 0; background: var(--card); color: var(--primary); display: grid; place-items: center; box-shadow: var(--sh-pop); }
+  .player .pl .ic { width: 26px; height: 26px; }
+  .tline { position: relative; height: 6px; border-radius: 3px; background: var(--muted); margin: 14px 0 6px; }
+  .tline i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; background: var(--primary); }
+  .tline b { position: absolute; top: -3px; width: 2px; height: 12px; background: var(--fg-2); }
+  .chap { display: flex; justify-content: space-between; font-size: 12px; color: var(--mfg); }
+  .cue { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 8px 12px; border-radius: 8px; font-size: 15px; cursor: pointer; color: var(--fg-2); }
+  .cue:hover { background: var(--muted-2); }
+  .cue.on { background: var(--accent); color: var(--fg); }
+  .cue span { font-variant-numeric: tabular-nums; color: var(--mfg); font-size: 13px; padding-top: 2px; }
+  @media (max-width: 860px) { .reader { grid-template-columns: 1fr; } .toc { position: static; display: flex; gap: 4px; overflow-x: auto; } .toc .tt { display: none; } .toc a { white-space: nowrap; } .fig { grid-template-columns: 1fr; } }
   @media (max-width: 640px) { .choices { grid-template-columns: repeat(2, 1fr); } .again { grid-template-columns: 1fr; } .stepbar span { display: none; } }
 </style>
 </head>
 <body data-page="learning" data-crumb="学习|我的学习>learning.html|极限与连续>learning.html#limits|第 3 关" data-ctx="两个重要极限，第 3 关">
 <div class="page">
   <main class="pmain">
+    <!-- 试读（学习市场）和审核预览（平台管理）共用这一页，在顶上说明处境 -->
+    <div class="notice" id="mode" style="display:none;margin:0 0 16px"></div>
     <!-- 学习路线一关 -->
     <div class="view on" id="v-lesson"><div class="sheet">
       <div class="ph">
@@ -94,7 +148,7 @@
         <div class="ans"><input id="a2" placeholder="写下你的答案" aria-label="第 2 题答案"><button class="btn btn-primary" id="go2">交上去</button></div>
         <div class="res" id="r2" role="status"></div>
       </section>
-      <div style="display:flex;justify-content:space-between;margin-top:16px"><a class="btn btn-ghost btn-sm" href="learning.html#limits">回到路线</a><button class="btn btn-outline btn-sm" disabled style="background:var(--muted);color:var(--mfg);border-color:var(--border)">还差 2 道才能去第 4 关</button></div>
+      <div style="display:flex;justify-content:space-between;margin-top:16px"><a class="btn btn-ghost btn-sm" href="learning.html#limits">回到路线</a><span class="mfg" style="font-size:14px;align-self:center">还差 2 道才能去第 4 关</span></div>
     </div></div>
 
     <!-- 课程一节 -->
@@ -104,16 +158,57 @@
       <div style="display:flex;gap:8px;margin-top:16px"><button class="btn btn-primary" onclick="DT.toast('第 2 节学完了，第 3 节放进明天的清单')">学完这一节</button><button class="btn btn-outline" onclick="DT.toast('收进笔记本了')">收进笔记本</button></div>
     </div></div>
 
-    <!-- 资料阅读 -->
-    <div class="view" id="v-doc"><div class="sheet">
-      <div class="ph"><div class="ph-t"><h1>高等数学-函数与极限.md</h1><div class="lsum"><span>资料</span><span>读到<b>40%</b></span><span>划线<b>3</b></span></div></div><div class="ph-act"><button class="btn btn-outline btn-sm" onclick="DT.toast('导师在用这份资料出题')">用这份出题</button><button class="btn btn-outline btn-sm tbtn" aria-pressed="true"><i data-i="tutor"></i>导师</button></div></div>
-      <section class="panel"><div class="panel-b prose" style="font-size:16px"><h3 style="font-size:18px;color:var(--fg);margin-bottom:8px">1.2 函数的极限</h3><p>设函数 f(x) 在点 x₀ 的某去心邻域内有定义。如果存在常数 A，对任意给定的正数 ε，总存在正数 δ，使得当 0 &lt; |x − x₀| &lt; δ 时，<span class="hl">都有 |f(x) − A| &lt; ε</span>，那么 A 就叫做 f(x) 当 x→x₀ 时的极限。</p><p>这个定义的意思是：不管你要求 f(x) 和 A 多接近，只要 x 足够接近 x₀，就能做到。ε 是要求，δ 是回应。</p></div></section>
+    <!-- 资料阅读：目录 + 正文，选中文字可以划线、批注、问导师 -->
+    <div class="view" id="v-doc"><div class="sheet" style="max-width:1000px">
+      <div class="ph"><div class="ph-t"><h1>高等数学-函数与极限.md</h1><div class="lsum"><span>资料</span><span>读到<b>40%</b></span><span>划线<b id="annN">3</b></span></div></div><div class="ph-act"><button class="btn btn-outline btn-sm" data-ai="on" onclick="DT.toast('导师在用这份资料出题，出好放进错题本的练习卷')">用这份出题</button><button class="btn btn-outline btn-sm tbtn" aria-pressed="true"><i data-i="tutor"></i>导师</button></div></div>
+      <div class="reader">
+        <nav class="toc" aria-label="目录"><div class="tt">目录</div><a href="#doc">1.1 映射与函数<small>读完</small></a><a href="#doc" class="on">1.2 函数的极限<small>3</small></a><a href="#doc">1.3 两个重要极限<small></small></a><a href="#doc">1.4 无穷小的比较<small></small></a><a href="#doc">1.5 连续<small></small></a></nav>
+        <section class="panel paperc" id="paper" style="margin-top:0">
+          <div class="rbar"><span class="mfg">选中文字可以划线、写批注、问导师</span><div class="seg" data-own id="pc" aria-label="纸色"><button class="on" data-p="">默认</button><button data-p="warm">暖纸</button></div><button class="btn btn-ghost btn-xs" id="fz" aria-pressed="false">大字</button></div>
+          <div class="prose" id="docBody">
+            <h3>1.2 函数的极限</h3>
+            <p>设函数 f(x) 在点 x₀ 的某去心邻域内有定义。如果存在常数 A，对任意给定的正数 ε，总存在正数 δ，使得当 0 &lt; |x − x₀| &lt; δ 时，<span class="mk-y" data-a="1" data-note="ε 是要求，δ 是回应">都有 |f(x) − A| &lt; ε</span>，那么 A 就叫做 f(x) 当 x→x₀ 时的极限。</p>
+            <p>这个定义的意思是：不管你要求 f(x) 和 A 多接近，只要 x 足够接近 x₀，就能做到。<span class="mk-g" data-a="2">ε 是要求，δ 是回应。</span></p>
+            <p>注意定义里的「去心」：我们只关心 x 靠近 x₀ 时的情况，<span class="mk-g" data-a="3">f(x) 在 x₀ 这一点有没有定义、等于多少，都不影响极限。</span>这也是为什么 sin x / x 在 x = 0 没有定义，极限却存在。</p>
+            <p>判断极限不存在，通常看两件事：左右极限不相等，或者 f(x) 一直振荡、不靠近任何数。比如 sin(1/x) 在 x→0 时在 −1 和 1 之间来回跳，没有极限。</p>
+          </div>
+        </section>
+      </div>
     </div></div>
 
-    <!-- 书 -->
-    <div class="view" id="v-book"><div class="sheet">
+    <!-- 视频资料：播放区 + 可点的字幕 -->
+    <div class="view" id="v-video"><div class="sheet">
+      <div class="ph"><div class="ph-t"><h1>极限的直观理解</h1><div class="lsum"><span>视频</span><span>18 分钟</span><span>看到<b>35%</b></span></div></div><div class="ph-act"><button class="btn btn-outline btn-sm tbtn" aria-pressed="true"><i data-i="tutor"></i>导师</button></div></div>
+      <div class="player"><button class="pl" id="play" aria-label="播放"><i data-i="play"></i></button></div>
+      <div class="tline" aria-hidden="true"><i id="tp" style="width:35%"></i><b style="left:33%"></b><b style="left:61%"></b></div>
+      <div class="chap"><span>0:00 从数列说起</span><span>6:20 函数靠近一个点</span><span>11:05 sin x / x 的图像</span></div>
+      <section class="panel" style="margin-top:16px"><div class="panel-h"><h3>字幕</h3><span class="mfg" style="font-size:13px">自动生成 · 点一句跳到那里</span></div><div class="panel-b" id="cues" style="padding-top:8px"></div></section>
+    </div></div>
+
+    <!-- 书：章节 + 交互插图 + 随堂小题 -->
+    <div class="view" id="v-book"><div class="sheet" style="max-width:1000px">
       <div class="ph"><div class="ph-t"><h1>第 2 章：不改变方向的向量</h1><div class="lsum"><span><span class="sdot linalg"></span> 线性代数</span><span>特征值与特征向量</span><span>第<b>2 / 5</b>章</span></div></div><div class="ph-act"><button class="btn btn-outline btn-sm tbtn" aria-pressed="true"><i data-i="tutor"></i>导师</button></div></div>
-      <section class="panel"><div class="panel-b prose"><p>大多数向量被矩阵一乘，方向就变了。但有一些向量很特别：乘完以后只是被拉长或缩短，方向不变。<span class="hl">这样的向量叫特征向量，拉长的倍数叫特征值。</span></p><p>比如 diag(2, 3)：x 轴方向的向量被拉长 2 倍，y 轴方向被拉长 3 倍。所以它的特征值是 2 和 3。</p></div></section>
+      <div class="reader">
+        <nav class="toc" aria-label="章节"><div class="tt">这本书</div><a href="#book">1 矩阵在做什么<small>读完</small></a><a href="#book" class="on">2 不改变方向的向量<small>一半</small></a><a href="#book">3 怎么算特征值<small></small></a><a href="#book">4 对角化<small></small></a><a href="#book">5 练一练<small>10 题</small></a></nav>
+        <section class="panel paperc" style="margin-top:0"><div class="prose" id="bookBody">
+          <p>大多数向量被矩阵一乘，方向就变了。但有一些向量很特别：乘完以后只是被拉长或缩短，方向不变。<span class="mk-g">这样的向量叫特征向量，拉长的倍数叫特征值。</span></p>
+          <div class="fig">
+            <svg viewBox="-110 -110 220 220" id="vfig" role="img" aria-label="向量 v 和矩阵乘以 v 之后的向量">
+              <line x1="-100" y1="0" x2="100" y2="0" stroke="var(--border)" /><line x1="0" y1="-100" x2="0" y2="100" stroke="var(--border)" />
+              <line id="lv" x1="0" y1="0" x2="40" y2="-20" stroke="var(--mfg)" stroke-width="3" stroke-linecap="round" />
+              <line id="lav" x1="0" y1="0" x2="80" y2="-60" stroke="var(--primary)" stroke-width="3" stroke-linecap="round" />
+              <circle id="hv" cx="40" cy="-20" r="7" fill="var(--card)" stroke="var(--mfg)" stroke-width="2" />
+            </svg>
+            <div class="cap"><b>拖动灰色的点</b>改变向量 v，橙色是 A·v。A = diag(2, 3)。<br>转到哪个方向时，两条线重合？
+              <label class="flabel" for="ang" style="margin:12px 0 4px;font-size:13px">或者用滑块转 v</label><input type="range" id="ang" min="0" max="180" value="27" aria-label="向量 v 的角度">
+              <div class="read" id="rd"></div></div>
+          </div>
+          <p>比如 diag(2, 3)：x 轴方向的向量被拉长 2 倍，y 轴方向被拉长 3 倍。所以它的特征值是 2 和 3，特征向量就是两条坐标轴的方向。</p>
+          <div class="panel" style="margin:16px 0 0;box-shadow:none"><div class="panel-b"><div class="qh"><span>读完这一段 · 随堂小题</span><span>答错会收进错题本</span></div>
+            <p style="margin:8px 0 10px;color:var(--fg)">A = diag(2, 3)，向量 (1, 1) 是不是 A 的特征向量？</p>
+            <div class="dacts" id="bq"><button class="btn btn-outline btn-sm" data-v="0">是</button><button class="btn btn-outline btn-sm" data-v="1">不是</button></div><div class="res" id="bqr"></div></div></div>
+        </div></section>
+      </div>
     </div></div>
   </main>
 
@@ -135,13 +230,111 @@
       msgs: [["t", "昨天第 1 题你答了 0，我在讲义上用单位圆又讲了一遍，看图比看式子快。"], ["m", "所以 x 很小的时候，sin x 和 x 几乎一样大？", "引用讲义：弧长是 x，竖线是 sin x"], ["t", "对。第 2 题换成 sin 3x，你自己凑一下。"]], quick: ["给我一个提示", "再举个例子"] } },
     course: { name: "王一舟的小老师", ctx: "导数入门十分钟，第 2 节", crumb: ["导数入门十分钟", "learning.html#course", "第 2 节"], o: { msgs: [["t", "这一节把导数和你昨天学的极限接上了。你先说说：速度表上的数字，是怎么从「平均速度」变来的？"]], quick: ["直接告诉我", "和极限有什么关系"] } },
     doc: { name: "导师", ctx: "高等数学-函数与极限.md，1.2 节", crumb: ["高等数学-函数与极限.md", "library.html", "1.2 节"], o: { ref: "都有 |f(x) − A| < ε", msgs: [["m", "这句话怎么理解？", "都有 |f(x) − A| < ε"], ["t", "你提要求：要多近（ε）。我找范围：x 离 x₀ 多近就够了（δ）。只要每个 ε 我都能找到 δ，极限就是 A。"]], quick: ["举个具体数字", "出 3 道题"] } },
+    video: { name: "导师", ctx: "视频「极限的直观理解」，6:20", crumb: ["极限的直观理解", "library.html", "视频"], o: { msgs: [["t", "这段讲函数靠近一个点。看到哪里不懂，暂停直接问，我知道你停在哪一秒。"]], quick: ["这一段讲了什么", "出两道题考考我"] } },
     book: { name: "导师", ctx: "特征值与特征向量，第 2 章", crumb: ["特征值与特征向量", "learning.html#book", "第 2 章"], o: { msgs: [["t", "diag(2,3) 那道题你上次把特征向量写反了。读完这一段，再说说 x 轴方向的向量会变成什么。"]], quick: ["讲讲 diag(2,3)", "画个图"] } },
   };
   const h = location.hash.slice(1), v = V[h] ? h : "lesson", c = V[v];
+  window.addEventListener("hashchange", () => { if (V[location.hash.slice(1)]) location.reload(); });
   document.querySelectorAll(".view").forEach((x) => x.classList.toggle("on", x.id === "v-" + v));
   document.getElementById("tName").textContent = c.name; document.getElementById("tCtx").textContent = "正在看：" + c.ctx;
   document.querySelector(".crumb").innerHTML = `<span>学习</span>${DT.I("chev")}<a href="learning.html">我的学习</a>${DT.I("chev")}<a href="${c.crumb[1]}">${c.crumb[0]}</a>${DT.I("chev")}<b>${c.crumb[2]}</b>`;
-  DT.chat(document.getElementById("th"), document.getElementById("ft"), c.o);
+  // ?trial=1：从学习市场试读；?review=1：管理员审核时看完整内容
+  const qp = new URLSearchParams(location.search), mode = document.getElementById("mode");
+  if (qp.has("trial") || qp.has("review")) {
+    const trial = qp.has("trial");
+    mode.style.display = "flex";
+    mode.innerHTML = trial
+      ? `${DT.I("eye")}<span style="flex:1"><b>试读</b>：前 2 节可以看、可以做题，做题记录不保存。加入后从这里接着学。</span><a class="btn btn-primary btn-xs" href="market.html" id="tj">加入学习</a>`
+      : `${DT.I("admin")}<span style="flex:1"><b>审核预览</b>：这是学习者会看到的样子。题目答案照常显示，你的作答不记录。</span><a class="btn btn-outline btn-xs" href="admin.html">回到审核</a>`;
+    document.querySelector(".crumb").innerHTML = trial
+      ? `<span>发现</span>${DT.I("chev")}<a href="market.html">学习市场</a>${DT.I("chev")}<a href="market.html">${c.crumb[0]}</a>${DT.I("chev")}<b>试读</b>`
+      : `<span>管理</span>${DT.I("chev")}<a href="admin.html">平台管理</a>${DT.I("chev")}<a href="admin.html">审核上架</a>${DT.I("chev")}<b>${c.crumb[0]}</b>`;
+    document.getElementById("tj")?.addEventListener("click", (e) => { e.preventDefault(); DT.toast(`加入了，放在「我的学习」里`); setTimeout(() => (location.href = "study.html" + location.hash), 900); });
+    // 左栏高亮跟着来源走：试读算学习市场，审核预览算平台管理
+    document.querySelectorAll(".sb-item[href]").forEach((a) => { const on = a.getAttribute("href") === (trial ? "market.html" : "admin.html"); a.classList.toggle("on", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); });
+    document.querySelectorAll(".tabbar a").forEach((a) => a.classList.remove("on"));
+    document.querySelectorAll('.tutor-h .tabs button:not([data-r="chat"])').forEach((b) => (b.style.display = "none"));
+    document.querySelectorAll(".view .btn-primary").forEach((b) => b.addEventListener("click", (e) => { e.preventDefault(); e.stopImmediatePropagation(); DT.toast(trial ? "试读时不记进度，加入后接着学" : "审核预览不记录作答"); }, true));
+    c.o = null;
+    document.getElementById("th").innerHTML = `<div class="ai-note">${DT.I("tutor")}<div><b>${trial ? "加入后可以问" : "审核时不开对话"}</b><p>${trial ? "试读时小老师和导师都不回答。加入学习后，卡住的地方随时问。" : "要核对讲得对不对，看内容本身和题目答案就行。"}</p></div></div>`;
+    document.getElementById("ft").innerHTML = "";
+  }
+  if (c.o) DT.chat(document.getElementById("th"), document.getElementById("ft"), c.o);
+
+  // ---- 阅读、读书、视频 ----
+  const $ = (q) => document.querySelector(q), notesTab = document.querySelector('.tutor-h [data-r="notes"]'), notes = $("#notes");
+  const openSide = (tab) => { if (DT.narrow()) document.body.classList.add("sheet-on"); else document.body.classList.remove("side-off"); if (tab) document.querySelector(`.tutor-h [data-r="${tab}"]`).click(); };
+  function annList() {
+    const ms = [...document.querySelectorAll("#docBody [data-a]")];
+    $("#annN").textContent = ms.length; notesTab.innerHTML = `划线和批注 <em>${ms.length}</em>`;
+    notes.innerHTML = `<div class="agrp">1.2 函数的极限</div>` + ms.map((m) => `<div class="ann ${m.classList.contains("mk-g") ? "g" : ""}" data-a="${m.dataset.a}">${m.textContent}${m.dataset.note ? `<span class="nt">${m.dataset.note}</span>` : ""}<small>${m.classList.contains("mk-g") ? "绿色划线" : "黄色批注"}${m.dataset.when ? " · " + m.dataset.when : ""}</small></div>`).join("") + `<div class="agrp">1.1 映射与函数</div><div class="ann g">映射要求每个 x 只对应一个 y<small>绿色划线 · 12 月 1 日</small></div><a class="alink" href="library.html#notes">在资料库看全部笔记</a>`;
+    notes.querySelectorAll(".ann[data-a]").forEach((n) => n.addEventListener("click", () => { const m = document.querySelector(`#docBody [data-a="${n.dataset.a}"]`); m.scrollIntoView({ block: "center", behavior: "smooth" }); m.animate([{ outline: "2px solid var(--brand)" }, { outline: "2px solid transparent" }], { duration: 1200 }); }));
+  }
+  if (v === "doc") annList();
+  if (v === "book") notesTab.innerHTML = "这一章的笔记 <em>1</em>", notes.innerHTML = '<div class="ann g">这样的向量叫特征向量，拉长的倍数叫特征值。<small>绿色划线 · 周日</small></div><a class="alink" href="library.html#notes">在资料库看全部笔记</a>';
+  if (v === "video") notesTab.innerHTML = "笔记", notes.innerHTML = '<p class="mfg" style="font-size:13px">看视频时选中字幕里的一句，可以收进笔记本，会记下是第几分钟。</p>';
+  // 纸色、字号
+  document.querySelectorAll("#pc button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#pc button").forEach((x) => x.classList.toggle("on", x === b)); document.querySelectorAll(".paperc").forEach((p) => p.classList.toggle("warm", b.dataset.p === "warm")); }));
+  $("#fz")?.addEventListener("click", (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); document.querySelectorAll(".paperc").forEach((p) => p.classList.toggle("big", on)); });
+  // 选中文字：划线、批注、问导师、收进笔记本
+  const pop = document.createElement("div"); pop.className = "pop"; pop.setAttribute("role", "toolbar"); pop.setAttribute("aria-label", "对选中的文字");
+  pop.innerHTML = '<button data-a="y"><i class="sw2" style="background:var(--s-prob)"></i>黄色</button><button data-a="g"><i class="sw2" style="background:var(--ok)"></i>绿色</button><button data-a="n">写批注</button><button data-a="ask">问导师</button><button data-a="keep">收进笔记本</button>';
+  document.body.appendChild(pop); let rg = null, seq = 10;
+  const area = () => document.querySelector(".view.on .prose");
+  document.addEventListener("selectionchange", () => {
+    const sel = getSelection(), ar = area();
+    if (!ar || !sel.rangeCount || sel.isCollapsed || !ar.contains(sel.anchorNode) || !ar.contains(sel.focusNode)) { if (!pop.matches(":hover")) pop.classList.remove("on"); return; }
+    rg = sel.getRangeAt(0).cloneRange(); const r = rg.getBoundingClientRect();
+    pop.classList.add("on");
+    pop.style.left = Math.max(8, Math.min(r.left + r.width / 2 - pop.offsetWidth / 2, innerWidth - pop.offsetWidth - 8)) + "px";
+    pop.style.top = (r.top > 110 ? r.top - pop.offsetHeight - 8 : r.bottom + 8) + "px";
+  });
+  pop.querySelectorAll("button").forEach((b) => b.addEventListener("mousedown", (e) => e.preventDefault()));
+  pop.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => {
+    pop.classList.remove("on"); if (!rg) return; const txt = rg.toString().trim(); const a = b.dataset.a;
+    if (a === "ask") { openSide("chat"); const ta = document.querySelector("#ft textarea"); if (ta) { ta.value = `「${txt}」这句怎么理解？`; ta.focus(); } else DT.toast("现在不能问导师"); return; }
+    if (a === "keep") { DT.toast("收进笔记本了，记下了出处"); return; }
+    const m = document.createElement("span"); m.className = a === "g" ? "mk-g" : "mk-y"; m.dataset.a = ++seq; m.dataset.when = "刚刚";
+    try { rg.surroundContents(m); } catch { DT.toast("跨段落的文字要分开划"); return; }
+    getSelection().removeAllRanges();
+    if (v === "doc") annList();
+    if (a !== "n") { DT.toast("划好了"); return; }
+    // 写批注：在右侧「划线和批注」最上面展开输入框
+    openSide("notes");
+    notes.insertAdjacentHTML("afterbegin", `<div class="ann" id="newNote"><b style="font-weight:500">${txt}</b><textarea class="field" rows="2" style="height:auto;margin-top:8px;padding:8px 10px" placeholder="写一句批注，比如：这里的 δ 依赖 ε" aria-label="批注"></textarea><div class="dacts" style="margin-top:8px"><button class="btn btn-primary btn-xs" id="nOk">保存批注</button><button class="btn btn-ghost btn-xs" id="nX">只划线</button></div></div>`);
+    const box = $("#newNote"), ta = box.querySelector("textarea"); ta.focus();
+    $("#nOk").addEventListener("click", () => { if (ta.value.trim()) m.dataset.note = ta.value.trim(); if (v === "doc") annList(); else box.remove(); DT.toast("批注加上了"); });
+    $("#nX").addEventListener("click", () => { if (v === "doc") annList(); else box.remove(); });
+  }));
+  // 书里的交互插图：v = (cos θ, sin θ)，A·v = (2 cos θ, 3 sin θ)
+  const ang = $("#ang");
+  function drawV(t) {
+    const r = Math.PI * t / 180, vx = Math.cos(r) * 45, vy = Math.sin(r) * 45;
+    $("#lv").setAttribute("x2", vx); $("#lv").setAttribute("y2", -vy); $("#hv").setAttribute("cx", vx); $("#hv").setAttribute("cy", -vy);
+    $("#lav").setAttribute("x2", 2 * vx * .5); $("#lav").setAttribute("y2", -3 * vy * .5);
+    const along = t % 90 === 0;
+    $("#rd").innerHTML = `v = (${Math.cos(r).toFixed(2)}, ${Math.sin(r).toFixed(2)})　A·v = (${(2 * Math.cos(r)).toFixed(2)}, ${(3 * Math.sin(r)).toFixed(2)})<br>${along ? `<span class="yes">重合了：v 是特征向量，被拉长 ${t === 90 ? 3 : 2} 倍</span>` : '<span class="mfg" style="font:13px var(--sans)">方向变了，v 不是特征向量</span>'}`;
+  }
+  if (ang) {
+    ang.addEventListener("input", () => drawV(+ang.value));
+    const svg = $("#vfig"); let drag = false;
+    const at = (e) => { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse()); let t = Math.round(Math.atan2(-q.y, q.x) * 180 / Math.PI); if (t < 0) t += 180; t = [0, 90, 180].find((k) => Math.abs(k - t) < 4) ?? t; ang.value = t; drawV(t); };
+    $("#hv").addEventListener("pointerdown", (e) => { drag = true; svg.setPointerCapture(e.pointerId); });
+    svg.addEventListener("pointermove", (e) => drag && at(e)); svg.addEventListener("pointerup", () => (drag = false));
+    $("#hv").style.cursor = "grab"; drawV(27);
+  }
+  document.querySelectorAll("#bq button").forEach((b) => b.addEventListener("click", () => {
+    const r = $("#bqr"), good = b.dataset.v === "1"; r.className = "res on " + (good ? "ok" : "bad");
+    r.innerHTML = good ? "对。A·(1, 1) = (2, 3)，方向变了，所以不是。" : "不对。A·(1, 1) = (2, 3)，和 (1, 1) 不在一条线上。这道题收进错题本了。";
+  }));
+  // 视频字幕
+  const CUES = [["0:00", "先从数列说起：1, 1/2, 1/3……越来越靠近 0。"], ["2:45", "靠近不等于到达，数列里没有一项真的等于 0。"], ["6:20", "换成函数：x 靠近 1 的时候，看 f(x) 靠近谁。"], ["8:10", "只看 x 靠近的时候，不看 x 等于 1 的那一点。"], ["11:05", "画出 sin x / x 的图像，在 0 附近贴着 1 走。"], ["14:30", "所以它的极限是 1，虽然 x = 0 时没有定义。"]];
+  const cues = $("#cues");
+  if (cues) {
+    cues.innerHTML = CUES.map((c, i) => `<div class="cue ${i === 2 ? "on" : ""}" tabindex="0" data-i="${i}"><span>${c[0]}</span>${c[1]}</div>`).join("");
+    cues.querySelectorAll(".cue").forEach((c) => { const go = () => { cues.querySelectorAll(".cue").forEach((x) => x.classList.toggle("on", x === c)); $("#tp").style.width = Math.round((+c.dataset.i / (CUES.length - 1)) * 85) + "%"; }; c.addEventListener("click", go); c.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); }); });
+    $("#play").addEventListener("click", () => DT.toast("原型里不放视频；正式界面这里播放，字幕跟着走"));
+  }
   // 右栏页签
   document.querySelectorAll(".tutor-h .tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll(".tutor-h .tabs button").forEach((x) => x.classList.toggle("on", x === b));
