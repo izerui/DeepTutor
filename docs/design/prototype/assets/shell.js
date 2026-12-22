@@ -273,6 +273,30 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+/* 账号还没开通 AI 时（?ai=off 打开，?ai=on 关闭，本次浏览内记住）：带锁入口照旧显示，
+   左栏一条统一说明；进到要用 AI 的页面时显示「等管理员开通」。见 spec/decisions.md 2026-12-22。 */
+const AI_LOCKED_PAGES=["learning","learn","lesson","flow","books","book-read","practice","practice-sets","read","chat","partners"];
+function aiOff(){
+  const q=new URLSearchParams(location.search).get("ai");
+  if(q==="off")sessionStorage.setItem("proto-ai-off","1");
+  if(q==="on")sessionStorage.removeItem("proto-ai-off");
+  return sessionStorage.getItem("proto-ai-off")==="1";
+}
+function applyAiOff(el,p){
+  if(!aiOff())return;
+  el.querySelectorAll('.rail a[data-section="learning"],.rail .study-ways a').forEach(a=>{
+    a.classList.add("locked");a.removeAttribute("href");a.setAttribute("aria-disabled","true");
+    a.title="要等管理员开通 AI";a.insertAdjacentHTML("beforeend",`<i class="lock">${ic("lock",12)}</i>`);
+  });
+  el.querySelector(".rail-materials")?.insertAdjacentHTML("afterend",`<div class="rail-lock-note" role="note"><b>${ic("lock",12)}AI 功能还没开通</b>带锁的入口要用到 AI，管理员给你的账号开通后就能用。学习市场和笔记现在就能用。</div>`);
+  if(!AI_LOCKED_PAGES.includes(p))return;
+  [...el.children].forEach(c=>{ if(!c.matches("header.topnav")) c.hidden=true; });
+  el.insertAdjacentHTML("beforeend",`<div class="pbody ai-locked"><div class="card ai-locked-card">
+    <span class="ai-locked-ic">${ic("lock",20)}</span><h2>等管理员开通</h2>
+    <p class="muted">这部分要用到 AI，你的账号还没开通。请联系管理员开通，开通后这里就能直接使用。</p>
+    <a class="btn ghost" href="market.html">先去逛逛学习市场</a></div></div>`);
+}
+
 window.addEventListener("DOMContentLoaded", () => {
   // 动态生成的表单也要同步禁用状态，不覆盖控件原有的 disabled。
   const syncDisabled = el => {
@@ -298,6 +322,7 @@ window.addEventListener("DOMContentLoaded", () => {
   const el = document.getElementById("pg-" + p);
   if (PAGES[p] && el) PAGES[p].render(el);
   syncNavigation();
+  if (el) applyAiOff(el, p);
   if (el) setupCompactPanels(el,p);
   if (!document.querySelector(".theme-toggle")) {
     document.body.insertAdjacentHTML("beforeend", appearance.toggle("standalone"));

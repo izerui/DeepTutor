@@ -19,7 +19,7 @@ PAGES.index = {
         <h1 class="serif">DeepTutor 学习平台</h1>
         <p class="muted">${DIR.reduce((n, g) => n + g.items.length, 0)} 个学习与管理页面 · 学习者 陈一诺 · 管理员 周岚</p>
         <div style="margin-bottom:20px">${appearance.options()}</div>
-        <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" href="home.html">打开学习桌</a><a class="btn ghost" href="home.html?start=new">第一次学习</a><a class="btn ghost" href="mobile.html">手机预览</a></div>
+        <div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><a class="btn" href="home.html?ai=on">打开学习桌</a><a class="btn ghost" href="home.html?start=new&ai=on">第一次学习</a><a class="btn ghost" href="home.html?ai=off">未开通 AI 的账号</a><a class="btn ghost" href="mobile.html">手机预览</a></div>
       </div>
       ${DIR.map((g) => `<section class="ix-sec"><h2>${g.g}</h2><div class="ix-grid">${g.items.map((it) => `<a class="ix-card" href="${FILES[it[0]]}">
         ${ic(NAVS.find(n=>n.k===it[0]||n.children.includes(it[0]))?.icon || "file",22)}

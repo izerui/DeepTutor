@@ -20,7 +20,7 @@ colors:
       disabled: "#E3DDD7"
       ink: "#1D1A18"
       text: "#413C38"
-      sub: "#675E58"
+      sub: "#57504A"
       btn: "#A74F0C"
       pressed: "#923F00"
       contrast: "#FFFFFF"
@@ -54,7 +54,7 @@ colors:
       disabled: "#352A23"
       ink: "#EFE6DC"
       text: "#D6CABE"
-      sub: "#A8978A"
+      sub: "#B5A598"
       btn: "#E0955A"
       pressed: "#EDAA72"
       contrast: "#16110E"
@@ -691,6 +691,7 @@ DeepTutor 是一个陪人学习的平台：聊天提问、按课程学、读书�
 ### 文字
 - `ink` 正文和标题；`ink-secondary` 次一级的正文（卡片说明）；`ink-tag` 标签文字和图标。
 - `muted` 次要说明；`faint` 更弱的辅助信息；`placeholder` 输入框占位文字、不可用日期。
+- 说明文字（原型 `sub`，代码 `--muted-foreground`）对页面底色和卡片都保持约 7:1：浅色 `#57504A`，深色 `#B5A598`。2026-12-22 从约 5.5:1 加深，因为 12–13px 的说明字多、成片时显得发灰。
 
 ### 状态色（只表达状态）
 
