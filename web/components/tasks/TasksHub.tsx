@@ -1,5 +1,6 @@
 "use client";
-import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS } from "@/components/layout/FeaturePage";
+import { PageHeader, pageActionClass } from "@/components/layout/FeaturePage";
+import { Plus } from "lucide-react";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { LoadingCard, LoadingRows } from "@/shared/ui/LoadingRows";
 
@@ -24,16 +25,22 @@ import { KIND_LABEL, STATE_LABEL, STATE_TONE } from "./task-format";
 export default function TasksHub() {
   const { t } = useTranslation();
   const { isAdmin, loading } = useAuthStatus();
+  // Bumped by the header's primary: opens "Created" with the title field ready.
+  const [createRequest, setCreateRequest] = useState(0);
   if (loading) return <LoadingRows><LoadingCard /></LoadingRows>;
   return (
-    <div className="space-y-6">
-      <header>
-        <h1 className={PAGE_TITLE_CLASS}>{t("My courses")}</h1>
-        <p className={PAGE_DESCRIPTION_CLASS}>
-          {t("The courses you are learning and the courses you created.")}
-        </p>
-      </header>
-      <CourseTabs isAdmin={isAdmin} />
+    <div>
+      <PageHeader
+        title={t("My courses")}
+        description={t("The courses you are learning and the courses you created.")}
+        action={
+          <button type="button" className={pageActionClass("primary")} onClick={() => setCreateRequest((n) => n + 1)}>
+            <Plus size={16} />
+            {t("Create a course")}
+          </button>
+        }
+      />
+      <CourseTabs isAdmin={isAdmin} createRequest={createRequest} />
     </div>
   );
 }
@@ -55,7 +62,7 @@ function tabFor(params: URLSearchParams | null, isAdmin: boolean): Tab {
   return "joined";
 }
 
-function CourseTabs({ isAdmin }: { isAdmin: boolean }) {
+function CourseTabs({ isAdmin, createRequest = 0 }: { isAdmin: boolean; createRequest?: number }) {
   const { t } = useTranslation();
   const params = useSearchParams();
   const taskParam = params.get("task");
@@ -72,6 +79,11 @@ function CourseTabs({ isAdmin }: { isAdmin: boolean }) {
     setNotMine(false);
     setTab(tabFor(params, isAdmin));
   }
+  const [handledCreate, setHandledCreate] = useState(createRequest);
+  if (createRequest !== handledCreate) {
+    setHandledCreate(createRequest);
+    setTab("courses");
+  }
   return (
     <div className="space-y-4">
       <SegmentedTabs
@@ -84,7 +96,7 @@ function CourseTabs({ isAdmin }: { isAdmin: boolean }) {
       />
       {tab === "courses" ? (
         <CourseAuthorView key={`${ownLesson ?? ""}:${ownCourse ?? ""}`} isAdmin={isAdmin} initialLesson={ownLesson}
-          initialCourse={ownCourse}
+          initialCourse={ownCourse} createRequest={createRequest}
           onLessonMissing={() => { setNotMine(true); setTab("joined"); }} />
       ) : (
         <JoinedView />

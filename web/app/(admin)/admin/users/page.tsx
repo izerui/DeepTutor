@@ -1,6 +1,7 @@
 "use client";
 
-import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
+import { PAGE_TITLE_CLASS, pageActionClass } from "@/components/layout/FeaturePage";
+import { IconButton } from "@/shared/ui/IconButton";
 import Tooltip from "@/shared/ui/Tooltip";
 import { Fragment, useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
@@ -326,39 +327,22 @@ export default function AdminUsersPage() {
                 <Link href="/tasks?tab=courses" className="text-[var(--primary)] hover:underline">{t("My courses")}</Link>
               </p>
             </div>
-            <div className="flex min-w-0 flex-wrap items-center gap-2">
+            <div data-page-actions className="flex min-w-0 flex-wrap items-center gap-2">
               <RegistrationToggle />
-              <button
-                onClick={openCreateDialog}
-                className="flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm
-                           border border-[var(--border)] text-[var(--foreground)]
-                           hover:bg-[var(--card)] transition-colors"
-              >
-                <UserPlus size={14} />
-                {t("Add user")}
-              </button>
-              <button
-                onClick={openImportDialog}
-                className="flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm
-                           border border-[var(--border)] text-[var(--foreground)]
-                           hover:bg-[var(--card)] transition-colors"
-              >
+              <IconButton
+                label={t("Refresh")}
+                size="sm"
+                onClick={load}
+                disabled={loading}
+                icon={<RefreshCw size={14} className={loading ? "animate-spin" : ""} />}
+              />
+              <button type="button" onClick={openImportDialog} className={pageActionClass("secondary")}>
                 <Upload size={14} />
                 {t("Import users")}
               </button>
-              <button
-                onClick={load}
-                disabled={loading}
-                className="flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm
-                           border border-[var(--border)] text-[var(--muted-foreground)]
-                           hover:text-[var(--foreground)] hover:bg-[var(--card)]
-                           disabled:opacity-50 transition-colors"
-              >
-                <RefreshCw
-                  size={14}
-                  className={loading ? "animate-spin" : ""}
-                />
-                {t("Refresh")}
+              <button type="button" onClick={openCreateDialog} className={pageActionClass("primary")}>
+                <UserPlus size={14} />
+                {t("Add user")}
               </button>
             </div>
           </div>

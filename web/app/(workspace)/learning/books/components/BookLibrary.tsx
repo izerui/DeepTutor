@@ -1,6 +1,6 @@
 'use client'
 
-import { pageGridClass } from '@/components/layout/FeaturePage'
+import { pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
 import { useLibraryFilter, WorkspaceLabel } from '@/components/learning/LibraryWorkspace'
 import { libraryItemKey } from '@/lib/learning-library'
 import { bookRequestRef } from '@/lib/book-sharing'
@@ -169,7 +169,7 @@ export default function BookLibrary({
             <button
               type="button"
               onClick={onNewBook}
-              className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] hover:opacity-90"
+              className={pageActionClass('primary')}
             >
               <Plus size={14} />
               {t('New book')}

@@ -1,11 +1,11 @@
 "use client";
-import { PAGE_TITLE_CLASS, PAGE_DESCRIPTION_CLASS, PageContainer } from "@/components/layout/FeaturePage";
+import { PageContainer, PageHeader, pageActionClass } from "@/components/layout/FeaturePage";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { LoadingCard, LoadingRows } from "@/shared/ui/LoadingRows";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ClipboardList, Flag, PenLine, Plus } from "lucide-react";
 
@@ -105,6 +105,8 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
     };
   }, [tab]);
 
+  // Bumped by the header's "New practice set": the title field takes focus.
+  const [createRequest, setCreateRequest] = useState(0);
   const choose = (next: Part) => {
     setOpenSet(null);
     setTab(next);
@@ -158,13 +160,26 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
             ) : (
               <>
                 {part && (
-                  <header>
-                    <h1 className={PAGE_TITLE_CLASS}>{t(part.label)}</h1>
-                    <p className={PAGE_DESCRIPTION_CLASS}>{t(part.description)}</p>
-                  </header>
+                  <PageHeader
+                    title={t(part.label)}
+                    description={t(part.description)}
+                    action={
+                      <button
+                        type="button"
+                        className={pageActionClass("primary")}
+                        onClick={() => {
+                          if (tab !== "mine") choose("mine");
+                          setCreateRequest((n) => n + 1);
+                        }}
+                      >
+                        <Plus size={16} aria-hidden />
+                        {t("New practice set")}
+                      </button>
+                    }
+                  />
                 )}
                 {tab === "mine" ? (
-                  <AuthorView initialSet={openSet} courseParam={openSet ? courseParam : null} />
+                  <AuthorView initialSet={openSet} courseParam={openSet ? courseParam : null} createRequest={createRequest} />
                 ) : (
                   <JoinedView initialSet={openSet} />
                 )}
@@ -183,7 +198,7 @@ const statusLabel: Record<PracticeSetSummary["status"], string> = {
   archived: "Archived",
 };
 
-function AuthorView({ initialSet, courseParam }: { initialSet: string | null; courseParam: string | null }) {
+function AuthorView({ initialSet, courseParam, createRequest = 0 }: { initialSet: string | null; courseParam: string | null; createRequest?: number }) {
   const { t } = useTranslation();
   const { isAdmin } = useAuthStatus();
   const [sets, setSets] = useState<PracticeSetSummary[] | null>(null);
@@ -198,6 +213,13 @@ function AuthorView({ initialSet, courseParam }: { initialSet: string | null; co
       .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
   }, [t]);
   useEffect(refresh, [refresh]);
+  const titleInput = useRef<HTMLInputElement | null>(null);
+  useEffect(() => {
+    if (!createRequest) return;
+    setSelected(null);
+    // After the editor (if one was open) has given way to the list.
+    requestAnimationFrame(() => titleInput.current?.focus());
+  }, [createRequest]);
 
   const create = async () => {
     try {
@@ -233,6 +255,7 @@ function AuthorView({ initialSet, courseParam }: { initialSet: string | null; co
         }}
       >
         <input
+          ref={titleInput}
           className={inputClass}
           value={title}
           maxLength={200}
@@ -240,9 +263,8 @@ function AuthorView({ initialSet, courseParam }: { initialSet: string | null; co
           placeholder={t("New practice set title")}
           aria-label={t("New practice set title")}
         />
-        <button type="submit" className={`${primaryClass} inline-flex shrink-0 items-center gap-1.5`} disabled={!title.trim()}>
-          <Plus size={14} aria-hidden />
-          {t("New practice set")}
+        <button type="submit" className={`${actionClass} shrink-0`} disabled={!title.trim()}>
+          {t("Create")}
         </button>
       </form>
       {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}

@@ -56,6 +56,7 @@ export function CourseAuthorView({
   isAdmin,
   initialLesson = null,
   initialCourse = null,
+  createRequest = 0,
   onLessonMissing,
 }: {
   isAdmin: boolean;
@@ -65,6 +66,8 @@ export function CourseAuthorView({
   initialLesson?: string | null;
   /** That lesson is not one's own: look for it among what one joined. */
   onLessonMissing?: () => void;
+  /** Bumped by the page header's "Create a course": focus the title field. */
+  createRequest?: number;
 }) {
   const { t } = useTranslation();
   const [courses, setCourses] = useState<CourseSummary[] | null>(null);
@@ -83,6 +86,9 @@ export function CourseAuthorView({
       .catch(() => setLoose([]));
   }, [t]);
   useEffect(refresh, [refresh]);
+  useEffect(() => {
+    if (createRequest) titleInput.current?.focus();
+  }, [createRequest]);
 
   return (
     <div className="grid gap-5 lg:grid-cols-[260px_minmax(0,1fr)]">

@@ -1,6 +1,6 @@
 'use client'
 
-import { SEGMENT_TRACK_CLASS, segmentTabClass } from '@/components/layout/FeaturePage'
+import { SEGMENT_TRACK_CLASS, pageActionClass, segmentTabClass } from '@/components/layout/FeaturePage'
 import { scopedUrl } from "@/lib/workspace-scope";
 import { LearningShell } from '@/components/learning/LearningShell'
 
@@ -79,7 +79,7 @@ export function LibraryShell({
         <button
           type="button"
           onClick={onAction}
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 text-[13px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
+          className={pageActionClass("primary")}
         >
           <Plus size={14} />
           {actionLabel}

@@ -8,6 +8,7 @@ import { FileDown, Layers, X } from 'lucide-react'
 import { exportNoteFlashcards, noteRequest } from '@/lib/notes-api'
 import PickerShell from '@/components/common/PickerShell'
 import Tooltip from '@/shared/ui/Tooltip'
+import { pageActionClass } from '@/components/layout/FeaturePage'
 interface Card {
   page_id: string
   page_title: string
@@ -82,7 +83,7 @@ export default function NoteReview({
           </button>
         </Tooltip>
       ) : (
-        <button className="dt-notes-review-trigger" onClick={show}>
+        <button type="button" className={pageActionClass('secondary')} onClick={show}>
           <Layers size={14} strokeWidth={1.7} />
           {t('Review flashcards')}
           <span className="dt-notes-review-count">{cards.length}</span>

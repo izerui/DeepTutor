@@ -4,7 +4,7 @@ import { browserStorage } from '@/shared/storage'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Download, Plus, Search, PanelLeft, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { PageHeader } from '@/components/layout/FeaturePage'
+import { PageHeader, pageActionClass } from '@/components/layout/FeaturePage'
 import Tooltip from '@/shared/ui/Tooltip'
 import HeaderActionButton from '@/features/chat/components/HeaderActionButton'
 import CalendarBoardSwitch from './CalendarBoardSwitch'
@@ -484,14 +484,6 @@ export default function CalendarPage() {
           <span>{t('Export ICS')}</span>
         </button>
       </Tooltip>
-      <button
-        className="dt-cal-primary dt-cal-new"
-        disabled={!calendars}
-        onClick={event => newEvent(anchorOf(event.currentTarget) ?? undefined)}
-      >
-        <Plus size={15} strokeWidth={2} />
-        <span>{t('New event')}</span>
-      </button>
     </>
   )
   return (
@@ -501,7 +493,21 @@ export default function CalendarPage() {
       aria-busy={busy}
     >
       <div className="dt-cal-page-title">
-        <PageHeader title={t('Calendar')} meta={<CalendarBoardSwitch current="calendar" />} />
+        <PageHeader
+          title={t('Calendar')}
+          meta={<CalendarBoardSwitch current="calendar" />}
+          action={
+            <button
+              type="button"
+              className={pageActionClass('primary')}
+              disabled={!calendars}
+              onClick={event => newEvent(anchorOf(event.currentTarget) ?? undefined)}
+            >
+              <Plus size={16} strokeWidth={2} />
+              <span>{t('New event')}</span>
+            </button>
+          }
+        />
       </div>
       <div className="dt-cal-toolbar">
         {lead}

@@ -1,6 +1,6 @@
 "use client";
 
-import { PageHeader, pageGridClass } from '@/components/layout/FeaturePage'
+import { PageHeader, pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -149,6 +149,12 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
             titleId="courses-shelf-title"
             title={t("My subjects")}
             description={t("One subject's material, paths, notes and conversations, all in one place.")}
+            action={
+              <button type="button" onClick={() => setDialogOpen(true)} className={pageActionClass("primary")}>
+                <Plus size={16} strokeWidth={1.8} />
+                {t("New subject")}
+              </button>
+            }
           />
           <LearningCoursesLink />
         </>
@@ -193,6 +199,9 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
             />
           ))}
 
+          {/* On its own page "New subject" sits in the header; the card stays
+              as the empty state, and inside "My learning" where there is no header. */}
+          {(variant === "section" || courses.length === 0) && (
           <button
             type="button"
             onClick={() => setDialogOpen(true)}
@@ -218,6 +227,7 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
                 : t("Attach its textbook, then let DeepTutor plan from there.")}
             </span>
           </button>
+          )}
         </div>
       )}
 

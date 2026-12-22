@@ -1,6 +1,6 @@
 "use client";
 
-import { pageGridClass } from '@/components/layout/FeaturePage'
+import { pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
 import Tooltip from "@/shared/ui/Tooltip";
 import { resourceUsage } from "@/lib/workspaces-api";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -412,15 +412,17 @@ export default function SkillsSection() {
         action={
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setImportOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--foreground)] shadow-sm transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_50%,transparent)]"
+              className={pageActionClass("secondary")}
             >
               <Store size={13} strokeWidth={1.9} />
               {t("Import from EduHub")}
             </button>
             <button
+              type="button"
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] shadow-sm transition-opacity hover:opacity-90"
+              className={pageActionClass("primary")}
             >
               <Plus size={13} strokeWidth={2} />
               {t("New skill")}
