@@ -7281,5 +7281,6 @@
   "Your name, avatar and password": "Nome, avatar e password",
   "Your subjects and their material": "Le tue materie e il loro materiale",
   "{{count}} in progress": "{{count}} in corso",
-  "{{percent}}% done": "{{percent}}% completato"
+  "{{percent}}% done": "{{percent}}% completato",
+  "Notes area": "Appunti"
 }

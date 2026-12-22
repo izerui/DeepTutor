@@ -7252,5 +7252,6 @@
   "Your name, avatar and password": "Adın, avatarın ve şifren",
   "Your subjects and their material": "Derslerin ve materyalleri",
   "{{count}} in progress": "{{count}} devam ediyor",
-  "{{percent}}% done": "%{{percent}} tamamlandı"
+  "{{percent}}% done": "%{{percent}} tamamlandı",
+  "Notes area": "Notlar"
 }

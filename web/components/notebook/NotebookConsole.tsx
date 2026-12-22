@@ -344,7 +344,7 @@ export default function NotebookConsole({
               strokeWidth={1.8}
               className="transition-transform group-hover:-translate-x-0.5"
             />
-            {t('Note')}
+            {t('Notes area')}
           </Link>
 
           <div className="flex items-center justify-between">

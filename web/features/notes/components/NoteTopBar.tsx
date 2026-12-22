@@ -145,7 +145,7 @@ export default function NoteTopBar({
       <nav className="dt-note-breadcrumb" aria-label={t('Breadcrumb')}>
         {!embedded && (
           <span className="dt-note-feature">
-            <Link href={scopedUrl('/co-writer')}>{t('Note')}</Link>
+            <Link href={scopedUrl('/co-writer')}>{t('Notes area')}</Link>
           </span>
         )}
         {shown.map((ancestor, i) => (

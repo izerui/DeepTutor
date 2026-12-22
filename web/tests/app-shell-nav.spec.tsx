@@ -100,7 +100,7 @@ describe("AppRail", () => {
     fixture.pathname = "/practice-sets";
     render(<AppRail compact={false} canExpand />);
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    for (const label of ["Study desk", "My learning", "Learning market", "Books", "Mastery Path", "Practice", "Immersive Reading", "Note", "Knowledge Bases"]) {
+    for (const label of ["Study desk", "My learning", "Learning market", "Books", "Mastery Path", "Practice", "Immersive Reading", "Notes area", "Knowledge Bases"]) {
       expect(nav).toHaveTextContent(label);
     }
     expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("aria-current", "page");

@@ -95,7 +95,7 @@ export const DESTINATIONS: Record<DestinationKey, Destination> = {
   mastery: d({ key: 'mastery', href: MASTERY_HOME, label: 'Mastery Path', hint: 'Work through a map of knowledge points', icon: Route, routes: [MASTERY_HOME], requires: 'llm' }),
   practice: d({ key: 'practice', href: PRACTICE_HOME, label: 'Practice', hint: 'Daily reviews, mistakes and your question bank', icon: ClipboardCheck, routes: [PRACTICE_HOME], requires: 'llm' }),
   reading: d({ key: 'reading', href: READING_HOME, label: 'Immersive Reading', hint: 'Read your own material with the tutor beside you', icon: BookText, routes: [READING_HOME, WATCHING_HOME], requires: 'llm' }),
-  notes: d({ key: 'notes', href: '/co-writer', label: 'Note', hint: 'Write and organise your notes', icon: PenLine, routes: ['/co-writer', '/notebooks'] }),
+  notes: d({ key: 'notes', href: '/co-writer', label: 'Notes area', hint: 'Write and organise your notes', icon: PenLine, routes: ['/co-writer', '/notebooks'] }),
   knowledge: d({ key: 'knowledge', href: '/knowledge-bases', label: 'Knowledge Bases', hint: 'Material the tutor can cite from', icon: Library, routes: ['/knowledge-bases'] }),
   calendar: d({ key: 'calendar', href: '/calendar', label: 'Calendar', hint: 'What is due and when', icon: CalendarDays, routes: ['/calendar'] }),
   settings: d({ key: 'settings', href: '/settings', label: 'Settings', hint: 'Models, tools and preferences', icon: Settings, routes: ['/settings'] }),
@@ -127,11 +127,12 @@ export const STUDY_WAYS = RAIL_GROUPS[1].items
 /** Phone tab bar; the last slot opens the rail itself. */
 export const MOBILE_TABS: readonly DestinationKey[] = ['desk', 'learning', 'chat', 'market']
 
-/** Sibling pages offered in the header beside the location (at most three). */
+/** Sibling pages offered in the header beside the location (at most three).
+ * Twin pages with their own switch beside the title (calendar ↔ task board)
+ * are left out, so the same way across is not offered twice. */
 export const RELATED: Partial<Record<DestinationKey, readonly DestinationKey[]>> = {
   learning: ['courses', 'subjects', 'reports'],
   chat: ['partners'],
-  calendar: ['kanban'],
   space: ['agents'],
 }
 

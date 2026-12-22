@@ -7252,5 +7252,6 @@
   "Your name, avatar and password": "Neved, avatarod és jelszavad",
   "Your subjects and their material": "Tantárgyaid és anyagaik",
   "{{count}} in progress": "{{count}} folyamatban",
-  "{{percent}}% done": "{{percent}}% kész"
+  "{{percent}}% done": "{{percent}}% kész",
+  "Notes area": "Jegyzetek"
 }

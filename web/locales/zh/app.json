@@ -7252,5 +7252,6 @@
   "Your name, avatar and password": "姓名、头像和密码",
   "Your subjects and their material": "你的科目和资料",
   "{{count}} in progress": "{{count}} 项在学",
-  "{{percent}}% done": "已完成 {{percent}}%"
+  "{{percent}}% done": "已完成 {{percent}}%",
+  "Notes area": "笔记"
 }

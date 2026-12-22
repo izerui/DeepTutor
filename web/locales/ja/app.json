@@ -7223,5 +7223,6 @@
   "Your name, avatar and password": "名前、アバター、パスワード",
   "Your subjects and their material": "科目とその資料",
   "{{count}} in progress": "学習中 {{count}} 件",
-  "{{percent}}% done": "{{percent}}% 完了"
+  "{{percent}}% done": "{{percent}}% 完了",
+  "Notes area": "ノート"
 }

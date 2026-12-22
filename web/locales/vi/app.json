@@ -7223,5 +7223,6 @@
   "Your name, avatar and password": "Tên, ảnh đại diện và mật khẩu",
   "Your subjects and their material": "Các môn học và tài liệu",
   "{{count}} in progress": "{{count}} đang học",
-  "{{percent}}% done": "Đã xong {{percent}}%"
+  "{{percent}}% done": "Đã xong {{percent}}%",
+  "Notes area": "Ghi chú"
 }

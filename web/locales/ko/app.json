@@ -7223,5 +7223,6 @@
   "Your name, avatar and password": "이름, 아바타, 비밀번호",
   "Your subjects and their material": "과목과 자료",
   "{{count}} in progress": "{{count}}개 진행 중",
-  "{{percent}}% done": "{{percent}}% 완료"
+  "{{percent}}% done": "{{percent}}% 완료",
+  "Notes area": "노트"
 }

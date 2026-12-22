@@ -7314,5 +7314,6 @@
   "Your name, avatar and password": "Imię, awatar i hasło",
   "Your subjects and their material": "Twoje przedmioty i ich materiały",
   "{{count}} in progress": "W toku: {{count}}",
-  "{{percent}}% done": "Ukończono {{percent}}%"
+  "{{percent}}% done": "Ukończono {{percent}}%",
+  "Notes area": "Notatki"
 }

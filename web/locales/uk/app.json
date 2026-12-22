@@ -7314,5 +7314,6 @@
   "Your name, avatar and password": "Ім’я, аватар і пароль",
   "Your subjects and their material": "Ваші предмети та їхні матеріали",
   "{{count}} in progress": "Вивчається: {{count}}",
-  "{{percent}}% done": "Виконано {{percent}}%"
+  "{{percent}}% done": "Виконано {{percent}}%",
+  "Notes area": "Нотатки"
 }
