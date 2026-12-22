@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设置 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .wrap { max-width: 880px; margin: 0; }
+  .sec { display: none; } .sec.on { display: block; }
+  .it { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--border-soft); }
+  .it:first-child { border-top: 0; }
+  .it b { font-weight: 500; display: block; }
+  .it small { font-size: 13px; color: var(--mfg); display: block; }
+  .it .field, .it .fsel { width: 260px; }
+  .mem .it span { min-width: 0; }
+  .adv { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .adv .panel { margin-top: 0; }
+  .savebar { position: sticky; bottom: 0; margin-top: 16px; display: none; align-items: center; gap: 10px; padding: 10px 16px; background: var(--dark); color: var(--on-dark); border-radius: 10px; font-size: 14px; box-shadow: var(--sh-pop); }
+  .savebar.on { display: flex; }
+  @media (max-width: 640px) { .it { grid-template-columns: 1fr; } .it .field, .it .fsel { width: 100%; } .adv { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body data-page="settings" data-crumb="设置|外观和语言" data-ctx="设置">
+<div class="page no-side">
+  <main class="pmain"><div class="wrap">
+    <div class="ph"><div class="ph-t"><h1>设置</h1><div class="lsum"><span>林知远</span><span>学习者 · 管理员</span></div></div></div>
+    <div class="tabs" id="tabs"><button data-s="profile">个人资料</button><button class="on" data-s="general">外观和语言</button><button data-s="study">学习习惯</button><button data-s="memory">导师记得的事 <em>4</em></button><button data-s="model">模型和用量</button><button data-s="advanced">高级</button></div>
+
+    <section class="sec" id="s-profile"><div class="panel">
+      <div class="it"><div><b>名字</b><small>别人在学习市场里看到你做的内容时会看到</small></div><input class="field" value="林知远" aria-label="名字"></div>
+      <div class="it"><div><b>在学什么</b><small>导师据此安排内容</small></div><input class="field" value="考研数学一" aria-label="在学什么"></div>
+      <div class="it"><div><b>邮箱</b></div><span class="mfg">lin@example.com</span></div>
+      <div class="it"><div><b>密码</b></div><button class="btn btn-outline btn-sm">改密码</button></div>
+    </div></section>
+
+    <section class="sec on" id="s-general"><div class="panel">
+      <div class="it"><div><b>主题</b><small>默认跟随系统</small></div><div class="seg" id="theme" data-own><button data-t="system">跟随系统</button><button data-t="light">浅色</button><button data-t="dark">深色</button></div></div>
+      <div class="it"><div><b>界面语言</b></div><select class="fsel" aria-label="界面语言"><option>简体中文</option><option>English</option><option>繁體中文</option><option>日本語</option></select></div>
+      <div class="it"><div><b>导师用什么语言回答</b></div><select class="fsel" aria-label="回答语言"><option>和界面一样</option><option>English</option></select></div>
+      <div class="it"><div><b>减少动画</b><small>切换页面和展开时不做动画</small></div><button class="sw" role="switch" aria-checked="false" aria-label="减少动画"></button></div>
+    </div></section>
+
+    <section class="sec" id="s-study"><div class="panel">
+      <div class="it"><div><b>每天大约学多久</b><small>导师排「今天」的清单时参考</small></div><select class="fsel" aria-label="每天学多久"><option>30 分钟</option><option selected>45 分钟</option><option>1 小时</option><option>2 小时</option></select></div>
+      <div class="it"><div><b>错题复习节奏</b><small>答对往后推，答错第二天再来</small></div><div class="seg"><button>松一点</button><button class="on">标准</button><button>紧一点</button></div></div>
+      <div class="it"><div><b>每天提醒</b><small>到点没学会提醒一次</small></div><span style="display:flex;gap:10px;align-items:center"><input class="field" value="19:00" style="width:90px" aria-label="提醒时间"><button class="sw" role="switch" aria-checked="true" aria-label="每天提醒"></button></span></div>
+    </div></section>
+
+    <section class="sec" id="s-memory">
+      <p class="mfg" style="margin-top:16px">导师从你的学习和对话里记下的。不对的可以改，不想让它记的可以删。</p>
+      <div class="panel mem">
+        <div class="it"><span><b>在准备考研数学一，目标 120 分</b><small>11 月 3 日 · 你说的</small></span><span class="dacts"><button class="btn btn-ghost btn-xs">改</button><button class="btn btn-ghost btn-xs del">删掉</button></span></div>
+        <div class="it"><span><b>喜欢先看图，再看式子</b><small>12 月 18 日 · 从对话里看出来的</small></span><span class="dacts"><button class="btn btn-ghost btn-xs">改</button><button class="btn btn-ghost btn-xs del">删掉</button></span></div>
+        <div class="it"><span><b>极限题容易忘了看分母</b><small>12 月 21 日 · 从错题里看出来的</small></span><span class="dacts"><button class="btn btn-ghost btn-xs">改</button><button class="btn btn-ghost btn-xs del">删掉</button></span></div>
+        <div class="it"><span><b>晚上 7 点以后学习</b><small>从学习记录里看出来的</small></span><span class="dacts"><button class="btn btn-ghost btn-xs">改</button><button class="btn btn-ghost btn-xs del">删掉</button></span></div>
+      </div>
+      <div class="dacts" style="margin-top:12px"><button class="btn btn-outline btn-sm">告诉导师一件事</button><button class="btn btn-ghost btn-sm">全部忘掉</button></div>
+    </section>
+
+    <section class="sec" id="s-model">
+      <div class="readout r3"><div><div class="l">今天用了</div><div class="v">62%</div><div class="d">明早 6 点恢复</div></div><div><div class="l">大约还能问</div><div class="v">30<small>个问题</small></div><div class="d">按你平时的问题长度估的</div></div><div><div class="l">近 7 天平均</div><div class="v">48%</div><div class="d">没有哪天用完</div></div></div>
+      <div class="panel">
+        <div class="it"><div><b>平常用的模型</b></div><select class="fsel" aria-label="模型"><option>通用模型</option><option>推理模型（慢一点，算题更准）</option></select></div>
+        <div class="it"><div><b>算题时自动换推理模型</b></div><button class="sw" role="switch" aria-checked="true" aria-label="自动换推理模型"></button></div>
+      </div>
+    </section>
+
+    <section class="sec" id="s-advanced">
+      <p class="mfg" style="margin:16px 0">平时用不到。想让导师多做点事时再来这里。</p>
+      <div class="adv">
+        <div class="panel"><div class="panel-h"><h3>技能</h3><span class="tag">已装 3 个</span></div><div class="panel-b"><p class="mfg">给导师加本事，比如「按考研格式批改」。</p><button class="btn btn-outline btn-sm" style="margin-top:12px">管理技能</button></div></div>
+        <div class="panel"><div class="panel-h"><h3>连接</h3><span class="tag">MCP</span></div><div class="panel-b"><p class="mfg">接上外部工具，比如你的日历、网盘。</p><button class="btn btn-outline btn-sm" style="margin-top:12px">添加连接</button></div></div>
+        <div class="panel"><div class="panel-h"><h3>外部助手</h3></div><div class="panel-b"><p class="mfg">让 Claude Code、Codex 这类助手帮导师干活。</p><button class="btn btn-outline btn-sm" style="margin-top:12px">设置外部助手</button></div></div>
+        <div class="panel"><div class="panel-h"><h3>命令行</h3></div><div class="panel-b"><p class="mfg">在终端里用 deeptutor 命令学习和管理资料。</p><button class="btn btn-outline btn-sm" style="margin-top:12px">看怎么装</button></div></div>
+      </div>
+    </section>
+
+    <div class="savebar" id="sv"><span style="flex:1">有改动还没保存</span><button class="btn btn-ghost btn-xs" style="color:var(--on-dark)" id="svX">撤销</button><button class="btn btn-primary btn-xs" id="svGo">保存</button></div>
+  </div></main>
+</div>
+<script src="assets/shell.js"></script>
+<script>
+  const NAMES = { profile: "个人资料", general: "外观和语言", study: "学习习惯", memory: "导师记得的事", model: "模型和用量", advanced: "高级" };
+  function show(s) {
+    if (!NAMES[s]) s = "general";
+    document.querySelectorAll(".sec").forEach((x) => x.classList.toggle("on", x.id === "s-" + s));
+    document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("on", b.dataset.s === s));
+    document.querySelector(".crumb b").textContent = NAMES[s];
+  }
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.s); show(b.dataset.s); }));
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  const sv = document.getElementById("sv"), dirty = () => sv.classList.add("on");
+  document.querySelectorAll(".sw").forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-checked", b.getAttribute("aria-checked") !== "true"); dirty(); }));
+  document.querySelectorAll(".sec input, .sec select").forEach((x) => x.addEventListener("input", dirty));
+  document.querySelectorAll(".sec .seg:not([data-own]) button").forEach((x) => x.addEventListener("click", dirty));
+  document.getElementById("svGo").addEventListener("click", () => { sv.classList.remove("on"); DT.toast("保存了"); });
+  document.getElementById("svX").addEventListener("click", () => { sv.classList.remove("on"); DT.toast("改动撤销了"); });
+  document.querySelectorAll(".del").forEach((b) => b.addEventListener("click", () => { b.closest(".it").remove(); DT.toast("导师不会再记这件事"); }));
+  // 主题立刻生效，不用等保存
+  const th = document.getElementById("theme");
+  const markTheme = () => { const t = DTTheme.mode(); th.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.t === t)); };
+  th.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { DT.setTheme(b.dataset.t); markTheme(); }));
+  DTTheme.onChange(markTheme); markTheme();
+  show(location.hash.slice(1));
+</script>
+</body>
+</html>

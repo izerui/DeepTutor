@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习市场 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .cover { width: 48px; height: 36px; border-radius: 6px; background: center / cover; flex: none; border: 1px solid var(--border-soft); }
+  .dcover { height: 140px; border-radius: 8px; background: center / cover; margin-top: 12px; border: 1px solid var(--border-soft); }
+  .dhero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+  .dhero > div { background: var(--muted-2); border-radius: 8px; padding: 8px 10px; }
+  .dhero b { display: block; font-size: 18px; font-weight: 600; }
+  .dhero span { font-size: 12px; color: var(--mfg); }
+  .rec { display: grid; grid-template-columns: 96px 1fr auto; gap: 16px; align-items: center; padding: 14px 16px; }
+  .rec .cv { height: 64px; border-radius: 8px; background: center/cover; border: 1px solid var(--border-soft); }
+  .skrow td { height: 56px; }
+</style>
+</head>
+<body data-page="market" data-crumb="发现|学习市场" data-ctx="学习市场" data-state="ready" data-quick="我适合学哪门|有没有讲条件概率的">
+<div class="page">
+  <main class="pmain">
+    <div class="ph">
+      <div class="ph-t"><h1>学习市场</h1><div class="lsum"><span>审核过的内容<b>139</b></span><span>我加入的<b>3</b></span></div></div>
+      <div class="ph-act"><a class="btn btn-outline btn-sm" href="mine.html"><i data-i="mine"></i>我也做一门</a><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+    </div>
+    <section class="panel rec" id="rec"><div class="cv" style="background-image:url('../../../web/public/illustrations/calculus.webp')"></div><div><span class="tag tag-acc">适合你下一步</span><div style="font-weight:600;font-size:15px;margin-top:4px">极限计算专项</div><div class="mfg" style="font-size:14px">你在「两个重要极限」上错得最多，这条学习路线练的就是它。210 人在学。</div></div><button class="btn btn-outline btn-sm" id="recGo">看看</button></section>
+    <div class="tabs" id="tabs"><button class="on" data-k="">全部 <em>139</em></button><button data-k="课程">课程 <em>86</em></button><button data-k="学习路线">学习路线 <em>41</em></button><button data-k="书">书 <em>12</em></button></div>
+    <div class="toolbar">
+      <div class="seg"><button class="on">最多人学</button><button>最新上架</button><button>适合我</button></div>
+      <select class="fsel" id="fs" aria-label="科目"><option value="">全部科目</option><option>高等数学</option><option>线性代数</option><option>概率论</option><option>英语</option></select>
+      <select class="fsel" aria-label="多长"><option>不限时长</option><option>一小时内</option><option>一周内能学完</option></select>
+      <label class="fsearch"><i data-i="search"></i><input id="q" placeholder="搜名称或知识点" aria-label="搜索学习市场"></label>
+    </div>
+    <div class="tblwrap" data-st="ready"><table class="tbl"><thead><tr><th>名称</th><th class="hm">科目</th><th class="hm">类型</th><th class="hm">内容</th><th class="r">在学</th><th class="r"></th></tr></thead><tbody id="tb"></tbody></table><div class="tfoot"><span id="cnt"></span><span>上架前都经过管理员审核</span></div></div>
+    <div class="tblwrap" data-st="loading"><table class="tbl"><thead><tr><th>名称</th><th class="hm">科目</th><th class="hm">类型</th><th class="r">在学</th></tr></thead><tbody id="sk"></tbody></table></div>
+    <div class="tblwrap" data-st="error"><div class="empty"><div class="ei err"><i data-i="x"></i></div><b>学习市场没加载出来</b><p>网络断了一下，已经加入的内容不受影响。</p><div class="acts"><button class="btn btn-outline btn-sm" onclick="document.querySelector('.proto [data-s=ready]').click()">重试</button></div></div></div>
+  </main>
+  <aside class="side detail" id="det" aria-label="详情"></aside>
+</div>
+<div class="proto" role="group" aria-label="原型状态"><span>原型状态</span><button class="on" data-s="ready">正常</button><button data-s="loading">加载中</button><button data-s="error">出错</button></div>
+
+<script src="assets/shell.js"></script>
+<script>
+  const I = DT.I, IL = "../../../web/public/illustrations/";
+  const ITEMS = [
+    { t: "极限计算专项", k: "学习路线", s: "高等数学", c: "calc", by: "王一舟", n: 210, len: "8 关 · 约 4 小时", img: "calculus", d: "把常见的极限题型一关一关练熟：代入、约分、两个重要极限、等价无穷小、洛必达。每关答对 3 道算过。", sec: [["代入和约分", "20 分"], ["两个重要极限", "30 分"], ["等价无穷小", "30 分"], ["洛必达法则", "40 分"], ["综合练习", "40 分"]], tutor: 1, done: "52%" },
+    { t: "冲刺：数学一 30 天", k: "学习路线", s: "高等数学", c: "calc", by: "王一舟", n: 152, len: "30 关", img: "summit", d: "每天一关，覆盖高数、线代、概率的高频考点。", sec: [["第 1 天：极限", "40 分"], ["第 2 天：导数", "40 分"]], done: "31%" },
+    { t: "导数入门十分钟", k: "课程", s: "高等数学", c: "calc", by: "王一舟", n: 128, len: "6 节 · 约 1 小时", img: "tangent", d: "每节十分钟，从切线讲到复合函数求导。", sec: [["从切线说起", "10 分"], ["导数是变化的快慢", "10 分"], ["基本求导公式", "10 分"]], joined: 1, tutor: 1, done: "46%" },
+    { t: "考研英语长难句", k: "课程", s: "英语", c: "eng", by: "周明", n: 95, len: "12 节", img: "language", d: "拆主干、找修饰，每节 5 个真题句子。", sec: [["找主干", "15 分"], ["定语从句", "15 分"]], done: "40%" },
+    { t: "概率论基础：条件概率", k: "课程", s: "概率论", c: "prob", by: "陈思", n: 73, len: "6 节 · 约 1.5 小时", img: "data", d: "用摸球和体检的例子讲清条件概率、乘法公式和贝叶斯。", sec: [["什么是条件概率", "15 分"], ["乘法公式", "15 分"], ["全概率公式", "15 分"], ["贝叶斯", "20 分"]], done: "58%" },
+    { t: "线性代数：从矩阵到特征值", k: "学习路线", s: "线性代数", c: "linalg", by: "李安", n: 46, len: "10 关 · 约 6 小时", img: "matrix", d: "考研要求的线代主线，适合已经会矩阵乘法的人。", sec: [["矩阵在做什么", "30 分"], ["行列式", "40 分"], ["特征值", "40 分"]], tutor: 1, done: "22%" },
+  ];
+  let sel = 0;
+  const tb = document.getElementById("tb"), det = document.getElementById("det");
+  document.getElementById("sk").innerHTML = '<tr class="skrow"><td><span class="sk" style="width:60%"></span></td><td class="hm"><span class="sk" style="width:50%"></span></td><td class="hm"><span class="sk" style="width:40%"></span></td><td class="r"><span class="sk" style="width:30%;margin-left:auto"></span></td></tr>'.repeat(6);
+  function render() {
+    const k = document.querySelector("#tabs .on").dataset.k, s = document.getElementById("fs").value, q = document.getElementById("q").value.trim();
+    const L = ITEMS.map((x, i) => [x, i]).filter(([x]) => (!k || x.k === k) && (!s || x.s === s) && (!q || (x.t + x.s + x.by + x.k + x.d).includes(q)));
+    if (!L.find(([, i]) => i === sel) && L[0]) sel = L[0][1];
+    tb.innerHTML = L.map(([x, i]) => `<tr class="click ${i === sel ? "sel" : ""}" data-i="${i}"><td><span class="nm"><span class="cover" style="background-image:url('${IL}${x.img}.webp')"></span><span class="t2"><b>${x.t}</b><small>${x.by}${x.tutor ? " · 有小老师" : ""}</small></span></span></td><td class="hm"><span class="nm"><span class="sdot ${x.c}"></span>${x.s}</span></td><td class="hm"><span class="tag">${x.k}</span></td><td class="hm mfg nowrap">${x.len}</td><td class="r">${x.n}</td><td class="r">${x.joined ? '<span class="tag tag-ok">已加入</span>' : ""}</td></tr>`).join("")
+      || `<tr><td colspan="6"><div class="empty" style="padding:40px 0"><div class="ei">${I("search")}</div><b>没找到「${q}」</b><p>换个说法试试，或者让导师照这个主题给你排一条学习路线。</p><div class="acts"><a class="btn btn-primary btn-sm" href="learning.html#new">让导师排一条</a><button class="btn btn-outline btn-sm" onclick="document.getElementById('q').value='';render()">清除搜索</button></div></div></td></tr>`;
+    document.getElementById("cnt").textContent = `共 ${L.length} 项`;
+    tb.querySelectorAll("tr[data-i]").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true)));
+    L.length ? pick(sel) : (det.innerHTML = "");
+  }
+  function pick(i, user) {
+    sel = i; const x = ITEMS[i];
+    tb.querySelectorAll("tr[data-i]").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
+    det.innerHTML = `<div class="dhead"><div class="t"><h2>${x.t}</h2><span style="display:flex;gap:6px"><span class="tag">${x.k}</span><button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div>
+        <div class="m"><span class="nm" style="display:inline-flex;gap:6px;align-items:center"><span class="sdot ${x.c}"></span>${x.s}</span> · ${x.by} · ${x.len}</div>
+        <div class="dcover" style="background-image:url('${IL}${x.img}.webp')"></div>
+        <div class="dhero"><div><b>${x.n}</b><span>人在学</span></div><div><b>${x.sec.length}</b><span>${x.k === "课程" ? "节可试读" : "关"}</span></div><div><b>${x.done}</b><span>加入的人学完</span></div></div>
+        <div style="display:flex;gap:8px;margin-top:14px" id="acts">${x.joined ? '<a class="btn btn-primary" style="flex:1" href="learning.html#course">去学</a>' : '<button class="btn btn-primary" style="flex:1" id="join">加入学习</button><button class="btn btn-outline" id="try">试读</button>'}<button class="ib line" aria-label="收藏" title="收藏" id="fav">${I("star")}</button></div></div>
+      <div class="dsec"><h4>介绍</h4><p style="font-size:14px;color:var(--fg-2)">${x.d}</p></div>
+      <div class="dsec"><h4>里面有什么<small>${x.sec.length} ${x.k === "课程" ? "节" : "关"}</small></h4><div class="path">${x.sec.map((s, j) => `<div><span class="pd">${j + 1}</span><span><b>${s[0]}</b></span><span class="e">${s[1]}</span></div>`).join("")}</div></div>
+      <div class="dsec"><h4>作者</h4><div style="display:flex;gap:10px;align-items:center"><span class="avatar">${x.by[0]}</span><div><b style="font-size:14px">${x.by}</b><div class="mfg" style="font-size:12px">做了 3 门内容 · ${x.tutor ? "设置了小老师，学的时候可以问" : "没有设置小老师，由导师回答"}</div></div></div></div>`;
+    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
+    det.querySelector("#fav").addEventListener("click", (e) => { const on = e.currentTarget.getAttribute("aria-pressed") !== "true"; e.currentTarget.setAttribute("aria-pressed", on); DT.toast(on ? "收藏了" : "取消收藏"); });
+    det.querySelector("#try")?.addEventListener("click", () => location.href = "study.html#course");
+    det.querySelector("#join")?.addEventListener("click", () => { x.joined = 1; x.n++; render(); DT.toast(`已加入，放在「我的学习 → ${x.s}」里`); });
+    if (user) DT.openSheet();
+  }
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); render(); }));
+  document.getElementById("fs").addEventListener("change", (e) => { e.target.classList.toggle("set", !!e.target.value); render(); });
+  document.getElementById("q").addEventListener("input", render);
+  document.getElementById("recGo").addEventListener("click", () => pick(0, true));
+  window.render = render;
+  render();
+</script>
+</body>
+</html>

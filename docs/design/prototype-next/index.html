@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今天 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .todo td .tag { min-width: 52px; justify-content: center; }
+  .todo tr.done .t2 b { color: var(--mfg); text-decoration: line-through; font-weight: 400; }
+  .chart { display: grid; grid-template-columns: 44px 1fr; gap: 8px; padding: 12px 20px 18px; }
+  .yax { display: flex; flex-direction: column; justify-content: space-between; font-size: 12px; color: var(--mfg); height: 200px; text-align: right; padding-bottom: 20px; line-height: 1; }
+  .plot { position: relative; height: 200px; display: grid; grid-template-columns: repeat(7, 1fr); align-items: end; gap: 18px; padding: 0 12px 20px; background: repeating-linear-gradient(to top, var(--border-soft) 0 1px, transparent 1px 60px); background-position: 0 -20px; border-bottom: 1px solid var(--border); }
+  .col { display: flex; flex-direction: column-reverse; position: relative; height: 100%; }
+  .col i { display: block; width: 100%; max-width: 44px; margin: 0 auto; }
+  .col span { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 12px; color: var(--mfg); line-height: 1; }
+  .col.today span { color: var(--fg); font-weight: 600; }
+  .legend { display: flex; gap: 14px; padding: 12px 20px 0; font-size: 13px; color: var(--fg-2); flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .rank { display: grid; gap: 10px; }
+  .rank > div { display: grid; grid-template-columns: 18px 150px 1fr 60px; gap: 12px; align-items: center; font-size: 14px; }
+  .rank em { font-style: normal; color: var(--mfg); font-size: 12px; text-align: center; }
+  .rank .bar { height: 8px; } .rank .bar i { background: var(--bar); }
+  .rank > div:first-child .bar i { background: var(--brand); }
+  .cont .big { font-size: 17px; font-weight: 600; margin: 6px 0 2px; }
+  .cont .steps { display: flex; gap: 4px; margin: 12px 0 6px; }
+  .cont .steps i { flex: 1; height: 6px; border-radius: 999px; background: var(--muted); }
+  .cont .steps i.ok { background: var(--brand); } .cont .steps i.now { background: linear-gradient(90deg, var(--brand) 40%, var(--muted) 40%); }
+  .use .v { font-size: 30px; font-weight: 600; letter-spacing: -.025em; line-height: 1.25; }
+  .mini-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--border-soft); font-size: 14px; }
+  .mini-row:first-child { border-top: 0; padding-top: 0; }
+  .mini-row .t2 { flex: 1; min-width: 0; }
+  .mini-row b { display: block; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mini-row small { font-size: 12px; color: var(--mfg); }
+  a.mini-row:hover b { color: var(--primary); }
+  .meta { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--mfg); }
+  @media (max-width: 640px) { .rank > div { grid-template-columns: 18px 1fr 56px; } .rank .bar { display: none; } .plot { gap: 8px; padding: 0 4px 20px; } }
+</style>
+</head>
+<body data-page="today" data-crumb="学习|今天" data-ctx="今天的安排" data-state="ready" data-quick="今天先做哪件|我这周学得怎么样">
+<div class="page rail">
+  <main class="pmain"><div class="wrap">
+    <div class="ph">
+      <div><div class="hi">晚上好，知远 · 12 月 22 日，冬至</div><h1>今天</h1></div>
+      <div class="ph-act"><div class="seg"><button class="on">今天</button><button>近 7 天</button><button>近 30 天</button></div><button class="ib line side-toggle" aria-label="收起或展开右侧信息栏" title="右侧信息栏"></button></div>
+    </div>
+    <div class="notice"><i data-i="megaphone"></i><span><b>12 月 24 日 02:00–03:00 平台维护</b>　维护期间不能和导师对话，学习记录不受影响。</span><button class="ib" aria-label="关闭通知" onclick="this.parentNode.remove()"><i data-i="close"></i></button></div>
+
+    <div class="readout r3" data-st="ready">
+      <div><div class="l">今天学了</div><div class="v">25<small>分钟</small></div><div class="d">计划 45 分钟</div></div>
+      <div><div class="l">到期错题</div><div class="v">6<small>道</small></div><div class="d">明天还有 3 道</div></div>
+      <div><div class="l">连续学习</div><div class="v">12<small>天</small></div><div class="d">最长 19 天</div></div>
+      <div><div class="l">学得最多</div><div class="v t">高等数学</div><div class="d">本周占 68%</div></div>
+      <div><div class="l">掌握的知识点</div><div class="v">9<small>个</small></div><div class="d">本周新掌握 2 个</div></div>
+      <div><div class="l">本周答对率</div><div class="v">71%</div><div class="d">答了 48 道</div></div>
+    </div>
+    <div class="readout r3" data-st="loading" id="skRead"></div>
+
+    <section class="panel" data-st="ready">
+      <div class="panel-h"><h3>今天的清单<span class="note">导师按到期和进度排的，做完 1 件，共 4 件</span></h3><a class="alink" href="calendar.html">在日历里看</a></div>
+      <div style="padding-top:12px"><table class="tbl todo">
+        <thead><tr><th>状态</th><th>要做的事</th><th class="hm">科目</th><th class="r hm">预计</th><th class="r"></th></tr></thead>
+        <tbody>
+          <tr class="click" data-go="study.html"><td><span class="tag tag-acc">在学</span></td><td class="t2"><b>接着学：两个重要极限</b><small>学习路线「极限与连续」第 3 关，昨天错了 1 道</small></td><td class="hm"><span class="nm"><span class="sdot calc"></span>高等数学</span></td><td class="r nowrap hm">20 分钟</td><td class="r"><a class="btn btn-primary btn-xs" href="study.html">接着学</a></td></tr>
+          <tr class="click" data-go="mistakes.html"><td><span class="tag">待做</span></td><td class="t2"><b>复习 6 道到期的错题</b><small>两个重要极限 2 · 求导 2 · 特征值 1 · 条件概率 1</small></td><td class="hm"><span class="nm"><span class="sdot oth"></span>混合</span></td><td class="r nowrap hm">15 分钟</td><td class="r"><a class="btn btn-outline btn-xs" href="mistakes.html">开始复习</a></td></tr>
+          <tr class="click" data-go="study.html#course"><td><span class="tag">待做</span></td><td class="t2"><b>导数入门十分钟 · 第 2 节</b><small>课程，王一舟</small></td><td class="hm"><span class="nm"><span class="sdot calc"></span>高等数学</span></td><td class="r nowrap hm">10 分钟</td><td class="r"><a class="btn btn-outline btn-xs" href="study.html#course">去学</a></td></tr>
+          <tr class="done"><td><span class="tag tag-ok"><i data-i="check"></i>做完</span></td><td class="t2"><b>导数入门十分钟 · 第 1 节</b><small>09:40 学完，错 1 道已收进错题本</small></td><td class="hm"><span class="nm"><span class="sdot calc"></span>高等数学</span></td><td class="r nowrap mfg hm">12 分钟</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <div class="tfoot"><span>想加一件自己的事</span><span style="display:flex;gap:8px;flex:1;max-width:440px;min-width:240px"><input class="field" placeholder="比如：把真题第 3 题抄进错题本" aria-label="加一件事"><button class="btn btn-outline btn-sm" onclick="DT.toast('加进今天的清单了')">加上</button></span></div>
+    </section>
+    <section class="panel" data-st="loading"><div class="panel-b"><span class="sk" style="width:30%;height:14px"></span><span class="sk" style="margin-top:22px"></span><span class="sk" style="margin-top:22px"></span><span class="sk" style="margin-top:22px"></span><span class="sk" style="margin-top:22px;width:60%"></span></div></section>
+    <section class="panel" data-st="empty"><div class="empty"><div class="ei"><i data-i="route"></i></div><b>今天还没有要做的事</b><p>定一个学习目标，导师会把它拆成知识点，排进每天的清单。也可以先去学习市场挑一门课。</p><div class="acts"><a class="btn btn-primary btn-sm" href="learning.html#new">开始新的学习</a><a class="btn btn-outline btn-sm" href="market.html">去学习市场</a></div></div></section>
+
+    <section class="panel" data-st="ready">
+      <div class="panel-h"><h3>学习时长<span class="note">12-16 至 12-22，按科目堆叠</span></h3><div class="seg"><button class="on">时长</button><button>答题数</button></div></div>
+      <div class="legend"><span><i class="sdot calc"></i>高等数学</span><span><i class="sdot linalg"></i>线性代数</span><span><i class="sdot prob"></i>概率论</span><span><i class="sdot oth"></i>其他</span></div>
+      <div class="chart"><div class="yax"><span>90 分</span><span>60 分</span><span>30 分</span><span>0</span></div><div class="plot" id="plot"></div></div>
+    </section>
+
+    <section class="panel" data-st="ready">
+      <div class="panel-h"><h3>错得多的知识点<span class="note">近 7 天</span></h3><a class="alink" href="mistakes.html">去错题本</a></div>
+      <div class="panel-b rank">
+        <div><em>1</em><span class="nm"><span class="sdot calc"></span>两个重要极限</span><span class="bar"><i style="width:100%"></i></span><span class="r">错 5 道</span></div>
+        <div><em>2</em><span class="nm"><span class="sdot calc"></span>基本求导公式</span><span class="bar"><i style="width:60%"></i></span><span class="r">错 3 道</span></div>
+        <div><em>3</em><span class="nm"><span class="sdot prob"></span>条件概率</span><span class="bar"><i style="width:40%"></i></span><span class="r">错 2 道</span></div>
+        <div><em>4</em><span class="nm"><span class="sdot linalg"></span>特征值</span><span class="bar"><i style="width:20%"></i></span><span class="r">错 1 道</span></div>
+      </div>
+    </section>
+  </div></main>
+
+  <aside class="side rail" aria-label="右侧信息栏">
+    <section class="panel cont">
+      <div class="panel-h"><h3>接着学</h3><a class="alink" href="learning.html#limits">整条路线</a></div>
+      <div class="panel-b">
+        <span class="meta"><span class="sdot calc"></span>高等数学 · 学习路线「极限与连续」</span>
+        <div class="big">第 3 关：两个重要极限</div>
+        <div style="font-size:13px;color:var(--mfg)">讲完了，题答了 1 道，错 1 道</div>
+        <div class="steps"><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i><i></i></div>
+        <div style="font-size:12px;color:var(--mfg)">5 关里掌握了 2 关</div>
+        <div style="display:flex;gap:8px;margin-top:14px"><a class="btn btn-primary" style="flex:1" href="study.html">接着学</a><a class="btn btn-outline" href="learning.html">换一个</a></div>
+      </div>
+    </section>
+    <section class="panel use">
+      <div class="panel-h"><h3>今天的 AI 用量</h3><a class="alink" href="settings.html#model">用量说明</a></div>
+      <div class="panel-b"><div class="v">62%</div><div class="bar" style="margin:8px 0 6px"><i style="width:62%"></i></div><div style="font-size:13px;color:var(--mfg)">大约还能问 30 个问题，明早 6 点恢复</div></div>
+    </section>
+    <section class="panel">
+      <div class="panel-h"><h3>到期复习</h3><a class="alink" href="mistakes.html">全部 6 道</a></div>
+      <div class="panel-b">
+        <a class="mini-row" href="mistakes.html"><span class="sdot calc"></span><span class="t2"><b>f(x) = x²，f′(x) = ?</b><small>基本求导公式 · 上次写了 x</small></span></a>
+        <a class="mini-row" href="mistakes.html"><span class="sdot calc"></span><span class="t2"><b>lim sin x / x = ?</b><small>两个重要极限 · 上次选了 0</small></span></a>
+        <a class="mini-row" href="mistakes.html"><span class="sdot linalg"></span><span class="t2"><b>diag(2, 3) 的特征值</b><small>特征值 · 第 1 次复习</small></span></a>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="panel-h"><h3>最近问导师的</h3><a class="alink" href="ask.html">全部对话</a></div>
+      <div class="panel-b">
+        <a class="mini-row" href="ask.html"><span class="t2"><b>sin 3x / x 为什么是 3</b><small>10:12 · 引用了讲义</small></span></a>
+        <a class="mini-row" href="ask.html"><span class="t2"><b>导数和极限的关系</b><small>09:50</small></span></a>
+        <a class="mini-row" href="ask.html"><span class="t2"><b>特征向量为什么不唯一</b><small>周日</small></span></a>
+      </div>
+    </section>
+  </aside>
+</div>
+<div class="proto" role="group" aria-label="原型状态"><span>原型状态</span><button class="on" data-s="ready">正常</button><button data-s="loading">加载中</button><button data-s="empty">新用户</button></div>
+
+<script src="assets/shell.js"></script>
+<script>
+  document.getElementById("skRead").innerHTML = '<div><span class="sk" style="width:50%"></span><span class="sk" style="height:22px;width:70%;margin-top:10px"></span><span class="sk" style="width:40%;margin-top:10px"></span></div>'.repeat(6);
+  const D = [["一", 30, 10, 0, 5], ["二", 40, 0, 10, 0], ["三", 15, 20, 0, 0], ["四", 0, 0, 0, 0], ["五", 35, 10, 0, 10], ["六", 20, 15, 30, 10], ["今天", 25, 0, 0, 0]];
+  const C = ["var(--s-calc)", "var(--s-linalg)", "var(--s-prob)", "var(--s-other)"];
+  document.getElementById("plot").innerHTML = D.map((d, i) => `<div class="col ${i === 6 ? "today" : ""}" title="${d[0]}：${d.slice(1).reduce((a, b) => a + b)} 分钟">${d.slice(1).map((v, j) => v ? `<i style="height:${v / 90 * 180}px;background:${C[j]}"></i>` : "").join("")}<span>${d[0]}</span></div>`).join("");
+  document.querySelectorAll("tr[data-go]").forEach((r) => r.addEventListener("click", (e) => { if (!e.target.closest("a")) location.href = r.dataset.go; }));
+</script>
+</body>
+</html>

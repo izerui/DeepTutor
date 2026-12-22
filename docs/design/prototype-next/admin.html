@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>平台管理 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .tv { display: none; } .tv.on { display: block; }
+  .prev { background: var(--muted-2); border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.7; color: var(--fg-2); }
+  .chk { display: grid; gap: 8px; font-size: 13px; }
+  .chk label { display: flex; gap: 8px; align-items: center; }
+</style>
+</head>
+<body data-page="admin" data-crumb="管理|平台管理" data-ctx="平台管理">
+<div class="page">
+  <main class="pmain">
+    <div class="ph">
+      <div class="ph-t"><h1>平台管理</h1><div class="lsum"><span>等审核<b>3</b></span><span>账号<b>412</b></span><span>今天 AI 用量<b>71%</b></span></div></div>
+      <div class="ph-act"><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+    </div>
+    <div class="tabs" id="tabs"><button class="on" data-t="review">审核上架 <em>3</em></button><button data-t="users">账号 <em>412</em></button><button data-t="tags">分类与标签</button><button data-t="quota">AI 用量</button></div>
+
+    <div class="tv on" id="t-review">
+      <div class="toolbar"><div class="seg"><button class="on">等审核</button><button>已通过</button><button>退回的</button></div><label class="fsearch"><i data-i="search"></i><input placeholder="搜名称或作者" aria-label="搜索"></label></div>
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>内容</th><th class="hm">作者</th><th class="hm">类型</th><th class="hm">提交</th><th class="r">情况</th></tr></thead><tbody id="tb"></tbody></table><div class="tfoot"><span>共 3 项</span><span>管平台，不管人怎么学</span></div></div>
+    </div>
+    <div class="tv" id="t-users">
+      <div class="toolbar"><select class="fsel" aria-label="角色"><option>全部角色</option><option>管理员</option><option>学习者</option></select><label class="fsearch"><i data-i="search"></i><input placeholder="搜名字或邮箱" aria-label="搜索"></label></div>
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>账号</th><th>角色</th><th class="hm">做的内容</th><th class="hm">最近登录</th><th class="r"></th></tr></thead><tbody>
+        <tr><td class="t2"><b>林知远</b><small>lin@example.com</small></td><td><span class="tag tag-acc">管理员</span></td><td class="hm">0</td><td class="hm">刚刚</td><td class="r"><button class="btn btn-ghost btn-xs">改角色</button></td></tr>
+        <tr><td class="t2"><b>王一舟</b><small>wang@example.com</small></td><td><span class="tag">学习者</span></td><td class="hm">3</td><td class="hm">今天</td><td class="r"><button class="btn btn-ghost btn-xs">改角色</button></td></tr>
+        <tr><td class="t2"><b>周小满</b><small>zhou@example.com</small></td><td><span class="tag">学习者</span></td><td class="hm">0</td><td class="hm">昨天</td><td class="r"><button class="btn btn-ghost btn-xs">改角色</button></td></tr>
+      </tbody></table><div class="tfoot"><span>共 412 个账号 · 只有管理员和学习者两种</span><span>上一页 · 1 / 21 · 下一页</span></div></div>
+    </div>
+    <div class="tv" id="t-tags"><section class="panel"><div class="panel-h"><h3>科目</h3><button class="btn btn-outline btn-xs">加一个科目</button></div><div class="panel-b" style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">高等数学 · 48</span><span class="tag">线性代数 · 22</span><span class="tag">概率论 · 19</span><span class="tag">英语 · 31</span><span class="tag">编程 · 19</span></div></section></div>
+    <div class="tv" id="t-quota"><section class="panel"><div class="panel-h"><h3>每人每天的 AI 用量</h3></div><div class="panel-b" style="display:grid;gap:12px;max-width:520px"><label class="flabel" for="qv" style="margin:0">每人每天大约能问</label><select class="field" id="qv"><option>50 个问题</option><option selected>80 个问题</option><option>120 个问题</option></select><p class="mfg" style="font-size:13px">每天 6 点恢复。用完的人会看到说明，不会突然报错。</p><button class="btn btn-primary btn-sm" style="justify-self:start" onclick="DT.toast('保存了')">保存</button></div></section></div>
+  </main>
+  <aside class="side detail" id="det" aria-label="审核详情"></aside>
+</div>
+<script src="assets/shell.js"></script>
+<script>
+  const I = DT.I;
+  const R = [
+    { n: "特征值十讲", by: "林知远", k: "课程", t: "昨天", s: '<span class="tag tag-acc">新内容</span>', d: "10 讲，从「矩阵在做什么」讲到对角化，每讲 3 道题。", p: "第 1 讲　矩阵在做什么：把一个向量变成另一个向量……" },
+    { n: "极限计算专项", by: "王一舟", k: "学习路线", t: "今天", s: '<span class="tag">改了第 4 关</span>', d: "更新：洛必达法则一关加了 2 道例题。", p: "第 4 关　洛必达法则：0/0 型和 ∞/∞ 型可以分子分母分别求导……" },
+    { n: "Python 入门 7 天", by: "陈默", k: "课程", t: "12 月 20 日", s: '<span class="tag tag-acc">新内容</span>', d: "7 节，每节一个小练习。", p: "第 1 天　变量和打印……" },
+  ];
+  const tb = document.getElementById("tb"), det = document.getElementById("det");
+  tb.innerHTML = R.map((r, i) => `<tr class="click" data-i="${i}"><td class="t2"><b>${r.n}</b><small>${r.d}</small></td><td class="hm">${r.by}</td><td class="hm"><span class="tag">${r.k}</span></td><td class="hm nowrap">${r.t}</td><td class="r">${r.s}</td></tr>`).join("");
+  function pick(i, user) {
+    const r = R[i]; tb.querySelectorAll("tr").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
+    det.innerHTML = `<div class="dhead"><div class="t"><h2>${r.n}</h2><span style="display:flex;gap:6px">${r.s}<button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div><div class="m">${r.k} · ${r.by} · ${r.t} 提交</div></div>
+      <div class="dsec"><h4>内容预览</h4><div class="prev">${r.p}</div><button class="btn btn-outline btn-xs" style="margin-top:10px" onclick="DT.toast('预览页还没画')">打开完整内容</button></div>
+      <div class="dsec"><h4>看一遍<small>只看内容，不看作者是谁</small></h4><div class="chk"><label><input type="checkbox" checked>内容和学习有关</label><label><input type="checkbox" checked>没有广告和外部引流</label><label><input type="checkbox">题目答案核对过</label></div></div>
+      <div class="dsec"><h4>退回时写原因</h4><textarea class="field" rows="3" placeholder="作者会看到这段话，写清楚要改哪里"></textarea></div>
+      <div class="dsec"><div class="dacts"><button class="btn btn-primary btn-sm" data-t="通过了，已上架">通过并上架</button><button class="btn btn-outline btn-sm" data-t="退回了，作者会收到原因">退回</button></div></div>`;
+    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
+    det.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
+    if (user) DT.openSheet();
+  }
+  tb.querySelectorAll("tr").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true)));
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".tv").forEach((v) => v.classList.toggle("on", v.id === "t-" + b.dataset.t));
+    document.querySelector(".page").classList.toggle("no-side", b.dataset.t !== "review");
+  }));
+  pick(0);
+</script>
+</body>
+</html>

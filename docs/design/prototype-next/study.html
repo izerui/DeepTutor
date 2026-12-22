@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两个重要极限 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .sheet { max-width: 800px; margin: 0 auto; }
+  .stepbar { display: flex; gap: 4px; margin-top: 14px; }
+  .stepbar button { flex: 1; border: 0; background: transparent; padding: 0; text-align: left; font-size: 12px; color: var(--mfg); }
+  .stepbar i { display: block; height: 6px; border-radius: 999px; background: var(--muted); margin-bottom: 6px; }
+  .stepbar .ok i { background: var(--brand); }
+  .stepbar .now i { background: linear-gradient(90deg, var(--brand) 40%, var(--muted) 40%); }
+  .stepbar .now { color: var(--fg); font-weight: 600; }
+  .prose { font-size: 16px; line-height: 1.85; color: var(--fg-2); }
+  .prose p + p { margin-top: 10px; }
+  .formula { margin: 16px 0; padding: 18px; border-radius: 8px; background: var(--muted-2); border: 1px solid var(--border-soft); text-align: center; font-size: 26px; }
+  .math { font-family: "Times New Roman", serif; white-space: nowrap; color: var(--fg); }
+  .math i { font-style: italic; }
+  .lim, .frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 .15em; line-height: 1.1; }
+  .lim small { font-size: max(12px, .6em); }
+  .frac > span:first-child { border-bottom: 1.2px solid currentColor; padding: 0 .2em; }
+  .q { padding: 18px 20px; }
+  .qh { display: flex; justify-content: space-between; font-size: 13px; color: var(--mfg); }
+  .stem { font-size: 24px; margin: 10px 0 14px; }
+  .choices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .choice { height: 48px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); font: 18px "Times New Roman", serif; position: relative; box-shadow: var(--sh-1); }
+  .choice:hover { border-color: var(--line-hover); background: var(--muted-2); }
+  .choice.wrong { border-color: var(--err-line); background: var(--err-bg); color: var(--err); }
+  .choice.right { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok); }
+  .choice .lb { position: absolute; top: -9px; right: 8px; font: 600 12px/18px var(--sans); padding: 0 6px; border-radius: 6px; background: var(--err); color: var(--on-primary); }
+  .choice.right .lb { background: var(--ok); }
+  .fb { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: var(--err-bg); border: 1px solid var(--err-line); font-size: 14px; }
+  .fb b { color: var(--err); }
+  .saved { margin-top: 8px; display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--fg-2); }
+  .saved .ic { color: var(--ok); }
+  .ans { display: flex; gap: 8px; }
+  .ans input { flex: 1; min-width: 0; height: 44px; border-radius: 8px; border: 1px solid var(--input); padding: 0 12px; font: 18px "Times New Roman", serif; background: var(--card); box-shadow: var(--sh-1); outline: none; }
+  .ans input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }
+  .res { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; align-items: center; gap: 10px; }
+  .res.on { display: flex; }
+  .res.ok { background: var(--ok-bg); border: 1px solid var(--ok-line); } .res.bad { background: var(--err-bg); border: 1px solid var(--err-line); }
+  .again { display: grid; grid-template-columns: 1fr 200px; gap: 20px; align-items: center; }
+  .hl { background: var(--accent); border-bottom: 2px solid var(--brand); }
+  .again svg { width: 100%; max-height: 170px; }
+  .selpop { display: inline-flex; gap: 2px; background: var(--dark); border-radius: 8px; padding: 3px; vertical-align: middle; margin-left: 6px; }
+  .selpop button { border: 0; background: transparent; color: var(--on-dark); font-size: 12px; padding: 3px 8px; border-radius: 6px; }
+  .selpop button:hover { background: var(--dark-2); }
+  .side.detail { display: flex; flex-direction: column; overflow: hidden; }
+  .tutor-h { padding: 14px 16px 0; border-bottom: 1px solid var(--border-soft); }
+  .tutor-h .tabs { margin-top: 8px; border: 0; }
+  .side .thread { flex: 1; overflow: auto; padding: 16px; }
+  .side .foot { padding: 12px 16px 16px; border-top: 1px solid var(--border-soft); }
+  .rv { display: none; flex: 1; overflow: auto; padding: 16px; }
+  .rv.on { display: block; }
+  .note { padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 8px; font-size: 14px; margin-bottom: 8px; }
+  .note small { display: block; font-size: 12px; color: var(--mfg); margin-top: 4px; }
+  .view { display: none; } .view.on { display: block; }
+  @media (max-width: 640px) { .choices { grid-template-columns: repeat(2, 1fr); } .again { grid-template-columns: 1fr; } .stepbar span { display: none; } }
+</style>
+</head>
+<body data-page="learning" data-crumb="学习|我的学习>learning.html|极限与连续>learning.html#limits|第 3 关" data-ctx="两个重要极限，第 3 关">
+<div class="page">
+  <main class="pmain">
+    <!-- 学习路线一关 -->
+    <div class="view on" id="v-lesson"><div class="sheet">
+      <div class="ph">
+        <div class="ph-t"><h1>两个重要极限</h1><div class="lsum"><span><span class="sdot calc"></span> 高等数学</span><span>第<b>3 / 5</b>关</span><span>答对 3 道算掌握</span></div></div>
+        <div class="ph-act"><button class="btn btn-outline btn-sm">上一关</button><button class="btn btn-outline btn-sm tbtn" aria-pressed="true"><i data-i="tutor"></i>导师</button></div>
+      </div>
+      <div class="stepbar"><button class="ok"><i></i><span>数列极限的定义</span></button><button class="ok"><i></i><span>函数极限的性质</span></button><button class="now"><i></i><span>两个重要极限</span></button><button><i></i><span>连续的定义</span></button><button><i></i><span>间断点的分类</span></button></div>
+
+      <section class="panel"><div class="panel-b prose">
+        <p>先讲第一个：当 x 趋于 0，sin x 和 x 的比值趋于 1。</p>
+        <p>把 0 直接代进去，分子分母都是 0，得到 0/0。这不是答案，只是告诉你：分子分母一起变小了，要看谁变小得快。</p>
+        <div class="formula"><span class="math"><span class="lim">lim<small><i>x</i>→0</small></span><span class="frac"><span>sin <i>x</i></span><span><i>x</i></span></span>= 1</span></div>
+        <div class="again"><p>在单位圆上取一个很小的角 x。弧长是 x，竖线是 sin x。<span class="hl">角越小，弧越像直线，两者就越接近一样长</span><span class="selpop" aria-label="对选中的文字"><button data-t="问导师">问导师</button><button data-t="收进笔记本了">收进笔记</button><button data-t="导师在出 3 道题">出题</button></span>，所以比值趋于 1。</p>
+          <svg viewBox="0 0 200 180" aria-label="单位圆上，小角的弧长与正弦线几乎一样长"><circle cx="30" cy="160" r="140" fill="none" stroke="var(--border)" stroke-width="1.5"/><line x1="30" y1="160" x2="190" y2="160" stroke="var(--mfg)" stroke-width="1.2"/><line x1="30" y1="160" x2="161" y2="111" stroke="var(--mfg)" stroke-width="1.2"/><path d="M170 160 A140 140 0 0 0 161 111" fill="none" stroke="var(--brand)" stroke-width="4" stroke-linecap="round"/><line x1="161" y1="111" x2="161" y2="160" stroke="var(--fg)" stroke-width="3" stroke-linecap="round"/><text x="176" y="138" font-size="13" fill="var(--primary)" font-style="italic">x</text><text x="112" y="142" font-size="13" fill="var(--fg)">sin x</text></svg></div>
+      </div></section>
+
+      <section class="panel q">
+        <div class="qh"><span>第 1 题 · 昨天做的</span><span>选一个</span></div>
+        <div class="stem"><span class="math"><span class="lim">lim<small><i>x</i>→0</small></span><span class="frac"><span>sin <i>x</i></span><span><i>x</i></span></span>= ?</span></div>
+        <div class="choices"><button class="choice wrong">0<span class="lb">你选的</span></button><button class="choice right">1<span class="lb">答案</span></button><button class="choice">∞</button><button class="choice" style="font-family:var(--sans);font-size:15px">不存在</button></div>
+        <div class="fb"><b>差一点。</b>你只看了分子趋于 0，没看分母也在趋于 0。要比的是两者的比值，答案是 1。</div>
+        <div class="saved"><i data-i="check"></i>已收进错题本，归到「两个重要极限」，3 天后再出给你。<a class="alink" href="mistakes.html" style="margin-left:auto">去错题本</a></div>
+      </section>
+
+      <section class="panel q">
+        <div class="qh"><span>第 2 题</span><span>填空</span></div>
+        <div class="stem"><span class="math"><span class="lim">lim<small><i>x</i>→0</small></span><span class="frac"><span>sin 3<i>x</i></span><span><i>x</i></span></span>= ?</span></div>
+        <div class="ans"><input id="a2" placeholder="写下你的答案" aria-label="第 2 题答案"><button class="btn btn-primary" id="go2">交上去</button></div>
+        <div class="res" id="r2" role="status"></div>
+      </section>
+      <div style="display:flex;justify-content:space-between;margin-top:16px"><a class="btn btn-ghost btn-sm" href="learning.html#limits">回到路线</a><button class="btn btn-outline btn-sm" disabled style="background:var(--muted);color:var(--mfg);border-color:var(--border)">还差 2 道才能去第 4 关</button></div>
+    </div></div>
+
+    <!-- 课程一节 -->
+    <div class="view" id="v-course"><div class="sheet">
+      <div class="ph"><div class="ph-t"><h1>第 2 节：导数是变化的快慢</h1><div class="lsum"><span>导数入门十分钟</span><span>王一舟</span><span>约<b>10 分钟</b></span></div></div><div class="ph-act"><button class="btn btn-outline btn-sm tbtn" aria-pressed="true"><i data-i="tutor"></i>王一舟的小老师</button></div></div>
+      <section class="panel"><div class="panel-b prose"><p>开车时速度表上的数字，就是路程对时间的变化快慢。<span class="hl">导数就是把这件事说准确：时间间隔越来越小，平均速度趋于的那个数。</span></p><p>写成式子，就是 f′(x) 等于 [f(x+h) − f(x)] / h 在 h 趋于 0 时的极限。你昨天刚学的「极限」，在这里派上用场了。</p></div></section>
+      <div style="display:flex;gap:8px;margin-top:16px"><button class="btn btn-primary" onclick="DT.toast('第 2 节学完了，第 3 节放进明天的清单')">学完这一节</button><button class="btn btn-outline" onclick="DT.toast('收进笔记本了')">收进笔记本</button></div>
+    </div></div>
+
+    <!-- 资料阅读 -->
+    <div class="view" id="v-doc"><div class="sheet">
+      <div class="ph"><div class="ph-t"><h1>高等数学-函数与极限.md</h1><div class="lsum"><span>资料</span><span>读到<b>40%</b></span><span>划线<b>3</b></span></div></div><div class="ph-act"><button class="btn btn-outline btn-sm" onclick="DT.toast('导师在用这份资料出题')">用这份出题</button><button class="btn btn-outline btn-sm tbtn" aria-pressed="true"><i data-i="tutor"></i>导师</button></div></div>
+      <section class="panel"><div class="panel-b prose" style="font-size:16px"><h3 style="font-size:18px;color:var(--fg);margin-bottom:8px">1.2 函数的极限</h3><p>设函数 f(x) 在点 x₀ 的某去心邻域内有定义。如果存在常数 A，对任意给定的正数 ε，总存在正数 δ，使得当 0 &lt; |x − x₀| &lt; δ 时，<span class="hl">都有 |f(x) − A| &lt; ε</span>，那么 A 就叫做 f(x) 当 x→x₀ 时的极限。</p><p>这个定义的意思是：不管你要求 f(x) 和 A 多接近，只要 x 足够接近 x₀，就能做到。ε 是要求，δ 是回应。</p></div></section>
+    </div></div>
+
+    <!-- 书 -->
+    <div class="view" id="v-book"><div class="sheet">
+      <div class="ph"><div class="ph-t"><h1>第 2 章：不改变方向的向量</h1><div class="lsum"><span><span class="sdot linalg"></span> 线性代数</span><span>特征值与特征向量</span><span>第<b>2 / 5</b>章</span></div></div><div class="ph-act"><button class="btn btn-outline btn-sm tbtn" aria-pressed="true"><i data-i="tutor"></i>导师</button></div></div>
+      <section class="panel"><div class="panel-b prose"><p>大多数向量被矩阵一乘，方向就变了。但有一些向量很特别：乘完以后只是被拉长或缩短，方向不变。<span class="hl">这样的向量叫特征向量，拉长的倍数叫特征值。</span></p><p>比如 diag(2, 3)：x 轴方向的向量被拉长 2 倍，y 轴方向被拉长 3 倍。所以它的特征值是 2 和 3。</p></div></section>
+    </div></div>
+  </main>
+
+  <aside class="side detail" aria-label="导师">
+    <div class="tutor-h">
+      <div style="display:flex;align-items:center;gap:10px"><span class="avatar" style="width:28px;height:28px"><i data-i="tutor"></i></span><div style="flex:1;min-width:0"><b style="display:block;font-size:15px" id="tName">导师</b><small class="mfg" style="font-size:12px" id="tCtx">正在看：两个重要极限，第 3 关</small></div><button class="ib dclose" aria-label="关闭">${close}</button></div>
+      <div class="tabs" role="tablist"><button class="on" data-r="chat">对话</button><button data-r="notes">这一关的笔记 <em>2</em></button></div>
+    </div>
+    <div class="thread" id="th"></div>
+    <div class="rv" id="notes"><div class="note">sin x / x → 1：小角时弧长和正弦线几乎一样长。<small>今天 · 从讲义划线</small></div><div class="note">sin 里面是什么，分母就凑成什么。<small>今天 · 从对话收进来</small></div><a class="alink" href="library.html#notes">在资料库看全部笔记</a></div>
+    <div class="foot" id="ft"></div>
+  </aside>
+</div>
+<script src="assets/shell.js"></script>
+<script>
+  document.querySelector(".dclose").innerHTML = DT.I("close");
+  const V = {
+    lesson: { name: "导师", ctx: "两个重要极限，第 3 关", crumb: ["极限与连续", "learning.html#limits", "第 3 关"], o: { ref: "第 2 题", ask: "sin 3x 是不是要先凑成 3 乘以 sin 3x / 3x？", reply: "方向对了。凑成 3 乘以 sin 3x / 3x，后面那一截趋于 1，你算算剩下多少。",
+      msgs: [["t", "昨天第 1 题你答了 0，我在讲义上用单位圆又讲了一遍，看图比看式子快。"], ["m", "所以 x 很小的时候，sin x 和 x 几乎一样大？", "引用讲义：弧长是 x，竖线是 sin x"], ["t", "对。第 2 题换成 sin 3x，你自己凑一下。"]], quick: ["给我一个提示", "再举个例子"] } },
+    course: { name: "王一舟的小老师", ctx: "导数入门十分钟，第 2 节", crumb: ["导数入门十分钟", "learning.html#course", "第 2 节"], o: { msgs: [["t", "这一节把导数和你昨天学的极限接上了。你先说说：速度表上的数字，是怎么从「平均速度」变来的？"]], quick: ["直接告诉我", "和极限有什么关系"] } },
+    doc: { name: "导师", ctx: "高等数学-函数与极限.md，1.2 节", crumb: ["高等数学-函数与极限.md", "library.html", "1.2 节"], o: { ref: "都有 |f(x) − A| < ε", msgs: [["m", "这句话怎么理解？", "都有 |f(x) − A| < ε"], ["t", "你提要求：要多近（ε）。我找范围：x 离 x₀ 多近就够了（δ）。只要每个 ε 我都能找到 δ，极限就是 A。"]], quick: ["举个具体数字", "出 3 道题"] } },
+    book: { name: "导师", ctx: "特征值与特征向量，第 2 章", crumb: ["特征值与特征向量", "learning.html#book", "第 2 章"], o: { msgs: [["t", "diag(2,3) 那道题你上次把特征向量写反了。读完这一段，再说说 x 轴方向的向量会变成什么。"]], quick: ["讲讲 diag(2,3)", "画个图"] } },
+  };
+  const h = location.hash.slice(1), v = V[h] ? h : "lesson", c = V[v];
+  document.querySelectorAll(".view").forEach((x) => x.classList.toggle("on", x.id === "v-" + v));
+  document.getElementById("tName").textContent = c.name; document.getElementById("tCtx").textContent = "正在看：" + c.ctx;
+  document.querySelector(".crumb").innerHTML = `<span>学习</span>${DT.I("chev")}<a href="learning.html">我的学习</a>${DT.I("chev")}<a href="${c.crumb[1]}">${c.crumb[0]}</a>${DT.I("chev")}<b>${c.crumb[2]}</b>`;
+  DT.chat(document.getElementById("th"), document.getElementById("ft"), c.o);
+  // 右栏页签
+  document.querySelectorAll(".tutor-h .tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".tutor-h .tabs button").forEach((x) => x.classList.toggle("on", x === b));
+    const chat = b.dataset.r === "chat";
+    document.getElementById("th").style.display = chat ? "" : "none"; document.getElementById("ft").style.display = chat ? "" : "none";
+    document.getElementById("notes").classList.toggle("on", !chat);
+  }));
+  // 导师按钮：宽屏收起/展开右栏，窄屏从底部弹出
+  const key = "dt.side.study";
+  if (localStorage.getItem(key) === "0") document.body.classList.add("side-off");
+  const sync = () => document.querySelectorAll(".tbtn").forEach((b) => b.setAttribute("aria-pressed", DT.narrow() ? document.body.classList.contains("sheet-on") : !document.body.classList.contains("side-off")));
+  document.querySelectorAll(".tbtn").forEach((b) => b.addEventListener("click", () => {
+    if (DT.narrow()) document.body.classList.toggle("sheet-on");
+    else { document.body.classList.toggle("side-off"); localStorage.setItem(key, document.body.classList.contains("side-off") ? "0" : "1"); }
+    sync();
+  }));
+  sync();
+  document.querySelector(".dclose").addEventListener("click", () => { document.body.classList.remove("sheet-on"); sync(); });
+  document.querySelectorAll(".selpop button").forEach((b) => b.addEventListener("click", () => { if (b.dataset.t === "问导师") { if (DT.narrow()) document.body.classList.add("sheet-on"); else document.body.classList.remove("side-off"); document.querySelector("#ft textarea").focus(); } else DT.toast(b.dataset.t); }));
+  // 第 2 题
+  const r2 = document.getElementById("r2"), a2 = document.getElementById("a2");
+  document.getElementById("go2").addEventListener("click", () => {
+    const val = a2.value.replace(/\s/g, "");
+    if (!val) { a2.focus(); DT.toast("先写一个答案"); return; }
+    if (val === "3") { r2.className = "res on ok"; r2.innerHTML = '<b style="color:var(--ok)">答对了。</b>这一关答对 2 道，再对 1 道就掌握了。<button class="btn btn-outline btn-xs" style="margin-left:auto">下一道</button>'; }
+    else { r2.className = "res on bad"; r2.innerHTML = '<b style="color:var(--err)">还不对。</b>答案是 3，这道也收进错题本了。右边导师可以一步步讲。'; }
+  });
+  a2.addEventListener("keydown", (e) => { if (e.key === "Enter") document.getElementById("go2").click(); });
+</script>
+</body>
+</html>

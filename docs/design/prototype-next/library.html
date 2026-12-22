@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>资料库 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .kind { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--muted-2); border: 1px solid var(--border-soft); color: var(--mfg); flex: none; }
+  .prev { background: var(--muted-2); border: 1px solid var(--border-soft); border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.8; color: var(--fg-2); max-height: 170px; overflow: hidden; position: relative; }
+  .prev::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40px; background: linear-gradient(transparent, var(--muted-2)); }
+  .hlrow { border-left: 3px solid var(--brand); padding: 4px 10px; font-size: 13px; margin-bottom: 8px; }
+  .hlrow small { display: block; color: var(--mfg); font-size: 12px; }
+  .use { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--mfg); }
+  .use .bar { width: 120px; }
+</style>
+</head>
+<body data-page="library" data-crumb="学习|资料库" data-ctx="资料库" data-state="ready" data-quick="哪份资料最该先读|把高数笔记整理成提纲">
+<div class="page">
+  <main class="pmain">
+    <div class="ph">
+      <div class="ph-t"><h1>资料库</h1><div class="lsum"><span>资料<b>14</b></span><span>笔记<b>38</b></span><span class="use">已用 186 MB / 2 GB<span class="bar"><i style="width:9%"></i></span></span></div></div>
+      <div class="ph-act"><button class="btn btn-outline btn-sm" id="wNote"><i data-i="pen"></i>写笔记</button><button class="btn btn-primary btn-sm" id="imp"><i data-i="upload"></i>导入资料</button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+    </div>
+    <div class="tabs" id="tabs"><button class="on" data-t="docs">资料 <em>14</em></button><button data-t="notes">笔记本 <em>38</em></button><button data-t="write">写作 <em>2</em></button><button data-t="kb">知识库 <em>3</em></button></div>
+    <div class="toolbar">
+      <select class="fsel" aria-label="科目"><option>全部科目</option><option>高等数学</option><option>线性代数</option><option>概率论</option><option>没分科目的</option></select>
+      <select class="fsel" aria-label="类型" id="ftype"><option>全部类型</option><option>文件</option><option>网页</option><option>视频</option></select>
+      <label class="fsearch"><i data-i="search"></i><input id="q" placeholder="搜名称或内容" aria-label="搜索"></label>
+      <div class="seg" style="margin-left:auto"><button class="on">最近打开</button><button>名称</button></div>
+    </div>
+    <div class="tblwrap" data-st="ready"><table class="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table><div class="tfoot"><span id="cnt"></span><span>导师回答问题时会引用这里的资料，并标出出处</span></div></div>
+    <div class="tblwrap" data-st="empty"><div class="empty"><div class="ei"><i data-i="library"></i></div><b>还没有资料</b><p>导入 PDF、Word、Markdown、图片、网页或视频链接。打开就能边读边问，导师也会用它们出题。</p><div class="acts"><button class="btn btn-primary btn-sm">导入资料</button><button class="btn btn-outline btn-sm">写一条笔记</button></div></div></div>
+  </main>
+  <aside class="side detail" id="det" aria-label="详情"></aside>
+</div>
+<div class="proto" role="group" aria-label="原型状态"><span>原型状态</span><button class="on" data-s="ready">有资料</button><button data-s="empty">还没有</button></div>
+
+<div class="modal-mask" id="impDlg" role="dialog" aria-modal="true" aria-labelledby="impT"><div class="modal">
+  <div class="mh2"><h3 id="impT">导入资料</h3><p>导入后会自动整理出章节和知识点，导师回答问题时也会引用它。</p></div>
+  <div class="mb">
+    <div style="border:1.5px dashed var(--border);border-radius:12px;padding:28px;text-align:center;color:var(--mfg);background:var(--muted-2)"><b style="display:block;color:var(--fg);font-size:15px">把文件拖到这里</b>PDF、Word、Markdown、图片，单个不超过 200 MB<div style="margin-top:12px"><button class="btn btn-outline btn-sm">选文件</button></div></div>
+    <div><label class="flabel" for="url">或者粘贴链接</label><input class="field" id="url" placeholder="网页或视频链接"></div>
+    <div><label class="flabel" for="isub">放进科目</label><select class="field" id="isub"><option>高等数学</option><option>线性代数</option><option>概率论</option><option>先不分</option></select></div>
+  </div>
+  <div class="mf"><button class="btn btn-outline btn-sm" id="impX">先不导入</button><button class="btn btn-primary btn-sm" id="impGo">开始导入</button></div>
+</div></div>
+
+<script src="assets/shell.js"></script>
+<script>
+  const I = DT.I;
+  const DATA = {
+    docs: { head: "<tr><th>名称</th><th class='hm'>科目</th><th class='hm'>读到</th><th class='r hm'>划线</th><th class='r'>最近打开</th></tr>", rows: [
+      { id: "d1", ic: "file", n: "高等数学-函数与极限.md", sub: "Markdown · 12 页", s: "高等数学", c: "calc", p: 40, h: 3, t: "昨天", prev: "1.2 函数的极限　设函数 f(x) 在点 x₀ 的某去心邻域内有定义。如果存在常数 A，对任意给定的正数 ε，总存在正数 δ……", open: "study.html#doc" },
+      { id: "d2", ic: "play", n: "极限的直观理解", sub: "视频 · 18 分钟 · 自动生成字幕", s: "高等数学", c: "calc", p: 35, h: 0, t: "周日", prev: "0:00 从数列说起　6:20 函数靠近一个点　11:05 sin x / x 的图像", open: "study.html#doc" },
+      { id: "d3", ic: "file", n: "线性代数-第五章.pdf", sub: "PDF · 48 页", s: "线性代数", c: "linalg", p: 0, h: 0, t: "12 月 15 日", prev: "第五章 相似矩阵及二次型　§1 向量的内积、长度及正交性……", open: "study.html#doc" },
+      { id: "d4", ic: "file", n: "条件概率例题.docx", sub: "Word · 6 页", s: "概率论", c: "prob", p: 100, h: 2, t: "12 月 13 日", prev: "例 1　袋中有 5 个红球 3 个白球，不放回地取两次……", open: "study.html#doc" },
+      { id: "d5", ic: "link", n: "MIT 18.01 Lecture 3", sub: "网页 · ocw.mit.edu", s: "没分科目", c: "oth", p: 10, h: 0, t: "12 月 10 日", prev: "Derivatives of products, quotients, sine, and cosine……", open: "study.html#doc" },
+    ] },
+    notes: { head: "<tr><th>笔记</th><th class='hm'>科目</th><th class='hm'>来自</th><th class='r'>时间</th></tr>", rows: [
+      { id: "n1", ic: "note", n: "sin 里面是什么，分母就凑成什么", sub: "sin 3x / x = 3 · sin 3x / 3x → 3", s: "高等数学", c: "calc", from: "和导师的对话", t: "今天" },
+      { id: "n2", ic: "note", n: "小角时弧长和正弦线几乎一样长", sub: "所以 sin x / x → 1", s: "高等数学", c: "calc", from: "学习路线第 3 关", t: "今天" },
+      { id: "n3", ic: "note", n: "ε 是要求，δ 是回应", sub: "划线", s: "高等数学", c: "calc", from: "高等数学-函数与极限.md", t: "11 月 30 日" },
+      { id: "n4", ic: "note", n: "特征向量：方向不变，只被拉长或缩短", sub: "", s: "线性代数", c: "linalg", from: "书「特征值与特征向量」", t: "周日" },
+    ] },
+    write: { head: "<tr><th>文章</th><th class='hm'>字数</th><th class='r'>更新</th></tr>", rows: [
+      { id: "w1", ic: "pen", n: "用自己的话讲一遍：什么是极限", sub: "和导师一起写，导师给了 2 条修改建议", words: "820 字", t: "今天" },
+      { id: "w2", ic: "pen", n: "考研数学复习计划", sub: "草稿", words: "1,240 字", t: "12 月 1 日" },
+    ] },
+    kb: { head: "<tr><th>知识库</th><th class='hm'>资料</th><th class='hm'>状态</th><th class='r'>更新</th></tr>", rows: [
+      { id: "k1", ic: "db", n: "考研数学一", sub: "回答问题时默认先查这里", cntd: "9 份", st: '<span class="tag tag-ok">能用</span>', t: "今天" },
+      { id: "k2", ic: "db", n: "线性代数笔记", sub: "", cntd: "4 份", st: '<span class="tag tag-acc">正在整理，还要 2 分钟</span>', t: "刚刚" },
+      { id: "k3", ic: "db", n: "真题", sub: "", cntd: "1 份", st: '<span class="tag tag-ok">能用</span>', t: "12 月 10 日" },
+    ] },
+  };
+  let tab = "docs", sel = "d1";
+  const tb = document.getElementById("tb"), det = document.getElementById("det");
+  function render() {
+    const D = DATA[tab], q = document.getElementById("q").value.trim();
+    document.getElementById("th").innerHTML = D.head;
+    const L = D.rows.filter((r) => !q || (r.n + (r.sub || "") + (r.prev || "")).includes(q));
+    if (!L.find((r) => r.id === sel)) sel = L[0]?.id;
+    tb.innerHTML = L.map((r) => {
+      const nm = `<td><span class="nm"><span class="kind">${I(r.ic)}</span><span class="t2"><b>${r.n}</b>${r.sub ? `<small>${r.sub}</small>` : ""}</span></span></td>`;
+      const sub = `<td class="hm"><span class="nm"><span class="sdot ${r.c}"></span>${r.s}</span></td>`;
+      const row = tab === "docs" ? nm + sub + `<td class="hm"><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="width:80px"><i style="width:${r.p}%"></i></span><span class="mfg" style="font-size:12px">${r.p}%</span></span></td><td class="r hm">${r.h || '<span class="mfg">—</span>'}</td><td class="r nowrap">${r.t}</td>`
+        : tab === "notes" ? nm + sub + `<td class="hm mfg">${r.from}</td><td class="r nowrap">${r.t}</td>`
+        : tab === "write" ? nm + `<td class="hm">${r.words}</td><td class="r nowrap">${r.t}</td>`
+        : nm + `<td class="hm">${r.cntd}</td><td class="hm">${r.st}</td><td class="r nowrap">${r.t}</td>`;
+      return `<tr class="click ${r.id === sel ? "sel" : ""}" data-id="${r.id}">${row}</tr>`;
+    }).join("") || `<tr><td colspan="5"><div class="empty" style="padding:40px 0"><div class="ei">${I("search")}</div><b>没找到「${q}」</b><p>换个关键词，或者问导师：它会在全部资料里找。</p></div></td></tr>`;
+    document.getElementById("cnt").textContent = `共 ${L.length} 项`;
+    tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => pick(tr.dataset.id, true)));
+    pick(sel);
+  }
+  function pick(id, user) {
+    sel = id; const r = DATA[tab].rows.find((x) => x.id === id); if (!r) { det.innerHTML = ""; return; }
+    tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.classList.toggle("sel", tr.dataset.id === id));
+    let body = "";
+    if (tab === "docs") body = `<div class="dsec"><h4>预览<small>${r.sub.split(" · ")[0]}</small></h4><div class="prev">${r.prev}</div><a class="btn btn-primary btn-block" style="margin-top:12px" href="${r.open}">打开，边读边问</a></div>
+      <div class="dsec"><h4>划线和笔记<small>${r.h} 处</small></h4>${r.h ? '<div class="hlrow">都有 |f(x) − A| &lt; ε<small>1.2 节</small></div><div class="hlrow">ε 是要求，δ 是回应<small>1.2 节 · 已收进笔记本</small></div>' : '<p class="mfg" style="font-size:13px">还没有划线。读的时候选中一段文字就能划线或收进笔记本。</p>'}</div>
+      <div class="dsec"><h4>用它做点什么</h4><div class="dacts"><button class="btn btn-outline btn-xs" data-t="导师在用这份资料出题">出几道题</button><button class="btn btn-outline btn-xs" data-t="已放进我的学习 → ${r.s}">放进我的学习</button><button class="btn btn-outline btn-xs" data-t="已加入知识库「考研数学一」">加入知识库</button></div></div>
+      <div class="dsec"><div class="kv"><span>科目</span><span>${r.s}</span><span>导入</span><span>12 月 1 日</span><span>大小</span><span>2.4 MB</span></div><div class="dacts" style="margin-top:12px"><button class="btn btn-ghost btn-xs" data-t="已删除，30 天内可以在回收站找回">删除</button></div></div>`;
+    else if (tab === "notes") body = `<div class="dsec"><h4>内容</h4><p style="font-size:15px">${r.n}${r.sub ? "。" + r.sub : ""}</p></div><div class="dsec"><div class="kv"><span>来自</span><span>${r.from}</span><span>科目</span><span>${r.s}</span><span>时间</span><span>${r.t}</span></div></div><div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" data-t="做成记忆卡片了">做成记忆卡片</button><button class="btn btn-outline btn-xs" data-t="已导出到 Anki">导出到 Anki</button><button class="btn btn-ghost btn-xs" data-t="已删除">删除</button></div></div>`;
+    else if (tab === "write") body = `<div class="dsec"><h4>导师的建议<small>2 条</small></h4><div class="hlrow">第一段「越来越接近」不够准，可以加一句：不一定能等于。<small>第 1 段</small></div><div class="hlrow">举一个 sin x / x 的例子会更好懂。<small>第 2 段</small></div><button class="btn btn-primary btn-block" style="margin-top:8px" onclick="DT.toast('写作页还没画')">接着写</button></div>`;
+    else body = `<div class="dsec"><h4>里面的资料<small>${r.cntd}</small></h4><p class="mfg" style="font-size:13px">高等数学-函数与极限.md、线性代数-第五章.pdf、条件概率例题.docx 等</p></div><div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" data-t="选资料加进这个知识库">加资料</button><button class="btn btn-outline btn-xs" data-t="已设为默认">设为默认</button></div></div>`;
+    det.innerHTML = `<div class="dhead"><div class="t"><h2>${r.n}</h2><button class="ib dclose" aria-label="关闭">${I("close")}</button></div><div class="m">${r.sub || ""}</div></div>${body}`;
+    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
+    det.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
+    if (user) DT.openSheet();
+  }
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); tab = b.dataset.t; history.replaceState(null, "", "#" + tab); render(); }));
+  document.getElementById("q").addEventListener("input", render);
+  const dlg = document.getElementById("impDlg");
+  document.getElementById("imp").addEventListener("click", () => dlg.classList.add("on"));
+  document.getElementById("impX").addEventListener("click", () => dlg.classList.remove("on"));
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.classList.remove("on"); });
+  document.getElementById("impGo").addEventListener("click", () => { dlg.classList.remove("on"); DT.toast("开始导入，整理好会出现在列表里"); });
+  document.getElementById("wNote").addEventListener("click", () => document.querySelector('#tabs [data-t="notes"]').click());
+  // 地址尾巴：打开页面时读一次，已在本页时（比如从 ⌘K 跳来）地址变了也要响应
+  function fromHash() {
+    const h = location.hash.slice(1);
+    if (DATA[h]) { tab = h; document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x.dataset.t === h)); }
+    if (h === "import") dlg.classList.add("on");
+    render();
+  }
+  window.addEventListener("hashchange", fromHash);
+  fromHash();
+</script>
+</body>
+</html>

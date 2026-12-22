@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>错题本 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .math { font-family: "Times New Roman", serif; white-space: nowrap; }
+  .math i { font-style: italic; }
+  .qbig { font-size: 22px; margin: 10px 0 4px; color: var(--fg); }
+  .ans { display: flex; gap: 8px; }
+  .ans input { flex: 1; min-width: 0; height: 40px; border-radius: 8px; border: 1px solid var(--input); padding: 0 12px; font: 17px "Times New Roman", serif; background: var(--card); box-shadow: var(--sh-1); outline: none; }
+  .ans input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring); }
+  .res { display: none; margin-top: 10px; padding: 10px 12px; border-radius: 8px; font-size: 13px; }
+  .res.on { display: block; }
+  .res.ok { background: var(--ok-bg); border: 1px solid var(--ok-line); } .res.bad { background: var(--err-bg); border: 1px solid var(--err-line); }
+  .last { font-size: 13px; color: var(--fg-2); background: var(--muted-2); border-radius: 8px; padding: 8px 10px; margin: 10px 0; }
+  .due { color: var(--warn); font-weight: 600; }
+  .tbl tr.doneq td { opacity: .55; }
+  .tv { display: none; } .tv.on { display: block; }
+</style>
+</head>
+<body data-page="book" data-crumb="学习|错题本" data-ctx="错题本" data-state="ready" data-quick="我最近错在哪|讲讲这道题">
+<div class="page">
+  <main class="pmain">
+    <div class="ph">
+      <div class="ph-t"><h1>错题本</h1><div class="lsum"><span>没过的<b>12</b></span><span>今天到期<b id="dueN">6</b></span><span>练会的<b>23</b></span></div></div>
+      <div class="ph-act"><button class="btn btn-outline btn-sm" onclick="DT.toast('拍照或选文件，导师会认出题目并归到知识点')"><i data-i="upload"></i>导入题目</button><button class="btn btn-primary btn-sm" id="startRv">开始复习 <span class="count">6</span></button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+    </div>
+    <div class="tabs" role="tablist" id="tabs"><button class="on" data-t="due">到期复习 <em>6</em></button><button data-t="all">全部没过的 <em>12</em></button><button data-t="paper">练习卷 <em>2</em></button><button data-t="done">练会的 <em>23</em></button></div>
+
+    <div class="tv on" id="t-list">
+      <div class="toolbar">
+        <select class="fsel" id="fkp" aria-label="知识点"><option value="">全部知识点</option><option>两个重要极限</option><option>基本求导公式</option><option>函数极限的性质</option><option>特征值</option><option>条件概率</option></select>
+        <select class="fsel" id="fsub" aria-label="科目"><option value="">全部科目</option><option>高等数学</option><option>线性代数</option><option>概率论</option></select>
+        <label class="fsearch"><i data-i="search"></i><input id="q" placeholder="搜题目" aria-label="搜题目"></label>
+        <span id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+      </div>
+      <div class="tblwrap" data-st="ready"><table class="tbl"><thead><tr><th>题目</th><th class="hm">知识点</th><th class="r hm">错了</th><th class="hm">上次的答案</th><th class="r">下次复习</th></tr></thead><tbody id="tb"></tbody></table>
+        <div class="tfoot"><span id="cnt"></span><span>答对往后推，答错明天再来；连续答对两次算练会</span></div></div>
+      <div class="tblwrap" data-st="empty"><div class="empty"><div class="ei"><i data-i="book"></i></div><b>还没有错题</b><p>学习时答错的题会自动收进来，按知识点放好，到时间再出给你。也可以把作业或试卷上的错题拍照导入。</p><div class="acts"><a class="btn btn-primary btn-sm" href="index.html">去学今天的内容</a><button class="btn btn-outline btn-sm">导入题目</button></div></div></div>
+    </div>
+    <div class="tv" id="t-paper">
+      <div class="tblwrap"><table class="tbl"><thead><tr><th>练习卷</th><th class="hm">题数</th><th class="hm">上次成绩</th><th class="r"></th></tr></thead><tbody>
+        <tr><td class="t2"><b>极限第 3 关专练</b><small>导师按你的错法出的 · 高等数学</small></td><td class="hm">8 道</td><td class="hm">5 / 8 · 12 月 20 日</td><td class="r"><button class="btn btn-outline btn-xs">再做一遍</button></td></tr>
+        <tr><td class="t2"><b>考前 30 分钟</b><small>从没过的题里挑 · 混合</small></td><td class="hm">15 道</td><td class="hm mfg">还没做过</td><td class="r"><button class="btn btn-outline btn-xs">开始</button></td></tr>
+      </tbody></table><div class="tfoot"><span>共 2 张</span><button class="btn btn-primary btn-xs" onclick="DT.toast('说说范围，导师来出卷')">让导师出一张新卷子</button></div></div>
+    </div>
+  </main>
+  <aside class="side detail" id="det" aria-label="这道题"></aside>
+</div>
+<div class="proto" role="group" aria-label="原型状态"><span>原型状态</span><button class="on" data-s="ready">有错题</button><button data-s="empty">还没有错题</button></div>
+
+<script src="assets/shell.js"></script>
+<script>
+  const I = DT.I;
+  const Q = [
+    { id: 1, s: "高等数学", c: "calc", k: "基本求导公式", q: '<span class="math"><i>f</i>(<i>x</i>) = <i>x</i>²，<i>f</i>′(<i>x</i>) = ?</span>', a: "2x", last: "x", why: "指数没有拿下来当系数", n: 2, next: "今天", due: 1, src: "导数入门十分钟 · 第 1 节", h: [["fail", "写了 x", "12 月 18 日 · 第一次做"], ["fail", "写了 2x²", "12 月 19 日 · 复习"]] },
+    { id: 2, s: "高等数学", c: "calc", k: "两个重要极限", q: '<span class="math">lim sin <i>x</i> / <i>x</i> = ?（<i>x</i>→0）</span>', a: "1", last: "0", why: "只看了分子趋于 0", n: 1, next: "今天", due: 1, src: "学习路线「极限与连续」第 3 关", h: [["fail", "选了 0", "12 月 21 日 · 第一次做"]] },
+    { id: 3, s: "高等数学", c: "calc", k: "两个重要极限", q: '<span class="math">lim sin 2<i>x</i> / <i>x</i> = ?（<i>x</i>→0）</span>', a: "2", last: "1", why: "没把分母凑成 2x", n: 1, next: "今天", due: 1, src: "极限第 3 关专练", h: [["fail", "写了 1", "12 月 20 日 · 练习卷"]] },
+    { id: 4, s: "高等数学", c: "calc", k: "基本求导公式", q: '<span class="math"><i>f</i>(<i>x</i>) = 5，<i>f</i>′(<i>x</i>) = ?</span>', a: "0", last: "5", why: "常数的导数是 0", n: 1, next: "今天", due: 1, src: "导数入门十分钟 · 第 1 节", h: [["fail", "写了 5", "12 月 18 日"]] },
+    { id: 5, s: "线性代数", c: "linalg", k: "特征值", q: '<span class="math">diag(2, 3) 的特征值</span>', a: "2,3", last: "5", why: "把两个对角元加起来了", n: 1, next: "今天", due: 1, src: "书「特征值与特征向量」第 2 章", h: [["fail", "写了 5", "12 月 20 日"]] },
+    { id: 6, s: "概率论", c: "prob", k: "条件概率", q: '<span class="math"><i>P</i>(<i>A</i>|<i>B</i>) = <i>P</i>(<i>AB</i>) / ?</span>', a: "P(B)", last: "P(A)", why: "分母应该是条件那一方", n: 2, next: "今天", due: 1, src: "你导入的：条件概率例题.docx", h: [["fail", "写了 P(A)", "12 月 10 日"], ["ok", "写对了", "12 月 13 日 · 复习"], ["fail", "写了 P(A)", "12 月 19 日 · 复习"]] },
+    { id: 7, s: "高等数学", c: "calc", k: "函数极限的性质", q: "局部保号性需要什么条件", a: "", last: "漏了极限不为 0", why: "", n: 1, next: "12 月 25 日", due: 0, src: "学习路线「极限与连续」第 2 关", h: [["fail", "漏了条件", "12 月 2 日"], ["ok", "答对", "12 月 9 日"]] },
+    { id: 8, s: "线性代数", c: "linalg", k: "矩阵乘法", q: "AB 和 BA 一定相等吗", a: "", last: "相等", why: "", n: 1, next: "12 月 28 日", due: 0, src: "书「特征值与特征向量」第 1 章", h: [["fail", "答了相等", "12 月 14 日"]] },
+  ];
+  let tab = "due", sel = 1;
+  const tb = document.getElementById("tb"), det = document.getElementById("det");
+  function list() {
+    const kp = fkp.value, su = fsub.value, q = document.getElementById("q").value.trim();
+    return Q.filter((x) => (tab === "all" || x.due) && (!kp || x.k === kp) && (!su || x.s === su) && (!q || x.q.includes(q) || x.k.includes(q)));
+  }
+  function render() {
+    const L = list(); let html = "", g = "";
+    if (!L.find((x) => x.id === sel)) sel = L[0]?.id;
+    L.forEach((x) => {
+      if (x.s !== g) { g = x.s; html += `<tr class="grp"><td colspan="5"><span class="nm"><span class="sdot ${x.c}"></span>${g}</span></td></tr>`; }
+      html += `<tr class="click ${x.id === sel ? "sel" : ""} ${x.done ? "doneq" : ""}" data-id="${x.id}"><td>${x.q}</td><td class="hm"><span class="tag">${x.k}</span></td><td class="r hm">${x.n} 次</td><td class="hm mfg">${x.last}</td><td class="r nowrap ${x.next === "今天" ? "due" : ""}">${x.done ? '<span class="tag tag-ok">推到 6 天后</span>' : x.next}</td></tr>`;
+    });
+    tb.innerHTML = html || `<tr><td colspan="5"><div class="empty" style="padding:40px 0"><div class="ei">${I("filter")}</div><b>没有符合条件的题</b><p>换个知识点，或者清除筛选。</p><div class="acts"><button class="btn btn-outline btn-sm" onclick="clearF()">清除筛选</button></div></div></td></tr>`;
+    document.getElementById("cnt").textContent = `共 ${L.length} 道`;
+    tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.id, true)));
+    const ch = []; if (fkp.value) ch.push(["知识点", fkp.value, "fkp"]); if (fsub.value) ch.push(["科目", fsub.value, "fsub"]);
+    document.getElementById("chips").innerHTML = ch.map((c) => `<span class="fchip"><span class="k">${c[0]}</span>${c[1]}<button data-f="${c[2]}" aria-label="去掉">${I("x")}</button></span>`).join("") + (ch.length ? '<button class="alink" onclick="clearF()">清除全部</button>' : "");
+    document.querySelectorAll("#chips [data-f]").forEach((b) => b.addEventListener("click", () => { document.getElementById(b.dataset.f).value = ""; syncF(); }));
+    pick(sel);
+  }
+  function pick(id, user) {
+    sel = id; const x = Q.find((y) => y.id === id); if (!x) { det.innerHTML = '<div class="empty"><b>选一道题</b></div>'; return; }
+    tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.id === id));
+    det.innerHTML = `<div class="dhead"><div class="t"><span style="display:flex;gap:6px;align-items:center"><span class="sdot ${x.c}"></span><span class="tag">${x.k}</span>${x.next === "今天" ? '<span class="tag tag-acc">今天到期</span>' : ""}</span><button class="ib dclose" aria-label="关闭">${I("close")}</button></div>
+        <div class="qbig">${x.q}</div><div class="m">错了 ${x.n} 次 · 来自 ${x.src}</div></div>
+      <div class="dsec"><h4>现在做一遍<small>${x.done ? "已交" : "写完按回车"}</small></h4>
+        ${x.why ? `<div class="last">上次写的是 <b style="color:var(--err)">${x.last}</b>，原因：${x.why}。</div>` : ""}
+        <div class="ans"><input id="ans" placeholder="写下你的答案" aria-label="答案"><button class="btn btn-primary btn-sm" id="go">交上去</button></div><div class="res" id="res" role="status"></div>
+        <div class="dacts" style="margin-top:10px"><button class="btn btn-ghost btn-xs" id="hint">给我一个提示</button><button class="btn btn-ghost btn-xs" id="show">看答案</button></div></div>
+      <div class="dsec"><h4>这道题的经过<small>再答对 2 次算练会</small></h4><div class="path">${x.h.map((s) => `<div><span class="pd ${s[0]}">${I(s[0] === "ok" ? "check" : "x")}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="e">${s[0] === "ok" ? "答对" : "答错"}</span></div>`).join("")}<div><span class="pd now">${I("clock")}</span><span><b>${x.next === "今天" ? "今天到期" : x.next + " 到期"}</b><small>按复习节奏排的</small></span><span class="e"></span></div></div></div>
+      <div class="dsec"><h4>来源</h4><div class="kv"><span>出自</span><span>${x.src}</span><span>科目</span><span>${x.s}</span><span>知识点</span><a class="alink" href="learning.html#limits">${x.k}，看讲解</a></div></div>
+      <div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" id="askT">${I("tutor")}问导师这道题</button><button class="btn btn-ghost btn-xs" data-t="这道题标成有问题，导师会再核对">这道题有问题</button><button class="btn btn-ghost btn-xs" data-t="已移出错题本">移出错题本</button></div></div>`;
+    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
+    det.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
+    det.querySelector("#askT").addEventListener("click", DT.openDrawer);
+    det.querySelector("#hint").addEventListener("click", () => { const r = det.querySelector("#res"); r.className = "res on"; r.style.background = "var(--muted-2)"; r.textContent = x.id === 1 ? "提示：指数 2 要拿下来乘在前面，然后指数减一。" : "提示：先想想这一类题的公式是什么。"; });
+    det.querySelector("#show").addEventListener("click", () => { const r = det.querySelector("#res"); r.className = "res on bad"; r.innerHTML = `答案是 <b>${x.a || "见讲解"}</b>。看了答案算这次没答对，明天再出给你。`; });
+    const ans = det.querySelector("#ans"), go = det.querySelector("#go");
+    go.addEventListener("click", () => {
+      const v = ans.value.replace(/\s/g, ""), r = det.querySelector("#res");
+      if (!v) { ans.focus(); DT.toast("先写一个答案"); return; }
+      r.style.background = "";
+      if (x.a && v.toLowerCase() === x.a.toLowerCase().replace(/\s/g, "")) {
+        r.className = "res on ok"; r.innerHTML = '<b style="color:var(--ok)">答对了。</b>推到 6 天后，再答对一次就练会了。';
+        x.done = true; x.next = "12 月 28 日"; x.due = tab === "due" ? 1 : x.due;
+        const left = Q.filter((y) => y.due && !y.done).length; document.getElementById("dueN").textContent = left;
+        render();
+        const nx = Q.find((y) => y.due && !y.done);
+        if (nx) setTimeout(() => { DT.toast("下一道"); pick(nx.id, true); }, 900);
+      } else { r.className = "res on bad"; r.innerHTML = `<b style="color:var(--err)">还不对。</b>答案是 ${x.a || "见讲解"}，明天再出给你。`; }
+    });
+    ans.addEventListener("keydown", (e) => { if (e.key === "Enter") go.click(); });
+    if (user) DT.openSheet();
+  }
+  const fkp = document.getElementById("fkp"), fsub = document.getElementById("fsub");
+  function syncF() { fkp.classList.toggle("set", !!fkp.value); fsub.classList.toggle("set", !!fsub.value); render(); }
+  window.clearF = () => { fkp.value = ""; fsub.value = ""; document.getElementById("q").value = ""; syncF(); };
+  fkp.addEventListener("change", syncF); fsub.addEventListener("change", syncF); document.getElementById("q").addEventListener("input", render);
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
+    tab = b.dataset.t;
+    document.getElementById("t-list").classList.toggle("on", tab === "due" || tab === "all");
+    document.getElementById("t-paper").classList.toggle("on", tab === "paper");
+    if (tab === "done") { document.getElementById("t-list").classList.add("on"); tab = "all"; DT.toast("练会的 23 道，这里先显示没过的"); }
+    render();
+  }));
+  document.getElementById("startRv").addEventListener("click", () => { document.querySelector('#tabs [data-t="due"]').click(); const f = Q.find((y) => y.due && !y.done); pick(f.id, true); setTimeout(() => det.querySelector("#ans")?.focus(), 60); });
+  document.addEventListener("keydown", (e) => {
+    if (!["ArrowDown", "ArrowUp"].includes(e.key) || e.target.closest("input,textarea,select")) return;
+    const ids = [...tb.querySelectorAll("tr[data-id]")].map((t) => +t.dataset.id), i = ids.indexOf(sel);
+    const n = ids[Math.max(0, Math.min(ids.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]; if (n) { e.preventDefault(); pick(n, true); }
+  });
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问导师 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  .pmain { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
+  .chead { padding: 16px 20px 0; }
+  .chat { flex: 1; overflow: auto; min-height: 0; }
+  .chat .thread { max-width: 780px; margin: 0 auto; padding: 20px 20px 24px; font-size: 15px; }
+  .chat .msg .bd { padding: 12px 16px; }
+  .formula { text-align: center; font: 22px "Times New Roman", serif; margin: 10px 0; }
+  .src { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .tools { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--border-soft); }
+  .hl { background: var(--accent); border-bottom: 2px solid var(--brand); }
+  .cbar { max-width: 780px; width: 100%; margin: 0 auto; padding: 0 20px 16px; }
+  .cbar .composer textarea { height: 56px; font-size: 15px; }
+  .ctx { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .conv { display: block; padding: 10px 20px; border-bottom: 1px solid var(--border-soft); cursor: pointer; }
+  .conv:hover { background: var(--muted-2); }
+  .conv.sel { background: var(--accent); box-shadow: inset 3px 0 0 var(--primary); }
+  .conv b { display: block; font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .conv small { font-size: 12px; color: var(--mfg); display: flex; gap: 6px; align-items: center; }
+  .grpt { padding: 8px 20px 4px; font-size: 12px; color: var(--mfg); background: var(--muted-2); }
+  .rv { display: none; } .rv.on { display: block; }
+  .card2 { border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
+  @media (max-width: 640px) {
+    /* 手机：页头一行放下，留出对话空间；整段收进笔记本在每条回答下面也能做 */
+    .chead { padding: 12px 16px 0; }
+    .chead .lsum { display: none; }
+    .chead .ph-act { width: 100%; flex-wrap: nowrap; }
+    .chead .ph-act .fsel { flex: 1; min-width: 0; }
+    .chead .save { display: none; }
+    .cbar { padding: 0 12px 12px; }
+    .cbar .composer textarea { height: 44px; }
+    .cbar .mdl { display: none; }
+    .cbar .seg button { padding: 0 8px; }
+  }
+  .card2 small { display: block; font-size: 12px; color: var(--mfg); margin-top: 2px; }
+</style>
+</head>
+<body data-page="ask" data-crumb="学习|问导师|sin 3x / x 为什么是 3" data-ctx="和导师的对话">
+<div class="page">
+  <main class="pmain">
+    <div class="chead"><div class="ph">
+      <div class="ph-t"><h1 style="font-size:20px">sin 3x / x 为什么是 3</h1><div class="lsum"><span><span class="sdot calc"></span> 高等数学</span><span>今天 10:12</span></div></div>
+      <div class="ph-act"><select class="fsel" aria-label="和谁聊"><option>导师</option><option>数学小助教（学习伙伴）</option><option>王一舟的小老师</option></select><button class="btn btn-outline btn-sm save" onclick="DT.toast('整段对话收进笔记本了')">收进笔记本</button><button class="btn btn-primary btn-sm" id="newC"><i data-i="plus"></i>新对话</button><button class="ib line side-toggle keep" aria-label="收起或展开对话记录"></button></div>
+    </div></div>
+    <div class="chat" id="chat"><div class="thread" id="thread">
+      <div class="msg mine"><div class="bd"><span class="quote">引用讲义「两个重要极限」：弧长是 x，竖线是 sin x</span>那 sin 3x / x 为什么是 3？代进去不也是 0/0 吗？</div></div>
+      <div class="msg"><span class="who"><i data-i="tutor"></i></span><div class="bd">
+        <p>是 0/0，所以要变形。关键是让分子和分母里的「那个小量」一样：</p>
+        <div class="formula">sin 3<i>x</i> / <i>x</i> = 3 · sin 3<i>x</i> / 3<i>x</i></div>
+        <p>令 t = 3x，x 趋于 0 时 t 也趋于 0，<span class="hl">后面那一截就是 sin t / t，趋于 1</span>。所以结果是 3 × 1 = 3。</p>
+        <p style="margin-top:8px">记一个口诀：<b>sin 里面是什么，分母就凑成什么</b>。</p>
+        <div class="src"><span class="tag tag-line"><i data-i="file"></i>讲义：两个重要极限</span><span class="tag tag-line"><i data-i="book"></i>你的错题：lim sin x / x</span></div>
+        <div class="tools"><button class="btn btn-ghost btn-xs" data-t="出了 3 道同类题，放进错题本的练习卷">出 3 道同类题</button><button class="btn btn-ghost btn-xs" data-t="收进笔记本了">收进笔记本</button><button class="btn btn-ghost btn-xs" data-t="正在画图">画成图</button><button class="btn btn-ghost btn-xs" data-t="换个说法讲一遍">换个说法</button></div>
+      </div></div>
+      <div class="msg mine"><div class="bd">那 sin 2x / 3x 呢？</div></div>
+      <div class="msg"><span class="who"><i data-i="tutor"></i></span><div class="bd">你先按口诀凑一下，写出来给我看。提示：分子是 2x，分母要凑出 2x，会多出一个什么系数？</div></div>
+    </div></div>
+    <div class="cbar"><div class="composer">
+      <div class="ctx"><span class="tag tag-acc">带上：两个重要极限</span><button class="tag tag-line" style="border-style:dashed;cursor:pointer">+ 资料</button><button class="tag tag-line" style="border-style:dashed;cursor:pointer">+ 笔记本</button></div>
+      <textarea id="ta" placeholder="问导师。可以粘贴题目、拖入图片，或者 @ 一份资料" aria-label="问导师"></textarea>
+      <div class="cr"><div class="seg" style="padding:2px"><button class="on" style="height:26px;font-size:13px">讲解</button><button style="height:26px;font-size:13px">出题</button><button style="height:26px;font-size:13px">联网查</button><button style="height:26px;font-size:13px">深入研究</button></div><span style="flex:1"></span><select class="fsel mdl" style="height:30px;font-size:13px" aria-label="模型"><option>通用模型</option><option>推理模型</option></select><button class="btn btn-primary btn-xs" id="send">发送</button></div>
+    </div></div>
+  </main>
+
+  <aside class="side detail" aria-label="对话记录">
+    <div class="dhead" style="padding-bottom:0"><div class="t"><h2 style="font-size:15px">对话记录</h2><button class="ib dclose" aria-label="关闭"></button></div>
+      <div class="tabs" style="margin-top:8px;border:0"><button class="on" data-r="list">全部 <em>24</em></button><button data-r="ctx">这次用到的</button></div></div>
+    <div class="rv on" id="r-list">
+      <div style="padding:10px 20px"><label class="fsearch" style="min-width:0"><i data-i="search"></i><input placeholder="搜对话" aria-label="搜对话"></label></div>
+      <div class="grpt">今天</div>
+      <div class="conv sel"><b>sin 3x / x 为什么是 3</b><small><span class="sdot calc"></span>高等数学 · 10:12</small></div>
+      <div class="conv"><b>导数和极限的关系</b><small><span class="sdot calc"></span>高等数学 · 09:50</small></div>
+      <div class="grpt">这一周</div>
+      <div class="conv"><b>特征向量为什么不唯一</b><small><span class="sdot linalg"></span>线性代数 · 周日</small></div>
+      <div class="conv"><b>条件概率和独立的区别</b><small><span class="sdot prob"></span>概率论 · 周六 · 数学小助教</small></div>
+      <div class="conv"><b>考研数学一怎么安排时间</b><small>周五</small></div>
+      <div class="conv"><b>链式法则什么时候用</b><small><span class="sdot calc"></span>高等数学 · 周四 · 王一舟的小老师</small></div>
+    </div>
+    <div class="rv" id="r-ctx">
+      <div class="dsec"><h4>带进来的</h4><a class="card2" style="display:block" href="study.html"><b>讲义：两个重要极限</b><small>学习路线「极限与连续」第 3 关</small></a></div>
+      <div class="dsec"><h4>导师参考了你的</h4><div class="card2">错题：lim sin x / x，你选了 0<small>所以这次讲得慢一些</small></div><div class="card2">导师记得：你喜欢先看图再看式子<small>在 设置 → 导师记得的事 里改</small></div></div>
+      <div class="dsec"><h4>这次对话留下的</h4><div class="card2">笔记：sin 里面是什么，分母就凑成什么<small>收进了笔记本「高等数学」</small></div><div class="card2" style="display:flex;align-items:center;gap:8px"><span style="flex:1">3 道同类题<small>还没做</small></span><a class="btn btn-outline btn-xs" href="mistakes.html">去做</a></div></div>
+    </div>
+  </aside>
+</div>
+<script src="assets/shell.js"></script>
+<script>
+  document.querySelector(".dclose").innerHTML = DT.I("close");
+  const th = document.getElementById("thread"), chat = document.getElementById("chat"), ta = document.getElementById("ta");
+  const who = `<span class="who">${DT.I("tutor")}</span>`;
+  document.getElementById("send").addEventListener("click", () => {
+    const t = ta.value.trim() || "sin 2x / 3x = 2/3 · sin 2x / 2x，所以是 2/3？";
+    th.insertAdjacentHTML("beforeend", `<div class="msg mine"><div class="bd">${t}</div></div><div class="msg wait">${who}<span class="typing" aria-label="导师正在想"><i></i><i></i><i></i></span></div>`);
+    ta.value = ""; chat.scrollTop = chat.scrollHeight;
+    setTimeout(() => { th.querySelector(".wait").outerHTML = `<div class="msg">${who}<div class="bd"><b>对，是 2/3。</b>这一类你会了。要不要把那道 lim sin x / x 的错题现在再做一次？<div class="tools"><a class="btn btn-outline btn-xs" href="mistakes.html">现在做</a><button class="btn btn-ghost btn-xs">晚点再说</button></div></div></div>`; chat.scrollTop = chat.scrollHeight; }, 1100);
+  });
+  ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("send").click(); } });
+  document.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
+  document.getElementById("newC").addEventListener("click", () => { th.innerHTML = '<div class="empty"><div class="ei">' + DT.I("tutor") + '</div><b>想问什么</b><p>导师知道你学到哪、错在哪。可以直接问，也可以带上一份资料或一道错题。</p></div>'; document.querySelector(".chead h1").textContent = "新对话"; ta.focus(); });
+  document.querySelectorAll(".side .tabs button").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll(".side .tabs button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".rv").forEach((x) => x.classList.toggle("on", x.id === "r-" + b.dataset.r));
+  }));
+  document.querySelectorAll(".conv").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll(".conv").forEach((x) => x.classList.toggle("sel", x === c)); document.querySelector(".chead h1").textContent = c.querySelector("b").textContent; document.body.classList.remove("sheet-on"); }));
+</script>
+</body>
+</html>
