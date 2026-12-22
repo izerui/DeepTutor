@@ -61,7 +61,7 @@ function OptionRow({
   // colour the verdict gives it. The row never becomes a coloured block.
   const marker =
     state === "correct" || state === "picked"
-      ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+      ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
       : state === "wrong"
         ? "border-[var(--destructive)] bg-[var(--destructive)] text-[var(--destructive-foreground)]"
         : "border-[var(--border)] text-[var(--muted-foreground)] group-hover:border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] group-hover:text-[var(--foreground)]";
@@ -352,7 +352,7 @@ const SingleMasteryQuestionCard = memo(function SingleMasteryQuestionCard({
               type="button"
               onClick={handleSubmit}
               disabled={locked || !answer || sourceUnavailable}
-              className="rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xs bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Submit")}
             </button>
@@ -433,7 +433,7 @@ function GroupedMasteryQuestionCard({
           {skipping ? t("Skipping…") : t("Skip this one")}
         </button>}
         <button type="button" onClick={handleSubmit} disabled={locked || !ready}
-          className="rounded-xs bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] disabled:opacity-40">
+          className="rounded-xs bg-[var(--action)] px-3 py-1.5 text-xs font-medium text-[var(--action-foreground)] disabled:opacity-40">
           {t("Submit")}
         </button>
       </div>

@@ -803,7 +803,7 @@ export default function BookChatPanel({
                 !page
               }
               aria-label={t("Send")}
-              className="ml-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity disabled:opacity-40"
+              className="ml-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition-opacity disabled:opacity-40"
             >
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

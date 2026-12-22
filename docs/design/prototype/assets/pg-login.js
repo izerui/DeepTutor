@@ -40,10 +40,10 @@ PAGES.login = {
     st.textContent = LG_CSS;
     document.head.appendChild(st);
     el.innerHTML = `<div class="lg-body">
-      <div class="avrow">${["tutor", "guide", "solve", "quiz", "research", "viz", "reader"].map((k) => av(k, 58)).join("")}</div>
+      <div class="brand">${av("tutor",36)}DeepTutor</div>
       <h1 id="lg-h"></h1><p class="lg-lead" id="lg-lead"></p>
       <div class="lg-card rise" id="lg-card"></div>
-      <div class="lg-foot">单人在本机使用时可以关闭多用户模式，之后打开 DeepTutor 不需要登录。</div>
+      <img src="assets/summit.webp" alt="" class="login-print">
       <div class="lg-proto">原型开关
         <label><input type="checkbox" data-a="lg-redirect">从其他页面跳过来（未登录）</label>
         <label><input type="checkbox" data-a="lg-closed">管理员已关闭注册</label>
@@ -140,7 +140,7 @@ Object.assign(HANDLERS, {
         return;
       }
       toast(LG.mode === "register" ? "账号已创建，欢迎来到 DeepTutor" : "登录成功");
-      setTimeout(() => go(LG.redirect ? "market" : "home"), 500);
+      setTimeout(() => { location.href=LG.redirect?FILES.market:FILES.home+(LG.mode==="register"?"?start=new":""); }, 500);
     }, 800);
   },
 });

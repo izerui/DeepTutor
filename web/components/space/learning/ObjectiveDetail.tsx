@@ -231,7 +231,7 @@ function GateBar({ report }: { report: ObjectiveReport }) {
       </div>
       <div className="relative mt-1 h-1.5 w-full overflow-hidden rounded-full bg-[var(--accent)]">
         <div
-          className={`h-full ${report.mastered ? "bg-[var(--primary)]" : "bg-[var(--muted-foreground)]"}`}
+          className={`h-full ${report.mastered ? "bg-[var(--action)]" : "bg-[var(--muted-foreground)]"}`}
           style={{ width: `${pct}%` }}
         />
         {report.gate === "quantitative" && (

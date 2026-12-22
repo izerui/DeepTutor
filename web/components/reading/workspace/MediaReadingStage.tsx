@@ -809,7 +809,7 @@ export function MediaReadingStage({
                     onClick={saveNote}
                     disabled={!noteDraft.trim() || noteSaving}
                     data-testid="media-note-save"
-                    className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-2 py-1 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
                   >
                     <StickyNote size={11} />
                     {t("Save note")}

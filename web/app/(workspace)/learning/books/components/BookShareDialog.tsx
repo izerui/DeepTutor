@@ -115,7 +115,7 @@ function SharingForm({ book, isAdmin, onClose, onChanged }: {
         className="rounded-sm px-3 py-1.5 text-sm disabled:opacity-40">{t("Cancel")}</button>
       <button type="button" disabled={busy || !sharing?.can_set_visibility || blocked}
         onClick={() => void confirm()}
-        className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-sm text-[var(--primary-foreground)] disabled:opacity-40">
+        className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-sm text-[var(--action-foreground)] disabled:opacity-40">
         {makingPublic ? t("Make public") : impact ? t("Make it private anyway") : t("Make private")}
       </button>
     </>}>

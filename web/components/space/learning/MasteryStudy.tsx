@@ -765,7 +765,7 @@ export function MasteryStudy({
                     </p>
                     <Link
                       href={masterySessionsRoute(pathId)}
-                      className="mt-4 inline-flex rounded-lg bg-[var(--primary)] px-3 py-2 text-xs font-medium text-[var(--primary-foreground)]"
+                      className="mt-4 inline-flex rounded-lg bg-[var(--action)] px-3 py-2 text-xs font-medium text-[var(--action-foreground)]"
                     >
                       {t("Start a new session")}
                     </Link>
@@ -833,7 +833,7 @@ export function MasteryStudy({
                         </div>
                         <Link
                           href={masterySessionRoute(pathId, "study", courseId)}
-                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[13px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
                         >
                           {t("Start learning")}
                           <ArrowRight className="h-3.5 w-3.5" />

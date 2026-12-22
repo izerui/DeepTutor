@@ -237,7 +237,7 @@ function GoalEditor({ value, onSave }: { value: string; onSave: (description: st
                 setBusy(false);
               }
             }}
-            className="rounded-full bg-[var(--primary)] px-3.5 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
+            className="rounded-full bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)] disabled:opacity-50"
           >
             {t("Save goal")}
           </button>
@@ -273,7 +273,7 @@ function OrderToggle({
           disabled={disabled}
           onClick={() => value !== key && onChange(key)}
           className={`h-7 rounded-full px-3 text-[12px] transition disabled:opacity-60 ${
-            value === key ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            value === key ? "bg-[var(--action)] text-[var(--action-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           }`}
         >
           {t(ORDER_LABEL[key])}
@@ -573,7 +573,7 @@ export default function SubjectOutline({
           </p>
           <Link
             href={`${MASTERY_HOME}?course=${encodeURIComponent(courseId)}&create=1`}
-            className="mt-4 inline-flex rounded-full bg-[var(--primary)] px-4 py-2 text-[13px] font-medium text-[var(--primary-foreground)]"
+            className="mt-4 inline-flex rounded-full bg-[var(--action)] px-4 py-2 text-[13px] font-medium text-[var(--action-foreground)]"
           >
             {t("New Mastery Path")}
           </Link>

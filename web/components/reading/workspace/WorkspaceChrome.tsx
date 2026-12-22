@@ -159,7 +159,7 @@ export function EmptyWorkspace({ onAdd }: { onAdd: () => void }) {
       <button
         type="button"
         onClick={onAdd}
-        className="mt-5 rounded-full bg-[var(--primary)] px-4 py-2 text-[13.5px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+        className="mt-5 rounded-full bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
       >
         {t("Add material")}
       </button>
@@ -230,7 +230,7 @@ export function MaterialFailure({
         type="button"
         onClick={() => void retry()}
         disabled={retrying}
-        className="mt-5 inline-flex h-9 items-center gap-2 rounded-full bg-[var(--primary)] px-4 text-[13.5px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+        className="mt-5 inline-flex h-9 items-center gap-2 rounded-full bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
         {retrying && <Loader2 size={12} className="animate-spin" />}
         {retrying ? t("Retrying…") : t("Retry")}

@@ -335,15 +335,15 @@ export default function NotebookConsole({
       <aside className="flex max-h-[38vh] w-full shrink-0 flex-col border-b border-[var(--border)] bg-[var(--background)] md:max-h-none md:w-[260px] md:border-b-0 md:border-r">
         <div className="flex flex-col gap-2.5 px-3 pb-2.5 pt-3">
           <Link
-            href={scopedUrl('/space')}
-            className="group inline-flex w-fit items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
+            href={scopedUrl('/co-writer')}
+            className="group inline-flex w-fit items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
           >
             <ArrowLeft
               size={13}
               strokeWidth={1.8}
               className="transition-transform group-hover:-translate-x-0.5"
             />
-            {t('Learning Space')}
+            {t('Note')}
           </Link>
 
           <div className="flex items-center justify-between">
@@ -395,7 +395,7 @@ export default function NotebookConsole({
                   type="button"
                   onClick={() => void handleCreate()}
                   disabled={!newName.trim()}
-                  className="flex-1 rounded-xs bg-[var(--primary)] px-2 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                  className="flex-1 rounded-xs bg-[var(--action)] px-2 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
                 >
                   {t('Create')}
                 </button>
@@ -507,7 +507,7 @@ export default function NotebookConsole({
                     <button
                       type="submit"
                       disabled={!metaName.trim()}
-                      className="rounded-xs bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                      className="rounded-xs bg-[var(--action)] px-2 py-1 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
                     >
                       {t('Save')}
                     </button>
@@ -611,7 +611,7 @@ export default function NotebookConsole({
               <button
                 type="button"
                 onClick={() => void library.reload()}
-                className="rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
+                className="rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--action-foreground)]"
               >
                 {t('Retry')}
               </button>

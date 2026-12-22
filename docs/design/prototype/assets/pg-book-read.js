@@ -141,6 +141,13 @@ const BR_CARDS = [
 
 PAGES["book-read"] = {
   render(el) {
+    const query=new URLSearchParams(location.search);
+    const chapter=Number(query.get("chapter"));
+    const page=Number(query.get("page"));
+    if(query.has("chapter") && BR_CH[chapter]){
+      BR.ch=chapter;
+      BR.page=chapter===2 && BR_PAGES[page]?page:0;
+    }
     el.innerHTML = `${topnav("books")}
     <div class="cwrap">
       <aside class="slist br-toc">
@@ -171,7 +178,13 @@ PAGES["book-read"] = {
     this.all();
   },
 
-  all() { this.toc(); this.bar(); this.paper(); },
+  all() {
+    this.toc(); this.bar(); this.paper();
+    if(["read","cur","ok"].includes(BR_CH[BR.ch][1])){
+      const place=BR.ch===2?BR_PAGES[BR.page][0]:`第 ${BR.ch+1} 章 · ${BR_CH[BR.ch][0]}`;
+      rememberStudy("book-read","线性代数：从几何看矩阵",place,{chapter:BR.ch,page:BR.page});
+    }
+  },
 
   toc() {
     const stx = { read: ["ok", ic("check", 12, 2.4) + "已读"], cur: ["run", "在读"], ok: ["", "已生成"], fail: ["bad", ic("warn", 12) + "失败"], todo: ["", "未生成"], run: ["run", '<span class="spin" style="width:11px;height:11px"></span>生成中'] };

@@ -87,7 +87,7 @@ function UserBookPermissionEditor({ userId }: { userId: string }) {
           type="button"
           onClick={() => void save()}
           disabled={!dirty || saving}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1.5 text-xs font-medium text-[var(--action-foreground)] disabled:opacity-40"
         >
           {saving ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Save className="h-3.5 w-3.5" aria-hidden="true" />}
           {t("Save")}

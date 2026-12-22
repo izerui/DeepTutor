@@ -468,7 +468,7 @@ export default function MyAgentsPicker({
                                   <div
                                     className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-all ${
                                       selected
-                                        ? "scale-105 border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                                        ? "scale-105 border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                                         : "border-[var(--border)] text-transparent"
                                     }`}
                                   >
@@ -528,7 +528,7 @@ export default function MyAgentsPicker({
             <button
               onClick={handleApply}
               disabled={!selectedIds.length}
-              className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-primary rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Use Selected ({{n}})", { n: selectedIds.length })}
             </button>
@@ -559,7 +559,7 @@ function TriCheck({
       className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
         state === "none"
           ? "border-[var(--border)] bg-transparent hover:border-[color-mix(in_srgb,var(--primary)_60%,transparent)]"
-          : "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+          : "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
       }`}
     >
       {state === "all" ? (
@@ -612,7 +612,7 @@ function PreviewPane({
           onClick={onToggleSelect}
           className={`inline-flex shrink-0 items-center gap-1.5 rounded-sm border px-2.5 py-1.5 text-[12px] font-medium transition-colors ${
             selected
-              ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+              ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
               : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           }`}
         >
@@ -664,7 +664,7 @@ function Chip({
       onClick={onClick}
       className={`inline-flex max-w-[200px] items-center gap-1.5 rounded-full border px-3 py-1 text-[12px] font-medium transition-colors ${
         active
-          ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+          ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
           : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >
@@ -673,7 +673,7 @@ function Chip({
         <span
           className={`rounded-full px-1.5 text-[12px] font-semibold ${
             active
-              ? "bg-[color-mix(in_srgb,var(--primary-foreground)_20%,transparent)]"
+              ? "bg-[color-mix(in_srgb,var(--action-foreground)_20%,transparent)]"
               : "bg-[var(--muted)] text-[var(--muted-foreground)]"
           }`}
         >

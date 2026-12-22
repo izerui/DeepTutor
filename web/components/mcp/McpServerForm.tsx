@@ -404,7 +404,7 @@ export default function McpServerForm({
           type="button"
           onClick={handleSave}
           disabled={saving || testing}
-          className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Save")}

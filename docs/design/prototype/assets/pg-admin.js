@@ -107,7 +107,7 @@ PAGES.admin = {
           <div class="seg" id="ad-seg">${["全部", "管理员", "学习者"].map((f) => `<button class="${f === ADM.filter ? "on" : ""}" data-a="ad-filter" data-f="${f}">${f}</button>`).join("")}</div>
           <label class="ad-sw" style="margin-left:auto"><input type="checkbox" checked data-a="ad-reg"><span>开放注册</span></label>
         </div>
-        <div class="card" style="overflow:hidden"><table class="tb"><thead><tr><th>用户名</th><th>角色</th><th>注册时间</th><th>学习空间</th><th>作为作者</th><th></th></tr></thead><tbody>
+        <div class="card" style="overflow:hidden"><table class="tb accounts"><thead><tr><th>用户名</th><th>角色</th><th>注册时间</th><th>学习空间</th><th>作为作者</th><th></th></tr></thead><tbody>
           ${rows.map((a) => `<tr class="click" data-a="ad-user" data-u="${a[0]}"><td><div class="row" style="gap:10px"><span class="ad-av">${a[0][0].toUpperCase()}</span>${a[0]}${a[4] === "你自己" ? '<span class="tag line">你自己</span>' : ""}${a[4] === "已停用" ? '<span class="tag bad">已停用</span>' : ""}</div></td>
             <td>${a[1] === "管理员" ? '<span class="tag dark">管理员</span>' : "学习者"}</td><td class="muted">${a[2]}</td><td>${a[3]}</td><td class="muted">${a[4] && a[4] !== "你自己" && a[4] !== "已停用" ? a[4] : "—"}</td><td style="text-align:right">${ic("chev", 16)}</td></tr>`).join("")}
         </tbody></table></div>`;

@@ -520,7 +520,7 @@ function RecordEditor({
           type="button"
           onClick={onSave}
           disabled={busy || !dirty}
-          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-[opacity,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-[opacity,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {t('Save')}
         </button>

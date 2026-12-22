@@ -199,7 +199,7 @@ export default function AddVideoLessonToBook({
             type="button"
             onClick={() => void submit()}
             disabled={!selectedBook || !pageId || busy}
-            className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-3 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-xs bg-[var(--action)] px-3 py-1 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-50"
           >
             {busy ? <Loader2 size={12} className="animate-spin" /> : <BookPlus size={12} />}
             {t("Add")}

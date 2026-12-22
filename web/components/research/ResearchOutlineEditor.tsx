@@ -230,7 +230,7 @@ export default function ResearchOutlineEditor({
                 type="button"
                 onClick={handleConfirm}
                 disabled={items.every((i) => !i.title.trim())}
-                className="flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-all hover:opacity-90 disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-all hover:opacity-90 disabled:opacity-40"
               >
                 <Play size={11} />
                 {t(

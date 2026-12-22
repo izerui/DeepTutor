@@ -420,7 +420,7 @@ export default function SkillsSection() {
             </button>
             <button
               onClick={openCreate}
-              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] shadow-sm transition-opacity hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] shadow-sm transition-opacity hover:opacity-90"
             >
               <Plus size={13} strokeWidth={2} />
               {t("New skill")}
@@ -603,7 +603,7 @@ export default function SkillsSection() {
           </p>
           <button
             onClick={openCreate}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] shadow-sm transition-opacity hover:opacity-90"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] shadow-sm transition-opacity hover:opacity-90"
           >
             <Plus size={13} strokeWidth={2} />
             {t("Create your first skill")}

@@ -12,7 +12,7 @@ type WhisperMessageListProps = {
 
 function bubbleClass(msg: WhisperMessage): string {
   if (msg.role === "user") {
-    return "ml-auto bg-[var(--primary)] text-[var(--primary-foreground)]";
+    return "ml-auto bg-[var(--action)] text-[var(--action-foreground)]";
   }
   if (msg.stage === "whisper") {
     return "mr-auto border border-warning-line bg-warning-surface text-[var(--foreground)]";

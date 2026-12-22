@@ -1231,7 +1231,7 @@ function ActivityOpener({
           <button
             type="submit"
             disabled={!urlInput.trim()}
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--primary)] text-[var(--primary-foreground)] transition-[opacity,background-color] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-50"
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--action)] text-[var(--action-foreground)] transition-[opacity,background-color] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-50"
             aria-label={t("Open URL")}
           >
             <ArrowRight size={13} strokeWidth={2} />
@@ -1468,7 +1468,7 @@ function WebTabBody({ url }: { url: string }) {
           onClick={openInBrowser}
           className={`inline-flex shrink-0 items-center gap-1 rounded-xs px-2.5 py-1 text-[12px] font-semibold transition-colors ${
             blocked
-              ? "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[color-mix(in_srgb,var(--primary)_90%,transparent)]"
+              ? "bg-[var(--action)] text-[var(--action-foreground)] hover:bg-[color-mix(in_srgb,var(--primary)_90%,transparent)]"
               : "border border-[color-mix(in_srgb,var(--border)_55%,transparent)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] hover:text-[var(--primary)]"
           }`}
         >

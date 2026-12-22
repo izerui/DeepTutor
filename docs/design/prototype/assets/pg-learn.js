@@ -131,8 +131,8 @@ Object.assign(HANDLERS, {
     PAGES.learn.right();
   },
   "ln-sub": (b) => {
-    document.querySelectorAll("#pg-learn .bl-it").forEach((x) => x.classList.toggle("on", x === b));
-    if (b.dataset.i !== "0") toast("原型只做了“高等数学”的内容");
+    if (b.dataset.i==="1") location.href="lesson.html?id=matrix";
+    if (b.dataset.i==="2") location.href="lesson.html?id=reading";
   },
   "ln-ans": (b) => {
     if (LEARN.asked) return;

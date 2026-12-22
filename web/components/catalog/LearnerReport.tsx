@@ -107,7 +107,7 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
 
   const back = (
     <Link href={backHref(kind, itemId, isAdmin)}
-      className="inline-flex items-center gap-1.5 text-[12.5px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+      className="inline-flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
       <ArrowLeft size={14} aria-hidden />
       {kind === "course" && !isAdmin ? t("My courses") : t("Learning market")}
     </Link>
@@ -345,7 +345,7 @@ function LearnerDetailView({ kind, itemId, userId }: { kind: ReportKind; itemId:
                 <div className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 truncate text-[var(--foreground)]">{kp.name}</span>
                   <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted)]">
-                    <span className={`block h-full ${kp.mastered ? "bg-success" : "bg-[var(--primary)]"}`}
+                    <span className={`block h-full ${kp.mastered ? "bg-success" : "bg-[var(--action)]"}`}
                       style={{ width: `${Math.round(kp.mastery * 100)}%` }} />
                   </span>
                   <span className="w-9 text-right tabular-nums text-[var(--muted-foreground)]">{Math.round(kp.mastery * 100)}%</span>

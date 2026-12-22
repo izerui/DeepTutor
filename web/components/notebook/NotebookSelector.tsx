@@ -186,7 +186,7 @@ export default function NotebookSelector({
                                     <div
                                       className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                                         isSelected
-                                          ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                                          ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                                           : "border-[var(--border)]"
                                       }`}
                                     >
@@ -232,7 +232,7 @@ export default function NotebookSelector({
         <button
           onClick={onCreateSession}
           disabled={isLoading || selectedRecords.size === 0}
-          className="btn-primary flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn-primary flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isLoading ? (
             <>

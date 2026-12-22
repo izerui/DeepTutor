@@ -614,7 +614,7 @@ export const PartnerComposer = memo(function PartnerComposer({
             onClick={submit}
             disabled={!canSend}
             aria-label={t("Send")}
-            className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-30"
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-30"
           >
             <ArrowUp className="h-4 w-4" strokeWidth={2.2} />
           </button>

@@ -1311,7 +1311,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
                   className={
                     "flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[12px] " +
                     (answered
-                      ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                      ? "bg-[var(--action)] text-[var(--action-foreground)]"
                       : "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]")
                   }
                 >
@@ -1399,7 +1399,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
                 setActiveIdx((idx) => Math.min(totalQuestions - 1, idx + 1))
               }
               disabled={locked}
-              className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-xs bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span>{t("Next question")}</span>
               <ChevronRight size={14} strokeWidth={2} />
@@ -1409,7 +1409,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
               type="button"
               onClick={handleSubmit}
               disabled={locked}
-              className="rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xs bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {totalQuestions > 1 ? t("Submit answers") : t("Submit")}
             </button>
@@ -1504,7 +1504,7 @@ const QuestionBody = memo(function QuestionBody({
                   className={
                     "flex h-6 w-6 shrink-0 items-center justify-center rounded-xs text-[12px] font-semibold tabular-nums transition-colors " +
                     (isPicked
-                      ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                      ? "bg-[var(--action)] text-[var(--action-foreground)]"
                       : "bg-[color-mix(in_srgb,var(--foreground)_6%,transparent)] text-[var(--muted-foreground)] group-hover:text-[var(--foreground)]")
                   }
                 >
@@ -1533,7 +1533,7 @@ const QuestionBody = memo(function QuestionBody({
         <div className={question.options.length > 0 ? "" : "mt-1.5"}>
           {customSelected ? (
             <div className="flex min-w-0 items-start gap-2.5 px-0 py-1">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--primary)] text-[var(--primary-foreground)]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--action)] text-[var(--action-foreground)]">
                 <Pencil size={13} strokeWidth={2} />
               </span>
               <textarea

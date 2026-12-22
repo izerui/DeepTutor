@@ -1,6 +1,6 @@
 /**
- * Sidebar arrangement the user owns: the order features sit in, which of them
- * are folded away into the "More" group, and the order of the chat history.
+ * Conversation-column arrangement the user owns: the hand-dragged order of the
+ * chat history and which of its groups are folded.
  *
  * The arrangement is a *view* preference, not account data — it belongs to the
  * machine you arranged it on, so it lives in localStorage next to the existing
@@ -11,52 +11,8 @@
 
 import { browserStorage } from "@/shared/storage";
 
-export interface SidebarNavLayout {
-  /**
-   * Flat top-to-bottom order of every known feature, folded ones included.
-   * Keeping folded entries in place is what lets "move out of More" put a
-   * feature back where it used to live instead of at the bottom of the list.
-   */
-  order: string[];
-  /** Features the user folded into the "More" group. */
-  collapsed: string[];
-}
-
-export interface ResolvedNavLayout {
-  /** Every known feature in one flat order, folded ones in place. Write this
-   *  back with the next edit so the first drag has a full order to work from. */
-  order: string[];
-  /** Features shown in the main nav, in order. */
-  visible: string[];
-  /** Features folded into "More", in order. */
-  collapsed: string[];
-  /** True when the arrangement differs from the shipped default. */
-  customized: boolean;
-}
-
-export const NAV_LAYOUT_STORAGE_KEY = "deeptutor.sidebar.navLayout";
 export const SESSION_ORDER_STORAGE_KEY = "deeptutor.sidebar.sessionOrder";
 export const COLLAPSED_GROUPS_STORAGE_KEY = "deeptutor.sidebar.collapsedGroups";
-
-export const DEFAULT_NAV_LAYOUT: SidebarNavLayout = {
-  order: [],
-  collapsed: [],
-};
-
-/** Drop unknown and duplicate ids while keeping the first occurrence's place. */
-function pruneIds(
-  ids: readonly string[],
-  known: ReadonlySet<string>,
-): string[] {
-  const seen = new Set<string>();
-  const pruned: string[] = [];
-  for (const id of ids) {
-    if (!known.has(id) || seen.has(id)) continue;
-    seen.add(id);
-    pruned.push(id);
-  }
-  return pruned;
-}
 
 /**
  * Add every id of ``reference`` that ``base`` is missing, each one landing
@@ -88,37 +44,6 @@ function weaveMissing(
     present.add(id);
   }
   return woven;
-}
-
-/**
- * Merge a saved arrangement with the features this build actually ships.
- *
- * Features added since the arrangement was saved land right after the
- * neighbour they were designed to follow — appending them to the bottom would
- * bury every new feature under the user's older picks, which is exactly where
- * nobody looks. Features that no longer exist simply drop out.
- */
-export function resolveNavLayout(
-  defaults: readonly string[],
-  layout?: SidebarNavLayout | null,
-  defaultCollapsed: readonly string[] = [],
-): ResolvedNavLayout {
-  const known = new Set(defaults);
-  const order = weaveMissing(pruneIds(layout?.order ?? [], known), defaults);
-
-  const folded = new Set(
-    pruneIds(layout?.collapsed ?? defaultCollapsed, known),
-  );
-  const visible = order.filter((href) => !folded.has(href));
-  const collapsed = order.filter((href) => folded.has(href));
-  const customized =
-    defaults.some(
-      (href) => folded.has(href) !== defaultCollapsed.includes(href),
-    ) ||
-    order.length !== defaults.length ||
-    order.some((href, index) => href !== defaults[index]);
-
-  return { order, visible, collapsed, customized };
 }
 
 /** Move ``ids[from]`` to index ``to``, returning a new array. */
@@ -166,34 +91,6 @@ function refillSlots(
     filled[slot] = nextSection[position];
   });
   return filled;
-}
-
-/**
- * Write one section's new order back into the flat layout order.
- *
- * The visible list and the "More" list are dragged on their own but are two
- * views of a single flat order, so folding and unfolding a feature never
- * disturbs anything else.
- */
-export function reorderNavSection(
-  layout: SidebarNavLayout,
-  section: readonly string[],
-  nextSection: readonly string[],
-): SidebarNavLayout {
-  const order = refillSlots(layout.order, new Set(section), nextSection);
-  return order ? { ...layout, order } : layout;
-}
-
-/** Fold a feature into "More" (or unfold it), leaving its position untouched. */
-export function setNavCollapsed(
-  layout: SidebarNavLayout,
-  href: string,
-  collapsed: boolean,
-): SidebarNavLayout {
-  const folded = new Set(layout.collapsed);
-  if (collapsed) folded.add(href);
-  else folded.delete(href);
-  return { ...layout, collapsed: [...folded] };
 }
 
 /**
@@ -259,29 +156,6 @@ function writeJson(key: string, value: unknown) {
   } catch {
     // A full or disabled store costs the preference, never the sidebar.
   }
-}
-
-export function readNavLayout(): SidebarNavLayout | null {
-  const stored = readJson<Partial<SidebarNavLayout> | null>(
-    NAV_LAYOUT_STORAGE_KEY,
-    null,
-  );
-  if (
-    !stored ||
-    !Array.isArray(stored.order) ||
-    !Array.isArray(stored.collapsed)
-  )
-    return null;
-  return {
-    order: Array.isArray(stored?.order) ? stored.order.filter(isString) : [],
-    collapsed: Array.isArray(stored?.collapsed)
-      ? stored.collapsed.filter(isString)
-      : [],
-  };
-}
-
-export function writeNavLayout(layout: SidebarNavLayout) {
-  writeJson(NAV_LAYOUT_STORAGE_KEY, layout);
 }
 
 export function readSessionOrder(): string[] {

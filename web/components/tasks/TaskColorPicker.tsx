@@ -239,7 +239,7 @@ function ColorPanel({
           type="button"
           disabled={busy || !validHex || !changed}
           onClick={() => onSave(draft, onClose)}
-          className="rounded-sm bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 disabled:opacity-40"
+          className="rounded-sm bg-action px-3.5 py-1.5 text-xs font-medium text-action-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 disabled:opacity-40"
         >
           {t('kanban.save')}
         </button>

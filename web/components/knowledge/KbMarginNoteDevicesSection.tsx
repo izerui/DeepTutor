@@ -160,7 +160,7 @@ export default function KbMarginNoteDevicesSection({
             type="button"
             onClick={() => void handlePair()}
             disabled={pairing}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {pairing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

@@ -194,7 +194,7 @@ export default function CategoryMenu({
                 disabled={busy || !name.trim()}
                 onClick={() => void handleCreate()}
                 aria-label={t("Create and add")}
-                className="shrink-0 rounded-sm bg-[var(--primary)] p-1.5 text-white transition-opacity disabled:opacity-30"
+                className="shrink-0 rounded-sm bg-[var(--action)] p-1.5 text-white transition-opacity disabled:opacity-30"
               >
                 {busy ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

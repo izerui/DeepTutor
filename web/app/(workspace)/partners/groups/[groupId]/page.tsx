@@ -411,7 +411,7 @@ function ManageGroupDialog({
             type="button"
             onClick={save}
             disabled={saving || !name.trim() || members.size < 2}
-            className="rounded-sm bg-[var(--primary)] px-4 py-2 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+            className="rounded-sm bg-[var(--action)] px-4 py-2 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
           >
             {saving ? t("Saving…") : t("Save")}
           </button>

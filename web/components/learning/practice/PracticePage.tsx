@@ -212,7 +212,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
                   type="button"
                   onClick={() => void startReview()}
                   disabled={starting || !summary?.due || !!error}
-                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-medium text-primary-foreground disabled:opacity-40"
+                  className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-action px-5 py-3 text-sm font-medium text-action-foreground disabled:opacity-40"
                 >
                   {starting ? (
                     <Loader2 size={16} className="animate-spin" />

@@ -408,7 +408,7 @@ export default function MemoryWorkbench({
                   type="button"
                   onClick={() => void saveDoc()}
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1 text-[12px] text-[var(--primary-foreground)] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1 text-[12px] text-[var(--action-foreground)] disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />

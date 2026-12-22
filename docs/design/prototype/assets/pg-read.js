@@ -25,7 +25,9 @@ const PASSAGE = [
 ];
 
 PAGES.read = {
-  render(el) {
+  render(el,index=Number(new URLSearchParams(location.search).get("doc"))) {
+    READ.focus=READ_DOCS[index]?index:0;
+    if(location.hash==="#import")queueMicrotask(()=>HANDLERS["rd-add"]());
     el.innerHTML = `${topnav("read")}
     <div class="cwrap rd-wrap">
       <aside class="slist rd-toc">
@@ -86,6 +88,16 @@ PAGES.read = {
         </div>
       </div></aside>
     </div>`;
+    this.select(el,READ.focus);
+  },
+  select(page,index) {
+    const doc=READ_DOCS[index];
+    if(location.hash!=="#import")rememberStudy("read",doc.title,doc.progress,{doc:index});
+    if(!index)return;
+    page.querySelector(".rd-bar > div").innerHTML = `<div style="font-weight:600">${doc.title}</div><div class="muted small">${doc.transcript ? "视频讲稿 · 12:40" : "阅读节选"}</div>`;
+    page.querySelector(".rd-toc .sgrp").nextElementSibling.innerHTML = '<span class="muted small">还没有标注</span>';
+    page.querySelector("#rd-paper").innerHTML = doc.text.map(text => `<p>${text}</p>`).join("");
+    page.querySelector("#rd-msgs").innerHTML = `<div class="m-bot">${av("reader",26)}<div class="bd"><div class="who">阅读伙伴</div><p>${doc.tip}</p></div></div>`;
   },
 };
 
@@ -93,19 +105,14 @@ Object.assign(HANDLERS, {
   "rd-select": b => {
     const index = +b.dataset.i;
     if (READ.focus === index) return;
-    READ.focus = index;
-    const doc = READ_DOCS[index];
     const page = document.getElementById("pg-read");
-    PAGES.read.render(page);
+    PAGES.read.render(page,index);
+    setupCompactPanels(page,"read");
+    syncNavigation();
     appearance.paint();
     page.querySelector(".sit.on").focus({preventScroll:true});
     const paper = document.getElementById("rd-paper");
     paper.classList.add("dt-detail");
-    if (!index) return;
-    page.querySelector(".rd-bar > div").innerHTML = `<div style="font-weight:600">${doc.title}</div><div class="muted small">${doc.transcript ? "视频讲稿 · 12:40" : "阅读节选"}</div>`;
-    page.querySelector(".rd-toc .sgrp").nextElementSibling.innerHTML = '<span class="muted small">还没有标注</span>';
-    paper.innerHTML = doc.text.map(text => `<p>${text}</p>`).join("");
-    page.querySelector("#rd-msgs").innerHTML = `<div class="m-bot">${av("reader",26)}<div class="bd"><div class="who">阅读伙伴</div><p>${doc.tip}</p></div></div>`;
   },
   "rd-ask": (b) => {
     const k = b.dataset.k;

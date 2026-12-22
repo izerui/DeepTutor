@@ -467,7 +467,7 @@ function KbDocumentsTable({
                 type="button"
                 onClick={() => void submit()}
                 disabled={!canSubmit}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 py-2 text-[13.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {submitting || uploadingHere ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

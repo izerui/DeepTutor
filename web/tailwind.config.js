@@ -75,6 +75,12 @@ module.exports = {
           DEFAULT: alpha('--primary'),
           foreground: alpha('--primary-foreground'),
         },
+        action: {
+          DEFAULT: alpha('--action'),
+          foreground: alpha('--action-foreground'),
+          hover: alpha('--action-hover'),
+          surface: alpha('--action-surface'),
+        },
         secondary: {
           DEFAULT: alpha('--secondary'),
           foreground: alpha('--secondary-foreground'),

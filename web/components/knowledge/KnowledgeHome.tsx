@@ -288,7 +288,7 @@ export default function KnowledgeHome({
         className={`ml-14 inline-flex h-8 shrink-0 items-center rounded-sm px-3 text-[13px] font-medium sm:ml-0 ${
           source.count > 0
             ? "border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
-            : "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "bg-[var(--action)] text-[var(--action-foreground)]"
         }`}
       >
         {source.action}
@@ -299,7 +299,7 @@ export default function KnowledgeHome({
   return (
     <FeaturePage>
         <PageHeader
-          title={t("Knowledge Center")}
+          title={t("Knowledge Bases")}
           description={t("Manage your knowledge bases and retrieval engines.")}
           action={onCreate ?
           <button
@@ -315,7 +315,7 @@ export default function KnowledgeHome({
 
         <SegmentedTabs
           className="mt-6"
-          ariaLabel={t("Knowledge Center")}
+          ariaLabel={t("Knowledge Bases")}
           idFor={(key) => `${key}-tab`}
           items={[
             {

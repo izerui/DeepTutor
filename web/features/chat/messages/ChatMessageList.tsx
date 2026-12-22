@@ -1870,7 +1870,7 @@ export const UserMessage = memo(function UserMessage({
                   type="button"
                   onClick={submitEdit}
                   disabled={submittingEdit || !draft.trim() || (draft.trim() === msg.content && editQuotes.length === passages.length)}
-                  className="rounded-xs bg-[var(--primary)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-xs bg-[var(--action)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {t("Send")}
                 </button>

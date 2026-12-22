@@ -40,7 +40,7 @@ function StatusMark({ point }: { point: MapKnowledgePoint }) {
   if (point.status === "mastered") {
     return (
       <span
-        className={`${base} border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]`}
+        className={`${base} border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]`}
       >
         {point.mastery_source === "learner" ? (
           <Sparkles className="h-3 w-3" />
@@ -345,7 +345,7 @@ function ObjectiveDrawer({
                       type="button"
                       onClick={() => void applyOverride(true)}
                       disabled={busy}
-                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+                      className="inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--action)] px-3 text-xs font-medium text-[var(--action-foreground)] disabled:opacity-50"
                     >
                       {busy && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                       {t("Confirm mastery")}

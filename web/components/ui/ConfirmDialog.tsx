@@ -104,7 +104,7 @@ export function ConfirmDialog({
             className={`rounded-sm px-3 py-1.5 text-sm font-medium disabled:opacity-40 transition-colors ${
               tone === "danger"
                 ? "bg-destructive text-white hover:bg-destructive"
-                : "bg-[var(--foreground)] text-[var(--background)] hover:opacity-90"
+                : "bg-[var(--action)] text-[var(--action-foreground)] hover:bg-[var(--action-hover)]"
             }`}
           >
             {busy ? (busyLabel ?? confirmLabel) : confirmLabel}

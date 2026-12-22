@@ -33,43 +33,91 @@ const FILES = {
   partners: "partners.html", calendar: "calendar.html", courses: "courses.html",
   settings: "settings.html", profile: "profile.html",
   admin: "admin.html", mobile: "mobile.html",
+  library:"library.html", lesson:"lesson.html",
 };
 
+/* 导航与层级见 docs/design/spec/navigation-and-layout.md：主区三项、学习方式四项、我的资料两项，每个去处只出现一次。 */
 const NAVS = [
-  { k: "home", t: "主页" },
-  { k: "chat", t: "聊天" },
-  { k: "learning", t: "学习" },
-  { k: "read", t: "阅读" },
-  { k: "practice", t: "练习" },
-  { k: "market", t: "市场" },
+  { k:"home", t:"学习桌", short:"学习桌", icon:"home", children:[] },
+  { k:"learning", t:"我的学习", short:"在学", icon:"layers", children:["learn","lesson","flow","courses"] },
+  { k:"market", t:"学习市场", short:"市场", icon:"grid", children:["market-detail"] },
 ];
-/* 收在“更多”里的入口 */
-const MORE = [
-  ["partners", "users", "伙伴", "和伙伴单聊，或组个群一起讨论"],
-  ["notes", "note", "笔记", "块式笔记本和收藏夹，内置 AI 助手"],
-  ["kb", "book", "知识库", "上传资料，建索引供导师检索"],
-  ["books", "cards", "书籍", "用你的资料写一本带随堂题的书"],
-  ["courses", "list", "我的课程", "加入或创作的课程与课时"],
-  ["practice-sets", "flag", "练习集", "成套的题，交卷看成绩"],
-  ["calendar", "cal", "日历与任务", "日程、提醒和任务看板"],
-  ["space", "layers", "学习空间", "聊天历史、技能、人格、记忆"],
+const MATERIALS = [
+  { k:"notes", t:"笔记", icon:"edit", children:["library"] },
+  { k:"kb", t:"知识库", icon:"book", children:[] },
 ];
-const MORE_KEYS = MORE.map((m) => m[0]);
+const SURFACES = {
+  home:"学习桌", learning:"我的学习", library:"资料与笔记", market:"学习市场",
+  practice:"练习与错题", chat:"问导师", learn:"学习大纲", lesson:"随堂学习", flow:"制定学习计划",
+  read:"精读资料", books:"我的书架", "book-read":"读书", notes:"笔记", kb:"知识库",
+  partners:"学习伙伴", calendar:"学习日历", courses:"我的课程", "practice-sets":"整套练习",
+  "market-detail":"内容介绍", space:"学习记录与工具", settings:"设置", profile:"个人资料", admin:"平台管理",
+};
+const MASTERY="learning#plan";
+const STUDY_WAYS=[
+  {key:"books",icon:"cards",name:"书籍",hint:"读一本书",pages:["books","book-read"]},
+  {key:MASTERY,icon:"target",name:"精通之路",hint:"按知识点闯关",pages:["flow","learn"]},
+  {key:"practice",icon:"check",name:"练习",hint:"做题与订正",pages:["practice","practice-sets"]},
+  {key:"read",icon:"book",name:"沉浸式阅读",hint:"精读资料",pages:["read"]},
+];
+function studyHref(key){
+  const [page,hash]=key.split("#");
+  return FILES[page]+(hash?"#"+hash:"");
+}
+Object.assign(SURFACES,{flow:"新建精通目标",read:"沉浸式阅读",books:"书籍"});
+function studyWays(){
+  return `<nav class="study-ways" aria-label="学习方式">${STUDY_WAYS.map(way=>
+    `<a href="${studyHref(way.key)}" title="${way.name}" aria-label="${way.name}" data-way="${way.key}">
+      ${ic(way.icon,19)}<span><b>${way.name}</b><small>${way.hint}</small></span>
+    </a>`).join("")}</nav>`;
+}
+function syncNavigation(){
+  const page=document.body.dataset.page;
+  const way=STUDY_WAYS.find(item=>item.pages.includes(page)||item.key===page+location.hash);
+  const parent=[...NAVS,...MATERIALS].find(n=>n.k===page) || [...NAVS,...MATERIALS].find(n=>n.children.includes(page));
+  document.querySelectorAll(".rail a[data-section],a[data-way]").forEach(link=>{
+    const active=way?link.dataset.way===way.key:parent&&link.dataset.section===parent.k;
+    if(active) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
+  });
+  const title=document.querySelector(".trail strong");
+  if(title)title.textContent=page==="learning"&&location.hash==="#plan"?"精通之路":SURFACES[page];
+}
+addEventListener("hashchange",syncNavigation);
+/* 相关页面只放同一区域里的兄弟页（最多三个），不重复侧栏里已有的去处。 */
+const RELATED = {
+  learning:["courses"], courses:["learning"], chat:["partners"], partners:["chat"],
+  practice:["practice-sets"], "practice-sets":["practice"], space:["profile"], profile:["space"],
+};
+const surfaceLink=(p,label=SURFACES[p])=>`<a href="${FILES[p]}">${label}</a>`;
+const isIntroduction=()=>document.body.dataset.page==="home"&&new URLSearchParams(location.search).get("start")==="new";
+function coverFor(key) {
+  return ({eng:"language",linear:"matrix",calc:"calculus",viz:"matrix",research:"data",quiz:"calculus",partner:"data",mentor:"language",solve:"calculus"})[key]||"matrix";
+}
 
-/* on：当前高亮的导航键；更多里的页面会高亮“更多” */
 function topnav(on, opts = {}) {
+  const page=document.body.dataset.page;
+  const group=[...NAVS,...MATERIALS].find(n=>n.k===page) || [...NAVS,...MATERIALS].find(n=>n.children.includes(page));
   const admin = opts.admin;
   const me = admin ? ADMIN_USER : USER;
-  const moreOn = MORE_KEYS.includes(on);
-  const moreName = moreOn ? MORE.find((m) => m[0] === on)[2] : "更多";
   return `<header class="topnav">
-    <button class="brand" data-a="go" data-p="home">${av("tutor", 30)}<span>DeepTutor</span></button>
-    <nav class="navs">${NAVS.map((n) => `<button class="${n.k === on ? "on" : ""}" data-a="go" data-p="${n.k}">${n.t}</button>`).join("")}<button class="${moreOn ? "on" : ""}" data-a="more">${moreName}${ic("down", 13)}</button>${admin ? `<button class="${on === "admin" ? "on" : ""}" data-a="go" data-p="admin">管理</button>` : ""}</nav>
+    <aside class="rail">
+      <a class="brand" href="home.html" aria-label="DeepTutor 学习桌">${av("tutor",34)}<span>DeepTutor</span></a>
+      <button class="wsbtn" data-a="ws" title="切换学习空间">${ic("folder",17)}<span>${USER.ws}</span>${ic("down",14)}</button>
+      <nav class="navs" aria-label="主导航">${NAVS.map(n=>`<a href="${FILES[n.k]}" title="${n.t}" data-section="${n.k}">${ic(n.icon,19)}<span>${n.t}</span><small>${n.short}</small></a>`).join("").replace('<a href="market.html"',`<a class="tab-only" href="chat.html#new" data-section="chat">${ic("chat",19)}<span>问导师</span><small>问导师</small></a><a href="market.html"`)}<button class="tab-only" data-a="menu" aria-label="打开菜单">${ic("list",19)}<small>菜单</small></button></nav>
+      <div class="rail-ways"><h3>学习方式</h3>${studyWays()}</div>
+      <div class="rail-ways rail-materials"><h3>我的资料</h3><nav class="navs" aria-label="我的资料">${MATERIALS.map(n=>`<a href="${FILES[n.k]}" title="${n.t}" data-section="${n.k}">${ic(n.icon,19)}<span>${n.t}</span></a>`).join("")}</nav></div>
+      <div class="rail-foot">${admin?surfaceLink("admin",ic("shield")+"平台管理"):""}
+        ${surfaceLink("calendar",ic("cal")+"学习日历")}
+        ${surfaceLink("settings",ic("cpu")+"设置")}
+      </div>
+    </aside>
+    <div class="trail">${group&&group.k!==page?surfaceLink(group.k)+ic("chev",14):!group?surfaceLink("home","学习桌")+ic("chev",14):""}<strong>${SURFACES[page]}</strong></div>
+    <nav class="related">${(RELATED[page]||[]).map(p=>surfaceLink(p)).join("")}</nav>
     <div class="nav-r">
+      <button class="ibtn launch" data-a="more" aria-label="搜索学习内容" title="搜索学习内容">${ic("search",18)}</button>
       ${appearance.toggle()}
-      <button class="wsbtn" data-a="ws">${ic("folder", 16)}<span>${USER.ws}</span>${ic("down", 14)}</button>
-      ${admin ? "" : `<button class="credit" data-a="go" data-p="practice">${ic("clock", 16)}<b>3</b><span class="muted">项到期</span></button>`}
-      <button class="me" data-a="me" data-admin="${admin ? 1 : ""}"><span>${me.name}</span><span class="face">${me.short}</span></button>
+      ${page==="chat"?"":`<a class="mentor-link" href="chat.html#new">${ic("chat",16)}问导师</a>`}
+      <button class="me" data-a="me" ${admin ? 'data-admin="1"' : ""} aria-label="${me.name}的账号"><span class="face">${me.short}</span></button>
     </div>
   </header>`;
 }
@@ -137,8 +185,8 @@ function closeDrawer() {
 const PAGES = {};
 function go(p) {
   const cur = document.body.dataset.page;
-  if (p === cur) return;
-  if (FILES[p]) location.href = FILES[p];
+  if (p === cur && !location.hash) return;
+  if (p && FILES[p.split("#")[0]]) location.href = studyHref(p);
   else toast("原型里没有这一页", false);
 }
 
@@ -148,10 +196,47 @@ const HANDLERS = {
   close: () => closeModal(),
   "confirm-ok": () => { closeModal(); if (CONFIRM_FN) CONFIRM_FN(); CONFIRM_FN = null; },
   xdrawer: () => closeDrawer(),
-  more: () => openModal(`<h3>更多</h3><p class="muted">不常用的入口收在这里，可以拖回顶部导航。</p>
-    <div class="more-grid">${MORE.map((x) => `<button class="more-it" data-a="go" data-p="${x[0]}">${ic(x[1], 18)}<span><b>${x[2]}</b><br><span class="muted small">${x[3]}</span></span></button>`).join("")}</div>`),
+  more: () => {
+    const items = [
+      ["lesson","隐函数与参数方程求导","高等数学 · 短课"],
+      ["book-read","线性代数：从几何看矩阵","书籍 · 第 3 章"],
+      ["read","植物会“感知”吗？","英语阅读 · Unit 3"],
+      ["notes","第 2 章 导数","笔记 · 高等数学"],
+      ["practice#wrong","订正做错的题","错题与解析"],
+      ["library","读自己的文件","教材 PDF 文章 导入资料"],
+      ["market","找现成的课","学习市场"],
+      [MASTERY,"精通之路","知识点地图与学习计划"],
+      ["flow","新建精通目标","安排学习计划"],
+      ...Object.entries(SURFACES).filter(([key])=>key!=="admin"||document.querySelector(".me[data-admin]")).map(([k,t])=>[k,t,"前往"+t])
+    ];
+    openModal(`<h3>搜索学习内容</h3><input class="inp" type="search" id="jump-q" placeholder="搜课名、笔记、知识点或想做的事" aria-label="搜索学习内容">
+      <div class="search-hits"></div><div class="mfoot"><button class="btn ghost" data-a="close">关闭</button></div>`);
+    const input = document.getElementById("jump-q");
+    const list=document.querySelector(".search-hits");
+    const search=()=>{
+      const q=input.value.trim().toLowerCase();
+      const matches=items.filter(item=>item.join(" ").toLowerCase().includes(q)).slice(0,q?6:4);
+      list.innerHTML=matches.map(([key,title,description])=>{
+        return `<a href="${studyHref(key)}">${title}<small>${description}</small></a>`;
+      }).join("");
+      if(q) list.insertAdjacentHTML("beforeend",`<a href="market.html?q=${encodeURIComponent(q)}">去学习市场搜索${ic("chev",15)}</a>`);
+    };
+    input.addEventListener("input",search);
+    list.addEventListener("click",closeModal);
+    search();
+    input.addEventListener("keydown", e => {
+      if (!e.isComposing && e.key === "Enter") list.querySelector("a")?.click();
+    });
+    input.focus();
+  },
+  menu: () => openModal(`<h3>菜单</h3><div class="search-hits">${[
+      ...STUDY_WAYS.map(way=>[studyHref(way.key),way.name,way.hint]),
+      ...MATERIALS.map(n=>[FILES[n.k],n.t,"我的资料"]),
+      [FILES.calendar,"学习日历","什么时候到期"],[FILES.settings,"设置","模型、工具和偏好"],
+    ].map(([href,title,hint])=>`<a href="${href}">${title}<small>${hint}</small></a>`).join("")}</div>
+    <div class="mfoot"><button class="btn ghost" data-a="close">关闭</button></div>`),
   me: (b) => openModal(`<div class="row" style="gap:12px;margin-bottom:14px"><span class="face me-face">${b.dataset.admin ? ADMIN_USER.short : USER.short}</span><div><div style="font-weight:600;font-size:16px">${b.dataset.admin ? ADMIN_USER.name : USER.name}</div><div class="muted small">${b.dataset.admin ? "管理员 · zhoulan@xinghe.edu" : "学习者 · chenyinuo@xinghe.edu"}</div></div></div>
-    <div class="more-grid" style="grid-template-columns:1fr">${[["profile", "user", "个人资料", "头像、密码、学习进度和用量"], ["settings", "cpu", "设置", "常规、外观、模型与工具"], ...(b.dataset.admin ? [["admin", "shield", "管理", "用户管理、上架审核、分类和标签"]] : [])].map((x) => `<button class="more-it" data-a="go" data-p="${x[0]}">${ic(x[1], 18)}<span><b>${x[2]}</b><br><span class="muted small">${x[3]}</span></span></button>`).join("")}
+    <div class="more-grid" style="grid-template-columns:1fr">${[["profile", "user", "个人资料", "头像、密码、学习进度和用量"], ["space", "layers", "学习空间", "学习记录、记忆和工具"], ["settings", "cpu", "设置", "常规、外观、模型与工具"]].map((x) => `<button class="more-it" data-a="go" data-p="${x[0]}">${ic(x[1], 18)}<span><b>${x[2]}</b><br><span class="muted small">${x[3]}</span></span></button>`).join("")}
     <button class="more-it" data-a="go" data-p="login">${ic("back", 18)}<span><b>退出登录</b></span></button></div>
     <div class="row" style="margin-top:14px;justify-content:space-between">界面主题${appearance.options()}</div>
     <div class="row muted small" style="margin-top:14px;justify-content:space-between"><span>DeepTutor v1.7.3</span><span>已是最新版本</span></div>`),
@@ -170,6 +255,11 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   const modal = document.querySelector("#modal.on");
+  if (!modal && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && document.querySelector(".topnav") &&
+      !e.target.isContentEditable && !e.target.matches("input,textarea")) {
+    e.preventDefault();
+    HANDLERS.more();
+  }
   if (e.key === "Escape") {
     if (modal) closeModal(); else closeDrawer();
   }
@@ -207,6 +297,8 @@ window.addEventListener("DOMContentLoaded", () => {
   const p = document.body.dataset.page;
   const el = document.getElementById("pg-" + p);
   if (PAGES[p] && el) PAGES[p].render(el);
+  syncNavigation();
+  if (el) setupCompactPanels(el,p);
   if (!document.querySelector(".theme-toggle")) {
     document.body.insertAdjacentHTML("beforeend", appearance.toggle("standalone"));
   }
@@ -220,6 +312,41 @@ window.addEventListener("DOMContentLoaded", () => {
     document.body.appendChild(a);
   }
 });
+
+// Keep the original panels mounted so reading position and drafts survive a switch.
+function setupCompactPanels(page,key) {
+  const labels = {
+    chat:["对话列表","对话","资料与小老师"], read:["目录","正文","阅读伙伴"],
+    "book-read":["章节","正文","本页导师"], notes:["页面","笔记","Dito"],
+    courses:["课程列表","当前课程"], learn:["科目","学习"], partners:["伙伴列表","会话"],
+    "practice-sets":["练习集分类","练习集"], space:["分类","学习空间"],
+    calendar:["日程","日历"], settings:["设置分类","设置"], admin:["管理菜单","管理"],
+  }[key];
+  const wrap=page.querySelector(":scope > :is(.bwrap,.cwrap)");
+  if (!labels || !wrap) return;
+  const bar=document.createElement("nav");
+  bar.className="panel-nav";
+  bar.setAttribute("aria-label","切换区域");
+  wrap.before(bar);
+  const show = index => {
+    wrap.dataset.panel=index;
+    [...bar.children].forEach((button,i)=>button.setAttribute("aria-pressed",String(index===i)));
+  };
+  labels.forEach((label,i)=>{
+    const button=document.createElement("button");
+    button.textContent=label;
+    button.onclick=()=>show(i);
+    bar.append(button);
+  });
+  show(1);
+  wrap.addEventListener("click",event=>{
+    if (!bar.offsetWidth) return;
+    const item=event.target.closest("[data-a]");
+    if (!item) return;
+    if (item.matches("[data-a=ch-page],[data-a=ch-mentor]")) show(2);
+    else if(item.matches(".sit,.bl-it,.nt-node,.br-pg,.ch-hit,.side button[data-k],[data-a=ch-new]")) show(1);
+  },true);
+}
 
 /* 只在首次挂载时启动。页内筛选、重试、切换会话不会重播。 */
 function initMotion(page) {

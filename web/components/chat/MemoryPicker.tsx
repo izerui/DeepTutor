@@ -111,7 +111,7 @@ export default function MemoryPicker({
                     <div
                       className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                         active
-                          ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                          ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                           : "border-[var(--border)] text-transparent"
                       }`}
                     >
@@ -152,7 +152,7 @@ export default function MemoryPicker({
               <button
                 onClick={handleApply}
                 disabled={!selected.length}
-                className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-primary rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {t("Use Selected Memory ({{n}})", { n: selected.length })}
               </button>

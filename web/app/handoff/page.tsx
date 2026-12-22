@@ -86,7 +86,7 @@ function HandoffPageContent() {
             />
             <button
               type="submit"
-              className="w-full rounded-sm bg-[var(--primary)] px-3.5 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+              className="w-full rounded-sm bg-[var(--action)] px-3.5 py-2 text-sm font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
             >
               {t("Continue")}
             </button>

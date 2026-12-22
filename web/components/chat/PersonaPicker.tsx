@@ -101,7 +101,7 @@ export default function PersonaPicker({
             <div
               className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
                 selected === null
-                  ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                  ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                   : "border-[var(--border)] text-transparent"
               }`}
             >
@@ -151,7 +151,7 @@ export default function PersonaPicker({
                       <div
                         className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
                           active
-                            ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                            ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                             : "border-[var(--border)] text-transparent"
                         }`}
                       >
@@ -195,7 +195,7 @@ export default function PersonaPicker({
             </div>
             <button
               onClick={handleApply}
-              className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+              className="btn-primary rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
             >
               {selected ? t("Use Persona") : t("Continue without persona")}
             </button>

@@ -99,7 +99,7 @@ export function ConversationLinkDialog({
                 <span
                   className={`flex size-4 items-center justify-center rounded-xs border ${
                     checked
-                      ? "border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                      ? "border-[var(--border)] bg-[var(--action)] text-[var(--action-foreground)]"
                       : "border-[var(--border)]"
                   }`}
                 >
@@ -132,7 +132,7 @@ export function ConversationLinkDialog({
             void onSave(selected).finally(() => setSaving(false));
           }}
           disabled={saving}
-          className="flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-[12px] font-semibold text-[var(--primary-foreground)] disabled:opacity-60"
+          className="flex h-9 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-[12px] font-semibold text-[var(--action-foreground)] disabled:opacity-60"
         >
           {saving && <Loader2 size={12} className="animate-spin" />}
           {t("Link conversations")}
@@ -198,7 +198,7 @@ export function NotebookCaptureDialog({
                 className="flex w-full items-center gap-3 rounded-lg border border-[var(--border)] px-3 py-3 text-left hover:bg-[var(--card)]"
               >
                 <span
-                  className={`flex size-4 items-center justify-center rounded-xs border ${checked ? "border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)]" : "border-[var(--border)]"}`}
+                  className={`flex size-4 items-center justify-center rounded-xs border ${checked ? "border-[var(--border)] bg-[var(--action)] text-[var(--action-foreground)]" : "border-[var(--border)]"}`}
                 >
                   {checked && <Check size={10} />}
                 </span>
@@ -241,7 +241,7 @@ export function NotebookCaptureDialog({
               )
               .finally(() => setSaving(false));
           }}
-          className="flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-[12px] font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
+          className="flex h-9 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-[12px] font-semibold text-[var(--action-foreground)] disabled:opacity-50"
         >
           {saving && <Loader2 size={12} className="animate-spin" />}
           {t("Send to Notebook")}
@@ -348,7 +348,7 @@ export function WorkspaceValueDialog({
           <button
             type="submit"
             disabled={working || !value.trim()}
-            className="flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-[12px] font-semibold text-[var(--primary-foreground)] disabled:opacity-60"
+            className="flex h-9 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-[12px] font-semibold text-[var(--action-foreground)] disabled:opacity-60"
           >
             {working && <Loader2 size={12} className="animate-spin" />}
             {actionLabel}

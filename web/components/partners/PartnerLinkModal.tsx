@@ -155,7 +155,7 @@ export default function PartnerLinkModal({
             type="button"
             onClick={() => void issue()}
             disabled={issuing}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-2.5 text-[12.5px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2.5 text-[12.5px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-60"
           >
             {issuing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

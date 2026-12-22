@@ -338,7 +338,7 @@ export default function BookReferencePicker({
                         <span
                           className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                             allSelected
-                              ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                              ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                               : "border-[var(--border)] text-transparent"
                           }`}
                         >
@@ -383,7 +383,7 @@ export default function BookReferencePicker({
                                 <span
                                   className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                                     checked
-                                      ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                                      ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                                       : "border-[var(--border)] text-transparent"
                                   }`}
                                 >
@@ -430,7 +430,7 @@ export default function BookReferencePicker({
                 onApply(selected);
                 onClose();
               }}
-              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+              className="rounded-lg bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
             >
               {t("Apply")}
             </button>

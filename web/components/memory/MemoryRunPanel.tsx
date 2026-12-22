@@ -379,7 +379,7 @@ export default function MemoryRunPanel({
               <button
                 type="button"
                 onClick={handleRun}
-                className="inline-flex h-7 w-9 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition hover:opacity-90"
+                className="inline-flex h-7 w-9 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition hover:opacity-90"
                 aria-label={t("Run")}
               >
                 <Send className="h-3.5 w-3.5" />

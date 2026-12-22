@@ -19,10 +19,10 @@ const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), useSearchParams: () => new URLSearchParams() }));
 
 import { AiUsageNote } from "@/components/home/AiUsage";
-import { SentOut } from "@/components/home/LearnerHome";
+import { PublishedSection } from "@/components/learning/MyLearningSections";
 import { SimilarQuestionsButton } from "@/components/learning/practice/SimilarQuestions";
 import { AttemptReview, OptionBars } from "@/components/practice-sets/SetReview";
-import { PRIMARY_NAV } from "@/components/sidebar/nav-entries";
+import { DESTINATIONS } from "@/components/layout/nav-model";
 
 beforeEach(() => {
   [practice, workbench].forEach((group) =>
@@ -63,7 +63,7 @@ it("lays out what one sent out: no classes, nothing to grade, nobody to watch", 
     role: "learner",
     sent: [{ kind: "practice_set", id: "ps_1", title: "Week 3", done: 1, total: 2, updated_at: 1 }],
   });
-  render(<SentOut />);
+  render(<PublishedSection />);
   expect(await screen.findByText("1 / 2 done")).toBeTruthy();
   expect(screen.queryByText("To grade")).toBeNull();
   expect(screen.queryByRole("heading", { name: "My classes" })).toBeNull();
@@ -72,7 +72,7 @@ it("lays out what one sent out: no classes, nothing to grade, nobody to watch", 
 
 it("shows every account the same entries, with no feature switches", () => {
   // Spec 2026-11-05: partners, agents and Co-Writer are for everyone.
-  const hrefs = PRIMARY_NAV.map((entry) => entry.href);
+  const hrefs = Object.values(DESTINATIONS).filter((entry) => !entry.adminOnly).map((entry) => entry.href);
   for (const href of ["/practice-sets", "/tasks", "/partners", "/agents", "/co-writer"]) {
     expect(hrefs).toContain(href);
   }

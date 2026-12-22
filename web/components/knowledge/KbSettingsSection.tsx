@@ -279,7 +279,7 @@ export default function KbSettingsSection({
                   type="button"
                   disabled={moveBusy}
                   onClick={() => void commitMove()}
-                  className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-xs bg-[var(--action)] px-2.5 py-1 text-white disabled:opacity-50"
                 >
                   <ArrowRight className="h-3 w-3" />
                   {t("Move knowledge base")}
@@ -318,7 +318,7 @@ export default function KbSettingsSection({
                 type="button"
                 disabled={visibilityBusy}
                 onClick={() => void changeVisibility("public")}
-                className="rounded-xs bg-[var(--primary)] px-2.5 py-1 text-xs text-[var(--primary-foreground)] disabled:opacity-50"
+                className="rounded-xs bg-[var(--action)] px-2.5 py-1 text-xs text-[var(--action-foreground)] disabled:opacity-50"
               >
                 {t("Make public")}
               </button>

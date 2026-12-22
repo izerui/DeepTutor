@@ -526,7 +526,7 @@ export function AddMaterialsDialog({
             type="button"
             onClick={() => void submit()}
             disabled={working || !items.length}
-            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[12px] font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[12px] font-semibold text-[var(--action-foreground)] disabled:opacity-50"
           >
             {working && <Loader2 size={12} className="animate-spin" />}
             {mode === "create"

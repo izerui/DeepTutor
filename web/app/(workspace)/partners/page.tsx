@@ -68,15 +68,15 @@ export default function PartnersPage() {
         description={anyAssigned
           ? t("Your companions, plus the ones shared with you — each with its own soul, library, and channels.")
           : t("Companions with their own soul, library, and channels — reachable from your IM apps.")}
-        action={
-        <Link
-          href="/partners/new"
-          className={pageActionClass()}
-        >
-          <Plus className="h-3.5 w-3.5" />
-          {t("New partner")}
-        </Link>
-        }
+        action={loading || partners.length === 0 ? undefined : (
+          <Link
+            href="/partners/new"
+            className={pageActionClass()}
+          >
+            <Plus className="h-3.5 w-3.5" />
+            {t("New partner")}
+          </Link>
+        )}
       />
 
       {loading ? (

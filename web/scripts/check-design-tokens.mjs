@@ -68,7 +68,7 @@ const CODE_TOKEN_MAP = {
 const PALETTE_GROUPS = {
   bg: "background", ink: "foreground card-foreground popover-foreground secondary-foreground accent-foreground",
   card: "card popover surface-raised", band: "secondary", btn: "primary",
-  contrast: "primary-foreground destructive-foreground", pressed: "primary-hover",
+  contrast: "primary-foreground destructive-foreground action-foreground", pressed: "primary-hover",
   inset: "inset", "inset-line": "inset-border", line: "border input", line2: "border-soft",
   hover: "surface-hover surface-well muted", selected: "accent selected bubble-user",
   soft: "surface-subtle", strong: "border-hover", disabled: "disabled",
@@ -77,6 +77,7 @@ const PALETTE_GROUPS = {
   warn: "warning", warnt: "warning-foreground fresh-text", warnbg: "warning-surface fresh-tag",
   warnline: "warning-line", bad: "destructive error-text", badbg: "error-soft",
   badline: "error-line", fresh: "fresh",
+  leaf: "action", leafpressed: "action-hover", mint: "action-surface",
 };
 const themeAliases = Object.entries(PALETTE_GROUPS).flatMap(([token, names]) =>
   names.split(" ").map(name => [`--${name}`, token]));

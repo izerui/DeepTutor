@@ -250,7 +250,7 @@ export default function CourseDialog({
           <button
             type="submit"
             disabled={!name.trim() || busy}
-            className="rounded-sm bg-[var(--foreground)] px-4 py-2 text-[13px] font-medium text-[var(--background)] transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="rounded-sm bg-[var(--action)] px-4 py-2 text-[14px] font-medium text-[var(--action-foreground)] transition-colors hover:bg-[var(--action-hover)] disabled:opacity-40"
           >
             {busy
               ? t("Saving...")

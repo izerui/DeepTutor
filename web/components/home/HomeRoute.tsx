@@ -38,8 +38,8 @@ export default function HomeRoute() {
   const admin = enabled && isAdmin;
   if (admin && task) return <AdminTaskRedirect task={task} />;
   return (
-    <main className="h-full overflow-y-auto">
+    <div className="h-full overflow-y-auto">
       <LearnerHome />
-    </main>
+    </div>
   );
 }

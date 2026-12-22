@@ -9,7 +9,6 @@ try {
   const effect = (selector, pseudo) => page.locator(selector).first().evaluate(
     (el, part) => getComputedStyle(el, part).animationName, pseudo);
   for (const [name, current, other, panel] of [
-    ["home", ".witem.on", ".witem:not(.on)", ".wcard"],
     ["courses", "button.co-ls.on", "button.co-ls:not(.on)", ".co-in"],
     ["settings", "#st-nav button.on", "#st-nav button:not(.on)", ".st-wrap"],
     ["chat", ".ch-hit.on", ".ch-hit:not(.on)", ".ch-pagebox"],
@@ -29,6 +28,8 @@ try {
     }
   }
   await open("mastery-new");
+  await page.locator("[data-example]").click();
+  await page.waitForSelector("#fl-next");
   for (let i = 0; i < 3; i++) {
     const old = await page.locator("#fl-msgs > *").elementHandles();
     await page.locator("#fl-next").click();
@@ -42,14 +43,19 @@ try {
   await open("login");
   assert.equal(await effect("#lg-sub", "::after"), "dt-sweep");
   await open("home");
-  assert.equal(await page.locator(".dt-meteor").count(), 2);
-  assert.equal(await page.locator(".dt-grid i").evaluate(el => getComputedStyle(el).animationDuration), "4.8s");
-  assert.equal(await effect(".hero .sendbtn", "::after"), "none");
-  assert.equal(await effect(".hero .sendbtn", "::before"), "dt-beam");
+  assert.equal(await page.locator(".dt-meteor,.dt-grid").count(), 0);
+  assert.ok(await page.locator(".welcome img").evaluate(el=>el.naturalWidth>0));
+  await page.fill("#home-ask","为什么要乘 y′？");
+  await page.locator("[data-a=home-today]").first().click();
+  assert.ok(await page.locator("#home-pane").isVisible());
+  await page.keyboard.press("Escape");
+  assert.equal(await page.inputValue("#home-ask"),"为什么要乘 y′？");
+  assert.equal(await effect("[data-a=home-send]", "::after"), "none");
+  assert.equal(await effect("[data-a=home-send]", "::before"), "none");
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.locator(".witem:not(.on)").first().click();
-  assert.equal(await effect(".wcard"), "none");
-  assert.equal(await effect(".hero .sendbtn", "::before"), "none");
+  await page.locator("[data-a=home-today]").last().click();
+  assert.equal(await effect("#home-pane"), "none");
+  assert.equal(await effect("[data-a=home-send]", "::before"), "none");
   console.log("详情切换、重复点击、精通对话和扫光范围验证通过");
 } finally {
   await browser.close();

@@ -64,6 +64,7 @@ import ReviewDesk from "@/components/catalog/ReviewDesk";
 import LearnerReportPage from "@/components/catalog/LearnerReport";
 import HomeRoute from "@/components/home/HomeRoute";
 import LearnerHome from "@/components/home/LearnerHome";
+import { JoinedSection } from "@/components/learning/MyLearningSections";
 import { authorTaskHref } from "@/components/home/task-links";
 import { notificationText } from "@/components/notifications/NotificationBell";
 import PracticeSetsHub from "@/components/practice-sets/PracticeSetsHub";
@@ -262,31 +263,32 @@ const joinedHome = home({
   announcements: [{ id: "a1", author: "tina", text: "Exam on Friday", pinned: false, created_at: 1, kind: "course", item_id: "crs_9", item_title: "Mechanics" }],
 });
 
-it("shows a learner what they joined and the announcements on the home", async () => {
+it("shows a learner what they joined on My learning, and the announcements on the desk", async () => {
   tasks.getHome.mockResolvedValue(joinedHome);
-  render(<LearnerHome />);
-  const joined = await screen.findByTestId("home-joined");
+  render(<JoinedSection items={joinedHome.joined ?? []} />);
+  const joined = screen.getByTestId("home-joined");
+  expect(within(joined).getByRole("heading", { name: "What I joined" })).toBeTruthy();
   expect(within(joined).getByRole("link", { name: /Optics drill/ }).getAttribute("href")).toBe("/practice-sets?set=set_9");
   expect(within(joined).getByRole("link", { name: /Mechanics/ }).getAttribute("href")).toBe("/tasks?course=crs_9");
-  expect(screen.getByText("Exam on Friday")).toBeTruthy();
+  render(<LearnerHome />);
+  expect(await screen.findByText("Exam on Friday")).toBeTruthy();
 });
 
-it("gives an administrator the same learning home as everyone (2026-12-02)", async () => {
+it("gives an administrator the same study desk as everyone (2026-12-02)", async () => {
   auth.value = administrator;
   tasks.getHome.mockResolvedValue(joinedHome);
   render(<HomeRoute />);
-  expect(await screen.findByTestId("home-joined")).toBeTruthy();
-  expect(screen.getByText("Exam on Friday")).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "What do you want to learn today?" })).toBeTruthy();
+  expect(await screen.findByText("Exam on Friday")).toBeTruthy();
+  expect(screen.getByTestId("desk-start")).toBeTruthy();
   expect(screen.queryByTestId("admin-home")).toBeNull();
 });
 
-it("shows a learner what they joined, under neutral wording", async () => {
+it("keeps the desk free of what one joined, under neutral wording", async () => {
   tasks.getHome.mockResolvedValue(joinedHome);
   render(<LearnerHome />);
-  expect(await screen.findByTestId("home-joined")).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "From my courses" })).toBeTruthy();
-  expect(screen.getByRole("heading", { name: "What do you want to learn today?" })).toBeTruthy();
+  expect(await screen.findByText("Exam on Friday")).toBeTruthy();
+  expect(screen.queryByTestId("home-joined")).toBeNull();
+  expect(screen.queryByText(/class|teacher|student/i)).toBeNull();
 });
 
 // ── #7 ──

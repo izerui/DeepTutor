@@ -225,8 +225,8 @@ const SEND_STATE_CLASS: Record<SendState, string> = {
   blocked:
     "bg-[color-mix(in_srgb,var(--muted-foreground)_30%,transparent)] text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]",
   ready:
-    "bg-[var(--primary)] text-[var(--primary-foreground)] ring-[3px] ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] hover:-translate-y-px hover:ring-[5px]",
-  streaming: "bg-[var(--primary)] text-[var(--primary-foreground)]",
+    "bg-[var(--action)] text-[var(--action-foreground)] ring-[3px] ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] hover:-translate-y-px hover:ring-[5px]",
+  streaming: "bg-[var(--action)] text-[var(--action-foreground)]",
 };
 
 export default memo(function ChatComposer({

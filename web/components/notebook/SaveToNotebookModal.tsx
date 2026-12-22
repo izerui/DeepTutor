@@ -570,7 +570,7 @@ export default function SaveToNotebookModal({
                       <span
                         className={`mt-0.5 flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-xs border transition-colors ${
                           selected
-                            ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                            ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                             : "border-[var(--border)] text-transparent"
                         }`}
                       >
@@ -638,7 +638,7 @@ export default function SaveToNotebookModal({
                       type="button"
                       onClick={() => void handleCreateNotebook()}
                       disabled={!newNotebookName.trim() || isCreatingNotebook}
-                      className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
                     >
                       {isCreatingNotebook ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -676,7 +676,7 @@ export default function SaveToNotebookModal({
                           <span
                             className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-xs border transition-colors ${
                               selected
-                                ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                                ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                                 : "border-[var(--border)] text-transparent"
                             }`}
                             style={{ width: 18, height: 18 }}
@@ -730,7 +730,7 @@ export default function SaveToNotebookModal({
           <button
             onClick={handleSave}
             disabled={!canSave || isLoading}
-            className="btn-primary inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-primary inline-flex items-center gap-2 rounded-lg bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
             {t("Save")}

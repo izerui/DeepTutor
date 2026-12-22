@@ -32,7 +32,7 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
     }
     function ripple(event: PointerEvent) {
       if (reduced?.matches || event.button !== 0 || !(event.target instanceof Element)) return;
-      const button = event.target.closest<HTMLElement>(".dt-action, .dt-home-send, .dt-home-hero button");
+      const button = event.target.closest<HTMLElement>(".dt-action");
       if (!button || button.matches(":disabled, [aria-disabled=true]")) return;
       const rect = button.getBoundingClientRect();
       button.style.setProperty("--tap-x", `${event.clientX - rect.left}px`);

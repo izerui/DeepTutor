@@ -225,7 +225,7 @@ export default function KbLinkedFoldersSection({
             type="button"
             onClick={() => setLinkOpen(true)}
             disabled={readOnly || activeSync}
-            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-2 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-2 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-45"
             aria-label={t("Link folder")}
           >
             <FolderSync className="h-3.5 w-3.5" />
@@ -466,7 +466,7 @@ function SyncProgress({
       {task.executing && (
         <div className="h-1.5 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--border)_70%,transparent)]">
           <div
-            className="h-full rounded-full bg-[var(--primary)] transition-all duration-300"
+            className="h-full rounded-full bg-[var(--action)] transition-all duration-300"
             style={{ width: `${Math.max(percent, 4)}%` }}
           />
         </div>

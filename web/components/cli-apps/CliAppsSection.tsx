@@ -746,7 +746,7 @@ function EntryDetail({
               type="button"
               onClick={() => void install()}
               disabled={installing}
-              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {installing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -836,7 +836,7 @@ function Toggle({
       disabled={busy}
       onClick={onToggle}
       className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
-        on ? "bg-[var(--primary)]" : "bg-[var(--muted)]"
+        on ? "bg-[var(--action)]" : "bg-[var(--muted)]"
       }`}
     >
       <span

@@ -556,7 +556,7 @@ export function LearnerCourses({
                     }`}>
                     <span aria-hidden className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] tabular-nums ${
                       finished
-                        ? "bg-[var(--success)] text-[var(--primary-foreground)]"
+                        ? "bg-[var(--success)] text-[var(--action-foreground)]"
                         : picked
                           ? "border-2 border-[var(--primary)] text-[var(--primary)]"
                           : "border border-[var(--border)] text-[var(--muted-foreground)]"

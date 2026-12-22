@@ -44,7 +44,7 @@ export function OptionBars({ question }: { question: PracticeReport["questions"]
               {label}
             </span>
             <span className="h-1.5 w-28 overflow-hidden rounded-full bg-[var(--muted)]">
-              <span className={`block h-full ${right.has(key) ? "bg-success" : "bg-[var(--primary)]"}`} style={{ width: `${share}%` }} />
+              <span className={`block h-full ${right.has(key) ? "bg-success" : "bg-[var(--action)]"}`} style={{ width: `${share}%` }} />
             </span>
             <span className="tabular-nums text-[var(--muted-foreground)]">{n} · {share}%</span>
           </li>

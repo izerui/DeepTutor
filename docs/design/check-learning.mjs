@@ -14,6 +14,7 @@ try {
     };
     await check("首页提问", async () => {
       await open("home");
+      await p.click('[data-a=intent][data-key=question]');
       await p.fill("#home-ask","求导 <x> & y");
       await p.press("#home-ask","Shift+Enter");
       assert.match(await p.inputValue("#home-ask"), /\n$/);
@@ -44,15 +45,100 @@ try {
       await p.locator(".rd-toc .sit").first().click();
       assert.match(await p.innerText(".rd-main"), /Critics argue/);
     });
+    await check("跨页继续阅读",async()=>{
+      await open("home");
+      await p.click('[data-a=intent][data-key=question]');
+      await p.fill("#home-ask","待确认的问题");
+      await open("book-read");
+      await p.locator(".br-pg").nth(1).click();
+      await open("home");
+      assert.equal(await p.inputValue("#home-ask"),"待确认的问题");
+      await p.fill("#home-ask","");
+      await p.click('[data-a=intent][data-key=topic]');
+      await p.click(".resume .btn");
+      await p.waitForSelector('.br-pg.on[data-p="1"]');
+      await p.setViewportSize({width:375,height:812});
+      await open("home");
+      await p.click(".study-ways:visible [data-way=read]");
+      await p.locator(".panel-nav button").first().click();
+      await p.locator(".rd-toc .sit").nth(1).click();
+      assert.ok(await p.locator(".panel-nav").isVisible());
+      await p.click(".navs a[data-section=home]");
+      await p.click(".resume .btn");
+      assert.match(await p.innerText(".rd-bar"),/Unit 2/);
+      await p.setViewportSize({width:1280,height:900});
+    });
+    await check("换页保留复习进度",async()=>{
+      await open("home");
+      await p.locator("[data-a=launch-review]").nth(1).click();
+      assert.match(await p.innerText(".pr-q"),/cos/);
+      await p.click(".mentor-link");
+      await p.waitForURL(/chat\.html/);
+      assert.match(await p.inputValue("#ch-input"),/cos/);
+      await open("home");
+      await p.click(".resume .btn");
+      await p.locator(".pr-opt").nth(1).click();
+      await p.click("#pr-sub");
+      await p.click("[data-a=pr-next]");
+      await open("home");
+      assert.equal(await p.locator("[data-a=launch-review]").count(),2);
+      await p.click(".resume .btn");
+      assert.match(await p.innerText(".pr-top"),/2 \/ 3/);
+      await p.evaluate(()=>sessionStorage.removeItem("study.review"));
+    });
     await check("手机答题与重练", async () => {
       await open("mobile");
-      assert.ok(await p.isDisabled("[data-a=mo-submit]"));
-      await p.locator("[data-a=mo-pick]").nth(1).click();
-      await p.click("[data-a=mo-submit]");
-      assert.match(await p.innerText(".askc [role=status]"), /答对/);
-      await p.click("[data-a=mo-retry]");
-      await p.locator("[data-a=mo-retry-answer]").nth(2).click();
-      assert.match(await p.innerText(".hm-why"), /答对/);
+      const practice=p.frameLocator('iframe[src="practice.html"]');
+      assert.ok(await practice.locator("#pr-sub").isDisabled());
+      await practice.locator(".pr-opt").nth(1).click();
+      await practice.locator("#pr-sub").click();
+      assert.match(await practice.locator("#pr-res").innerText(),/还差一点/);
+      await practice.locator("#pr-res [data-a=pr-again]").click();
+      for(const option of [1,1,2]){
+        await practice.locator(".pr-opt").nth(option).click();
+        await practice.locator("#pr-sub").click();
+        assert.match(await practice.locator("#pr-res").innerText(),/答对/);
+        await practice.locator("[data-a=pr-next]").click();
+      }
+      assert.match(await practice.locator("#pr-main").innerText(),/答对 3 道/);
+    });
+    await check("探索主题、答题、学习记录", async () => {
+      await open("home");
+      await p.fill("#home-ask","零基础学线性代数");
+      await p.click("[data-a=home-send]");
+      await p.locator("#start-answer .topic-tile").first().click();
+      await p.click("[data-choice='1']");
+      await p.click("[data-retry]");
+      await p.click("[data-choice='0']");
+      assert.match(await p.innerText("#unit-feedback"),/答对/);
+      await open("learning");
+      await p.click('[data-a=study-view][data-key=record]');
+      await p.waitForSelector('[data-view=record]:visible');
+      assert.match(await p.innerText('[data-view=record]'),/矩阵怎样改变/);
+    });
+    await check("读原文、选段、提问草稿",async()=>{
+      await open("home");
+      await p.click('[data-key=material]');
+      await p.fill("#home-ask","原文 <x> & y");
+      await p.click("[data-a=home-send]");
+      await p.locator(".passage").selectText();
+      await p.click("[data-explain]");
+      await p.waitForURL(/chat\.html/);
+      assert.match(await p.inputValue("#ch-input"),/原文 <x> & y/);
+    });
+    await check("自选主题和学习时间",async()=>{
+      await open("home");
+      await p.fill("#home-ask","概率论");
+      await p.click("[data-a=home-send]");
+      await p.click('a[href^="mastery-new.html?topic="]');
+      assert.equal(await p.inputValue("#make-plan input[name=topic]"),"概率论");
+      await p.check('#make-plan input[value="10"]');
+      await p.click("#make-plan button");
+      await p.waitForSelector(".personal-plan");
+      assert.match(await p.innerText(".personal-plan"),/每次 10 分钟/);
+      await p.click(".personal-plan .btn");
+      await p.waitForURL(/chat\.html/);
+      assert.match(await p.inputValue("#ch-input"),/概率论/);
     });
     await check("练习提交", async () => {
       await open("practice");

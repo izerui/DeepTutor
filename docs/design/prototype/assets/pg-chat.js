@@ -66,9 +66,16 @@ PAGES.chat = {
             <div class="hm-ctx"><span class="ctxchip">${ic("book", 13)}同济七版（上册）<button data-a="toast" data-m="原型：移除资料">${ic("x", 12)}</button></span><span class="ctxchip">${ic("note", 13)}第 2 章 导数笔记<button data-a="toast" data-m="原型：移除资料">${ic("x", 12)}</button></span></div>
             <textarea id="ch-input" placeholder="接着问…"></textarea>
             <div class="bar">
-              <button class="ibtn" data-a="ch-res" aria-label="资源">${ic("plus", 16)}</button><button class="ibtn" data-a="ch-mode" id="ch-modebtn">${av("tutor", 18)}聊天${ic("down", 13)}</button><button class="ibtn" data-a="ch-toolpick">${ic("tool", 15)}工具 <b id="ch-tooln" style="font-weight:600">3</b></button><button class="ibtn" data-a="ch-model">${ic("sparkle", 15)}默认模型</button>
-              <button class="ibtn" data-a="ch-effort">${ic("cpu", 15)}推理 <b id="ch-eff" style="font-weight:600">${CHAT.effort}</b></button>
-              <span class="ch-ctx" title="上下文已用 11%"><span class="ring"></span>11%</span>
+              <button class="ibtn" data-a="ch-res" aria-label="选择资料">${ic("clip", 16)}资料</button>
+              <button class="ibtn" data-a="ch-mode" id="ch-modebtn">${av("tutor", 18)}聊天${ic("down", 13)}</button>
+              <details class="chat-options"><summary title="模型与工具" aria-label="模型与工具">${ic("tool",17)}</summary>
+                <div>
+                  <button class="ibtn" data-a="ch-toolpick">${ic("tool", 15)}工具 <b id="ch-tooln">3</b></button>
+                  <button class="ibtn" data-a="ch-model">${ic("sparkle", 15)}默认模型</button>
+                  <button class="ibtn" data-a="ch-effort">${ic("cpu", 15)}推理 <b id="ch-eff">${CHAT.effort}</b></button>
+                  <span class="ch-ctx">上下文已用 11%</span>
+                </div>
+              </details>
               <button class="ibtn" data-a="toast" data-m="原型：开始语音输入" style="margin-left:auto" aria-label="语音">${ic("mic", 16)}</button>
               <button class="sendbtn" data-a="ch-send" id="ch-sendbtn" aria-label="发送">${ic("up", 16)}</button>
             </div>
@@ -84,10 +91,34 @@ PAGES.chat = {
       </div></aside>
     </div>`;
     this.side();
-    const question = new URLSearchParams(location.hash.slice(1)).get("question");
+    const options=el.querySelector(".chat-options");
+    options.addEventListener("focusout",e=>{if(!options.contains(e.relatedTarget))options.open=false;});
+    options.addEventListener("keydown",e=>{if(e.key==="Escape") options.open=false;});
+    if(location.hash==="#new") HANDLERS["ch-new"]();
+    const params = new URLSearchParams(location.hash.slice(1));
+    if(params.has("draft")){
+      HANDLERS["ch-new"]();
+      document.getElementById("ch-input").value=params.get("draft");
+      document.querySelector(".ch-comp .hm-ctx").replaceChildren();
+      history.replaceState(null,"",location.pathname+location.search);
+    }
+    const question = params.get("question");
     if (question) {
       history.replaceState(null, "", location.pathname + location.search);
       HANDLERS["ch-new"]();
+      const mode=CHAT_MODES.find(m=>m.k===params.get("mode")) || CHAT_MODES[0];
+      CHAT.mode=mode.n;
+      document.getElementById("ch-modebtn").innerHTML=`${av(mode.k,18)}${mode.n}${ic("down",13)}`;
+      const sources=params.getAll("source");
+      const host=el.querySelector(".ch-comp .hm-ctx");
+      host.replaceChildren();
+      for(const source of sources){
+        const chip=document.createElement("span");
+        chip.className="ctxchip";
+        chip.textContent=source;
+        host.append(chip);
+      }
+      el.querySelector(".ch-head .muted").textContent=`${mode.n} · ${sources.length} 份资料`;
       document.getElementById("ch-input").value = question;
       HANDLERS["ch-send"]();
     }
@@ -205,12 +236,17 @@ Object.assign(HANDLERS, {
     document.querySelectorAll(".ch-sit.on").forEach(el => el.classList.remove("on"));
     const box = document.getElementById("ch-msgs");
     document.getElementById("ch-title").textContent = "新对话";
-    box.innerHTML = `<div class="ch-empty rise">${av("tutor", 56)}<h2 class="serif">想从哪里开始？</h2><p class="muted">放在“高等数学”下，带上这门课的资料。也可以先选导师的工作方式。</p>
+    document.querySelector(".ch-head .muted").textContent="问导师";
+    document.querySelector(".ch-comp .hm-ctx").replaceChildren();
+    document.getElementById("ch-input").value="";
+    document.getElementById("ch-input").placeholder="写下卡住的那一步…";
+    document.querySelector("#pg-chat").classList.add("new-conversation");
+    box.innerHTML = `<div class="ch-empty rise">${av("tutor", 56)}<h2 class="serif">哪里没想通？</h2>
       <div class="ch-starters" id="ch-starters">${CH_STARTERS[0].map((t) => `<button class="chip" data-a="ch-starter">${t}</button>`).join("")}</div>
       <div class="row" style="gap:8px;justify-content:center;margin-top:12px"><button class="ibtn" data-a="ch-shuffle">${ic("refresh", 14)}换一批</button><button class="ibtn" data-a="ch-guide">${ic("sparkle", 14)}生成学习引导</button></div>
       <button class="link small" style="margin-top:24px" data-a="ch-back">回到“隐函数求导”对话</button></div>`;
   },
-  "ch-back": () => location.reload(),
+  "ch-back": () => { location.hash="";location.reload(); },
   "ch-shuffle": () => { CHAT.sh = ((CHAT.sh || 0) + 1) % CH_STARTERS.length; document.getElementById("ch-starters").innerHTML = CH_STARTERS[CHAT.sh].map((t) => `<button class="chip" data-a="ch-starter">${t}</button>`).join(""); },
   "ch-starter": (b) => { document.getElementById("ch-input").value = b.textContent; document.getElementById("ch-input").focus(); },
   "ch-guide": (b) => { b.innerHTML = `<span class="spin"></span>生成中`; setTimeout(() => { document.getElementById("ch-starters").innerHTML = ["按你最近的错题：先补隐函数求导", "第 6 关还差检测题，现在做 3 道", "复习到期的“两个重要极限”"].map((t) => `<button class="chip" data-a="ch-starter">${t}</button>`).join(""); b.innerHTML = `${ic("check", 14)}已按你的学习情况生成`; }, 1100); },

@@ -86,7 +86,7 @@ export function SessionCamp({
             <button
               type="button"
               onClick={() => openStudy()}
-              className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--primary)] px-3.5 text-xs font-medium text-[var(--primary-foreground)]"
+              className="mt-4 inline-flex h-9 items-center gap-2 rounded-lg bg-[var(--action)] px-3.5 text-xs font-medium text-[var(--action-foreground)]"
             >
               <Plus className="h-3.5 w-3.5" />
               {t("Begin learning")}

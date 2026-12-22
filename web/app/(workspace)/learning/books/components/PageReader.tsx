@@ -602,7 +602,7 @@ export default function PageReader({
               <button
                 type="button"
                 onClick={onRecompile}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 py-2 text-[13.5px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
               >
                 <RefreshCcw className="h-3.5 w-3.5" />
                 {t("Generate this chapter")}

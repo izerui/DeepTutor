@@ -84,7 +84,7 @@ export function AiLimitSetting() {
       <div className="flex flex-wrap items-center gap-2">
         <AiLimitPicker value={value ?? 0} onChange={(v) => setValue(v ?? 0)} />
         <button type="button" disabled={value === saved}
-          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12.5px] text-[var(--primary-foreground)] disabled:opacity-50"
+          className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12.5px] text-[var(--action-foreground)] disabled:opacity-50"
           onClick={() => void setSchoolAiLimit(value ?? 0).then((v) => { setSaved(v); setError(""); })
             .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)))}>
           {t("Save")}

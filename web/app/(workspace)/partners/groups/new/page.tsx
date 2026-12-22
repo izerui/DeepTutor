@@ -207,7 +207,7 @@ export default function NewPartnerGroupPage() {
               </p>
               <Link
                 href="/partners/new"
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)]"
               >
                 <Plus size={13} /> {t("New partner")}
               </Link>
@@ -247,7 +247,7 @@ export default function NewPartnerGroupPage() {
                     <span
                       className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
                         active
-                          ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                          ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                           : "border-[var(--border)]"
                       }`}
                     >
@@ -276,7 +276,7 @@ export default function NewPartnerGroupPage() {
             type="button"
             onClick={submit}
             disabled={creating || !ready}
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2.5 text-[12.5px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-4 py-2.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {creating ? (
               <Loader2 size={14} className="animate-spin" />

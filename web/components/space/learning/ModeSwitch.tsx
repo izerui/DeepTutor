@@ -74,7 +74,7 @@ export function ModeSwitch({
                 aria-hidden="true"
                 className={`h-[7px] w-[7px] rounded-full border transition-colors ${
                   active
-                    ? "border-[var(--primary)] bg-[var(--primary)]"
+                    ? "border-[var(--action)] bg-[var(--action)]"
                     : "border-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]"
                 }`}
               />

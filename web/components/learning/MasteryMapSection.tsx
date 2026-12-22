@@ -123,7 +123,7 @@ export function MasteryMapSection({
               {t("Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.")}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Link href={MASTERY_HOME} className={`${BUTTON} flex-none bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90`}>
+              <Link href={MASTERY_HOME} className={`${BUTTON} flex-none bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90`}>
                 {t("Draw the first map")}
               </Link>
               <Link href="/market?kind=mastery_path"
@@ -259,7 +259,7 @@ function MapRow({
         <div className="flex gap-1.5">
           {!map.complete && (
             <Link href={masterySessionRoute(topic.path_id, DEFAULT_MASTERY_MODE)}
-              className={`${BUTTON} bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90`}>
+              className={`${BUTTON} bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90`}>
               {t("Keep going")}
             </Link>
           )}

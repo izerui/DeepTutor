@@ -49,7 +49,7 @@ export default function InvocationCard({
             type="button"
             onClick={onApprove}
             disabled={busy}
-            className="inline-flex h-7 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-2.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex h-7 items-center gap-1.5 rounded-sm bg-[var(--action)] px-2.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {busy ? (
               <Loader2 size={11} className="animate-spin" />

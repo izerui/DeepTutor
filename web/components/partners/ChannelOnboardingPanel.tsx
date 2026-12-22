@@ -234,7 +234,7 @@ export default function ChannelOnboardingPanel({
                 type="button"
                 onClick={() => void applySession(session.session_id)}
                 disabled={busy}
-                className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
               >
                 {busy ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -259,7 +259,7 @@ export default function ChannelOnboardingPanel({
             type="button"
             onClick={() => void start()}
             disabled={busy}
-            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-2.5 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
           >
             {busy ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

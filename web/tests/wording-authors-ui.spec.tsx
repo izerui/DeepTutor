@@ -49,7 +49,7 @@ import { ItemCard } from "@/components/catalog/ItemCard";
 import MarketBrowser from "@/components/catalog/MarketBrowser";
 import { resetTaxonomyCache } from "@/components/catalog/useTaxonomy";
 import LearnerHome from "@/components/home/LearnerHome";
-import { NAV_BY_HREF } from "@/components/sidebar/nav-entries";
+import { destinationFor } from "@/components/layout/nav-model";
 import TasksHub from "@/components/tasks/TasksHub";
 import type { AuthorPage, CatalogEntry } from "@/lib/catalog-api";
 import type { AssignedTask, TaskDetail } from "@/lib/tasks-api";
@@ -91,11 +91,11 @@ beforeEach(() => {
   tasks.listMyTasks.mockResolvedValue([]);
 });
 
-it("names the sidebar entry My courses and keeps its route", () => {
-  const entryOf = NAV_BY_HREF.get("/tasks");
+it("names the courses page My courses, under My learning, and keeps its route", () => {
+  const entryOf = destinationFor("/tasks");
   expect(entryOf?.label).toBe("My courses");
-  expect(entryOf?.tooltipKey).toBe("Courses tooltip");
-  expect(NAV_BY_HREF.get("/kanban")?.label).toBe("Task Board");
+  expect(entryOf?.area).toBe("learning");
+  expect(destinationFor("/kanban")?.label).toBe("Task Board");
 });
 
 it("shows only the two course tabs and lists joined lessons inside their course", async () => {

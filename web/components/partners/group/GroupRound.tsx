@@ -65,7 +65,7 @@ export default function GroupRound(props: RoundProps) {
         <div className="flex justify-end">
           <div
             data-turn-bubble
-            className="max-w-[82%] whitespace-pre-wrap rounded-2xl rounded-br-xs bg-[var(--primary)] px-4 py-2.5 text-[13px] leading-relaxed text-[var(--primary-foreground)]"
+            className="max-w-[82%] whitespace-pre-wrap rounded-2xl rounded-br-xs bg-[var(--action)] px-4 py-2.5 text-[13px] leading-relaxed text-[var(--action-foreground)]"
           >
             {round.user.content}
           </div>

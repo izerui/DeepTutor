@@ -68,7 +68,7 @@ export default function LinkFolderModal({
             type="submit"
             form="linked-folder-form"
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-2 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-2 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting && (
               <span

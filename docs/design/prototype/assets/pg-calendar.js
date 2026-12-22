@@ -20,7 +20,7 @@ const CA_KIND = {
 };
 
 const CA = {
-  mode: "cal", view: "month", cur: "2026-12-01", q: "", loading: false,
+  mode: "cal", view: matchMedia("(max-width:840px)").matches?"list":"month", cur: "2026-12-01", q: "", loading: false,
   show: { mine: true, task: true, review: true },
   seq: 100,
   ev: [

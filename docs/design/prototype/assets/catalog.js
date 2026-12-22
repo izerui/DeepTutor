@@ -17,7 +17,7 @@ const MK_ITEMS = [
   { id: 15, k: "eng", type: "知识库", n: "考研英语 5500 词 · 例句库", by: "外语组", d: "每个词配真题例句和出处，选它当资料时导师讲词会引原句。", stage: ["考研"], subj: ["英语"], grade: "不限", diff: "入门", tags: ["词汇"], learners: 7240, new7: 380, rating: 4.5, rc: 604, days: 75, upd: false, fav: false, joined: false },
 ];
 const MK_ACT = { 课程: "加入学习", 练习集: "加入练习集", 书籍: "加入书架", 知识库: "添加到资料", 精通之路: "用这条路径", 伙伴: "开始对话" };
-const MK_TARGET = { 课程: "courses", 练习集: "practice-sets", 书籍: "books", 精通之路: "learning", 知识库: "kb", 伙伴: "partners" };
+const MK_TARGET = { 课程: "courses", 练习集: "practice-sets", 书籍: "books", 精通之路: MASTERY, 知识库: "kb", 伙伴: "partners" };
 function openCatalogItem(item) {
   if (!item) return toast("没有找到这份内容", false);
   location.href = `${FILES["market-detail"]}?id=${item.id}`;

@@ -383,7 +383,7 @@ export default function KbIndexVersionsSection({
                     embeddingCatalog.loading ||
                     !!embeddingCatalog.error))
               }
-              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-3 w-3 animate-spin" />}
               {t(

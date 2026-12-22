@@ -96,7 +96,7 @@ export default function SessionHandoffPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2 text-sm font-medium text-[var(--action-foreground)] transition-opacity disabled:opacity-50"
               >
                 <Link2 size={14} />
                 {loading ? t("Creating…") : t("Create link")}

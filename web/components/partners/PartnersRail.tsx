@@ -59,6 +59,9 @@ export default function PartnersRail() {
   const [partners, setPartners] = useState<PartnerInfo[]>([]);
   const [groups, setGroups] = useState<PartnerGroup[]>([]);
   const [refresh, setRefresh] = useState(0);
+  // The index page is the partners hub itself (its grid and header create);
+  // the rail is for moving between partners once one is open.
+  const onIndex = pathname.replace(/\/$/, "") === "/partners";
 
   useEffect(() => {
     const bump = () => setRefresh((value) => value + 1);
@@ -67,6 +70,7 @@ export default function PartnersRail() {
   }, []);
 
   useEffect(() => {
+    if (onIndex) return;
     let cancelled = false;
     void (async () => {
       const [partnerList, groupList] = await Promise.all([
@@ -80,7 +84,7 @@ export default function PartnersRail() {
     return () => {
       cancelled = true;
     };
-  }, [pathname, refresh]);
+  }, [onIndex, pathname, refresh]);
 
   const own = partners.filter((partner) => partner.can_manage !== false);
   const shared = partners.filter((partner) => partner.can_manage === false);
@@ -119,6 +123,8 @@ export default function PartnersRail() {
     );
   };
 
+  if (onIndex) return null;
+
   const sectionHead = "flex items-center justify-between px-2.5 pb-1.5 pt-4 text-[13px] text-[var(--muted-foreground)]";
 
   return (
@@ -128,7 +134,7 @@ export default function PartnersRail() {
     >
       <Link
         href="/partners/new"
-        className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[var(--primary)] text-[14px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+        className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-full bg-[var(--action)] text-[14px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
       >
         <Plus className="h-4 w-4" />
         {t("New partner")}

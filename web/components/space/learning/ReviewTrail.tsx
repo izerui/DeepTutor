@@ -316,7 +316,7 @@ export function ReviewTrail({
               type="button"
               onClick={() => void submitStrategy()}
               disabled={strategyBusy}
-              className="inline-flex h-7 items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 text-[12px] font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
+              className="inline-flex h-7 items-center gap-1.5 rounded-xs bg-[var(--action)] px-2.5 text-[12px] font-medium text-[var(--action-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60"
             >
               <Check className="h-3 w-3" aria-hidden="true" />
               {editingCustom ? t("Save") : t("Save as custom")}

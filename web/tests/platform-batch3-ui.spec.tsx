@@ -48,6 +48,7 @@ vi.mock("@/components/catalog/AdminNav", () => ({ usePendingReviews: () => 0 }))
 import { AnnouncementsPanel } from "@/components/catalog/Announcements";
 import LearnerReportPage from "@/components/catalog/LearnerReport";
 import LearnerHome from "@/components/home/LearnerHome";
+import { PublishedSection } from "@/components/learning/MyLearningSections";
 import { notificationText } from "@/components/notifications/NotificationBell";
 import type { ContentAnnouncement, LearnerReport, LearnerRow } from "@/lib/catalog-api";
 import type { AppNotification } from "@/lib/notifications-api";
@@ -261,11 +262,10 @@ it("shows the newest announcements on the home, each linking to its course or pa
   expect(within(block).getByRole("link", { name: "Algebra" }).getAttribute("href")).toBe("/market/item?kind=mastery_path&id=tpl_1");
 });
 
-it("has no learners-who-need-attention list on the home", async () => {
+it("has no learners-who-need-attention list beside what one published", async () => {
   workbench.getWorkbench.mockResolvedValue({ role: "learner", sent: [] });
-  tasks.getHome.mockResolvedValue({ assigned: [], history_count: 0, mine: [] });
-  render(<LearnerHome />);
-  expect(await screen.findByRole("heading", { name: "What I sent out" })).toBeTruthy();
+  render(<PublishedSection />);
+  expect(await screen.findByRole("heading", { name: "What I published" })).toBeTruthy();
   expect(screen.queryByRole("heading", { name: /need attention/ })).toBeNull();
 });
 

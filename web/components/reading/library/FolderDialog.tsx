@@ -198,7 +198,7 @@ export function FolderDialog({
           <button
             type="submit"
             disabled={working}
-            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[12px] font-semibold text-[var(--primary-foreground)] transition hover:opacity-90 disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[12px] font-semibold text-[var(--action-foreground)] transition hover:opacity-90 disabled:opacity-50"
           >
             {working && <Loader2 size={12} className="animate-spin" />}
             {collection ? t("Save") : t("Create")}

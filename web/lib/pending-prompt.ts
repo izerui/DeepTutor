@@ -48,3 +48,13 @@ export function consumePendingPrompt(scope = ""): string {
     return "";
   }
 }
+
+/** Reads a hand-off without consuming it — for a state initializer, which React may run twice. */
+export function peekPendingPrompt(scope = ""): string {
+  if (typeof window === "undefined") return "";
+  try {
+    return browserStorage.readRaw("session", keyFor(scope)) ?? "";
+  } catch {
+    return "";
+  }
+}

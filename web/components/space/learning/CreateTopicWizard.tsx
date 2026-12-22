@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState, type RefObject } from "react";
+import { consumePendingPrompt, peekPendingPrompt } from "@/lib/pending-prompt";
+import { MASTERY_GOAL_SCOPE } from "@/lib/mastery-goal";
+import { useEffect, useMemo, useState, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 import {
   AlertCircle,
@@ -61,7 +63,11 @@ export function CreateTopicWizard({
   const zh = i18n.language?.toLowerCase().startsWith("zh") ?? false;
   const sourceTr = useMemo(() => catalogTranslate(t, zh), [t, zh]);
   const [step, setStep] = useState(1);
-  const [goal, setGoal] = useState("");
+  // A topic typed on the study desk arrives as the goal (MASTERY_GOAL_SCOPE).
+  const [goal, setGoal] = useState(() => peekPendingPrompt(MASTERY_GOAL_SCOPE));
+  useEffect(() => {
+    consumePendingPrompt(MASTERY_GOAL_SCOPE);
+  }, []);
   const [emoji, setEmoji] = useState("🧭");
   const {
     library,
@@ -175,7 +181,7 @@ export function CreateTopicWizard({
                   <span
                     className={`flex h-6 w-6 items-center justify-center rounded-full text-[12px] font-semibold ${
                       active || done
-                        ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                        ? "bg-[var(--action)] text-[var(--action-foreground)]"
                         : "bg-[var(--muted)] text-[var(--muted-foreground)]"
                     }`}
                   >
@@ -252,7 +258,7 @@ export function CreateTopicWizard({
               type="button"
               onClick={() => setStep(2)}
               disabled={!goal.trim()}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-sm font-medium text-[var(--action-foreground)] disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Choose sources")}
               <ArrowRight className="h-4 w-4" />
@@ -262,7 +268,7 @@ export function CreateTopicWizard({
               type="button"
               onClick={() => void create()}
               disabled={busy}
-              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-sm font-medium text-[var(--action-foreground)] disabled:opacity-50"
             >
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

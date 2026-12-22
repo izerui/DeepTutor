@@ -113,6 +113,7 @@
     --primary: #A74F0C;
     --primary-foreground: #FFFFFF;
     --destructive-foreground: #FFFFFF;
+    --action-foreground: #FFFFFF;
     --primary-hover: #923F00;
     --inset: #F6F3F0;
     --inset-border: #E1DDD9;
@@ -148,6 +149,9 @@
     --error-soft: #FFE9E5;
     --error-line: #F6C3BC;
     --fresh: #FCF3EE;
+    --action: #1F4F2D;
+    --action-hover: #173C22;
+    --action-surface: #E2F0ED;
   }
 
   :root[data-theme="dark"] {
@@ -165,6 +169,7 @@
     --primary: #E0955A;
     --primary-foreground: #16110E;
     --destructive-foreground: #16110E;
+    --action-foreground: #16110E;
     --primary-hover: #EDAA72;
     --inset: #1B1511;
     --inset-border: #3A2F28;
@@ -200,6 +205,9 @@
     --error-soft: #331C19;
     --error-line: #5C2D27;
     --fresh: #2A1F18;
+    --action: #ACD6AF;
+    --action-hover: #C2E3C4;
+    --action-surface: #34332F;
   }
   /* PALETTES:END */
 
@@ -1629,6 +1637,9 @@ a[href^="#dt-locator-"]:hover {
   --input: var(--surface-dark-hover);
   --primary: #f7f6f2;
   --primary-foreground: #1b1b1a;
+  --action: #f7f6f2;
+  --action-foreground: #1b1b1a;
+  --action-hover: var(--primary);
   --ring: #c9c4b8;
   color: var(--foreground);
 }
@@ -1689,13 +1700,17 @@ body:has(.dt-navigation-pending, main [aria-busy="true"]:not(button), main [data
   transition: none;
   animation: dt-loading-line 1.4s cubic-bezier(.1,.6,.2,1);
 }
-.dt-top-nav a:has(.dt-navigation-pending) {
-  color: var(--primary);
-  background: var(--surface-hover);
-}
+/* Shell navigation (docs/design/spec/navigation-and-layout.md §3). */
+.dt-nav-item { color: var(--ink-secondary); transition: background-color 150ms, color 150ms; }
+.dt-nav-item:hover { background: var(--surface-hover); color: var(--foreground); }
+.dt-nav-item[aria-current="page"] { background: var(--action-surface); color: var(--action); font-weight: 600; }
+.dt-nav-item:has(.dt-navigation-pending) { background: var(--surface-hover); color: var(--foreground); }
+.dt-tab-bar .dt-nav-item[aria-current="page"] { background: var(--action-surface); }
+.dt-drawer { animation: dt-drawer-in 200ms ease-out; }
+@keyframes dt-drawer-in { from { transform: translateX(-100%); } }
 @keyframes dt-loading-line { from { transform: scaleX(.02); } }
 .dt-tag, .dt-segment > button, .dt-segment > a { border-radius: 6px; }
-.dark :is(.bg-primary, .bg-\[var\(--primary\)\], .bg-\[var\(--success\)\]).text-white { color: var(--primary-foreground); }
+.dark :is(.bg-action, .bg-\[var\(--action\)\], .bg-\[var\(--success\)\]).text-white { color: var(--action-foreground); }
 .dt-segment > button:not([aria-selected="true"]):hover { background: var(--surface-subtle); }
 .dt-loading-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,280px),1fr)); gap: 16px; }
 .dt-loading-grid[aria-busy="true"] > * {
@@ -1759,8 +1774,8 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   transform-origin: left center;
 }
 
-:where(.dt-action,.dt-home-hero button) { position: relative; overflow: hidden; --tap-x: 50%; --tap-y: 50%; }
-:where(.dt-action,.dt-home-hero button)::after {
+:where(.dt-action) { position: relative; overflow: hidden; --tap-x: 50%; --tap-y: 50%; }
+:where(.dt-action)::after {
   content: "";
   position: absolute;
   width: 220%;
@@ -1788,66 +1803,12 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   pointer-events: none;
 }
 @keyframes dt-login-sweep { 0%,55% { transform: translateX(-120%); } 85%,100% { transform: translateX(120%); } }
-.dt-home-hero { isolation: isolate; position: relative; overflow: hidden; }
-.dt-home-hero form:focus-within, .dt-auth input:focus {
+.dt-auth input:focus {
   border-color: var(--ring);
   box-shadow: 0 0 0 3px var(--selected);
 }
-.dt-heading-letter { display: inline-block; animation: dt-title-in .9s cubic-bezier(.4,0,.2,1) backwards; }
 .dt-auth h1 { animation: dt-title-in .5s cubic-bezier(.4,0,.2,1); }
 @keyframes dt-title-in { from { opacity: 0; filter: blur(12px); transform: translateY(12px); } }
-.dt-grid-plane {
-  position: absolute;
-  inset: auto 0 0;
-  height: 44%;
-  z-index: -1;
-  pointer-events: none;
-  perspective: 340px;
-  overflow: hidden;
-  mask: linear-gradient(transparent, black 30%, black 70%, transparent);
-}
-.dt-grid-plane i {
-  --rule: color-mix(in srgb,var(--ring) 16%,transparent);
-  position: absolute;
-  inset: 0 -50% -60%;
-  transform: rotateX(62deg);
-  transform-origin: 50% 0;
-  background-image: linear-gradient(to right,var(--rule) 1px,transparent 0),linear-gradient(to bottom,var(--rule) 1px,transparent 0);
-  background-size: 48px 48px;
-  animation: dt-home-grid 4.8s linear infinite;
-}
-@keyframes dt-home-grid { to { background-position: 0 48px; } }
-.dt-meteor {
-  position: absolute;
-  top: 0;
-  left: 18%;
-  width: 1px;
-  height: 70px;
-  z-index: -1;
-  background: linear-gradient(var(--ring), transparent);
-  opacity: 0;
-  pointer-events: none;
-  animation: dt-meteor 8s linear infinite;
-}
-.dt-meteor + .dt-meteor { left: 76%; animation-delay: 4s; }
-@keyframes dt-meteor {
-  0% { transform: rotate(215deg); }
-  8% { opacity: .9; }
-  40%,100% { opacity: 0; transform: rotate(215deg) translateY(-520px); }
-}
-.dt-home-send { position: relative; }
-.dt-home-send::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background: conic-gradient(transparent 80%,var(--primary-foreground) 90%,transparent);
-  mask: linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0);
-  animation: dt-orbit 3.2s linear infinite;
-}
-@keyframes dt-orbit { to { transform: rotate(360deg); } }
 .dt-change { animation: dt-selection-fade .16s ease-out; }
 @keyframes dt-selection-fade { from { opacity: 0; } }
 .dt-lift {
@@ -1873,31 +1834,30 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
 @media (hover: hover) {
   .dt-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-raised); border-color: var(--border-hover); }
 }
-@media (min-width: 768px) {
-  .dt-today { grid-template-columns: clamp(300px, 26%, 480px) minmax(0, 1fr); }
+/* Study desk (docs/design/spec/navigation-and-layout.md §5 A). */
+.dt-desk-art {
+  position: absolute; z-index: -1; right: -2%; bottom: 0; width: 52%; height: 100%;
+  object-fit: cover; object-position: 60% center; pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, black 34%);
 }
-@media (max-width: 1199px) {
-  .dt-top-nav { gap: 12px; padding-inline: 12px; }
-  .dt-top-nav nav > a, .dt-top-nav nav > div > button { padding-inline: 8px; }
-  .dt-top-nav nav [role=menu] { left: -120px; }
-  .dt-top-nav > div button[aria-haspopup] { max-width: 120px; }
+.dt-desk-grid { display: grid; gap: 40px; }
+@media (min-width: 1024px) {
+  .dt-desk-grid { grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 5%; }
 }
-@media (max-width: 900px) {
-  .dt-top-nav > a span { display: none; }
-}
-@media (max-width: 420px) {
-  .dt-home-hero > div.flex > span { width: 48px; }
-  .dt-home-hero > div.flex svg { max-width: 100%; }
+@media (max-width: 767px) {
+  .dt-desk-art { width: 42%; height: 72%; top: 0; bottom: auto; opacity: .9; }
+  .dt-desk-hero h1 { padding-right: 30%; }
 }
 @media (prefers-reduced-motion: reduce) {
   body::before, body:has(.dt-navigation-pending, main [aria-busy="true"]:not(button), main [data-loading-skeleton])::before {
     animation: none;
     transition: none;
   }
-  .dt-heading-letter, .dt-auth h1, .dt-change, .dt-grid-plane i { animation: none; }
-  .dt-lift, .dt-action, .dt-theme-toggle svg { transition: none; }
+  .dt-auth h1, .dt-change { animation: none; }
+  .dt-lift, .dt-action, .dt-theme-toggle svg, .dt-nav-item { transition: none; }
+  .dt-drawer { animation: none; }
   .dt-lift:hover, .dt-action:not(:disabled):active { transform: none; }
-  .dt-grid-plane, .dt-meteor, .dt-home-send::before, .dt-auth button[type="submit"]::after { display: none; }
+  .dt-auth button[type="submit"]::after { display: none; }
 }
 
 /* Shared control states, after docs/design/prototype/assets/interaction.css.
@@ -1932,7 +1892,7 @@ html select.border:not([multiple]) {
 
 /* Disabled filled and outlined buttons switch to the disabled colours rather
    than fading the whole control. Text-only buttons keep their own dimming. */
-:is(button, a):is(:disabled, [aria-disabled="true"]):is(.bg-primary, .bg-\[var\(--primary\)\], .bg-success, .bg-\[var\(--success\)\], .bg-destructive, .bg-card.border, .bg-\[var\(--card\)\].border) {
+:is(button, a):is(:disabled, [aria-disabled="true"]):is(.bg-action, .bg-\[var\(--action\)\], .bg-success, .bg-\[var\(--success\)\], .bg-destructive, .bg-card.border, .bg-\[var\(--card\)\].border) {
   background-color: var(--disabled);
   color: var(--muted-foreground);
   border-color: transparent;
@@ -2008,7 +1968,7 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 .dt-facet-chip:hover { border-color: var(--border-hover); }
-.dt-facet-chip[aria-checked="true"] { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.dt-facet-chip[aria-checked="true"] { background: var(--action); color: var(--action-foreground); border-color: var(--action); }
 .dt-facet-count { flex: none; margin-left: 3px; font-size: 12px; opacity: 0.7; }
 
 /* Messages: pills at the bottom centre, as the prototype's #toast. Errors use

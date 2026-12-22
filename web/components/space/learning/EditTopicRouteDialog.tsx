@@ -128,7 +128,7 @@ export function EditTopicRouteDialog({
             type="button"
             onClick={() => void save()}
             disabled={busy || !isRouteDraftValid(draft)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-sm font-medium text-[var(--action-foreground)] disabled:opacity-50"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" />

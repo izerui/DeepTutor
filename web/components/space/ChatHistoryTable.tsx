@@ -80,7 +80,7 @@ export default function ChatHistoryTable({
       );
     if (mark === "unread")
       return (
-        <span className="rounded-full bg-[var(--primary)] px-2 py-0.5 text-[12px] font-medium text-[var(--primary-foreground)]">
+        <span className="rounded-full bg-[var(--action)] px-2 py-0.5 text-[12px] font-medium text-[var(--action-foreground)]">
           {t("Unread")}
         </span>
       );

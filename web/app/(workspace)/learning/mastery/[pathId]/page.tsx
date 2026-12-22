@@ -483,7 +483,7 @@ export default function MasteryTopicPage() {
             className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
-            {t("Learning topics")}
+            {t("Mastery Path")}
           </Link>
           <div className="flex items-center gap-2">
             {!authorLocked && (
@@ -581,7 +581,7 @@ export default function MasteryTopicPage() {
             <div className="flex items-center gap-2">
               <div className="h-1 w-24 overflow-hidden rounded-full bg-[var(--muted)]">
                 <div
-                  className="h-full rounded-full bg-[var(--primary)] transition-[width] duration-500"
+                  className="h-full rounded-full bg-[var(--action)] transition-[width] duration-500"
                   style={{ width: `${progress}%` }}
                 />
               </div>
@@ -617,7 +617,7 @@ export default function MasteryTopicPage() {
             <button
               type="button"
               onClick={(event) => openEditor(event.currentTarget)}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[13px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
             >
               <PencilRuler className="h-4 w-4" />
               {t("Add modules")}
@@ -657,7 +657,7 @@ export default function MasteryTopicPage() {
                       ? masterySessionRoute(pathId, "review")
                       : masterySessionsRoute(pathId)
                 }
-                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[13px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
               >
                 {nextCta
                   ? zh
@@ -701,7 +701,7 @@ export default function MasteryTopicPage() {
                   )
                 }
                 href={masterySessionRoute(pathId, "outline")}
-                className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                className="mt-5 inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-sm font-medium text-[var(--action-foreground)] transition hover:opacity-90"
               >
                 {t("Design the outline with the tutor")}
                 <ArrowRight className="h-4 w-4" />

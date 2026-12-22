@@ -319,7 +319,7 @@ export default function QuizFollowupTabBody({
                 if (message.role === "user") {
                   return (
                     <div key={`user-${index}`} className="flex justify-end">
-                      <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-xl rounded-br-xs bg-[var(--primary)] px-3 py-2 text-[13px] leading-[1.6] text-[var(--primary-foreground)]">
+                      <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-xl rounded-br-xs bg-[var(--action)] px-3 py-2 text-[13px] leading-[1.6] text-[var(--action-foreground)]">
                         {message.content}
                       </div>
                     </div>

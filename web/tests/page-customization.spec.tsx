@@ -5,7 +5,7 @@ import { initI18n } from '@/i18n/init'
 import PageCustomizeDialog from '@/components/customization/PageCustomizeDialog'
 import { DEFAULT_PAGE_CUSTOMIZATION, type PageCustomization } from '@/lib/page-customization'
 import StarterSuggestions from '@/components/chat/home/StarterSuggestions'
-import { LearningWays } from '@/components/learning/LearningWays'
+import { AppRail } from '@/components/layout/AppRail'
 
 initI18n('en')
 const harness = vi.hoisted(() => ({
@@ -38,7 +38,12 @@ vi.mock('next/navigation', () => ({
 vi.mock('@/lib/workspace-scope', () => ({
   activeWorkspaceId: () => 'workspace-a',
   scopedUrl: (url: string) => url,
+  assetPath: (url: string) => url,
+  selectWorkspace: vi.fn(),
 }))
+vi.mock('@/hooks/useAuthStatus', () => ({ useAuthStatus: () => ({ enabled: true, loading: false, isAdmin: false }) }))
+vi.mock('@/hooks/useChatWorkspaces', () => ({ useChatWorkspaces: () => ({ workspaces: [], error: '' }) }))
+vi.mock('@/lib/practice-api', () => ({ getPracticeSummary: () => Promise.resolve({ due: 0 }) }))
 const capabilities = [
   { value: '', label: 'Chat', description: 'Chat', icon: MessageSquare, allowedTools: [] },
   {
@@ -125,17 +130,20 @@ it('uses custom starting prompts literally and hides an empty category', async (
   expect(prefill).toHaveBeenCalledWith('Private customized content')
   expect(pick).not.toHaveBeenCalled()
 })
-it('hides the selected method while keeping the other entry points', () => {
+it('hides the selected way to learn from the rail while keeping the other entry points', () => {
   harness.value!.learning.hidden_features = ['mastery']
-  render(<LearningWays />)
-  expect(screen.queryByRole('button', { name: /Mastery Path/ })).not.toBeInTheDocument()
-  expect(screen.getByRole('button', { name: /^Books/ })).toBeInTheDocument()
+  render(<AppRail compact={false} canExpand />)
+  expect(screen.queryByRole('link', { name: 'Mastery Path' })).not.toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Books' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Learning market' })).toHaveAttribute('href', '/market')
-  expect(screen.getByRole('link', { name: 'My courses' })).toHaveAttribute('href', '/tasks')
 })
-it('leaves a way to restore choices when every learning method is hidden', () => {
+it('keeps areas and a way to restore choices when every way to learn is hidden', () => {
+  // Older choices could hide the market and courses; those are areas now and stay.
   harness.value!.learning.hidden_features = ['books', 'mastery', 'practice', 'reading', 'market', 'courses']
-  render(<LearningWays />)
-  expect(screen.queryByRole('link')).toBeNull()
-  expect(screen.getAllByRole('button')).toEqual([screen.getByRole('button', { name: 'Customize page' })])
+  render(<AppRail compact={false} canExpand />)
+  for (const name of ['Books', 'Mastery Path', 'Practice', 'Immersive Reading'])
+    expect(screen.queryByRole('link', { name })).toBeNull()
+  expect(screen.getByRole('link', { name: 'Learning market' })).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'My learning' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Customize page' })).toBeInTheDocument()
 })

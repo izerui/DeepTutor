@@ -32,6 +32,9 @@
   --badbg:#FFE9E5;
   --badline:#F6C3BC;
   --fresh:#FCF3EE;
+  --leaf:#1F4F2D;
+  --leafpressed:#173C22;
+  --mint:#E2F0ED;
 }
 html[data-theme="dark"]{
   color-scheme:dark;
@@ -65,6 +68,9 @@ html[data-theme="dark"]{
   --badbg:#331C19;
   --badline:#5C2D27;
   --fresh:#2A1F18;
+  --leaf:#ACD6AF;
+  --leafpressed:#C2E3C4;
+  --mint:#34332F;
 }
 :root{
   --serif:"Noto Serif SC","Songti SC","STSong",serif;

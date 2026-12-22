@@ -7,7 +7,7 @@ const { api, notes, t } = vi.hoisted(() => ({
   t: (key: string, values?: Record<string, unknown>) =>
     key.replace(/\{\{(\w+)\}\}/g, (_: string, name: string) => String(values?.[name] ?? "")),
 }));
-vi.mock("react-i18next", () => ({ useTranslation: () => ({ t }) }));
+vi.mock("react-i18next", () => ({ useTranslation: () => ({ t, i18n: { language: "en" } }) }));
 vi.mock("@/lib/tasks-api", () => api);
 vi.mock("@/lib/practice-api", () => ({
   getPracticeSummary: () => Promise.resolve({ due: 2, open_mistakes: 1 }),
@@ -75,24 +75,18 @@ it("keeps what authors assigned apart from the learner's own learning", async ()
     mine: [{ path_id: "topic_1", name: "My algebra", mastered: 2, total: 5, updated_at: 1 }],
   });
   render(<LearnerHome />);
-  expect(await screen.findByRole("heading", { name: "From my courses" })).toBeTruthy();
-  expect(within(screen.getByRole("region", { name: "From my courses" })).getByText("Essay")).toBeTruthy();
-  // "What to do today" leads with due reviews and wrong answers, then the open lesson and the path.
-  const today = within(screen.getByTestId("home-today"));
-  expect(await today.findByRole("button", { name: /reviews due/, pressed: true })).toBeTruthy();
-  // The title counts the day's items and marks the count, as the prototype's "今天该做的 5 件事".
-  const items = today.getAllByRole("listitem").length;
-  const title = today.getByRole("heading", { level: 2 });
-  expect(title.textContent).toBe(`Today's ${items} things to do`);
-  expect(title.querySelector(".dt-mark")?.textContent).toBe(`${items} things to do`);
+  // "Today" leads with due reviews and wrong answers, then the open lesson from a joined course.
+  const today = within(await screen.findByTestId("home-today"));
+  expect(await today.findByRole("link", { name: /2 reviews due/ })).toBeTruthy();
+  expect(today.getByRole("link", { name: /1 questions still wrong/ }).getAttribute("href")).toContain("tab=mistakes");
+  const titles = today.getAllByRole("listitem").map((row) => row.textContent ?? "");
+  expect(titles.findIndex((text) => text.includes("Essay"))).toBeGreaterThan(titles.findIndex((text) => text.includes("reviews due")));
+  // A lesson opens in place, under the courses it came from, apart from one's own learning.
   fireEvent.click(today.getByRole("button", { name: /Essay/ }));
-  expect(today.getByRole("heading", { name: "Essay" })).toBeTruthy();
-  expect(today.getByRole("link", { name: "Continue learning" }).getAttribute("href")).toBe("#home-assigned");
-  expect(today.getByText("My algebra")).toBeTruthy();
+  expect(await screen.findByRole("heading", { name: "Essay" })).toBeTruthy();
+  expect(screen.queryByTestId("home-joined")).toBeNull();
   expect(screen.getByRole("heading", { name: "New in the learning market" })).toBeTruthy();
   expect(screen.getByRole("link", { name: /School handbook/ }).getAttribute("href")).toBe("/market/item?kind=book&id=b1");
-  expect(screen.getByRole("heading", { name: "What I am learning" })).toBeTruthy();
-  expect(within(screen.getByRole("region", { name: "What I am learning" })).getByText("My algebra")).toBeTruthy();
 });
 
 // Prototype courses.html (user decision 2026-12-16): any lesson can be marked

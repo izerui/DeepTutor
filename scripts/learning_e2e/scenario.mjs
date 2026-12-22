@@ -217,8 +217,9 @@ await step("course next step", async () => {
   check("course prioritises the new mistake", ["practice_review", "open_mistakes"].includes(next.kind));
   await visit(`${F}/courses/${courseId}`);
   await todayAction(next.kind === "practice_review" ? "Go review" : "Go work on them");
-  const homePractice = page.getByRole("region", { name: "What needs your attention" }).getByRole("link", { name: /Practice/i });
-  await visit(`${F}/learning`);
+  // What is due lives on the study desk's "Today" (navigation-and-layout.md §5 A).
+  const homePractice = page.getByRole("region", { name: "Today" }).getByRole("link", { name: /Practice/i });
+  await visit(`${F}/start`);
   await homePractice.waitFor();
   await homePractice.click();
   const questionUrl = `${F}/api/question-notebook/practice/questions/${missed.id}`;
@@ -231,9 +232,9 @@ await step("course next step", async () => {
   check("course clears the new mistake after review", (await courseState()).question_bank.wrong === 0);
   await visit(`${F}/courses/${courseId}`);
   await todayAction("Continue");
-  await visit(`${F}/learning`);
-  await page.locator("#learning-recent").waitFor();
-  check("learning home clears due practice after review", await homePractice.count() === 0);
+  await visit(`${F}/start`);
+  await page.getByTestId("home-today").waitFor();
+  check("study desk clears due practice after review", await homePractice.count() === 0);
 });
 
 await browser.close();

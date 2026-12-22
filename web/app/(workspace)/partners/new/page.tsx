@@ -282,7 +282,7 @@ export default function NewPartnerPage() {
             {steps.map(({ key, label }, index) => {
               const stateClass =
                 index === stepIndex
-                  ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                  ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                   : index < stepIndex
                     ? "border-[var(--success)] bg-[var(--success)] text-white"
                     : "border-[var(--border)] text-[var(--muted-foreground)]";

@@ -70,7 +70,7 @@ export default function WhisperComposer({
             type="button"
             onClick={onSend}
             disabled={sendDisabled || !draft.trim()}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-sm font-medium text-[var(--primary-foreground)] transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[var(--action)] px-3.5 text-sm font-medium text-[var(--action-foreground)] transition-opacity disabled:cursor-not-allowed disabled:opacity-50"
             aria-label={t("Send")}
           >
             {busy ? (

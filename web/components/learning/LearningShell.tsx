@@ -1,13 +1,15 @@
 'use client'
 
-import Link from 'next/link'
-import { ArrowLeft, AlertCircle, RefreshCw } from 'lucide-react'
+import { AlertCircle, RefreshCw } from 'lucide-react'
 import type { ReactNode, Ref, UIEventHandler } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LEARNING_HUB } from '@/lib/learning-routes'
 import { FeaturePage, PageHeader } from '@/components/layout/FeaturePage'
 
-/** The same page rhythm for the hub and each library; readers keep their full-screen layouts. */
+/**
+ * The same page rhythm for "My learning" and each way to learn (layout B in
+ * docs/design/spec/navigation-and-layout.md). These are first-level areas in
+ * the rail, so there is no back link; readers keep their full-screen layouts.
+ */
 export function LearningShell({
   title,
   subtitle,
@@ -15,7 +17,6 @@ export function LearningShell({
   scopeChip,
   tabs,
   children,
-  back = true,
   className = '',
   scrollRef,
   onScroll,
@@ -26,27 +27,16 @@ export function LearningShell({
   scopeChip?: ReactNode
   tabs?: ReactNode
   children: ReactNode
-  back?: boolean
   className?: string
   scrollRef?: Ref<HTMLElement>
   onScroll?: UIEventHandler<HTMLElement>
 }) {
-  const { t } = useTranslation()
   return (
     <FeaturePage
       scrollRef={scrollRef}
       onScroll={onScroll}
       className={className}
     >
-      {back && (
-        <Link
-          href={LEARNING_HUB}
-          className="mb-5 inline-flex items-center gap-1.5 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-        >
-          <ArrowLeft size={14} />
-          {t('Personalized Learning')}
-        </Link>
-      )}
       <PageHeader title={title} description={subtitle} action={action} meta={scopeChip} />
       {tabs}
       <div className={tabs ? 'mt-6' : ''}>{children}</div>

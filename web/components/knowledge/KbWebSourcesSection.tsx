@@ -212,7 +212,7 @@ export default function KbWebSourcesSection({
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
           >
             <Plus className="h-3 w-3" />
             {t("Add source")}
@@ -258,7 +258,7 @@ export default function KbWebSourcesSection({
               type="button"
               onClick={() => void handleAdd()}
               disabled={submitting || !urlInput.trim()}
-              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-3 w-3 animate-spin" />}
               {t("Add")}

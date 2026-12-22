@@ -245,7 +245,7 @@ export function WorkspacePill({
               </label>
               {createError && <p role="alert" className="text-xs text-[var(--destructive)]">{createError}</p>}
               <div className="flex gap-3 text-xs">
-                <button type="submit" disabled={saving || !name.trim()} className="rounded-xs bg-[var(--primary)] px-2 py-1 text-[var(--primary-foreground)] disabled:opacity-50">{t("Create workspace")}</button>
+                <button type="submit" disabled={saving || !name.trim()} className="rounded-xs bg-[var(--action)] px-2 py-1 text-[var(--action-foreground)] disabled:opacity-50">{t("Create workspace")}</button>
                 <button type="button" disabled={saving} onClick={() => setCreating(false)}>{t("Cancel")}</button>
               </div>
             </form>

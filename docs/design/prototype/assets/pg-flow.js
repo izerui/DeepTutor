@@ -13,6 +13,7 @@ const FSTEPS = [
 
 PAGES.flow = {
   render(el) {
+    if(location.hash!=="#example")return this.plan(el);
     el.innerHTML = `${topnav("learning")}
     <div class="fl-bar">
       <div class="fl-steps" id="fl-steps"></div>
@@ -27,6 +28,54 @@ PAGES.flow = {
       <section class="bright"><div class="rtop"><span style="font-weight:600">精通目标档案</span><span class="muted small" id="fl-rsub">随对话逐步填写</span></div><div class="rscroll" id="fl-right"></div></section>
     </div>`;
     this.draw();
+  },
+
+  plan(el){
+    el.innerHTML=`${topnav("learning")}<main class="pbody lesson-body">
+      <div class="lesson-grid plan-builder">
+        <form id="make-plan">
+          <h1>你想学到什么程度？</h1>
+          <label class="fld">学习主题<input class="inp" name="topic" maxlength="100" required placeholder="比如，从头学线性代数"></label>
+          <label class="fld">希望自己能做到<input class="inp" name="goal" maxlength="180" placeholder="比如，能独立解出一道特征值真题"></label>
+          <fieldset><legend>目前的基础</legend>
+            ${["刚开始","了解一些","想查漏补缺"].map((label,i)=>`<label><input type="radio" name="level" value="${label}" ${i===0?"checked":""}>${label}</label>`).join("")}
+          </fieldset>
+          <fieldset><legend>每次想学多久？</legend>
+            ${[10,25,45].map(n=>`<label><input type="radio" name="minutes" value="${n}" ${n===25?"checked":""}>${n} 分钟</label>`).join("")}
+          </fieldset>
+          <button class="btn" type="submit">保存到我的学习${ic("chev",16)}</button>
+        </form>
+        <aside><h2>第一节安排</h2><ol id="session-outline"></ol>
+          <a href="mastery-new.html#example" data-example>${ic("play",16)}看线性代数示例</a></aside>
+      </div></main>`;
+    const form=el.querySelector("form");
+    const topic=form.elements.topic;
+    topic.value=new URLSearchParams(location.search).get("topic")||"";
+    const outline=()=>{
+      const minutes=Number(form.elements.minutes.value);
+      const intro=Math.floor(minutes/5);
+      const step={"刚开始":"认识一个核心概念","了解一些":"回想已经会的内容","想查漏补缺":"先试一道题找薄弱点"}[form.elements.level.value];
+      const actions=[step,"拆解一个例子","独立练习并核对"];
+      el.querySelector("ol").innerHTML=actions.map((s,i)=>`<li>${s}<small>${[intro,minutes-3*intro,2*intro][i]} 分钟</small></li>`).join("");
+      return actions;
+    };
+    outline();
+    form.onchange=outline;
+    form.onsubmit=e=>{
+      e.preventDefault();
+      if(!topic.value.trim())return topic.focus();
+      const plan=Object.fromEntries(new FormData(form));
+      plan.topic=topic.value.trim();
+      plan.actions=outline();
+      try{
+        const plans=JSON.parse(sessionStorage.getItem("study.plans")||"[]");
+        sessionStorage.setItem("study.plans",JSON.stringify([plan,...plans.filter(p=>p.topic!==plan.topic)]));
+        location.href="learning.html#plan";
+      }catch{toast("无法在此浏览器保存学习计划",false);}
+    };
+    el.querySelector("[data-example]").onclick=e=>{
+      e.preventDefault();location.hash="example";location.reload();
+    };
   },
 
   draw() {

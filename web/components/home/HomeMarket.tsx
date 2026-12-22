@@ -1,6 +1,7 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { ChevronRight, Search } from "lucide-react";
+import { PAGE_SECTION_TITLE_CLASS } from "@/components/layout/FeaturePage";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -94,17 +95,13 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
   const shown = kind ? items.filter((item) => item.kind === kind) : items;
 
   return (
-    <section aria-labelledby="home-market" className="space-y-5" data-testid="home-market">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 id="home-market" className="font-serif text-[30px] font-bold leading-tight text-[var(--foreground)] sm:text-[36px]">
-            {t("New in the learning market")}
-          </h2>
-          <p className="mt-1.5 text-[14px] text-[var(--muted-foreground)]">
-            {t("Courses, practice sets, books and paths that authors published. Once you join, they show up in your subjects and practice.")}
-          </p>
-        </div>
-        <Link href="/market" className={ghostButton}>{t("Go to the learning market")}</Link>
+    <section aria-labelledby="home-market" className="space-y-4" data-testid="home-market">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="home-market" className={PAGE_SECTION_TITLE_CLASS}>{t("New in the learning market")}</h2>
+        <Link href="/market" prefetch={false} className="inline-flex items-center gap-1 text-[14px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          {t("Learning market")}
+          <ChevronRight size={14} aria-hidden="true" />
+        </Link>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">

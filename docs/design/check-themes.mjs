@@ -27,10 +27,20 @@ try {
       await open(file);
       assert.equal(await theme(), scheme, file);
       assert.ok(await page.locator("body").innerText(), file);
+      if (file === "home.html") {
+        await page.setViewportSize({width:375,height:812});
+        assert.deepEqual(await page.locator(".study-ways:visible a b").allTextContents(),["书籍","精通之路","练习","沉浸式阅读"]);
+        for (const selector of [".study-ways:visible", ".resume .btn", ".desk-row [data-a=launch-review]"]) {
+          const rect = await page.locator(selector).first().boundingBox();
+          assert.ok(rect && rect.y + rect.height < 750, `${scheme} 首屏续学与复习入口`);
+        }
+        await page.locator("[data-a=home-today]").first().click();
+        assert.ok(await page.locator("#home-pane .hm-qt").isVisible());
+        await page.keyboard.press("Escape");
+      }
       const selection = {
         "read.html": [".rd-toc .sit.on"],
         "chat.html": [".ch-sit.on"],
-        "home.html": [".witem.on"],
         "settings.html": ["#st-nav button.on"],
         "learn.html": [".bl-it.on"],
         "courses.html": [".bl-it.on", ".co-ls.on"],
@@ -83,6 +93,7 @@ try {
     assert.deepEqual(await boxes(".mk-card"), cards, "市场筛选不移动卡片");
     await page.waitForSelector('.mk-grid[aria-busy="false"]');
     await open("learning.html");
+    await page.click('[data-a=study-view][data-key=plan]');
     await page.locator('[data-a=lg-proto][data-k=error]').click();
     await page.locator("[data-a=lg-retry]").click();
     await page.waitForSelector(".lg-map.dt-slot");

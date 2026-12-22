@@ -236,7 +236,7 @@ export function AnnotationPopover({
               type="button"
               aria-label={t("Ask about this")}
               onClick={onAsk}
-              className="inline-flex h-7 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-2.5 text-[12px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+              className="inline-flex h-7 items-center gap-1.5 rounded-sm bg-[var(--action)] px-2.5 text-[12px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
             >
               <MessageSquareQuote size={13} />
               {t("Ask")}
@@ -301,7 +301,7 @@ export function AnnotationPopover({
             <button
               type="button"
               onClick={() => onNote(note, color)}
-              className="rounded-sm bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+              className="rounded-sm bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
             >
               {t("Save note")}
             </button>

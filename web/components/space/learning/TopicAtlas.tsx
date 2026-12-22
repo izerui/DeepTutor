@@ -107,7 +107,7 @@ export function TopicAtlas({
           <button
             type="button"
             onClick={event => onCreate?.(event.currentTarget)}
-            className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-5 text-sm font-medium text-[var(--primary-foreground)]  transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
+            className="inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg bg-[var(--action)] px-5 text-sm font-medium text-[var(--action-foreground)]  transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
           >
             <Plus className="h-4 w-4" />
             {t('New topic')}
@@ -157,7 +157,7 @@ export function TopicAtlas({
                 '',
                 firstDueTopic.content_workspace_id ?? ''
               )}
-              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--primary)] px-3.5 text-xs font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 "
+              className="inline-flex h-9 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[var(--action)] px-3.5 text-xs font-semibold text-white transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] focus-visible:ring-offset-2 "
             >
               {t('Start review')}: {topicDisplayName(firstDueTopic, t)}
               <ArrowRight className="h-3.5 w-3.5" />
@@ -263,7 +263,7 @@ export function TopicAtlas({
               <button
                 type="button"
                 onClick={event => onCreate?.(event.currentTarget)}
-                className="inline-flex h-9 items-center gap-2 rounded-sm bg-[var(--primary)] px-4 text-sm text-[var(--primary-foreground)]"
+                className="inline-flex h-9 items-center gap-2 rounded-sm bg-[var(--action)] px-4 text-sm text-[var(--action-foreground)]"
               >
                 <Plus size={14} />
                 {t('Chart the first map')}

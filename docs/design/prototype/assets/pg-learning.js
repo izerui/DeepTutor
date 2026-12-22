@@ -32,13 +32,6 @@ const LG_ACT = [
   ["calc", "第 5 关「隐函数求导」标为待重新评估", "复习时答错 1 次，回到学习中", "11 月 28 日", "learn"],
 ];
 
-const LG_WAYS = [
-  ["books", "cards", "书籍", "用你的资料生成一本带随堂题的书，一页一页读。", ["按学习意图和深度拟定章节", "页内有插图、交互页面和闪卡", "划选保存，随时问本页内容"], "去书库"],
-  ["flow", "target", "精通之路", "和导师画一张知识点地图，一关一关过。", ["导师先读资料，再问你的基础", "连续答对才算掌握", "掌握后按遗忘曲线排复习"], "新建精通目标"],
-  ["practice", "check", "练习", "到期复习和错题集中在一处，做完就有记录。", ["今日复习一题一题过", "错题点“已掌握”才结案", "可以导入自己的题目"], "去练习"],
-  ["read", "book", "沉浸式阅读", "读 PDF、网页和视频，阅读伙伴陪你读。", ["讲解带页码，原文跟着高亮", "高亮、批注、保存引用", "就这一页测一测"], "去阅读"],
-];
-
 (function lgStyle() {
   const s = document.createElement("style");
   s.textContent = `
@@ -110,15 +103,6 @@ const LG_WAYS = [
   .lg-act .t{font-weight:500}
   .lg-week{padding:20px 22px}
   .lg-week .n{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1}
-  .lg-ways{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-  .lg-way{padding:22px 20px;display:flex;flex-direction:column;gap:10px;cursor:pointer;transition:box-shadow .2s,transform .2s;text-align:left}
-  .lg-way:hover{box-shadow:0 10px 30px rgba(60,50,30,.08);transform:translateY(-2px)}
-  .lg-way .wi{width:46px;height:46px;border-radius:14px;background:var(--hover);display:grid;place-items:center;color:var(--ink)}
-  .lg-way .nm{font-family:var(--serif);font-size:20px;font-weight:700}
-  .lg-way ul{list-style:none;margin:2px 0 6px;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;color:var(--text)}
-  .lg-way li{display:flex;gap:8px;align-items:flex-start}
-  .lg-way li svg{color:var(--ok);margin-top:3px}
-  .lg-way .btn{margin-top:auto;align-self:flex-start}
   .lg-proto{position:fixed;right:14px;bottom:14px;opacity:.88;z-index:95;display:flex;align-items:center;gap:4px;height:34px;padding:0 4px 0 12px;border-radius:999px;background:#2A2926;color:var(--strong);font-size:12.5px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
   .lg-proto button{height:26px;padding:0 10px;border-radius:999px;color:var(--line);font-size:12.5px}
   .lg-proto button.on{background:var(--bg);color:var(--ink)}
@@ -129,40 +113,41 @@ const LG_WAYS = [
 
 PAGES.learning = {
   render(el) {
-    const due = SUBJECTS.reduce((a, s) => a + s.due, 0);
+    const due = reviewState().queue.length;
     const wrong = SUBJECTS.reduce((a, s) => a + s.wrong, 0);
+    const [last,...recent]=resumeItems();
+    const finished=Object.entries(UNITS).filter(([id])=>unitDone(id));
     el.innerHTML = `${topnav("learning")}
     <div class="pbody" id="lg-body"><div class="lg-wrap">
       <div class="lg-hero">
-        <div><h1>个性化学习</h1><p>一位导师，陪你按自己的方式学习</p></div>
-        <div class="row" style="gap:8px">${["calc", "linear", "eng"].map((k) => av(k, 34)).join("")}<span class="muted small" style="margin-left:4px">考研 2027 · 3 门科目</span></div>
+        <div><h1>我的学习</h1><p>${USER.ws} · ${due} 项到期复习 · ${wrong} 道待订正</p></div>
+        <div class="row study-links"><button class="btn" data-a="go" data-p="flow">${ic("plus",16)}新建精通目标</button></div>
       </div>
-
-      <section>
-        <div class="lg-sh"><h2>该做的事</h2><span class="muted">按科目推荐的先后排好：先复习到期的，再订正错题，然后接着学</span></div>
-        <div class="lg-todo">
-          <button class="card lg-td warn" data-a="go" data-p="practice"><span class="ib">${ic("clock", 20)}</span><div><div class="t">${due} 项复习已到期</div><div class="d">高等数学 2 · 线性代数 1 · 约 9 分钟</div><span class="go">开始复习${ic("chev", 14)}</span></div></button>
-          <button class="card lg-td bad" data-a="go" data-p="practice"><span class="ib">${ic("flag", 20)}</span><div><div class="t">还有 ${wrong} 道题没做对</div><div class="d">求导法则 2 · 隐函数 1 · 长难句 1</div><span class="go">去订正${ic("chev", 14)}</span></div></button>
-          <button class="card lg-td" data-a="go" data-p="learn"><span class="ib">${ic("play", 18)}</span><div><div class="t">继续第 6 关</div><div class="d">高等数学 · 隐函数与参数方程求导，讲解看到第 2 段</div><span class="go">接着学${ic("chev", 14)}</span></div></button>
-        </div>
+      <div class="intent-tabs" id="study-views">${[["now","继续学"],["plan","精通之路"],["record","学习记录"]].map(([key,label])=>`<button data-a="study-view" data-key="${key}">${label}</button>`).join("")}</div>
+      <section class="lg-sec" data-view="now">
+        <div class="study-next"><img src="assets/${last.art}.webp" alt=""><span><small>${studyText(last.subject)} · ${last.done?"检测已通过":studyText(last.position)}</small><h2>${studyText(last.title)}</h2></span>
+        <a class="btn" href="${last.href}">${last.action}${ic("chev",15)}</a></div>
+        <div class="recent-strip">${recent.slice(0,3).map(continueLink).join("")}</div>
+        <div class="lg-sh"><h2>已经加入</h2><a class="link" href="market.html">找新内容</a></div>
+        <div class="joined-list">${MK_ITEMS.filter(x=>x.joined).map(x=>`<a href="market-detail.html?id=${x.id}"><span class="tag">${x.type}</span>${x.n}${ic("chev",14)}</a>`).join("")||'<a href="market.html">去学习市场</a>'}</div>
       </section>
-
-      <section class="lg-sec">
+      <section class="lg-sec" data-view="now">
         <div class="lg-sh"><h2>我的科目</h2><span class="muted">${LG.subs.length} 门在学</span>
           <div class="r"><button class="ibtn" data-a="lg-arch">${ic("folder", 15)}已归档 ${LG.arch.length}${ic(LG.showArch ? "down" : "chev", 14)}</button><button class="btn sm" data-a="lg-new">${ic("plus", 14)}新建科目</button></div></div>
-        <div class="lg-note">${ic("note", 16)}<span>科目是你自己建的学习单元，把资料、大纲、精通之路和对话放在一起，只有你能看到。它和<button class="link" data-a="go" data-p="courses">我的课程</button>不同：课程是作者编排好课时、你加入后按顺序学的。</span></div>
         <div class="lg-subs" id="lg-subs"></div>
         <div id="lg-archbox"></div>
       </section>
 
-      <section class="lg-sec">
-        <div class="lg-sh"><h2>精通之路地图</h2><span class="muted" id="lg-mapsum"></span>
-          <div class="r"><button class="btn sm" data-a="go" data-p="flow">${ic("plus", 14)}新建精通目标</button></div></div>
+      <section class="lg-sec" data-view="plan">
+        <div id="personal-plans"></div>
+        <div class="lg-sh"><h2>知识点地图</h2><span class="muted" id="lg-mapsum"></span>
+          <div class="r"><a class="link" href="learn.html">调整大纲与顺序</a></div></div>
         <div class="lg-legend" id="lg-legend" style="margin-bottom:12px">${Object.entries(LG_ST).map(([k, v]) => `<span><i class="lg-n ${k}"></i>${v[0]}</span>`).join("")}</div>
         <div id="lg-map"></div>
       </section>
 
-      <section class="lg-sec">
+      <section class="lg-sec" data-view="record">
+        ${finished.length?`<h2>已通过随堂检测</h2><div class="joined-list">${finished.map(([id,u])=>`<a href="lesson.html?id=${id}">${ic("check",16)}${u.title}</a>`).join("")}</div>`:""}
         <div class="lg-two">
           <div><div class="lg-sh"><h2>最近活动</h2><span class="muted">科目、书籍、阅读和练习里的进展都汇到这里</span></div>
             <div class="card" style="overflow:hidden">${LG_ACT.map((a) => `<button class="lg-act" data-a="go" data-p="${a[4]}">${av(a[0], 32)}<div style="flex:1;min-width:0"><div class="t">${a[1]}</div><div class="muted small">${a[2]}</div></div><span class="muted small">${a[3]}</span>${ic("chev", 15)}</button>`).join("")}</div></div>
@@ -181,27 +166,53 @@ PAGES.learning = {
         </div>
       </section>
 
-      <section class="lg-sec">
-        <div class="lg-sh"><h2>从这里开始新的学习旅程</h2><span class="muted">选择学习方式，四种都能用同一份资料</span></div>
-        <div class="lg-ways">${LG_WAYS.map((w) => `<div class="card lg-way" data-a="go" data-p="${w[0]}"><span class="wi">${ic(w[1], 22)}</span><div class="nm">${w[2]}</div><div class="muted">${w[3]}</div>
-          <ul>${w[4].map((h) => `<li>${ic("check", 14, 2.2)}<span>${h}</span></li>`).join("")}</ul><span class="btn sm ghost">${w[5]}</span></div>`).join("")}</div>
-      </section>
     </div></div>
     <div class="lg-proto">原型开关 · 地图<span style="width:6px"></span>${[["normal", "有内容"], ["empty", "空白"], ["loading", "加载中"], ["error", "加载失败"]].map((x) => `<button class="${x[0] === LG.map ? "on" : ""}" data-a="lg-proto" data-k="${x[0]}">${x[1]}</button>`).join("")}</div>`;
     this.subs();
     this.map();
+    this.plans();
+    this.view(location.hash.slice(1));
+    addEventListener("hashchange",()=>this.view(location.hash.slice(1)));
+    addEventListener("pageshow",e=>{if(e.persisted)location.reload();});
+  },
+  plans(){
+    let plans=[];
+    try{plans=JSON.parse(sessionStorage.getItem("study.plans")||"[]");}catch{return;}
+    for(const plan of plans){
+      const block=document.createElement("section");
+      block.className="personal-plan";
+      block.innerHTML=`<h2></h2><p></p><ol></ol><div class="row"><a class="btn">开始第一节</a><a class="ibtn">找相关课程</a></div>`;
+      block.querySelector("h2").textContent=plan.topic;
+      block.querySelector("p").textContent=[plan.goal,plan.level,`每次 ${plan.minutes} 分钟`].filter(Boolean).join(" · ");
+      for(const step of plan.actions){
+        const li=document.createElement("li");
+        li.textContent=step;block.querySelector("ol").append(li);
+      }
+      const match=Object.entries(UNITS).find(([,u])=>u.match.test(plan.topic));
+      const prompt=new URLSearchParams({draft:`我要学习${plan.topic}，${plan.level}。${plan.goal}。请用 ${plan.minutes} 分钟带我${plan.actions.join("，")}。`});
+      block.querySelector(".btn").href=match?`lesson.html?id=${match[0]}`:`chat.html#${prompt}`;
+      block.querySelector(".ibtn").href=`market.html?q=${encodeURIComponent(plan.topic)}`;
+      document.getElementById("personal-plans").append(block);
+    }
+  },
+  view(name){
+    const key=["record","plan"].includes(name)?name:"now";
+    document.querySelectorAll("#study-views button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.key===key)));
+    document.querySelectorAll("[data-view]").forEach(s=>s.hidden=s.dataset.view!==key);
+    document.querySelector(".lg-proto").hidden=key!=="plan";
+    document.getElementById("lg-body").scrollTop=0;
   },
 
   subs() {
     document.getElementById("lg-subs").innerHTML = LG.subs.map((s, i) => `<div class="card lg-sub">
       <button class="lg-dots" data-a="lg-menu" data-i="${i}" aria-label="科目菜单">${ic("dots", 18)}</button>
       ${LG.menu === i ? `<div class="lg-menu pop"><button data-a="lg-edit" data-i="${i}">${ic("edit", 15)}编辑</button><button data-a="lg-archive" data-i="${i}">${ic("folder", 15)}归档</button><button class="dg" data-a="lg-del" data-i="${i}">${ic("trash", 15)}删除</button></div>` : ""}
-      ${av(s.k, 44)}
+      <img class="subject-cover" src="assets/${coverFor(s.k)}.webp" alt="">
       <div><div class="nm">${s.n}</div><div class="muted small">${s.desc || "刚创建"}</div></div>
       <div><div class="row muted small" style="justify-content:space-between;margin-bottom:5px"><span>${s.s}</span><span>${s.pct}%</span></div><div class="prog"><i style="width:${s.pct}%"></i></div></div>
       <div class="rec"><span class="muted">推荐下一步</span><b class="${s.next[0] === "bad" ? "" : ""}" style="color:${s.next[0] === "bad" ? "var(--bad)" : s.next[0] === "warn" ? "var(--warnt)" : "var(--ink)"}">${s.next[1]}</b></div>
       <div class="acts"><button class="btn sm" data-a="lg-open" data-i="${i}">开始科目学习</button><button class="btn sm ghost" data-a="go" data-p="chat" title="新建科目聊天">${ic("chat", 14)}聊天</button></div>
-    </div>`).join("") + `<button class="lg-new" data-a="lg-new"><span class="pl">${ic("plus", 20)}</span><b style="color:var(--ink);font-weight:600">新建科目</b><span class="small">资料、大纲和对话放在一起</span></button>`;
+    </div>`).join("");
     document.getElementById("lg-archbox").innerHTML = LG.showArch ? `<div class="card lg-arch rise" style="overflow:hidden">${LG.arch.length ? LG.arch.map((a, i) => `<div class="lg-act">${av(a.k, 32)}<div style="flex:1"><div class="t">${a.n}</div><div class="muted small">${a.s}</div></div><span class="tag line">已归档</span><button class="btn sm ghost" data-a="lg-restore" data-i="${i}">从归档恢复</button></div>`).join("") : `<div class="muted" style="padding:16px 18px">没有归档的科目。</div>`}</div>` : "";
   },
 
@@ -242,7 +253,7 @@ PAGES.learning = {
           <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap"><span class="tag ok">已掌握 ${ok}/${f.length}</span>${cur ? `<span class="tag warn">学习中 ${cur}</span>` : ""}${re ? `<span class="tag bad">待重新评估 ${re}</span>` : ""}${t.rev ? `<span class="tag">${t.rev} 项到期</span>` : ""}</div></div></div>
         <div style="min-width:0">${this.trail(t)}<div class="lg-next">${ok === f.length ? "全部掌握" : `<span class="muted">下一步：</span><b>${t.next}</b>`}</div></div>
         <div class="lg-mr">
-          <div class="row" style="gap:6px"><button class="btn sm" style="flex:1" data-a="${t.act[0] === "flow" ? "lg-first" : "go"}" data-p="${t.act[0]}">${t.act[1]}</button>${t.rev && t.act[0] !== "practice" ? `<button class="btn sm ghost" style="flex:1" data-a="go" data-p="practice">开始复习</button>` : ""}</div>
+          <div class="row" style="gap:6px"><button class="btn sm" style="flex:1" data-a="lg-continue" data-i="${i}">${t.act[1]}</button>${t.rev && t.act[0] !== "practice" ? `<button class="btn sm ghost" style="flex:1" data-a="go" data-p="practice">开始复习</button>` : ""}</div>
           ${t.author ? `<div class="row" style="gap:6px"><button class="btn sm ghost" style="flex:1" data-a="lg-report">${ic("chart", 14)}学习报告</button><button class="btn sm ghost" style="flex:1" data-a="lg-publish">发布更新（v3）</button></div>` : `<button class="ibtn" style="align-self:center" data-a="go" data-p="learn">看大纲与看板</button>`}
         </div></div>`;
     }).join("")}</div>`;
@@ -250,6 +261,7 @@ PAGES.learning = {
 };
 
 Object.assign(HANDLERS, {
+  "study-view":b=>{location.hash=b.dataset.key;},
   "lg-proto": (b) => {
     LG.map = b.dataset.k;
     document.querySelectorAll(".lg-proto button").forEach((x) => x.classList.toggle("on", x === b));
@@ -261,7 +273,11 @@ Object.assign(HANDLERS, {
     setTimeout(() => { LG.map = "normal"; PAGES.learning.map(); document.querySelectorAll(".lg-proto button").forEach((x) => x.classList.toggle("on", x.dataset.k === "normal")); toast("地图已加载"); }, 1200);
   },
   "lg-menu": (b, e) => { e.stopPropagation(); LG.menu = LG.menu === +b.dataset.i ? -1 : +b.dataset.i; PAGES.learning.subs(); },
-  "lg-open": (b) => { if (b.dataset.i === "0") go("learn"); else { toast("原型只做了“高等数学”，先带你去那里"); setTimeout(() => go("learn"), 900); } },
+  "lg-open": b=>{
+    const subject=LG.subs[+b.dataset.i];
+    const target={calc:"learn.html",linear:"lesson.html?id=matrix",eng:"lesson.html?id=reading"};
+    location.href=target[subject.k]||`home.html?topic=${encodeURIComponent(subject.n)}`;
+  },
   "lg-arch": (b) => {
     LG.showArch = !LG.showArch;
     b.innerHTML = `${ic("folder", 15)}已归档 ${LG.arch.length}${ic(LG.showArch ? "down" : "chev", 14)}`;
@@ -332,7 +348,12 @@ Object.assign(HANDLERS, {
       toast(`已创建「${n}」，下一步：添加资料`);
     }, 900);
   },
-  "lg-first": () => go("flow"),
+  "lg-continue":b=>{
+    const t=LG_TOPICS[+b.dataset.i];
+    if(t.k==="calc")return go("lesson");
+    const draft=`我在学${t.n}，现在要学的是${t.next}。请先用一个例子讲解，再出一道题让我试试。`;
+    location.href=`chat.html#${new URLSearchParams({draft})}`;
+  },
   "lg-publish": () => confirmBox("发布更新（v3）？", "已加入的 38 位学习者会看到“有更新”，他们的进度保留，新增的知识点从“未开始”算起。", "发布更新", () => toast("v3 已发布给学习者"), false),
   "lg-report": () => openDrawer(document.getElementById("pg-learning"), `<div class="dh">${av("linear", 40)}<div><div class="serif" style="font-size:19px">学习报告</div><div class="muted small">线性代数 · 行列式专项 · 只读</div></div><button class="xbtn" data-a="xdrawer">${ic("x", 18)}</button></div>
     <div class="db">

@@ -83,7 +83,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
       {(href && !closed) || (!closed && task.state !== "completed") || task.self_reported ? (
         <div className="flex flex-wrap items-center gap-2">
           {href && !closed && (
-            <Link href={href} className="inline-flex rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)]">
+            <Link href={href} className="inline-flex rounded-sm bg-[var(--action)] px-3 py-1.5 text-[13px] text-[var(--action-foreground)]">
               {task.target_title ? t("Open “{{title}}”", { title: task.target_title }) : t("Open")}
             </Link>
           )}
@@ -93,7 +93,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
               disabled={busy}
               onClick={() => void run(() => markTaskDone(task.key))}
               className={task.kind === "note"
-                ? "rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
+                ? "rounded-sm bg-[var(--action)] px-3 py-1.5 text-[13px] text-[var(--action-foreground)] disabled:opacity-50"
                 : "inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--border-hover)] disabled:opacity-50"}
             >
               {task.kind !== "note" && <Check size={14} aria-hidden />}

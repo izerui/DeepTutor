@@ -50,7 +50,7 @@ vi.mock("@/components/sidebar/VersionBadge", () => ({
   VersionBadge: () => null,
 }));
 
-it("loads conversation history while navigation remains usable, then preserves session actions", async () => {
+it("loads conversation history in the phone drawer, then preserves session actions", async () => {
   // The history list loads lazily and stays loaded for the rest of the file;
   // a fresh copy of the shell makes this test see its first load whatever ran before.
   vi.resetModules();
@@ -80,25 +80,9 @@ it("loads conversation history while navigation remains usable, then preserves s
     />,
   );
   expect(container.querySelector('[aria-busy="true"]')).toBeInTheDocument();
-  expect(screen.queryByRole("link", { name: "Notes" })).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: /More/ }));
-  expect(screen.getByRole("link", { name: "Notes" })).toHaveAttribute(
-    "href",
-    "/co-writer",
-  );
-
-  const history = await screen.findByText("Retained session");
-  const scroller = history.closest(".overflow-y-auto");
-  expect(scroller).toContainElement(
-    screen.getByRole("link", { name: "Partners" }),
-  );
-  expect(scroller).not.toContainElement(
-    screen.getByRole("link", { name: "Home" }),
-  );
-  expect(scroller).not.toContainElement(
-    screen.getByRole("link", { name: "Settings" }),
-  );
-
+  // Destinations live in the rail now; the drawer holds conversations only.
+  expect(screen.queryByRole("link", { name: "Settings" })).toBeNull();
+  await screen.findByText("Retained session");
   fireEvent.click(await screen.findByText("Retained session"));
   expect(onSelect).toHaveBeenCalledWith("session-1");
   expect(fixture.close).toHaveBeenCalled();
@@ -144,24 +128,6 @@ it("on desktop shows only the conversation column, with New chat and no module l
   expect(screen.queryByRole("link", { name: "Home" })).toBeNull();
   expect(screen.queryByRole("link", { name: "Partners" })).toBeNull();
   expect(screen.queryByRole("link", { name: "Settings" })).toBeNull();
-});
-
-it("keeps Home pinned even when a previous layout folded it into More", () => {
-  device.isMobile = true;
-  localStorage.setItem(
-    "deeptutor.sidebar.navLayout",
-    JSON.stringify({
-      order: ["/partners", "/chat", "/space"],
-      collapsed: ["/chat"],
-    }),
-  );
-  render(<SidebarShell />);
-  // Spec 2026-11-03 batch 1 §2: Home (/start) and Chat are both pinned above the modules.
-  expect(screen.getAllByRole("link", { name: "Home" })).toHaveLength(1);
-  expect(screen.getAllByRole("link", { name: "Chat" })).toHaveLength(1);
-  expect(screen.queryByRole("button", { name: "Arrange Chat" })).toBeNull();
-  fireEvent.click(screen.getByRole("link", { name: "Chat" }));
-  expect(fixture.push).toHaveBeenCalledWith("/chat");
 });
 
 it("finds Little Tutor by thread or parent title and opens the matching workspace's child", async () => {

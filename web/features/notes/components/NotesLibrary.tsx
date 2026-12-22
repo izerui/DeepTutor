@@ -276,7 +276,7 @@ function NoteLibrary() {
         }}
       />
       <PageHeader
-        title={t("Learning notebook")}
+        title={t("Note")}
         description={t("Pages for what you are learning — write, link, and study them with Dito.")}
         action={
           <div className="flex shrink-0 items-center gap-2">

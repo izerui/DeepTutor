@@ -1,146 +1,104 @@
 "use client";
 
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useState,
-} from "react";
-import Image from "next/image";
-import { assetPath } from "@/lib/workspace-scope";
-import Link from "next/link";
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useDevice } from "@/hooks/useDevice";
-import TopNav from "@/components/layout/TopNav";
-import { ThemeToggle } from "@/components/ThemeControls";
-import type { ReactNode } from "react";
 
-/* Lets the sidebar dismiss the drawer after a nav click without every layout
-   threading a callback down through WorkspaceSidebar/UtilitySidebar. Null on
-   desktop and anywhere outside AppShell, so `drawer?.close()` is a no-op there
-   rather than a crash. */
+import { PageCustomizationProvider } from "@/context/PageCustomizationContext";
+import { AppHeader } from "./AppHeader";
+import { AppRail } from "./AppRail";
+import { CommandPalette, useCommandPalette } from "./CommandPalette";
+import { MobileTabBar } from "./MobileTabBar";
+import { isWorkspacePath } from "./nav-model";
+import { useRailPreference } from "./shell-state";
+
+/* Lets a list inside the phone drawer dismiss it after a click without every
+   layout threading a callback down. Null outside AppShell, so `drawer?.close()`
+   is a no-op there. */
 const SidebarDrawerContext = createContext<{ close: () => void } | null>(null);
 
 export function useSidebarDrawer() {
   return useContext(SidebarDrawerContext);
 }
 
-interface AppShellProps {
-  /** The route group's sidebar (workspace or utility). */
-  sidebar: ReactNode;
-  children: ReactNode;
-}
+type Drawer = "rail" | "conversations" | null;
 
 /**
- * The app frame, shared by the (workspace) and (utility) route groups.
+ * The app frame (docs/design/spec/navigation-and-layout.md §3):
  *
- * Two layouts, picked by width:
+ *   rail | [conversation column on chat] | header / page / [phone tab bar]
  *
- *   >= 768px  a fixed top navigation bar (TopNav) over the content. The
- *             sidebar is reduced to a conversation column and only shown on
- *             chat routes; every other page gets the full width.
- *   <  768px  the sidebar leaves the flow entirely and becomes an overlay
- *             drawer behind a scrim, with a compact top bar owning the toggle.
- *             A 220px fixed column against a 390px viewport leaves 170px of
- *             content, and the overflow is clipped rather than scrollable.
- *
- * The split is expressed in CSS (`max-md:` / `md:`), not in `useDevice()`, so
- * the very first server-rendered paint is already correct on a phone. JS only
- * owns the part that is stateful anyway: whether the drawer is open.
+ * ≥768px the rail is fixed at the left; it folds to icons during level-three
+ * work (a book page, a mastery session, an open reader, a conversation) or
+ * when the learner folds it. <768px the rail becomes a drawer opened from the
+ * tab bar's "Menu", and the tab bar steps aside during level-three work.
+ * The layout split is CSS (`md:`), so the first server paint is already right
+ * on a phone; JS owns only what is stateful: the drawer and the fold.
  */
-export default function AppShell({ sidebar, children }: AppShellProps) {
+export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; children: ReactNode }) {
   const { t } = useTranslation();
   const pathname = usePathname();
-  const { isMobile } = useDevice();
-  const [drawerOpen, setDrawerOpen] = useState(false);
+  const working = isWorkspacePath(pathname);
+  const [folded, setFolded] = useRailPreference();
+  const [drawer, setDrawer] = useState<Drawer>(null);
+  const palette = useCommandPalette();
+  const close = useCallback(() => setDrawer(null), []);
+  const conversations = Boolean(sidebar) && (pathname === "/chat" || pathname.startsWith("/chat/"));
 
-  const close = useCallback(() => setDrawerOpen(false), []);
-  // Desktop shows the conversation column only where conversations are the
-  // page's subject; the top navigation covers every other destination.
-  const showConversationColumn =
-    pathname === "/chat" || pathname.startsWith("/chat/");
-
-  // Any route change hands the screen back to the content. Compared during
-  // render rather than in an effect (same pattern as SessionViewerPanel's
-  // session reset) so the drawer never paints open over the new route.
+  // Any route change hands the screen back to the content; compared during
+  // render so the drawer never paints open over the new route.
   const [trackedPathname, setTrackedPathname] = useState(pathname);
   if (trackedPathname !== pathname) {
     setTrackedPathname(pathname);
-    setDrawerOpen(false);
+    setDrawer(null);
   }
 
   useEffect(() => {
-    if (!drawerOpen) return;
+    if (!drawer) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDrawerOpen(false);
+      if (event.key === "Escape") setDrawer(null);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [drawerOpen]);
+  }, [drawer]);
 
+  // The provider sits here, not in one route group's layout: the rail reads
+  // which ways to learn the learner hid, on every page that shows it.
   return (
+    <PageCustomizationProvider>
     <SidebarDrawerContext.Provider value={{ close }}>
-      {/* dvh, not vh: iOS Safari's 100vh includes the retracted address bar, so
-          a vh-sized shell pushes the composer under it. */}
-      <div className="flex h-dvh flex-col overflow-hidden">
+      {/* dvh, not vh: iOS Safari's 100vh includes the retracted address bar. */}
+      <div className="flex h-dvh overflow-hidden bg-[var(--background)]">
         <div className="shrink-0 max-md:hidden">
-          <TopNav />
+          <AppRail compact={working || folded} canExpand={!working} onToggle={() => setFolded(!folded)} />
         </div>
-        <div className="flex min-h-0 flex-1 overflow-hidden">
-        {drawerOpen ? (
-          <div
-            onClick={close}
-            aria-hidden
-            className="fixed inset-0 z-40 bg-black/40 md:hidden"
+        {conversations ? <div className="shrink-0 max-md:hidden">{sidebar}</div> : null}
+
+        <div className="flex min-w-0 flex-1 flex-col">
+          <AppHeader
+            onSearch={() => palette.setOpen(true)}
+            onOpenConversations={conversations ? () => setDrawer("conversations") : undefined}
           />
-        ) : null}
-
-        {/* `inert` (not just translate-x) while closed: a drawer parked
-            off-screen still holds ~20 focusable nav items, and without this
-            Tab walks the user into a sidebar they cannot see. This is the
-            half `max-md:` cannot express, hence useDevice(). */}
-        <div
-          inert={isMobile && !drawerOpen ? true : undefined}
-          className={`max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-50 max-md:shadow-xl max-md:transition-transform max-md:duration-200 max-md:ease-out ${
-            drawerOpen ? "max-md:translate-x-0" : "max-md:-translate-x-full"
-          } ${showConversationColumn ? "md:flex" : "md:hidden"}`}
-        >
-          {sidebar}
+          <main className="min-h-0 flex-1 overflow-hidden">{children}</main>
+          {working ? null : <MobileTabBar menuOpen={drawer === "rail"} onOpenMenu={() => setDrawer("rail")} />}
         </div>
 
-        <main className="flex min-w-0 flex-1 flex-col overflow-hidden bg-[var(--background)]">
-          <div className="flex h-11 shrink-0 items-center gap-1 border-b border-[var(--border)] px-2 md:hidden">
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(true)}
-              aria-label={t("Open navigation")}
-              aria-expanded={drawerOpen}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)]"
+        {drawer ? (
+          <div className="md:hidden">
+            <div onClick={close} aria-hidden className="fixed inset-0 z-40 bg-[var(--overlay)]" />
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={t(drawer === "rail" ? "Main navigation" : "Conversations") as string}
+              className="dt-drawer fixed inset-y-0 left-0 z-50 flex max-w-[85vw] shadow-[var(--shadow-raised)]"
             >
-              <Menu size={18} strokeWidth={1.7} />
-            </button>
-            <Link href="/" className="flex items-center gap-1.5">
-              <Image
-                src={assetPath("/logo.png")}
-                alt=""
-                width={22}
-                height={22}
-                className="h-[22px] w-[22px]"
-              />
-              <span className="text-[15px] font-semibold text-[var(--foreground)]">
-                DeepTutor
-              </span>
-            </Link>
-            <div className="ml-auto"><ThemeToggle /></div>
+              {drawer === "rail" ? <AppRail compact={false} canExpand={false} onNavigate={close} /> : sidebar}
+            </div>
           </div>
-
-          <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
-        </main>
-        </div>
+        ) : null}
+        <CommandPalette open={palette.open} onClose={() => palette.setOpen(false)} />
       </div>
     </SidebarDrawerContext.Provider>
+    </PageCustomizationProvider>
   );
 }

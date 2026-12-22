@@ -155,11 +155,17 @@ const coMine = () => CO_MAKE[CO.mi];
 
 PAGES.courses = {
   render(el) {
+    const query=new URLSearchParams(location.search);
+    const course=Number(query.get("course"));
+    const lesson=Number(query.get("lesson"));
+    if(query.has("lesson")&&CO_LEARN[course]?.lessons[lesson]){
+      CO.ci=course;
+      CO.li=lesson;
+    }
     el.innerHTML = `${topnav("courses")}
     <div class="co-top">
       <h1>我的课程</h1>
       <div class="seg" id="co-seg">${[["learn", "在学", CO_LEARN.length], ["make", "创作", CO_MAKE.length]].map((s) => `<button class="${s[0] === CO.tab ? "on" : ""}" data-a="co-tab" data-k="${s[0]}">${s[1]} ${s[2]}</button>`).join("")}</div>
-      <div class="co-diff">课程是作者按顺序排好的一组课时，跟着走就行；<span class="link" data-a="go" data-p="learning">科目</span>是你自己的学习空间，大纲和进度由你和导师决定。</div>
       <div style="margin-left:auto" id="co-topact"></div>
     </div>
     <div class="bwrap" id="co-wrap" style="position:relative"></div>`;
@@ -236,6 +242,7 @@ PAGES.courses = {
     const l = c.lessons[CO.li];
     const ro = !!c.withdrawn;
     const lock = l.st === "lock";
+    if(!ro&&!lock)rememberStudy("courses",c.n,`第 ${l.no} 课 · ${l.t}`,{course:CO.ci,lesson:CO.li});
     const done = l.st === "done";
     const goKey = { set: "practice-sets", path: "learn", book: "book-read" }[l.type];
     document.getElementById("co-detail").innerHTML = `<div class="co-in">

@@ -107,7 +107,7 @@ function LoginPageContent() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-1.5 w-full bg-[var(--primary)] px-4 text-[15px] font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed"
+            className="mt-1.5 w-full bg-[var(--action)] px-4 text-[15px] font-medium text-[var(--action-foreground)] transition-colors hover:bg-[var(--action-hover)] disabled:cursor-not-allowed"
           >
             {loading ? t("Signing in…") : t("Sign in")}
           </button>

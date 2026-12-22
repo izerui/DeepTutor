@@ -79,7 +79,7 @@ export function LibraryShell({
         <button
           type="button"
           onClick={onAction}
-          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--primary)] px-4 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[var(--action)] px-4 text-[13px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
         >
           <Plus size={14} />
           {actionLabel}

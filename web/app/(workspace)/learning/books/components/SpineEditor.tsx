@@ -573,7 +573,7 @@ export default function SpineEditor({
             <button
               onClick={handleConfirm}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-50"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

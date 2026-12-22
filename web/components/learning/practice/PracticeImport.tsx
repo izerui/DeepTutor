@@ -192,7 +192,7 @@ export function PracticeImport({
             type="button"
             disabled={busy || !preview.token}
             onClick={() => void commit()}
-            className="rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-40"
+            className="rounded-sm bg-action px-4 py-2 text-sm font-medium text-action-foreground disabled:opacity-40"
           >
             {t("Confirm import")}
           </button>

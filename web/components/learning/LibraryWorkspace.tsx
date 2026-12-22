@@ -90,7 +90,7 @@ export function useLearningCreation(open: () => void) {
       {error && <p role="alert" className="mt-3 text-[12px] text-destructive">{error}</p>}
       <div className="mt-5 flex justify-end gap-2">
         <button type="button" className="h-8 rounded-sm px-3 text-[12px] text-muted-foreground hover:bg-muted" onClick={() => setChoosing(false)}>{t('Cancel')}</button>
-        <button type="button" className="h-8 rounded-sm bg-primary px-3.5 text-[12px] font-semibold text-primary-foreground hover:opacity-90" onClick={() => {
+        <button type="button" className="h-8 rounded-sm bg-action px-3.5 text-[12px] font-semibold text-action-foreground hover:opacity-90" onClick={() => {
           setChoosing(false)
           if (destination === activeWorkspaceId()) open()
           else {

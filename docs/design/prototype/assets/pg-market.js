@@ -110,7 +110,7 @@ PAGES.market = {
     el.innerHTML = `${topnav("market")}
     <div class="pbody" id="mk-body">
       <div class="mk-head">
-        <div><h1>学习市场</h1><div class="muted" style="font-size:15px">作者上架的课程、练习集、书籍、精通之路、知识库和伙伴。加入后会出现在你的科目和练习里。</div></div>
+        <h1>学习市场</h1>
         <div class="sr"><span class="hm-sic">${ic("search", 16)}</span><input class="inp" id="mk-q" placeholder="搜索标题、简介、作者或标签"></div>
       </div>
       <div class="mk-bar">
@@ -120,6 +120,8 @@ PAGES.market = {
       <div id="mk-area"></div>
     </div>`;
     document.getElementById("mk-q").addEventListener("input", (e) => { MK.q = e.target.value.trim(); if (MK.tab === "mine") { MK.tab = "all"; this.tabs(); } this.area(); });
+    MK.q=new URLSearchParams(location.search).get("q") || "";
+    document.getElementById("mk-q").value=MK.q;
     this.area();
   },
 
@@ -132,7 +134,8 @@ PAGES.market = {
     const box = document.getElementById("mk-area");
     if (!box) return;
     if (MK.tab === "mine") { box.innerHTML = this.mineHtml(); this.bindMine(); return; }
-    box.innerHTML = `<div class="mk-wrap"><aside class="mk-fl" id="mk-fl"></aside><section class="mk-res"><div class="mk-tool" id="mk-tool"></div><div class="mk-grid" id="mk-grid"></div></section></div>`;
+    box.innerHTML = `<div class="mk-wrap"><details class="market-options"><summary>${ic("filter",16)}筛选条件</summary><aside class="mk-fl" id="mk-fl"></aside></details><section class="mk-res"><div class="mk-tool" id="mk-tool"></div><div class="mk-grid" id="mk-grid"></div></section></div>`;
+    box.querySelector("details").open=matchMedia("(min-width: 901px)").matches;
     this.filters();
     this.results();
   },
@@ -163,7 +166,7 @@ PAGES.market = {
   filters() {
     const fl = document.getElementById("mk-fl");
     if (!fl) return;
-    fl.innerHTML = `<div class="fh">${ic("filter", 16)}筛选<button class="link small muted" style="margin-left:auto;font-weight:400" data-a="mk-clear" ${this.nActive() ? "" : "hidden"}>清除筛选</button></div>
+    fl.innerHTML = `<div class="fh"><button class="link small muted" style="margin-left:auto;font-weight:400" data-a="mk-clear" ${this.nActive() ? "" : "hidden"}>清除筛选</button></div>
       ${MK_GROUPS.map((g) => {
         return `<div class="mk-g"><div class="gl">${g[1]}</div><div class="gc">${g[2].map((v) => {
           const n = this.base().filter((x) => this.match(x, g[0]) && (Array.isArray(x[g[0]]) ? x[g[0]].includes(v) : x[g[0]] === v)).length;
@@ -190,7 +193,7 @@ PAGES.market = {
     const chips = [];
     MK_GROUPS.forEach((g) => MK.f[g[0]].forEach((v) => chips.push([g[1] + "：" + v, g[0], v])));
     if (MK.author) chips.push(["作者：" + MK.author, "author", ""]);
-    if (MK.q) chips.push(["搜索：" + MK.q, "q", ""]);
+    if (MK.q) chips.push(["搜索：" + MK.q.replaceAll("&","&amp;").replaceAll("<","&lt;"), "q", ""]);
     tool.innerHTML = `<span style="font-weight:600">${MK.loading ? "正在筛选…" : `${r.length} 项内容`}</span><span class="muted small">${MK.tab === "fav" ? "我的收藏" : "全部"}</span>
       ${chips.map((c) => `<span class="mk-act">${c[0]}<button data-a="mk-unf" data-g="${c[1]}" data-v="${c[2]}" aria-label="移除">${ic("x", 12)}</button></span>`).join("")}
       ${chips.length ? `<button class="btn sm ghost" data-a="mk-clear">清除筛选</button>` : ""}`;
@@ -210,7 +213,8 @@ PAGES.market = {
       return;
     }
     grid.innerHTML = r.map((x) => `<article class="mcard mk-card" data-a="mk-open" data-id="${x.id}">
-      <div class="top">${av(x.k, 40)}<span class="tag line">${x.type}</span>${x.joined && x.upd ? '<span class="tag warn">有更新</span>' : ""}${x.joined ? '<span class="tag ok">已加入</span>' : ""}
+      <img class="catalog-print" alt="" src="assets/${coverFor(x.k)}.webp">
+      <div class="top"><span class="tag line">${x.type}</span>${x.joined && x.upd ? '<span class="tag warn">有更新</span>' : ""}${x.joined ? '<span class="tag ok">已加入</span>' : ""}
         <button class="mk-fav ${x.fav ? "on" : ""}" data-a="mk-fav" data-id="${x.id}" aria-label="${x.fav ? "取消收藏" : "收藏"}" title="${x.fav ? "取消收藏" : "收藏"}">${ic("star", 18)}</button></div>
       <div class="nm">${x.n}</div>
       <div class="by">${x.by} · ${x.diff} · ${x.stage.join(" / ")}</div>

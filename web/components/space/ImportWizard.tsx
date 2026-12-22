@@ -377,7 +377,7 @@ function ImportingView({
       />
       <div className="mx-auto h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
         <div
-          className="h-full rounded-full bg-[var(--primary)] transition-[width] duration-200"
+          className="h-full rounded-full bg-[var(--action)] transition-[width] duration-200"
           style={{ width: `${Math.max(6, pct)}%` }}
         />
       </div>

@@ -46,7 +46,7 @@ export function ProgressLine({ progress }: { progress: ItemProgress }) {
       {bar && (
         <div role="progressbar" aria-label={t("Your progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}
           className="h-1.5 max-w-sm overflow-hidden rounded-full bg-[var(--muted)]">
-          <div className="h-full rounded-full bg-[var(--primary)]" style={{ width: `${progress.percent}%` }} />
+          <div className="h-full rounded-full bg-[var(--action)]" style={{ width: `${progress.percent}%` }} />
         </div>
       )}
     </div>

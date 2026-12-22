@@ -106,7 +106,7 @@ export default function DiscussionModePicker({
               <span
                 className={`mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                   active
-                    ? "border-[var(--primary)] bg-[var(--primary)] text-[var(--primary-foreground)]"
+                    ? "border-[var(--action)] bg-[var(--action)] text-[var(--action-foreground)]"
                     : "border-[var(--border)]"
                 }`}
               >

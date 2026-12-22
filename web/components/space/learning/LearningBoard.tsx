@@ -166,7 +166,7 @@ export function LearningBoard({
                             <button
                               type="button"
                               onClick={() => onStartTutoring(card.name)}
-                              className="mt-2 flex h-8 w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 text-xs font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
+                              className="mt-2 flex h-8 w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3 text-xs font-medium text-[var(--action-foreground)] transition hover:opacity-90"
                             >
                               <MessageSquare className="h-3.5 w-3.5" />
                               {t("Start tutoring")}

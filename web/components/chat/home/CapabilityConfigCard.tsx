@@ -109,7 +109,7 @@ function CapabilityConfigCardInner({
           className={`shrink-0 rounded-xs px-2.5 py-1 text-[12px] font-semibold transition-[background-color,box-shadow,opacity] disabled:cursor-not-allowed ${
             confirmed
               ? "bg-transparent text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]"
-              : "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_2px_6px_color-mix(in_srgb,var(--primary)_28%,transparent)] hover:shadow-[0_4px_10px_color-mix(in_srgb,var(--primary)_40%,transparent)] disabled:bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] disabled:text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] disabled:shadow-none"
+              : "bg-[var(--action)] text-[var(--action-foreground)] shadow-[0_2px_6px_color-mix(in_srgb,var(--primary)_28%,transparent)] hover:shadow-[0_4px_10px_color-mix(in_srgb,var(--primary)_40%,transparent)] disabled:bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] disabled:text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] disabled:shadow-none"
           }`}
         >
           {confirmed ? t("Confirmed") : t("Use these settings")}

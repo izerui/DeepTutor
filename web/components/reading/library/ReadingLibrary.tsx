@@ -494,7 +494,7 @@ function UnsettledRow({
         <>
           <span className="hidden h-[3px] w-[160px] shrink-0 overflow-hidden rounded-full bg-[var(--muted)] sm:block">
             <span
-              className="block h-full bg-[var(--primary)]"
+              className="block h-full bg-[var(--action)]"
               style={{ width: `${Math.max(4, material.progress)}%` }}
             />
           </span>
@@ -545,7 +545,7 @@ function EmptyCollections({
           <button
             type="button"
             onClick={onCreate}
-            className="inline-flex h-8 items-center rounded-sm bg-[var(--primary)] px-3.5 text-xs font-semibold text-[var(--primary-foreground)]"
+            className="inline-flex h-8 items-center rounded-sm bg-[var(--action)] px-3.5 text-xs font-semibold text-[var(--action-foreground)]"
           >
             {t("New collection")}
           </button>

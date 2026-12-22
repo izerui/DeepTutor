@@ -273,8 +273,8 @@ export default function MyAgentsSection() {
   return (
     <div className="space-y-6">
       <SpaceSectionHeader
-        level={2}
-        title={t("Imported conversations")}
+        level={1}
+        title={t("My Agents")}
         description={t(
           "Import ChatGPT exports or connect Claude Code and Codex folders. Open any imported conversation to keep chatting.",
         )}
@@ -686,7 +686,7 @@ function EmptyState({ onAdd }: { onAdd: () => void }) {
       <button
         type="button"
         onClick={onAdd}
-        className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--foreground)] px-4 py-2 text-[12.5px] font-medium text-[var(--background)] shadow-sm transition-opacity hover:opacity-90"
+        className={pageActionClass()}
       >
         <Plus className="h-3.5 w-3.5" />
         {t("Import conversations")}

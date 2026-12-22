@@ -85,7 +85,7 @@ export default function BlockBodyEditor({
             type="button"
             onClick={() => void commit()}
             disabled={saving}
-            className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
+            className="inline-flex items-center gap-1 rounded-xs bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-50"
           >
             {saving ? (
               <Loader2 className="h-3 w-3 animate-spin" />

@@ -97,7 +97,7 @@ export function PageHeader({
 export function pageActionClass(variant: 'primary' | 'secondary' = 'primary') {
   return `dt-page-action dt-action inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-[14px] font-medium leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-60 ${
     variant === 'primary'
-      ? 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'
+      ? 'bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90'
       : 'border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]'
   }`
 }

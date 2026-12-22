@@ -35,7 +35,7 @@ import { CatalogPreview } from "@/components/catalog/CatalogPreview";
 import { ItemCard } from "@/components/catalog/ItemCard";
 import ItemIntro from "@/components/catalog/ItemIntro";
 import { resetTaxonomyCache } from "@/components/catalog/useTaxonomy";
-import { FavoriteUpdates } from "@/components/home/LearnerHome";
+import { FavoriteUpdates } from "@/components/home/DeskSections";
 import type { BookTrial as Trial, CatalogEntry, CatalogItemDetail, ItemReviews } from "@/lib/catalog-api";
 
 const entry = (over: Partial<CatalogEntry> = {}): CatalogEntry => ({

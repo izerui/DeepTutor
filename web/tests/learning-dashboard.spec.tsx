@@ -39,6 +39,9 @@ vi.mock('@/lib/api', () => ({
     return { ok: true, json: async () => ({ sources: { books, mastery, reading, watching }, failed }) }
   }),
 }))
+vi.mock('@/lib/tasks-api', () => ({ getHome: vi.fn(() => Promise.resolve({ joined: [] })) }))
+vi.mock('@/lib/workbench-api', () => ({ getWorkbench: vi.fn(() => Promise.resolve({ role: 'learner', sent: [] })) }))
+vi.mock('@/components/catalog/MyListings', () => ({ MyListings: () => null }))
 vi.mock('@/hooks/useChatWorkspaces', () => ({ useChatWorkspaces: () => ({
   workspaces: [{ workspace_id: 'ws_a', display_name: 'Physics', kind: 'workspace', status: 'ready' }], error: ''
 }) }))
@@ -83,7 +86,9 @@ vi.mock('framer-motion', async () => {
     useReducedMotion: () => false,
   }
 })
-const t = (key: string) => ({ Home: '主页', Settings: '设置', Memory: '记忆' })[key] || key
+const t = (key: string, values?: Record<string, unknown>) =>
+  (({ Home: '主页', Settings: '设置', Memory: '记忆' }) as Record<string, string>)[key] ||
+  key.replace(/\{\{(\w+)\}\}/g, (_: string, name: string) => String(values?.[name] ?? ''))
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t, i18n: { language: 'en' } }) }))
 
 beforeEach(() => {
@@ -145,110 +150,45 @@ it('a failed refresh keeps already loaded work visible', async () => {
   expect(screen.getByRole('link', { name: /Home/ })).toBeInTheDocument()
 })
 
-it('a way introduces itself before it commits you, and hands focus back', async () => {
+it('sums up what is in progress and what is due, without a to-do list of its own', async () => {
+  mock.practice.mockResolvedValue({ total: 5, mistakes: 4, open_mistakes: 2, due: 3, overdue: 1 })
   render(<LearningDashboard />)
-  const card = await screen.findByRole('button', { name: /Mastery Path/ })
-  fireEvent.click(card)
-  const panel = await screen.findByRole('dialog')
-  expect(panel).toHaveTextContent('You and the tutor settle the outline together')
-  expect(screen.getByRole('link', { name: 'Start' })).toHaveAttribute('href', '/learning/mastery')
-  fireEvent.click(screen.getByRole('button', { name: 'Go back' }))
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-  expect(card).toHaveFocus()
-})
-
-it('feature introductions do not show personal activity or source failures', async () => {
-  mock.reading.mockRejectedValue(new Error('offline'))
-  render(<LearningDashboard />)
-  await screen.findByRole('alert')
-  const books = screen.getByRole('button', { name: /Books/ })
-  expect(books).not.toHaveTextContent('Home')
-  const reading = screen.getByRole('button', { name: /Immersive Reading/ })
-  expect(reading).not.toHaveTextContent('Nothing here yet.')
-  expect(reading).not.toHaveTextContent('Could not be loaded just now.')
-  fireEvent.click(books)
-  expect(screen.getByRole('dialog')).not.toHaveTextContent('Home')
-  expect(screen.getByRole('dialog')).not.toHaveTextContent('{{count}} books')
-})
-
-it('contains focus and restores background interaction on Escape', async () => {
-  const { container } = render(<LearningDashboard />)
-  const card = await screen.findByRole('button', { name: /Mastery Path/ })
-  fireEvent.click(card)
-  const panel = screen.getByRole('dialog')
-  expect(panel).toHaveFocus()
-  expect(container.inert).toBe(true)
-  expect(document.body.style.overflow).toBe('hidden')
-  fireEvent.keyDown(panel, { key: 'Tab', shiftKey: true })
-  const start = screen.getByRole('link', { name: 'Start' })
-  expect(start).toHaveFocus()
-  fireEvent.keyDown(start, { key: 'Tab' })
-  expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
-  fireEvent.keyDown(panel, { key: 'Escape' })
-  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
-  expect(container.inert).not.toBe(true)
-  expect(document.body.style.overflow).not.toBe('hidden')
-  expect(card).toHaveFocus()
-})
-
-it.each([
-  ['Books', '/learning/books'],
-  ['Mastery Path', '/learning/mastery'],
-  ['Immersive Reading', '/learning/reading'],
-])('opens the complete library without assigning a workspace for %s', async (label, route) => {
-  render(<LearningDashboard />)
-  fireEvent.click(await screen.findByRole('button', { name: new RegExp(label) }))
-  expect(screen.queryByRole('button', { name: 'Workspace' })).toBeNull()
-  expect(screen.getByRole('link', { name: 'Start' })).toHaveAttribute('href', route)
-})
-
-it('due practice mistakes are part of what needs attention', async () => {
-  mock.practice.mockResolvedValue({ total: 5, mistakes: 4, due: 3, overdue: 1 })
-  render(<LearningDashboard />)
-  const heading = await screen.findByText('What needs your attention')
-  const section = heading.closest('section') as HTMLElement
-  const card = within(section).getByText('Practice').closest('a')
-  expect(card?.getAttribute('href')).toContain('/practice')
-  expect(card?.textContent).toContain('{{count}} reviews due')
+  expect(await screen.findByText('2 in progress · 3 reviews due · 2 questions still wrong')).toBeInTheDocument()
   expect(mock.practice).toHaveBeenCalledWith('', '*')
+  expect(screen.queryByText('What needs your attention')).toBeNull()
 })
 
-it('open mistakes appear before their review date', async () => {
-  mock.practice.mockResolvedValue({ total: 1, mistakes: 1, open_mistakes: 1, due: 0, overdue: 0 })
-  render(<LearningDashboard />)
-  const heading = await screen.findByText('What needs your attention')
-  const section = heading.closest('section') as HTMLElement
-  const card = within(section).getByText('Practice').closest('a')
-  expect(card?.getAttribute('href')).toContain('/practice')
-  expect(card?.textContent).toContain('{{count}} questions still wrong')
-  expect(card?.textContent).not.toContain('{{count}} reviews due')
-})
-
-it('resolved historical mistakes do not create a new attention item', async () => {
+it('resolved historical mistakes are not counted', async () => {
   mock.practice.mockResolvedValue({ total: 1, mistakes: 1, open_mistakes: 0, due: 0, overdue: 0 })
   render(<LearningDashboard />)
-  expect(await screen.findByText('Recent activity')).toBeInTheDocument()
-  expect(screen.queryByText('What needs your attention')).toBeNull()
+  expect(await screen.findByText('2 in progress')).toBeInTheDocument()
 })
 
 it('a practice summary failure leaves the rest of the page alone', async () => {
   mock.practice.mockRejectedValue(new Error('offline'))
   render(<LearningDashboard />)
-  expect(await screen.findByText('Recent activity')).toBeInTheDocument()
-  expect(screen.queryByText('What needs your attention')).toBeNull()
+  expect(await screen.findByRole('link', { name: /Home/ })).toBeInTheDocument()
+  expect(screen.queryByRole('alert')).toBeNull()
 })
 
-// Prototype learning.html: what needs attention leads, then the learner's
-// subjects; the ways to learn stay available below them.
-it('leads with what needs attention, then subjects, then the ways to learn', async () => {
-  mock.practice.mockResolvedValue({ total: 5, mistakes: 4, due: 3, overdue: 1 })
+it('says how to begin when nothing is in progress', async () => {
+  mock.books.mockResolvedValue({ books: [] })
+  mock.sessions.mockResolvedValue([])
   render(<LearningDashboard />)
-  const attention = (await screen.findByText('What needs your attention')).closest('section') as HTMLElement
-  expect(within(attention).getByText('Go review')).toBeTruthy()
+  expect(await screen.findByText('Nothing in progress yet')).toBeInTheDocument()
+  expect(screen.getByRole('link', { name: 'Go to the study desk' })).toHaveAttribute('href', '/start')
+})
+
+// docs/design/spec/navigation-and-layout.md §5 B: what is in progress leads,
+// then subjects and the map; the ways to learn live in the rail, not here.
+it('leads with what is in progress, then subjects, then the mastery map', async () => {
+  render(<LearningDashboard />)
+  const recent = await screen.findByRole('heading', { level: 2, name: 'In progress' })
   const subjects = await screen.findByRole('heading', { level: 2, name: /My subjects/ })
   expect(await screen.findByText('Calculus')).toBeTruthy()
-  const ways = screen.getByRole('heading', { level: 2, name: 'Ways to learn' })
+  const map = screen.getByRole('region', { name: 'Mastery path map' })
   const follows = (a: Node, b: Node) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
-  expect(follows(attention, subjects)).toBe(true)
-  expect(follows(subjects, ways)).toBe(true)
+  expect(follows(recent, subjects)).toBe(true)
+  expect(follows(subjects, map)).toBe(true)
+  expect(screen.queryByRole('heading', { level: 2, name: 'Ways to learn' })).toBeNull()
 })

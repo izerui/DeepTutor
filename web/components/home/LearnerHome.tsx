@@ -1,230 +1,33 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { MyListings } from "@/components/catalog/MyListings";
-import { SourceBadge } from "@/components/common/SourceBadge";
-import { LearnerLessonDetail } from "@/components/tasks/LearnerLessonDetail";
-import { AiUsageNote } from "./AiUsage";
-import HomeHero from "./HomeHero";
-import { HomeMarket } from "./HomeMarket";
-import HomeToday from "./HomeToday";
-import { authorTaskHref, isContentKey } from "./task-links";
-import { formatWhen, KIND_LABEL, STATE_LABEL, STATE_TONE } from "@/components/tasks/task-format";
-import { authorLabel, itemHref, kindLabel, studyHref } from "@/components/catalog/catalog-format";
 import { useFeatured } from "@/components/catalog/FeaturedRows";
-import { listUpdatedFavorites, type CatalogEntry, type HomeAnnouncement } from "@/lib/catalog-api";
-import { MASTERY_HOME, masteryTopicRoute } from "@/lib/learning-routes";
-import {
-  getAssignedTask,
-  getHome,
-  listAssignedTasks,
-  listMyTasks,
-  type AssignedTask,
-  type HomeData,
-  type JoinedItem,
-} from "@/lib/tasks-api";
-import { getWorkbench, type Workbench } from "@/lib/workbench-api";
-
-type HomeMarketItem = Pick<CatalogEntry, "kind" | "id" | "title" | "author" | "author_role">;
-
-const card =
-  "rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 text-left transition-shadow hover:shadow-[0_10px_30px_rgba(60,50,30,0.08)]";
-const sectionTitle = "font-serif text-[22px] font-bold text-[var(--foreground)]";
-
-function TaskCard({ task, onOpen, selected }: { task: AssignedTask; onOpen: () => void; selected: boolean }) {
-  const { t } = useTranslation();
-  return (
-    <button type="button" onClick={onOpen} className={`${card} w-full ${selected ? "border-[var(--ring)]" : ""}`}>
-      <span className="flex flex-wrap items-center gap-1.5">
-        <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>
-          {t(STATE_LABEL[task.state])}
-        </span>
-        <span className="text-[12px] text-[var(--muted-foreground)]">{t(KIND_LABEL[task.kind])}</span>
-      </span>
-      <span className="mt-1 block truncate text-[14px] font-medium text-[var(--foreground)]">{task.title}</span>
-      <span className="mt-1 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
-        <SourceBadge provenance={task.provenance} />
-      </span>
-    </button>
-  );
-}
-
-/** Where an announcement's item opens for a learner: the course, or the path's intro. */
-export function announcementHref(item: HomeAnnouncement): string | null {
-  if (!item.item_id) return null;
-  if (item.kind === "course") return `/tasks?course=${encodeURIComponent(item.item_id)}`;
-  if (item.kind === "mastery_path") return itemHref("mastery_path", item.item_id);
-  return null;
-}
-
-/** Platform batch 3 §3: the newest announcements of the courses and paths one joined. */
-export function HomeAnnouncements({ items }: { items: HomeAnnouncement[] }) {
-  const { t } = useTranslation();
-  if (!items.length) return null;
-  return (
-    <section aria-labelledby="home-announcements" className="space-y-2">
-      <h2 id="home-announcements" className={sectionTitle}>{t("Announcements")}</h2>
-      <ul className="space-y-2">
-        {items.map((item) => {
-          const title = item.item_title || item.class_name || "";
-          const href = announcementHref(item);
-          return (
-            <li key={item.id} className="rounded-lg border border-[var(--border)] p-3 text-[12.5px]">
-              <p className="whitespace-pre-line text-[var(--foreground)]">{item.text}</p>
-              <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
-                {href ? (
-                  <Link href={href} className="text-[var(--primary)] hover:underline">{title}</Link>
-                ) : (
-                  title
-                )}
-                {" · "}{item.author || t("Former author")} · {formatWhen(item.created_at)}
-              </p>
-            </li>
-          );
-        })}
-      </ul>
-    </section>
-  );
-}
-
-/** Traceability #6: what one joined from the learning market; each opens where it is studied. */
-export function JoinedSection({ items }: { items: JoinedItem[] }) {
-  const { t } = useTranslation();
-  if (!items.length) return null;
-  return (
-    <section aria-labelledby="home-joined" className="space-y-3" data-testid="home-joined">
-      <div className="flex items-center justify-between">
-        <h2 id="home-joined" className={sectionTitle}>{t("What I joined")}</h2>
-        <Link href="/market" className="text-[12.5px] text-[var(--primary)] hover:underline">{t("Learning market")}</Link>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((item) => (
-          <Link key={`${item.kind}:${item.id}`} href={studyHref(item.study)} className={card}>
-            <span className="block truncate text-[14px] font-medium">{item.title}</span>
-            <span className="text-[12px] text-[var(--muted-foreground)]">{kindLabel(item.kind, t)}</span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-const SENT_KIND: Record<string, string> = {
-  task: "Lesson",
-  practice_set: "Practice set",
-  course: "Course",
-  mastery_path: "Mastery Path",
-};
-const sentHref = (kind: string, id: string) =>
-  kind === "task" ? `/tasks?task=${encodeURIComponent(id)}`
-    : kind === "practice_set" ? `/practice-sets?set=${encodeURIComponent(id)}`
-      : kind === "course" ? "/tasks?tab=courses" : MASTERY_HOME;
-
-/** What one sent out, with how far its learners are (spec 2026-11-05: every learner's home). */
-export function SentOut() {
-  const { t } = useTranslation();
-  const [board, setBoard] = useState<Workbench | null>(null);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    getWorkbench().then(setBoard).catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
-  }, [t]);
-  if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
-  if (!board) return <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />;
-  const sent = board.sent ?? [];
-  return (
-    <section aria-labelledby="wb-sent" className="space-y-2" data-testid="home-sent">
-      <h2 id="wb-sent" className={sectionTitle}>{t("What I sent out")}</h2>
-      {sent.length === 0 ? (
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nothing published yet.")}</p>
-      ) : (
-        <ul className="space-y-1.5">
-          {sent.map((item) => (
-            <li key={`${item.kind}:${item.id}`}>
-              <Link href={sentHref(item.kind, item.id)} className="flex items-center gap-3 rounded-sm px-2 py-1.5 text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
-                <span className="w-24 shrink-0 text-[12px] text-[var(--muted-foreground)]">{t(SENT_KIND[item.kind])}</span>
-                <span className="min-w-0 flex-1 truncate font-medium">{item.title}</span>
-                {item.done === null ? (
-                  <span className="text-[12px] text-[var(--muted-foreground)]">
-                    {item.kind === "course" ? t("{{count}} lessons", { count: item.total }) : t("{{count}} learners", { count: item.total })}
-                  </span>
-                ) : (
-                  <span className="flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
-                    <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted)]">
-                      <span className="block h-full bg-[var(--primary)]" style={{ width: `${item.total ? Math.round((100 * item.done) / item.total) : 0}%` }} />
-                    </span>
-                    {t("{{done}} / {{total}} done", { done: item.done, total: item.total })}
-                  </span>
-                )}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-    </section>
-  );
-}
-
-function MarketCards({ id, title, items }: { id: string; title: string; items: HomeMarketItem[] }) {
-  const { t } = useTranslation();
-  return (
-    <section aria-labelledby={id} className="space-y-3" data-testid={id}>
-      <div className="flex items-center justify-between">
-        <h2 id={id} className={sectionTitle}>{title}</h2>
-        <Link href="/market" className="text-[12.5px] text-[var(--primary)] hover:underline">{t("Learning market")}</Link>
-      </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {items.map((item) => (
-          <Link key={`${item.kind}:${item.id}`} href={itemHref(item.kind, item.id)} className={card}>
-            <span className="text-[12px] text-[var(--muted-foreground)]">{kindLabel(item.kind, t)}</span>
-            <span className="mt-1 block truncate text-[14px] font-medium">{item.title}</span>
-            <span className="block truncate text-[12px] text-[var(--muted-foreground)]">{authorLabel(item, t)}</span>
-          </Link>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-/** What most people learn (spec 2026-11-06 §3), hidden when empty. "New in the learning market"
- *  sits higher up, right under today's work, as in the prototype (HomeMarket). */
-export function PopularRow({ popular }: { popular: HomeMarketItem[] }) {
-  const { t } = useTranslation();
-  if (popular.length === 0) return null;
-  return <MarketCards id="home-popular" title={t("Most popular")} items={popular.slice(0, 6)} />;
-}
-
-/** Spec 2026-11-11 §7: favorites whose content changed since one last looked; hidden when none. */
-export function FavoriteUpdates() {
-  const { t } = useTranslation();
-  const [items, setItems] = useState<HomeMarketItem[]>([]);
-  useEffect(() => {
-    let alive = true;
-    listUpdatedFavorites()
-      .then((next) => alive && setItems(next))
-      .catch(() => alive && setItems([]));
-    return () => {
-      alive = false;
-    };
-  }, []);
-  if (items.length === 0) return null;
-  return <MarketCards id="home-favorite-updates" title={t("Favorites with updates")} items={items.slice(0, 6)} />;
-}
+import { LearnerLessonDetail } from "@/components/tasks/LearnerLessonDetail";
+import { useLearningIndex } from "@/hooks/useLearningIndex";
+import { recentLearningActivity } from "@/lib/learning-dashboard";
+import { getAssignedTask, getHome, listMyTasks, type AssignedTask, type HomeData } from "@/lib/tasks-api";
+import { AiUsageNote } from "./AiUsage";
+import { FavoriteUpdates, HomeAnnouncements, PopularRow } from "./DeskSections";
+import { HomeMarket } from "./HomeMarket";
+import { DeskResume, DeskStart, DeskToday, DeskWays } from "./StudyDesk";
+import { authorTaskHref, isContentKey } from "./task-links";
 
 /**
- * Every learner's home (spec 2026-11-03 batch 1 §6; spec 2026-11-05): tasks from
- * the courses one joined, what one sent out and listed, what is new in the
- * learning market, and one's own learning — never mixed.
+ * The study desk (docs/design/spec/navigation-and-layout.md §5 A): one
+ * question per region — where did I stop (resume), what is due (today), what
+ * else could I start (one box, three intents) — then what is new to explore.
+ * Everything a learner already owns or published lives in "My learning"; the
+ * desk does not repeat it.
  */
 export default function LearnerHome() {
   const { t } = useTranslation();
+  const index = useLearningIndex();
   const [home, setHome] = useState<HomeData | null>(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<AssignedTask | null>(null);
-  const [history, setHistory] = useState<AssignedTask[] | null>(null);
   const popular = useFeatured()?.popular ?? [];
 
   const refresh = useCallback(() => {
@@ -234,7 +37,7 @@ export default function LearnerHome() {
   }, [t]);
   useEffect(refresh, [refresh]);
 
-  // ``?task=`` (a notification's link) opens one task directly, also when already here.
+  // ``?task=`` (a notification's link) opens one lesson directly, also when already here.
   const taskParam = useSearchParams().get("task");
   const router = useRouter();
   useEffect(() => {
@@ -245,105 +48,62 @@ export default function LearnerHome() {
       .catch(async () => {
         // Older notifications named a practice set or a path as a task; open it directly.
         if (isContentKey(key)) return router.replace(authorTaskHref(key, false));
-        // A task one sent out opens in its editor (traceability #7).
+        // A lesson one sent out opens in its editor (traceability #7).
         const own = await listMyTasks().then((rows) => rows.some((row) => row.id === key)).catch(() => false);
         if (own) router.replace(authorTaskHref(key, true));
         else setError(t("This lesson is no longer available."));
       });
   }, [t, taskParam, router]);
 
-  const showHistory = () =>
-    listAssignedTasks()
-      .then((rows) => setHistory(rows.filter((row) => row.state === "completed" || row.state === "closed")))
-      .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
+  const latest = index.loading ? undefined : recentLearningActivity(index.sources)[0] ?? null;
 
   return (
-    <div>
-      <HomeHero />
-      <div className="space-y-10 px-6 pb-16 md:px-9">
-      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
+    <div className="dt-desk min-w-0 px-6 pb-16 pt-8 md:px-9 lg:pt-10">
+      {latest === undefined ? (
+        <div aria-busy="true" data-loading-skeleton className="h-[188px] animate-pulse border-b border-[var(--border-soft)]" />
+      ) : (
+        <DeskResume activity={latest} />
+      )}
+      <DeskWays />
+      {error ? <p role="alert" className="mt-4 text-[12px] text-destructive">{error}</p> : null}
       <AiUsageNote />
-      {selected && (
-        <LearnerLessonDetail
-          key={selected.key}
-          task={selected}
-          onChanged={(next) => {
-            setSelected(next);
-            refresh();
+      {selected ? (
+        <div className="mt-8">
+          <LearnerLessonDetail
+            key={selected.key}
+            task={selected}
+            onChanged={(next) => {
+              setSelected(next);
+              refresh();
+            }}
+          />
+        </div>
+      ) : null}
+
+      <div className="dt-desk-grid mt-8">
+        <div className="max-lg:order-2"><DeskStart heading={Boolean(latest)} /></div>
+        <DeskToday
+          sources={index.sources}
+          practice={index.practice}
+          assigned={home?.assigned ?? []}
+          onOpenTask={(task) => {
+            setSelected(task);
+            window.scrollTo?.({ top: 0 });
           }}
         />
-      )}
-      {!home ? (
-        <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
-      ) : (
-        <>
-          <HomeToday assigned={home.assigned} mine={home.mine} />
-          <HomeMarket items={home.market ?? []} onJoined={refresh} />
-          <HomeAnnouncements items={home.announcements ?? []} />
-          <section aria-labelledby="home-assigned" className="space-y-3">
-            <h2 id="home-assigned" className={sectionTitle}>{t("From my courses")}</h2>
-            {home.assigned.length === 0 ? (
-              <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nothing to do right now.")}</p>
-            ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {home.assigned.map((task) => (
-                  <TaskCard key={task.key} task={task} selected={selected?.key === task.key} onOpen={() => setSelected(task)} />
-                ))}
-              </div>
-            )}
-            {home.history_count > 0 && history === null && (
-              <button type="button" className="text-[12.5px] text-[var(--primary)] hover:underline" onClick={() => void showHistory()}>
-                {t("History ({{count}})", { count: home.history_count })}
-              </button>
-            )}
-            {history && (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3" aria-label={t("History")}>
-                {history.map((task) => (
-                  <TaskCard key={task.key} task={task} selected={selected?.key === task.key} onOpen={() => setSelected(task)} />
-                ))}
-              </div>
-            )}
-          </section>
+      </div>
 
-          <SentOut />
-          <MyListings />
-
-          <JoinedSection items={home.joined ?? []} />
-
-          <FavoriteUpdates />
-
-          <PopularRow popular={popular} />
-
-          <section aria-labelledby="home-mine" className="space-y-3">
-            <div className="flex items-center justify-between">
-              <h2 id="home-mine" className={sectionTitle}>{t("What I am learning")}</h2>
-              <Link href={MASTERY_HOME} className="text-[12.5px] text-[var(--primary)] hover:underline">
-                {t("New Mastery Path")}
-              </Link>
-            </div>
-            {home.mine.length === 0 && (home.mine_courses ?? []).length === 0 ? (
-              <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("You have not started anything of your own yet.")}</p>
-            ) : (
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                {(home.mine_courses ?? []).map((course) => (
-                  <Link key={course.id} href={`/courses/${encodeURIComponent(course.id)}`} className={card}>
-                    <span className="block truncate text-[14px] font-medium">{course.name}</span>
-                    <span className="text-[12px] text-[var(--muted-foreground)]">{t("Personal subject label")}</span>
-                  </Link>
-                ))}
-                {home.mine.map((path) => (
-                  <Link key={path.path_id} href={masteryTopicRoute(path.path_id, "")} className={card}>
-                    <span className="block truncate text-[14px] font-medium">{path.name}</span>
-                    <span className="text-[12px] text-[var(--muted-foreground)]">
-                      {t("{{mastered}} / {{total}} mastered", { mastered: path.mastered, total: path.total })}
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            )}
-          </section>
-        </>
-      )}
+      <div className="mt-12 space-y-12">
+        {home ? (
+          <>
+            <HomeAnnouncements items={home.announcements ?? []} />
+            <HomeMarket items={home.market ?? []} onJoined={refresh} />
+          </>
+        ) : (
+          <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
+        )}
+        <FavoriteUpdates />
+        <PopularRow popular={popular} />
       </div>
     </div>
   );

@@ -424,7 +424,7 @@ function SubjectCard({
       )}
       <div className="mt-auto flex gap-2">
         <Link href={`/courses/${course.id}`}
-          className="inline-flex h-9 min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap rounded-sm bg-[var(--primary)] px-3 text-[13px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
+          className="inline-flex h-9 min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap rounded-sm bg-[var(--action)] px-3 text-[13px] font-medium text-[var(--action-foreground)] hover:opacity-90">
           {t("Start studying this subject")}
         </Link>
         <Link href={`/chat?course=${encodeURIComponent(course.id)}&capability=course_study`}

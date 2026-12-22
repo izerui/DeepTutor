@@ -88,7 +88,7 @@ export function PassStandardControl({
                 onClick={() => void choose(item.value)}
                 className={`h-7 rounded-xs px-2.5 font-medium transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--ring)_40%,transparent)] disabled:opacity-60 ${
                   item.value === current
-                    ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
+                    ? "bg-[var(--action)] text-[var(--action-foreground)]"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 }`}
               >
