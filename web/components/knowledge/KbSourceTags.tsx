@@ -39,7 +39,7 @@ export default function KbSourceTags({
     <>
       {showDefault && kb.is_default && (
         <span
-          className={`${KB_TAG_CLASS} bg-[var(--action)] text-[var(--action-foreground)]`}
+          className={`${KB_TAG_CLASS} bg-[var(--primary)] text-[var(--primary-foreground)]`}
         >
           <Star className="h-3 w-3" fill="currentColor" />
           {t("Default")}

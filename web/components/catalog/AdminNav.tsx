@@ -54,7 +54,7 @@ export const ADMIN_ITEMS: AdminItem[] = [
 function PendingBadge({ count }: { count: number | null }) {
   if (!count) return null;
   return (
-    <span className="ml-auto rounded-full bg-[var(--action)] px-1.5 text-[12px] font-semibold text-[var(--action-foreground)]" data-testid="pending-count">
+    <span className="ml-auto rounded-full bg-[var(--primary)] px-1.5 text-[12px] font-semibold text-[var(--primary-foreground)]" data-testid="pending-count">
       {count}
     </span>
   );

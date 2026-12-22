@@ -176,7 +176,7 @@ export default function CategoryManager({
               if (ok) setNewName("");
             })
           }
-          className="shrink-0 rounded-sm bg-[var(--action)] p-1.5 text-white transition-opacity disabled:opacity-30"
+          className="shrink-0 rounded-sm bg-[var(--action)] p-1.5 text-[var(--action-foreground)] transition-opacity disabled:opacity-30"
         >
           <Plus size={13} />
         </button>

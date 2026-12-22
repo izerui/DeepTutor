@@ -1533,7 +1533,7 @@ const QuestionBody = memo(function QuestionBody({
         <div className={question.options.length > 0 ? "" : "mt-1.5"}>
           {customSelected ? (
             <div className="flex min-w-0 items-start gap-2.5 px-0 py-1">
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--action)] text-[var(--action-foreground)]">
+              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--foreground)] text-[var(--background)]">
                 <Pencil size={13} strokeWidth={2} />
               </span>
               <textarea

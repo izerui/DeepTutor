@@ -1216,7 +1216,7 @@ export default function QuizViewer({
                 if (canAttachImage && ans.images.length > 0) return false;
                 return true;
               })()}
-              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-white transition-opacity disabled:opacity-30"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity disabled:opacity-30"
             >
               <Eye size={13} />
               {t("Check Answer")}

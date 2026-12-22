@@ -438,7 +438,7 @@ export function ModelCard({
         expandLabel={t("Edit model")}
         status={
           expanded ? (
-            <span className="inline-flex shrink-0 items-center gap-1 rounded-xs bg-[var(--action)] px-2 py-0.5 text-[12px] font-medium text-[var(--action-foreground)]">
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-xs bg-[var(--primary)] px-2 py-0.5 text-[12px] font-medium text-[var(--primary-foreground)]">
               <PencilLine className="h-3 w-3" aria-hidden="true" />
               {t("Configuring")}
             </span>
