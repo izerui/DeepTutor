@@ -105,17 +105,9 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     if (await dot.count()) expect.soft(await dot.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).not.toBe('6px')
   })
 
-  await test.step('learning ways and subject cards use the 12px card corner', async () => {
+  await test.step('subject cards use the 12px card corner', async () => {
+    // The ways to learn moved to the rail (and the desk on phones); "My learning" keeps the subjects.
     await open(page, '/learning')
-    const way = page.locator('main button[aria-haspopup="dialog"]').filter({ hasText: 'Mastery Path' }).first()
-    await shown(page, '/learning', way)
-    // The shared-layout animation writes the frame's corner as a percentage of its width.
-    const corners = await way.evaluate(el => [el, el.parentElement!].map(node => {
-      const raw = getComputedStyle(node).borderTopLeftRadius
-      const percent = raw.match(/^([\d.]+)%/)
-      return percent ? `${Math.round((Number(percent[1]) / 100) * node.getBoundingClientRect().width)}px` : raw
-    }))
-    expect.soft(corners).toEqual(['12px', '12px'])
     const subject = page.getByTestId('subject-card').first()
     await shown(page, '/learning', subject)
     expect.soft(await subject.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
@@ -155,7 +147,8 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     const tabs = page.getByRole('tablist', { name: 'Saved reading marks' })
     await shown(page, `/learning/reading/${id}`, tabs)
     const cut = await tabs.getByRole('tab').evaluateAll(items =>
-      items.map(tab => tab.querySelector('span:last-child') as HTMLElement).filter(label => label.scrollWidth > label.clientWidth).map(label => label.textContent))
+      // The shared segmented tabs hold the label directly; older tabs wrapped it in a span.
+      items.map(tab => (tab.querySelector('span:last-child') ?? tab) as HTMLElement).filter(label => label.scrollWidth > label.clientWidth).map(label => label.textContent))
     expect.soft(cut).toEqual([])
     await expect.soft(page.getByText('ε-N 定义的关键：ε 任意给定')).toBeVisible()
   })
@@ -291,7 +284,8 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await open(page, '/chat')
     const greeting = page.getByRole('heading', { level: 1 })
     await shown(page, '/chat', greeting)
-    const title = page.getByText('New chat', { exact: true }).first()
+    // The closed conversation drawer also says "New chat"; measure the visible bar title.
+    const title = page.getByText('New chat', { exact: true }).locator('visible=true').first()
     const [heading, bar] = [await greeting.boundingBox(), await title.boundingBox()]
     // The greeting starts below the bar's title instead of running up under it.
     expect.soft(heading && bar && heading.y >= bar.y + bar.height).toBe(true)
