@@ -3,10 +3,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
+import { Lock, PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useAuthStatus } from "@/hooks/useAuthStatus";
+import { useCapabilityAccess } from "@/components/access/CapabilityAccessContext";
 import { assetPath } from "@/lib/workspace-scope";
 import Tooltip from "@/shared/ui/Tooltip";
 import { NavItem } from "./NavItem";
@@ -53,6 +54,14 @@ export function AppRail({
     </li>
   );
   const toggleLabel = t(compact ? "Expand sidebar" : "Collapse sidebar") as string;
+  // One explanation for every lock in the rail, instead of a row of locks that
+  // each say "contact your administrator" only on hover.
+  const { has } = useCapabilityAccess();
+  const railKeys = [...RAIL_GROUPS.flatMap((group) => (group.id === "ways" ? ways : group.items)), ...RAIL_FOOT];
+  const anyLocked = railKeys.some((key) => {
+    const need = DESTINATIONS[key].requires;
+    return need ? !has(need) : false;
+  });
 
   return (
     <aside
@@ -102,6 +111,17 @@ export function AppRail({
           </div>
         ))}
       </nav>
+
+      {anyLocked && !compact ? (
+        <div role="note" data-testid="rail-locked-note"
+          className="mt-5 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] px-3 py-2.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mb-0.5 flex items-center gap-1.5 font-semibold text-[var(--foreground)]">
+            <Lock size={12} strokeWidth={1.8} aria-hidden="true" />
+            {t("AI features are not on yet")}
+          </p>
+          {t("Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.")}
+        </div>
+      ) : null}
 
       <ul className={`mt-auto flex w-full flex-col gap-1 pb-3.5 pt-6 ${compact ? "items-center" : ""}`}>
         {RAIL_FOOT.filter(visible).map(item)}

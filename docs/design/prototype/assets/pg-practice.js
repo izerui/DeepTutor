@@ -56,10 +56,17 @@ PAGES.practice = {
       return;
     }
     if(!PR.single && !PR.queue.length) {
-      box.innerHTML=`<section class="pr-card card"><h1 class="serif">今天的复习做完了</h1>
+      // Open mistakes lead: one made today is not due until tomorrow, so a bare
+      // "done" would hide it from the learner who just got it wrong.
+      box.innerHTML=MISTAKES.length?`<section class="pr-card card" style="text-align:center"><span style="color:var(--bad)">${ic("flag",26)}</span>
+        <h1 class="serif">还有 ${MISTAKES.length} 道题没做对</h1>
+        <p>今天到期的 3 道复习做完了（答对 ${PR.passed} 道）。趁还记得，现在先把没做对的过一遍；它们也会按复习计划再回来。</p>
+        <div class="row" style="gap:10px;justify-content:center"><button class="btn" data-a="pr-single" data-i="0">现在过一遍</button>
+        <button class="btn ghost" data-a="pr-tab" data-k="wrong">查看错题</button></div>
+        <p class="muted small">下次复习：明天</p></section>`
+      :`<section class="pr-card card"><h1 class="serif">今天的复习做完了</h1>
         <p>完成 3 道题，答对 ${PR.passed} 道，作答 ${PR.attempts} 次。</p>
-        <div class="row" style="gap:10px"><button class="btn" data-a="pr-tab" data-k="wrong">查看错题</button>
-        <button class="btn ghost" data-a="pr-restart">再练一轮</button></div></section>`;
+        <div class="row" style="gap:10px"><button class="btn ghost" data-a="pr-restart">再练一轮</button></div></section>`;
       return;
     }
     const current=PR.single || REVIEW[PR.queue[0]];

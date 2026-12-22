@@ -7315,5 +7315,15 @@
   "Your subjects and their material": "Ваші предмети та їхні матеріали",
   "{{count}} in progress": "Вивчається: {{count}}",
   "{{percent}}% done": "Виконано {{percent}}%",
-  "Notes area": "Нотатки"
+  "Notes area": "Нотатки",
+  "Go through them now": "Пройти їх зараз",
+  "See the mistakes": "Переглянути помилки",
+  "Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.": "Сьогодні немає запланованих повторень. Поки пам’ятаєш, пройди їх зараз; вони також повернуться за планом.",
+  "AI features are not on yet": "Функції ШІ ще не ввімкнено",
+  "Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.": "Пункти із замком використовують ШІ. Вони відкриються, щойно адміністратор увімкне його для твого облікового запису; ринок навчання й нотатки працюють уже зараз.",
+  "Waiting for your administrator": "Очікує на адміністратора",
+  "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "Ця частина використовує ШІ, який ще не ввімкнено для твого облікового запису. Попроси адміністратора ввімкнути його; вона відкриється одразу.",
+  "Browse the learning market meanwhile": "Тим часом переглянути ринок навчання",
+  "Change standard": "Змінити поріг",
+  "Just listed": "Новинка"
 }

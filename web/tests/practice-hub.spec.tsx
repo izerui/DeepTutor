@@ -43,6 +43,10 @@ vi.mock("@/lib/practice-sets-api", async original => ({
   ...(await original<typeof sets>()),
   listAssigned: vi.fn(),
 }));
+vi.mock("@/lib/notebook-api", async original => ({
+  ...(await original<typeof import("@/lib/notebook-api")>()),
+  listNotebookEntries: vi.fn(),
+}));
 initI18n("en");
 
 const entry = (id: number, question: string): NotebookEntry => ({
@@ -147,12 +151,36 @@ it("narrows to one subject from the scope and keeps it in the address", async ()
   expect(replace).toHaveBeenLastCalledWith("/learning/practice?course=calc", { scroll: false });
 });
 
-it("says today's review is done and points to the open mistakes when nothing is due", async () => {
+// Decision 2026-12-22: a mistake made today is not due until tomorrow, so with
+// nothing due but mistakes open, the mistakes lead instead of a bare "done".
+it("leads with the open mistakes when nothing is due and practises them in place", async () => {
+  const notebook = await import("@/lib/notebook-api");
   vi.mocked(api.getPracticeQueue).mockResolvedValue([]);
+  vi.mocked(notebook.listNotebookEntries).mockResolvedValue({ items: [entry(7, "Open one"), entry(8, "Open two")], total: 2 } as never);
+  render(<PracticeRoutePage />);
+  const card = await screen.findByTestId("practice-open-mistakes");
+  expect(within(card).getByText("4 questions still wrong")).toBeVisible();
+  expect(screen.queryByText("Today's review is done")).toBeNull();
+
+  fireEvent.click(within(card).getByRole("button", { name: "See the mistakes" }));
+  expect(replace).toHaveBeenLastCalledWith("/learning/practice?tab=mistakes", { scroll: false });
+
+  fireEvent.click(within(card).getByRole("button", { name: "Go through them now" }));
+  await waitFor(() =>
+    expect(notebook.listNotebookEntries).toHaveBeenCalledWith(expect.objectContaining({ is_correct: false, resolved: false })),
+  );
+  await waitFor(() => expect(vi.mocked(api.getPracticeQuestion).mock.calls.some(([id]) => id === 7)).toBe(true));
+});
+
+it("says today's review is done when nothing is due and no mistake is open", async () => {
+  vi.mocked(api.getPracticeQueue).mockResolvedValue([]);
+  vi.mocked(api.getPracticeSummary).mockResolvedValue({
+    total: 128, mistakes: 9, open_mistakes: 0, due: 0, overdue: 0, reviewed_today: 3,
+    next_due_at: null, day_end: 100, timezone: "UTC",
+  });
   render(<PracticeRoutePage />);
   expect(await screen.findByText("Today's review is done")).toBeVisible();
-  fireEvent.click(await screen.findByRole("button", { name: "4 open mistakes to work on" }));
-  expect(replace).toHaveBeenLastCalledWith("/learning/practice?tab=mistakes", { scroll: false });
+  expect(screen.queryByTestId("practice-open-mistakes")).toBeNull();
 });
 
 it("lists joined practice sets with the best score or the question count", async () => {

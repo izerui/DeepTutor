@@ -10,6 +10,11 @@ const mock = vi.hoisted(() => ({
   sessions: vi.fn(),
   practice: vi.fn(),
 }))
+vi.mock('next/navigation', async importOriginal => ({
+  ...(await importOriginal<typeof import('next/navigation')>()),
+  // Subject cards take their recommended next step through the router.
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn(), prefetch: vi.fn() }),
+}))
 vi.mock('@/lib/practice-api', () => ({ getPracticeSummary: mock.practice }))
 vi.mock('@/lib/courses-api', async importOriginal => ({
   ...(await importOriginal<typeof import('@/lib/courses-api')>()),

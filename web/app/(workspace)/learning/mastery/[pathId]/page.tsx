@@ -18,9 +18,7 @@ import {
   List,
   Loader2,
   PencilRuler,
-  Radio,
   RotateCcw,
-  Sparkles,
   Trash2,
 } from "lucide-react";
 
@@ -505,7 +503,26 @@ export default function MasteryTopicPage() {
                 </p>
               </div>
             </div>
+            <div className="mt-4 flex flex-wrap items-center gap-3" data-testid="mastery-progress">
+              <span className="text-[13px] tabular-nums text-[var(--muted-foreground)]">
+                {topic.map.counts.mastered}/{topic.map.counts.total}{" "}
+                {t("knowledge points")}
+              </span>
+              <span className="h-3 w-px bg-[var(--border)]" aria-hidden="true" />
+              <div className="flex items-center gap-2">
+                <div className="h-1 w-24 overflow-hidden rounded-full bg-[var(--muted)]">
+                  <div
+                    className="h-full rounded-full bg-[var(--success)] transition-[width] duration-500"
+                    style={{ width: `${progress}%` }}
+                  />
+                </div>
+                <span className="text-[13px] font-medium tabular-nums text-[var(--foreground)]">
+                  {progress}%
+                </span>
+              </div>
+            </div>
             <PassStandardControl
+              collapsible
               topic={topic}
               locked={authorLocked}
               onSaved={(next) => {
@@ -535,24 +552,6 @@ export default function MasteryTopicPage() {
                 ))}
               </div>
             )}
-          <div className="mt-4 flex flex-wrap items-center gap-3" data-testid="mastery-progress">
-              <span className="text-[13px] tabular-nums text-[var(--muted-foreground)]">
-                {topic.map.counts.mastered}/{topic.map.counts.total}{" "}
-                {t("knowledge points")}
-              </span>
-              <span className="h-3 w-px bg-[var(--border)]" aria-hidden="true" />
-              <div className="flex items-center gap-2">
-                <div className="h-1 w-24 overflow-hidden rounded-full bg-[var(--muted)]">
-                  <div
-                    className="h-full rounded-full bg-[var(--action)] transition-[width] duration-500"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-                <span className="text-[13px] font-medium tabular-nums text-[var(--foreground)]">
-                  {progress}%
-                </span>
-              </div>
-            </div>
           </div>
           <div data-page-actions className="flex max-w-full shrink-0 flex-wrap items-center gap-2">
             {!authorLocked && !needsRouteRepair && (

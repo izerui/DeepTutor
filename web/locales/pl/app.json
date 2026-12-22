@@ -7315,5 +7315,15 @@
   "Your subjects and their material": "Twoje przedmioty i ich materiały",
   "{{count}} in progress": "W toku: {{count}}",
   "{{percent}}% done": "Ukończono {{percent}}%",
-  "Notes area": "Notatki"
+  "Notes area": "Notatki",
+  "Go through them now": "Przejdź je teraz",
+  "See the mistakes": "Zobacz błędy",
+  "Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.": "Dziś nie ma zaplanowanych powtórek. Póki pamiętasz, przejdź je teraz; wrócą też zgodnie z planem.",
+  "AI features are not on yet": "Funkcje AI nie są jeszcze włączone",
+  "Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.": "Pozycje z kłódką korzystają z AI. Otworzą się, gdy administrator włączy je dla twojego konta; rynek nauki i notatki działają już teraz.",
+  "Waiting for your administrator": "Czeka na administratora",
+  "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "Ta część korzysta z AI, które nie jest jeszcze włączone dla twojego konta. Poproś administratora o włączenie; otworzy się od razu.",
+  "Browse the learning market meanwhile": "W międzyczasie przejrzyj rynek nauki",
+  "Change standard": "Zmień próg",
+  "Just listed": "Nowość"
 }

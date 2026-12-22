@@ -7253,5 +7253,15 @@
   "Your subjects and their material": "Your subjects and their material",
   "{{count}} in progress": "{{count}} in progress",
   "{{percent}}% done": "{{percent}}% done",
-  "Notes area": "Notes"
+  "Notes area": "Notes",
+  "Go through them now": "Go through them now",
+  "See the mistakes": "See the mistakes",
+  "Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.": "Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.",
+  "AI features are not on yet": "AI features are not on yet",
+  "Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.": "Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.",
+  "Waiting for your administrator": "Waiting for your administrator",
+  "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.",
+  "Browse the learning market meanwhile": "Browse the learning market meanwhile",
+  "Change standard": "Change standard",
+  "Just listed": "Just listed"
 }

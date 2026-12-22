@@ -251,7 +251,7 @@ export function DeskStart({ heading }: { heading: boolean }) {
         </div>
       </form>
       {!llm ? (
-        <p className="mt-2 text-[12px] text-[var(--muted-foreground)]">{t("Locked — contact your administrator to get access.")}</p>
+        <p className="mt-2 text-[12px] text-[var(--muted-foreground)]">{t("This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.")}</p>
       ) : spec.examples.length ? (
         <div className="mt-3 flex flex-wrap gap-2">
           {spec.examples.map((key) => (

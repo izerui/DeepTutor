@@ -71,7 +71,7 @@ describe("DeskStart", () => {
     render(<DeskStart heading />);
     const box = screen.getByRole("textbox", { name: "Learn a topic" });
     expect(box).toBeDisabled();
-    expect(screen.getByText("Locked — contact your administrator to get access.")).toBeInTheDocument();
+    expect(screen.getByText("This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.")).toBeInTheDocument();
     fireEvent.keyDown(box, { key: "Enter" });
     expect(fixture.push).not.toHaveBeenCalled();
   });

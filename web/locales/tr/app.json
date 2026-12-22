@@ -7253,5 +7253,15 @@
   "Your subjects and their material": "Derslerin ve materyalleri",
   "{{count}} in progress": "{{count}} devam ediyor",
   "{{percent}}% done": "%{{percent}} tamamlandı",
-  "Notes area": "Notlar"
+  "Notes area": "Notlar",
+  "Go through them now": "Şimdi üzerinden geç",
+  "See the mistakes": "Hataları gör",
+  "Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.": "Bugün tekrar yok. Aklındayken şimdi bir kez üzerinden geç; plana göre yine gelecekler.",
+  "AI features are not on yet": "Yapay zekâ özellikleri henüz açık değil",
+  "Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.": "Kilitli girişler yapay zekâ kullanır. Bir yönetici hesabın için açtığında kullanılabilir; öğrenme pazarı ve notların şimdiden çalışıyor.",
+  "Waiting for your administrator": "Yöneticinin açması bekleniyor",
+  "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "Bu bölüm yapay zekâ kullanır ve hesabında henüz açık değil. Yöneticinden açmasını iste; açıldığı anda kullanılabilir.",
+  "Browse the learning market meanwhile": "Bu arada öğrenme pazarına göz at",
+  "Change standard": "Ölçütü değiştir",
+  "Just listed": "Yeni eklendi"
 }

@@ -7253,5 +7253,15 @@
   "Your subjects and their material": "你的科目和资料",
   "{{count}} in progress": "{{count}} 项在学",
   "{{percent}}% done": "已完成 {{percent}}%",
-  "Notes area": "笔记"
+  "Notes area": "笔记",
+  "Go through them now": "现在过一遍",
+  "See the mistakes": "查看错题",
+  "Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.": "今天没有到期的复习。趁还记得，现在先过一遍；它们也会按复习计划再回来。",
+  "AI features are not on yet": "AI 功能还没开通",
+  "Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.": "带锁的入口要用到 AI，管理员给你的账号开通后就能用。学习市场和笔记现在就能用。",
+  "Waiting for your administrator": "等管理员开通",
+  "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "这部分要用到 AI，你的账号还没开通。请联系管理员开通，开通后这里就能直接使用。",
+  "Browse the learning market meanwhile": "先去逛逛学习市场",
+  "Change standard": "更改标准",
+  "Just listed": "新上架"
 }

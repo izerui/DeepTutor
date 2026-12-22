@@ -31,15 +31,15 @@ export async function loopFlow({ learner }) {
       open_mistakes: "「推荐下一步」变成了未解决的错题：先处理它们，再学新内容。",
     };
 
-    // The ranked next step is shown on the subject card in "My subjects"; the
-    // way into it is the subject page's "Today's list".
+    // The ranked next step is shown on the subject card in "My subjects", and
+    // the line itself is the way in (decision 2026-12-22).
     const card = page.getByTestId("subject-card").filter({ hasText: "高等数学" }).first();
     const showNext = async () => {
       await flow.visit("/courses");
       const ready = card.getByText(T("Recommended next"));
+      // The dev stage sometimes leaves a first load blank (language bundle);
+      // production does not need this.
       if (!await ready.waitFor({ timeout: 60000 }).then(() => true, () => false)) {
-        const html = await page.evaluate(() => document.body?.innerHTML || "").catch(() => "");
-        console.log(`DIAG /courses blank after 60s: body ${html.length} chars: ${html.replace(/\s+/g, " ").slice(0, 1500)}`);
         await page.reload({ waitUntil: "load" });
         await ready.waitFor({ timeout: 240000 });
       }
@@ -47,12 +47,7 @@ export async function loopFlow({ learner }) {
     };
     await showNext();
     await flow.say("小林给自己建了一个科目「高等数学」，里面挂着精通之路「导数入门」。科目卡片上的「推荐下一步」是继续学这条路。", { feature: "科目 · 下一步", hold: 3500 });
-    await flow.click(card.getByRole("link", { name: T("Start studying this subject"), exact: true }));
-    await flow.click(page.getByRole("button", { name: T("Today's list"), exact: true }).first());
-    const list = page.getByRole("dialog");
-    await list.getByRole("button", { name: T("Continue"), exact: true }).first().waitFor({ timeout: 30000 });
-    await flow.say("进入科目页，打开「今天的清单」，第一项就是继续这条精通之路。", { hold: 3000 });
-    await flow.click(list.getByRole("button", { name: T("Continue"), exact: true }).first());
+    await flow.click(card.getByTestId("subject-next-step"));
     const box = page.locator("textarea").first();
     await box.waitFor({ timeout: 240000 });
     // "Keep going" pre-fills the composer once the session loads; clear it so
@@ -60,7 +55,7 @@ export async function loopFlow({ learner }) {
     await page.waitForFunction(() => (document.querySelector("textarea")?.value || "").length > 0, null, { timeout: 30000 }).catch(() => {});
     await page.waitForTimeout(1500);
     await box.fill("");
-    await flow.say("点「继续」进入精通之路的学习对话，导师在这里讲解和出题。", { feature: "精通之路" });
+    await flow.say("点一下「推荐下一步」，直接进入精通之路的学习对话，导师在这里讲解和出题。", { feature: "精通之路" });
     await flow.send("请出一道题考考我");
     await page.getByText("x 的四次方在 x=1 处的导数是多少？").last().waitFor({ timeout: 120000 });
     await page.waitForTimeout(1500);

@@ -4,7 +4,7 @@ const LG = {
   map: "normal", // normal | empty | loading | error（原型开关）
   showArch: false,
   menu: -1,
-  subs: SUBJECTS.map((s) => ({ ...s, desc: { calc: "考研数学一，目标 130 分", linear: "考研数学一 · 线代部分", eng: "英语一，阅读拿满" }[s.k], next: { calc: ["warn", "到期复习 2 道"], linear: ["warn", "到期复习 1 道"], eng: ["bad", "处理 1 道未结错题"] }[s.k] })),
+  subs: SUBJECTS.map((s) => ({ ...s, desc: { calc: "考研数学一，目标 130 分", linear: "考研数学一 · 线代部分", eng: "英语一，阅读拿满" }[s.k], next: { calc: ["warn", "到期复习 2 道", "practice", "开始复习"], linear: ["warn", "到期复习 1 道", "practice", "开始复习"], eng: ["bad", "处理 1 道未结错题", "practice", "逐题过一遍"] }[s.k] })),
   arch: [{ k: "research", n: "概率论（暑期预习）", s: "精通之路 4/10 关 · 9 月归档" }],
 };
 
@@ -57,7 +57,12 @@ const LG_ACT = [
   .lg-subs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
   .lg-sub{padding:18px;display:flex;flex-direction:column;gap:10px;position:relative}
   .lg-sub .nm{font-family:var(--serif);font-size:19px;font-weight:700;line-height:1.25}
-  .lg-sub .rec{display:flex;align-items:center;gap:6px;font-size:13px;background:var(--inset);border:1px solid var(--line2);border-radius:10px;padding:7px 10px}
+  .lg-sub .rec{display:flex;align-items:center;gap:6px;width:100%;font:inherit;font-size:13px;text-align:left;color:inherit;background:var(--inset);border:1px solid var(--line2);border-radius:10px;padding:7px 10px;cursor:pointer;transition:background .15s,border-color .15s}
+  .lg-sub .rec b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .lg-sub .rec .go{flex:none;display:inline-flex;align-items:center;gap:3px;font-size:12px;font-weight:500;color:var(--ink)}
+  .lg-sub .rec:hover{background:var(--hover,var(--line2));border-color:var(--line)}
+  .lg-sub .rec:hover .go svg{transform:translateX(2px)}
+  .lg-sub .rec .go svg{transition:transform .15s}
   .lg-sub .rec b{font-weight:600}
   .lg-sub .prog{width:100%}
   .lg-sub .acts{display:flex;gap:6px;margin-top:auto}
@@ -210,7 +215,7 @@ PAGES.learning = {
       <img class="subject-cover" src="assets/${coverFor(s.k)}.webp" alt="">
       <div><div class="nm">${s.n}</div><div class="muted small">${s.desc || "刚创建"}</div></div>
       <div><div class="row muted small" style="justify-content:space-between;margin-bottom:5px"><span>${s.s}</span><span>${s.pct}%</span></div><div class="prog"><i style="width:${s.pct}%"></i></div></div>
-      <div class="rec"><span class="muted">推荐下一步</span><b class="${s.next[0] === "bad" ? "" : ""}" style="color:${s.next[0] === "bad" ? "var(--bad)" : s.next[0] === "warn" ? "var(--warnt)" : "var(--ink)"}">${s.next[1]}</b></div>
+      <button class="rec" data-a="go" data-p="${s.next[2]}" title="点这里直接去做"><span class="muted">推荐下一步</span><b style="color:${s.next[0] === "bad" ? "var(--bad)" : s.next[0] === "warn" ? "var(--warnt)" : "var(--ink)"}">${s.next[1]}</b><span class="go">${s.next[3]}${ic("chev", 13)}</span></button>
       <div class="acts"><button class="btn sm" data-a="lg-open" data-i="${i}">开始科目学习</button><button class="btn sm ghost" data-a="go" data-p="chat" title="新建科目聊天">${ic("chat", 14)}聊天</button></div>
     </div>`).join("");
     document.getElementById("lg-archbox").innerHTML = LG.showArch ? `<div class="card lg-arch rise" style="overflow:hidden">${LG.arch.length ? LG.arch.map((a, i) => `<div class="lg-act">${av(a.k, 32)}<div style="flex:1"><div class="t">${a.n}</div><div class="muted small">${a.s}</div></div><span class="tag line">已归档</span><button class="btn sm ghost" data-a="lg-restore" data-i="${i}">从归档恢复</button></div>`).join("") : `<div class="muted" style="padding:16px 18px">没有归档的科目。</div>`}</div>` : "";

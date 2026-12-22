@@ -53,3 +53,14 @@ it("keeps the choice and says so when saving fails", async () => {
   expect(onSaved).not.toHaveBeenCalled();
   expect(screen.getByRole("radio", { name: "Strict" })).toHaveAttribute("aria-checked", "true");
 });
+
+it("folds to one summary line on the path page and opens to the choice", async () => {
+  // Prototype learn.html: the pass standard is a section with a one-line summary.
+  render(<PassStandardControl collapsible topic={topic("strict")} locked={false} onSaved={vi.fn()} />);
+  expect(screen.getByTestId("pass-standard-summary")).toHaveTextContent("Strict");
+  expect(screen.queryByRole("radio")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: /Change standard/ }));
+  expect(screen.getByRole("radio", { name: "Strict" })).toHaveAttribute("aria-checked", "true");
+  fireEvent.click(screen.getByRole("button", { name: /Done/ }));
+  expect(screen.queryByRole("radio")).toBeNull();
+});

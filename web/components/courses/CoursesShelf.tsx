@@ -3,10 +3,12 @@
 import { PageHeader, pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { setPendingPrompt } from "@/lib/pending-prompt";
 import { browserPath } from "@/lib/workspace-scope";
 import {
   Archive,
+  ArrowRight,
   BookOpen,
   CircleAlert,
   Layers,
@@ -333,6 +335,10 @@ function SubjectCard({
   };
   const menuItem = "flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-[13px] hover:bg-[var(--muted)]";
   const [state, setState] = useState<CourseState | null>(null);
+  const router = useRouter();
+  // Client navigation loads the destination's chunk first; without this the
+  // click feels dead for a moment.
+  const [going, setGoing] = useState(false);
   useEffect(() => {
     let alive = true;
     getCourseState(course.id)
@@ -411,12 +417,37 @@ function SubjectCard({
           </div>
         </div>
       )}
-      {shown && (
-        <p className="flex min-w-0 items-baseline gap-2 rounded-sm border border-[var(--border-soft)] bg-[var(--inset)] px-3 py-2 text-[13px]">
-          <span className="shrink-0 text-[var(--muted-foreground)]">{t("Recommended next")}</span>
-          <span className={`truncate font-semibold ${tone}`}>{counted ? shown.detail : shown.headline}</span>
-        </p>
-      )}
+      {shown && (() => {
+        const what = counted ? shown.detail : shown.headline;
+        const body = (
+          <>
+            <span className="shrink-0 text-[var(--muted-foreground)]">{t("Recommended next")}</span>
+            <span className={`min-w-0 flex-1 truncate font-semibold ${tone}`}>{what}</span>
+          </>
+        );
+        const rowClass = "flex w-full min-w-0 items-center gap-2 rounded-sm border border-[var(--border-soft)] bg-[var(--inset)] px-3 py-2 text-left text-[13px]";
+        // The recommendation is also the way in: one click lands where it points,
+        // already asking the right question (same hand-off as the subject page).
+        return shown.action ? (
+          <button type="button" data-testid="subject-next-step" disabled={going}
+            aria-label={`${t("Recommended next")}: ${what} · ${shown.action.label}`}
+            onClick={() => {
+              if (!shown.action || going) return;
+              setGoing(true);
+              if (shown.action.prompt) setPendingPrompt(shown.action.prompt, shown.action.scope);
+              router.push(shown.action.href);
+            }}
+            className={`${rowClass} group transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-60`}>
+            {body}
+            <span className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-[var(--foreground)]">
+              {going ? t("Opening") : shown.action.label}
+              <ArrowRight size={13} aria-hidden className="transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </button>
+        ) : (
+          <p className={rowClass}>{body}</p>
+        );
+      })()}
       {course.resources.length === 0 ? (
         <p className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">{t("Nothing attached yet")}</p>
       ) : (

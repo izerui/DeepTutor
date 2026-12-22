@@ -125,6 +125,18 @@ describe("AppRail", () => {
     expect(screen.queryByRole("link", { name: "Books" })).toBeNull();
     expect(screen.getByText("Books").closest("[aria-disabled]")).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("link", { name: "Learning market" })).toBeInTheDocument();
+    // One note explains every lock, instead of a tooltip per entry.
+    expect(screen.getAllByTestId("rail-locked-note")).toHaveLength(1);
+    expect(screen.getByRole("note")).toHaveTextContent("AI features are not on yet");
+  });
+
+  it("shows no lock note when every entry is open, or when the rail is folded", () => {
+    const open = render(<AppRail compact={false} canExpand />);
+    expect(screen.queryByTestId("rail-locked-note")).toBeNull();
+    open.unmount();
+    fixture.llm = false;
+    render(<AppRail compact canExpand />);
+    expect(screen.queryByTestId("rail-locked-note")).toBeNull();
   });
 
   it("names the active workspace and switches on the same page", () => {

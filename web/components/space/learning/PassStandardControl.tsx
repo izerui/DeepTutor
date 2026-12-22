@@ -1,6 +1,6 @@
 "use client";
 
-import { Loader2 } from "lucide-react";
+import { ChevronDown, Loader2 } from "lucide-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -37,12 +37,17 @@ export function PassStandardControl({
   topic,
   locked,
   onSaved,
+  collapsible = false,
 }: {
   topic: MasteryTopic;
   locked: boolean;
   onSaved: (next: MasteryTopic) => void;
+  /** One summary line that opens to the full choice (prototype learn.html
+   *  「通过标准」 section): a setting changed rarely should not lead the page. */
+  collapsible?: boolean;
 }) {
   const { t } = useTranslation();
+  const [open, setOpen] = useState(!collapsible);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const current = topic.pass_standard ?? "strict";
@@ -60,6 +65,24 @@ export function PassStandardControl({
       setBusy(false);
     }
   };
+
+  if (!open)
+    return (
+      <div className="mt-3 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[12px]" data-testid="pass-standard-summary">
+        <span className="font-medium text-[var(--foreground)]">{t("Pass standard")}</span>
+        <span className="rounded-xs bg-[var(--muted)] px-2 py-0.5 font-medium text-[var(--foreground)]">{t(selected.label)}</span>
+        <span className="min-w-0 text-[var(--muted-foreground)]">{t(selected.hint)}</span>
+        <button
+          type="button"
+          aria-expanded={false}
+          onClick={() => setOpen(true)}
+          className="inline-flex items-center gap-0.5 rounded-xs px-1 font-medium text-[var(--foreground)] underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+        >
+          {locked ? t("Details") : t("Change standard")}
+          <ChevronDown size={13} aria-hidden="true" />
+        </button>
+      </div>
+    );
 
   return (
     <div className="mt-3 flex flex-col gap-1.5 text-[12px]">
@@ -98,6 +121,17 @@ export function PassStandardControl({
           </div>
         )}
         {busy && <Loader2 aria-hidden="true" className="h-3.5 w-3.5 animate-spin text-[var(--muted-foreground)]" />}
+        {collapsible && (
+          <button
+            type="button"
+            aria-expanded
+            onClick={() => setOpen(false)}
+            className="inline-flex items-center gap-0.5 rounded-xs px-1 font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          >
+            {t("Done")}
+            <ChevronDown size={13} aria-hidden="true" className="rotate-180" />
+          </button>
+        )}
       </div>
       <p className="text-[12px] text-[var(--muted-foreground)]">
         {t(selected.hint)} {t(selected.explain)}

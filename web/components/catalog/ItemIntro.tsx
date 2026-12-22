@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import { PAGE_TITLE_CLASS, pageActionClass } from "@/components/layout/FeaturePage";
 import { MoreMenu } from "@/shared/ui/MoreMenu";
+import { TutorFace, faceForKey } from "@/components/common/TutorFace";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
   CATALOG_KINDS,
@@ -156,7 +157,11 @@ export default function ItemIntro() {
       {/* Template C (navigation-and-layout §5): title, status and progress; one
           primary on the right of the header row, favorite beside it, the rest in "⋯". */}
       <header data-page-header className="dt-page-header mb-6 flex min-w-0 flex-col gap-4">
-        <div className="min-w-0 space-y-2">
+        {/* Prototype market-detail.html `.md-hero`: the same face as its market
+            card, so the learner recognises what they clicked. */}
+        <div className="flex min-w-0 items-start gap-4">
+        <TutorFace kind={faceForKey(`${item.kind}:${item.id}`)} size={72} />
+        <div className="min-w-0 flex-1 space-y-2">
           <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
             <span>{kindLabel(item.kind, t)}</span>
             {item.status !== "listed" && (
@@ -166,7 +171,12 @@ export default function ItemIntro() {
           <h1 className={PAGE_TITLE_CLASS}>{item.title}</h1>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-[var(--muted-foreground)]">
             <Link href={authorHref(item.owner_id)} className="text-[var(--primary)] hover:underline">{authorLabel(item, t)}</Link>
-            <span className="inline-flex items-center gap-1"><Users size={12} aria-hidden />{t("{{count}} learners", { count: item.learners ?? 0 })}</span>
+            {/* Nobody yet reads as new, not as a zero (prototype shows counts only when there are some). */}
+            {(item.learners ?? 0) > 0 ? (
+              <span className="inline-flex items-center gap-1"><Users size={12} aria-hidden />{t("{{count}} learners", { count: item.learners ?? 0 })}</span>
+            ) : item.status === "listed" ? (
+              <span className="inline-flex items-center gap-1" data-testid="intro-new"><Users size={12} aria-hidden />{t("Just listed")}</span>
+            ) : null}
             {item.rating != null && (item.rating_count ?? 0) > 0 && (
               <span className="inline-flex items-center gap-1" data-testid="intro-rating">
                 <Star size={12} aria-hidden className="text-warning" fill="currentColor" />
@@ -177,6 +187,7 @@ export default function ItemIntro() {
             {item.joined === "course" && !item.closed ? <span>{t("Joined through a course")}</span> : null}
             {item.reported && <span data-testid="item-reported">{t("Reported. An administrator will look at it.")}</span>}
           </p>
+        </div>
         </div>
         <div data-page-actions className="flex max-w-full shrink-0 flex-wrap items-center gap-2">
           {/* Spec 2026-11-11 §5: one does not keep one's own content in one's favorites. */}
@@ -219,13 +230,14 @@ export default function ItemIntro() {
         />
       )}
       {item.mine && managing && <ListingPanel kind={item.kind} itemId={item.id} onChanged={load} />}
+      {/* What it is comes first; the author's numbers after it. */}
+      {item.summary && <p className="whitespace-pre-line text-[14px] leading-relaxed text-[var(--foreground)]">{item.summary}</p>}
       {item.stats && <StatsCard item={item} stats={item.stats} />}
 
       {hasLearners && (item.mine || item.joined) && (
         <AnnouncementsPanel kind={item.kind as ReportKind} itemId={item.id} canPost={item.mine} />
       )}
 
-      {item.summary && <p className="whitespace-pre-line text-[13.5px] leading-relaxed">{item.summary}</p>}
 
       <section aria-label={t("Preview")}>
         <CatalogPreview kind={item.kind} itemId={item.id} preview={item.preview ?? {}} canTry={Boolean(item.can_try)} />

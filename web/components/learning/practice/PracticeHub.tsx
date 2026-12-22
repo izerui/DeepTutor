@@ -15,7 +15,8 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import Modal from '@/components/common/Modal'
-import { PageContainer } from '@/components/layout/FeaturePage'
+import { PageContainer, pageActionClass } from '@/components/layout/FeaturePage'
+import { listNotebookEntries } from '@/lib/notebook-api'
 import { SegmentedTabs } from '@/components/ui/SegmentedTabs'
 import { LoadingCard, LoadingRows } from '@/shared/ui/LoadingRows'
 import { Skeleton } from '@/shared/ui/Skeleton'
@@ -352,10 +353,27 @@ function TodayReview({
   const [queue, setQueue] = useState<PracticeRef[] | null>(() => (linked ? [{ id: questionId }] : null))
   const [error, setError] = useState('')
   const [round, setRound] = useState(0)
+  // Open mistakes are practised from here too: a mistake made today is not due
+  // until tomorrow, and "done" alone hides it from the learner who just made it.
+  const [mistakeIds, setMistakeIds] = useState<number[] | null>(null)
+  const [startingMistakes, setStartingMistakes] = useState(false)
   const nextRound = () => {
     setQueue(null)
     setError('')
+    setMistakeIds(null)
     setRound(value => value + 1)
+  }
+  const practiseMistakes = () => {
+    if (startingMistakes) return
+    setStartingMistakes(true)
+    listNotebookEntries({ is_correct: false, resolved: false, course_id: courseId || undefined, limit: 20 })
+      .then(res => {
+        const ids = res.items.map(item => item.id)
+        if (ids.length) setMistakeIds(ids)
+        else onOpenMistakes()
+      })
+      .catch(err => setError(err instanceof Error ? err.message : String(err)))
+      .finally(() => setStartingMistakes(false))
   }
   useEffect(() => {
     let active = true
@@ -380,27 +398,48 @@ function TodayReview({
   }, [courseId, workspace, round, linked])
 
   if (error) return <LearningErrorState message={error} onRetry={nextRound} />
+  if (mistakeIds)
+    return (
+      <PracticeSession
+        ids={mistakeIds}
+        onClose={() => {
+          nextRound()
+          onChanged()
+        }}
+      />
+    )
   if (!queue) return <LoadingRows><LoadingCard lines={2} /></LoadingRows>
   if (!queue.length) {
     const open = summary?.open_mistakes ?? 0
+    const nextDue = summary?.next_due_at
+      ? t('Next review: {{date}}', { date: reviewDay(summary.next_due_at) })
+      : t('Questions you get wrong come back here the next day.')
+    if (open > 0)
+      return (
+        <div className="rounded-2xl border border-border bg-card px-6 py-12 text-center" data-testid="practice-open-mistakes">
+          <Flag className="mx-auto mb-4 text-[var(--destructive)]" size={28} />
+          <h2 className="font-serif text-2xl font-semibold">
+            {t('{{count}} questions still wrong', { count: open })}
+          </h2>
+          <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
+            {t('Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.')}
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+            <button type="button" onClick={practiseMistakes} disabled={startingMistakes} className={pageActionClass('primary')}>
+              {startingMistakes ? t('Opening') : t('Go through them now')}
+            </button>
+            <button type="button" onClick={onOpenMistakes} className={pageActionClass('secondary')}>
+              {t('See the mistakes')}
+            </button>
+          </div>
+          <p className="mt-4 text-[12px] text-muted-foreground">{nextDue}</p>
+        </div>
+      )
     return (
       <div className="rounded-2xl border border-border bg-card px-6 py-12 text-center">
         <CheckCircle2 className="mx-auto mb-4 text-[var(--success)]" size={30} />
         <h2 className="font-serif text-2xl font-semibold">{t("Today's review is done")}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          {summary?.next_due_at
-            ? t('Next review: {{date}}', { date: reviewDay(summary.next_due_at) })
-            : t('Questions you get wrong come back here the next day.')}
-        </p>
-        {open > 0 && (
-          <button
-            type="button"
-            onClick={onOpenMistakes}
-            className="mt-6 rounded-full border border-border bg-[var(--card)] px-5 py-2.5 text-sm hover:bg-[var(--secondary)]"
-          >
-            {t('{{count}} open mistakes to work on', { count: open })}
-          </button>
-        )}
+        <p className="mt-2 text-sm text-muted-foreground">{nextDue}</p>
       </div>
     )
   }

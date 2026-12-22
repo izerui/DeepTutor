@@ -7282,5 +7282,15 @@
   "Your subjects and their material": "Le tue materie e il loro materiale",
   "{{count}} in progress": "{{count}} in corso",
   "{{percent}}% done": "{{percent}}% completato",
-  "Notes area": "Appunti"
+  "Notes area": "Appunti",
+  "Go through them now": "Ripassale ora",
+  "See the mistakes": "Vedi gli errori",
+  "Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.": "Oggi non ci sono ripassi in scadenza. Finché sono freschi, ripassali ora; torneranno anche secondo il programma.",
+  "AI features are not on yet": "Le funzioni IA non sono ancora attive",
+  "Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.": "Le voci con il lucchetto usano l’IA. Si aprono quando un amministratore la attiva per il tuo account; il mercato e i tuoi appunti funzionano già.",
+  "Waiting for your administrator": "In attesa dell’amministratore",
+  "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "Questa parte usa l’IA, non ancora attiva per il tuo account. Chiedi all’amministratore di attivarla; si aprirà subito dopo.",
+  "Browse the learning market meanwhile": "Intanto esplora il mercato",
+  "Change standard": "Cambia criterio",
+  "Just listed": "Appena pubblicato"
 }

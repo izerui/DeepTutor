@@ -7224,5 +7224,15 @@
   "Your subjects and their material": "과목과 자료",
   "{{count}} in progress": "{{count}}개 진행 중",
   "{{percent}}% done": "{{percent}}% 완료",
-  "Notes area": "노트"
+  "Notes area": "노트",
+  "Go through them now": "지금 다시 풀기",
+  "See the mistakes": "틀린 문제 보기",
+  "Nothing is due for review today. While they are fresh, go through them once now; they also come back on schedule.": "오늘 예정된 복습은 없습니다. 기억이 생생할 때 지금 한 번 풀어 보세요. 복습 일정에 따라 다시 나옵니다.",
+  "AI features are not on yet": "AI 기능이 아직 켜지지 않았습니다",
+  "Entries with a lock use AI. They open once an administrator turns it on for your account; the learning market and your notes work now.": "자물쇠가 있는 항목은 AI를 사용합니다. 관리자가 계정에 켜 주면 열립니다. 학습 마켓과 노트는 지금 바로 쓸 수 있습니다.",
+  "Waiting for your administrator": "관리자 승인 대기 중",
+  "This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.": "이 기능은 AI를 사용하는데, 계정에 아직 켜져 있지 않습니다. 관리자에게 켜 달라고 요청하세요. 켜지면 바로 열립니다.",
+  "Browse the learning market meanwhile": "그동안 학습 마켓 둘러보기",
+  "Change standard": "기준 변경",
+  "Just listed": "새로 등록됨"
 }

@@ -7,6 +7,16 @@ import { listCourses } from "@/lib/courses-api";
 
 initI18n("en");
 
+const push = vi.fn();
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push, replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
+const setPendingPrompt = vi.fn();
+vi.mock("@/lib/pending-prompt", () => ({
+  setPendingPrompt: (...args: unknown[]) => setPendingPrompt(...args),
+}));
+
 vi.mock("@/lib/courses-api", () => ({
   DEFAULT_COURSE_COLORS: ["#C65D2E"],
   listCourses: vi.fn(() =>
@@ -80,6 +90,27 @@ describe("subject card", () => {
     expect(within(card).getByText("2 reviews due")).toBeTruthy();
     expect(within(card).getByRole("link", { name: "Start studying this subject" }).getAttribute("href")).toBe("/courses/c1");
     expect(within(card).getByRole("link", { name: "Chat" }).getAttribute("href")).toContain("course=c1");
+  });
+
+  // Decision 2026-12-22: the recommendation is also the way in.
+  it("takes the recommended next step in one click, with its opening line", async () => {
+    const api = await import("@/lib/courses-api");
+    vi.mocked(listCourses).mockResolvedValueOnce([
+      { id: "c1", name: "Calculus", description: "", color: "#C65D2E", status: "active", resources: [{ kind: "mastery_path", id: "p1" }] },
+    ] as never);
+    vi.mocked(api.getCourseState).mockResolvedValueOnce({
+      mastery: { paths: [] },
+      next_steps: [{ kind: "continue_path", path_id: "p1", name: "Limits", done: 1, total: 4, weak_point: "" }],
+    } as never);
+    render(<CoursesShelf />);
+
+    const step = await screen.findByTestId("subject-next-step");
+    expect(step.getAttribute("aria-label")).toContain("Keep going");
+    fireEvent.click(step);
+    expect(setPendingPrompt).toHaveBeenCalledWith("Continue this path from where I stopped.", "mastery_path");
+    expect(push).toHaveBeenCalledTimes(1);
+    expect(push.mock.calls[0][0]).toContain("p1");
+    expect(push.mock.calls[0][0]).toContain("course=c1");
   });
 });
 
