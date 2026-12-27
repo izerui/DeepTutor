@@ -51,16 +51,16 @@ try {
   }));
   const sourceRoute = `/notebooks/${source.id}?record=${record.id}&${scope}`;
   await visit(sourceRoute);
-  await page.getByRole("button", { name: "Edit record", exact: true }).waitFor({ timeout: 240000 });
-  await page.getByRole("button", { name: "Edit record", exact: true }).click();
-  const body = page.getByRole("textbox", { name: "Body", exact: true });
-  assert.equal(await body.getAttribute("readonly"), "");
-  assert.equal(await body.inputValue(), original);
-  await page.getByRole("textbox", { name: "Record title", exact: true }).fill("Renamed source");
-  await page.getByRole("textbox", { name: "Short summary", exact: true }).fill("A learner's summary");
+  // The record's detail beside the list is where its title and summary are edited; the body is only read.
+  const title = page.getByRole("textbox", { name: "Title (editable)", exact: true });
+  await title.waitFor({ timeout: 240000 });
+  await page.getByText(original, { exact: true }).waitFor();
+  assert.equal(await page.getByRole("textbox", { name: /Body/ }).count(), 0);
+  await title.fill("Renamed source");
+  await page.getByRole("textbox", { name: "Summary (editable)", exact: true }).fill("A learner's summary");
   const save = page.waitForResponse(response =>
     response.request().method() === "PUT" && response.url().includes(`/records/${record.id}`));
-  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await page.getByRole("button", { name: "Save title and summary", exact: true }).click();
   assert.equal((await save).status(), 200);
   let saved = (await json(await api.get(`${front}/api/notebooks/${source.id}?${scope}`))).records[0];
   assert.equal(saved.output, original);

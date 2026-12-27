@@ -31,7 +31,7 @@ export async function notesFlow({ learner }) {
 
     const page = await flow.open(learner);
     await flow.visit(`/notebooks/${notebook.id}?record=${record.id}`);
-    await page.getByRole("button", { name: T("Edit record"), exact: true }).waitFor({ timeout: 240000 });
+    await page.getByRole("textbox", { name: T("Title (editable)"), exact: true }).waitFor({ timeout: 240000 });
     await flow.say("聊天里有用的回答可以收藏。收藏保留原文，不能改，标题和摘要可以改。", { feature: "收藏" });
     await flow.click(page.getByRole("button", { name: T("Add to a note"), exact: true }));
     const target = page.getByRole("combobox", { name: T("Target page") });

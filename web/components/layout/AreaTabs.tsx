@@ -97,7 +97,7 @@ export function AreaTabs({ area }: { area: DestinationKey }) {
           key,
           label: t(page.tab ?? page.label),
           href: page.href,
-          active: page.href === pathname || (key === "reading" && pathname.startsWith("/learning/")),
+          active: page.href === pathname || Boolean(page.also?.test(pathname)) || (key === "reading" && pathname.startsWith("/learning/")),
         };
       })}
     />
