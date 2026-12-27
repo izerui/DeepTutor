@@ -19,7 +19,6 @@ const push = vi.fn();
 vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ push }), useSearchParams: () => new URLSearchParams() }));
 
 import { AiUsageNote } from "@/components/home/AiUsage";
-import { SimilarQuestionsButton } from "@/components/learning/practice/SimilarQuestions";
 import { AttemptReview, OptionBars } from "@/components/practice-sets/SetReview";
 import { DESTINATIONS } from "@/components/layout/nav-model";
 
@@ -77,12 +76,3 @@ it("tells a limited learner how much AI is left, and nothing without a limit", a
   expect(screen.queryByRole("status")).toBeNull();
 });
 
-it("turns chosen mistakes into new questions and starts practising them", async () => {
-  workbench.similarQuestions.mockResolvedValue({ entry_ids: [11, 12, 13], title: "Remedial" });
-  const made = vi.fn();
-  render(<SimilarQuestionsButton ids={[1, 2]} disabled={false} onMade={made} />);
-  fireEvent.change(screen.getByLabelText("How many new questions"), { target: { value: "3" } });
-  fireEvent.click(screen.getByRole("button", { name: "New questions like these" }));
-  await waitFor(() => expect(made).toHaveBeenCalledWith([11, 12, 13]));
-  expect(workbench.similarQuestions).toHaveBeenCalledWith([1, 2], 3, "en");
-});

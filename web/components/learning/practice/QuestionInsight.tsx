@@ -1,7 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useId, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { DetailSection } from '@/shared/ui/ListDetail'
 import { getPracticeInsight, type PracticeInsight } from '@/lib/practice-api'
 
 /** "November 20": a day in the question's history. */
@@ -45,11 +46,14 @@ export function QuestionInsight({
   workspaceId,
   revision = 0,
   onLoaded,
+  inDetail = false,
 }: {
   id: number
   workspaceId?: string
   revision?: number
   onLoaded?: (insight: PracticeInsight) => void
+  /** Sections of a list page's detail column instead of cards of their own. */
+  inDetail?: boolean
 }) {
   const { t, i18n } = useTranslation()
   const reviewDay = useReviewDay()
@@ -75,7 +79,7 @@ export function QuestionInsight({
 
   if (failed)
     return (
-      <p className="rounded-lg border border-border bg-card p-5 text-sm text-muted-foreground">
+      <p className={inDetail ? 'border-b border-[var(--border-soft)] px-5 py-4 text-[13px] text-muted-foreground' : 'rounded-lg border border-border bg-card p-5 text-sm text-muted-foreground'}>
         {t('The history of this question could not be loaded.')}
       </p>
     )
@@ -85,12 +89,10 @@ export function QuestionInsight({
   const mastery = insight.mastery
   const origin = mastery?.source === 'path' ? mastery : null
   const past = insight.timeline
+  const Part = inDetail ? DetailSection : InsightCard
   return (
-    <div className="space-y-4">
-      <section aria-labelledby={`origin-${id}`} className="rounded-lg border border-border bg-card p-5">
-        <h3 id={`origin-${id}`} className="mb-3 text-[12px] text-muted-foreground">
-          {t('Where this question came from')}
-        </h3>
+    <div className={inDetail ? 'border-b border-[var(--border-soft)]' : 'space-y-4'}>
+      <Part title={t('Where this question came from')}>
         <p className="text-[14px] font-semibold">
           {origin
             ? t('Mastery Path · level {{n}}', { n: origin.ordinal })
@@ -154,12 +156,9 @@ export function QuestionInsight({
             </div>
           </li>
         </ol>
-      </section>
+      </Part>
 
-      <section aria-labelledby={`mastery-${id}`} className="rounded-lg border border-border bg-card p-5">
-        <h3 id={`mastery-${id}`} className="mb-3 text-[12px] text-muted-foreground">
-          {t('Knowledge point')}
-        </h3>
+      <Part title={t('Knowledge point')}>
         {mastery ? (
           <>
             <div className="flex items-center justify-between gap-3">
@@ -206,7 +205,17 @@ export function QuestionInsight({
             })}
           </p>
         )}
-      </section>
+      </Part>
     </div>
+  )
+}
+
+function InsightCard({ title, children }: { title: ReactNode; children: ReactNode }) {
+  const heading = useId()
+  return (
+    <section aria-labelledby={heading} className="rounded-lg border border-border bg-card p-5">
+      <h3 id={heading} className="mb-3 text-[12px] text-muted-foreground">{title}</h3>
+      {children}
+    </section>
   )
 }

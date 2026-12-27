@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 import SpaceQuestionsPage from "@/app/(utility)/space/questions/page";
 import { initI18n } from "@/i18n/init";
@@ -11,14 +11,19 @@ vi.mock("next/navigation", () => ({ usePathname: () => '/',
 }));
 vi.mock("@/components/space/question-bank", () => ({
   QuestionBankSection: ({
-    mistakesOnly,
+    header,
+    initialScope,
+    courseId,
     onPractice,
   }: {
-    mistakesOnly: boolean;
+    header: React.ReactNode;
+    initialScope?: { kind: string };
+    courseId?: string;
     onPractice?: (ids: number[]) => void;
   }) => (
     <div>
-      {mistakesOnly ? "Stored mistakes" : "Stored questions"}
+      {header}
+      {initialScope?.kind === "unresolved" ? "Stored mistakes" : "Stored questions"} <i>{courseId}</i>
       {onPractice && <button onClick={() => onPractice([1])}>Practice this page</button>}
     </div>
   ),
@@ -61,30 +66,22 @@ beforeEach(() => {
   });
 });
 
-it("keeps Learning Space in its own collection route with scoped imports and no daily review panels", async () => {
+it("keeps the question bank on its own route: its two lists and imports, without reviews or statistics", async () => {
   render(<SpaceQuestionsPage />);
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Question Bank");
-  expect(await screen.findByRole("tab", { name: "Mistakes42" })).toHaveAttribute(
-    "aria-selected",
-    "true"
-  );
-  expect(screen.getByText("Stored mistakes")).toBeVisible();
-  expect(screen.queryByRole("region", { name: "Practice activity" })).not.toBeInTheDocument();
-  expect(screen.queryByRole("region", { name: "Today's review" })).not.toBeInTheDocument();
-  expect(screen.getByRole("button", { name: "Practice this page" })).toBeVisible();
+  const tabs = within(screen.getByRole("tablist", { name: "Question Bank" }));
+  // Older links name the list with ``?view=``.
+  expect(await tabs.findByRole("tab", { name: /Not right yet\s*42/ })).toHaveAttribute("aria-selected", "true");
+  expect(tabs.getAllByRole("tab")).toHaveLength(2);
+  expect(screen.getByText(/Stored mistakes/)).toBeVisible();
+  expect(screen.getByText("course-a")).toBeVisible();
   expect(api.getPracticeAnalytics).not.toHaveBeenCalled();
-  expect(api.getPracticeSummary).toHaveBeenCalledWith("course-a");
-
+  expect(api.getPracticeSummary).toHaveBeenCalledWith("course-a", undefined);
+  fireEvent.click(tabs.getByRole("tab", { name: /All questions\s*67/ }));
+  expect(replace).toHaveBeenLastCalledWith("/space/questions?course=course-a&workspace=work-a", { scroll: false });
   fireEvent.click(screen.getByRole("button", { name: "Import questions" }));
   expect(screen.getByRole("combobox", { name: "Import into" })).toHaveValue("mistakes");
   expect(screen.getByLabelText(/Choose a question file/)).toBeVisible();
-  fireEvent.click(screen.getByRole("tab", { name: "Question Bank67" }));
-  expect(replace).toHaveBeenLastCalledWith(
-    "/space/questions?course=course-a&workspace=work-a&view=bank",
-    { scroll: false }
-  );
-  fireEvent.click(screen.getByRole("button", { name: "Show every subject" }));
-  expect(replace).toHaveBeenLastCalledWith("/space/questions?workspace=work-a&view=mistakes");
 });
 
 it("starts manual practice from the collection and returns to the same course and mistakes view", async () => {
@@ -99,15 +96,12 @@ it("starts manual practice from the collection and returns to the same course an
     state: { version: 2, review_count: 1, is_mistake: true, due_at: 100 },
   });
   render(<SpaceQuestionsPage />);
-  await screen.findByRole("tab", { name: "Mistakes42" });
-  fireEvent.click(screen.getByRole("button", { name: "Practice this page" }));
-  expect(await screen.findByRole("button", { name: "Back to library" })).toBeVisible();
+  fireEvent.click(await screen.findByRole("button", { name: "Practice this page" }));
+  expect(await screen.findByRole("button", { name: "Back to the list" })).toBeVisible();
   expect(api.getPracticeQuestion).toHaveBeenCalledWith(1, undefined);
-  expect(screen.queryByText("Stored mistakes")).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Back to library" }));
-  expect(await screen.findByText("Stored mistakes")).toBeVisible();
-  expect(screen.getByRole("tab", { name: "Mistakes42" })).toHaveAttribute("aria-selected", "true");
-  expect(screen.getByText("This subject")).toBeVisible();
+  expect(screen.queryByText(/Stored mistakes/)).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Back to the list" }));
+  expect(await screen.findByText(/Stored mistakes/)).toBeVisible();
   expect(replace).not.toHaveBeenCalled();
-  expect(api.getPracticeSummary).toHaveBeenLastCalledWith("course-a");
+  expect(api.getPracticeSummary).toHaveBeenLastCalledWith("course-a", undefined);
 });

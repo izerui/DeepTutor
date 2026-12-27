@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import {
   CheckCircle2,
+  ClipboardList,
   Flag,
   Upload,
 } from 'lucide-react'
@@ -13,8 +14,9 @@ import Modal from '@/components/common/Modal'
 import { UnderTabs } from '@/components/layout/AreaTabs'
 import { PageContainer, PageHeader, pageActionClass } from '@/components/layout/FeaturePage'
 import { listNotebookEntries } from '@/lib/notebook-api'
+import { DataTable, NameCell, ProgressCell, type Column } from '@/shared/ui/DataTable'
 import { LoadingCard, LoadingRows } from '@/shared/ui/LoadingRows'
-import { Skeleton } from '@/shared/ui/Skeleton'
+import { Readout } from '@/shared/ui/Panel'
 import { QuestionBankSection } from '@/components/space/question-bank'
 import { useChatWorkspaces } from '@/hooks/useChatWorkspaces'
 import { listCourses, type StudyCourse } from '@/lib/courses-api'
@@ -28,8 +30,9 @@ import {
   type PracticeSummary,
 } from '@/lib/practice-api'
 import { listAssigned, type AssignedSet } from '@/lib/practice-sets-api'
-import { practiceRoute } from '@/lib/learning-routes'
-import { LearningErrorState } from '../LearningShell'
+import { practiceRoute, questionBankRoute } from '@/lib/learning-routes'
+import { activeWorkspaceId } from '@/lib/workspace-scope'
+import { LearningEmptyState, LearningErrorState, LearningSkeleton } from '../LearningShell'
 import { useLearningCreation } from '../LibraryWorkspace'
 import { PracticeImport } from './PracticeImport'
 import { PracticeInsights } from './PracticeInsights'
@@ -51,15 +54,18 @@ const isTab = (value: string | null): value is Tab => TABS.some(tab => tab.key =
  * not right yet, every question, the practice sets one joined and the numbers,
  * as tabs under one title. ``?tab=`` keeps the tab, ``?course=`` the subject.
  */
-export function PracticeHub() {
+export function PracticeHub({ library = false }: { library?: boolean } = {}) {
   const { t } = useTranslation()
   const router = useRouter()
   const search = useSearchParams()
-  const tab: Tab = isTab(search.get('tab')) ? (search.get('tab') as Tab) : 'today'
+  const tabs = library ? TABS.filter(item => item.key === 'bank' || item.key === 'mistakes') : TABS
+  // ``?view=`` is how older links to the question bank named its two lists.
+  const asked = search.get('tab') ?? search.get('view')
+  const tab: Tab = isTab(asked) && tabs.some(item => item.key === asked) ? asked : library ? 'bank' : 'today'
   const courseId = search.get('course')?.trim() || ''
   const { workspaces } = useChatWorkspaces()
   // Without a subject, the scope is a workspace: all of them ("*") or one.
-  const [workspace, setWorkspace] = useState('*')
+  const [workspace, setWorkspace] = useState(library ? activeWorkspaceId() : '*')
   const scopeWorkspace = courseId ? undefined : workspace
   const [courses, setCourses] = useState<StudyCourse[]>([])
   const [summary, setSummary] = useState<PracticeSummary | null>(null)
@@ -114,8 +120,9 @@ export function PracticeHub() {
 
   const go = (next: { tab?: Tab; course?: string | null }) => {
     const params = new URLSearchParams(search.toString())
+    params.delete('view')
     if (next.tab) {
-      if (next.tab === 'today') params.delete('tab')
+      if (next.tab === (library ? 'bank' : 'today')) params.delete('tab')
       else params.set('tab', next.tab)
     }
     if (next.course !== undefined) {
@@ -123,7 +130,7 @@ export function PracticeHub() {
       else params.delete('course')
     }
     params.delete('create')
-    router.replace(practiceRoute(params), { scroll: false })
+    router.replace((library ? questionBankRoute : practiceRoute)(params), { scroll: false })
   }
 
   const counts: Record<Tab, number | null> = {
@@ -153,10 +160,14 @@ export function PracticeHub() {
         }}
         className="h-9 max-w-[220px] rounded-sm border border-border bg-[var(--card)] px-3 text-[14px] text-foreground shadow-[var(--shadow-control)] outline-none"
       >
-        <option value="ws:*">{t('All workspaces')}</option>
-        <option value="ws:">{t('Default workspace')}</option>
+        {library ? <option value={`ws:${workspace}`}>{t('All subjects')}</option> : (
+          <>
+            <option value="ws:*">{t('All workspaces')}</option>
+            <option value="ws:">{t('Default workspace')}</option>
+          </>
+        )}
         {workspaces
-          .filter(row => !row.archived)
+          .filter(row => !row.archived && !library)
           .map(row => (
             <option key={row.workspace_id} value={`ws:${row.workspace_id}`}>
               {row.display_name}
@@ -175,129 +186,122 @@ export function PracticeHub() {
     </label>
   )
 
+  const header = (
+    <>
+      <PageHeader
+        title={t(library ? 'Question Bank' : 'Mistake book')}
+        action={
+          <>
+            {scopeSelect}
+            <button type="button" onClick={creation.begin} className={pageActionClass('secondary')}>
+              <Upload size={16} strokeWidth={1.8} aria-hidden />
+              {t('Import questions')}
+            </button>
+          </>
+        }
+      />
+      <UnderTabs
+        label={t(library ? 'Question Bank' : 'Mistake book')}
+        className="-mt-1 mb-4"
+        items={tabs.map(item => ({
+          key: item.key,
+          label: t(item.label),
+          count: counts[item.key],
+          active: tab === item.key,
+          onSelect: () => go({ tab: item.key }),
+        }))}
+      />
+      {error && <LearningErrorState message={error} onRetry={() => void refresh()} />}
+      {(tab === 'bank' || tab === 'mistakes') && workspace === '*' && !courseId && workspaces.some(row => !row.archived) ? (
+        <p className="mb-3 text-[13px] text-muted-foreground">{t('This list shows the current workspace.')}</p>
+      ) : null}
+    </>
+  )
   return (
-    <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]">
-        <PageContainer>
-          <PageHeader
-            title={t('Mistake book')}
-            action={
-              <>
-                {scopeSelect}
-                <button type="button" onClick={creation.begin} className={pageActionClass('secondary')}>
-                  <Upload size={16} strokeWidth={1.8} aria-hidden />
-                  {t('Import questions')}
-                </button>
-              </>
-            }
+    <>
+      {creation.dialog}
+      <Modal isOpen={importing} onClose={() => setImporting(false)} title={t('Import questions')} width="md">
+        <div className="p-5">
+          <PracticeImport
+            bare
+            initialTarget={tab === 'mistakes' ? 'mistakes' : 'bank'}
+            courseId={courseId}
+            onClose={() => setImporting(false)}
+            onImported={message => {
+              setImporting(false)
+              setRevision(value => value + 1)
+              notify(message, { tone: 'success' })
+            }}
           />
-          <UnderTabs
-            label={t('Mistake book')}
-            className="-mt-1 mb-4"
-            items={TABS.map(item => ({
-              key: item.key,
-              label: t(item.label),
-              count: counts[item.key],
-              active: tab === item.key,
-              onSelect: () => go({ tab: item.key }),
-            }))}
-          />
-          {creation.dialog}
-          <Modal isOpen={importing} onClose={() => setImporting(false)} title={t('Import questions')} width="md">
-            <div className="p-5">
-              <PracticeImport
-                bare
-                initialTarget={tab === 'mistakes' ? 'mistakes' : 'bank'}
+        </div>
+      </Modal>
+      {tab === 'bank' || tab === 'mistakes' ? (
+        <BankPanel
+          key={`${tab}:${courseId}`}
+          header={header}
+          tab={tab}
+          courseId={courseId}
+          initialQuestion={library ? Number(search.get('question')) || 0 : 0}
+          revision={revision}
+          onChanged={refresh}
+        />
+      ) : (
+        <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]" data-feature-page>
+          <PageContainer>
+            {header}
+            {tab === 'today' && (
+              <TodayReview
+                key={`${scopeValue}:${revision}`}
+                questionId={Number(search.get('question')) || 0}
                 courseId={courseId}
-                onClose={() => setImporting(false)}
-                onImported={message => {
-                  setImporting(false)
-                  setRevision(value => value + 1)
-                  notifyImported(message)
-                }}
+                workspace={scopeWorkspace}
+                summary={summary}
+                onChanged={() => void refresh()}
+                onOpenMistakes={() => go({ tab: 'mistakes' })}
               />
-            </div>
-          </Modal>
-          {error && <LearningErrorState message={error} onRetry={() => void refresh()} />}
-          {tab === 'today' && (
-            <TodayReview
-              key={`${scopeValue}:${revision}`}
-              questionId={Number(search.get('question')) || 0}
-              courseId={courseId}
-              workspace={scopeWorkspace}
-              summary={summary}
-              onChanged={() => void refresh()}
-              onOpenMistakes={() => go({ tab: 'mistakes' })}
-            />
-          )}
-          {(tab === 'bank' || tab === 'mistakes') && (
-            <Section
-              title={t(tab === 'bank' ? 'Question Bank' : 'Mistakes')}
-              description={[
-                tab === 'mistakes'
-                  ? t('Only mistakes not yet resolved are listed. Answer one right in a review and it is resolved.')
-                  : '',
-                workspace === '*' && !courseId ? t('This list shows the current workspace.') : '',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            >
-              <BankPanel tab={tab} revision={revision} onChanged={() => void refresh()} />
-            </Section>
-          )}
-          {tab === 'sets' && (
-            <Section title={t('Practice sets')} description={t('The practice sets you joined.')}>
-              <JoinedSets sets={sets} />
-            </Section>
-          )}
-          {tab === 'stats' && (
-            <Section title={t('Practice analytics')} description={t('The last 7 and 30 days.')}>
-              <PracticeStats courseId={courseId} workspace={scopeWorkspace} revision={revision} />
-            </Section>
-          )}
-        </PageContainer>
-    </div>
+            )}
+            {tab === 'sets' && <JoinedSets sets={sets} />}
+            {tab === 'stats' && <PracticeStats courseId={courseId} workspace={scopeWorkspace} revision={revision} />}
+          </PageContainer>
+        </div>
+      )}
+    </>
   )
 }
 
-function notifyImported(message: string) {
-  notify(message, { tone: 'success' })
-}
-
-/** A tab's content; its name is the tab itself, so only the explanation is written out. */
-function Section({ title, description, children }: { title: string; description: string; children: ReactNode }) {
-  return (
-    <section aria-label={title}>
-      {description && <p className="mb-3 text-[13px] text-muted-foreground">{description}</p>}
-      {children}
-    </section>
-  )
-}
-
-/** Practice the selected questions without leaving the tab, then come back to the list. */
-function BankPanel({ tab, revision, onChanged }: { tab: 'bank' | 'mistakes'; revision: number; onChanged: () => void }) {
-  const [session, setSession] = useState<number[] | null>(null)
+/** The list of questions; a chosen few are practised in its place, then the list comes back. */
+function BankPanel({ header, tab, courseId, initialQuestion, revision, onChanged }: { header: ReactNode; tab: 'bank' | 'mistakes'; courseId: string; initialQuestion: number; revision: number; onChanged: () => void }) {
+  const [session, setSession] = useState<number[] | null>(() => (Number.isSafeInteger(initialQuestion) && initialQuestion > 0 ? [initialQuestion] : null))
   const [round, setRound] = useState(0)
+  const { t } = useTranslation()
   if (session)
     return (
-      <PracticeSession
-        ids={session}
-        onClose={() => {
-          setSession(null)
-          setRound(value => value + 1)
-          onChanged()
-        }}
-      />
+      <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]" data-feature-page>
+        <PageContainer>
+          <PracticeSession
+            ids={session}
+            backLabel={t('Back to the list')}
+            onClose={() => {
+              setSession(null)
+              setRound(value => value + 1)
+              onChanged()
+            }}
+          />
+        </PageContainer>
+      </div>
     )
   return (
     <QuestionBankSection
-      key={`${tab}:${revision}:${round}`}
-      embedded
-      initialScope={tab === 'mistakes' ? { kind: 'unresolved' } : undefined}
+      key={`${revision}:${round}`}
+      header={header}
+      courseId={courseId}
+      initialScope={tab === 'mistakes' ? OPEN_MISTAKES : undefined}
       onChanged={onChanged}
       onPractice={setSession}
     />
   )
 }
+const OPEN_MISTAKES = { kind: 'unresolved' } as const
 
 function TodayReview({
   questionId,
@@ -427,65 +431,37 @@ function TodayReview({
 
 function JoinedSets({ sets }: { sets: AssignedSet[] | null }) {
   const { t } = useTranslation()
-  if (!sets) return (
-    <LoadingRows count={3} className="divide-y divide-border rounded-lg border border-border bg-card">
-      <div className="flex items-center justify-between px-4 py-4">
-        <Skeleton className="h-3 w-2/5 animate-none" />
-        <Skeleton className="h-3 w-1/5 animate-none" />
-        <Skeleton className="h-5 w-12 animate-none" />
-      </div>
-    </LoadingRows>
-  )
+  const router = useRouter()
+  if (!sets) return <LearningSkeleton count={3} />
   if (!sets.length)
     return (
-      <div className="rounded-lg border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
-        <p>{t('You have not joined any practice sets yet.')}</p>
-        <Link href="/market" className="mt-3 inline-block text-foreground underline">
-          {t('Find practice sets in the learning market')}
-        </Link>
-      </div>
+      <LearningEmptyState
+        icon={<ClipboardList size={20} aria-hidden="true" />}
+        title={t('You have not joined any practice sets yet.')}
+        action={<Link href="/market?kind=practice_set" className="dt-link">{t('Find practice sets in the learning market')}</Link>}
+      />
     )
+  const href = (set: AssignedSet) => `/practice-sets?set=${encodeURIComponent(set.id)}`
+  const columns: Column<AssignedSet>[] = [
+    { key: 'name', header: t('Practice set'), sort: set => set.title, cell: set => <NameCell title={set.title} detail={[set.provenance?.name ?? set.teacher, t('{{count}} questions', { count: set.question_count ?? 0 })].filter(Boolean).join(' · ')} /> },
+    {
+      key: 'best', header: t('Best score'), phone: 'second', sort: set => (set.best_score != null && set.max_score ? set.best_score / set.max_score : null),
+      cell: set => set.submissions === 0
+        ? <span className="text-[var(--muted-foreground)]">{t('Not submitted yet')}</span>
+        : set.best_score !== null && set.max_score ? <ProgressCell value={set.best_score / set.max_score} label={`${set.best_score} / ${set.max_score}`} /> : t('Submitted {{count}} times', { count: set.submissions }),
+    },
+    { key: 'times', header: t('Times submitted'), align: 'right', hideBelow: 'lg', sort: set => set.submissions, cell: set => set.submissions || '—' },
+    {
+      key: 'go', header: '', align: 'right', phone: 'end',
+      cell: set => set.unavailable
+        ? <span className="text-[12px] text-muted-foreground">{t('No longer available')}</span>
+        : <Link href={href(set)} className="inline-flex h-[30px] items-center whitespace-nowrap rounded-tag border border-border bg-card px-2.5 text-[13px] font-medium shadow-[var(--shadow-control)] hover:border-[var(--border-hover)]">{set.submissions > 0 ? t('Answer again') : t('Start')}</Link>,
+    },
+  ]
   return (
-    <div className="overflow-hidden rounded-lg border border-border bg-card">
-      <table className="w-full text-left text-[14px]">
-        <thead>
-          <tr className="border-b border-border text-[12px] text-muted-foreground">
-            <th className="px-4 py-2.5 font-medium">{t('Practice set')}</th>
-            <th className="px-4 py-2.5 font-medium">{t('Progress')}</th>
-            <th className="px-4 py-2.5" />
-          </tr>
-        </thead>
-        <tbody>
-          {sets.map(set => {
-            const answered = set.submissions > 0
-            return (
-              <tr key={set.id} className="border-b border-[var(--border)] last:border-0">
-                <td className="px-4 py-3 font-medium">{set.title}</td>
-                <td className="px-4 py-3 text-muted-foreground">
-                  {answered && set.best_score !== null && set.max_score !== null
-                    ? t('Best score {{score}} / {{max}}', { score: set.best_score, max: set.max_score })
-                    : answered
-                      ? t('Submitted {{count}} times', { count: set.submissions })
-                      : t('{{count}} questions · not submitted yet', { count: set.question_count ?? 0 })}
-                </td>
-                <td className="px-4 py-3 text-right">
-                  {set.unavailable ? (
-                    <span className="text-[12px] text-muted-foreground">{t('No longer available')}</span>
-                  ) : (
-                    <Link
-                      href={`/practice-sets?set=${encodeURIComponent(set.id)}`}
-                      className="inline-flex h-8 items-center rounded-full border border-border px-3.5 text-[13px] hover:bg-[var(--secondary)]"
-                    >
-                      {answered ? t('Answer again') : t('Start')}
-                    </Link>
-                  )}
-                </td>
-              </tr>
-            )
-          })}
-        </tbody>
-      </table>
-    </div>
+    <DataTable label={t('Practice sets')} storageKey="joined-sets" rows={sets} rowKey={set => set.id} rowTestId="joined-set" columns={columns}
+      onSelect={set => { if (!set.unavailable) router.push(href(set)) }}
+      note={<Link href="/practice-sets" className="dt-link">{t('Practice sets I wrote')}</Link>} />
   )
 }
 
@@ -523,14 +499,7 @@ function PracticeStats({ courseId, workspace, revision }: { courseId: string; wo
   }, [week, month])
   return (
     <div className="space-y-5">
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {tiles.map(tile => (
-          <div key={tile.label} className="rounded-lg border border-border bg-card p-4">
-            <p className="text-[28px] font-semibold tabular-nums leading-tight">{tile.value}</p>
-            <p className="mt-1 text-[12px] text-muted-foreground">{t(tile.label)}</p>
-          </div>
-        ))}
-      </div>
+      <Readout className="lg:!grid-cols-4" cells={tiles.map(tile => ({ key: tile.label, label: t(tile.label), value: tile.value }))} />
       <PracticeInsights courseId={courseId} revision={revision} workspaceId={workspace} />
     </div>
   )

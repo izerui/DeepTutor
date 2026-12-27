@@ -45,6 +45,8 @@ export interface DataTableProps<Row> {
   /** Marks a row that just changed; it flashes once. */
   flashKey?: string | null;
   note?: ReactNode;
+  /** The server pages this list: the rows given are one page, shown whole. Sorting then belongs to the server too. */
+  paging?: { page: number; pages: number; total: number; onPage: (page: number) => void };
   loading?: boolean;
   rowTestId?: string;
   className?: string;
@@ -63,7 +65,7 @@ function rememberedSize(key: string): number {
 }
 
 export function DataTable<Row>({
-  label, storageKey, rows, rowKey, columns, group, selectedKey, onSelect, onOpen, bulk, flashKey, note, loading = false, rowTestId, className,
+  label, storageKey, rows, rowKey, columns, group, selectedKey, onSelect, onOpen, bulk, flashKey, note, paging, loading = false, rowTestId, className,
 }: DataTableProps<Row>) {
   const { t } = useTranslation();
   const id = useId();
@@ -97,9 +99,10 @@ export function DataTable<Row>({
       .map(({ row }) => row);
   }, [columns, group, rows, sort]);
 
-  const pages = Math.max(1, Math.ceil(ordered.length / size));
-  const current = Math.min(page, pages);
-  const shown = ordered.slice((current - 1) * size, current * size);
+  const pages = paging?.pages ?? Math.max(1, Math.ceil(ordered.length / size));
+  const current = paging?.page ?? Math.min(page, pages);
+  const shown = paging ? ordered : ordered.slice((current - 1) * size, current * size);
+  const total = paging?.total ?? ordered.length;
   const picked = ordered.filter((row) => ticked.has(rowKey(row)));
   const clear = () => setTicked(new Set());
   const canTick = (row: Row) => !bulk?.disabled?.(row);
@@ -169,7 +172,7 @@ export function DataTable<Row>({
               const Icon = active === "descending" ? ArrowDown : active === "ascending" ? ArrowUp : ChevronsUpDown;
               return (
                 <th key={column.key} scope="col" aria-sort={active} className={cn(column.align === "right" && "!text-right", hide(column), column.className)}>
-                  {column.sort ? (
+                  {column.sort && !(paging && paging.pages > 1) ? (
                     <button type="button" onClick={() => cycle(column.key)} className="dt-sort" data-active={active ? "" : undefined}>
                       {column.header}
                       <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
@@ -226,11 +229,11 @@ export function DataTable<Row>({
         </tbody>
       </table>
       <div className="dt-table-foot">
-        <span id={`${id}-total`}>{t("{{count}} in total", { count: ordered.length })}</span>
+        <span id={`${id}-total`}>{t("{{count}} in total", { count: total })}</span>
         {onSelect ? <span className="max-xl:hidden"><kbd>↑</kbd> <kbd>↓</kbd> {t("to move")}</span> : null}
         {note ? <span className="min-w-0 flex-1 max-md:hidden">{note}</span> : null}
         <span className="ml-auto flex items-center gap-3">
-          {ordered.length > SIZES[0] ? (
+          {!paging && ordered.length > SIZES[0] ? (
             <label className="flex items-center gap-1.5 max-sm:hidden">
               {t("Rows per page")}
               <select value={size} className="h-8 rounded-sm border border-[var(--border)] bg-[var(--card)] pl-2.5 text-[13px]"
@@ -248,7 +251,7 @@ export function DataTable<Row>({
               </select>
             </label>
           ) : null}
-          {pages > 1 ? <Pager page={current} pages={pages} onPage={setPage} /> : null}
+          {pages > 1 ? <Pager page={current} pages={pages} onPage={paging?.onPage ?? setPage} /> : null}
         </span>
       </div>
     </div>

@@ -147,10 +147,10 @@ const EMPTY_FILTERS: ReviewFilters = {
  *    filing a question does not make the page jump.
  */
 export function useQuestionBank(
-  options: { courseId?: string; mistakesOnly?: boolean; initialScope?: BankScope } = {},
+  options: { courseId?: string; initialScope?: BankScope } = {},
 ): QuestionBankController {
   const courseId = options.courseId ?? "";
-  const mistakesOnly = options.mistakesOnly ?? false;
+  const openOnly = options.initialScope?.kind === "unresolved";
   const [page, setPage] = useState(0);
   const [items, setItems] = useState<NotebookEntry[]>([]);
   const [total, setTotal] = useState(0);
@@ -188,7 +188,8 @@ export function useQuestionBank(
     try {
       const response = await listNotebookEntries({
         ...buildQuestionBankFilter(scope, reviewFilters, search, sort, courseId),
-        mistakes_only: mistakesOnly,
+        // A list about open mistakes stays about them inside a tag, too.
+        ...(openOnly ? { is_correct: false, resolved: false } : {}),
         offset: page * PAGE_SIZE,
       });
       if (seq !== requestSeq.current) return;
@@ -217,7 +218,7 @@ export function useQuestionBank(
         setRefreshing(false);
       }
     }
-  }, [courseId, scope, reviewFilters, search, sort, mistakesOnly, page]);
+  }, [courseId, scope, reviewFilters, search, sort, openOnly, page]);
 
   const loadMeta = useCallback(async () => {
     const [nextCategories, nextStats, nextMaterials] = await Promise.allSettled([

@@ -37,6 +37,7 @@ export function PracticeSession({
   onClose,
   backLabel,
   withContext = false,
+  bare = false,
 }: {
   ids?: number[]
   questions?: PracticeRef[]
@@ -44,6 +45,8 @@ export function PracticeSession({
   backLabel?: string
   /** Practice page layout: the question with "Up next" on the left, its history on the right. */
   withContext?: boolean
+  /** Just the question, for a detail column that has its own title and history. */
+  bare?: boolean
 }) {
   const [queue, setQueue] = useState<PracticeRef[]>(
     () => questions ?? (ids ?? []).map(id => ({ id }))
@@ -75,6 +78,7 @@ export function PracticeSession({
       workspaceName={current.content_workspace_name}
       position={withContext ? { index: index + 1, total: queue.length } : undefined}
       insight={withContext && insight?.entry_id === current.id ? insight : null}
+      bare={bare}
       onBusy={setSaving}
       onSaved={(due, rating, again) => {
         setLastScheduled(rating === 'again' ? null : due)
@@ -130,6 +134,7 @@ export function PracticeSession({
       </button>
     </div>
   ) : null
+  if (bare) return <div className="dt-practice-bare">{done ?? turn}</div>
   if (withContext) {
     const upNext = queue.slice(index + 1).filter(
       (item, position, rest) => rest.findIndex(other => other.id === item.id && other.content_workspace_id === item.content_workspace_id) === position && !(item.id === current?.id && item.content_workspace_id === current?.content_workspace_id)
@@ -222,6 +227,7 @@ function PracticeTurn({
   workspaceName,
   position,
   insight,
+  bare = false,
   onSaved,
   onAgain,
   onSkip,
@@ -233,6 +239,8 @@ function PracticeTurn({
   /** Practice page: "Today's review 1 / 3" with a progress bar inside the card. */
   position?: { index: number; total: number }
   insight?: PracticeInsight | null
+  /** The question itself is already on screen: only the ways to answer. */
+  bare?: boolean
   /** ``again``: an "again" rating also brings it back at the end of this round. */
   onSaved: (due: number | null, rating: PracticeRating, again: boolean) => void
   /** Answer it once more this round without saving a review. */
@@ -431,7 +439,7 @@ function PracticeTurn({
       ? mistakeReason
       : null
   return (
-    <div className="rounded-lg border border-border bg-card p-5 sm:p-8">
+    <div className={bare ? '' : 'rounded-lg border border-border bg-card p-5 sm:p-8'}>
       {position && (
         <div className="mb-6 flex flex-wrap items-center gap-2.5">
           <span
@@ -471,7 +479,7 @@ function PracticeTurn({
         </p>
       ) : (
         <>
-          {!position && (
+          {!position && !bare && (
             <div className="mb-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
               <span>{entry.material_title || t('Practice')}</span>
               {workspaceId !== undefined && (
@@ -489,21 +497,23 @@ function PracticeTurn({
               ))}
             </div>
           )}
-          <div className="text-[20px] font-semibold leading-relaxed text-[var(--foreground)]">
-            <Markdown
-              learningTextSize={20}
-              content={practiceMarkdown(entry.question)}
-              allowHtml={false}
-              className="[overflow-wrap:anywhere] [&_pre]:max-w-full [&_pre]:overflow-x-auto"
-            />
-          </div>
+          {!bare && (
+            <div className="text-[20px] font-semibold leading-relaxed text-[var(--foreground)]">
+              <Markdown
+                learningTextSize={20}
+                content={practiceMarkdown(entry.question)}
+                allowHtml={false}
+                className="[overflow-wrap:anywhere] [&_pre]:max-w-full [&_pre]:overflow-x-auto"
+              />
+            </div>
+          )}
           {multi && choiceMode && (
             <p className="mt-3 text-xs text-muted-foreground">{t('Select all correct answers')}</p>
           )}
           {choiceMode ? (
             <fieldset
               disabled={revealed || busy}
-              className={`mt-6 grid gap-2.5 ${choices.every(([, text]) => text.length <= 40) ? 'md:grid-cols-2' : ''}`}
+              className={`grid gap-2.5 ${bare ? '' : 'mt-6'} ${!bare && choices.every(([, text]) => text.length <= 40) ? 'md:grid-cols-2' : ''}`}
             >
               <legend className="sr-only">{t('Your answer')}</legend>
               {choices.map(([key, text]) => {
@@ -562,7 +572,7 @@ function PracticeTurn({
               })}
             </fieldset>
           ) : (
-            <label className="mt-6 block text-sm font-medium">
+            <label className={`block text-sm font-medium ${bare ? '' : 'mt-6'}`}>
               {ownWords ? t('Your working, in your own words') : t('Your answer')}
               <textarea
                 value={answer}

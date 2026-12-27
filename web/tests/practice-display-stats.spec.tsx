@@ -1,7 +1,7 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, expect, it, vi } from "vitest";
-import QuestionCard from "@/components/space/question-bank/QuestionCard";
+import { QuestionAnswers, QuestionOrigin } from "@/components/space/question-bank/QuestionDetail";
 import { PracticeInsights } from "@/components/learning/practice/PracticeInsights";
 import { initI18n } from "@/i18n/init";
 import type { NotebookEntry } from "@/lib/notebook-api";
@@ -62,57 +62,22 @@ it("separates legacy code fences without changing code or inline literals", () =
   );
 });
 
-it("shows one row per question and keeps the choices with the hidden answer evidence", async () => {
+it("marks the pick and the right choice, by letter or by text, then says why", () => {
   const entry = {
-    id: 1,
-    question: "What does node_2 read?",
-    question_type: "choice",
-    options: { A: "The previous messages", B: "An empty list" },
-    correct_answer: "A",
-    user_answer: "B",
-    result: "incorrect",
-    source: "mastery_path",
-    explanation: "Fields are merged.",
-    categories: [],
-    session_id: "session-a",
-    material_id: "path-a",
-    created_at: 100,
-    updated_at: 100,
+    id: 1, question: "What does node_2 read?", question_type: "choice",
+    options: { A: "The previous messages", B: "An empty list" }, correct_answer: "The previous messages", user_answer: "B",
+    result: "incorrect", source: "mastery_path", explanation: "Fields are merged.", categories: [], created_at: 100, updated_at: 100,
   } as unknown as NotebookEntry;
-  render(
-    <ul>
-      <QuestionCard
-        entry={entry}
-        collapseAnswers
-        categories={[]}
-        selected={false}
-        disabled={false}
-        onToggleSelected={vi.fn()}
-        onToggleBookmark={vi.fn()}
-        onToggleResolved={vi.fn()}
-        onDelete={vi.fn()}
-        onFile={vi.fn()}
-        onUnfile={vi.fn()}
-        onCreateAndFile={vi.fn()}
-      />
-    </ul>
-  );
-  expect(screen.getByTestId("question-stem")).toHaveTextContent("What does node_2 read?");
-  // Prototype practice.html: a collapsed list is one row per question; the
-  // options wait with the answer until the learner opens it.
-  expect(screen.getByText("The previous messages").closest("details")).not.toBeNull();
-  expect(screen.getByText("The previous messages")).not.toBeVisible();
-  expect(screen.getByTestId("question-row").contains(screen.getByTestId("question-stem"))).toBe(true);
-  expect(screen.queryByText(/Your pick/)).not.toBeInTheDocument();
-  expect(screen.getByText("Fields are merged.")).not.toBeVisible();
-  expect(screen.getByRole("link", { name: "Original Session" })).toHaveAttribute(
-    "href",
-    "/learning/mastery/path-a/sessions/session-a"
-  );
-  await userEvent.click(screen.getByText("Answer and explanation"));
-  await waitFor(() => expect(screen.getByText(/Your pick/)).toBeVisible());
-  expect(screen.getByText("The previous messages")).toBeVisible();
+  render(<QuestionAnswers entry={entry} />);
+  expect(screen.getByText("The previous messages").closest("div.border")?.textContent).toContain("✓ Correct");
+  expect(screen.getByText("An empty list").closest("div.border")?.textContent).toContain("✗ Your pick");
   expect(screen.getByText("Fields are merged.")).toBeVisible();
+});
+
+it("links back to where the question was met", () => {
+  const entry = { id: 1, source: "mastery_path", session_id: "session-a", material_id: "path-a", categories: [] } as unknown as NotebookEntry;
+  render(<QuestionOrigin entry={entry} />);
+  expect(screen.getByRole("link", { name: "Original Session" })).toHaveAttribute("href", "/learning/mastery/path-a/sessions/session-a");
 });
 
 it("shows independent provenance without inventing an original-session link", () => {
@@ -134,23 +99,7 @@ it("shows independent provenance without inventing an original-session link", ()
     created_at: 100,
     updated_at: 100,
   } as unknown as NotebookEntry;
-  render(
-    <ul>
-      <QuestionCard
-        entry={entry}
-        categories={[]}
-        selected={false}
-        disabled={false}
-        onToggleSelected={vi.fn()}
-        onToggleBookmark={vi.fn()}
-        onToggleResolved={vi.fn()}
-        onDelete={vi.fn()}
-        onFile={vi.fn()}
-        onUnfile={vi.fn()}
-        onCreateAndFile={vi.fn()}
-      />
-    </ul>
-  );
+  render(<QuestionOrigin entry={entry} />);
 
   expect(screen.queryByRole("link", { name: "Original Session" })).not.toBeInTheDocument();
   expect(screen.getByText("lesson.csv")).toBeVisible();
@@ -174,23 +123,7 @@ it("keeps legacy Partner notebook entries readable without a synthetic chat link
     created_at: 100,
     updated_at: 100,
   } as unknown as NotebookEntry;
-  render(
-    <ul>
-      <QuestionCard
-        entry={entry}
-        categories={[]}
-        selected={false}
-        disabled={false}
-        onToggleSelected={vi.fn()}
-        onToggleBookmark={vi.fn()}
-        onToggleResolved={vi.fn()}
-        onDelete={vi.fn()}
-        onFile={vi.fn()}
-        onUnfile={vi.fn()}
-        onCreateAndFile={vi.fn()}
-      />
-    </ul>
-  );
+  render(<QuestionOrigin entry={entry} />);
 
   expect(screen.queryByRole("link", { name: "Tutor (Partner)" })).not.toBeInTheDocument();
   expect(screen.getByText("Tutor (Partner)")).toBeVisible();
@@ -221,75 +154,4 @@ it("shows an error and permits retry instead of presenting failed data as zero",
   fireEvent.click(screen.getByRole("button", { name: "Retry" }));
   await screen.findByText("Learning path");
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-});
-
-it("lets a list row start a round with just that question (prototype: 练一次)", async () => {
-  const entry = {
-    id: 7,
-    question: "Derivative of x^x",
-    question_type: "short",
-    options: {},
-    correct_answer: "x^x(ln x + 1)",
-    user_answer: "x·x^(x-1)",
-    result: "incorrect",
-    source: "import",
-    categories: [],
-    created_at: 100,
-    updated_at: 100,
-  } as unknown as NotebookEntry;
-  const onPractice = vi.fn();
-  const handlers = {
-    categories: [],
-    selected: false,
-    disabled: false,
-    onToggleSelected: vi.fn(),
-    onToggleBookmark: vi.fn(),
-    onToggleResolved: vi.fn(),
-    onDelete: vi.fn(),
-    onFile: vi.fn(),
-    onUnfile: vi.fn(),
-    onCreateAndFile: vi.fn(),
-  };
-  const { rerender } = render(
-    <ul>
-      <QuestionCard entry={entry} collapseAnswers {...handlers} onPractice={onPractice} />
-    </ul>
-  );
-  await userEvent.click(screen.getByRole("button", { name: "Practice once" }));
-  expect(onPractice).toHaveBeenCalledTimes(1);
-  // Outside the practice page (no practice entry) the row has no such button.
-  rerender(
-    <ul>
-      <QuestionCard entry={entry} collapseAnswers {...handlers} />
-    </ul>
-  );
-  expect(screen.queryByRole("button", { name: "Practice once" })).not.toBeInTheDocument();
-});
-
-it("reads source · knowledge point · times wrong on a row (prototype practice.html)", () => {
-  const entry = {
-    id: 8,
-    question: "Differentiate sin(x²)",
-    question_type: "short",
-    options: {},
-    correct_answer: "2x cos(x²)",
-    user_answer: "cos(x²)",
-    result: "incorrect",
-    source: "mastery_path",
-    mastery_path_id: "p1",
-    knowledge_point_id: "kp1",
-    knowledge_point_name: "Chain rule",
-    practice: { is_mistake: 1, due_at: 0, review_count: 1, last_answer: null, last_rating: "again", wrong_count: 2 },
-    categories: [],
-    created_at: 100,
-    updated_at: 100,
-  } as unknown as NotebookEntry;
-  render(
-    <ul>
-      <QuestionCard entry={entry} collapseAnswers categories={[]} selected={false} disabled={false}
-        onToggleSelected={vi.fn()} onToggleBookmark={vi.fn()} onToggleResolved={vi.fn()} onDelete={vi.fn()}
-        onFile={vi.fn()} onUnfile={vi.fn()} onCreateAndFile={vi.fn()} />
-    </ul>
-  );
-  expect(screen.getByTestId("question-facts").textContent).toBe("Chain rule · Wrong 2 times");
 });

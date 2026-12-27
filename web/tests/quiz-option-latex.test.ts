@@ -72,7 +72,7 @@ test("saved and book quiz options use the math-capable Markdown renderer", () =>
     readFileSync(
       path.join(
         process.cwd(),
-        "components/space/question-bank/QuestionCard.tsx",
+        "components/space/question-bank/QuestionDetail.tsx",
       ),
       "utf8",
     ),

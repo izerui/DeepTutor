@@ -186,8 +186,10 @@ it("says today's review is done when nothing is due and no mistake is open", asy
 it("lists joined practice sets with the best score or the question count", async () => {
   query = "tab=sets";
   render(<PracticeRoutePage />);
-  expect(await screen.findByText("Best score 14 / 20")).toBeVisible();
-  expect(screen.getByText("31 questions · not submitted yet")).toBeVisible();
+  const rows = await screen.findAllByTestId("joined-set");
+  expect(rows[0]).toHaveTextContent("14 / 20");
+  expect(rows[1]).toHaveTextContent("31 questions");
+  expect(rows[1]).toHaveTextContent("Not submitted yet");
   expect(screen.getByRole("link", { name: "Answer again" })).toHaveAttribute("href", "/practice-sets?set=s1");
   expect(screen.getByRole("link", { name: "Start" })).toHaveAttribute("href", "/practice-sets?set=s2");
 });

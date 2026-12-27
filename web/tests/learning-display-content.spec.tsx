@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import postcss from 'postcss'
 import tailwindcss from 'tailwindcss'
-import QuestionCard from '@/components/space/question-bank/QuestionCard'
+import { QuestionAnswers, QuestionStem } from '@/components/space/question-bank/QuestionDetail'
 import type { NotebookEntry } from '@/lib/notebook-api'
 import type { MarkdownRendererProps } from '@/components/common/markdown-renderer-types'
 import { render, screen } from '@testing-library/react'
@@ -137,19 +137,7 @@ it('uses the 16px baseline for question bank stems, options, answers and explana
     is_correct: false,
   }
   const view = render(
-    <QuestionCard
-      entry={entry}
-      categories={[]}
-      selected={false}
-      disabled={false}
-      onToggleSelected={() => {}}
-      onToggleBookmark={() => {}}
-      onToggleResolved={() => {}}
-      onDelete={() => {}}
-      onFile={async () => true}
-      onUnfile={async () => true}
-      onCreateAndFile={async () => true}
-    />
+    <><QuestionStem entry={entry} /><QuestionAnswers entry={entry} /></>
   )
   const content = Array.from(
     view.container.querySelectorAll<HTMLElement>('.md-renderer.learning-text')
@@ -158,19 +146,7 @@ it('uses the 16px baseline for question bank stems, options, answers and explana
   for (const root of content)
     expect(root.style.getPropertyValue('--learning-text-base')).toBe('16px')
   view.rerender(
-    <QuestionCard
-      entry={{ ...entry, options: {} }}
-      categories={[]}
-      selected={false}
-      disabled={false}
-      onToggleSelected={() => {}}
-      onToggleBookmark={() => {}}
-      onToggleResolved={() => {}}
-      onDelete={() => {}}
-      onFile={async () => true}
-      onUnfile={async () => true}
-      onCreateAndFile={async () => true}
-    />
+    <><QuestionStem entry={entry} /><QuestionAnswers entry={{ ...entry, options: {} }} /></>
   )
   const answers = Array.from(
     view.container.querySelectorAll<HTMLElement>('.md-renderer.learning-text')

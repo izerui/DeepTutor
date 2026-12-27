@@ -33,6 +33,8 @@ export default function SpaceMain({
 }: Readonly<{ children: React.ReactNode }>) {
   const pathname = usePathname() ?? "";
   const isDashboard = pathname === "/space";
+  // The question bank is a list page of its own: table, filters and detail fill the width.
+  if (pathname.startsWith("/space/questions")) return <>{children}</>;
 
   // Desktop: grouped section rail on the left, the section on the right.
   // Phones keep the single "back to the hub" link.
