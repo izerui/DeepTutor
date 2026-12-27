@@ -282,3 +282,17 @@ it("waits for an input method to finish composing before searching", async () =>
   await waitFor(() => expect(router.replace).toHaveBeenLastCalledWith("/market?q=%E4%BB%A3%E6%95%B0"), { timeout: 2000 });
   expect(router.replace).toHaveBeenCalledTimes(1);
 });
+
+it("joins several market items at once, leaving out what one already has", async () => {
+  search.value = "";
+  const rows = page(3);
+  api.searchMarket.mockResolvedValue({ ...rows, items: rows.items.map((item, i) => ({ ...item, joined: i === 0 ? "self" : null })) });
+  api.joinItem.mockReset().mockResolvedValue({ joined: "self" });
+  render(<MarketBrowser />);
+  const boxes = await screen.findAllByRole("checkbox", { name: "Select this row" });
+  for (const box of boxes) fireEvent.click(box);
+  fireEvent.click(screen.getByRole("button", { name: "Join 2" }));
+  await waitFor(() => expect(api.joinItem).toHaveBeenCalledTimes(2));
+  expect(api.joinItem.mock.calls).toEqual([["book", "b1"], ["book", "b2"]]);
+  await act(async () => {});
+});

@@ -131,25 +131,6 @@ export default function WorkspaceSidebar() {
     reconcileUnread(liveSessionIds, selectedSessionId);
   }, [liveSessionIds, selectedSessionId]);
 
-  // Starting a new chat must NOT touch whatever else is running.
-  //
-  // This used to call `cancelStreamingTurn()` first, on the reasoning that a
-  // fresh chat should not "inherit" a still-running turn. It cannot: that
-  // function cancels the *currently selected* session's turn — sending
-  // `cancel_turn` to the backend and dropping its socket — so opening a new
-  // chat killed the answer you had just asked for in the previous one. Ask a
-  // question, start another chat, and the first conversation was left with
-  // your message and no reply, permanently.
-  //
-  // Nothing was needed in its place. `selectFreshDraft` keys the new draft
-  // separately and leaves the old entry in the map — it even refuses to evict
-  // sessions whose status is `running`, which is the architecture stating
-  // outright that background conversations are meant to keep going.
-  const handleNewChat = useCallback(() => {
-    newSession({ workspaceId: null });
-    navigateTask("/chat", router.push);
-  }, [newSession, router]);
-
   // A study conversation opens on its own path, not in the main chat: the
   // outline, the waypoint header and the tutor's own composer are the context
   // it was held in, and /chat would drop all three.
@@ -240,7 +221,6 @@ export default function WorkspaceSidebar() {
       readingCollections={readingCollections}
       activeSessionId={selectedSessionId}
       loadingSessions={loadingSessions}
-      onNewChat={handleNewChat}
       workspaceRefreshToken={sidebarRefreshToken}
       onNewWorkspaceChat={(workspaceId) => { void selectWorkspace(workspaceId, workspaceChatHref(workspaceId)); }}
       onSelectSession={handleSelectSession}

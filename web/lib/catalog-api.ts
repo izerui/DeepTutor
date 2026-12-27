@@ -13,7 +13,7 @@ export type CatalogKind = "book" | "knowledge_base" | "mastery_path" | "practice
 export const CATALOG_KINDS: readonly CatalogKind[] = ["book", "knowledge_base", "mastery_path", "practice_set", "course"];
 
 export type ListingStatus = "none" | "draft" | "pending" | "rejected" | "listed" | "unlisted" | "taken_down";
-export type SortOrder = "newest" | "popular" | "rating";
+export type SortOrder = "newest" | "popular" | "rating" | "fit";
 
 /** Chinese and English always; the built-in entries also in every other interface language. */
 export interface TaxonomyName {

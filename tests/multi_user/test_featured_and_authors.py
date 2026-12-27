@@ -216,3 +216,22 @@ def test_a_published_lesson_names_its_course_in_the_notice(as_account, monkeypat
     assert params["course"] == "Arithmetic course"
     assert params["teacher"] == "tina"  # the stored name of the author's param stays
     assert params["title"] == "Read chapter 1"
+
+
+def test_for_you_puts_what_is_like_ones_own_first_and_what_one_has_last(as_account, teaching_users):
+    from deeptutor.catalog import enrollment
+    from deeptutor.catalog.market import Filters, search
+    from deeptutor.multi_user.context import get_current_user
+
+    joined = _listed_set(as_account, title="Joined")
+    near = _listed_set(as_account, title="Same subject")
+    far = _listed_set(as_account, title="Another subject")
+    from deeptutor.catalog.store import db
+
+    with db.write() as conn:
+        conn.execute("UPDATE listings SET subjects_json = '[]', stages_json = '[]', tags_json = '[\"Verbs\"]' WHERE item_id = ?", (far,))
+    _listed_at(far, time.time() + 60)  # the newest, so only likeness puts it behind
+    with as_account("sam"):
+        viewer = get_current_user()
+        enrollment.join(viewer, "practice_set", joined)
+        assert [e["id"] for e in search(viewer, Filters(sort="fit"))["items"]] == [near, far, joined]

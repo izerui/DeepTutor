@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRight, Menu, MessageCircle, PanelLeft, Search } from "lucide-react";
+import { ChevronRight, Menu, MessageCircle, Search } from "lucide-react";
 import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -55,12 +55,9 @@ function UsagePill() {
 export function AppHeader({
   onSearch,
   onOpenMenu,
-  onOpenConversations,
 }: {
   onSearch: () => void;
   onOpenMenu: () => void;
-  /** Chat routes on a phone: opens the conversation list. */
-  onOpenConversations?: () => void;
 }) {
   const { t } = useTranslation();
   const pathname = usePathname();
@@ -85,12 +82,6 @@ export function AppHeader({
       <button type="button" onClick={onOpenMenu} aria-label={t("Main navigation") as string} className={`${iconButton} -ml-1 rail:hidden`}>
         <Menu size={18} strokeWidth={1.8} aria-hidden="true" />
       </button>
-      {onOpenConversations ? (
-        <button type="button" onClick={onOpenConversations} aria-label={t("Conversations") as string} className={`${iconButton} rail:hidden`}>
-          <PanelLeft size={18} strokeWidth={1.8} aria-hidden="true" />
-        </button>
-      ) : null}
-
       <nav aria-label={t("You are here") as string} className="flex min-w-0 items-center gap-1.5 overflow-hidden whitespace-nowrap text-[14px] text-[var(--muted-foreground)]">
         {crumbs.map((crumb, index) => (
           <Fragment key={index}>

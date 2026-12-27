@@ -21,6 +21,7 @@ import type { MasteryTopicLabel } from "@/lib/learning-api";
 import { masteryPathIdOf, readingWorkspaceIdOf } from "@/lib/mastery-session";
 import type { ReadingCollectionLabel } from "@/lib/reading-workspace-api";
 import type { SessionSummary } from "@/lib/session-api";
+import { getDayGroupKey } from "@/lib/relative-time";
 import { sessionWorkspaceId } from "@/lib/session-api";
 import type { ChatWorkspaceRegistration } from "@/lib/workspaces-api";
 import { applyManualOrder } from "@/lib/sidebar-layout";
@@ -63,6 +64,14 @@ export interface SidebarEntriesInput {
   manualOrder?: readonly string[];
 }
 
+/** The times the list is read by, in that order; labels are translated where shown. */
+const RECENT = {
+  pinned: { id: "recent:pinned", group: "recent", label: "Pinned" },
+  today: { id: "recent:today", group: "recent", label: "Today" },
+  week: { id: "recent:week", group: "recent", label: "This week" },
+  earlier: { id: "recent:earlier", group: "recent", label: "Earlier" },
+} satisfies Record<string, Container>;
+
 interface Container {
   id: string;
   group: SidebarGroupKind;
@@ -100,7 +109,10 @@ function containerOf(
     return { id: `workspace:${workspaceId}`, group: "workspace", workspaceId, label: workspace?.display_name || workspaceId };
   }
   if (labels.workspaces) {
-    return { id: "recent:unassigned", group: "recent", label: "Recent" };
+    // Outside a workspace a conversation files under when it was last held.
+    if (session.preferences?.pinned) return RECENT.pinned;
+    const day = getDayGroupKey(session.updated_at);
+    return RECENT[day === "today" ? "today" : day === "earlier" ? "earlier" : "week"];
   }
   const topicId = masteryPathIdOf(session);
   if (topicId) {
@@ -192,7 +204,7 @@ export function buildSidebarEntries({
   if (workspaces) {
     return [
       ...ordered.filter(entry => entry.kind === "group" && entry.group === "workspace"),
-      ...ordered.filter(entry => entry.kind === "group" && entry.group === "recent"),
+      ...Object.values(RECENT).flatMap(({ id }) => ordered.filter(entry => entry.id === id)),
     ];
   }
   return ordered;

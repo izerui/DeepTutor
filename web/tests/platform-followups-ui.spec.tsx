@@ -183,7 +183,7 @@ it("has a My favorites tab and a Highest rated sort in the address", async () =>
   fireEvent.click(await screen.findByRole("tab", { name: "My favorites" }));
   expect(router.replace).toHaveBeenLastCalledWith("/market?favorites=1");
   // Sorting is a segmented switch, as in the prototype, not a native select.
-  expect(screen.queryByRole("combobox")).toBeNull();
+  expect(screen.queryByRole("combobox", { name: "Sort" })).toBeNull();
   const sort = within(screen.getByRole("group", { name: "Sort" }));
   expect(sort.getByRole("button", { name: "Newest" }).getAttribute("aria-pressed")).toBe("true");
   fireEvent.click(sort.getByRole("button", { name: "Highest rated" }));

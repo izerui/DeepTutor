@@ -1,6 +1,6 @@
 "use client";
 
-import { Compass, Search, SlidersHorizontal } from "lucide-react";
+import { Compass, Heart, Plus, Search, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -11,14 +11,18 @@ import { UnderTabs } from "@/components/layout/AreaTabs";
 import { PageContainer, PageHeader, pageActionClass, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
 import { LearningEmptyState, LearningSkeleton } from "@/components/learning/LearningShell";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
-import { CATALOG_KINDS, marketQueryString, searchMarket, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
+import { runBatch } from "@/lib/batch";
+import { CATALOG_KINDS, joinItem, marketQueryString, searchMarket, setFavorite, type CatalogEntry, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
+import { notify } from "@/lib/notifications";
+import { Button } from "@/shared/ui/Button";
+import { DataTable } from "@/shared/ui/DataTable";
 
 import { ListDetail } from "@/shared/ui/ListDetail";
-import { catalogError, kindLabel } from "./catalog-format";
+import { catalogError, itemHref, kindLabel } from "./catalog-format";
 import { ActiveFilters, FacetSidebar } from "./FacetSidebar";
 import { FeaturedRows, useFeatured } from "./FeaturedRows";
 import { MarketDetail } from "./MarketDetail";
-import { MarketRow } from "./MarketRow";
+import { marketColumns } from "./market-columns";
 import { clearConditions, FACET_KEYS, hasConditions, parseMarketQuery } from "./market-query";
 import { subjectLabel, useTaxonomy } from "./useTaxonomy";
 
@@ -103,9 +107,55 @@ export default function MarketBrowser() {
   // The chosen row; until one is chosen the first row's detail stands beside the list.
   const [chosen, setChosen] = useState("");
   const [sheet, setSheet] = useState(false);
+  const [flash, setFlash] = useState<string | null>(null);
   const closeSheet = useCallback(() => setSheet(false), []);
   const current = items.find((entry) => itemKey(entry) === chosen) ?? items[0] ?? null;
   const viewerId = auth.loading ? undefined : auth.userId;
+
+  const joinAll = async (entries: CatalogEntry[], clear: () => void) => {
+    try {
+      const { done } = await runBatch({
+        title: t("Joining {{count}} items", { count: entries.length }),
+        items: entries.map((entry) => ({ key: itemKey(entry), label: entry.title })),
+        work: (key) => joinItem(...splitKey(key)),
+      });
+      clear();
+      reload();
+      if (done.length) notify(t("Joined {{count}}; they are in My learning", { count: done.length }), { tone: "success", action: { label: t("Go study"), run: () => router.push("/tasks") } });
+    } catch (reason) {
+      notify(catalogError(reason, t), { tone: "error" });
+    }
+  };
+  const keepAll = async (entries: CatalogEntry[], favorited: boolean, clear: () => void) => {
+    try {
+      await runBatch({
+        title: favorited ? t("Adding {{count}} to favorites", { count: entries.length }) : t("Removing {{count}} from favorites", { count: entries.length }),
+        items: entries.map((entry) => ({ key: itemKey(entry), label: entry.title })),
+        work: (key) => setFavorite(...splitKey(key), favorited),
+      });
+      clear();
+      reload();
+    } catch (reason) {
+      notify(catalogError(reason, t), { tone: "error" });
+    }
+  };
+  const onFavoriteChanged = useCallback((entry: CatalogEntry, favorited: boolean) => {
+    // On "My favorites", an item taken out leaves the list at once.
+    setAnswer((cur) => {
+      if (!cur?.result) return cur;
+      const gone = Boolean(query.favorites) && !favorited;
+      const same = (item: CatalogEntry) => itemKey(item) === itemKey(entry);
+      return {
+        ...cur,
+        result: {
+          ...cur.result,
+          total: gone ? Math.max(0, cur.result.total - 1) : cur.result.total,
+          items: gone ? cur.result.items.filter((item) => !same(item)) : cur.result.items.map((item) => (same(item) ? { ...item, favorited } : item)),
+        },
+      };
+    });
+  }, [query.favorites]);
+  const columns = useMemo(() => marketColumns({ t, nameOf, classificationOf, onFavoriteChanged }), [classificationOf, nameOf, onFavoriteChanged, t]);
 
   return (
     <ListDetail
@@ -113,7 +163,7 @@ export default function MarketBrowser() {
       onClose={closeSheet}
       closeLabel={t("Close")}
       detailLabel={t("Details")}
-      detail={current ? <MarketDetail key={itemKey(current)} entry={current} nameOf={nameOf} classificationOf={classificationOf} onChanged={reload} /> : null}
+      detail={current ? <MarketDetail key={itemKey(current)} entry={current} nameOf={nameOf} classificationOf={classificationOf} onChanged={() => { setFlash(itemKey(current)); reload(); }} /> : null}
     >
     <PageContainer data-testid="market-browser">
       <PageHeader
@@ -145,6 +195,7 @@ export default function MarketBrowser() {
             ["newest", t("Newest")],
             ["popular", t("Most learners")],
             ["rating", t("Highest rated")],
+            ["fit", t("For you")],
           ] as const).map(([sort, label]) => {
             const on = (query.sort ?? "newest") === sort;
             return (
@@ -216,43 +267,38 @@ export default function MarketBrowser() {
             />
           )
         ) : result ? (
-          <ul aria-busy={loading} inert={loading}
-            className={`divide-y divide-[var(--border-soft)] overflow-hidden rounded-lg border border-[var(--border-soft)] bg-[var(--card)] shadow-[var(--shadow-card)] transition-opacity ${loading ? "opacity-50" : ""}`}>
-            {items.map((entry) => (
-              <MarketRow key={itemKey(entry)} entry={entry} nameOf={nameOf} classificationOf={classificationOf}
-                viewerId={viewerId}
-                selected={current === entry}
-                onSelect={() => {
-                  setChosen(itemKey(entry));
-                  setSheet(true);
-                }}
-                onFavoriteChanged={(favorited) => {
-                  // On "My favorites", an item taken out leaves the list at once.
-                  if (query.favorites && !favorited) {
-                    setAnswer((cur) => cur?.result ? {
-                      ...cur,
-                      result: {
-                        ...cur.result,
-                        total: Math.max(0, cur.result.total - 1),
-                        items: cur.result.items.filter((item) => item.kind !== entry.kind || item.id !== entry.id),
-                      },
-                    } : cur);
-                  }
-                }} />
-            ))}
-          </ul>
+          <DataTable
+            label={t("Learning market")}
+            storageKey="market"
+            rowTestId="market-row"
+            className={loading ? "opacity-50 transition-opacity" : "transition-opacity"}
+            loading={loading}
+            rows={items}
+            rowKey={itemKey}
+            columns={columns}
+            selectedKey={current ? itemKey(current) : null}
+            onSelect={(entry) => {
+              setChosen(itemKey(entry));
+              setSheet(true);
+            }}
+            onOpen={(entry) => router.push(itemHref(entry.kind, entry.id))}
+            flashKey={flash}
+            note={t("An administrator looks at everything before it goes into the market.")}
+            paging={{ page, pages, total: result.total, onPage: (next) => go({ ...query, page: next }) }}
+            bulk={{
+              actions: (picked, clear) => {
+                const open = picked.filter((entry) => !entry.joined && (viewerId === undefined || entry.owner_id !== viewerId));
+                const kept = picked.every((entry) => entry.favorited);
+                return (
+                  <>
+                    <Button size="sm" disabled={!open.length} onClick={() => void joinAll(open, clear)}><Plus size={14} aria-hidden />{t("Join {{count}}", { count: open.length })}</Button>
+                    <Button size="sm" variant="secondary" onClick={() => void keepAll(picked, !kept, clear)}><Heart size={14} aria-hidden />{kept ? t("Remove from favorites") : t("Add to favorites")}</Button>
+                  </>
+                );
+              },
+            }}
+          />
         ) : null}
-        {result && pages > 1 && (
-          <nav aria-label={t("Pages")} className="flex items-center justify-end gap-3 pt-1 text-[13px] text-[var(--muted-foreground)]">
-            <button type="button" className={actionClass} disabled={page <= 1} onClick={() => go({ ...query, page: page - 1 })}>
-              {t("Previous")}
-            </button>
-            <span>{t("Page {{page}} of {{pages}}", { page, pages })}</span>
-            <button type="button" className={actionClass} disabled={page >= pages} onClick={() => go({ ...query, page: page + 1 })}>
-              {t("Next")}
-            </button>
-          </nav>
-        )}
         {plain && <FeaturedRows featured={featured} nameOf={nameOf} classificationOf={classificationOf} />}
       </div>
     </PageContainer>
@@ -261,3 +307,4 @@ export default function MarketBrowser() {
 }
 
 const itemKey = (entry: { kind: string; id: string }) => `${entry.kind}:${entry.id}`;
+const splitKey = (key: string): [string, string] => [key.slice(0, key.indexOf(":")), key.slice(key.indexOf(":") + 1)];

@@ -20,7 +20,7 @@ from deeptutor.multi_user.models import CurrentUser
 
 PAGE_SIZE = 24
 TAG_FACET_LIMIT = 200
-SORTS = ("newest", "popular", "rating")
+SORTS = ("newest", "popular", "rating", "fit")
 
 
 @dataclass
@@ -147,6 +147,24 @@ def _public(
     return clean
 
 
+def _closeness(entries: list[dict[str, Any]], chosen: set[tuple[str, str]]) -> dict[tuple[str, str], int]:
+    """How near each entry is to what the viewer joined or kept: same subject first, then level and tags."""
+    subjects: Counter = Counter()
+    levels: Counter = Counter()
+    tags: Counter = Counter()
+    for e in entries:
+        if (e["kind"], e["id"]) in chosen:
+            subjects.update(e["_subjects"])
+            levels.update([*e["stages"], *e["grades"]])
+            tags.update(e["_tags"])
+    return {
+        (e["kind"], e["id"]): 4 * sum(1 for s in e["_subjects"] if s in subjects)
+        + 2 * sum(1 for t in e["_tags"] if t in tags)
+        + sum(1 for level in [*e["stages"], *e["grades"]] if level in levels)
+        for e in entries
+    }
+
+
 def search(viewer: CurrentUser, f: Filters) -> dict[str, Any]:
     from deeptutor.multi_user.accounts import accounts as _accounts
 
@@ -155,6 +173,9 @@ def search(viewer: CurrentUser, f: Filters) -> dict[str, Any]:
     accounts = _accounts()
     entries = _entries(accounts)
     favorites = favorites_of(viewer.id)
+    joined = enrollment.joined_by(viewer.id)
+    # Read off everything in the market, before any condition narrows it.
+    near = _closeness(entries, set(joined) | favorites) if f.sort == "fit" else {}
     if f.favorites:
         entries = [e for e in entries if (e["kind"], e["id"]) in favorites]
     if f.q.strip():
@@ -166,11 +187,15 @@ def search(viewer: CurrentUser, f: Filters) -> dict[str, Any]:
     elif f.sort == "rating":
         # Unrated last; then by average, by how many rated, by newest.
         results.sort(key=lambda e: (e["rating"] is None, -(e["rating"] or 0), -e["rating_count"], -(e["listed_at"] or 0)))
+    elif f.sort == "fit":
+        # What one already has goes last; with nothing joined or kept this is "most learners".
+        results.sort(key=lambda e: (
+            (e["kind"], e["id"]) in joined, -near[(e["kind"], e["id"])], -e["learners"], -(e["listed_at"] or 0),
+        ))
     else:
         results.sort(key=lambda e: -(e["listed_at"] or 0))
     page = max(1, int(f.page or 1))
     start = (page - 1) * PAGE_SIZE
-    joined = enrollment.joined_by(viewer.id)
     shown = [_public(e, joined, favorites) for e in results[start:start + PAGE_SIZE]]
     if f.favorites:
         # Spec 2026-11-11 §7: "My favorites" tells which changed since one last looked.

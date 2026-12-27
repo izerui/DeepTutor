@@ -2,7 +2,7 @@ import type { MarketQuery, SortOrder } from "@/lib/catalog-api";
 
 export type FacetKey = "stage" | "subject" | "grade" | "kind" | "difficulty" | "tag" | "author";
 export const FACET_KEYS: readonly FacetKey[] = ["stage", "subject", "grade", "kind", "difficulty", "tag", "author"];
-const SORTS: readonly SortOrder[] = ["newest", "popular", "rating"];
+const SORTS: readonly SortOrder[] = ["newest", "popular", "rating", "fit"];
 
 const list = (value: string | null) => (value ? value.split(",").map((v) => v.trim()).filter(Boolean) : []);
 

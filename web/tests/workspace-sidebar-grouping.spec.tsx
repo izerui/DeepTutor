@@ -57,12 +57,12 @@ it('keeps an empty workspace visible and allows starting its first chat', () => 
 })
 
 
-it('keeps unassigned chats in a peer Recent section with independent five-row limits', () => {
+it('keeps unassigned chats in a peer section by time with independent five-row limits', () => {
   const unassigned = rows.map((row, index) => ({ ...row, id: `recent-${index}`, session_id: `recent-${index}`, title: `Recent ${index}`, content_workspace_id: '' }))
   const view = render(<OrganizedSessionList sessions={[...unassigned, ...rows]} courses={[]} workspaces={[workspace]} groupWorkspaces
     activeSessionId={null} onSelect={vi.fn()} onRename={vi.fn()} onDelete={vi.fn()} onOrganize={vi.fn()} />)
   const workspaceGroup = view.container.querySelector('[data-group-id="workspace:physics"]')! as HTMLElement
-  const recentGroup = view.container.querySelector('[data-group-id="recent:unassigned"]')! as HTMLElement
+  const recentGroup = view.container.querySelector('[data-group-id="recent:earlier"]')! as HTMLElement
   expect(workspaceGroup.parentElement).toBe(recentGroup.parentElement)
   expect(workspaceGroup.nextElementSibling).toBe(recentGroup)
   expect(within(recentGroup).queryByText('Lesson 0')).toBeNull()
@@ -71,4 +71,13 @@ it('keeps unassigned chats in a peer Recent section with independent five-row li
   fireEvent.click(within(recentGroup).getByRole('button', { name: 'Show more' }))
   expect(within(recentGroup).getByText('Recent 7')).toBeInTheDocument()
   expect(within(workspaceGroup).queryByText('Lesson 5')).toBeNull()
+})
+
+it('files plain chats under pinned, today, this week and earlier, in that order', () => {
+  const now = Date.now() / 1000
+  const at = (id: string, updated_at: number, pinned = false) => ({ ...rows[0], id, session_id: id, content_workspace_id: '', updated_at, preferences: { pinned } })
+  const entries = buildSidebarEntries({ workspaces: [], manualOrder: ['recent:earlier'], roots: [
+    at('old', now - 40 * 86400), at('new', now), at('kept', now - 40 * 86400, true), at('days', now - 3 * 86400),
+  ] })
+  expect(entries.map(entry => entry.id)).toEqual(['recent:pinned', 'recent:today', 'recent:week', 'recent:earlier'])
 })

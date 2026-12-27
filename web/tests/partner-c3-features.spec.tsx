@@ -33,6 +33,8 @@ vi.mock('@/hooks/useAuthStatus', () => ({
     statusAvailable: true,
   }),
 }))
+vi.mock('@/context/AppShellContext', () => ({ useAppShell: () => ({ sidebarCollapsed: false, setSidebarCollapsed: vi.fn() }) }))
+vi.mock('@/components/chat/home/WhoPicker', () => ({ WhoPicker: () => null }))
 vi.mock('@/lib/partners-api', () => api)
 vi.mock('@/components/partners/PartnerChat', () => ({
   default: (props: Record<string, unknown>) => {
@@ -74,7 +76,7 @@ describe('partner detail', () => {
     await screen.findByTestId('chat')
     expect(chatProps.last?.pausedNotice).toBeUndefined()
     expect(screen.getByRole('button', { name: /new chat/i })).toBeDisabled()
-    fireEvent.click(screen.getByRole('button', { name: /^history$/i }))
+    // The list stands beside the chat; choosing one opens it straight back into it.
     fireEvent.click(await screen.findByText('Integration by parts'))
     await waitFor(() => expect(api.resumePartnerSession).toHaveBeenCalledWith('ada', 'old'))
     await waitFor(() => expect(chatProps.last?.sessionKey).toBe('old'))
@@ -86,6 +88,7 @@ describe('partner detail', () => {
     render(<PartnerDetailPage />)
     await screen.findByTestId('chat')
     expect(chatProps.last?.pausedNotice).toBeUndefined()
+    fireEvent.click(screen.getByRole('tab', { name: 'How it is set up' }))
     const copies = screen.getAllByRole('link', { name: /make my own copy/i })
     expect(copies[0].getAttribute('href')).toBe('/partners/new?from=ada')
   })

@@ -4,6 +4,8 @@ import PartnerDetailPage from '@/app/(workspace)/partners/[partnerId]/page'
 import { initI18n } from '@/i18n/init'
 
 const getPartner = vi.hoisted(() => vi.fn())
+vi.mock('@/context/AppShellContext', () => ({ useAppShell: () => ({ sidebarCollapsed: false, setSidebarCollapsed: vi.fn() }) }))
+vi.mock('@/components/chat/home/WhoPicker', () => ({ WhoPicker: () => null }))
 vi.mock('next/navigation', () => ({ usePathname: () => '/',
   // Next.js keeps a non-ASCII dynamic segment URL-encoded in useParams().
   useParams: () => ({ partnerId: '%E6%80%9D%E8%A8%80' }),

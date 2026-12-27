@@ -9,17 +9,15 @@ import {
   useEffect,
   useRef,
   useState,
-  type CSSProperties,
 } from "react";
 import { useAppShell } from "@/context/AppShellContext";
-import { PanelLeftClose, PanelLeftOpen, Plus, Search } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { sessionRoute } from "@/lib/mastery-session";
 import { searchAllSessions, sessionWorkspaceId } from "@/lib/session-api";
 import { useTranslation } from "react-i18next";
 import { useChatWorkspaces } from "@/hooks/useChatWorkspaces";
 import SessionList from "@/components/SessionList";
 import { useSidebarDrawer } from "@/components/layout/AppShell";
-import { useDevice } from "@/hooks/useDevice";
 import type {
   SessionOrganizationPatch,
   SessionSummary,
@@ -27,8 +25,7 @@ import type {
 import type { MasteryTopicLabel } from "@/lib/learning-api";
 import type { ReadingCollectionLabel } from "@/lib/reading-workspace-api";
 import type { StudyCourse } from "@/lib/courses-api";
-import { useSidebarResize } from "@/hooks/useSidebarResize";
-import Tooltip from "@/shared/ui/Tooltip";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import {
   mergeManualOrder,
   readSessionOrder,
@@ -54,6 +51,9 @@ const OrganizedSessionList = dynamic(
   },
 );
 
+/** Asks the chat to show what this conversation used (its activity panel) in place of the list. */
+export const OPEN_ACTIVITY_EVENT = "dt:open-activity";
+
 interface SidebarShellProps {
   sessions?: SessionSummary[];
   activeSessionId?: string | null;
@@ -61,8 +61,6 @@ interface SidebarShellProps {
   liveSessionIds?: ReadonlySet<string>;
   loadingSessions?: boolean;
   showSessions?: boolean;
-  /** Clicking the Chat nav item resets to a fresh session via this handler. */
-  onNewChat?: () => void;
   onNewWorkspaceChat?: (workspaceId: string) => void;
   workspaceRefreshToken?: number;
   onSelectSession?: (sessionId: string) => void | Promise<void>;
@@ -85,7 +83,6 @@ export function SidebarShell({
   liveSessionIds,
   loadingSessions = false,
   showSessions = false,
-  onNewChat,
   onNewWorkspaceChat,
   onSelectSession,
   onRenameSession,
@@ -96,8 +93,8 @@ export function SidebarShell({
 }: SidebarShellProps) {
   const router = useRouter();
   const { t } = useTranslation();
-  const { sidebarCollapsed, setSidebarCollapsed: setCollapsed } = useAppShell();
-  const { isMobile } = useDevice();
+  const { sidebarCollapsed } = useAppShell();
+  const isNarrow = !useMediaQuery("(min-width: 1081px)");
   const drawer = useSidebarDrawer();
   const recentsScrollRef = useRef<HTMLDivElement>(null);
   const [query, setQuery] = useState("");
@@ -106,11 +103,8 @@ export function SidebarShell({
   // section with it and the row menus offer it as a move destination.
   const { workspaces } = useChatWorkspaces();
 
-  // Inside the mobile drawer the icon-only rail is pointless — the panel is
-  // already hidden when you don't want it, so it always opens fully expanded
-  // regardless of the persisted desktop preference.
-  const collapsed = sidebarCollapsed && !isMobile;
-  const resize = useSidebarResize(collapsed || isMobile);
+  // The drawer is only up when asked for, whatever the wide-screen preference says.
+  const collapsed = sidebarCollapsed && !isNarrow;
 
   // The order the learner dragged the history region into — conversation ids
   // and group ids in one list, since the two are peers there. Like the
@@ -141,18 +135,6 @@ export function SidebarShell({
     writeSessionOrder([]);
   }, []);
 
-  const handleHomeClick = (event: React.MouseEvent) => {
-    // Always reset to a fresh session (mirrors the old "New Chat" affordance);
-    // let modifier-clicks fall through to default Link behavior so middle-click
-    // open-in-new-tab still works.
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button === 1)
-      return;
-    event.preventDefault();
-    drawer?.close();
-    onNewChat?.();
-    navigateTask("/chat", router.push);
-  };
-
   // Everything the learner has, minus the archived and minus the tutor threads
   // that render nested under the conversation that spawned them.
   //
@@ -168,15 +150,15 @@ showSessions &&
         onSelectSession &&
         onRenameSession &&
         onDeleteSession ? (
-          <section className="mt-3 px-2 pt-0.5">
-            <label className="mb-2 flex items-center gap-2 rounded-xs px-2 py-1 text-muted-foreground focus-within:bg-background">
-              <Search size={14} aria-hidden="true" />
-              <input type="search" maxLength={200} aria-label={t("Search conversations...")}
-                placeholder={t("Search conversations...")} value={query}
-                onChange={event => setQuery(event.target.value)}
-                className="min-w-0 flex-1 bg-transparent text-xs" />
-            </label>
-            {!onOrganizeSession && <div className="mb-2 px-2 text-xs text-[var(--muted-foreground)]">{t("Recent")}</div>}
+          <section>
+            <div className="px-5 py-2.5">
+              <label className="dt-filter-search !w-full">
+                <Search size={15} aria-hidden="true" />
+                <input type="search" maxLength={200} aria-label={t("Search conversations...")}
+                  placeholder={t("Search conversations...")} value={query}
+                  onChange={event => setQuery(event.target.value)} />
+              </label>
+            </div>
             {loadingSessions ? (
               <SessionList
                 sessions={[]}
@@ -201,6 +183,7 @@ showSessions &&
                 courses={[]}
                 workspaces={workspaces}
                 groupWorkspaces
+                roomy
                 onNewWorkspaceChat={onNewWorkspaceChat}
                 masteryTopics={masteryTopics}
                 readingCollections={readingCollections}
@@ -234,78 +217,38 @@ showSessions &&
           </section>
         ) : null;
 
-  /* The rail owns the destinations, so this column only carries conversations
-     (AppShell renders it on chat routes, and in the phone drawer there). */
-  if (collapsed) {
-      return (
-        <aside className="flex h-full w-[52px] shrink-0 flex-col items-center gap-1 border-r border-[var(--border)] bg-[var(--background)] py-3">
-          <button
-            onClick={() => setCollapsed(false)}
-            className="flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
-            aria-label={t("Expand sidebar")}
-          >
-            <PanelLeftOpen size={16} />
-          </button>
-          <Tooltip label={t("New chat") as string} side="right">
-            <Link
-              href="/chat"
-              prefetch={false}
-              onClick={handleHomeClick}
-              aria-label={t("New chat") as string}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
-            >
-              <Plus size={16} strokeWidth={2} />
-            </Link>
-          </Tooltip>
-        </aside>
-      );
-    }
-    return (
-      <aside
-        style={{ "--sidebar-width": `${resize.width}px` } as CSSProperties}
-        className="relative flex h-full w-[var(--sidebar-width)] max-w-[45vw] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--background)] max-md:w-[300px] max-md:max-w-[85vw]"
-      >
-        <div className="flex h-[56px] shrink-0 items-center gap-2 px-3">
-          <Link
-            href="/chat"
-            prefetch={false}
-            onClick={handleHomeClick}
-            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
-          >
-            <Plus size={15} strokeWidth={2} />
-            {t("New chat")}
-          </Link>
-          <button
-            onClick={() => setCollapsed(true)}
-            className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
-            aria-label={t("Collapse sidebar")}
-          >
-            <PanelLeftClose size={15} />
+  /* The rail owns the destinations, so this column only carries conversations.
+     AppShell puts it at the page's right on chat routes, and in a drawer there
+     on narrower screens. "New chat" and folding it live in the chat's header. */
+  if (collapsed) return null;
+  return (
+    <aside className="flex h-full w-[344px] max-w-[85vw] shrink-0 flex-col border-l border-[var(--border-soft)] bg-[var(--card)]">
+      <div className="shrink-0 border-b border-[var(--border-soft)] px-5 pt-4">
+        <div className="flex items-center gap-2">
+          <h2 className="min-w-0 flex-1 text-[15px] font-semibold">{t("Past conversations")}</h2>
+          {drawer && isNarrow ? (
+            <button type="button" onClick={drawer.close} aria-label={t("Close") as string} className="-mr-2 inline-flex size-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"><X size={16} strokeWidth={1.8} aria-hidden="true" /></button>
+          ) : null}
+        </div>
+        <div className="mt-2 flex gap-4 text-[14px]">
+          <span aria-current="true" className="inline-flex items-center gap-1.5 border-b-2 border-[var(--primary)] px-0.5 pb-2 font-medium">
+            {t("All")}
+            {visibleSessions.length ? <em className="rounded-full bg-[var(--muted)] px-1.5 text-[12px] not-italic leading-5 text-[var(--muted-foreground)]">{visibleSessions.length}</em> : null}
+          </span>
+          <button type="button" className="border-b-2 border-transparent px-0.5 pb-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            onClick={() => {
+              drawer?.close();
+              window.dispatchEvent(new Event(OPEN_ACTIVITY_EVENT));
+            }}>
+            {t("Used in this one")}
           </button>
         </div>
-        <div
-          ref={recentsScrollRef}
-          className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-2"
-        >
-          {sessionSection}
-        </div>
-        <div
-          role="separator"
-          aria-label={t("Resize sidebar")}
-          aria-orientation="vertical"
-          aria-valuemin={resize.min}
-          aria-valuemax={resize.max}
-          aria-valuenow={resize.width}
-          tabIndex={0}
-          {...resize.handleProps}
-          className="group/resize absolute inset-y-0 -right-1 z-30 w-2 touch-none cursor-col-resize outline-none max-md:hidden"
-        >
-          <div
-            className={`mx-auto h-full w-0.5 transition-colors group-hover/resize:bg-[var(--ring)] group-focus-visible/resize:bg-[var(--ring)] ${resize.resizing ? "bg-[var(--ring)]" : "bg-transparent"}`}
-          />
-        </div>
-      </aside>
-    );
+      </div>
+      <div ref={recentsScrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain pb-3">
+        {sessionSection}
+      </div>
+    </aside>
+  );
 }
 
 function SessionSearchResults({ keyword, sessions, onOpen }: {

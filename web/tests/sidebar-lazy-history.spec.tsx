@@ -1,5 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, expect, it, vi } from "vitest";
+import { expect, it, vi } from "vitest";
 import { SidebarShell } from "@/components/sidebar/SidebarShell";
 import * as sessionApi from "@/lib/session-api";
 import { registerWorkspaceNavigator } from "@/lib/workspace-scope";
@@ -36,16 +36,6 @@ vi.mock("@/context/AppShellContext", () => ({
 vi.mock("@/components/layout/AppShell", () => ({
   useSidebarDrawer: () => ({ close: fixture.close }),
 }));
-// Desktop renders only the conversation column (the top navigation owns the
-// modules); the full navigation list lives in the phone drawer.
-const device = vi.hoisted(() => ({ isMobile: false }));
-vi.mock("@/hooks/useDevice", () => ({
-  useDevice: () => ({ isMobile: device.isMobile }),
-}));
-
-afterEach(() => {
-  device.isMobile = false;
-});
 vi.mock("@/components/sidebar/VersionBadge", () => ({
   VersionBadge: () => null,
 }));
@@ -55,7 +45,6 @@ it("loads conversation history in the phone drawer, then preserves session actio
   // a fresh copy of the shell makes this test see its first load whatever ran before.
   vi.resetModules();
   const { SidebarShell } = await import("@/components/sidebar/SidebarShell");
-  device.isMobile = true;
   const onSelect = vi.fn();
   const onRename = vi.fn();
   const onOrganize = vi.fn();
@@ -102,7 +91,7 @@ it("loads conversation history in the phone drawer, then preserves session actio
   expect(onRename).toHaveBeenCalledWith("session-1", "Renamed session");
 });
 
-it("on desktop shows only the conversation column, with New chat and no module links", async () => {
+it("shows only the conversations, filed under when they were held, and no module links", async () => {
   render(
     <SidebarShell
       showSessions
@@ -124,7 +113,7 @@ it("on desktop shows only the conversation column, with New chat and no module l
     />,
   );
   expect(await screen.findByText("Desktop session")).toBeInTheDocument();
-  expect(screen.getByRole("link", { name: "New chat" })).toHaveAttribute("href", "/chat");
+  expect(screen.getByRole("button", { name: "Earlier" })).toHaveAttribute("aria-expanded", "true");
   expect(screen.queryByRole("link", { name: "Home" })).toBeNull();
   expect(screen.queryByRole("link", { name: "Partners" })).toBeNull();
   expect(screen.queryByRole("link", { name: "Settings" })).toBeNull();
@@ -157,32 +146,6 @@ it("finds Little Tutor by thread or parent title and opens the matching workspac
   fireEvent.change(input, { target: { value: "" } });
   expect(screen.queryByText(thread.title)).toBeNull();
   expect(screen.getByText(parent.title)).toBeInTheDocument();
-});
-
-it("resizes with the keyboard, persists across mounts, and resets on double click", () => {
-  const first = render(<SidebarShell />);
-  const handle = screen.getByRole("separator", { name: "Resize sidebar" });
-  fireEvent.keyDown(handle, { key: "ArrowRight" });
-  expect(handle).toHaveAttribute("aria-valuenow", "230");
-  expect(
-    first.container
-      .querySelector("aside")!
-      .style.getPropertyValue("--sidebar-width"),
-  ).toBe("230px");
-  first.unmount();
-  render(<SidebarShell />);
-  const restored = screen.getByRole("separator", { name: "Resize sidebar" });
-  expect(restored).toHaveAttribute("aria-valuenow", "230");
-  fireEvent.keyDown(restored, { key: "Home" });
-  fireEvent.keyDown(restored, { key: "ArrowLeft" });
-  expect(restored).toHaveAttribute("aria-valuenow", "220");
-  fireEvent.keyDown(restored, { key: "End" });
-  fireEvent.keyDown(restored, { key: "ArrowRight" });
-  expect(restored.getAttribute("aria-valuenow")).toBe(
-    restored.getAttribute("aria-valuemax"),
-  );
-  fireEvent.doubleClick(restored);
-  expect(restored).toHaveAttribute("aria-valuenow", "220");
 });
 
 it("opens a transcript match absent from the recent page in its owning workspace", async () => {

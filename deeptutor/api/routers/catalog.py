@@ -65,7 +65,7 @@ async def items(
     difficulty: str = Query(default="", max_length=200),
     tag: str = Query(default="", max_length=2000),
     author: str = Query(default="", max_length=2000),
-    sort: str = Query(default="newest", pattern="^(newest|popular|rating)$"),
+    sort: str = Query(default="newest", pattern="^(newest|popular|rating|fit)$"),
     page: int = Query(default=1, ge=1, le=10_000),
     favorites: bool = Query(default=False),
 ) -> dict[str, Any]:

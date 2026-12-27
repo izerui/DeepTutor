@@ -1882,7 +1882,7 @@ export const UserMessage = memo(function UserMessage({
         ) : (
           <div
             data-turn-bubble="true"
-            className="rounded-lg rounded-br-xs bg-[var(--bubble-user)] px-4 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
+            className="rounded-md rounded-tr-xs border border-[var(--border-soft)] bg-[var(--bubble-user)] px-4 py-3 text-[15px] leading-relaxed text-[var(--foreground)]"
           >
             {snap?.readingSelection ? (
               <ReadingPassageQuote
@@ -2467,8 +2467,8 @@ export const ChatMessageList = memo(function ChatMessageList({
             data-chat-message-id={msg.id}
             data-chat-message-role={msg.role}
           >
-            <TutorMark size={30} className="mt-0.5 max-md:hidden" />
-            <div className="min-w-0 flex-1">
+            <TutorMark size={28} className="mt-0.5 max-md:hidden" />
+            <div className="dt-answer min-w-0 flex-1">
             <InlineFileCardProvider
               attachments={msg.attachments ?? []}
               events={msg.events}
@@ -2549,7 +2549,7 @@ export const ChatMessageList = memo(function ChatMessageList({
               );
             })()}
             {(showActions || costSummary || showDelete) && (
-              <div className="mt-3 flex flex-wrap items-center gap-y-1">
+              <div className="mt-2.5 flex flex-wrap items-center gap-y-1 border-t border-[var(--border-soft)] pt-2">
                 {(showActions || showDelete) && (
                   <div className="flex items-center gap-1">
                     {showActions && (

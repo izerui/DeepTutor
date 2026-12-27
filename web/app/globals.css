@@ -1143,14 +1143,6 @@ body[data-picker-open] .dt-breathing-text {
      column edge mid-flight. */
   --viewer-dur: 300ms;
   --viewer-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  /* Gap around the viewer panel once it floats as an inset sheet (md+). */
-  --viewer-inset: 0px;
-}
-@media (min-width: 768px) {
-  :root {
-    /* The prototype's 16px gutter around the chat and source panels. */
-    --viewer-inset: 16px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   :root {
@@ -1169,34 +1161,30 @@ body[data-picker-open] .dt-breathing-text {
 :root[data-viewer-resizing="true"] .chat-preview-shell {
   transition: none;
 }
-/* From md up the conversation is a card on the page, as in the prototype's
-   chat.html: a 16px gutter, the card shadow and 12px corners. Opening a side
-   panel narrows the card instead of padding inside it, so the two cards sit
-   side by side. */
+/* The conversation fills the page beside its right column; opening a side panel
+   takes that column's place and narrows the conversation (never pads inside it). */
 @media (min-width: 768px) {
   html .chat-preview-shell {
     position: absolute;
-    inset: var(--viewer-inset);
+    inset: 0;
     height: auto;
-    border: 1px solid var(--border-soft);
-    border-radius: 12px;
-    background: var(--card);
-    box-shadow: var(--shadow-card);
     transition: right var(--viewer-dur) var(--viewer-ease);
   }
 }
+/* One right column at a time: the list steps aside for what is opened from the conversation. */
+.dt-scene:has(.chat-preview-shell:is([data-viewer-open="true"], [data-preview-open="true"])) > .dt-conversations { display: none; }
 @media (min-width: 1024px) {
   /* The wider composer-side preview drawer (pre-send attachment peek)
      gets the largest squeeze. */
   html .chat-preview-shell[data-preview-open="true"] {
-    right: calc(min(560px, 92vw) + var(--viewer-inset));
+    right: min(560px, 92vw);
   }
   /* Viewer panel (tabbed file/web preview, opened from message attachments
      or assistant links) is next-widest. Wins over the activity panel when
      both are open. Width is user-resizable, so the squeeze tracks the
      ``--viewer-width`` var the panel writes (falls back to 520px). */
   html .chat-preview-shell[data-preview-open="false"][data-viewer-open="true"] {
-    right: calc(min(var(--viewer-width, 520px), 92vw) + 2 * var(--viewer-inset));
+    right: min(var(--viewer-width, 520px), 92vw);
   }
 }
 
@@ -1207,7 +1195,7 @@ body[data-picker-open] .dt-breathing-text {
    bleeds back on screen and its contents drop out of the tab order. The
    shadow is constant rather than toggled, so nothing pops at either end. */
 .dt-viewer-panel {
-  transform: translateX(calc(100% + var(--viewer-inset)));
+  transform: translateX(100%);
   visibility: hidden;
   transition:
     transform var(--viewer-dur) var(--viewer-ease),
@@ -1222,26 +1210,19 @@ body[data-picker-open] .dt-breathing-text {
 }
 @media (min-width: 768px) {
   .dt-viewer-panel {
-    /* Below the 60px desktop top navigation (TopNav). */
-    top: calc(60px + var(--viewer-inset));
-    right: var(--viewer-inset);
-    bottom: var(--viewer-inset);
+    /* Under the 56px top bar, flush with the page's right edge like any detail column. */
+    top: 56px;
+    right: 0;
+    bottom: 0;
     height: auto;
     overflow: hidden;
-    border: 1px solid var(--border-soft);
-    border-radius: 12px;
+    border-left: 1px solid var(--border-soft);
     /* md–lg: the sheet overlays the conversation, so it needs real lift. */
-    box-shadow:
-      0 1px 2px color-mix(in srgb, var(--foreground) 4%, transparent),
-      0 16px 40px -16px color-mix(in srgb, var(--foreground) 18%, transparent);
+    box-shadow: var(--shadow-raised);
   }
 }
 @media (min-width: 1024px) {
-  /* Docked beside the squeezed column it overlaps nothing — a whisper of
-     depth is enough to separate it from the page. */
-  .dt-viewer-panel {
-    box-shadow: var(--shadow-card);
-  }
+  .dt-viewer-panel { box-shadow: none; }
 }
 
 /* ----- Reading media source browser -------------------------------------
@@ -1997,6 +1978,17 @@ aside > .dt-panel:first-child { margin-top: 0; }
   .dt-detail-close { display: grid; place-items: center; position: sticky; float: right; top: 14px; z-index: 3; width: 36px; height: 36px; margin: 14px 12px -50px 0; border-radius: 8px; color: var(--muted-foreground); }
   .dt-detail-close:hover { background: var(--muted); color: var(--foreground); }
 }
+/* Something that is running now. */
+.dt-live-dot { animation: dt-live-dot 2s ease-in-out infinite; }
+@keyframes dt-live-dot { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 18%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .dt-live-dot { animation: none; } }
+/* Conversations in the chat's right column. */
+.dt-conversations { flex: none; min-height: 0; }
+.dt-conversation { position: relative; display: flex; align-items: center; gap: 8px; padding: 10px 12px 10px 20px; border-bottom: 1px solid var(--border-soft); transition: background-color .15s var(--ease); }
+.dt-conversation:hover { background: var(--surface-hover); }
+.dt-conversation[aria-current] { background: var(--accent); box-shadow: inset 3px 0 0 var(--primary); }
+/* What was asked and answered: the tutor's words on a card, the learner's on the quiet surface. */
+.dt-answer { padding: 12px 16px; border: 1px solid var(--border-soft); border-radius: 4px 10px 10px 10px; background: var(--card); }
 /* Grey bars standing in for text that is still loading. */
 .dt-sk { display: inline-block; border-radius: 4px; background: var(--muted); animation: dt-sk 1.2s var(--ease) infinite; }
 @keyframes dt-sk { 50% { opacity: .55; } }

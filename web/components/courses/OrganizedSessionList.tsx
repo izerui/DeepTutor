@@ -46,6 +46,8 @@ import {
   displaySessionTitle,
   isPlaceholderSessionTitle,
 } from "@/lib/session-title";
+import { masteryPathIdOf, readingWorkspaceIdOf } from "@/lib/mastery-session";
+import { formatRelativeTime } from "@/lib/relative-time";
 import { useDragSort } from "@/hooks/useDragSort";
 import { placeMenu, type FloatingMenuPosition } from "@/lib/floating-menu";
 import {
@@ -83,6 +85,8 @@ interface OrganizedSessionListProps {
   liveSessionIds?: ReadonlySet<string>;
   emptyLabel?: string;
   nested?: boolean;
+  /** The chat's right column: full-width rows of two lines under quiet bands of time. */
+  roomy?: boolean;
   onSelect: (sessionId: string) => void | Promise<void>;
   onRename: (sessionId: string, title: string) => void | Promise<void>;
   onDelete: (sessionId: string) => void | Promise<void>;
@@ -119,6 +123,7 @@ export default function OrganizedSessionList({
   liveSessionIds,
   emptyLabel,
   nested = true,
+  roomy = false,
   onSelect,
   onRename,
   onDelete,
@@ -130,7 +135,7 @@ export default function OrganizedSessionList({
 }: OrganizedSessionListProps) {
   // Reads the set; `SessionList` owns keeping it current.
   const unread = useUnreadSessions();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { board: taskBoard } = useTaskBoard();
   // Backend writes the English sentinel "New conversation" until the LLM
   // title lands; mirror SessionList by showing a localized, breathing label.
@@ -322,7 +327,8 @@ export default function OrganizedSessionList({
               void onSelect(session.session_id);
             }
           }}
-          className={`group/session flex min-w-0 items-center gap-1.5 rounded-sm py-1.5 pr-1 transition-colors ${
+          aria-current={active ? "true" : undefined}
+          className={roomy ? "dt-conversation group/session" : `group/session flex min-w-0 items-center gap-1.5 rounded-sm py-1.5 pr-1 transition-colors ${
             child ? "ml-4 border-l border-[color-mix(in_srgb,var(--border)_60%,transparent)] pl-2" : "pl-1.5"
           } ${
             active
@@ -401,12 +407,19 @@ export default function OrganizedSessionList({
               side="top"
               className="min-w-0 flex-1"
             >
-              <span
-                className={isPlaceholderSessionTitle(session.title)
-                  ? "dt-breathing-text min-w-0 flex-1 truncate text-[13px] italic text-[var(--foreground)]"
-                  : "min-w-0 flex-1 truncate text-[13px]"}
-              >
-                {displaySessionTitle(session.title, placeholderLabel)}
+              <span className="min-w-0 flex-1">
+                <span
+                  className={isPlaceholderSessionTitle(session.title)
+                    ? `dt-breathing-text block truncate italic text-[var(--foreground)] ${roomy ? "text-[14px]" : "text-[13px]"}`
+                    : roomy ? "block truncate text-[14px] font-medium" : "block truncate text-[13px]"}
+                >
+                  {displaySessionTitle(session.title, placeholderLabel)}
+                </span>
+                {roomy ? (
+                  <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
+                    {[sessionPlace(session, masteryTopics, readingCollections), formatRelativeTime(session.updated_at, i18n?.language)].filter(Boolean).join(" · ")}
+                  </span>
+                ) : null}
               </span>
             </Tooltip>
           )}
@@ -663,7 +676,8 @@ export default function OrganizedSessionList({
   const renderGroup = (entry: SidebarGroupEntry) => {
     const collapsed = collapsedCourses.has(entry.id);
     const recent = entry.group === "recent";
-    const limit = entry.group === "workspace" || recent ? groupLimits[entry.id] ?? 5 : entry.rows.length;
+    const step = roomy ? 20 : 5;
+    const limit = entry.group === "workspace" || recent ? groupLimits[entry.id] ?? step : entry.rows.length;
     // Keep the active conversation visible, including older deep links.
     const activeIndex = entry.rows.findIndex(row => row.session_id === activeSessionId);
     const visibleRows = entry.rows.slice(0, limit);
@@ -679,7 +693,7 @@ export default function OrganizedSessionList({
         data-group-id={entry.id}
         ref={sortable ? handlers.ref : undefined}
         style={sortable ? style : undefined}
-        className={`${recent ? "pt-5" : "pt-1.5"} first:pt-0 ${
+        className={`${roomy ? "" : recent ? "pt-5 first:pt-0" : "pt-1.5 first:pt-0"} ${
           dragging
             ? "rounded-sm bg-background/85 shadow-lg ring-1 ring-border/70"
             : ""
@@ -702,10 +716,14 @@ export default function OrganizedSessionList({
           // had it a hair smaller than a caption and uppercase, which shouted
           // in a list of 12.5px rows and did nothing whatsoever to the CJK
           // titles most of these groups actually carry.
-          className="group/heading flex w-full min-w-0 items-center gap-1.5 rounded-sm px-1.5 py-1 text-left text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-background/40 hover:text-[var(--foreground)]"
+          className={`group/heading flex w-full min-w-0 items-center gap-1.5 text-left transition-colors ${
+            roomy
+              ? "bg-[var(--surface-subtle)] px-5 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+              : "rounded-sm px-1.5 py-1 text-[13px] font-medium text-[var(--foreground)] hover:bg-background/40"
+          }`}
         >
           {!recent && <GroupMark entry={entry} />}
-          <span className="min-w-0 truncate">{recent ? t("Recent") : entry.label}</span>
+          <span className="min-w-0 truncate">{recent ? t(entry.label) : entry.label}</span>
           {/* The caret follows the words rather than introducing them — a
               title that can be folded, instead of a row of controls with a
               label attached. */}
@@ -733,11 +751,11 @@ export default function OrganizedSessionList({
         )}
         </div>
         {collapsed ? null : (
-          <div className={recent ? "" : "ml-1.5 border-l border-[color-mix(in_srgb,var(--border)_40%,transparent)] pl-1"}>
+          <div className={recent || roomy ? "" : "ml-1.5 border-l border-[color-mix(in_srgb,var(--border)_40%,transparent)] pl-1"}>
             {visibleRows.map((session) => renderRow(session))}
             {entry.rows.length > limit && (
-              <button type="button" className="px-2 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                onClick={() => setGroupLimits(previous => ({ ...previous, [entry.id]: limit + 5 }))}>
+              <button type="button" className={roomy ? "dt-link px-5 py-2.5" : "px-2 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]"}
+                onClick={() => setGroupLimits(previous => ({ ...previous, [entry.id]: limit + step }))}>
                 {t("Show more")}
               </button>
             )}
@@ -749,7 +767,7 @@ export default function OrganizedSessionList({
 
   // Workspace sections and unassigned Recent chats share the same list level.
   return (
-    <div className="py-0.5">
+    <div className={roomy ? "" : "py-0.5"}>
       {workspaceMoveError && <p role="alert" className="px-2 py-1 text-xs text-[var(--destructive)]">{workspaceMoveError}</p>}
       {entries.map((entry) =>
         entry.kind === "group"
@@ -759,6 +777,14 @@ export default function OrganizedSessionList({
 
     </div>
   );
+}
+
+/** Where a study conversation was held; a plain chat has nothing to add. */
+function sessionPlace(session: SessionSummary, topics: readonly MasteryTopicLabel[], collections: readonly ReadingCollectionLabel[]): string {
+  const topic = masteryPathIdOf(session);
+  if (topic) return topics.find((item) => item.path_id === topic)?.name ?? "";
+  const collection = readingWorkspaceIdOf(session);
+  return collection ? collections.find((item) => item.workspace_id === collection)?.title ?? "" : "";
 }
 
 /**

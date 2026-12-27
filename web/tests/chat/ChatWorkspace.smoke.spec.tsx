@@ -104,6 +104,8 @@ vi.mock('@/features/capabilities/useCapabilityCatalog', () => ({
   }),
 }))
 
+vi.mock('@/components/chat/home/WhoPicker', () => ({ WhoPicker: () => null }))
+vi.mock('@/components/layout/AppShell', () => ({ useSidebarDrawer: () => null }))
 vi.mock('@/context/AppShellContext', () => ({
   useAppShell: () => ({
     setActiveSessionId: fixture.setActiveSessionId,
@@ -377,9 +379,11 @@ describe('ChatWorkspace smoke', () => {
     expect(screen.queryByTestId('message-list')).toBeNull()
 
     // Header affordances exist; export actions stay disabled with no turns.
-    expect(screen.getByRole('button', { name: 'Download Markdown' })).toBeDisabled()
     expect(screen.getByRole('button', { name: 'Save to Notebook' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Activity' })).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
+    expect(screen.getByRole('menuitem', { name: 'Download Markdown' })).toBeDisabled()
+    expect(screen.getByRole('menuitem', { name: 'Used in this one' })).toBeEnabled()
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
 
     // The active session is published to the app shell for the sidebar.
     expect(fixture.setActiveSessionId).toHaveBeenCalledWith(null)

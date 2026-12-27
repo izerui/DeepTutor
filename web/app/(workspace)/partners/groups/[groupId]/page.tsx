@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import {
-  ArrowLeft,
   Download,
   Loader2,
   PanelRight,
@@ -14,7 +13,9 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { notifyPartnersChanged } from "@/components/partners/PartnersRail";
+import { pageActionClass } from "@/components/layout/FeaturePage";
+import { ChatScene } from "@/components/study/ChatScene";
+import { MoreMenu } from "@/shared/ui/MoreMenu";
 import PartnerAvatar from "@/components/partners/PartnerAvatar";
 import PartnerGroupChat from "@/components/partners/group/PartnerGroupChat";
 import GroupSessionPicker from "@/components/partners/group/GroupSessionPicker";
@@ -104,50 +105,23 @@ export default function PartnerGroupPage() {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col">
-      <header className="flex min-h-[64px] shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--border)] px-4 py-3 sm:px-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <Link
-            href="/partners"
-            className="shrink-0 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] lg:hidden"
-            aria-label={t("Back to Partners")}
-          >
-            <ArrowLeft size={17} />
-          </Link>
-          <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-lg"
-            style={{ backgroundColor: `${group.color}2e`, color: group.color }}
-          >
-            {group.emoji || "👥"}
-          </div>
-          <div className="min-w-0">
-            <h1 className="truncate text-[22px] font-semibold leading-tight text-[var(--foreground)]">
-              {group.name}
-            </h1>
-            <div className="mt-0.5 flex items-center gap-2 text-[13px] text-[var(--muted-foreground)]">
-              <span>
-                {t("{{count}} members", { count: group.member_ids.length })}
-              </span>
-              <span>·</span>
-              <span>{modeLabel(group.discussion_mode)}</span>
-              <div className="flex -space-x-1.5">
-                {group.members.slice(0, 5).map((member) => (
-                  <PartnerAvatar
-                    key={member.partner_id}
-                    name={member.name}
-                    emoji={member.emoji}
-                    color={member.color}
-                    image={member.avatar}
-                    size={18}
-                    className="ring-1 ring-[var(--background)]"
-                  />
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="flex shrink-0 items-center gap-1.5">
+    <ChatScene
+      lead={
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-sm text-lg" style={{ backgroundColor: `${group.color}2e`, color: group.color }}>
+          {group.emoji || "👥"}
+        </span>
+      }
+      title={group.name}
+      badge={
+        <span className="flex shrink-0 -space-x-1.5">
+          {group.members.slice(0, 5).map((member) => (
+            <PartnerAvatar key={member.partner_id} name={member.name} emoji={member.emoji} color={member.color} image={member.avatar} size={22} className="ring-2 ring-[var(--background)]" />
+          ))}
+        </span>
+      }
+      meta={`${t("{{count}} members", { count: group.member_ids.length })} · ${modeLabel(group.discussion_mode)}`}
+      actions={
+        <>
           {sessionKey ? (
             <GroupSessionPicker
               groupId={groupId}
@@ -164,39 +138,18 @@ export default function PartnerGroupPage() {
               onTitleChange={setSessionTitle}
             />
           ) : null}
-          <button
-            type="button"
-            onClick={handleDownload}
-            disabled={!groupMessages.length}
-            aria-label={t("Download")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            <Download size={14} />
-            {t("Download")}
-          </button>
-          <button
-            type="button"
-            onClick={() => setPanelOpen((value) => !value)}
-            className={`inline-flex h-9 items-center gap-1.5 rounded-full border bg-[var(--card)] px-3.5 text-[13px] transition-colors ${
-              panelOpen
-                ? "border-[var(--ring)] text-[var(--foreground)]"
-                : "border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-            }`}
-          >
-            <PanelRight size={14} />
+          <button type="button" onClick={() => setPanelOpen((value) => !value)} aria-pressed={panelOpen} className={pageActionClass("secondary")}>
+            <PanelRight size={14} aria-hidden="true" />
             {t("Details")}
           </button>
-          <button
-            type="button"
-            onClick={() => setEditing(true)}
-            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
-          >
-            <Pencil size={14} />
-            {t("Manage")}
-          </button>
-        </div>
-      </header>
-
+          <MoreMenu label={t("More")} items={[
+            { key: "manage", label: t("Manage Partner Group"), icon: <Pencil size={14} aria-hidden="true" />, onSelect: () => setEditing(true) },
+            { key: "download", label: t("Download"), icon: <Download size={14} aria-hidden="true" />, disabled: !groupMessages.length, onSelect: handleDownload },
+          ]} />
+        </>
+      }
+    >
+    <div className="flex h-full min-h-0 flex-col">
       <PartnerGroupChat
         group={group}
         sessionKey={sessionKey}
@@ -213,12 +166,12 @@ export default function PartnerGroupPage() {
           onSaved={(updated) => {
             setGroup(updated);
             setEditing(false);
-            notifyPartnersChanged();
           }}
-          onDeleted={() => router.push("/partners")}
+          onDeleted={() => router.push("/partners?tab=groups")}
         />
       ) : null}
     </div>
+    </ChatScene>
   );
 }
 

@@ -337,18 +337,11 @@ function SessionViewerPanelInner(
     document.body.style.userSelect = "none";
     document.body.style.cursor = "col-resize";
 
-    // The panel's right edge sits ``--viewer-inset`` in from the window edge.
-    const inset =
-      parseFloat(
-        getComputedStyle(document.documentElement).getPropertyValue(
-          "--viewer-inset",
-        ),
-      ) || 0;
     let rafId = 0;
     let pendingX = e.clientX;
     const apply = () => {
       rafId = 0;
-      const w = clampViewerWidth(window.innerWidth - inset - pendingX);
+      const w = clampViewerWidth(window.innerWidth - pendingX);
       widthRef.current = w;
       document.documentElement.style.setProperty(VIEWER_WIDTH_VAR, `${w}px`);
     };
@@ -1005,6 +998,7 @@ function TabBar({
   return (
     <div className="flex h-12 shrink-0 items-center gap-1 pl-2.5 pr-2">
       <div className="flex min-w-0 flex-1 items-center gap-0.5 overflow-x-auto rounded-full bg-[var(--muted)] p-[3px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <button type="button" onClick={onClosePanel} className={`${TAB_PILL} ${TAB_FOCUS} px-2.5 max-md:hidden ${TAB_IDLE}`}>{t("Past conversations")}</button>
         <button
           type="button"
           onClick={onSelectHome}
@@ -1012,7 +1006,7 @@ function TabBar({
           className={`${TAB_PILL} ${TAB_FOCUS} gap-1.5 px-2.5 ${homeActive ? TAB_ACTIVE : TAB_IDLE}`}
         >
           <Activity size={13} strokeWidth={1.8} className="shrink-0" />
-          <span>{t("Activity")}</span>
+          <span>{t("Used in this one")}</span>
         </button>
         {tabs.map((tab) => {
           const active = tab.id === activeTabId;
@@ -1133,7 +1127,7 @@ function ActivityHome({
   const { t } = useTranslation();
   return (
     <div className="h-full space-y-5 overflow-y-auto px-3 pb-8 pt-1 sm:px-3.5">
-      <div className="sticky top-0 z-10 -mx-3 flex justify-start border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_94%,transparent)] px-3 py-2 backdrop-blur-sm sm:-mx-3.5 sm:px-3.5">
+      <div className="sticky top-0 z-10 -mx-3 flex justify-start md:hidden border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_94%,transparent)] px-3 py-2 backdrop-blur-sm sm:-mx-3.5 sm:px-3.5">
         <button
           type="button"
           onClick={onClose}

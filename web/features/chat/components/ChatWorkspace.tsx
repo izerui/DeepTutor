@@ -8,10 +8,15 @@ import { COMMAND_CONFIRMATION_FAILED } from "@/features/chat/transport/command-d
 import { ResourceReuseContext, useResourceReusePolicy } from "@/components/chat/home/ResourceReuse";
 import { retainedKnowledgeBases } from "@/lib/resource-reuse";
 import { knowledgeBaseMatches, knowledgeBaseRef, knowledgeBaseSelectionRefs } from "@/lib/knowledge-helpers";
-import { scopedUrl } from "@/lib/workspace-scope";
+import { navigateTask, scopedUrl } from "@/lib/workspace-scope";
 import { watchingRoute } from "@/lib/learning-routes";
 
+import { WhoPicker } from "@/components/chat/home/WhoPicker";
+import { useSidebarDrawer } from "@/components/layout/AppShell";
+import { pageActionClass } from "@/components/layout/FeaturePage";
+import { OPEN_ACTIVITY_EVENT } from "@/components/sidebar/SidebarShell";
 import { useChatWorkspaces } from "@/hooks/useChatWorkspaces";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useComposerResources } from "@/hooks/useComposerResources";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { useWorkspaceBinding } from "@/hooks/useWorkspaceBinding";
@@ -55,6 +60,7 @@ import StarterSuggestions from "@/components/chat/home/StarterSuggestions";
 // render. The heavy renderers inside still load lazily.
 import FilePreviewDrawer from "@/components/chat/preview/FilePreviewDrawer";
 import { buildSessionActivity } from "@/components/chat/home/SessionActivityPanel";
+import { MoreMenu } from "@/shared/ui/MoreMenu";
 import Tooltip from "@/shared/ui/Tooltip";
 import QueuedMessages from "@/features/chat/components/QueuedMessages";
 import SessionViewerPanel, {
@@ -68,7 +74,7 @@ import {
   GeogebraTabProvider,
   useGeogebraTabOpener,
 } from "@/context/GeogebraTabContext";
-import { BookmarkPlus, ChevronRight, Download, FolderOpen, PanelRight, TextQuote } from "lucide-react";
+import { BookmarkPlus, ChevronRight, Download, FolderOpen, Layers, PanelRight, Plus, TextQuote } from "lucide-react";
 import Link from "next/link";
 import {
   useChatStateAdapter,
@@ -284,7 +290,7 @@ export default function ChatWorkspace() {
     visibleCapabilities,
     isLoading: isCapabilityCatalogLoading,
   } = useCapabilityCatalog();
-  const { setActiveSessionId, language: appLanguage } = useAppShell();
+  const { setActiveSessionId, language: appLanguage, sidebarCollapsed, setSidebarCollapsed } = useAppShell();
   const { isAdmin } = useAuthStatus();
 
   const {
@@ -454,19 +460,6 @@ export default function ChatWorkspace() {
       );
     }
   }, []);
-  const toggleViewerPanel = useCallback(() => {
-    setViewerPanelOpen((prev) => {
-      const next = !prev;
-      if (typeof window !== "undefined") {
-        browserStorage.writeRaw(
-          "local",
-          "dt:chat:viewer-panel",
-          next ? "1" : "0",
-        );
-      }
-      return next;
-    });
-  }, []);
   /**
    * Force the panel open on its Activity home. Used by the send-gate when the
    * user tries to send while the active capability still needs its config
@@ -479,6 +472,24 @@ export default function ChatWorkspace() {
     setViewerOpen(true);
     viewerPanelRef.current?.focusActivityHome();
   }, [setViewerOpen]);
+  // The list's "Used in this one" tab opens the panel in the list's place.
+  useEffect(() => {
+    window.addEventListener(OPEN_ACTIVITY_EVENT, ensureActivityPanelOpen);
+    return () => window.removeEventListener(OPEN_ACTIVITY_EVENT, ensureActivityPanelOpen);
+  }, [ensureActivityPanelOpen]);
+  const shell = useSidebarDrawer();
+  const wide = useMediaQuery("(min-width: 1081px)");
+  const toggleRightColumn = () => {
+    if (viewerPanelOpen) setViewerOpen(false);
+    else if (wide) setSidebarCollapsed(!sidebarCollapsed);
+    else shell?.openConversations();
+  };
+  // A new chat leaves whatever else is running alone: the draft gets its own
+  // key, and conversations still being answered keep going in the background.
+  const startNewChat = () => {
+    newSession({ workspaceId: null });
+    navigateTask("/chat", router.push);
+  };
   const attachmentErrorTimer = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
@@ -2566,8 +2577,8 @@ export default function ChatWorkspace() {
             data-viewer-open={viewerPanelOpen ? "true" : "false"}
             className="chat-preview-shell flex h-full flex-col overflow-hidden bg-[var(--background)]"
           >
-            <div className="mx-auto flex w-full max-w-[960px] flex-wrap items-center justify-between gap-x-3 gap-y-1.5 px-6 pt-3 pb-0">
-              <div className="group/title min-w-0 flex flex-1 items-center gap-2">
+            <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--border-soft)] px-4 py-3 md:px-5">
+              <div className="group/title -ml-2 flex min-w-0 flex-1 items-center gap-2 max-sm:w-full max-sm:flex-none">
                 {/* Where this conversation lives, ahead of its title — the same
                     breadcrumb the composer pill writes, so an opened
                     conversation says which workspace's files it can see without
@@ -2601,7 +2612,7 @@ export default function ChatWorkspace() {
                     onKeyDown={handleSessionTitleKeyDown}
                     disabled={sessionTitleSaving}
                     aria-label={t("Session title")}
-                    className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1.5 text-[17px] font-semibold tracking-[-0.01em] text-[var(--foreground)] shadow-sm outline-none transition focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_20%,transparent)] disabled:opacity-60"
+                    className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-1 text-[20px] font-semibold tracking-[-0.01em] text-[var(--foreground)] shadow-sm outline-none transition focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_20%,transparent)] disabled:opacity-60"
                     maxLength={100}
                   />
                 ) : (
@@ -2616,7 +2627,7 @@ export default function ChatWorkspace() {
                       type="button"
                       onClick={startSessionTitleEdit}
                       disabled={!canRenameSession}
-                      className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-lg px-2 py-1 text-left text-[17px] font-semibold tracking-[-0.01em] text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] disabled:cursor-default disabled:hover:bg-transparent"
+                      className="inline-flex min-w-0 max-w-full items-center gap-2 rounded-sm px-2 py-1 text-left text-[20px] font-semibold leading-snug tracking-[-0.015em] text-[var(--foreground)] transition hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] disabled:cursor-default disabled:hover:bg-transparent"
                     >
                       <span className="truncate">{displaySessionTitle}</span>
                       {canRenameSession ? (
@@ -2636,39 +2647,40 @@ export default function ChatWorkspace() {
                   </span>
                 ) : null}
               </div>
-              <div className="flex shrink-0 items-center gap-0.5">
-                <HeaderActionButton
-                  onClick={() => setShowSaveModal(true)}
-                  disabled={!chatSavePayload}
-                  icon={BookmarkPlus}
-                  label={t("Save to Notebook")}
+              <div className="flex shrink-0 items-center gap-2 max-sm:w-full">
+                <WhoPicker className="max-sm:min-w-0 max-sm:flex-1" />
+                <button type="button" onClick={() => setShowSaveModal(true)} disabled={!chatSavePayload} className={`${pageActionClass("secondary")} max-lg:hidden`}>
+                  {t("Save to Notebook")}
+                </button>
+                <button type="button" onClick={startNewChat} className={pageActionClass("primary")}>
+                  <Plus size={15} strokeWidth={2} aria-hidden="true" />
+                  {t("New chat")}
+                </button>
+                <MoreMenu
+                  label={t("More")}
+                  items={[
+                    { key: "save", label: t("Save to Notebook"), icon: <BookmarkPlus size={14} aria-hidden="true" />, disabled: !chatSavePayload, onSelect: () => setShowSaveModal(true) },
+                    { key: "download", label: t("Download Markdown"), icon: <Download size={14} aria-hidden="true" />, disabled: !state.messages.length, onSelect: handleDownloadMarkdown },
+                    { key: "note", label: t("Markdown note"), icon: <NotebookPen size={14} aria-hidden="true" />, onSelect: () => viewerPanelRef.current?.openMarkdownNoteTab() },
+                    { key: "activity", label: t("Used in this one"), icon: <Layers size={14} aria-hidden="true" />, onSelect: ensureActivityPanelOpen },
+                  ]}
                 />
-                <HeaderActionButton
-                  onClick={handleDownloadMarkdown}
-                  disabled={!state.messages.length}
-                  icon={Download}
-                  label={t("Download Markdown")}
-                  title={t("Download chat history as Markdown")}
-                />
-                <HeaderActionButton
-                  onClick={() => viewerPanelRef.current?.openMarkdownNoteTab()}
-                  icon={NotebookPen}
-                  label={t("Markdown note")}
-                  title={t("Write Markdown in chat")}
-                />
-                <HeaderActionButton
-                  onClick={toggleViewerPanel}
-                  active={viewerPanelOpen}
-                  icon={PanelRight}
-                  label={t("Activity")}
-                  title={t("Session activity, attachments & previews")}
-                />
+                <Tooltip label={t("Show or hide the conversations")} side="bottom">
+                  <button
+                    type="button"
+                    onClick={toggleRightColumn}
+                    aria-label={t("Show or hide the conversations")}
+                    className="dt-action inline-flex size-9 shrink-0 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+                  >
+                    <PanelRight size={16} strokeWidth={1.8} aria-hidden="true" />
+                  </button>
+                </Tooltip>
               </div>
             </div>
             <div className="flex w-full flex-1 min-h-0 flex-col">
               {sessionLoading || sessionLoadFailed ? (
                 <div className="flex w-full flex-1 min-h-0 justify-center px-6">
-                  <div className="h-full w-full max-w-[960px]">
+                  <div className="h-full w-full max-w-[780px]">
                     <SessionLoadingView
                       onCancel={cancelSessionLoad}
                       failed={sessionLoadFailed}
@@ -2681,7 +2693,7 @@ export default function ChatWorkspace() {
                 // own height (the spacer under the composer gives way first) instead of
                 // running up under the chat bar or down under the composer.
                 <div className="flex w-full flex-1 flex-col items-center pb-14 pt-4 animate-fade-in px-6">
-                  <div className="mt-auto w-full max-w-[960px] flex flex-col items-center justify-center gap-4">
+                  <div className="mt-auto w-full max-w-[780px] flex flex-col items-center justify-center gap-4">
                     <TutorMark size={48} />
                     <h1 className="text-center text-[24px] font-semibold leading-tight text-[var(--foreground)]">
                       {t(welcomeGreeting)}
@@ -2710,7 +2722,7 @@ export default function ChatWorkspace() {
                     // header and composer (siblings outside this scrollport) on
                     // classic-scrollbar platforms; plain `stable` would shift it
                     // ~half a scrollbar-width left of them.
-                    className={`w-full flex-1 min-h-0 overflow-y-auto [scrollbar-gutter:stable_both-edges] ${hasMessages ? "pt-6" : "pt-2 pb-6"}`}
+                    className={`w-full flex-1 min-h-0 overflow-y-auto [scrollbar-gutter:stable_both-edges] ${hasMessages ? "pt-5" : "pt-2 pb-6"}`}
                     style={
                       hasMessages
                         ? (() => {
@@ -2734,7 +2746,7 @@ export default function ChatWorkspace() {
                   >
                     <div
                       data-chat-column="true"
-                      className="mx-auto w-full max-w-[960px] space-y-9 px-6"
+                      className="mx-auto w-full max-w-[780px] space-y-6 px-5"
                     >
                       <ChatMessageList
                         messages={state.messages}
@@ -2863,7 +2875,7 @@ export default function ChatWorkspace() {
                 <div
                   role="alert"
                   data-submission-error="true"
-                  className="mx-auto w-full max-w-[960px] px-6 pb-1"
+                  className="mx-auto w-full max-w-[780px] px-6 pb-1"
                 >
                   <div className="flex w-full items-center gap-2 rounded-lg border border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] px-3 py-2">
                     <AlertCircle
@@ -2904,7 +2916,7 @@ export default function ChatWorkspace() {
                 </div>
               ) : null}
               {/* Batch 3 §8: a learner's AI left today (nothing without a limit). */}
-              <div className="mx-auto w-full max-w-[960px] px-6"><AiUsageNote /></div>
+              <div className="mx-auto w-full max-w-[780px] px-6"><AiUsageNote /></div>
               <ChatComposer
                 customizable
                 composerRef={composerRef}
@@ -3213,47 +3225,4 @@ function SubagentTabWatcher({
     }
   }, [messages, viewerPanelRef]);
   return null;
-}
-
-/**
- * Header action button that auto-collapses to icon-only when the chat
- * column gets squeezed (Viewer panel open, narrow viewport, etc.). The
- * The shared tooltip keeps the full hint available on pointer, keyboard and
- * touch. Optional `active` paints the button with a primary tint, used by the
- * panel-toggle buttons to surface their on/off state.
- */
-// Claude-style icon-only header action: bare 16px glyph, function revealed
-// by an instant tooltip; active state gets a primary tint.
-function HeaderActionButton({
-  onClick,
-  disabled,
-  active,
-  icon: Icon,
-  label,
-  title,
-}: {
-  onClick: () => void;
-  disabled?: boolean;
-  active?: boolean;
-  icon: LucideIcon;
-  label: string;
-  title?: string;
-}) {
-  return (
-    <Tooltip label={title ?? label} side="bottom">
-      <button
-        onClick={onClick}
-        disabled={disabled}
-        aria-label={label}
-        aria-pressed={active}
-        className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm transition-[background-color,color,transform] duration-150 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40 ${
-          active
-            ? "bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]"
-            : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] hover:text-[var(--foreground)] disabled:hover:bg-transparent disabled:hover:text-[var(--muted-foreground)]"
-        }`}
-      >
-        <Icon size={16} strokeWidth={1.7} className="shrink-0" />
-      </button>
-    </Tooltip>
-  );
 }

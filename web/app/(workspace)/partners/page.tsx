@@ -1,260 +1,245 @@
 "use client";
 
 /**
- * Partners — IM-connected companions driven by the chat agent loop.
- *
- * List page: one card per partner, plus the groups they form. Groups are a
- * peer concept rather than a sub-page, so the whole roster — who you can talk
- * to alone and who you can convene — is visible in one place.
+ * Partners — companions with their own soul, library and channels: the ones
+ * the learner built, the ones shared with them, and the groups they form
+ * (prototype partners.html). A row's detail says how it is set up; it can be
+ * started, stopped and talked to from there.
  */
 
-import { FeaturePage, PageHeader, pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
-import { useEffect, useState } from "react";
+import { MessageCircle, Play, Plus, Square, Trash2, Users } from "lucide-react";
 import Link from "next/link";
-import { HeartHandshake, Loader2, Plus, Users } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { listPartners, type PartnerInfo } from "@/lib/partners-api";
-import { listPartnerGroups, type PartnerGroup } from "@/lib/partner-groups-api";
-import { formatRelativeTime } from "@/lib/relative-time";
-import ChannelIcon from "@/components/partners/ChannelIcon";
+
+import { UnderTabs } from "@/components/layout/AreaTabs";
+import { PageHeader, pageActionClass } from "@/components/layout/FeaturePage";
+import { ListPage } from "@/components/layout/ListPage";
 import { useDiscussionModeLabel } from "@/components/partners/group/DiscussionModePicker";
 import PartnerAvatar from "@/components/partners/PartnerAvatar";
-import { PartnerStatus } from "@/components/partners/PartnersRail";
+import PartnerSetup, { enabledChannels } from "@/components/partners/PartnerSetup";
+import { PartnerStatus } from "@/components/partners/partner-status";
+import { confirmAction } from "@/lib/confirm";
+import { notify } from "@/lib/notifications";
+import { listPartnerGroups, type PartnerGroup } from "@/lib/partner-groups-api";
+import { destroyPartner, listPartners, startPartner, stopPartner, type PartnerInfo } from "@/lib/partners-api";
+import { formatRelativeTime } from "@/lib/relative-time";
+import { errorText } from "@/lib/server-message";
+import { navigateTask } from "@/lib/workspace-scope";
+import { NameCell, type Column } from "@/shared/ui/DataTable";
+import { useAddressState } from "@/shared/ui/FilterBar";
+import { DetailHead, DetailSection } from "@/shared/ui/ListDetail";
+import { MoreMenu } from "@/shared/ui/MoreMenu";
 
-function channelNames(partner: PartnerInfo): string[] {
-  if (Array.isArray(partner.channels)) {
-    return partner.channels.filter(
-      (n) => n !== "send_progress" && n !== "send_tool_hints",
-    );
-  }
-  return [];
-}
+type Tab = "mine" | "shared" | "groups";
+const KEYS = ["tab", "q"] as const;
+const partnerHref = (id: string) => `/partners/${encodeURIComponent(id)}`;
+const groupHref = (id: string) => `/partners/groups/${encodeURIComponent(id)}`;
 
 export default function PartnersPage() {
-  const modeLabel = useDiscussionModeLabel();
-  const { t, i18n } = useTranslation();
-  // Anyone may build partners of their own; an admin may also assign theirs to
-  // other people. The list returns both — the caller's own partners in full and
-  // assigned ones as identity cards — so there is one source either way.
-  const [partners, setPartners] = useState<PartnerInfo[]>([]);
-  const [groups, setGroups] = useState<PartnerGroup[]>([]);
-  const [loading, setLoading] = useState(true);
-  const anyAssigned = partners.some((partner) => partner.can_manage === false);
-  // A group needs at least two members, so the entry point stays inert until
-  // there is something to convene.
-  const canFormGroup = partners.length >= 2;
+  const { t } = useTranslation();
+  const [address, setAddress] = useAddressState(KEYS);
+  const tab: Tab = address.tab === "shared" || address.tab === "groups" ? address.tab : "mine";
+  const [partners, setPartners] = useState<PartnerInfo[] | null>(null);
+  const [groups, setGroups] = useState<PartnerGroup[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
-    let cancelled = false;
-    void (async () => {
-      const [partnerList, groupList] = await Promise.all([
-        listPartners().catch(() => [] as PartnerInfo[]),
-        listPartnerGroups().catch(() => [] as PartnerGroup[]),
-      ]);
-      if (cancelled) return;
-      setPartners(partnerList);
-      setGroups(groupList);
-      setLoading(false);
-    })();
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const load = useCallback(() => {
+    // One list holds the learner's own partners in full and shared ones as identity cards.
+    listPartners().then((rows) => { setPartners(rows); setError(null); }, (reason) => setError(errorText(reason, t)));
+    listPartnerGroups().then(setGroups, () => setGroups([]));
+  }, [t]);
+  useEffect(load, [load]);
 
-  return (
-    <FeaturePage>
+  const mine = useMemo(() => partners?.filter((partner) => partner.can_manage !== false) ?? [], [partners]);
+  const shared = useMemo(() => partners?.filter((partner) => partner.can_manage === false) ?? [], [partners]);
+  // A group needs at least two members.
+  const canFormGroup = (partners?.length ?? 0) >= 2;
+  const newPartner = <Link href="/partners/new" className={pageActionClass("primary")}><Plus size={15} strokeWidth={2} aria-hidden="true" />{t("New partner")}</Link>;
+
+  const go = (key: Tab) => () => setAddress({ tab: key === "mine" ? "" : key, q: "" });
+  const header = (
+    <>
       <PageHeader
         title={t("Partners")}
-        description={anyAssigned
-          ? t("Your companions, plus the ones shared with you — each with its own soul, library, and channels.")
-          : t("Companions with their own soul, library, and channels — reachable from your IM apps.")}
-        action={loading || partners.length === 0 ? undefined : (
-          <Link
-            href="/partners/new"
-            className={pageActionClass()}
-          >
-            <Plus className="h-3.5 w-3.5" />
-            {t("New partner")}
-          </Link>
-        )}
+        meta={partners?.length ? (
+          <span className="flex flex-wrap gap-x-4 text-[13px] text-[var(--muted-foreground)]">
+            {([[t("Mine"), mine.length], [t("Running"), mine.filter((partner) => partner.running).length], [t("Groups"), groups?.length ?? 0]] as const).map(([label, value]) => (
+              <span key={String(label)}>{label} <b className="font-semibold text-[var(--foreground)]">{value}</b></span>
+            ))}
+          </span>
+        ) : null}
+        action={
+          <>
+            {canFormGroup ? <Link href="/partners/groups/new" className={pageActionClass("secondary")}><Users size={15} aria-hidden="true" />{t("New group")}</Link> : null}
+            {newPartner}
+          </>
+        }
       />
+      <p className="-mt-2 mb-3 text-[14px] text-[var(--muted-foreground)]">{t("A companion teaches the way you ask: how it speaks, which model it uses, what it looks things up in. Choose who to talk with on the tutor page.")}</p>
+      <UnderTabs
+        label={t("Partners")}
+        className="mb-4"
+        items={[
+          { key: "mine", label: t("My companions"), count: mine.length || null, active: tab === "mine", onSelect: go("mine") },
+          { key: "shared", label: t("Shared with you"), count: shared.length || null, active: tab === "shared", onSelect: go("shared") },
+          { key: "groups", label: t("Groups"), count: groups?.length || null, active: tab === "groups", onSelect: go("groups") },
+        ]}
+      />
+    </>
+  );
 
-      {loading ? (
-        <div className="flex min-h-[320px] items-center justify-center">
-          <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
-        </div>
-      ) : partners.length === 0 ? (
-        <div className="flex min-h-[360px] flex-col items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] px-6 text-center">
-          <HeartHandshake
-            className="mb-3 h-8 w-8 text-[var(--muted-foreground)]"
-            strokeWidth={1.5}
-          />
-          <p className="text-[14px] font-medium text-[var(--foreground)]">
-            {t("No partners yet")}
-          </p>
-          <p className="mt-1.5 max-w-sm text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-            {t(
-              "Create a partner, give it a soul and a slice of your library, then talk to it here or from Feishu, Telegram, Slack and more.",
-            )}
-          </p>
-          <Link
-            href="/partners/new"
-            className={`${pageActionClass()} mt-4`}
-          >
-            <Plus className="h-3.5 w-3.5" />
-            {t("Create your first partner")}
-          </Link>
-        </div>
-      ) : (
-        <div className={pageGridClass(2)}>
-          {partners.map((partner) => {
-            const channels = channelNames(partner);
-            return (
-              <Link
-                key={partner.partner_id}
-                href={`/partners/${encodeURIComponent(partner.partner_id)}`}
-                className="group flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-left transition-colors hover:border-[var(--ring)]"
-              >
-                <PartnerAvatar
-                  name={partner.name}
-                  emoji={partner.emoji}
-                  color={partner.color}
-                  image={partner.avatar}
-                  size={42}
-                />
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate text-[14px] font-medium text-[var(--foreground)]">
-                      {partner.name}
-                    </span>
-                    <PartnerStatus running={partner.running} />
-                    {partner.can_manage === false ? (
-                      <span className="shrink-0 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] text-[var(--muted-foreground)]">
-                        {t("Shared with you")}
-                      </span>
-                    ) : null}
-                  </div>
-                  {partner.description ? (
-                    <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-                      {partner.description}
-                    </p>
-                  ) : null}
-                  <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    {channels.length > 0 ? (
-                      channels.map((channel) => (
-                        <span
-                          key={channel}
-                          className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]"
-                        >
-                          <ChannelIcon name={channel} size={11} />
-                          {channel}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="text-[12px] text-[var(--muted-foreground)]">
-                        {t("No channels connected")}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
-        </div>
-      )}
+  if (tab === "groups") return <GroupList header={header} groups={groups} canForm={canFormGroup} />;
+  return <PartnerList key={tab} header={header} shared={tab === "shared"} rows={partners ? (tab === "shared" ? shared : mine) : null} error={error} onChanged={load} newPartner={newPartner} />;
+}
 
-      {!loading && partners.length > 0 ? (
-        <section className="mt-9 border-t border-[var(--border)] pt-7">
-          <PageHeader
-            level={2}
-            title={t("Groups")}
-            description={t("Ask several Partners at once and compare how they differ.")}
-            action={canFormGroup ? (
-              <Link
-                href="/partners/groups/new"
-                className={pageActionClass('secondary')}
-              >
-                <Plus className="h-3.5 w-3.5" />
-                {t("New group")}
-              </Link>
+function PartnerList({ header, shared, rows, error, onChanged, newPartner }: {
+  header: React.ReactNode; shared: boolean; rows: PartnerInfo[] | null; error: string | null; onChanged: () => void; newPartner: React.ReactNode;
+}) {
+  const { t } = useTranslation();
+  const router = useRouter();
+  const [busy, setBusy] = useState("");
+  const [flash, setFlash] = useState<string | null>(null);
+
+  const toggle = async (partner: PartnerInfo) => {
+    setBusy(partner.partner_id);
+    try {
+      await (partner.running ? stopPartner : startPartner)(partner.partner_id);
+      notify(partner.running ? t("{{name}} is stopped; earlier conversations are kept", { name: partner.name }) : t("{{name}} is running", { name: partner.name }), { tone: "success" });
+      setFlash(partner.partner_id);
+      onChanged();
+    } catch (reason) {
+      notify(errorText(reason, t), { tone: "error" });
+    } finally {
+      setBusy("");
+    }
+  };
+  const remove = async (partner: PartnerInfo) => {
+    if (!(await confirmAction({
+      title: t("Delete {{name}}?", { name: partner.name }),
+      body: t("Its conversations, its own files and its channel connections go with it. This cannot be undone."),
+      confirmLabel: t("Delete this partner"),
+      requireText: partner.name,
+    }))) return;
+    try {
+      await destroyPartner(partner.partner_id);
+      notify(t("Deleted {{name}}", { name: partner.name }), { tone: "success" });
+      onChanged();
+    } catch (reason) {
+      notify(errorText(reason, t), { tone: "error" });
+    }
+  };
+
+  const columns = useMemo<Column<PartnerInfo>[]>(() => [
+    {
+      key: "name", header: t("Companion"), sort: (row) => row.name,
+      cell: (row) => <NameCell icon={<PartnerAvatar name={row.name} emoji={row.emoji} color={row.color} image={row.avatar} size={32} />} title={row.name} detail={row.description} />,
+    },
+    { key: "model", header: t("Model"), hideBelow: "xl", sort: (row) => row.model ?? row.llm_selection?.model_id ?? "", cell: (row) => (shared ? "—" : row.model || row.llm_selection?.model_id || <span className="text-[var(--muted-foreground)]">{t("System default")}</span>) },
+    { key: "where", header: t("Where to find it"), hideBelow: "lg", cell: (row) => [t("This site"), ...enabledChannels(row)].join(" · ") },
+    { key: "state", header: t("Status"), align: "right", phone: "end", sort: (row) => (row.running ? 0 : 1), cell: (row) => <PartnerStatus running={row.running} /> },
+  ], [shared, t]);
+
+  return (
+    <ListPage
+      header={header}
+      label={t("Partners")}
+      storageKey={shared ? "partners-shared" : "partners"}
+      rowTestId="partner-row"
+      loading={rows === null && !error}
+      error={error}
+      onRetry={onChanged}
+      rows={rows ?? []}
+      rowKey={(row) => row.partner_id}
+      columns={columns}
+      search={{ placeholder: t("Search a companion"), text: (row) => [row.name, row.description] }}
+      flashKey={flash}
+      note={t("A stopped companion does not answer; earlier conversations are kept.")}
+      onOpen={(row) => navigateTask(partnerHref(row.partner_id), router.push)}
+      detail={(row) => (
+        <>
+          <DetailHead title={row.name} meta={row.description}>
+            <Link href={partnerHref(row.partner_id)} className={pageActionClass("primary")}><MessageCircle size={14} aria-hidden="true" />{t("Talk with it")}</Link>
+            {row.can_manage !== false ? (
+              <button type="button" disabled={busy === row.partner_id} onClick={() => void toggle(row)} className={pageActionClass("secondary")}>
+                {row.running ? <Square size={13} aria-hidden="true" /> : <Play size={13} aria-hidden="true" />}
+                {row.running ? t("Stop") : t("Start")}
+              </button>
             ) : null}
-          />
+            <MoreMenu label={t("More")} items={[
+              row.can_manage !== false && { key: "delete", label: t("Delete partner"), icon: <Trash2 size={14} aria-hidden="true" />, danger: true, onSelect: () => void remove(row) },
+            ]} />
+          </DetailHead>
+          {row.start_error || row.last_reload_error ? (
+            <DetailSection title={t("It could not start")}><p role="alert" className="text-[13px] text-destructive">{row.start_error || row.last_reload_error}</p></DetailSection>
+          ) : null}
+          <PartnerSetup partner={row} />
+        </>
+      )}
+      empty={shared ? {
+        icon: <Users size={20} strokeWidth={1.8} aria-hidden="true" />,
+        title: t("Nobody has shared a companion with you yet"),
+        description: t("One that is shared with you can be talked to; its setup stays its owner's."),
+      } : {
+        icon: <Users size={20} strokeWidth={1.8} aria-hidden="true" />,
+        title: t("You have not made a companion yet"),
+        description: t("Beside the tutor, you can make one that drills you, takes long sentences apart, or keeps you company."),
+        action: newPartner,
+      }}
+    />
+  );
+}
 
-          {groups.length === 0 ? (
-            <div className="flex items-center gap-3 rounded-lg border border-dashed border-[var(--border)] bg-[var(--card)] px-4 py-5">
-              <Users
-                className="h-6 w-6 shrink-0 text-[var(--muted-foreground)]"
-                strokeWidth={1.5}
-              />
-              <p className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-                {canFormGroup
-                  ? t(
-                      "Bring two or more Partners together — they share the conversation but reason on their own.",
-                    )
-                  : t("Create one more Partner to form your first group.")}
-              </p>
-            </div>
-          ) : (
-            <div className={pageGridClass(2)}>
-              {groups.map((group) => (
-                <Link
-                  key={group.group_id}
-                  href={`/partners/groups/${encodeURIComponent(group.group_id)}`}
-                  className="group flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-left transition-colors hover:border-[var(--ring)]"
-                >
-                  <div
-                    className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg text-xl"
-                    style={{
-                      backgroundColor: `${group.color}2e`,
-                      color: group.color,
-                    }}
-                  >
-                    {group.emoji || "👥"}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-[14px] font-medium text-[var(--foreground)]">
-                      {group.name}
-                    </div>
-                    {group.description ? (
-                      <p className="mt-0.5 line-clamp-2 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-                        {group.description}
-                      </p>
-                    ) : null}
-                    <div className="mt-2 flex items-center gap-2">
-                      <div className="flex -space-x-1.5">
-                        {group.members.slice(0, 5).map((member) => (
-                          <PartnerAvatar
-                            key={member.partner_id}
-                            name={member.name}
-                            emoji={member.emoji}
-                            color={member.color}
-                            image={member.avatar}
-                            size={20}
-                            className="ring-2 ring-[var(--background)]"
-                          />
-                        ))}
-                      </div>
-                      <span className="truncate text-[12px] text-[var(--muted-foreground)]">
-                        {t("{{count}} members", {
-                          count: group.member_ids.length,
-                        })}
-                        {" · "}
-                        {modeLabel(group.discussion_mode)}
-                        {group.updated_at
-                          ? ` · ${formatRelativeTime(
-                              Date.parse(group.updated_at) / 1000,
-                              i18n.language,
-                            )}`
-                          : ""}
-                      </span>
-                    </div>
-                  </div>
-                </Link>
+function GroupList({ header, groups, canForm }: { header: React.ReactNode; groups: PartnerGroup[] | null; canForm: boolean }) {
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const modeLabel = useDiscussionModeLabel();
+  const faces = (group: PartnerGroup, size: number) => (
+    <span className="flex -space-x-1.5">
+      {group.members.slice(0, 5).map((member) => (
+        <PartnerAvatar key={member.partner_id} name={member.name} emoji={member.emoji} color={member.color} image={member.avatar} size={size} className="ring-2 ring-[var(--card)]" />
+      ))}
+    </span>
+  );
+  return (
+    <ListPage
+      header={header}
+      label={t("Groups")}
+      storageKey="partner-groups"
+      rowTestId="partner-group-row"
+      loading={groups === null}
+      rows={groups ?? []}
+      rowKey={(row) => row.group_id}
+      columns={[
+        { key: "name", header: t("Group"), sort: (row) => row.name, cell: (row) => <NameCell title={row.name} detail={row.description} /> },
+        { key: "members", header: t("Members"), phone: "end", sort: (row) => row.member_ids.length, cell: (row) => faces(row, 26) },
+        { key: "mode", header: t("How they discuss"), hideBelow: "lg", phone: "second", cell: (row) => modeLabel(row.discussion_mode) },
+        { key: "updated", header: t("Updated"), align: "right", hideBelow: "xl", className: "whitespace-nowrap text-[13px] text-[var(--muted-foreground)]", sort: (row) => row.updated_at ?? "", cell: (row) => (row.updated_at ? formatRelativeTime(Date.parse(row.updated_at) / 1000, i18n.language) : "—") },
+      ]}
+      note={t("Ask several Partners at once and compare how they differ.")}
+      onOpen={(row) => navigateTask(groupHref(row.group_id), router.push)}
+      detail={(row) => (
+        <>
+          <DetailHead title={row.name} meta={row.description}>
+            <Link href={groupHref(row.group_id)} className={pageActionClass("primary")}><MessageCircle size={14} aria-hidden="true" />{t("Open the discussion")}</Link>
+          </DetailHead>
+          <DetailSection title={t("How they discuss")}><p className="text-[13px]">{modeLabel(row.discussion_mode)}</p></DetailSection>
+          <DetailSection title={t("Members")} note={row.member_ids.length}>
+            <ul className="space-y-2 text-[14px]">
+              {row.members.map((member) => (
+                <li key={member.partner_id} className="flex items-center gap-2.5"><PartnerAvatar name={member.name} emoji={member.emoji} color={member.color} image={member.avatar} size={26} />{member.name}</li>
               ))}
-            </div>
-          )}
-        </section>
-      ) : null}
-    </FeaturePage>
+            </ul>
+          </DetailSection>
+        </>
+      )}
+      empty={{
+        icon: <Users size={20} strokeWidth={1.8} aria-hidden="true" />,
+        title: t("No groups yet"),
+        description: canForm ? t("Bring two or more Partners together — they share the conversation but reason on their own.") : t("Create one more Partner to form your first group."),
+        action: canForm ? <Link href="/partners/groups/new" className={pageActionClass("primary")}>{t("New group")}</Link> : undefined,
+      }}
+    />
   );
 }

@@ -27,19 +27,26 @@ vi.mock("@/components/partners/group/PartnerGroupChat", () => ({
     ])}>History loaded</button>
   ),
 }));
+vi.mock("@/context/AppShellContext", () => ({ useAppShell: () => ({ sidebarCollapsed: false, setSidebarCollapsed: vi.fn(), language: "en" }) }));
 initI18n("en");
 it("clears the previous transcript on discussion switch and exports the new settled history with its title", async () => {
   render(<PartnerGroupPage />);
-  expect(await screen.findByRole("button", { name: "Download" })).toBeDisabled();
+  const download = async () => {
+    fireEvent.click(await screen.findByRole("button", { name: "More" }));
+    return screen.getByRole("menuitem", { name: "Download" });
+  };
+  expect(await download()).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "More" }));
   fireEvent.click(screen.getByRole("button", { name: "History loaded" }));
-  fireEvent.click(screen.getByRole("button", { name: "Download" }));
+  fireEvent.click(await download());
   expect(downloadChatMarkdown).toHaveBeenLastCalledWith(
     [{ role: "assistant", speaker: "Ada", content: "Answer A" }], { title: "Research panel — Discussion A" },
   );
   fireEvent.click(screen.getByRole("button", { name: "Switch discussion" }));
-  expect(screen.getByRole("button", { name: "Download" })).toBeDisabled();
+  expect(await download()).toBeDisabled();
+  fireEvent.click(screen.getByRole("button", { name: "More" }));
   fireEvent.click(screen.getByRole("button", { name: "History loaded" }));
-  fireEvent.click(screen.getByRole("button", { name: "Download" }));
+  fireEvent.click(await download());
   expect(downloadChatMarkdown).toHaveBeenLastCalledWith(
     [{ role: "assistant", speaker: "Ada", content: "Answer B" }], { title: "Research panel — Discussion B" },
   );
