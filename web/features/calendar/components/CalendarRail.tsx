@@ -139,10 +139,12 @@ export function CalendarRail({
                   onClick={event => onOpenItem(item, anchorOf(event.currentTarget)!)}
                 >
                   <span aria-hidden className="dt-cal-chip-dot" />
-                  <span className="dt-cal-today-time">
-                    {isSpanItem(item) ? t('All day') : formatTime(item.start, i18n.language)}
+                  <span className="min-w-0 flex-1">
+                    <span className="dt-cal-today-title">{itemTitle(item, t)}</span>
+                    <span className="dt-cal-today-time">
+                      {isSpanItem(item) ? t('All day') : formatTime(item.start, i18n.language)}
+                    </span>
                   </span>
-                  <span className="dt-cal-today-title">{itemTitle(item, t)}</span>
                   {isReadOnlyItem(item) && (
                     <Lock role="img" aria-label={t('Read-only')} size={11} strokeWidth={2} />
                   )}

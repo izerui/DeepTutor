@@ -2,10 +2,12 @@
 
 import { browserStorage } from '@/shared/storage'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight, Download, Plus, Search, PanelLeft, X } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download, Plus, Search, PanelRight, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { PageHeader, pageActionClass } from '@/components/layout/FeaturePage'
 import Tooltip from '@/shared/ui/Tooltip'
+import { sceneIconClass } from '@/components/study/SceneHeader'
+import { MoreMenu } from '@/shared/ui/MoreMenu'
 import HeaderActionButton from '@/features/chat/components/HeaderActionButton'
 import CalendarBoardSwitch from './CalendarBoardSwitch'
 import { useActiveWorkspaceId } from '@/hooks/useActiveWorkspaceId'
@@ -168,7 +170,7 @@ export default function CalendarPage() {
   const miniBusy = busyDays(miniItems ?? [])
   const days = Array.from({ length: view === 'day' ? 1 : 7 }, (_, i) => addDays(first, i))
   useEffect(() => {
-    const media = window.matchMedia('(max-width: 700px)')
+    const media = window.matchMedia('(max-width: 1080px)')
     const update = () => setRail(!media.matches)
     update()
     media.addEventListener('change', update)
@@ -385,35 +387,13 @@ export default function CalendarPage() {
     onReschedule: move,
     onDropTask: drop,
   }
-  const heading = formatDate(cursor, i18n.language, {
-    year: 'numeric',
-    month: 'long',
-    ...(view === 'day' ? { day: 'numeric' } : {}),
-  })
-  const lead = (
-    <>
-      <HeaderActionButton
-        icon={PanelLeft}
-        label={t('Calendar sidebar')}
-        active={rail}
-        onClick={() => setRail(!rail)}
-      />
-      <button
-        className="dt-cal-today"
-        onClick={() => {
-          setCursor(new Date())
-          setQuery('')
-        }}
-      >
-        {t('Today')}
-      </button>
-      <div className="dt-cal-step">
-        <HeaderActionButton icon={ChevronLeft} label={t('Previous')} onClick={() => navigate(-1)} />
-        <HeaderActionButton icon={ChevronRight} label={t('Next')} onClick={() => navigate(1)} />
-      </div>
-      <h2 className="">{heading}</h2>
-    </>
-  )
+  const heading = view === 'week' && days.length > 1
+    ? `${formatDate(days[0], i18n.language, { month: 'long', day: 'numeric' })} – ${formatDate(days[days.length - 1], i18n.language, { month: 'long', day: 'numeric' })}`
+    : formatDate(cursor, i18n.language, {
+        year: 'numeric',
+        month: 'long',
+        ...(view === 'day' ? { day: 'numeric' } : {}),
+      })
   const tools = (
     <>
       <div className={`dt-cal-search ${searchOpen || query ? 'is-open' : ''}`}>
@@ -473,17 +453,6 @@ export default function CalendarPage() {
           </button>
         ))}
       </div>
-      <Tooltip label={t('Export all calendars')}>
-        <button
-          type="button"
-          className="dt-cal-export"
-          aria-label={t('Export ICS')}
-          onClick={() => void downloadIcs()}
-        >
-          <Download size={14} strokeWidth={1.8} aria-hidden />
-          <span>{t('Export ICS')}</span>
-        </button>
-      </Tooltip>
     </>
   )
   return (
@@ -497,21 +466,39 @@ export default function CalendarPage() {
           title={t('Calendar')}
           meta={<CalendarBoardSwitch current="calendar" />}
           action={
-            <button
-              type="button"
-              className={pageActionClass('primary')}
-              disabled={!calendars}
-              onClick={event => newEvent(anchorOf(event.currentTarget) ?? undefined)}
-            >
-              <Plus size={16} strokeWidth={2} />
-              <span>{t('New event')}</span>
-            </button>
+            <>
+              {tools}
+              <button
+                type="button"
+                className={pageActionClass('secondary')}
+                onClick={() => {
+                  setCursor(new Date())
+                  setQuery('')
+                }}
+              >
+                {t('Today')}
+              </button>
+              <button
+                type="button"
+                className={pageActionClass('primary')}
+                disabled={!calendars}
+                onClick={event => newEvent(anchorOf(event.currentTarget) ?? undefined)}
+              >
+                <Plus size={16} strokeWidth={2} />
+                <span>{t('New event')}</span>
+              </button>
+              <MoreMenu
+                label={t('More')}
+                items={[{ key: 'export', label: t('Export ICS'), icon: <Download size={14} aria-hidden />, onSelect: () => void downloadIcs() }]}
+              />
+              <Tooltip label={t('Calendar sidebar')}>
+                <button type="button" aria-label={t('Calendar sidebar')} aria-pressed={rail} onClick={() => setRail(!rail)} className={sceneIconClass}>
+                  <PanelRight size={16} aria-hidden />
+                </button>
+              </Tooltip>
+            </>
           }
         />
-      </div>
-      <div className="dt-cal-toolbar">
-        {lead}
-        {tools}
       </div>
       {(calendarError || occurrences.error || layers.error) && (
         <div role="alert" className="dt-cal-alert is-error">
@@ -580,6 +567,11 @@ export default function CalendarPage() {
           />
         )}
         <main className="dt-cal-main">
+          <div className="dt-cal-main-head">
+            <h2>{heading}</h2>
+            <button type="button" aria-label={t('Previous')} onClick={() => navigate(-1)} className={sceneIconClass}><ChevronLeft size={16} aria-hidden /></button>
+            <button type="button" aria-label={t('Next')} onClick={() => navigate(1)} className={sceneIconClass}><ChevronRight size={16} aria-hidden /></button>
+          </div>
           {query.trim() ? (
             <SearchResults
               query={query}

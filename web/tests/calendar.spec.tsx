@@ -167,7 +167,8 @@ it('exports every calendar from the toolbar', async () => {
   URL.revokeObjectURL = vi.fn()
   try {
     mount()
-    fireEvent.click(await screen.findByRole('button', { name: 'Export ICS' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'More' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Export ICS' }))
     await waitFor(() =>
       expect(
         vi.mocked(fetch).mock.calls.some(([url]) => {

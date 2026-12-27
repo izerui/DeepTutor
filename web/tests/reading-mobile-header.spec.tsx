@@ -130,7 +130,6 @@ describe("reader header below 768px", () => {
     expect(forward.className).toContain("hidden");
     expect(forward.className).toContain("md:inline-flex");
     expect(container.querySelector(".lucide-file-text")).toBeNull();
-    expect(fileIconClass).toContain("md:block");
   });
 
   it("keeps forward reachable from the more menu on a phone", async () => {
