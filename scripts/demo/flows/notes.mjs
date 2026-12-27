@@ -6,7 +6,7 @@ import { FRONT, Flow, T, json } from "../lib.mjs";
 export async function notesFlow({ learner }) {
   const flow = new Flow("notes", "收藏、笔记、Anki 和日历",
     "把有用的回答收藏起来（原文不变），再加入笔记整理；笔记里的 AI 助手只提建议，你点了接受才改；整理好的卡片可以导出到 Anki；日历用来给自己排复习时间。");
-  flow.link("chat", "收藏的回答来自聊天");
+  flow.link("chat", "收藏的回答来自问导师");
   flow.link("loop", "日历上能看到哪天有复习到期");
   const api = learner.api;
   try {
@@ -32,7 +32,7 @@ export async function notesFlow({ learner }) {
     const page = await flow.open(learner);
     await flow.visit(`/notebooks/${notebook.id}?record=${record.id}`);
     await page.getByRole("textbox", { name: T("Title (editable)"), exact: true }).waitFor({ timeout: 240000 });
-    await flow.say("聊天里有用的回答可以收藏。收藏保留原文，不能改，标题和摘要可以改。", { feature: "收藏" });
+    await flow.say("导师的回答有用，可以收藏。收藏保留原文，不能改，标题和摘要可以改。", { feature: "收藏" });
     await flow.click(page.getByRole("button", { name: T("Add to a note"), exact: true }));
     const target = page.getByRole("combobox", { name: T("Target page") });
     await target.waitFor();
@@ -53,7 +53,7 @@ export async function notesFlow({ learner }) {
     await composer.press("Enter");
     await page.getByText("我在末尾提了一段补充，请查看后决定是否接受。", { exact: true }).first().waitFor({ timeout: 90000 });
     await page.waitForTimeout(1500);
-    await flow.say("打开笔记助手让它帮忙补充。它只提出修改建议，笔记本身还没变。", { feature: "笔记助手", hold: 3200 });
+    await flow.say("请导师帮忙补充。导师只提出修改建议，笔记本身还没变。", { feature: "问导师", hold: 3200 });
     await flow.click(page.getByRole("button", { name: T("Accept"), exact: true }).first());
     await page.waitForFunction(async ({ front, id }) => {
       const response = await fetch(`${front}/api/documents/${id}`);

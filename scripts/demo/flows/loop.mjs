@@ -1,13 +1,13 @@
-// 学习闭环：学习路线答错 → 错题进错题本 → 「我的科目」和「我的学习」的科目卡片提醒 → 复习对了 → 学习路线记下复习 → 下一步回到继续学习。
+// 学习闭环：学习路线答错 → 错题进错题本 → 科目的推荐下一步提醒 → 复习对了 → 学习路线记下复习 → 下一步回到继续学习。
 import { FRONT, Flow, T, json } from "../lib.mjs";
 import fs from "node:fs";
 import path from "node:path";
 
 export async function loopFlow({ learner }) {
   const flow = new Flow("loop", "学习闭环：答错、进错题本、复习、过关",
-    "在学习路线里答错一道题，它自动进入错题本；「我的科目」和「我的学习」里的科目卡片会提醒先处理它；复习对了以后，学习路线记下这次复习，下一步回到继续学习。");
+    "在学习路线里答错一道题，它自动进入错题本；科目的「推荐下一步」会提醒先处理它；复习对了以后，学习路线记下这次复习，下一步回到继续学习。");
   flow.link("market", "从市场加入的课程里做错的题，也走这条路");
-  flow.link("chat", "学习时随时可以在聊天里追问");
+  flow.link("chat", "学习时随时可以问导师");
   const api = learner.api;
   try {
     // Setup, off camera: a one-point path and a personal subject (科目) that holds it.
@@ -46,7 +46,7 @@ export async function loopFlow({ learner }) {
       await card.scrollIntoViewIfNeeded();
     };
     await showNext();
-    await flow.say("小林给自己建了一个科目「高等数学」，里面挂着学习路线「导数入门」。科目卡片上的「推荐下一步」是继续学这条路。", { feature: "科目 · 下一步", hold: 3500 });
+    await flow.say("小林给自己建了一个科目「高等数学」，里面挂着学习路线「导数入门」。右侧的「推荐下一步」是继续学这条路。", { feature: "科目 · 下一步", hold: 3500 });
     await flow.click(card.getByTestId("subject-next-step"));
     const box = page.locator("textarea").first();
     await box.waitFor({ timeout: 240000 });
@@ -82,17 +82,17 @@ export async function loopFlow({ learner }) {
     await flow.click(page.getByRole("tab", { name: new RegExp(`^${T("Not right yet")}`) }));
     await page.getByText("x 的四次方在 x=1 处的导数是多少？").first().waitFor({ timeout: 60000 });
     await page.waitForTimeout(1500);
-    await flow.say("打开「练习 → 错题」，这道错题已经自动进了题库，还连着它的知识点，不用手抄。", { feature: "练习和错题", hold: 3500 });
+    await flow.say("打开「错题本 → 还没做对」，这道错题已经自动收进来，还连着它的知识点，不用手抄。", { feature: "错题本", hold: 3500 });
 
     const next = (await courseState()).next_steps[0];
     if (!NEXT[next.kind]) throw new Error(`The subject's next step did not move to the mistake (${next.kind})`);
     await showNext();
     await page.waitForTimeout(1500);
-    await flow.say(`回到「我的科目」，科目「高等数学」卡片上的${NEXT[next.kind]}`, { feature: "科目 · 下一步", hold: 3800 });
+    await flow.say(`回到「我的学习 · 按科目」，「高等数学」的${NEXT[next.kind]}`, { feature: "科目 · 下一步", hold: 3800 });
 
     await flow.visit("/learning");
     await page.waitForTimeout(3000);
-    await flow.say("「我的学习」里的科目卡片同样提醒：先把这道错题处理掉。", { feature: "我的学习" });
+    await flow.say("「我的学习」把在学的都放在一张表里：学到哪、下一步是什么，一眼看完。", { feature: "我的学习" });
 
     // The review itself goes through the API: a new mistake only enters the
     // daily review queue the next day, which a recording cannot wait for.
@@ -109,7 +109,7 @@ export async function loopFlow({ learner }) {
       throw new Error("The practice review did not reach the mastery path");
     }
     await flow.visit("/learning/practice");
-    await flow.say("（新错题要到第二天才进复习队列，演示里直接提交了一次答对的复习。）复习答对并评「掌握了」，这道错题就结案了。", { hold: 3800 });
+    await flow.say("（新错题要到第二天才进复习队列，演示里直接提交了一次答对的复习。）复习答对，这道错题就结案了。", { hold: 3800 });
 
     await flow.visit(`/learning/mastery/${pathId}`);
     await flow.click(page.getByText("幂函数求导").last());
@@ -120,8 +120,8 @@ export async function loopFlow({ learner }) {
     await showNext();
     await page.waitForTimeout(1500);
     await flow.say(finalNext.kind === "continue_path"
-      ? "科目卡片的「推荐下一步」恢复成继续学这条学习路线。一圈下来，不用自己记该先做什么。"
-      : `错题处理完后，科目卡片给出的推荐下一步是：${finalNext.title || finalNext.kind}。`, { hold: 3800 });
+      ? "科目的「推荐下一步」恢复成继续学这条学习路线。一圈下来，不用自己记该先做什么。"
+      : `错题处理完后，科目给出的推荐下一步是：${finalNext.title || finalNext.kind}。`, { hold: 3800 });
     return await flow.finish();
   } catch (error) {
     return await flow.finish(error);

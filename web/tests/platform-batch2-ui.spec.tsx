@@ -281,7 +281,7 @@ it("lets an administrator edit the classification of a listing in the market, no
 it("offers no classification editing in the review queue", async () => {
   catalog.getReviewItem.mockResolvedValue({ ...listed, status: "pending", preview: {}, events: [] });
   render(<ReviewDetail entry={{ ...listed, status: "pending" }} onDone={vi.fn()} />);
-  expect(await screen.findByRole("button", { name: "Approve" })).toBeTruthy();
+  expect(await screen.findByRole("button", { name: "Approve listing" })).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Edit classification" })).toBeNull();
 });
 

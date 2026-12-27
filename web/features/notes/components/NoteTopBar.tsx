@@ -217,14 +217,17 @@ export default function NoteTopBar({
         </>
       )}
       {review}
-      <button
-        className={`dt-note-ask ${companionOpen ? 'is-active' : ''}`}
-        aria-pressed={companionOpen}
-        onClick={onToggleCompanion}
-      >
-        <Sparkles size={14} strokeWidth={1.8} />
-        {t('Ask the tutor')}
-      </button>
+      {/* On its own page the header's "Ask the tutor" opens this page's tutor; a second one would say the same. */}
+      {embedded ? (
+        <button
+          className={`dt-note-ask ${companionOpen ? 'is-active' : ''}`}
+          aria-pressed={companionOpen}
+          onClick={onToggleCompanion}
+        >
+          <Sparkles size={14} strokeWidth={1.8} />
+          {t('Ask the tutor')}
+        </button>
+      ) : null}
       <div ref={menu} className="relative">
         <Tooltip label={t('More')} side="bottom" suppressed={open}>
           <button

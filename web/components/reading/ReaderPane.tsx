@@ -960,7 +960,7 @@ export function ReaderPane({
   return (
     <ReaderToolbarSlotContext.Provider value={toolbarSlot}>
     <div className="relative flex h-full min-w-0 flex-col bg-[var(--background)]">
-      <header className="flex h-14 shrink-0 items-center gap-1 border-b border-[var(--border-soft)] bg-[var(--background)] px-3 md:px-4">
+      <header className="dt-reader-bar flex h-14 shrink-0 items-center gap-1 border-b border-[var(--border-soft)] bg-[var(--background)] px-3 md:px-4">
         {headerLeading}
         {/* The title, not the filename. A material saved from the web is
             stored under its content hash, so this line read
@@ -971,7 +971,7 @@ export function ReaderPane({
 
             The reader's position sits under the title, the way a page is
             captioned: one place says what you are reading and where. */}
-        <div className="ml-1 flex min-w-0 flex-1 flex-col justify-center">
+        <div className="ml-1 flex min-w-[6rem] flex-1 flex-col justify-center">
           <span
             className="min-w-0 flex-1 truncate text-[17px] font-semibold leading-6 tracking-[-0.01em] text-[var(--foreground)]"
             title={material?.filename || material?.title}

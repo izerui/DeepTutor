@@ -19,7 +19,8 @@ export function SceneHeader({ lead, title, badge, meta, tabs, actions }: {
 }) {
   return (
     <header className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-[var(--border-soft)] px-4 py-3 md:px-5">
-      <div className="flex min-w-0 flex-1 items-center gap-3 max-sm:w-full max-sm:flex-none">
+      {/* The title keeps room for a few words; in a narrow column the actions go under it instead. */}
+      <div className="flex min-w-[min(100%,11rem)] flex-1 items-center gap-3 max-sm:w-full max-sm:flex-none">
         {lead}
         <div className="min-w-0">
           <div className="flex min-w-0 items-center gap-2">

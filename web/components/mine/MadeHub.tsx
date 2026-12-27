@@ -319,7 +319,7 @@ function ListingSteps({ status, isAdmin }: { status: string; isAdmin: boolean })
   const steps = [
     { label: t("Fill in how the market shows it"), detail: "" },
     ...(isAdmin ? [] : [{ label: t("Submit for review"), detail: t("An administrator looks at it, usually within a day") }]),
-    { label: t("In the market"), detail: t("Changes are reviewed again before learners get them") },
+    { label: t("In the market"), detail: t("Later changes show at once, without another review") },
   ];
   const done = isAdmin && at === 3 ? 2 : at;
   return (

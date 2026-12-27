@@ -263,7 +263,7 @@ function Decision({ item, busy, error, deciding, setDeciding, reason, setReason,
             <button type="button" className={primaryClass} disabled={!trimmed}
               onClick={() => void run(() => (deciding === "reject" ? rejectListing : takeDownListing)(item.kind, item.id, trimmed),
                 deciding === "reject" ? t("Sent back; its author reads the reason") : t("Taken down; its author reads the reason"))}>
-              {deciding === "reject" ? t("Reject") : t("Take down")}
+              {deciding === "reject" ? t("Send it back") : t("Take out of the market")}
             </button>
             <button type="button" className={actionClass} onClick={() => setDeciding(null)}>{t("Cancel")}</button>
           </div>
@@ -272,8 +272,8 @@ function Decision({ item, busy, error, deciding, setDeciding, reason, setReason,
         <div className="flex flex-wrap gap-2">
           {item.status === "pending" && (
             <>
-              <button type="button" className={primaryClass} onClick={() => void run(() => approveListing(item.kind, item.id), t("Approved; it is in the market now"))}>{t("Approve")}</button>
-              <button type="button" className={actionClass} onClick={() => setDeciding("reject")}>{t("Reject")}</button>
+              <button type="button" className={primaryClass} onClick={() => void run(() => approveListing(item.kind, item.id), t("Approved; it is in the market now"))}>{t("Approve listing")}</button>
+              <button type="button" className={actionClass} onClick={() => setDeciding("reject")}>{t("Send it back")}</button>
             </>
           )}
           {relist && (
@@ -283,7 +283,7 @@ function Decision({ item, busy, error, deciding, setDeciding, reason, setReason,
             </button>
           )}
           {(item.status === "listed" || item.status === "unlisted") && (
-            <button type="button" className={actionClass} onClick={() => setDeciding("take-down")}>{t("Take down")}</button>
+            <button type="button" className={actionClass} onClick={() => setDeciding("take-down")}>{t("Take out of the market")}</button>
           )}
         </div>
       )}
@@ -356,7 +356,7 @@ function ReviewList({ view, header, refresh, onChanged }: { view: Exclude<View, 
       key: "state", header: t("Status"), align: "right", phone: "end", sort: (row) => row.status,
       cell: (row) => row.needs_classification && view === "listed"
         ? <span className="whitespace-nowrap rounded-full bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground" data-testid="needs-classification">{t("Needs classification")}</span>
-        : <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[row.status] ?? ""}`}>{view === "pending" ? (row.approved_once ? t("Changed") : t("New")) : statusLabel(row.status, t)}</span>,
+        : <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[row.status] ?? ""}`}>{view === "pending" ? (row.approved_once ? t("Changed") : t("New submission")) : statusLabel(row.status, t)}</span>,
     },
   ], [i18n.language, t, view]);
 

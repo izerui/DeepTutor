@@ -7374,7 +7374,6 @@
   "Any status": "Mọi trạng thái",
   "Anyone can make content; an administrator looks at it before it goes into the market.": "Ai cũng có thể tạo nội dung; quản trị viên xem trước khi đưa lên chợ.",
   "Bring it back": "Khôi phục",
-  "Changes are reviewed again before learners get them": "Thay đổi được xem lại trước khi đến người học",
   "Create and add lessons": "Tạo và thêm bài học",
   "Delete “{{title}}”? This cannot be undone.": "Xóa “{{title}}”? Không thể hoàn tác.",
   "Edit it": "Chỉnh sửa",
@@ -7798,5 +7797,10 @@
   "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.": "Khi hỏi câu này với cơ sở tri thức đã chọn, gia sư sẽ trả lời dựa trên các đoạn này và nêu nguồn.",
   "Nothing here fits that. Try other words, or check that the documents have been indexed.": "Không có gì phù hợp. Thử từ khác hoặc kiểm tra tài liệu đã được lập chỉ mục chưa.",
   "The lookup failed.": "Tra cứu thất bại.",
-  "Write what to look up.": "Hãy viết nội dung cần tra."
+  "Write what to look up.": "Hãy viết nội dung cần tra.",
+  "Approve listing": "Duyệt",
+  "Send it back": "Trả lại",
+  "New submission": "Mới gửi",
+  "Not studied yet": "Chưa học",
+  "Later changes show at once, without another review": "Các thay đổi sau đó có hiệu lực ngay, không cần duyệt lại"
 }

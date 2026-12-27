@@ -204,7 +204,7 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
     });
   }, [loaded, locale, t]);
   const columns = useMemo<Column<LearnerRow>[]>(() => {
-    const ago = (seconds: number | null | undefined) => (seconds ? formatRelativeTime(seconds, locale) : t("Never"));
+    const ago = (seconds: number | null | undefined) => (seconds ? formatRelativeTime(seconds, locale) : t("Not studied yet"));
     return [
       { key: "name", header: t("Learner"), sort: (row) => row.username, cell: (row) => <NameCell title={row.username} /> },
       ...(isCourse ? [{

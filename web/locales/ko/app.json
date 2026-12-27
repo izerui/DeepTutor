@@ -7374,7 +7374,6 @@
   "Any status": "모든 상태",
   "Anyone can make content; an administrator looks at it before it goes into the market.": "누구나 콘텐츠를 만들 수 있습니다. 마켓에 오르기 전에 관리자가 확인합니다.",
   "Bring it back": "다시 꺼내기",
-  "Changes are reviewed again before learners get them": "변경 사항은 학습자에게 전달되기 전에 다시 확인합니다",
   "Create and add lessons": "만들고 레슨 추가",
   "Delete “{{title}}”? This cannot be undone.": "“{{title}}”을(를) 삭제할까요? 되돌릴 수 없습니다.",
   "Edit it": "편집하기",
@@ -7798,5 +7797,10 @@
   "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.": "이 지식 베이스를 선택하고 물으면 튜터가 이 구절들로 답하고 출처를 알려 줍니다.",
   "Nothing here fits that. Try other words, or check that the documents have been indexed.": "맞는 내용이 없습니다. 다른 말로 시도하거나 문서가 색인되었는지 확인하세요.",
   "The lookup failed.": "찾기에 실패했습니다.",
-  "Write what to look up.": "찾아볼 내용을 쓰세요."
+  "Write what to look up.": "찾아볼 내용을 쓰세요.",
+  "Approve listing": "승인",
+  "Send it back": "돌려보내기",
+  "New submission": "새 제출",
+  "Not studied yet": "아직 학습 안 함",
+  "Later changes show at once, without another review": "이후 변경은 다시 심사하지 않고 바로 반영됩니다"
 }

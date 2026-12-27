@@ -7465,7 +7465,6 @@
   "Any status": "Будь-який стан",
   "Anyone can make content; an administrator looks at it before it goes into the market.": "Будь-хто може створювати матеріали; перед ринком їх перевіряє адміністратор.",
   "Bring it back": "Повернути",
-  "Changes are reviewed again before learners get them": "Зміни перевіряють ще раз, перш ніж їх отримають учні",
   "Create and add lessons": "Створити й додати уроки",
   "Delete “{{title}}”? This cannot be undone.": "Видалити «{{title}}»? Це не можна скасувати.",
   "Edit it": "Редагувати",
@@ -7889,5 +7888,10 @@
   "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.": "Якщо запитати це з вибраною базою знань, наставник відповість за цими уривками й укаже джерело.",
   "Nothing here fits that. Try other words, or check that the documents have been indexed.": "Тут нічого не підходить. Спробуйте інші слова або перевірте, чи документи проіндексовано.",
   "The lookup failed.": "Пошук не вдався.",
-  "Write what to look up.": "Напишіть, що шукати."
+  "Write what to look up.": "Напишіть, що шукати.",
+  "Approve listing": "Схвалити",
+  "Send it back": "Повернути",
+  "New submission": "Нове подання",
+  "Not studied yet": "Ще не навчався",
+  "Later changes show at once, without another review": "Подальші зміни діють одразу, без повторної перевірки"
 }

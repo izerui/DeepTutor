@@ -109,7 +109,8 @@ describe("reader header below 768px", () => {
     expect(title.className).toContain("min-w-0");
     expect(title.className).toContain("truncate");
     const column = title.parentElement!;
-    expect(column.className).toContain("min-w-0");
+    // Room for a few words of the title, whatever else the bar holds.
+    expect(column.className).toContain("min-w-[6rem]");
     expect(column.className).toContain("flex-1");
     expect(column.className).toContain("flex-col");
 

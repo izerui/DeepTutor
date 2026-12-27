@@ -99,7 +99,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
             {!trimmed && <p className="text-[12px] text-[var(--muted-foreground)]">{t("A reason is required; the author sees it.")}</p>}
             <div className="flex flex-wrap gap-2">
               <button type="button" className={primaryClass} disabled={!trimmed} onClick={() => void run("take_down", trimmed)}>
-                {t("Take down")}
+                {t("Take out of the market")}
               </button>
               <button type="button" className={actionClass} onClick={() => setTakingDown(false)}>{t("Cancel")}</button>
             </div>
@@ -107,7 +107,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
         ) : (
           <div className="flex flex-wrap gap-2">
             {canTakeDown && (
-              <button type="button" className={primaryClass} onClick={() => setTakingDown(true)}>{t("Take down")}</button>
+              <button type="button" className={primaryClass} onClick={() => setTakingDown(true)}>{t("Take out of the market")}</button>
             )}
             {group.target === "review" && group.review?.exists && (
               <button type="button" className={primaryClass}

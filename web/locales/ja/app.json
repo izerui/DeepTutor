@@ -7374,7 +7374,6 @@
   "Any status": "すべての状態",
   "Anyone can make content; an administrator looks at it before it goes into the market.": "誰でも内容を作れます。公開前に管理者が確認します。",
   "Bring it back": "元に戻す",
-  "Changes are reviewed again before learners get them": "変更は学習者に届く前に再確認されます",
   "Create and add lessons": "作成してレッスンを追加",
   "Delete “{{title}}”? This cannot be undone.": "「{{title}}」を削除しますか？元に戻せません。",
   "Edit it": "編集する",
@@ -7798,5 +7797,10 @@
   "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.": "このナレッジベースを選んで質問すると、チューターはこれらの箇所をもとに答え、出典を示します。",
   "Nothing here fits that. Try other words, or check that the documents have been indexed.": "該当する箇所がありません。別の言葉で試すか、ドキュメントがインデックス済みか確認してください。",
   "The lookup failed.": "検索に失敗しました。",
-  "Write what to look up.": "調べる内容を書いてください。"
+  "Write what to look up.": "調べる内容を書いてください。",
+  "Approve listing": "承認",
+  "Send it back": "差し戻す",
+  "New submission": "新規提出",
+  "Not studied yet": "まだ学習していません",
+  "Later changes show at once, without another review": "その後の変更は再審査なしですぐ反映されます"
 }

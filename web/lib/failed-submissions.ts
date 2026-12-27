@@ -113,6 +113,27 @@ function clearedIds(sessionId: string): Map<string, number> {
   return ids;
 }
 
+/**
+ * Which first messages, never proved to have arrived, a new conversation on
+ * this page gives back. A learning page shows only its own — a question put to
+ * a Mastery Path has no place beside a document — while the main chat gives
+ * back every one of them, so none is out of reach.
+ */
+export function draftSubmissionsFor(
+  records: FailedSubmissionRecord[],
+  pathname: string,
+): FailedSubmissionRecord[] {
+  const [, surface, id] = /^\/learning\/(reading|watching|mastery)\/([^/]+)/.exec(pathname) ?? [];
+  if (!surface) return records;
+  const here = decodeURIComponent(id);
+  return records.filter(({ requestSnapshot }) => {
+    const sent = requestSnapshot as { masteryPathId?: unknown; workspaceMode?: unknown; submissionRequest?: { reading_workspace_id?: unknown } } | null;
+    if (surface === "mastery") return sent?.masteryPathId === here;
+    const place = sent?.submissionRequest?.reading_workspace_id;
+    return sent?.workspaceMode === "immersive_reading" && (surface === "watching" || !place || place === here);
+  });
+}
+
 /** Only a matching server-side causal ID proves this submission was accepted. */
 export function serverContainsFailedSubmission(
   messages: readonly {

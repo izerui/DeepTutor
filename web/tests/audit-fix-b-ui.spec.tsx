@@ -140,8 +140,8 @@ it("an administrator takes reported content down with a reason, or dismisses the
   const detail = await screen.findByTestId("flag-detail");
   expect(within(detail).getByText("Reported 2 times", { exact: false })).toBeTruthy();
   expect(within(detail).getByText("2 + 2 is not 5.")).toBeTruthy();
-  fireEvent.click(within(detail).getByRole("button", { name: "Take down" }));
-  const confirm = within(detail).getByRole("button", { name: "Take down" });
+  fireEvent.click(within(detail).getByRole("button", { name: "Take out of the market" }));
+  const confirm = within(detail).getByRole("button", { name: "Take out of the market" });
   expect(confirm).toBeDisabled(); // the author sees why
   fireEvent.change(within(detail).getByRole("textbox"), { target: { value: "Wrong answers." } });
   fireEvent.click(confirm);
@@ -163,7 +163,7 @@ it("a reported review is deleted or the reports dismissed; it is never taken dow
   // The most reported is open beside the list from the start.
   const detail = await screen.findByTestId("flag-detail");
   expect(within(detail).getByTestId("flag-review").textContent).toContain("Buy essays");
-  expect(within(detail).queryByRole("button", { name: "Take down" })).toBeNull();
+  expect(within(detail).queryByRole("button", { name: "Take out of the market" })).toBeNull();
   fireEvent.click(within(detail).getByRole("button", { name: "Delete review" }));
   await waitFor(() => expect(api.handleFlags).toHaveBeenCalledWith(
     expect.objectContaining({ review_user_id: "u_sara" }), "delete_review", "",

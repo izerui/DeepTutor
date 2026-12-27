@@ -4,11 +4,12 @@ import { supportsSubmissionReplacement } from "@/lib/session-api";
 import { isQuoteAttachment, quoteAttachment, quoteText } from "@/lib/quote-attachments";
 import { toOutgoingAttachment } from "@/features/chat/controllers/pending-attachments";
 
-import { activeWorkspaceId } from "@/lib/workspace-scope";
+import { activeWorkspaceId, stripBasePath } from "@/lib/workspace-scope";
 import {
   annotateFailureCode,
   clearFailedSubmission,
   markFailedSubmissionNoLlmAccess,
+  draftSubmissionsFor,
   moveFailedSubmissions,
   readFailedSubmissions,
   serverContainsFailedSubmission,
@@ -2145,7 +2146,7 @@ export function ChatStateAdapterProvider({
         writeStoredActiveSessionId(null);
       }
       dispatch({ type: "ENSURE_DRAFT_SESSION", key: `draft_${Date.now()}_${++draftCounterRef.current}`,
-        failedRecords: aside ? [] : readFailedSubmissions(draftFailedSubmissionKey()) });
+        failedRecords: aside ? [] : draftSubmissionsFor(readFailedSubmissions(draftFailedSubmissionKey()), stripBasePath(window.location.pathname)) });
     };
     window.addEventListener(RECOVERY_PRINCIPAL_CHANGED, onPrincipalChanged);
     onPrincipalChanged();
@@ -3021,7 +3022,7 @@ export function ChatStateAdapterProvider({
     dispatch({
       type: "ENSURE_DRAFT_SESSION",
       key: makeDraftKey(),
-      failedRecords: aside ? [] : readFailedSubmissions(draftFailedSubmissionKey()),
+      failedRecords: aside ? [] : draftSubmissionsFor(readFailedSubmissions(draftFailedSubmissionKey()), stripBasePath(window.location.pathname)),
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -3998,7 +3999,7 @@ export function ChatStateAdapterProvider({
       dispatch({
         type: "ENSURE_DRAFT_SESSION",
         key,
-        failedRecords: aside ? [] : readFailedSubmissions(draftFailedSubmissionKey()),
+        failedRecords: aside ? [] : draftSubmissionsFor(readFailedSubmissions(draftFailedSubmissionKey()), stripBasePath(window.location.pathname)),
       });
       return key;
     },

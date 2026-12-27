@@ -7403,7 +7403,6 @@
   "Any status": "Any status",
   "Anyone can make content; an administrator looks at it before it goes into the market.": "Anyone can make content; an administrator looks at it before it goes into the market.",
   "Bring it back": "Bring it back",
-  "Changes are reviewed again before learners get them": "Changes are reviewed again before learners get them",
   "Create and add lessons": "Create and add lessons",
   "Delete “{{title}}”? This cannot be undone.": "Delete “{{title}}”? This cannot be undone.",
   "Edit it": "Edit it",
@@ -7827,5 +7826,10 @@
   "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.": "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.",
   "Nothing here fits that. Try other words, or check that the documents have been indexed.": "Nothing here fits that. Try other words, or check that the documents have been indexed.",
   "The lookup failed.": "The lookup failed.",
-  "Write what to look up.": "Write what to look up."
+  "Write what to look up.": "Write what to look up.",
+  "Approve listing": "Approve listing",
+  "Send it back": "Send it back",
+  "New submission": "New submission",
+  "Not studied yet": "Not studied yet",
+  "Later changes show at once, without another review": "Later changes show at once, without another review"
 }

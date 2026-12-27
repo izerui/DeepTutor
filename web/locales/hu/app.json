@@ -7403,7 +7403,6 @@
   "Any status": "Bármely állapot",
   "Anyone can make content; an administrator looks at it before it goes into the market.": "Bárki készíthet tartalmat; piacra kerülés előtt egy adminisztrátor átnézi.",
   "Bring it back": "Visszahozás",
-  "Changes are reviewed again before learners get them": "A módosításokat újra átnézik, mielőtt a tanulók megkapják",
   "Create and add lessons": "Létrehozás és leckék hozzáadása",
   "Delete “{{title}}”? This cannot be undone.": "Törlöd: „{{title}}”? Ez nem vonható vissza.",
   "Edit it": "Szerkesztés",
@@ -7827,5 +7826,10 @@
   "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.": "Ha ezt a tudásbázissal együtt kérdezed, a tanár ezekből válaszol, és megadja a forrást.",
   "Nothing here fits that. Try other words, or check that the documents have been indexed.": "Itt semmi sem illik erre. Próbálj más szavakat, vagy nézd meg, indexelve vannak-e a dokumentumok.",
   "The lookup failed.": "A keresés nem sikerült.",
-  "Write what to look up.": "Írd be, mit keressen."
+  "Write what to look up.": "Írd be, mit keressen.",
+  "Approve listing": "Jóváhagyás",
+  "Send it back": "Visszaküldés",
+  "New submission": "Új beküldés",
+  "Not studied yet": "Még nem tanult",
+  "Later changes show at once, without another review": "A későbbi módosítások azonnal megjelennek, újabb jóváhagyás nélkül"
 }

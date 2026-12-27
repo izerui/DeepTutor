@@ -31,40 +31,40 @@ export async function marketFlow({ admin, author, learner }) {
 
     const page = await flow.open(author);
     await flow.visit("/mine");
-    await flow.say("作者「王老师」做好了一门课《导数入门十分钟》，里面有一套练习，已经提交上架。", { feature: "我做的" });
+    await flow.say("作者「小王」做好了一门课《导数入门十分钟》，里面有一套练习，已经提交上架。", { feature: "我做的" });
 
     await flow.loginAs(admin);
     await flow.visit("/admin/review");
-    const row = page.getByRole("list", { name: T("Listings") }).getByRole("button").filter({ hasText: author.username }).first();
+    const row = page.getByTestId("review-row").filter({ hasText: author.username }).first();
     await row.waitFor();
     await flow.say("管理员打开「上架审核」，看到这门课在等待审核。作者第一次上架都要经过这一步。", { feature: "管理员 · 上架审核" });
     await flow.click(row);
-    await flow.click(page.getByRole("button", { name: T("Approve"), exact: true }).first());
+    await flow.click(page.getByRole("button", { name: T("Approve listing"), exact: true }).first());
     await page.waitForTimeout(1500);
     await flow.say("管理员点「通过」，课程就出现在学习市场里了。");
 
     await flow.loginAs(learner);
     await flow.visit("/market");
     await flow.say("学习者「小林」打开学习市场，按学段、学科筛选或直接搜索。", { feature: "学习市场" });
-    await flow.click(page.locator(`a[href*="${courseId}"]`).first());
+    await flow.click(page.getByTestId("market-row").filter({ hasText: LISTING.title }).first());
     await page.waitForTimeout(1500);
-    await flow.say("点开课程，能看到简介、作者和课时列表。");
-    await flow.click(page.getByRole("button", { name: T("Join"), exact: true }).first());
+    await flow.say("点一门课，右侧就能看到简介、分类和里面有什么。");
+    await flow.click(page.locator("aside.dt-detail").getByRole("button", { name: /加入学习/ }).first());
     await page.waitForTimeout(2000);
     await flow.say("点「加入学习」，这门课就进了小林的课程列表。", { feature: "我的学习 · 课程" });
 
     await flow.visit("/tasks");
-    await flow.click(page.getByText(LISTING.title).last());
+    await flow.click(page.getByTestId("learner-course").filter({ hasText: LISTING.title }).first());
     await page.getByText("导数小练习", { exact: true }).last().waitFor();
     await flow.say("在「我的学习 · 课程」里能看到这门课和它的课时。");
-    await flow.click(page.getByText("导数小练习", { exact: true }).last());
-    await page.waitForTimeout(1500);
+    await flow.click(page.getByRole("link", { name: T("Start learning"), exact: true }).or(page.getByRole("button", { name: T("Start learning"), exact: true })).first());
+    await page.waitForTimeout(2500);
     await flow.click(page.getByRole("link", { name: /打开「导数小练习」/ }).or(page.getByRole("button", { name: /打开「导数小练习」/ })).first());
     await page.waitForTimeout(3000);
     await flow.say("打开练习课时开始做题。", { feature: "练习卷" });
     // First answer right, second wrong (the right one is A. 0).
-    for (const answer of ["B. 2x", "B. 5"]) await flow.click(page.getByText(answer, { exact: true }).first());
-    await flow.say("选好答案：第一题选 2x（对），第二题选 5（错）。", { hold: 1800 });
+    for (const [index, answer] of [[0, "2x"], [1, "5"]]) await flow.click(page.getByTestId("paper-question").nth(index).locator("label").filter({ hasText: answer }).last());
+    await flow.say("选好答案：第一题选 2x（对），第二题选 5（错）。右边的答题卡记着做到哪、用了多久。", { hold: 2200 });
     const submit = page.getByRole("button", { name: T("Submit"), exact: true }).first();
     await flow.click(submit);
     const confirm = page.getByRole("button", { name: T("Submit"), exact: true }).last();

@@ -7432,7 +7432,6 @@
   "Any status": "Tous les états",
   "Anyone can make content; an administrator looks at it before it goes into the market.": "Tout le monde peut créer du contenu ; un administrateur l'examine avant sa mise en ligne.",
   "Bring it back": "Le remettre",
-  "Changes are reviewed again before learners get them": "Les modifications sont réexaminées avant d'arriver aux apprenants",
   "Create and add lessons": "Créer et ajouter des leçons",
   "Delete “{{title}}”? This cannot be undone.": "Supprimer « {{title}} » ? C'est définitif.",
   "Edit it": "Le modifier",
@@ -7856,5 +7855,10 @@
   "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.": "Si vous posez cette question avec cette base choisie, le tuteur répond à partir de ces passages et cite leur source.",
   "Nothing here fits that. Try other words, or check that the documents have been indexed.": "Rien ne correspond ici. Essayez d’autres mots ou vérifiez que les documents sont indexés.",
   "The lookup failed.": "La recherche a échoué.",
-  "Write what to look up.": "Écrivez ce qu’il faut chercher."
+  "Write what to look up.": "Écrivez ce qu’il faut chercher.",
+  "Approve listing": "Approuver",
+  "Send it back": "Renvoyer",
+  "New submission": "Nouvelle soumission",
+  "Not studied yet": "Pas encore étudié",
+  "Later changes show at once, without another review": "Les modifications ultérieures s’appliquent aussitôt, sans nouvelle validation"
 }

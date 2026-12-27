@@ -203,7 +203,7 @@ function JoinedDetail({ row, onChanged }: { row: JoinedRow; onChanged: () => voi
         <LessonList row={row} disabled={Boolean(course.unavailable)} />
       </DetailSection>
       {!course.unavailable ? <div className="px-5 py-4 empty:hidden"><AnnouncementsPanel kind="course" itemId={course.id} /></div> : null}
-      <div className="px-5 pb-5">
+      <div className="px-5 pb-5 pt-4">
         <Button variant="danger" size="sm" disabled={leaving} onClick={() => void leave(course)}>{t("Leave course")}</Button>
         {error ? <p role="alert" className="mt-2 text-[12px] text-destructive">{error}</p> : null}
       </div>

@@ -230,8 +230,8 @@ it("asks for a reason before rejecting a listing", async () => {
   render(<ReviewDetail entry={listing({ status: "pending" })} onDone={done} />);
   // The reviewer reads every question with its answer.
   expect(await screen.findByText("2+2?")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Reject" }));
-  const confirm = screen.getByRole("button", { name: "Reject" });
+  fireEvent.click(screen.getByRole("button", { name: "Send it back" }));
+  const confirm = screen.getByRole("button", { name: "Send it back" });
   expect(confirm).toBeDisabled();
   fireEvent.change(screen.getByRole("textbox", { name: "Why is it not approved?" }), { target: { value: "  " } });
   expect(confirm).toBeDisabled();

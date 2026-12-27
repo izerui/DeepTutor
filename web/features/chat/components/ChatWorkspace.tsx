@@ -2579,7 +2579,7 @@ export default function ChatWorkspace() {
             className="chat-preview-shell flex h-full flex-col overflow-hidden bg-[var(--background)]"
           >
             <div className="flex w-full shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--border-soft)] px-4 py-3 md:px-5">
-              <div className="group/title -ml-2 flex min-w-0 flex-1 items-center gap-2 max-sm:w-full max-sm:flex-none">
+              <div className="group/title -ml-2 flex min-w-[min(100%,11rem)] flex-1 items-center gap-2 max-sm:w-full max-sm:flex-none">
                 {/* Where this conversation lives, ahead of its title — the same
                     breadcrumb the composer pill writes, so an opened
                     conversation says which workspace's files it can see without

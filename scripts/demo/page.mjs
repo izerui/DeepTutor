@@ -49,9 +49,9 @@ export function buildPage(manifest, out) {
 <title>DeepTutor 功能流程演示</title>
 <style>
 :root {
-  --bg: #fafaf7; --panel: #fff; --text: #1d1f23; --muted: #5d6168; --line: #e3e2dc; --accent: #1f6f5c; --soft: #e9f3ef;
+  --bg: #F1EFEC; --panel: #FEFDFD; --text: #1D1A18; --muted: #675E58; --line: #E1DDD9; --accent: #A74F0C; --soft: #FCF3EE;
   @media (prefers-color-scheme: dark) {
-    --bg: #16171a; --panel: #1f2125; --text: #e6e6e3; --muted: #a4a7ad; --line: #33363c; --accent: #6fd1b4; --soft: #20302b;
+    --bg: #16110E; --panel: #1F1814; --text: #EFE6DC; --muted: #A8978A; --line: #2E2520; --accent: #E0955A; --soft: #2A1F18;
   }
   color-scheme: light dark;
 }

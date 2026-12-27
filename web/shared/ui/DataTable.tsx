@@ -268,14 +268,14 @@ export function Pager({ page, pages, onPage }: { page: number; pages: number; on
   const { t } = useTranslation();
   return (
     <nav aria-label={t("Pages") as string} className="dt-pager">
-      <button type="button" data-step="" aria-label={t("Previous") as string} disabled={page <= 1} onClick={() => onPage(page - 1)}><ChevronLeft size={14} aria-hidden="true" /></button>
+      <button type="button" data-step="" aria-label={t("Previous page") as string} disabled={page <= 1} onClick={() => onPage(page - 1)}><ChevronLeft size={14} aria-hidden="true" /></button>
       <span className="contents max-sm:hidden">
         {near(page, pages).map((value, index) => value === "gap"
           ? <i key={`gap-${index}`} aria-hidden="true">…</i>
           : <button key={value} type="button" aria-current={value === page ? "page" : undefined} onClick={() => onPage(value)}>{value}</button>)}
       </span>
       <span className="px-2 sm:hidden">{page} / {pages}</span>
-      <button type="button" data-step="" aria-label={t("Next") as string} disabled={page >= pages} onClick={() => onPage(page + 1)}><ChevronRight size={14} aria-hidden="true" /></button>
+      <button type="button" data-step="" aria-label={t("Next page") as string} disabled={page >= pages} onClick={() => onPage(page + 1)}><ChevronRight size={14} aria-hidden="true" /></button>
     </nav>
   );
 }

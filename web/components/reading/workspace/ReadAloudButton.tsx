@@ -53,7 +53,7 @@ export function ReadAloudButton({ disabled }: { disabled?: boolean }) {
         ) : (
           <Volume2 size={15} />
         )}
-        <span className="hidden lg:inline">
+        <span className="dt-bar-label">
           {shared.speaking ? t("Stop reading aloud") : t("Read aloud")}
         </span>
       </button>
@@ -92,7 +92,7 @@ export function PageToolButtons({
           className={TOOL_PILL_CLASS}
         >
           <ListChecks size={15} />
-          <span className="hidden lg:inline">{t("Quiz me on this page")}</span>
+          <span className="dt-bar-label">{t("Quiz me on this page")}</span>
         </button>
       </Tooltip>
       {shared.actions

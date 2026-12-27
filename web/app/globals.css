@@ -1893,6 +1893,10 @@ aside > .dt-panel:first-child { margin-top: 0; }
 .dt-readout dt { font-size: 13px; color: var(--muted-foreground); }
 .dt-readout-value { margin-top: 2px; font-size: 26px; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; }
 .dt-readout-value small { margin-left: 2px; font-size: 14px; font-weight: 500; letter-spacing: 0; color: var(--muted-foreground); }
+/* The bar over a document goes by its own width, not the window's: between an open contents column and the tutor the words of its buttons give way to the title. */
+.dt-reader-bar { container-type: inline-size; }
+.dt-bar-label { display: none; }
+@container (min-width: 820px) { .dt-bar-label { display: inline; } }
 /* While a figure rolls, the running number is painted over the real one, which keeps the width and stays what is read out. */
 .dt-rolling { position: relative; }
 .dt-rolling[data-rolling] { color: transparent; }

@@ -32,14 +32,14 @@ const OVERLAY = `
     style.textContent = \`
       #__demo-caption { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
         max-width: min(980px, 92vw); padding: 12px 22px; border-radius: 12px; z-index: 2147483646;
-        background: rgba(17, 24, 39, .92); color: #fff; font: 600 19px/1.5 -apple-system, "PingFang SC", sans-serif;
+        background: rgba(27, 24, 22, .94); color: #fff; font: 600 19px/1.5 -apple-system, "PingFang SC", sans-serif;
         box-shadow: 0 8px 30px rgba(0,0,0,.25); pointer-events: none; text-align: center; }
-      #__demo-caption small { display: block; font-weight: 400; font-size: 14px; color: #a7f3d0; margin-top: 2px; }
+      #__demo-caption small { display: block; font-weight: 400; font-size: 14px; color: #F4B581; margin-top: 2px; }
       #__demo-caption:empty { display: none; }
       #__demo-cursor { position: fixed; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%;
-        background: rgba(239, 68, 68, .35); border: 2px solid rgba(239, 68, 68, .9); z-index: 2147483647;
+        background: rgba(201, 97, 26, .3); border: 2px solid rgba(201, 97, 26, .95); z-index: 2147483647;
         pointer-events: none; transition: transform .12s ease; left: -40px; top: -40px; }
-      #__demo-cursor.down { transform: scale(.6); background: rgba(239, 68, 68, .75); }
+      #__demo-cursor.down { transform: scale(.6); background: rgba(201, 97, 26, .75); }
     \`;
     document.head.appendChild(style);
     const caption = document.createElement("div");

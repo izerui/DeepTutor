@@ -7403,7 +7403,6 @@
   "Any status": "Tüm durumlar",
   "Anyone can make content; an administrator looks at it before it goes into the market.": "Herkes içerik hazırlayabilir; pazara çıkmadan önce bir yönetici inceler.",
   "Bring it back": "Geri getir",
-  "Changes are reviewed again before learners get them": "Değişiklikler öğrenenlere ulaşmadan önce yeniden incelenir",
   "Create and add lessons": "Oluştur ve ders ekle",
   "Delete “{{title}}”? This cannot be undone.": "“{{title}}” silinsin mi? Bu geri alınamaz.",
   "Edit it": "Düzenle",
@@ -7827,5 +7826,10 @@
   "Asked this with the knowledge base chosen, the tutor answers from these and says where each comes from.": "Bunu bilgi bankası seçiliyken sorduğunuzda öğretmen bunlardan yanıtlar ve kaynağını söyler.",
   "Nothing here fits that. Try other words, or check that the documents have been indexed.": "Burada buna uyan bir şey yok. Başka sözcükler deneyin ya da belgelerin dizinlendiğini kontrol edin.",
   "The lookup failed.": "Arama başarısız oldu.",
-  "Write what to look up.": "Ne aranacağını yazın."
+  "Write what to look up.": "Ne aranacağını yazın.",
+  "Approve listing": "Onayla",
+  "Send it back": "Geri gönder",
+  "New submission": "Yeni gönderim",
+  "Not studied yet": "Henüz çalışmadı",
+  "Later changes show at once, without another review": "Sonraki değişiklikler yeniden incelenmeden hemen geçerli olur"
 }

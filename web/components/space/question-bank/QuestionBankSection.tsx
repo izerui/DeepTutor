@@ -113,7 +113,7 @@ export default function QuestionBankSection({
     }]),
     { key: "tag", label: t("Tag"), any: t("All tags"), options: bank.categories.map((category) => ({ value: String(category.id), label: `${category.name} ${category.entry_count}` })) },
     { key: "source", label: t("Source"), any: t("All Sources"), options: (Object.entries(SOURCE_LABELS) as [AssessmentSource, string][]).map(([value, label]) => ({ value, label: t(label) as string })) },
-    { key: "material", more: true, label: t("Material"), any: t("All Materials"), options: bank.materials.filter((item) => !reviewFilters.source || item.source === reviewFilters.source).map((item) => ({ value: item.material_id, label: item.material_title })) },
+    { key: "material", more: true, label: t("Reading material"), any: t("All Materials"), options: bank.materials.filter((item) => !reviewFilters.source || item.source === reviewFilters.source).map((item) => ({ value: item.material_id, label: item.material_title })) },
     { key: "trend", more: true, label: t("Score Trend"), any: t("All Trends"), options: TRENDS.map(([value, label]) => ({ value, label: t(label) as string })) },
     { key: "sort", more: true, label: t("Order"), any: t("Newest first"), options: [{ value: "oldest", label: t("Oldest first") }] },
   ];
