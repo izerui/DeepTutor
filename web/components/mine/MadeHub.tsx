@@ -17,7 +17,7 @@ import { listMyListings, type CatalogEntry, type CatalogKind } from "@/lib/catal
 import { masteryTopicRoute } from "@/lib/learning-routes";
 import { listMySets } from "@/lib/practice-sets-api";
 import { formatRelativeTime } from "@/lib/relative-time";
-import { serverMessage } from "@/lib/server-message";
+import { errorText } from "@/lib/server-message";
 import { createCourse, listMyCourses, listMyTasks, type MyTask } from "@/lib/tasks-api";
 import { listAuthorTemplates } from "@/lib/teaching-api";
 import { navigateTask } from "@/lib/workspace-scope";
@@ -49,8 +49,6 @@ const PUBLISHED: Record<MadeRow["published"], { label: string; tone: string }> =
   archived: { label: "Withdrawn", tone: "bg-[var(--muted)] text-[var(--muted-foreground)]" },
 };
 
-const errorText = (error: unknown, t: (key: string, values?: Record<string, unknown>) => string) =>
-  error instanceof Error ? serverMessage(error.message, t) : String(error);
 
 /**
  * "What I made" (docs/design/prototype/mine.html): courses, paths, practice

@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AI_LIMIT_PRESETS, getMyAiUsage, getSchoolAiLimit, setSchoolAiLimit, type AiUsage } from "@/lib/workbench-api";
+import { notify } from "@/lib/notifications";
+import { Button } from "@/shared/ui/Button";
+import { Panel } from "@/shared/ui/Panel";
 
 /** A learner's AI left today (spec 2026-11-03 batch 3 §8); nothing without a limit. */
 export function AiUsageNote() {
@@ -66,7 +69,7 @@ export function AiLimitPicker({
 }
 
 /** The school default for learners' daily AI (administrators; batch 3 §8). */
-export function AiLimitSetting() {
+export function AiLimitSetting({ onSaved }: { onSaved?: () => void }) {
   const { t } = useTranslation();
   const [value, setValue] = useState<number | undefined>(undefined);
   const [saved, setSaved] = useState<number | null>(null);
@@ -75,22 +78,21 @@ export function AiLimitSetting() {
     getSchoolAiLimit().then((v) => { setValue(v); setSaved(v); }).catch(() => setSaved(null));
   }, []);
   if (saved === null) return null;
+  const changed = value !== saved;
   return (
-    <section className="space-y-2 rounded-lg border border-[var(--border)] p-4" data-testid="ai-limit-setting">
-      <h2 className="text-[13px] font-semibold">{t("Learners' daily AI limit")}</h2>
-      <p className="text-[12px] text-[var(--muted-foreground)]">
-        {t("The default for every learner. A learner's own setting can change it. Course lessons can always be taken.")}
-      </p>
-      <div className="flex flex-wrap items-center gap-2">
+    <Panel title={t("Learners' daily AI limit")} data-testid="ai-limit-setting" className="mt-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <p className="min-w-[240px] flex-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+          {t("The default for every learner. A learner's own setting can change it. Course lessons can always be taken.")}
+        </p>
         <AiLimitPicker value={value ?? 0} onChange={(v) => setValue(v ?? 0)} />
-        <button type="button" disabled={value === saved}
-          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
-          onClick={() => void setSchoolAiLimit(value ?? 0).then((v) => { setSaved(v); setError(""); })
+        <Button size="sm" disabled={!changed}
+          onClick={() => void setSchoolAiLimit(value ?? 0).then((v) => { setSaved(v); setError(""); onSaved?.(); notify(t("Saved"), { tone: "success" }); })
             .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)))}>
           {t("Save")}
-        </button>
+        </Button>
       </div>
-      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
-    </section>
+      {error && <p role="alert" className="mt-2 text-[12px] text-destructive">{error}</p>}
+    </Panel>
   );
 }

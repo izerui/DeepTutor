@@ -13,7 +13,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from contextlib import closing, contextmanager
 from contextvars import ContextVar
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 from pathlib import Path
 import sqlite3
@@ -116,6 +116,71 @@ def used_today(path: Path) -> int:
     return total
 
 
+def _account_ledger(user_id: str, *, is_admin: bool) -> Path:
+    """One account's ledger, by id, without creating its folders."""
+    from deeptutor.multi_user.paths import get_path_service_for_scope, scope_for_user
+
+    return get_path_service_for_scope(scope_for_user(user_id, is_admin=is_admin)).get_user_root() / "usage.sqlite3"
+
+
+def _tokens_by_day(path: Path, since: float) -> dict[str, int]:
+    """Counted tokens per local day since ``since``; an account that never asked has none."""
+    if not path.exists():
+        return {}
+    days: dict[str, int] = {}
+    try:
+        with closing(sqlite3.connect(f"{path.as_uri()}?mode=ro", uri=True, timeout=5)) as conn:
+            if not conn.execute("SELECT 1 FROM sqlite_master WHERE name = 'llm_calls'").fetchone():
+                return {}
+            for at, raw in conn.execute(
+                "SELECT started_at, usage_json FROM llm_calls WHERE started_at >= ? AND source NOT LIKE ?",
+                (since, f"{EXEMPT_PREFIX}%"),
+            ):
+                try:
+                    tokens = int(json.loads(raw).get("total_tokens") or 0)
+                except (ValueError, TypeError, AttributeError):
+                    continue
+                day = datetime.fromtimestamp(at).date().isoformat()
+                days[day] = days.get(day, 0) + tokens
+    except sqlite3.Error:
+        return {}
+    return days
+
+
+def platform_overview(accounts: list[dict], days: int, now: datetime | None = None) -> dict:
+    """The platform's AI per day, and each account's today against its limit.
+
+    Numbers only: what an account asked, or where, is not part of it.
+    """
+    from deeptutor.multi_user.roles import effective_ai_daily_tokens
+
+    now = now or datetime.now()
+    first = now.date() - timedelta(days=days - 1)
+    since = datetime.combine(first, datetime.min.time()).timestamp()
+    today = now.date().isoformat()
+    total = {
+        (first + timedelta(days=i)).isoformat(): {"learners": 0, "admins": 0, "people": 0} for i in range(days)
+    }
+    rows = []
+    for account in accounts:
+        user_id = str(account.get("id") or "")
+        if not user_id:
+            continue
+        is_admin = str(account.get("role") or "") == "admin"
+        used = _tokens_by_day(_account_ledger(user_id, is_admin=is_admin), since)
+        for day, tokens in used.items():
+            if day in total and tokens:
+                total[day]["admins" if is_admin else "learners"] += tokens
+                total[day]["people"] += 1
+        rows.append({
+            "user_id": user_id,
+            "used": used.get(today, 0),
+            # Administrators are not limited.
+            "limit": 0 if is_admin else effective_ai_daily_tokens(user_id),
+        })
+    return {"days": [{"day": day, **values} for day, values in total.items()], "accounts": rows}
+
+
 def _learner() -> str | None:
     """The acting learner's id, or ``None`` for anyone who is not limited.
 
@@ -178,6 +243,6 @@ def admit_call(collector: object | None) -> None:
 
 
 __all__ = [
-    "AiLimitReached", "LIMIT_MESSAGE", "admit_call", "exempt", "is_exempt", "school_default_daily_tokens",
+    "AiLimitReached", "LIMIT_MESSAGE", "admit_call", "exempt", "is_exempt", "platform_overview", "school_default_daily_tokens",
     "set_school_default_daily_tokens", "status_for_current_user", "used_today",
 ]

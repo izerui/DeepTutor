@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 
 router = APIRouter()
@@ -43,3 +43,13 @@ async def set_school_default(payload: DefaultLimit) -> dict:
 
     _require_admin()
     return {"daily_tokens": await asyncio.to_thread(set_school_default_daily_tokens, payload.daily_tokens)}
+
+
+@router.get("/overview")
+async def overview(days: int = Query(7, ge=1, le=62)) -> dict:
+    """The platform's AI per day and each account's today; numbers only."""
+    from deeptutor.services.auth import list_users
+    from deeptutor.services.llm.usage_limit import platform_overview
+
+    _require_admin()
+    return await asyncio.to_thread(lambda: platform_overview(list_users(), days))

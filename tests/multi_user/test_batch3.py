@@ -197,6 +197,33 @@ def test_a_learner_over_todays_tokens_is_refused_and_administrators_never_are(as
         assert status_for_current_user()["limit"] == 0
 
 
+def test_administrators_see_the_platforms_ai_in_numbers_only(teaching_users):
+    from datetime import date
+    import time
+    import uuid
+
+    from deeptutor.services.auth import list_users
+    from deeptutor.services.llm.usage_ledger import record_call
+    from deeptutor.services.llm.usage_limit import _account_ledger, platform_overview
+
+    def spend(name: str, tokens: int, source: str = "chat") -> None:
+        path = _account_ledger(teaching_users[name]["id"], is_admin=name == "adam")
+        record_call(path, {"call_id": uuid.uuid4().hex, "total_tokens": tokens}, started_at=time.time(), source=source)
+
+    _limit_sara(1000)
+    spend("sara", 600)
+    spend("sara", 5000, "exempt:practice")  # an author's grading is not hers
+    spend("sam", 300)
+    spend("adam", 50)
+    seen = platform_overview(list_users(), 7)
+    assert len(seen["days"]) == 7
+    assert seen["days"][-1] == {"day": date.today().isoformat(), "learners": 900, "admins": 50, "people": 3}
+    assert sum(day["people"] for day in seen["days"][:-1]) == 0
+    by_id = {row["user_id"]: row for row in seen["accounts"]}
+    assert by_id[teaching_users["sara"]["id"]] == {"user_id": teaching_users["sara"]["id"], "used": 600, "limit": 1000}
+    assert by_id[teaching_users["adam"]["id"]]["limit"] == 0
+
+
 def test_a_authors_grading_is_neither_refused_nor_counted(as_account):
     from deeptutor.services.llm.usage_limit import AiLimitReached, admit_call, exempt, status_for_current_user
 

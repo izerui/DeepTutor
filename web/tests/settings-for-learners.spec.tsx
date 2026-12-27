@@ -134,7 +134,6 @@ describe("admin Add user dialog", () => {
     }));
     vi.doMock("@/lib/admin-api", () => ({
       listUsers: vi.fn().mockResolvedValue([]),
-      deleteUsers: vi.fn(),
       deleteUser: vi.fn(),
       resetUserPassword: vi.fn(),
       setUserRole: vi.fn(),

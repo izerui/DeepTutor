@@ -294,25 +294,19 @@ export function GrantEditor({ userId }: { userId: string }) {
 
   if (loading && !resources) {
     return (
-      <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-4">
-        <div className="flex h-[420px] items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--muted-foreground)]">
-          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-          {t("Loading assignments...")}
-        </div>
+      <div className="flex flex-1 items-center justify-center text-sm text-[var(--muted-foreground)]">
+        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+        {t("Loading assignments...")}
       </div>
     );
   }
 
   return (
-    <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-4">
-      <div className="flex h-[620px] max-h-[calc(100vh-170px)] min-h-[420px] flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm">
+    <div className="flex min-h-0 flex-1 flex-col">
         <div className="shrink-0 border-b border-[var(--border)] px-5 py-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold text-[var(--foreground)]">
-                {t("Assign access")}
-              </h2>
-              <p className="mt-0.5 text-xs text-[var(--muted-foreground)]">
+              <p className="text-[13px] text-[var(--muted-foreground)]">
                 {t("Admin resources stay linked server-side; users only receive allowed access.")}
               </p>
             </div>
@@ -334,7 +328,7 @@ export function GrantEditor({ userId }: { userId: string }) {
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5 [scrollbar-gutter:stable]">
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-5 sm:grid-cols-2">
             <section className="min-w-0">
               <SectionTitle>{t("Models")}</SectionTitle>
               <div className="space-y-1.5 text-xs">
@@ -552,7 +546,6 @@ export function GrantEditor({ userId }: { userId: string }) {
                 : t("Save assignments")}
           </button>
         </div>
-      </div>
     </div>
   );
 }

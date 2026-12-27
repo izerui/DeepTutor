@@ -136,8 +136,8 @@ it("an administrator takes reported content down with a reason, or dismisses the
   api.listFlags.mockResolvedValueOnce([group()]).mockResolvedValue([]);
   api.handleFlags.mockResolvedValue({ handled: "take_down" });
   render(<FlagQueue />);
-  fireEvent.click(await screen.findByRole("button", { name: /Arithmetic/ }));
-  const detail = screen.getByTestId("flag-detail");
+  // The most reported is open beside the list from the start.
+  const detail = await screen.findByTestId("flag-detail");
   expect(within(detail).getByText("Reported 2 times", { exact: false })).toBeTruthy();
   expect(within(detail).getByText("2 + 2 is not 5.")).toBeTruthy();
   fireEvent.click(within(detail).getByRole("button", { name: "Take down" }));
@@ -148,7 +148,7 @@ it("an administrator takes reported content down with a reason, or dismisses the
   await waitFor(() => expect(api.handleFlags).toHaveBeenCalledWith(
     expect.objectContaining({ kind: "practice_set", id: "ps_1", review_user_id: "" }), "take_down", "Wrong answers.",
   ));
-  expect(await screen.findByText("No open reports.")).toBeTruthy();
+  expect(await screen.findByText("Nothing is reported")).toBeTruthy();
 });
 
 it("a reported review is deleted or the reports dismissed; it is never taken down", async () => {
@@ -160,8 +160,8 @@ it("a reported review is deleted or the reports dismissed; it is never taken dow
   api.listFlags.mockResolvedValue([review]);
   api.handleFlags.mockResolvedValue({ handled: "delete_review" });
   render(<FlagQueue />);
-  fireEvent.click(await screen.findByRole("button", { name: /Arithmetic/ }));
-  const detail = screen.getByTestId("flag-detail");
+  // The most reported is open beside the list from the start.
+  const detail = await screen.findByTestId("flag-detail");
   expect(within(detail).getByTestId("flag-review").textContent).toContain("Buy essays");
   expect(within(detail).queryByRole("button", { name: "Take down" })).toBeNull();
   fireEvent.click(within(detail).getByRole("button", { name: "Delete review" }));

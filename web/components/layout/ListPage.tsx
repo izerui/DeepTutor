@@ -26,6 +26,7 @@ export function ListPage<Row>({
   headingTour,
   meta,
   action,
+  header,
   top,
   toolbar,
   filters = [],
@@ -43,7 +44,9 @@ export function ListPage<Row>({
   rowKey,
   ...table
 }: Omit<DataTableProps<Row>, "selectedKey" | "onSelect" | "loading"> & {
-  title: ReactNode;
+  title?: ReactNode;
+  /** Replaces the title row, for an area whose pages share one (the administration). */
+  header?: ReactNode;
   titleId?: string;
   headingTour?: string;
   meta?: ReactNode;
@@ -99,7 +102,7 @@ export function ListPage<Row>({
       detail={detail && !loading && current ? <div key={rowKey(current)} className="dt-change">{detail(current)}</div> : null}
     >
       <PageContainer>
-        <PageHeader title={title} titleId={titleId} headingTour={headingTour} meta={meta} action={action} />
+        {header ?? <PageHeader title={title} titleId={titleId} headingTour={headingTour} meta={meta} action={action} />}
         {top}
         {error ? <LearningErrorState message={error} onRetry={onRetry} /> : null}
         {loading ? (

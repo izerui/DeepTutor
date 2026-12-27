@@ -1,12 +1,17 @@
 "use client";
 
+import { ShieldCheck } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { confirmAction } from "@/lib/confirm";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
+import { ListPage } from "@/components/layout/ListPage";
 import { handleFlags, listFlags, type FlagAction, type FlagGroup } from "@/lib/catalog-api";
+import { formatRelativeTime } from "@/lib/relative-time";
+import { NameCell, type Column } from "@/shared/ui/DataTable";
+import { DetailHead, DetailSection } from "@/shared/ui/ListDetail";
 
 import { catalogError, formatDay, itemHref, kindLabel, STATUS_TONE, statusLabel } from "./catalog-format";
 import { flagReasonLabel } from "./ReportForm";
@@ -38,64 +43,57 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
   };
 
   return (
-    <div className="space-y-4" data-testid="flag-detail">
-      <div className="space-y-1">
-        <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
-          {kindLabel(group.kind, t)}
-          <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[group.status] ?? ""}`}>{statusLabel(group.status, t)}</span>
-          {(group.status === "listed" || group.status === "unlisted") && (
-            <Link href={itemHref(group.kind, group.id)} className="text-[var(--primary)] hover:underline">{t("Open in the market")}</Link>
-          )}
-        </p>
-        <h2 className="text-[16px] font-semibold">
-          {group.target === "review" ? t("A review of “{{title}}”", { title: group.title }) : group.title}
-        </h2>
-        <p className="text-[12px] text-[var(--muted-foreground)]">
-          {group.author ? `${t("By {{name}}", { name: group.author })} · ` : ""}
-          {t("Reported {{count}} times", { count: group.count })}
-        </p>
-      </div>
-
+    <div data-testid="flag-detail">
+      <DetailHead
+        title={group.target === "review" ? t("A review of “{{title}}”", { title: group.title }) : group.title}
+        meta={[kindLabel(group.kind, t), group.author ? t("By {{name}}", { name: group.author }) : "", t("Reported {{count}} times", { count: group.count })].filter(Boolean).join(" · ")}
+      >
+        <span className={`self-center rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[group.status] ?? ""}`}>{statusLabel(group.status, t)}</span>
+        {(group.status === "listed" || group.status === "unlisted") && (
+          <Link href={itemHref(group.kind, group.id)} className="dt-link self-center">{t("Open in the market")}</Link>
+        )}
+      </DetailHead>
       {group.review && (
-        <blockquote className="rounded-sm border border-[var(--border)] p-3 text-[13px]" data-testid="flag-review">
-          <p className="text-[12px] text-[var(--muted-foreground)]">
-            {group.review.author || t("Learner")}
-            {group.review.stars ? ` · ${t("{{count}} of 5 stars", { count: group.review.stars })}` : ""}
-          </p>
-          {group.review.exists ? (
-            group.review.text ? <p className="whitespace-pre-line">{group.review.text}</p> : null
-          ) : (
-            <p className="text-[var(--muted-foreground)]">{t("This review was already deleted.")}</p>
-          )}
-        </blockquote>
-      )}
-
-      <dl className="flex flex-wrap gap-2 text-[12px]">
-        {Object.entries(group.reasons).map(([reasonKey, count]) => (
-          <div key={reasonKey} className="rounded-full bg-[var(--muted)] px-2 py-0.5">
-            <dt className="inline">{flagReasonLabel(reasonKey, t)}</dt>
-            <dd className="inline">{` · ${count}`}</dd>
-          </div>
-        ))}
-      </dl>
-
-      <ul className="space-y-1.5 text-[13px]" aria-label={t("Reported content")}>
-        {group.reports.map((report, index) => (
-          <li key={index} className="rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2">
+        <DetailSection title={t("The review")}>
+          <blockquote className="text-[13px] leading-relaxed" data-testid="flag-review">
             <p className="text-[12px] text-[var(--muted-foreground)]">
-              {report.reporter || t("Learner")} · {flagReasonLabel(report.reason, t)} · {formatDay(report.created_at)}
+              {group.review.author || t("Learner")}
+              {group.review.stars ? ` · ${t("{{count}} of 5 stars", { count: group.review.stars })}` : ""}
             </p>
-            {report.note && <p className="whitespace-pre-line">{report.note}</p>}
-          </li>
-        ))}
-      </ul>
-
-      <fieldset disabled={busy} className="space-y-2 border-t border-[var(--border)] pt-3">
+            {group.review.exists ? (
+              group.review.text ? <p className="whitespace-pre-line">{group.review.text}</p> : null
+            ) : (
+              <p className="text-[var(--muted-foreground)]">{t("This review was already deleted.")}</p>
+            )}
+          </blockquote>
+        </DetailSection>
+      )}
+      <DetailSection title={t("What was reported")}>
+        <dl className="mb-3 flex flex-wrap gap-2 text-[12px]">
+          {Object.entries(group.reasons).map(([reasonKey, count]) => (
+            <div key={reasonKey} className="rounded-full bg-[var(--muted)] px-2 py-0.5">
+              <dt className="inline">{flagReasonLabel(reasonKey, t)}</dt>
+              <dd className="inline">{` · ${count}`}</dd>
+            </div>
+          ))}
+        </dl>
+        <ul className="divide-y divide-[var(--border-soft)] text-[13px]" aria-label={t("Reported content")}>
+          {group.reports.map((report, index) => (
+            <li key={index} className="py-2 first:pt-0 last:pb-0">
+              <p className="text-[12px] text-[var(--muted-foreground)]">
+                {report.reporter || t("Learner")} · {flagReasonLabel(report.reason, t)} · {formatDay(report.created_at)}
+              </p>
+              {report.note && <p className="whitespace-pre-line">{report.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </DetailSection>
+      <fieldset disabled={busy} className="dt-detail-foot">
         {takingDown ? (
           <>
-            <label className="block space-y-1">
+            <label className="block space-y-1.5">
               <span className="text-[13px] font-medium">{t("Why is it taken out of the market?")}</span>
-              <textarea className={`${inputClass} h-20 py-2`} value={reason} maxLength={REASON_MAX}
+              <textarea autoFocus className={`${inputClass} h-20 py-2`} value={reason} maxLength={REASON_MAX} placeholder={t("Say what has to change")}
                 onChange={(e) => setReason(e.target.value)} />
             </label>
             {!trimmed && <p className="text-[12px] text-[var(--muted-foreground)]">{t("A reason is required; the author sees it.")}</p>}
@@ -121,76 +119,75 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
           </div>
         )}
         <p className="text-[12px] text-[var(--muted-foreground)]">{t("Whoever reported it is told what you decided.")}</p>
+        {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       </fieldset>
-      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
     </div>
   );
 }
 
 /** Audit fix B §1: the open reports, one row per reported item or review, the most reported first. */
-export function FlagQueue({ onChanged }: { onChanged?: () => void }) {
-  const { t } = useTranslation();
+export function FlagQueue({ header, onChanged }: { header?: ReactNode; onChanged?: () => void }) {
+  const { t, i18n } = useTranslation();
   const [groups, setGroups] = useState<FlagGroup[] | null>(null);
-  const [error, setError] = useState("");
-  const [selected, setSelected] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
   const [refresh, setRefresh] = useState(0);
 
   useEffect(() => {
     let alive = true;
     listFlags()
-      .then((next) => alive && (setGroups(next), setError("")))
+      .then((next) => alive && (setGroups(next), setError(null)))
       .catch((err) => alive && setError(catalogError(err, t)));
     return () => {
       alive = false;
     };
   }, [refresh, t]);
 
-  const current = groups?.find((group) => keyOf(group) === selected) ?? null;
+  const columns = useMemo<Column<FlagGroup>[]>(() => [
+    {
+      key: "title", header: t("Content"), sort: (row) => row.title,
+      cell: (row) => <NameCell title={row.title} detail={`${kindLabel(row.kind, t)} · ${row.target === "review" ? t("A review") : t("Content")}`} />,
+    },
+    {
+      key: "why", header: t("Why"), hideBelow: "lg", phone: "second",
+      cell: (row) => <span className="text-[13px] text-[var(--muted-foreground)]">{Object.keys(row.reasons).map((reason) => flagReasonLabel(reason, t)).join(", ")}</span>,
+    },
+    {
+      key: "count", header: t("Reports"), align: "right", phone: "end", sort: (row) => row.count,
+      cell: (row) => <span className="rounded-full bg-destructive-soft px-2 py-0.5 text-[12px] font-medium text-destructive-text">{row.count}</span>,
+    },
+    {
+      key: "at", header: t("First reported"), align: "right", hideBelow: "xl", className: "whitespace-nowrap text-[13px] text-[var(--muted-foreground)]",
+      sort: (row) => row.first_at, cell: (row) => (row.first_at ? formatRelativeTime(row.first_at, i18n?.language) : "—"),
+    },
+  ], [i18n?.language, t]);
+
   return (
-    <div className="flex flex-col gap-6 md:flex-row" data-testid="flag-queue">
-      <div className="space-y-2 md:w-80 md:shrink-0">
-        {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
-        {groups === null ? (
-          !error && <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
-        ) : groups.length === 0 ? (
-          <p className="text-[13px] text-[var(--muted-foreground)]">{t("No open reports.")}</p>
-        ) : (
-          <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]" aria-label={t("Reported content")}>
-            {groups.map((group) => {
-              const key = keyOf(group);
-              const on = key === selected;
-              return (
-                <li key={key}>
-                  <button type="button" aria-current={on ? "true" : undefined}
-                    className={`w-full space-y-0.5 p-2.5 text-left text-[13px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${on ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" : ""}`}
-                    onClick={() => setSelected(key)}>
-                    <span className="flex items-center gap-1.5">
-                      <span className="min-w-0 flex-1 truncate font-medium">{group.title}</span>
-                      <span className="shrink-0 rounded-full bg-destructive-soft px-1.5 py-0.5 text-[12px] font-medium text-destructive-text">
-                        {group.count}
-                      </span>
-                    </span>
-                    <span className="block text-[12px] text-[var(--muted-foreground)]">
-                      {kindLabel(group.kind, t)} · {group.target === "review" ? t("A review") : t("Content")}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
-        )}
-      </div>
-      <div className="min-w-0 flex-1">
-        {current ? (
-          <FlagDetail key={keyOf(current)} group={current} onDone={() => {
-            setSelected(null);
-            setRefresh((v) => v + 1);
+    <div className="contents" data-testid="flag-queue">
+      <ListPage
+        header={header}
+        title={t("Reported content")}
+        label={t("Reported content")}
+        storageKey="flags"
+        rowTestId="flag-row"
+        loading={groups === null && !error}
+        error={error}
+        onRetry={() => setRefresh((value) => value + 1)}
+        rows={groups ?? []}
+        rowKey={keyOf}
+        columns={columns}
+        search={{ placeholder: t("Search a title or an author"), text: (row) => [row.title, row.author] }}
+        detail={(row) => (
+          <FlagDetail group={row} onDone={() => {
+            setRefresh((value) => value + 1);
             onChanged?.();
           }} />
-        ) : (
-          <p className="text-[13px] text-[var(--muted-foreground)]">{t("Open a report to read it and decide.")}</p>
         )}
-      </div>
+        empty={{
+          icon: <ShieldCheck size={20} strokeWidth={1.8} aria-hidden="true" />,
+          title: t("Nothing is reported"),
+          description: t("When a learner reports something in the market, you are told and it appears here."),
+        }}
+      />
     </div>
   );
 }

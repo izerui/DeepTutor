@@ -1905,6 +1905,7 @@ aside > .dt-panel:first-child { margin-top: 0; }
 .dt-link { font-size: 13px; font-weight: 500; color: var(--primary); }
 .dt-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 .dt-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; overflow: hidden; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--card); box-shadow: var(--shadow-card); }
+@media (min-width: 861px) { .dt-readout:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .dt-readout > div { min-width: 0; padding: 16px 20px; border-left: 1px solid var(--border-soft); border-top: 1px solid var(--border-soft); margin: -1px 0 0 -1px; }
 .dt-readout dt { font-size: 13px; color: var(--muted-foreground); }
 .dt-readout-value { margin-top: 2px; font-size: 26px; font-weight: 600; line-height: 1.35; letter-spacing: -.02em; white-space: nowrap; }
@@ -1979,6 +1980,8 @@ aside > .dt-panel:first-child { margin-top: 0; }
 .dt-list-page { display: grid; height: 100%; min-height: 0; grid-template-columns: minmax(0, 1fr); }
 .dt-detail { overflow-y: auto; background: var(--card); }
 .dt-detail-head { position: sticky; top: 0; z-index: 2; padding: 18px 20px 14px; border-bottom: 1px solid var(--border-soft); background: var(--card); }
+/* What can be decided about the row, always within reach however long the detail is. */
+.dt-detail-foot { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 10px; padding: 14px 20px; border-top: 1px solid var(--border-soft); background: var(--card); }
 .dt-detail-close { display: none; }
 .dt-sheet-mask { display: none; }
 @media (min-width: 1081px) {

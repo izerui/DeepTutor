@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 
 // Platform batch 2: classes retired, tasks live in courses, classification and tags.
@@ -166,18 +166,20 @@ it("renames, hides, adds, moves and deletes classification entries and refreshes
   catalog.getAdminTaxonomy.mockResolvedValue(adminTree({ custom: true, in_use: 0 }));
   catalog.updateTaxonomyNode.mockResolvedValue(adminTree({ custom: true, in_use: 0, en: "Maths" }));
   render(<TaxonomyAdmin />);
-  const row = await screen.findByTestId("node-senior.math");
+  fireEvent.click(await screen.findByText("Math"));
+  const row = screen.getByTestId("node-senior.math");
   expect(within(row).getByText("In use: 0")).toBeTruthy();
-  fireEvent.change(within(row).getByLabelText("English name of Math"), { target: { value: "Maths" } });
+  fireEvent.change(within(row).getByLabelText("English name"), { target: { value: "Maths" } });
   fireEvent.click(within(row).getByRole("button", { name: "Save" }));
   await waitFor(() => expect(catalog.updateTaxonomyNode).toHaveBeenCalledWith("senior.math", { name_zh: "Math", name_en: "Maths" }));
 
   catalog.updateTaxonomyNode.mockResolvedValue(adminTree({ custom: true, in_use: 0, en: "Maths", hidden: true }));
-  fireEvent.click(await screen.findByLabelText("Hide Maths"));
+  fireEvent.click(await screen.findByRole("button", { name: "Hide it" }));
   await waitFor(() => expect(catalog.updateTaxonomyNode).toHaveBeenLastCalledWith("senior.math", { hidden: true }));
 
   catalog.addTaxonomyNode.mockResolvedValue(adminTree({ custom: true, in_use: 0, en: "Maths", hidden: true }));
-  fireEvent.click(screen.getByRole("button", { name: "+ Add subject" }));
+  fireEvent.click(within(screen.getByRole("table", { name: "Classification" })).getAllByRole("row")[1]);
+  fireEvent.click(screen.getByRole("button", { name: "Add subject" }));
   const form = screen.getByRole("form", { name: "Add subject" });
   fireEvent.change(within(form).getByLabelText("Chinese name"), { target: { value: "物理" } });
   fireEvent.change(within(form).getByLabelText("English name"), { target: { value: "Physics" } });
@@ -188,8 +190,10 @@ it("renames, hides, adds, moves and deletes classification entries and refreshes
   expect(within(screen.getByTestId("node-senior")).queryByRole("button", { name: /Delete/ })).toBeNull();
   catalog.deleteTaxonomyNode.mockRejectedValue(new Error("Content uses this entry; hide it instead."));
   vi.spyOn(window, "confirm").mockReturnValue(true);
+  fireEvent.click(screen.getByText("Maths"));
   fireEvent.click(screen.getByRole("button", { name: "Delete Maths" }));
-  expect(await screen.findByRole("alert")).toHaveProperty("textContent", "Content uses this entry; hide it instead.");
+  expect((await screen.findByRole("alert")).textContent).toContain("Content uses this entry; hide it instead.");
+  await act(async () => {});
   expect(catalog.deleteTaxonomyNode).toHaveBeenCalledWith("senior.math");
 
   // Any change makes the market's classification load again.
@@ -206,24 +210,26 @@ it("edits the names in the other languages of an entry and of a new one", async 
   catalog.getAdminTaxonomy.mockResolvedValue(tree);
   catalog.updateTaxonomyNode.mockResolvedValue(tree);
   render(<TaxonomyAdmin />);
-  const row = await screen.findByTestId("node-senior.math");
-  expect(within(row).queryByLabelText("Deutsch name of Math")).toBeNull();
-  fireEvent.click(within(row).getByRole("button", { name: "Other languages of Math" }));
-  expect((within(row).getByLabelText("Deutsch name of Math") as HTMLInputElement).value).toBe("Mathematik");
-  expect((within(row).getByLabelText("Français name of Math") as HTMLInputElement).value).toBe("Maths");
-  fireEvent.change(within(row).getByLabelText("Polski name of Math"), { target: { value: "Matematyka" } });
-  fireEvent.change(within(row).getByLabelText("Français name of Math"), { target: { value: "" } });
+  fireEvent.click(await screen.findByText("Math"));
+  const row = screen.getByTestId("node-senior.math");
+  expect(within(row).queryByLabelText("Deutsch")).toBeNull();
+  fireEvent.click(within(row).getByRole("button", { name: "Other languages" }));
+  expect((within(row).getByLabelText("Deutsch") as HTMLInputElement).value).toBe("Mathematik");
+  expect((within(row).getByLabelText("Français") as HTMLInputElement).value).toBe("Maths");
+  fireEvent.change(within(row).getByLabelText("Polski"), { target: { value: "Matematyka" } });
+  fireEvent.change(within(row).getByLabelText("Français"), { target: { value: "" } });
   fireEvent.click(within(row).getByRole("button", { name: "Save" }));
   await waitFor(() => expect(catalog.updateTaxonomyNode).toHaveBeenCalledWith("senior.math", {
     name_zh: "Math", name_en: "Math", names: { de: "Mathematik", fr: "", pl: "Matematyka", uk: "", ja: "", ko: "", vi: "", tr: "", pt: "", it: "", hu: "" },
   }));
 
   catalog.addTaxonomyNode.mockResolvedValue(tree);
-  fireEvent.click(screen.getByRole("button", { name: "+ Add subject" }));
+  fireEvent.click(within(screen.getByRole("table", { name: "Classification" })).getAllByRole("row")[1]);
+  fireEvent.click(screen.getByRole("button", { name: "Add subject" }));
   const form = screen.getByRole("form", { name: "Add subject" });
   fireEvent.change(within(form).getByLabelText("English name"), { target: { value: "Physics" } });
   fireEvent.click(within(form).getByRole("button", { name: "Other languages" }));
-  fireEvent.change(within(form).getByLabelText("Українська name"), { target: { value: "Фізика" } });
+  fireEvent.change(within(form).getByLabelText("Українська"), { target: { value: "Фізика" } });
   fireEvent.click(within(form).getByRole("button", { name: "Add" }));
   await waitFor(() => expect(catalog.addTaxonomyNode).toHaveBeenCalledWith("senior", "", "Physics", { de: "", fr: "", pl: "", uk: "Фізика", ja: "", ko: "", vi: "", tr: "", pt: "", it: "", hu: "" }));
 });
@@ -232,8 +238,8 @@ it("merges one tag into another and undoes a merge", async () => {
   catalog.getAdminTags.mockResolvedValue({ tags: [{ tag: "algebra", count: 3 }, { tag: "Algebra I", count: 1 }], merges: [] });
   catalog.mergeTags.mockResolvedValue({ tags: [{ tag: "algebra", count: 4 }], merges: [{ from: "Algebra I", to: "algebra", at: 1 }] });
   render(<TagAdmin />);
-  expect(await screen.findByText("No merges yet.")).toBeTruthy();
-  fireEvent.change(screen.getByLabelText("Tag to merge"), { target: { value: "Algebra I" } });
+  expect(await screen.findByText("No tags were merged yet.")).toBeTruthy();
+  fireEvent.click(screen.getByText("#Algebra I"));
   fireEvent.change(screen.getByLabelText("Tag to keep"), { target: { value: "algebra" } });
   fireEvent.click(screen.getByRole("button", { name: "Merge" }));
   await waitFor(() => expect(catalog.mergeTags).toHaveBeenCalledWith("Algebra I", "algebra"));
@@ -243,7 +249,7 @@ it("merges one tag into another and undoes a merge", async () => {
   catalog.unmergeTag.mockResolvedValue({ tags: [{ tag: "algebra", count: 4 }], merges: [] });
   fireEvent.click(screen.getByRole("button", { name: "Undo merging Algebra I" }));
   await waitFor(() => expect(catalog.unmergeTag).toHaveBeenCalledWith("Algebra I"));
-  expect(await screen.findByText("No merges yet.")).toBeTruthy();
+  expect(await screen.findByText("No tags were merged yet.")).toBeTruthy();
 });
 
 const listed: CatalogEntry = {

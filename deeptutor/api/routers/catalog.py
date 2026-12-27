@@ -200,6 +200,11 @@ async def review_listed(q: str = Query(default="", max_length=100)) -> dict[str,
     return {"listings": await _call(_listings().listed, q)}
 
 
+@router.get("/review/returned")
+async def review_returned() -> dict[str, Any]:
+    return {"listings": await _call(_listings().returned)}
+
+
 @router.get("/review/{kind}/{item_id}")
 async def review_item(kind: str, item_id: str) -> dict[str, Any]:
     return await _call(_listings().review_item, kind, item_id)

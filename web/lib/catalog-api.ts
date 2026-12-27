@@ -359,6 +359,8 @@ export const listReviewListed = (q = "") =>
   call<{ listings: CatalogEntry[] }>(`/review/listed${q.trim() ? `?q=${encodeURIComponent(q.trim())}` : ""}`).then(
     (r) => r.listings,
   );
+/** Not approved, or taken down: what waits for its author to change it. */
+export const listReviewReturned = () => call<{ listings: CatalogEntry[] }>("/review/returned").then((r) => r.listings);
 export const getReviewItem = (kind: string, id: string) => call<ReviewItem>(`/review${item(kind, id)}`);
 export const approveListing = (kind: string, id: string) => call<CatalogEntry>(`/review${item(kind, id)}/approve`, send("POST"));
 export const rejectListing = (kind: string, id: string, reason: string) =>

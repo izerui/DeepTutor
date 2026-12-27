@@ -460,6 +460,15 @@ class ListingService:
             ).fetchall() if conn else []
         return [_with_author(describe(r, learners=0)) for r in rows]
 
+    def returned(self) -> list[dict[str, Any]]:
+        """What was not approved or was taken down, the latest first, with the reason the author read."""
+        self._require_admin()
+        with db.read() as conn:
+            rows = conn.execute(
+                "SELECT * FROM listings WHERE status IN ('rejected', 'taken_down') ORDER BY updated_at DESC LIMIT 500"
+            ).fetchall() if conn else []
+        return [_with_author(describe(r, learners=0)) for r in rows]
+
     def review_item(self, kind: str, item_id: str) -> dict[str, Any]:
         self._require_admin()
         with db.read() as conn:

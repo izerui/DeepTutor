@@ -1,24 +1,31 @@
 "use client";
-import { PageContainer } from "@/components/layout/FeaturePage";
-import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 
+import { CheckCheck } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
+import { ListPage, type ListFilter } from "@/components/layout/ListPage";
+import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import {
   approveListing,
   classifyListing,
   getReviewItem,
   listReviewListed,
   listReviewQueue,
+  listReviewReturned,
   rejectListing,
   relistHandedOver,
   takeDownListing,
   type CatalogEntry,
   type ReviewItem,
 } from "@/lib/catalog-api";
+import { formatRelativeTime } from "@/lib/relative-time";
+import { notify } from "@/lib/notifications";
+import { NameCell, type Column } from "@/shared/ui/DataTable";
+import { useAddressState } from "@/shared/ui/FilterBar";
+import { DetailHead, DetailSection } from "@/shared/ui/ListDetail";
 
 import { AdminNav } from "./AdminNav";
 import { authorLabel, catalogError, formatDay, itemHref, kindLabel, STATUS_TONE, statusLabel } from "./catalog-format";
@@ -29,13 +36,6 @@ import { TaxonomyPicker } from "./TaxonomyPicker";
 import { useTaxonomy } from "./useTaxonomy";
 
 export const REASON_MAX = 500;
-type Tab = "pending" | "listed" | "reports";
-
-/** ``?tab=reports`` (a report's notification) opens the reports. */
-function initialTab(): Tab {
-  if (typeof window === "undefined") return "pending";
-  return new URLSearchParams(window.location.search).get("tab") === "reports" ? "reports" : "pending";
-}
 
 function eventLabel(action: string, t: (key: string) => string): string {
   switch (action) {
@@ -160,11 +160,12 @@ export function ReviewDetail({
     };
   }, [entry.kind, entry.id, t]);
 
-  const run = async (work: () => Promise<unknown>) => {
+  const run = async (work: () => Promise<unknown>, said: string) => {
     setBusy(true);
     setError("");
     try {
       await work();
+      notify(said, { tone: "success" });
       onDone();
     } catch (err) {
       setError(catalogError(err, t));
@@ -174,224 +175,224 @@ export function ReviewDetail({
   };
 
   if (!item) {
-    return error ? <p role="alert" className="text-[12px] text-destructive">{error}</p> : <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
+    return error ? <p role="alert" className="p-5 text-[13px] text-destructive">{error}</p> : <div aria-busy="true" className="m-5 h-40 animate-pulse rounded-lg bg-[var(--muted)]" />;
   }
   const trimmed = reason.trim();
   const classification = classificationOf(item);
+  const latest = item.events[0];
   return (
-    <div className="space-y-4" data-testid="review-detail">
-      <div className="space-y-1">
-        <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
-          {kindLabel(item.kind, t)}
-          <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
-          {item.status === "listed" && <Link href={itemHref(item.kind, item.id)} className="text-[var(--primary)] hover:underline">{t("Open in the market")}</Link>}
-        </p>
-        <h2 className="text-[16px] font-semibold">{item.title}</h2>
-        <p className="text-[12px] text-[var(--muted-foreground)]">
-          {authorLabel(item, t)}
-          {item.submitted_at ? ` · ${t("Submitted {{date}}", { date: formatDay(item.submitted_at) })}` : ""}
-          {` · ${t("{{count}} learners", { count: item.learners ?? 0 })}`}
-        </p>
-      </div>
-      <p className="whitespace-pre-line text-[13px]">{item.summary}</p>
-      <dl className="grid gap-x-6 gap-y-1 text-[13px] sm:grid-cols-[max-content_1fr]">
-        <dt className="text-[var(--muted-foreground)]">{t("Classification")}</dt>
-        <dd>{classification || t("Needs classification")}</dd>
-        <dt className="text-[var(--muted-foreground)]">{t("Difficulty")}</dt>
-        <dd>{item.difficulty ? nameOf(item.difficulty) : "—"}</dd>
-        <dt className="text-[var(--muted-foreground)]">{t("Tags")}</dt>
-        <dd>{item.tags.length ? item.tags.map((tag) => `#${tag}`).join(" ") : "—"}</dd>
-      </dl>
-      {canClassify && (classifying ? (
-        <ClassificationEditor
-          item={item}
-          onCancel={() => setClassifying(false)}
-          onSaved={(next) => {
-            setItem({ ...item, ...next, preview: item.preview, events: item.events });
-            setClassifying(false);
-            getReviewItem(item.kind, item.id).then(setItem).catch(() => undefined);
-            onClassified?.();
-          }}
-        />
-      ) : (
-        <button type="button" className={actionClass} onClick={() => setClassifying(true)}>{t("Edit classification")}</button>
-      ))}
-
-      <CatalogPreview kind={item.kind} itemId={item.id} preview={item.preview ?? {}} full />
-
+    <div data-testid="review-detail">
+      <DetailHead
+        title={item.title}
+        meta={[kindLabel(item.kind, t), authorLabel(item, t), item.submitted_at ? t("Submitted {{date}}", { date: formatDay(item.submitted_at) }) : "", item.learners ? t("{{count}} learners", { count: item.learners }) : ""].filter(Boolean).join(" · ")}
+      >
+        <span className={`self-center rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
+        {item.status === "listed" && <Link href={itemHref(item.kind, item.id)} className="dt-link self-center">{t("Open in the market")}</Link>}
+      </DetailHead>
+      {(item.status === "rejected" || item.status === "taken_down") && latest?.reason ? (
+        <DetailSection title={t("The reason its author read")}><p className="whitespace-pre-line text-[13px] leading-relaxed">{latest.reason}</p></DetailSection>
+      ) : null}
+      <DetailSection title={t("What its author says about it")}>
+        <p className="whitespace-pre-line text-[13px] leading-relaxed">{item.summary || t("No description")}</p>
+        <dl className="mt-3 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1.5 text-[13px]">
+          <dt className="text-[var(--muted-foreground)]">{t("Classification")}</dt>
+          <dd>{classification || t("Needs classification")}</dd>
+          <dt className="text-[var(--muted-foreground)]">{t("Difficulty")}</dt>
+          <dd>{item.difficulty ? nameOf(item.difficulty) : "—"}</dd>
+          <dt className="text-[var(--muted-foreground)]">{t("Tags")}</dt>
+          <dd>{item.tags.length ? item.tags.map((tag) => `#${tag}`).join(" ") : "—"}</dd>
+        </dl>
+        {canClassify && (classifying ? (
+          <div className="mt-3"><ClassificationEditor
+            item={item}
+            onCancel={() => setClassifying(false)}
+            onSaved={(next) => {
+              setItem({ ...item, ...next, preview: item.preview, events: item.events });
+              setClassifying(false);
+              getReviewItem(item.kind, item.id).then(setItem).catch(() => undefined);
+              onClassified?.();
+            }}
+          /></div>
+        ) : (
+          <button type="button" className={`${actionClass} mt-3`} onClick={() => setClassifying(true)}>{t("Edit classification")}</button>
+        ))}
+      </DetailSection>
+      <DetailSection title={t("What is in it")}>
+        <CatalogPreview kind={item.kind} itemId={item.id} preview={item.preview ?? {}} full />
+      </DetailSection>
       {item.events.length > 0 && (
-        <details className="text-[12px]">
-          <summary className="cursor-pointer text-[var(--muted-foreground)]">{t("History")}</summary>
-          <ul className="mt-1 space-y-0.5">
+        <DetailSection title={t("History")}>
+          <ul className="space-y-1.5 text-[13px]">
             {item.events.map((ev, i) => (
-              <li key={i}>
-                {formatDay(ev.at)} · {eventLabel(ev.action, t)}
-                {ev.reason ? `: ${ev.reason}` : ""}
+              <li key={i} className="flex gap-3">
+                <span className="shrink-0 text-[var(--muted-foreground)]">{formatDay(ev.at)}</span>
+                <span className="min-w-0">{eventLabel(ev.action, t)}{ev.reason ? `: ${ev.reason}` : ""}</span>
               </li>
             ))}
           </ul>
-        </details>
+        </DetailSection>
       )}
-
-      <fieldset disabled={busy} className="space-y-2 border-t border-[var(--border)] pt-3">
-        {deciding ? (
-          <>
-            <label className="block space-y-1">
-              <span className="text-[13px] font-medium">
-                {deciding === "reject" ? t("Why is it not approved?") : t("Why is it taken out of the market?")}
-              </span>
-              <textarea className={`${inputClass} h-20 py-2`} value={reason} maxLength={REASON_MAX}
-                onChange={(e) => setReason(e.target.value)} />
-            </label>
-            {!trimmed && <p className="text-[12px] text-[var(--muted-foreground)]">{t("A reason is required; the author sees it.")}</p>}
-            <div className="flex flex-wrap gap-2">
-              <button type="button" className={primaryClass} disabled={!trimmed}
-                onClick={() => void run(() => (deciding === "reject" ? rejectListing : takeDownListing)(item.kind, item.id, trimmed))}>
-                {deciding === "reject" ? t("Reject") : t("Take down")}
-              </button>
-              <button type="button" className={actionClass} onClick={() => setDeciding(null)}>{t("Cancel")}</button>
-            </div>
-          </>
-        ) : (
-          <div className="flex flex-wrap gap-2">
-            {item.status === "pending" && (
-              <>
-                <button type="button" className={primaryClass} onClick={() => void run(() => approveListing(item.kind, item.id))}>{t("Approve")}</button>
-                <button type="button" className={actionClass} onClick={() => setDeciding("reject")}>{t("Reject")}</button>
-              </>
-            )}
-            {item.status === "unlisted" && item.author_role === "admin" && item.approved_once && (
-              // Polish batch §3: handed to an administrator when its author left; back into the market.
-              <button type="button" className={primaryClass} onClick={() => void run(() => relistHandedOver(item.kind, item.id))}>
-                {t("Put back in the market")}
-              </button>
-            )}
-            {(item.status === "listed" || item.status === "unlisted") && (
-              <button type="button" className={actionClass} onClick={() => setDeciding("take-down")}>{t("Take down")}</button>
-            )}
-          </div>
-        )}
-      </fieldset>
-      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
+      <Decision item={item} busy={busy} error={error} deciding={deciding} setDeciding={setDeciding} reason={reason} setReason={setReason} trimmed={trimmed} run={run} />
     </div>
   );
 }
 
-/** The market review (§5.1): the queue, oldest first, everything in the market, and the reports (audit fix B §1). */
+/** What can be decided stays in view at the foot of the detail; sending back and taking down need a reason. */
+function Decision({ item, busy, error, deciding, setDeciding, reason, setReason, trimmed, run }: {
+  item: ReviewItem; busy: boolean; error: string;
+  deciding: "reject" | "take-down" | null; setDeciding: (next: "reject" | "take-down" | null) => void;
+  reason: string; setReason: (next: string) => void; trimmed: string;
+  run: (work: () => Promise<unknown>, said: string) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const relist = item.status === "unlisted" && item.author_role === "admin" && item.approved_once;
+  if (item.status !== "pending" && item.status !== "listed" && item.status !== "unlisted") return null;
+  return (
+    <fieldset disabled={busy} className="dt-detail-foot">
+      {deciding ? (
+        <>
+          <label className="block space-y-1.5">
+            <span className="text-[13px] font-medium">
+              {deciding === "reject" ? t("Why is it not approved?") : t("Why is it taken out of the market?")}
+            </span>
+            <textarea autoFocus className={`${inputClass} h-20 py-2`} value={reason} maxLength={REASON_MAX} placeholder={t("Say what has to change")}
+              onChange={(e) => setReason(e.target.value)} />
+          </label>
+          {!trimmed && <p className="text-[12px] text-[var(--muted-foreground)]">{t("A reason is required; the author sees it.")}</p>}
+          <div className="flex flex-wrap gap-2">
+            <button type="button" className={primaryClass} disabled={!trimmed}
+              onClick={() => void run(() => (deciding === "reject" ? rejectListing : takeDownListing)(item.kind, item.id, trimmed),
+                deciding === "reject" ? t("Sent back; its author reads the reason") : t("Taken down; its author reads the reason"))}>
+              {deciding === "reject" ? t("Reject") : t("Take down")}
+            </button>
+            <button type="button" className={actionClass} onClick={() => setDeciding(null)}>{t("Cancel")}</button>
+          </div>
+        </>
+      ) : (
+        <div className="flex flex-wrap gap-2">
+          {item.status === "pending" && (
+            <>
+              <button type="button" className={primaryClass} onClick={() => void run(() => approveListing(item.kind, item.id), t("Approved; it is in the market now"))}>{t("Approve")}</button>
+              <button type="button" className={actionClass} onClick={() => setDeciding("reject")}>{t("Reject")}</button>
+            </>
+          )}
+          {relist && (
+            // Polish batch §3: handed to an administrator when its author left; back into the market.
+            <button type="button" className={primaryClass} onClick={() => void run(() => relistHandedOver(item.kind, item.id), t("Back in the market"))}>
+              {t("Put back in the market")}
+            </button>
+          )}
+          {(item.status === "listed" || item.status === "unlisted") && (
+            <button type="button" className={actionClass} onClick={() => setDeciding("take-down")}>{t("Take down")}</button>
+          )}
+        </div>
+      )}
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
+    </fieldset>
+  );
+}
+
+type View = "pending" | "listed" | "returned" | "reports";
+const VIEWS: readonly View[] = ["pending", "listed", "returned", "reports"];
+const LOADERS = { pending: listReviewQueue, listed: () => listReviewListed(), returned: listReviewReturned };
+
+/** The market review (§5.1): the queue, oldest first, what is in the market, what went back, and the reports (audit fix B §1). */
 export default function ReviewDesk() {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<Tab>(initialTab);
-  const [selected, setSelected] = useState<CatalogEntry | null>(null);
-  const [q, setQ] = useState("");
-  const [search, setSearch] = useState("");
+  // ``?tab=reports`` (a report's notification) opens the reports.
+  const [address, setAddress] = useAddressState(TAB_KEYS);
+  const view = VIEWS.find((item) => item === address.tab) ?? "pending";
   const [refresh, setRefresh] = useState(0);
-  // Traceability #9: listings in the market still missing a classification (e.g. migrated).
-  const [onlyUnclassified, setOnlyUnclassified] = useState(false);
-  // Only the answer for the list now asked for is shown.
-  const key = `${tab}|${search}|${refresh}`;
-  const [answer, setAnswer] = useState<{ key: string; rows: CatalogEntry[] | null; error: string } | null>(null);
-  const answered = answer?.key === key ? answer.rows : null;
-  const rows = answered && tab === "listed" && onlyUnclassified ? answered.filter((row) => row.needs_classification) : answered;
-  const error = answer?.key === key ? answer.error : "";
+  const changed = () => setRefresh((value) => value + 1);
+  const head = (
+    <>
+      <AdminNav refresh={refresh} />
+      <SegmentedTabs
+        className="mb-4"
+        items={[
+          { key: "pending", label: t("Waiting for review") },
+          { key: "listed", label: t("In the market") },
+          { key: "returned", label: t("Sent back") },
+          { key: "reports", label: t("Reported content") },
+        ]}
+        value={view}
+        onChange={(key) => setAddress({ tab: key === "pending" ? "" : key, q: "", kind: "", todo: "" })}
+      />
+    </>
+  );
+  return view === "reports"
+    ? <FlagQueue header={head} onChanged={changed} />
+    : <ReviewList key={view} view={view} header={head} refresh={refresh} onChanged={changed} />;
+}
 
+const TAB_KEYS = ["tab", "q", "kind", "todo"] as const;
+const keyOf = (row: CatalogEntry) => `${row.kind}:${row.id}`;
+
+function ReviewList({ view, header, refresh, onChanged }: { view: Exclude<View, "reports">; header: ReactNode; refresh: number; onChanged: () => void }) {
+  const { t, i18n } = useTranslation();
+  const [rows, setRows] = useState<CatalogEntry[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
   useEffect(() => {
-    if (tab === "reports") return;
     let alive = true;
-    (tab === "pending" ? listReviewQueue() : listReviewListed(search))
-      .then((next) => alive && setAnswer({ key, rows: next, error: "" }))
-      .catch((err) => alive && setAnswer({ key, rows: null, error: catalogError(err, t) }));
+    LOADERS[view]().then(
+      (next) => alive && (setRows(next), setError(null)),
+      (reason) => alive && setError(catalogError(reason, t)),
+    );
     return () => {
       alive = false;
     };
-  }, [key, tab, search, t]);
+  }, [refresh, t, view]);
 
+  const columns = useMemo<Column<CatalogEntry>[]>(() => [
+    { key: "title", header: t("Content"), sort: (row) => row.title, cell: (row) => <NameCell title={row.title} detail={view === "returned" ? row.reason || row.summary : row.summary} /> },
+    { key: "author", header: t("Author"), hideBelow: "lg", phone: "second", sort: (row) => authorLabel(row, t), cell: (row) => authorLabel(row, t) },
+    { key: "kind", header: t("Kind"), hideBelow: "xl", sort: (row) => row.kind, cell: (row) => <span className="whitespace-nowrap rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">{kindLabel(row.kind, t)}</span> },
+    ...(view === "listed" ? [{ key: "learners", header: t("Learners"), align: "right" as const, hideBelow: "xl" as const, sort: (row: CatalogEntry) => row.learners ?? 0, cell: (row: CatalogEntry) => row.learners ?? 0 }] : []),
+    {
+      key: "at", header: view === "pending" ? t("Submitted") : view === "listed" ? t("Listed") : t("Decided"), hideBelow: "lg", className: "whitespace-nowrap text-[13px] text-[var(--muted-foreground)]",
+      sort: (row) => dateOf(row, view), cell: (row) => (dateOf(row, view) ? formatRelativeTime(dateOf(row, view)!, i18n.language) : "—"),
+    },
+    {
+      key: "state", header: t("Status"), align: "right", phone: "end", sort: (row) => row.status,
+      cell: (row) => row.needs_classification && view === "listed"
+        ? <span className="whitespace-nowrap rounded-full bg-warning-surface px-2 py-0.5 text-[12px] font-medium text-warning-foreground" data-testid="needs-classification">{t("Needs classification")}</span>
+        : <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[row.status] ?? ""}`}>{view === "pending" ? (row.approved_once ? t("Changed") : t("New")) : statusLabel(row.status, t)}</span>,
+    },
+  ], [i18n.language, t, view]);
+
+  const filters = useMemo<ListFilter<CatalogEntry>[]>(() => {
+    const kinds = [...new Set((rows ?? []).map((row) => row.kind))];
+    return [
+      { key: "kind", label: t("Kind"), any: t("All kinds"), options: kinds.length > 1 ? kinds.map((kind) => ({ value: kind, label: kindLabel(kind, t) })) : [], test: (row, value) => row.kind === value },
+      // Traceability #9: listings in the market still missing a classification (e.g. migrated).
+      { key: "todo", label: t("Classification"), any: t("Classified or not"), options: view === "listed" && rows?.some((row) => row.needs_classification) ? [{ value: "1", label: t("Only those needing classification") }] : [], test: (row) => Boolean(row.needs_classification) },
+    ];
+  }, [rows, t, view]);
+
+  const EMPTY: Record<typeof view, { title: string; description: string }> = {
+    pending: { title: t("Nothing waits for review"), description: t("You are told when an author submits something new or changed.") },
+    listed: { title: t("Nothing is in the market yet"), description: t("What you approve appears here.") },
+    returned: { title: t("Nothing was sent back"), description: t("What you do not approve or take down appears here, with the reason its author read.") },
+  };
   return (
-    <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]">
-      <PageContainer>
-        <AdminNav refresh={refresh} />
-        <SegmentedTabs
-          className="mb-4"
-          items={[
-            { key: "pending", label: t("Waiting for review") },
-            { key: "listed", label: t("In the market") },
-            { key: "reports", label: t("Reported content") },
-          ]}
-          value={tab}
-          onChange={(key) => {
-            setTab(key);
-            setSelected(null);
-          }}
-        />
-        {tab === "reports" ? (
-          <FlagQueue onChanged={() => setRefresh((v) => v + 1)} />
-        ) : (
-          <div className="flex flex-col gap-6 md:flex-row">
-            <div className="space-y-2 md:w-80 md:shrink-0">
-              {tab === "listed" && (
-                <form role="search" onSubmit={(e) => {
-                  e.preventDefault();
-                  setSearch(q);
-                }}>
-                  <input className={inputClass} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("Search the market")} placeholder={t("Search the market")} />
-                </form>
-              )}
-              {tab === "listed" && (
-                <label className="flex items-center gap-2 text-[13px]">
-                  <input type="checkbox" checked={onlyUnclassified} onChange={(e) => setOnlyUnclassified(e.target.checked)} />
-                  {t("Only those needing classification")}
-                </label>
-              )}
-              {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
-              {rows === null ? (
-                !error && <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
-              ) : rows.length === 0 ? (
-                <p className="text-[13px] text-[var(--muted-foreground)]">
-                  {tab === "pending" ? t("Nothing waits for review.") : t("Nothing found.")}
-                </p>
-              ) : (
-                <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]" aria-label={t("Listings")}>
-                  {rows.map((row) => {
-                    const on = selected?.kind === row.kind && selected.id === row.id;
-                    return (
-                      <li key={`${row.kind}:${row.id}`}>
-                        <button type="button" aria-current={on ? "true" : undefined}
-                          className={`w-full space-y-0.5 p-2.5 text-left text-[13px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${on ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" : ""}`}
-                          onClick={() => setSelected(row)}>
-                          <span className="flex items-center gap-1.5">
-                            <span className="min-w-0 flex-1 truncate font-medium">{row.title}</span>
-                            {tab === "listed" && row.needs_classification && (
-                              <span className="shrink-0 rounded-full bg-warning-surface px-1.5 py-0.5 text-[12px] font-medium text-warning-foreground"
-                                data-testid="needs-classification">
-                                {t("Needs classification")}
-                              </span>
-                            )}
-                          </span>
-                          <span className="block text-[12px] text-[var(--muted-foreground)]">
-                            {kindLabel(row.kind, t)} · {authorLabel(row, t)}
-                            {tab === "pending" && row.submitted_at ? ` · ${formatDay(row.submitted_at)}` : ""}
-                            {tab === "listed" ? ` · ${statusLabel(row.status, t)}` : ""}
-                          </span>
-                        </button>
-                      </li>
-                    );
-                  })}
-                </ul>
-              )}
-            </div>
-            <div className="min-w-0 flex-1">
-              {selected ? (
-                <ReviewDetail key={`${selected.kind}:${selected.id}`} entry={selected} canClassify={tab === "listed"}
-                  onClassified={() => setRefresh((v) => v + 1)} onDone={() => {
-                  setSelected(null);
-                  setRefresh((v) => v + 1);
-                }} />
-              ) : (
-                <p className="text-[13px] text-[var(--muted-foreground)]">{t("Open a listing to read it and decide.")}</p>
-              )}
-            </div>
-          </div>
-        )}
-      </PageContainer>
-    </div>
+    <ListPage
+      header={header}
+      label={t("Listings")}
+      storageKey={`review-${view}`}
+      rowTestId="review-row"
+      loading={rows === null && !error}
+      error={error}
+      onRetry={onChanged}
+      rows={rows ?? []}
+      rowKey={keyOf}
+      columns={columns}
+      filters={filters}
+      search={{ placeholder: t("Search a title or an author"), text: (row) => [row.title, row.author, row.summary] }}
+      note={t("Review what goes into the market; nobody is told how to study.")}
+      detail={(row) => <ReviewDetail entry={row} canClassify={view === "listed"} onClassified={onChanged} onDone={onChanged} />}
+      empty={{ icon: <CheckCheck size={20} strokeWidth={1.8} aria-hidden="true" />, ...EMPTY[view] }}
+    />
   );
 }
+
+const dateOf = (row: CatalogEntry, view: View) => (view === "pending" ? row.submitted_at : view === "listed" ? row.listed_at : row.updated_at) ?? null;

@@ -5,7 +5,7 @@ import test from "node:test";
 
 const read = (file: string) => readFileSync(path.resolve(process.cwd(), file), "utf8");
 const adminApi = read("lib/admin-api.ts");
-const usersPage = read("app/(admin)/admin/users/page.tsx");
+const usersPage = read("components/admin/AccountDialogs.tsx");
 const grantEditor = read("features/multi-user/components/GrantEditor.tsx");
 
 test("admin user creation always makes a standard learner", () => {

@@ -40,6 +40,12 @@ export const setSchoolAiLimit = (dailyTokens: number) =>
   call<{ daily_tokens: number }>("/api/ai-usage/default", {
     method: "PUT", body: JSON.stringify({ daily_tokens: dailyTokens }),
   }).then((r) => r.daily_tokens);
+/** The platform's AI per day, and each account's today; numbers only (administrators). */
+export interface AiOverview {
+  days: { day: string; learners: number; admins: number; people: number }[];
+  accounts: { user_id: string; used: number; limit: number }[];
+}
+export const getAiOverview = (days = 7) => call<AiOverview>(`/api/ai-usage/overview?days=${days}`);
 /** A learner's remedial questions from their mistakes (batch 3 §3.2). */
 export const similarQuestions = (entryIds: number[], count: number, language: string) =>
   call<{ entry_ids: number[]; title: string }>("/api/question-notebook/remedial/similar", {

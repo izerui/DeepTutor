@@ -18,3 +18,7 @@ export function serverMessage(message: string, t: Translate): string {
   }
   return t(message);
 }
+
+/** What went wrong, in the reader's words. */
+export const errorText = (reason: unknown, t: Translate): string =>
+  reason instanceof Error ? serverMessage(reason.message, t) : String(reason);

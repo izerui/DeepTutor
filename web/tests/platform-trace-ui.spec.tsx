@@ -303,14 +303,15 @@ it("marks listings that need classification in the market tab and filters to the
     listed({ id: "c1", title: "Migrated optics", needs_classification: true }),
     listed({ id: "c2", title: "Classified waves" }),
   ]);
+  catalog.getReviewItem.mockReturnValue(new Promise(() => undefined));
   render(<ReviewDesk />);
   fireEvent.click(screen.getByRole("tab", { name: "In the market" }));
-  const list = await screen.findByRole("list", { name: "Listings" });
+  const list = await screen.findByRole("table", { name: "Listings" });
   expect(within(list).getAllByTestId("needs-classification")).toHaveLength(1);
   expect(within(list).getByText("Classified waves")).toBeTruthy();
-  fireEvent.click(screen.getByRole("checkbox", { name: "Only those needing classification" }));
-  expect(within(screen.getByRole("list", { name: "Listings" })).queryByText("Classified waves")).toBeNull();
-  expect(screen.getByText("Migrated optics")).toBeTruthy();
+  fireEvent.change(screen.getByRole("combobox", { name: "Classification" }), { target: { value: "1" } });
+  expect(within(screen.getByRole("table", { name: "Listings" })).queryByText("Classified waves")).toBeNull();
+  expect(within(screen.getByRole("table", { name: "Listings" })).getByText("Migrated optics")).toBeTruthy();
 });
 
 // ── #10 ──
