@@ -6,6 +6,7 @@ import { resourceUsage } from "@/lib/workspaces-api";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm"
 import {
   Check,
   ChevronDown,
@@ -286,7 +287,7 @@ export default function SkillsSection() {
         const scope = new URLSearchParams(window.location.search).get("skill_workspace") ?? "";
         const workspaces = await resourceUsage("skills", name, scope);
         const impact = workspaces.length ? "\n\n" + t("Used by workspaces: {{names}}", { names: workspaces.join(", ") }) : "";
-        if (!window.confirm(t('Delete skill "{{name}}"?', { name }) + impact)) return;
+        if (!(await confirmAction(t('Delete skill "{{name}}"?', { name }) + impact, t("Delete")))) return;
         await deleteSkill(name);
         await load();
       } catch (err) {
@@ -372,7 +373,7 @@ export default function SkillsSection() {
 
   const handleDeleteTag = useCallback(
     async (tag: string) => {
-      if (!window.confirm(t('Delete tag "{{name}}"?', { name: tag }))) return;
+      if (!(await confirmAction(t('Delete tag "{{name}}"?', { name: tag }), t("Delete")))) return;
       try {
         await deleteSkillTag(tag);
         if (filterTag === tag) setFilterTag("all");

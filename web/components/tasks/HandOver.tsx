@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { actionClass, inputClass } from "@/components/common/form-styles";
 import { listUsers, type UserRecord } from "@/lib/admin-api";
@@ -58,8 +59,8 @@ export function HandOverPanel({
             {learners.map((learner) => <option key={learner.id} value={learner.id}>{learner.username}</option>)}
           </select>
           <button type="button" className={actionClass} disabled={busy || !chosen}
-            onClick={() => {
-              if (!chosen || !window.confirm(t("Hand it over to {{name}}? You will no longer hold it.", { name: chosen.username }))) return;
+            onClick={async () => {
+              if (!chosen || !(await confirmAction(t("Hand it over to {{name}}? You will no longer hold it.", { name: chosen.username }), t("Hand over")))) return;
               setBusy(true);
               setError("");
               handOver(chosen.id)

@@ -589,6 +589,7 @@ from deeptutor.api.routers import (
     dashboard,
     file_preview,
     imports,
+    jobs,
     knowledge,
     learning_journal,
     marginnote4,
@@ -613,6 +614,7 @@ from deeptutor.api.routers import (
     skills,
     space_cli_apps,
     space_mcp,
+    study_time,
     subagents,
     system,
     task_board,
@@ -678,6 +680,8 @@ app.include_router(practice_sets.router, prefix="/api/practice-sets", tags=["pra
 # Spec 2026-11-03 batch 1: tasks, notifications, the learner home.
 app.include_router(tasks.router, prefix="/api/tasks", tags=["tasks"], dependencies=_auth)
 app.include_router(notifications.router, prefix="/api/notifications", tags=["notifications"], dependencies=_auth)
+app.include_router(jobs.router, prefix="/api/jobs", tags=["jobs"], dependencies=_auth)
+app.include_router(study_time.router, prefix="/api/study-time", tags=["study-time"], dependencies=_auth)
 app.include_router(home.router, prefix="/api/home", tags=["home"], dependencies=_auth)
 # Spec 2026-11-03 batch 3 §8: learners' daily AI limit.
 app.include_router(ai_usage.router, prefix="/api/ai-usage", tags=["ai-usage"], dependencies=_auth)

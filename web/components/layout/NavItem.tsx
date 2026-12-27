@@ -17,7 +17,7 @@ function PendingNavigation() {
 export type NavItemLayout = "rail" | "compact" | "tab" | "menu";
 
 const LAYOUT: Record<NavItemLayout, string> = {
-  rail: "dt-nav-item flex h-[38px] items-center gap-2.5 whitespace-nowrap rounded-sm px-2.5 text-[14px] font-medium max-md:h-11",
+  rail: "dt-nav-item flex h-[38px] items-center gap-2.5 whitespace-nowrap rounded-sm px-2.5 text-[14px] font-medium max-rail:h-11",
   compact: "dt-nav-item flex h-[38px] w-11 items-center justify-center rounded-sm",
   tab: "dt-nav-item flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-sm text-center text-[12px] font-medium",
   menu: "dt-nav-item flex min-h-9 items-center gap-2.5 rounded-sm px-2.5 text-[14px]",

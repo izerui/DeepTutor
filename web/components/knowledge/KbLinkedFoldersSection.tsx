@@ -10,6 +10,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import type { TaskState } from "@/hooks/useKnowledgeProgress";
 import {
   formatKnowledgeTimestamp,
@@ -114,11 +115,11 @@ export default function KbLinkedFoldersSection({
 
   const handleUnlink = async (folder: LinkedFolderInfo) => {
     if (
-      !window.confirm(
-        t(
-          "Unlinking stops future syncs. Files already imported remain in this knowledge base.",
-        ),
-      )
+      !(await confirmAction({
+        title: t("Unlink this folder?"),
+        body: t("Unlinking stops future syncs. Files already imported remain in this knowledge base."),
+        confirmLabel: t("Unlink"),
+      }))
     ) {
       return;
     }

@@ -25,6 +25,9 @@ module.exports = {
     './lib/reading-age-presentation.ts',
   ],
   theme: {
+    // Tailwind's own steps, plus `rail`: below it the left navigation is a
+    // drawer (DESIGN.md "Layout"). In size order, so later steps win.
+    screens: { sm: '640px', md: '768px', rail: '861px', lg: '1024px', xl: '1280px', '2xl': '1536px' },
     // Radius tiers are named and sized exactly as DESIGN.md `rounded:`.
     // There is no bare `rounded`: pick a tier. Pills use `rounded-full`.
     borderRadius: {

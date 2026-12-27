@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Check, Plus, X } from "lucide-react";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
 import { LoadingRows } from "@/shared/ui/LoadingRows";
@@ -386,14 +387,14 @@ function CourseEditor({
         )}
         {course.status === "published" && (
           <button type="button" className={actionClass}
-            onClick={() => window.confirm(t("Withdraw this course? Its lessons stay with the learners.")) && void run(() => archiveCourse(course.id))}>
+            onClick={() => void confirmAction(t("Withdraw this course? Its lessons stay with the learners."), t("Withdraw")).then((yes): unknown => yes && run(() => archiveCourse(course.id)))}>
             {t("Withdraw")}
           </button>
         )}
         {course.status === "draft" && (
           <button type="button" className={actionClass}
-            onClick={() => window.confirm(t("Delete this course? Its lessons are kept.")) &&
-              void deleteCourse(course.id).then(onDeleted).catch((err) => setError(errorText(err, t)))}>
+            onClick={() => void confirmAction(t("Delete this course? Its lessons are kept."), t("Delete"))
+              .then((yes) => (yes ? deleteCourse(course.id).then(onDeleted) : undefined)).catch((err) => setError(errorText(err, t)))}>
             {t("Delete")}
           </button>
         )}
@@ -445,7 +446,7 @@ export function LearnerCourses({
   const [leaving, setLeaving] = useState(false);
   const [leaveError, setLeaveError] = useState("");
   const leaveCourse = async (course: AssignedCourse) => {
-    if (!window.confirm(t("Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.", { title: course.title }))) return;
+    if (!(await confirmAction(t("Leave “{{title}}”? Your answers, mistakes and mastery stay in your subjects, and you can pick up again if you rejoin.", { title: course.title }), t("Leave course")))) return;
     setLeaving(true);
     setLeaveError("");
     try {

@@ -4,6 +4,7 @@ import Tooltip from "@/shared/ui/Tooltip";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import {
   Check,
   ChevronDown,
@@ -232,10 +233,10 @@ export default function KbDocumentList({
           : "";
         const details = `${err.message}${own}${others}`;
         if (err.code === "requires_confirmation") {
-          if (!window.confirm(`${details}\n\n${t("Delete this document anyway?")}`)) return;
+          if (!(await confirmAction({ title: t("Delete this document anyway?"), body: details, confirmLabel: t("Delete") }))) return;
           await deleteKbFile(kbName, path, { confirm: true });
         } else if (isAdmin) {
-          if (!window.confirm(`${details}\n\n${t("Force delete this document? Items that cite it will lose it.")}`)) return;
+          if (!(await confirmAction({ title: t("Force delete this document? Items that cite it will lose it."), body: details, confirmLabel: t("Delete") }))) return;
           await deleteKbFile(kbName, path, { force: true });
         } else {
           throw new Error(details);

@@ -3,6 +3,8 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "@/shared/ui/menu-popover.css";
 import ThemeScript from "@/components/ThemeScript";
+import ConfirmHost from "@/components/common/ConfirmHost";
+import TutorDrawerHost from "@/components/tutor/TutorDrawerHost";
 import ToastViewport from "@/components/common/ToastViewport";
 import MotionProvider from "@/components/common/MotionProvider";
 import RouteProgressLine from "@/components/common/RouteProgressLine";
@@ -72,6 +74,8 @@ export default function RootLayout({
             <I18nClientBridge>{children}</I18nClientBridge>
           </MotionProvider>
           <ToastViewport />
+          <TutorDrawerHost />
+          <ConfirmHost />
         </AppShellProvider>
       </body>
     </html>

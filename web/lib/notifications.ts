@@ -20,6 +20,8 @@ export interface Notification {
   message: string;
   tone: NotificationTone;
   durationMs: number;
+  /** One shortcut offered with the message, e.g. taking the change back. */
+  action?: { label: string; run: () => void };
 }
 
 type Listener = (n: Notification) => void;
@@ -29,7 +31,7 @@ let counter = 0;
 
 export function notify(
   message: string,
-  options: { tone?: NotificationTone; durationMs?: number } = {},
+  options: { tone?: NotificationTone; durationMs?: number; action?: Notification["action"] } = {},
 ): void {
   if (!message) return;
   counter += 1;
@@ -37,7 +39,8 @@ export function notify(
     id: counter,
     message,
     tone: options.tone ?? "info",
-    durationMs: options.durationMs ?? 4000,
+    durationMs: options.durationMs ?? (options.action ? 6000 : 4000),
+    action: options.action,
   };
   for (const listener of Array.from(listeners)) {
     try {

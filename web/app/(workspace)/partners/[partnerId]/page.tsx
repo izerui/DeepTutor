@@ -28,6 +28,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import Tooltip from "@/shared/ui/Tooltip";
 import {
   archivePartnerSession,
@@ -420,11 +421,12 @@ function PartnerDetail() {
 
   const handleDestroy = async () => {
     if (
-      !window.confirm(
+      !(await confirmAction(
         t(
           "Delete this partner and ALL its data (workspace, sessions, channels)? This cannot be undone.",
         ),
-      )
+        t("Delete this partner"),
+      ))
     )
       return;
     try {

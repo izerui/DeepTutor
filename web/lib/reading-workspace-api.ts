@@ -1,3 +1,4 @@
+import { jobsChanged } from "./jobs";
 import { activeWorkspaceId, scopedUrl } from "@/lib/workspace-scope";
 import type { LearningOrigin } from "@/lib/learning-library";
 import { apiFetch, apiUrl } from "@/lib/api";
@@ -269,10 +270,10 @@ export async function importReadingUrls(payload: {
   materials: ReadingLibraryMaterial[];
   workspace: ReadingWorkspace;
 }> {
-  return json("/library/import-urls", {
+  return json<{ materials: ReadingLibraryMaterial[]; workspace: ReadingWorkspace }>("/library/import-urls", {
     method: "POST",
     body: JSON.stringify(payload),
-  });
+  }).finally(jobsChanged);
 }
 
 export async function retryReadingMaterial(
@@ -282,7 +283,7 @@ export async function retryReadingMaterial(
   const result = await json<{ material: ReadingLibraryMaterial }>(
     scopedUrl(`/materials/${materialId}/retry`, contentWorkspaceId),
     { method: "POST" },
-  );
+  ).finally(jobsChanged);
   return result.material;
 }
 

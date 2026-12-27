@@ -2070,8 +2070,13 @@ function asReadingSelection(
 
 export function ChatStateAdapterProvider({
   children,
+  aside = false,
 }: {
   children: React.ReactNode;
+  /** A second conversation beside the page's own (the tutor drawer): it never
+   *  becomes "the open conversation", and does not show the main composer's
+   *  unsent messages as its own. */
+  aside?: boolean;
 }) {
   const [state, dispatch] = useReducer(reducer, initialState);
   const stateRef = useRef(initialState);
@@ -2140,12 +2145,12 @@ export function ChatStateAdapterProvider({
         writeStoredActiveSessionId(null);
       }
       dispatch({ type: "ENSURE_DRAFT_SESSION", key: `draft_${Date.now()}_${++draftCounterRef.current}`,
-        failedRecords: readFailedSubmissions(draftFailedSubmissionKey()) });
+        failedRecords: aside ? [] : readFailedSubmissions(draftFailedSubmissionKey()) });
     };
     window.addEventListener(RECOVERY_PRINCIPAL_CHANGED, onPrincipalChanged);
     onPrincipalChanged();
     return () => window.removeEventListener(RECOVERY_PRINCIPAL_CHANGED, onPrincipalChanged);
-  }, []);
+  }, [aside]);
 
   useLayoutEffect(() => {
     stateRef.current = state;
@@ -2969,12 +2974,12 @@ export function ChatStateAdapterProvider({
   }, [loadSession]);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || aside) return;
     const current = state.selectedKey
       ? state.sessions[state.selectedKey]
       : null;
     writeStoredActiveSessionId(current?.sessionId ?? null);
-  }, [state.selectedKey, state.sessions]);
+  }, [aside, state.selectedKey, state.sessions]);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -3016,7 +3021,7 @@ export function ChatStateAdapterProvider({
     dispatch({
       type: "ENSURE_DRAFT_SESSION",
       key: makeDraftKey(),
-      failedRecords: readFailedSubmissions(draftFailedSubmissionKey()),
+      failedRecords: aside ? [] : readFailedSubmissions(draftFailedSubmissionKey()),
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -3993,11 +3998,11 @@ export function ChatStateAdapterProvider({
       dispatch({
         type: "ENSURE_DRAFT_SESSION",
         key,
-        failedRecords: readFailedSubmissions(draftFailedSubmissionKey()),
+        failedRecords: aside ? [] : readFailedSubmissions(draftFailedSubmissionKey()),
       });
       return key;
     },
-    [makeDraftKey],
+    [aside, makeDraftKey],
   );
 
   const configureSession = useCallback(

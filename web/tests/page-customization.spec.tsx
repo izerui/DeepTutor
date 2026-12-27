@@ -43,6 +43,7 @@ vi.mock('@/lib/workspace-scope', () => ({
   selectWorkspace: vi.fn(),
 }))
 vi.mock('@/hooks/useAuthStatus', () => ({ useAuthStatus: () => ({ enabled: true, loading: false, isAdmin: false }) }))
+vi.mock('@/lib/auth', () => ({ fetchAuthStatus: () => Promise.resolve(null), invalidateAuthStatusCache: () => undefined }))
 vi.mock('@/hooks/useChatWorkspaces', () => ({ useChatWorkspaces: () => ({ workspaces: [], error: '' }) }))
 vi.mock('@/lib/practice-api', () => ({ getPracticeSummary: () => Promise.resolve({ due: 0 }) }))
 const capabilities = [

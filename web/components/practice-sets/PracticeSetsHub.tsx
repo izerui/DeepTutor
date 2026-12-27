@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import { ClipboardList, Plus } from "lucide-react";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
@@ -314,9 +315,8 @@ function WithdrawSection() {
               type="button"
               className={actionClass}
               onClick={() => {
-                if (!window.confirm(t("Withdraw this practice set? Learners will no longer see it."))) return;
-                archiveSet(set.id)
-                  .then(refresh)
+                void confirmAction(t("Withdraw this practice set? Learners will no longer see it."), t("Withdraw"))
+                  .then((yes) => (yes ? archiveSet(set.id).then(refresh) : undefined))
                   .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
               }}
             >

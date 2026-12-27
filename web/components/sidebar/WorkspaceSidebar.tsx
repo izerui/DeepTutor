@@ -7,6 +7,7 @@ import { workspaceChatHref } from "@/lib/workspaces-api";
 
 import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import { SidebarShell } from "@/components/sidebar/SidebarShell";
 import { reconcileUnread } from "@/lib/session-unread";
 import { useChatStateAdapter } from "@/features/chat/ChatStateAdapter";
@@ -180,7 +181,7 @@ export default function WorkspaceSidebar() {
 
   const handleDeleteSession = useCallback(
     async (sessionId: string) => {
-      if (!window.confirm(t("Permanently delete this chat, its tutor threads, and the files generated in them? This cannot be undone."))) return;
+      if (!(await confirmAction(t("Permanently delete this chat, its tutor threads, and the files generated in them? This cannot be undone."), t("Delete this chat")))) return;
       const deleted = sessions.find(item => item.session_id === sessionId);
       await deleteSession(sessionId, sessionWorkspaceId(deleted));
       setSessions((prev) =>

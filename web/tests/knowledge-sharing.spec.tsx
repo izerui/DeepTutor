@@ -95,7 +95,7 @@ it.each([true, false])("asks to confirm author-path impact by counts, then retri
   fireEvent.click(button);
   await waitFor(() => expect(confirm).toHaveBeenCalledOnce());
   expect(confirm.mock.calls[0][0]).toBe(
-    "2 published paths use this material\n5 learners on those paths\nThose paths will show this material as unavailable. Continue?",
+    "Those paths will show this material as unavailable. Continue?\n\n2 published paths use this material\n5 learners on those paths",
   );
   if (accept) await waitFor(() => expect(change).toHaveBeenLastCalledWith("private", {
     confirmed: { affectedPaths: 2, affectedLearners: 5 },

@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import { AlertTriangle, ClipboardList, Inbox, Loader2, School, Search, X } from "lucide-react";
 import SpaceSectionHeader from "@/components/space/SpaceSectionHeader";
 import { listCourses, type StudyCourse } from "@/lib/courses-api";
@@ -274,7 +275,7 @@ export default function QuestionBankSection({
                 onToggleBookmark={() => void bank.toggleBookmark(entry)}
                 onToggleResolved={() => void bank.toggleResolved(entry)}
                 onDelete={() => {
-                  if (window.confirm(t("Delete this entry?"))) void bank.removeEntry(entry);
+                  void confirmAction(t("Delete this entry?"), t("Delete")).then((yes): unknown => yes && bank.removeEntry(entry));
                 }}
                 onFile={categoryId => bank.fileEntries([entry.id], categoryId)}
                 onUnfile={categoryId => bank.unfileEntries([entry.id], categoryId)}

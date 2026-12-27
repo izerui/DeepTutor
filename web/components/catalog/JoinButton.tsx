@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { pageActionClass } from "@/components/layout/FeaturePage";
 import { joinItem, leaveItem, type CatalogItemDetail } from "@/lib/catalog-api";
@@ -73,7 +74,7 @@ export function useLeaveItem(item: CatalogItemDetail | null, onChanged: () => vo
   const canLeave = Boolean(item && !item.mine && item.joined && item.joined !== "course" && !item.closed);
   const leave = async () => {
     if (!item) return;
-    if (!window.confirm(t("Leave this? Your records are kept, and come back if you join again."))) return;
+    if (!(await confirmAction(t("Leave this? Your records are kept, and come back if you join again."), t("Leave")))) return;
     setError("");
     try {
       await leaveItem(item.kind, item.id);

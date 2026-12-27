@@ -4,7 +4,7 @@ import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import { Loader2 } from "lucide-react";
 import { cn } from "./styles";
 
-export type ButtonVariant = "primary" | "secondary" | "danger" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "danger" | "danger-solid" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -21,6 +21,8 @@ const variants: Record<ButtonVariant, string> = {
     "border border-border bg-card text-card-foreground shadow-[var(--shadow-control)] enabled:hover:bg-muted",
   danger:
     "border border-[var(--error-line)] bg-card text-destructive enabled:hover:bg-[var(--error-soft)]",
+  "danger-solid":
+    "bg-destructive text-destructive-foreground shadow-[var(--shadow-control)] enabled:hover:brightness-95",
   ghost:
     "text-muted-foreground hover:bg-muted hover:text-foreground active:bg-accent",
 };

@@ -5,6 +5,8 @@
  * shows them and repeats the request with `confirm: true`.
  */
 
+import { confirmAction } from "@/lib/confirm";
+
 export const WITHDRAWAL_CONFIRMATION_CODE = "referenced_by_teacher_paths";
 
 export interface WithdrawalImpact {
@@ -84,7 +86,10 @@ export function describeWithdrawalImpact(impact: WithdrawalImpact, t: Translate)
 export async function runWithWithdrawalConfirmation(
   run: (confirmed: WithdrawalImpact | null) => Promise<void>,
   t: Translate,
-  ask: (question: string) => boolean = (question) => window.confirm(question),
+  ask: (question: string) => boolean | Promise<boolean> = (question) => {
+    const lines = question.split("\n");
+    return confirmAction({ title: lines.at(-1) ?? question, body: lines.slice(0, -1).join("\n"), confirmLabel: t("Continue") });
+  },
 ): Promise<boolean> {
   let confirmed: WithdrawalImpact | null = null;
   for (let round = 0; round < 4; round += 1) {
@@ -93,7 +98,7 @@ export async function runWithWithdrawalConfirmation(
       return true;
     } catch (error) {
       if (!(error instanceof WithdrawalConfirmationError) || round === 3) throw error;
-      if (!ask(describeWithdrawalImpact(error.impact, t))) return false;
+      if (!(await ask(describeWithdrawalImpact(error.impact, t)))) return false;
       confirmed = error.impact;
     }
   }

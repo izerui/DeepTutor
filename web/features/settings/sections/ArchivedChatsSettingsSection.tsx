@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, RefreshCw, Search, Trash2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import { SettingsPageHeader } from "@/components/settings/shared";
 import ArchivedConversations from "@/components/space/ArchivedConversations";
 import { useAppShell } from "@/context/AppShellContext";
@@ -129,14 +130,15 @@ export default function ArchivedChatsSettingsSection() {
         <button
           type="button"
           disabled={loading || !!busy || !count}
-          onClick={() => {
+          onClick={async () => {
             if (
-              !window.confirm(
+              !(await confirmAction(
                 t(
                   "Permanently delete all {{count}} archived chats, their tutor threads, and the files generated in them? This cannot be undone.",
                   { count },
                 ),
-              )
+                t("Delete all"),
+              ))
             )
               return;
             const ids = Object.values(buckets)
@@ -239,13 +241,14 @@ export default function ArchivedChatsSettingsSection() {
               await updateSessionOrganization(id, { archived: false }, sessionWorkspaceId(sessions.find(item => item.session_id === id)));
             })
           }
-          onDelete={(id) => {
+          onDelete={async (id) => {
             if (
-              !window.confirm(
+              !(await confirmAction(
                 t(
                   "Permanently delete this chat, its tutor threads, and the files generated in them? This cannot be undone.",
                 ),
-              )
+                t("Delete this chat"),
+              ))
             )
               return;
             void mutate(`delete:${id}`, () => remove(id));

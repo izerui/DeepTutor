@@ -15,6 +15,9 @@ import { cn } from "./styles";
 const FOCUSABLE =
   'a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
 
+/** Open dialogs, the topmost last: Escape closes only that one. */
+const stack: object[] = [];
+
 export interface DialogProps {
   open: boolean;
   title: string;
@@ -22,12 +25,20 @@ export interface DialogProps {
   onClose: () => void;
   description?: string;
   footer?: ReactNode;
+  /** Sits before the title, e.g. the warning mark of an irreversible act. */
+  icon?: ReactNode;
   size?: "sm" | "md" | "lg" | "xl";
   closeLabel?: string;
   closeOnBackdrop?: boolean;
   closeOnEscape?: boolean;
   busy?: boolean;
   alert?: boolean;
+  /** "right": a full-height panel at the right edge (the tutor, a form beside its list). */
+  placement?: "center" | "right";
+  /** Small buttons in the title row, before the close button. */
+  actions?: ReactNode;
+  /** Replaces the padded, scrolling body for content that scrolls on its own. */
+  bodyClassName?: string;
   className?: string;
 }
 
@@ -45,15 +56,20 @@ export function Dialog({
   onClose,
   description,
   footer,
+  icon,
   size = "md",
   closeLabel = "Close",
   closeOnBackdrop = true,
   closeOnEscape = true,
   busy = false,
   alert = false,
+  placement = "center",
+  actions,
+  bodyClassName,
   className,
 }: DialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const tokenRef = useRef<object | null>(null);
   const titleId = useId();
   const descriptionId = useId();
 
@@ -79,9 +95,20 @@ export function Dialog({
   }, [open]);
 
   useEffect(() => {
+    if (!open) return;
+    const token = {};
+    stack.push(token);
+    tokenRef.current = token;
+    return () => {
+      stack.splice(stack.indexOf(token), 1);
+    };
+  }, [open]);
+
+  useEffect(() => {
     if (!open || !closeOnEscape || busy) return;
     const handleEscape = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (stack[stack.length - 1] !== tokenRef.current) return;
       event.stopPropagation();
       onClose();
     };
@@ -120,7 +147,10 @@ export function Dialog({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-[var(--overlay)] p-4 backdrop-blur-[2px]"
+      className={cn(
+        "fixed inset-0 z-[100] flex bg-[var(--overlay)]",
+        placement === "right" ? "dt-fade-in justify-end" : "items-center justify-center p-4",
+      )}
       onMouseDown={handleBackdrop}
     >
       <div
@@ -133,14 +163,19 @@ export function Dialog({
         tabIndex={-1}
         onKeyDown={handleKeyDown}
         className={cn(
-          "surface-raised flex max-h-[min(90vh,52rem)] w-full flex-col overflow-hidden rounded-lg border border-border text-foreground",
-          widths[size],
+          "flex w-full flex-col overflow-hidden text-foreground",
+          placement === "right"
+            ? "dt-panel-in h-full max-w-[420px] border-l border-[var(--border-soft)] bg-[var(--card)] shadow-[var(--shadow-raised)]"
+            : ["surface-raised max-h-[min(90vh,52rem)] rounded-lg border border-border", widths[size]],
           className,
         )}
       >
-        <header className="flex items-start justify-between gap-4 border-b border-border px-5 py-4">
-          <div className="min-w-0">
-            <h2 id={titleId} className="text-base font-semibold leading-6">
+        <header className={placement === "right"
+          ? "flex min-h-14 shrink-0 items-center gap-2.5 border-b border-[var(--border-soft)] py-2 pl-5 pr-3"
+          : "flex items-start gap-3 px-5 pb-1 pt-[18px]"}>
+          {icon}
+          <div className="min-w-0 flex-1">
+            <h2 id={titleId} className={cn("font-semibold leading-snug", placement === "right" ? "whitespace-nowrap text-[15px]" : ["text-[17px]", icon && "pt-1.5"])}>
               {title}
             </h2>
             {description ? (
@@ -152,6 +187,7 @@ export function Dialog({
               </p>
             ) : null}
           </div>
+          {actions}
           <IconButton
             label={closeLabel}
             icon={<X aria-hidden className="h-4 w-4" />}
@@ -160,11 +196,11 @@ export function Dialog({
             onClick={onClose}
           />
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
+        <div className={bodyClassName ?? "min-h-0 flex-1 overflow-y-auto px-5 py-3.5 empty:hidden"}>
           {children}
         </div>
         {footer ? (
-          <footer className="flex shrink-0 items-center justify-end gap-2 border-t border-border px-5 py-4">
+          <footer className="flex shrink-0 items-center justify-end gap-2 border-t border-[var(--border-soft)] px-5 py-3">
             {footer}
           </footer>
         ) : null}

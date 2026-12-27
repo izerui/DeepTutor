@@ -7,6 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm"
 import {
   Eye,
   Loader2,
@@ -259,7 +260,7 @@ export default function PersonasSection() {
 
   const handleDelete = useCallback(
     async (name: string) => {
-      if (!window.confirm(t('Delete persona "{{name}}"?', { name }))) return;
+      if (!(await confirmAction(t('Delete persona "{{name}}"?', { name }), t("Delete")))) return;
       setDeleting(name);
       try {
         await deletePersona(name);

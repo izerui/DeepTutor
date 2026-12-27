@@ -15,6 +15,7 @@ import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import { Loader2 } from "lucide-react";
 import { useKnowledgeBases } from "@/hooks/useKnowledgeBases";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
@@ -368,7 +369,7 @@ export default function KnowledgePage() {
         const question = own.length || others
           ? t("Delete anyway? Every item that references it will lose this material.")
           : t('Delete knowledge base "{{name}}"?', { name: kb?.name ?? name });
-        if (!window.confirm(question + impact + referenced)) return;
+        if (!(await confirmAction(question + impact + referenced, t("Delete knowledge base"), { requireText: kb?.name ?? name }))) return;
         const deleted = await runWithWithdrawalConfirmation(
           (confirmed) => (confirmed ? deleteKb(name, { confirmed }) : deleteKb(name)),
           t,

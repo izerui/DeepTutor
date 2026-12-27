@@ -1,8 +1,11 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
-import { X } from "lucide-react";
+import { TriangleAlert } from "lucide-react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
+
+import { Button } from "@/shared/ui/Button";
+import { Dialog } from "@/shared/ui/Dialog";
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -21,10 +24,9 @@ interface ConfirmDialogProps {
 }
 
 /**
- * Small confirmation modal in the app's dialog style (overlay + card),
- * replacing bare window.confirm() prompts. Closes on Escape and on
- * overlay click; the cancel button takes initial focus so a stray Enter
- * never triggers a destructive action.
+ * A question whose answer the page itself tracks (it stays up while the work
+ * runs). For a plain yes or no, ask with `confirmAction()` instead. The cancel
+ * button takes the first focus, so a stray Enter never does the damage.
  */
 export function ConfirmDialog({
   open,
@@ -39,78 +41,24 @@ export function ConfirmDialog({
   onCancel,
 }: ConfirmDialogProps) {
   const { t } = useTranslation();
-  const resolvedCancelLabel = cancelLabel ?? t("Cancel");
-
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && !busy) onCancel();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, busy, onCancel]);
-
-  if (!open) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] px-4"
-      role="alertdialog"
-      aria-modal="true"
-      aria-label={title}
-      onClick={() => {
-        if (!busy) onCancel();
-      }}
+    <Dialog
+      open={open}
+      alert
+      size="sm"
+      title={title}
+      busy={busy}
+      closeLabel={t("Close") as string}
+      onClose={onCancel}
+      icon={tone === "danger" ? <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--error-soft)] text-[var(--destructive)]"><TriangleAlert size={16} strokeWidth={1.8} aria-hidden="true" /></span> : undefined}
+      footer={
+        <>
+          <Button variant="secondary" data-autofocus="" disabled={busy} onClick={onCancel}>{cancelLabel ?? t("Cancel")}</Button>
+          <Button variant={tone === "danger" ? "danger-solid" : "primary"} disabled={busy} onClick={onConfirm}>{busy ? (busyLabel ?? confirmLabel) : confirmLabel}</Button>
+        </>
+      }
     >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-sm rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-xl"
-      >
-        <div className="mb-3 flex items-center justify-between">
-          <h2 className="text-base font-semibold text-[var(--foreground)]">
-            {title}
-          </h2>
-          <button
-            type="button"
-            onClick={onCancel}
-            disabled={busy}
-            className="rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--background)] hover:text-[var(--foreground)] disabled:opacity-40"
-            aria-label={t("Close")}
-          >
-            <X size={16} />
-          </button>
-        </div>
-
-        {children && (
-          <div className="mb-4 text-sm text-[var(--muted-foreground)]">
-            {children}
-          </div>
-        )}
-
-        <div className="flex items-center justify-end gap-2">
-          <button
-            type="button"
-            onClick={onCancel}
-            disabled={busy}
-            autoFocus
-            className="rounded-sm px-3 py-1.5 text-sm text-[var(--muted-foreground)] hover:text-[var(--foreground)] disabled:opacity-40"
-          >
-            {resolvedCancelLabel}
-          </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            disabled={busy}
-            className={`rounded-sm px-3 py-1.5 text-sm font-medium disabled:opacity-40 transition-colors ${
-              tone === "danger"
-                ? "bg-destructive text-white hover:bg-destructive"
-                : "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]"
-            }`}
-          >
-            {busy ? (busyLabel ?? confirmLabel) : confirmLabel}
-          </button>
-        </div>
-      </div>
-    </div>
+      {children ? <div className="text-[14px] leading-relaxed text-[var(--ink-secondary)]">{children}</div> : null}
+    </Dialog>
   );
 }

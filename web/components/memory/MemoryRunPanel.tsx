@@ -22,6 +22,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import {
   listLLMOptions,
@@ -224,13 +225,11 @@ export default function MemoryRunPanel({
 
   const handleReset = useCallback(async () => {
     if (isRunning) return;
-    const ok =
-      typeof window !== "undefined" &&
-      window.confirm(
-        t(
-          "Reset will delete the current memory file AND its seen-id state. The next Update will re-ingest every L1 entity from scratch. Continue?",
-        ),
-      );
+    const ok = await confirmAction({
+      title: t("Reset this memory?"),
+      body: t("Reset will delete the current memory file AND its seen-id state. The next Update will re-ingest every L1 entity from scratch. Continue?"),
+      confirmLabel: t("Reset"),
+    });
     if (!ok) return;
     try {
       const res = await apiFetch(

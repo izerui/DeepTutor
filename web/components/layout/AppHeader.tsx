@@ -9,10 +9,11 @@ import { useTranslation } from "react-i18next";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
 import { ThemeToggle } from "@/components/ThemeControls";
 import { getMyAiUsage, type AiUsage } from "@/lib/workbench-api";
+import { openTutor } from "@/lib/tutor-focus";
 import Tooltip from "@/shared/ui/Tooltip";
 import { AccountMenu } from "./AccountMenu";
 import { useAreaAccess } from "./area-access";
-import { DESTINATIONS, areaFor, destinationFor, groupOf } from "./nav-model";
+import { areaFor, destinationFor, groupOf } from "./nav-model";
 
 const iconButton =
   "flex h-9 w-9 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]";
@@ -81,11 +82,11 @@ export function AppHeader({
 
   return (
     <header className="dt-app-header z-20 flex h-14 shrink-0 items-center gap-1.5 border-b border-[var(--border-soft)] bg-[color-mix(in_srgb,var(--background)_90%,transparent)] px-3 backdrop-blur-md md:gap-2.5 md:px-5">
-      <button type="button" onClick={onOpenMenu} aria-label={t("Main navigation") as string} className={`${iconButton} -ml-1 md:hidden`}>
+      <button type="button" onClick={onOpenMenu} aria-label={t("Main navigation") as string} className={`${iconButton} -ml-1 rail:hidden`}>
         <Menu size={18} strokeWidth={1.8} aria-hidden="true" />
       </button>
       {onOpenConversations ? (
-        <button type="button" onClick={onOpenConversations} aria-label={t("Conversations") as string} className={`${iconButton} md:hidden`}>
+        <button type="button" onClick={onOpenConversations} aria-label={t("Conversations") as string} className={`${iconButton} rail:hidden`}>
           <PanelLeft size={18} strokeWidth={1.8} aria-hidden="true" />
         </button>
       ) : null}
@@ -108,11 +109,11 @@ export function AppHeader({
       <UsagePill />
       {area?.key !== "chat" && landing("chat") ? (
         <Tooltip label={`${t("Ask the tutor")} (⌘J)`}>
-          <Link href={DESTINATIONS.chat.href} prefetch={false} aria-keyshortcuts="Meta+J Control+J"
-            className={`dt-mentor-link ${pill} hidden font-medium text-[var(--primary)] md:inline-flex`}>
+          <button type="button" onClick={() => openTutor()} aria-haspopup="dialog" aria-keyshortcuts="Meta+J Control+J"
+            className={`dt-mentor-link ${pill} inline-flex font-medium text-[var(--primary)] max-sm:w-9 max-sm:justify-center max-sm:px-0`}>
             <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
-            {t("Ask the tutor")}
-          </Link>
+            <span className="max-sm:sr-only">{t("Ask the tutor")}</span>
+          </button>
         </Tooltip>
       ) : null}
       <ThemeToggle />

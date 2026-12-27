@@ -13,7 +13,8 @@ import { recentLearningActivity } from "@/lib/learning-dashboard";
 import { getAssignedTask, getHome, listMyTasks, type AssignedTask, type HomeData } from "@/lib/tasks-api";
 import { FavoriteUpdates, HomeAnnouncements, PopularRow } from "./DeskSections";
 import { HomeMarket } from "./HomeMarket";
-import { DeskChats, DeskReadout, DeskResume, DeskStart, DeskToday, DeskUsage } from "./StudyDesk";
+import { DeskRangePicker, DeskReadout, DeskStudyChart, useDeskNumbers, type DeskRange } from "./DeskStudyTime";
+import { DeskChats, DeskResume, DeskStart, DeskToday, DeskUsage } from "./StudyDesk";
 import { authorTaskHref, isContentKey } from "./task-links";
 
 /**
@@ -29,6 +30,8 @@ export default function LearnerHome() {
   const [home, setHome] = useState<HomeData | null>(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<AssignedTask | null>(null);
+  const [range, setRange] = useState<DeskRange>(1);
+  const numbers = useDeskNumbers(range);
   const popular = useFeatured()?.popular ?? [];
 
   const refresh = useCallback(() => {
@@ -62,14 +65,16 @@ export default function LearnerHome() {
   }, []);
   const latest = index.loading ? undefined : recentLearningActivity(index.sources)[0] ?? null;
 
-  const activities = recentLearningActivity(index.sources);
   const date = new Intl.DateTimeFormat(i18n.language || undefined, { month: "long", day: "numeric", weekday: "long" }).format(new Date());
 
   return (
     <PageContainer>
-      <header className="mb-4">
-        <p className="text-[13px] text-[var(--muted-foreground)]">{date}</p>
-        <h1 className={PAGE_TITLE_CLASS}>{t("Today")}</h1>
+      <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-[13px] text-[var(--muted-foreground)]">{date}</p>
+          <h1 className={PAGE_TITLE_CLASS}>{t("Today")}</h1>
+        </div>
+        <DeskRangePicker value={range} onChange={setRange} />
       </header>
       {error ? <p role="alert" className="mb-4 text-[13px] text-destructive">{error}</p> : null}
       {selected ? (
@@ -95,7 +100,7 @@ export default function LearnerHome() {
           </>
         }
       >
-        <DeskReadout practice={index.practice} active={activities.length} loading={index.loading} />
+        <DeskReadout range={range} numbers={numbers} practice={index.practice} loading={index.loading} />
         <DeskToday
           sources={index.sources}
           practice={index.practice}
@@ -103,6 +108,7 @@ export default function LearnerHome() {
           assigned={home?.assigned ?? []}
           onOpenTask={openTask}
         />
+        <DeskStudyChart range={range} numbers={numbers} />
         <DeskStart heading={Boolean(latest)} />
         <HomeAnnouncements items={home?.announcements ?? []} />
         <HomeMarket items={home?.market ?? []} loading={!home} onJoined={refresh} />

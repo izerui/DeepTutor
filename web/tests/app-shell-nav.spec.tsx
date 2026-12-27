@@ -1,5 +1,5 @@
 import React from "react";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { act, fireEvent, render as mount, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { areaFor, destinationFor, isWorkspacePath, MOBILE_TABS, RAIL_GROUPS } from "@/components/layout/nav-model";
@@ -54,6 +54,13 @@ import { AccountMenu } from "@/components/layout/AccountMenu";
 import { AppRail } from "@/components/layout/AppRail";
 import { PageHeader } from "@/components/layout/PageHeader";
 
+/** Mounts and lets the account load, so its state lands inside act(). */
+async function render(ui: React.ReactElement) {
+  const view = mount(ui);
+  await act(async () => {});
+  return view;
+}
+
 afterEach(() => {
   auth.username = "chen";
   auth.isAdmin = false;
@@ -66,7 +73,7 @@ afterEach(() => {
 });
 
 describe("navigation model", () => {
-  it("gives every route one owner, and sibling pages the area they belong to", () => {
+  it("gives every route one owner, and sibling pages the area they belong to", async () => {
     expect(destinationFor("/")?.key).toBe("desk");
     expect(destinationFor("/learning")?.key).toBe("learning");
     expect(destinationFor("/learning/mastery/abc")?.key).toBe("mastery");
@@ -84,7 +91,7 @@ describe("navigation model", () => {
     expect(areaFor("/kanban")?.key).toBe("calendar");
   });
 
-  it("folds the shell only for level-three work", () => {
+  it("folds the shell only for level-three work", async () => {
     expect(isWorkspacePath("/chat/s1")).toBe(true);
     expect(isWorkspacePath("/learning/reading/ws1")).toBe(true);
     expect(isWorkspacePath("/learning/reading/materials")).toBe(false);
@@ -93,7 +100,7 @@ describe("navigation model", () => {
     expect(isWorkspacePath("/learning/practice")).toBe(false);
   });
 
-  it("lists each destination once across the rail; the phone shows its first group", () => {
+  it("lists each destination once across the rail; the phone shows its first group", async () => {
     const keys = RAIL_GROUPS.flatMap((group) => group.items);
     expect(new Set(keys).size).toBe(keys.length);
     expect(MOBILE_TABS).toEqual(["desk", "learning", "practice", "chat", "library"]);
@@ -101,9 +108,9 @@ describe("navigation model", () => {
 });
 
 describe("AppRail", () => {
-  it("shows one entry per thing to do, in groups, and marks the current area", () => {
+  it("shows one entry per thing to do, in groups, and marks the current area", async () => {
     fixture.pathname = "/practice-sets";
-    render(<AppRail compact={false} canExpand />);
+    await render(<AppRail compact={false} canExpand />);
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
     expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual([
       "Today", "My learning", "Mistake book", "Ask the tutor", "Library", "Learning market", "Calendar", "What I made",
@@ -113,21 +120,21 @@ describe("AppRail", () => {
     expect(screen.getByRole("link", { name: "My learning" })).not.toHaveAttribute("aria-current");
   });
 
-  it("gives administrators the platform entry, and no one else (2026-12-02)", () => {
+  it("gives administrators the platform entry, and no one else (2026-12-02)", async () => {
     fixture.pathname = "/admin/review";
-    const learner = render(<AppRail compact={false} canExpand />);
+    const learner = await render(<AppRail compact={false} canExpand />);
     expect(screen.queryByRole("link", { name: "Platform admin" })).toBeNull();
     learner.unmount();
     auth.isAdmin = true;
-    render(<AppRail compact={false} canExpand />);
+    await render(<AppRail compact={false} canExpand />);
     const entry = screen.getByRole("link", { name: "Platform admin" });
     expect(entry).toHaveAttribute("href", "/admin/users");
     expect(entry).toHaveAttribute("aria-current", "page");
   });
 
-  it("without AI locks only what has nothing else to offer, and opens the other areas on a page that works", () => {
+  it("without AI locks only what has nothing else to offer, and opens the other areas on a page that works", async () => {
     fixture.llm = false;
-    render(<AppRail compact={false} canExpand />);
+    await render(<AppRail compact={false} canExpand />);
     expect(screen.queryByRole("link", { name: "Ask the tutor" })).toBeNull();
     expect(screen.getByText("Ask the tutor").closest("[aria-disabled]")).toHaveAttribute("aria-disabled", "true");
     expect(screen.getByRole("link", { name: "My learning" })).toHaveAttribute("href", "/tasks");
@@ -138,23 +145,23 @@ describe("AppRail", () => {
     expect(screen.getByRole("note")).toHaveTextContent("AI features are not on yet");
   });
 
-  it("shows no lock note when every entry is open, or when the rail is folded", () => {
-    const open = render(<AppRail compact={false} canExpand />);
+  it("shows no lock note when every entry is open, or when the rail is folded", async () => {
+    const open = await render(<AppRail compact={false} canExpand />);
     expect(screen.queryByTestId("rail-locked-note")).toBeNull();
     open.unmount();
     fixture.llm = false;
-    render(<AppRail compact canExpand />);
+    await render(<AppRail compact canExpand />);
     expect(screen.queryByTestId("rail-locked-note")).toBeNull();
   });
 
-  it("names the active workspace and switches on the same page", () => {
+  it("names the active workspace and switches on the same page", async () => {
     fixture.pathname = "/learning/practice";
     fixture.workspaceId = "ws-kaoyan";
     fixture.workspaces = [
       { workspace_id: "ws-kaoyan", display_name: "Kaoyan 2027", kind: "workspace", archived: false },
       { workspace_id: "ws-g10", display_name: "Grade 10", kind: "workspace", archived: false },
     ];
-    render(<AppRail compact={false} canExpand />);
+    await render(<AppRail compact={false} canExpand />);
     fireEvent.click(screen.getByRole("button", { name: "Workspace: Kaoyan 2027" }));
     expect(screen.getByRole("menuitemradio", { name: /Kaoyan 2027/ })).toHaveAttribute("aria-checked", "true");
     fireEvent.click(screen.getByRole("menuitemradio", { name: /Grade 10/ }));
@@ -162,12 +169,12 @@ describe("AppRail", () => {
   });
 
   it("hides the switcher without workspaces and badges practice only when reviews are due", async () => {
-    const view = render(<AppRail compact={false} canExpand />);
+    const view = await render(<AppRail compact={false} canExpand />);
     expect(screen.queryByRole("button", { name: /Workspace/ })).toBeNull();
     expect(screen.queryByLabelText(/reviews due/)).toBeNull();
     view.unmount();
     fixture.due = 3;
-    render(<AppRail compact={false} canExpand />);
+    await render(<AppRail compact={false} canExpand />);
     const badge = await screen.findByLabelText("3 reviews due");
     expect(badge.closest("a")).toHaveAttribute("href", expect.stringContaining("/learning/practice"));
   });
@@ -175,26 +182,26 @@ describe("AppRail", () => {
 
 // docs/design/spec/navigation-and-layout.md: an area's pages are tabs under one title.
 describe("area tabs", () => {
-  it("titles every page of an area with the area and marks the current tab", () => {
+  it("titles every page of an area with the area and marks the current tab", async () => {
     fixture.pathname = "/learning/books";
-    render(<PageHeader title="Books" description="Read a book" />);
+    await render(<PageHeader title="Books" description="Read a book" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("My learning");
     const tabs = screen.getByRole("navigation", { name: "My learning" });
     expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["All", "Courses", "Mastery Path", "Books", "By subject"]);
     expect(within(tabs).getByRole("link", { name: "Books" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("leaves out the pages an account cannot open", () => {
+  it("leaves out the pages an account cannot open", async () => {
     fixture.llm = false;
     fixture.pathname = "/tasks";
-    render(<PageHeader title="My courses" />);
+    await render(<PageHeader title="My courses" />);
     const tabs = screen.getByRole("navigation", { name: "My learning" });
     expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["Courses", "By subject"]);
   });
 
-  it("keeps a deeper page's own title", () => {
+  it("keeps a deeper page's own title", async () => {
     fixture.pathname = "/learning/books/b1";
-    render(<PageHeader title="Linear algebra" description="Matrices as maps" />);
+    await render(<PageHeader title="Linear algebra" description="Matrices as maps" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Linear algebra");
     expect(screen.getByText("Matrices as maps")).toBeInTheDocument();
     expect(screen.queryByRole("navigation")).toBeNull();
@@ -203,7 +210,7 @@ describe("area tabs", () => {
 
 describe("AccountMenu", () => {
   it("puts profile, personal places and sign-out in the account menu", async () => {
-    render(<AccountMenu />);
+    await render(<AccountMenu />);
     fireEvent.click(await screen.findByRole("button", { name: "Account menu" }));
     const menu = screen.getByRole("menu");
     expect(within(menu).getByRole("link", { name: "My profile" })).toBeInTheDocument();
@@ -213,7 +220,7 @@ describe("AccountMenu", () => {
   });
 
   it("re-reads the account after the profile changes (new avatar without a reload)", async () => {
-    render(<AccountMenu />);
+    await render(<AccountMenu />);
     await screen.findByText("chen");
     auth.username = "chen-renamed";
     window.dispatchEvent(new Event("deeptutor:auth-profile-changed"));

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
 import { handleFlags, listFlags, type FlagAction, type FlagGroup } from "@/lib/catalog-api";
@@ -112,7 +113,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
             )}
             {group.target === "review" && group.review?.exists && (
               <button type="button" className={primaryClass}
-                onClick={() => window.confirm(t("Delete this review?")) && void run("delete_review")}>
+                onClick={() => void confirmAction(t("Delete this review?"), t("Delete review")).then((yes): unknown => yes && run("delete_review"))}>
                 {t("Delete review")}
               </button>
             )}

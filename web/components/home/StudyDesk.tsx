@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState, useTransition, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import {
   BookOpen,
   Check,
@@ -13,6 +13,7 @@ import {
   MessageCircleQuestion,
   Route,
   Target,
+  X,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -26,13 +27,19 @@ import { bookRoute, LEARNING_HUB, MASTERY_HOME, practiceRoute, READING_MATERIALS
 import { MASTERY_OPENING_SCOPE, masteryOpeningMessage, masterySessionRoute } from "@/lib/mastery-mode";
 import { setPendingPrompt } from "@/lib/pending-prompt";
 import { MASTERY_GOAL_SCOPE } from "@/lib/mastery-goal";
-import { getPracticeAnalytics, type PracticeAnalytics, type PracticeSummary } from "@/lib/practice-api";
+import type { PracticeSummary } from "@/lib/practice-api";
 import { formatRelativeTime } from "@/lib/relative-time";
 import { listSessions, type SessionSummary } from "@/lib/session-api";
 import type { AssignedTask } from "@/lib/tasks-api";
 import { getMyAiUsage, type AiUsage } from "@/lib/workbench-api";
 import { navigateTask, scopedUrl } from "@/lib/workspace-scope";
-import { Panel, Readout } from "@/shared/ui/Panel";
+import { notify } from "@/lib/notifications";
+import { localDay } from "@/lib/study-time";
+import { createTaskCard, updateTaskCard, type TaskCard } from "@/lib/task-board-api";
+import { useTaskBoard } from "@/lib/task-board-store";
+import { Button } from "@/shared/ui/Button";
+import { Panel } from "@/shared/ui/Panel";
+import Tooltip from "@/shared/ui/Tooltip";
 
 const primaryLink =
   "dt-action inline-flex h-10 items-center justify-center gap-2 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] shadow-[var(--shadow-control)] hover:bg-[var(--primary-hover)]";
@@ -40,36 +47,6 @@ const outlineLink =
   "dt-action inline-flex h-10 items-center justify-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-4 text-[14px] font-medium shadow-[var(--shadow-control)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)]";
 const rowButton =
   "inline-flex shrink-0 h-[30px] items-center justify-center whitespace-nowrap rounded-tag border px-2.5 text-[13px] font-medium shadow-[var(--shadow-control)]";
-
-/* ── Readout ────────────────────────────────────────────────────────────── */
-
-/** Where the learner stands, from their own practice record. A dash means the number could not be read. */
-export function DeskReadout({ practice, active, loading }: { practice: PracticeSummary | null; active: number; loading: boolean }) {
-  const { t } = useTranslation();
-  const [week, setWeek] = useState<PracticeAnalytics | null>(null);
-  useEffect(() => {
-    let alive = true;
-    getPracticeAnalytics("", 7, "*").then((next) => alive && setWeek(next)).catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, []);
-  const reviews = week?.totals.reviews ?? 0;
-  const unit = t("questions unit") as string;
-  return (
-    <Readout
-      loading={loading}
-      cells={[
-        { key: "due", label: t("Due today"), value: practice?.due ?? "—", unit: practice ? unit : null, detail: practice?.overdue ? t("{{count}} overdue", { count: practice.overdue }) : t("Reviewed today: {{count}}", { count: practice?.reviewed_today ?? 0 }) },
-        { key: "wrong", label: t("Not right yet"), value: practice ? practice.open_mistakes ?? practice.mistakes : "—", unit: practice ? unit : null, detail: t("{{count}} new in 7 days", { count: week?.totals.mistakes ?? 0 }) },
-        { key: "active", label: t("In progress"), value: active, unit: t("items unit"), detail: t("Paths, books and material") },
-        { key: "answered", label: t("Answered in 7 days"), value: week ? week.totals.questions + reviews : "—", unit: week ? unit : null, detail: t("{{count}} of them reviews", { count: reviews }) },
-        { key: "right", label: t("Remembered in review"), value: reviews && week ? `${Math.round(((week.correct_reviews ?? 0) / reviews) * 100)}%` : "—", detail: reviews ? t("Last 7 days") : t("No reviews in 7 days") },
-        { key: "mastered", label: t("Mastered knowledge points"), value: week?.mastered_points ?? "—", unit: week?.mastered_points != null ? t("items unit") : null, detail: t("Across your paths") },
-      ]}
-    />
-  );
-}
 
 /* ── Continue ───────────────────────────────────────────────────────────── */
 
@@ -298,8 +275,9 @@ const TONE: Record<TodayRow["tone"], string> = {
 /**
  * What is due today, in the order the subject page recommends: reviews,
  * questions still wrong, paths with due knowledge points, lessons from joined
- * courses, then books waiting on the learner. Sources that failed are skipped,
- * never faked.
+ * courses, then books waiting on the learner; below them what the learner
+ * added. Sources that failed are skipped, never faked. The first group is done
+ * by doing it; the learner's own things are ticked off by hand.
  */
 export function DeskToday({
   sources,
@@ -356,6 +334,9 @@ export function DeskToday({
     }
     return list;
   }, [assigned, onOpenTask, practice, sources, t]);
+  const own = useOwnTodos();
+  const open = rows.length + own.filter((card) => card.status !== "done").length;
+  const finished = own.length - own.filter((card) => card.status !== "done").length;
 
   return (
     <Panel
@@ -363,14 +344,14 @@ export function DeskToday({
       headingId="desk-today"
       data-testid="home-today"
       title={t("Today's list")}
-      note={rows.length ? t("{{count}} to do", { count: rows.length }) : undefined}
+      note={[open ? t("{{count}} to do", { count: open }) : "", finished ? t("{{count}} done", { count: finished }) : ""].filter(Boolean).join(" · ") || undefined}
       action={<Link href={DESTINATIONS.calendar.href} prefetch={false} className="dt-link">{t("See it in the calendar")}</Link>}
     >
       {loading ? (
         <div aria-busy="true" className="space-y-4 px-5 pb-5 pt-4">
           {[56, 42, 48].map((width) => <span key={width} className="dt-sk block h-3" style={{ width: `${width}%` }} />)}
         </div>
-      ) : rows.length === 0 ? (
+      ) : rows.length + own.length === 0 ? (
         <div className="flex flex-col items-center gap-1 px-5 py-10 text-center">
           <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--success-surface)] text-[var(--success)]"><Check size={20} strokeWidth={2} aria-hidden="true" /></span>
           <p className="text-[15px] font-semibold">{t("Nothing is due today.")}</p>
@@ -392,9 +373,94 @@ export function DeskToday({
               </TodayLink>
             </li>
           ))}
+          {own.map((card) => <OwnTodo key={card.id} card={card} />)}
         </ul>
       )}
+      {loading ? null : <AddTodo />}
     </Panel>
+  );
+}
+
+/** The learner's own to-dos for today, kept on the task board: due by now, or ticked off today. */
+function useOwnTodos(): TaskCard[] {
+  const { board } = useTaskBoard();
+  return useMemo(() => {
+    const today = localDay();
+    return (board?.cards ?? [])
+      .filter((card) => !card.archived && card.due_date && card.due_date <= today)
+      .filter((card) => card.status !== "done" || localDay(new Date(card.updated_at)) === today)
+      .sort((a, b) => Number(a.status === "done") - Number(b.status === "done") || a.created_at.localeCompare(b.created_at));
+  }, [board]);
+}
+
+function OwnTodo({ card }: { card: TaskCard }) {
+  const { t, i18n } = useTranslation();
+  const done = card.status === "done";
+  const failed = () => notify(t("This was not saved. Try again."), { tone: "error" });
+  const save = (changes: Parameters<typeof updateTaskCard>[1]) => updateTaskCard(card.id, changes);
+  const toggle = () => {
+    save({ status: done ? "todo" : "done" }).then(() => {
+      if (!done) notify(t("“{{title}}” is done", { title: card.title }), { tone: "success", action: { label: t("Undo"), run: () => void save({ status: card.status }).catch(failed) } });
+    }).catch(failed);
+  };
+  const remove = () => {
+    save({ archived: true }).then(() => {
+      notify(t("“{{title}}” is off the list", { title: card.title }), { action: { label: t("Undo"), run: () => void save({ archived: false }).catch(failed) } });
+    }).catch(failed);
+  };
+  const late = !done && card.due_date && card.due_date < localDay()
+    ? t("Left over from {{date}}", { date: new Intl.DateTimeFormat(i18n.language || undefined, { month: "long", day: "numeric" }).format(new Date(`${card.due_date}T12:00:00`)) })
+    : t("Added by you");
+  return (
+    <li className="group flex min-h-[52px] items-center gap-3 px-5 py-2 max-sm:px-4" data-testid="own-todo">
+      <Tooltip label={t(done ? "Mark as not done" : "Mark as done") as string}>
+        <button type="button" onClick={toggle} aria-pressed={done} aria-label={`${t(done ? "Mark as not done" : "Mark as done")}: ${card.title}`}
+          className={`dt-tick grid h-[22px] w-[22px] -mx-[3px] shrink-0 place-items-center rounded-full border-[1.5px] transition-colors ${done ? "border-[var(--success)] bg-[var(--success)] text-[var(--card)]" : "border-[var(--border-hover)] bg-[var(--card)] text-transparent hover:border-[var(--success)] hover:text-[var(--success)]"}`}>
+          <Check size={12} strokeWidth={2.6} aria-hidden="true" />
+        </button>
+      </Tooltip>
+      <span className="min-w-0 flex-1">
+        <span className={`block truncate text-[14px] ${done ? "text-[var(--muted-foreground)] line-through" : "font-medium"}`}>{card.title}</span>
+        <span className="block truncate text-[12px] text-[var(--muted-foreground)]">{late}</span>
+      </span>
+      <Tooltip label={t("Take off the list") as string}>
+        <button type="button" onClick={remove} aria-label={`${t("Take off the list")}: ${card.title}`}
+          className="grid h-8 w-8 shrink-0 place-items-center rounded-sm text-[var(--muted-foreground)] opacity-0 transition-opacity hover:bg-[var(--muted)] hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100">
+          <X size={15} strokeWidth={1.8} aria-hidden="true" />
+        </button>
+      </Tooltip>
+    </li>
+  );
+}
+
+function AddTodo() {
+  const { t } = useTranslation();
+  const [text, setText] = useState("");
+  const [saving, setSaving] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const add = (event: FormEvent) => {
+    event.preventDefault();
+    const title = text.trim();
+    if (!title) {
+      input.current?.focus();
+      return;
+    }
+    setSaving(true);
+    createTaskCard(title, { due_date: localDay() })
+      .then(() => setText(""))
+      .catch(() => notify(t("This was not saved. Try again."), { tone: "error" }))
+      .finally(() => setSaving(false));
+  };
+  return (
+    <form onSubmit={add} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-[var(--border-soft)] bg-[var(--surface-subtle)] px-5 py-2.5 max-sm:px-4">
+      <label htmlFor="desk-add" className="text-[13px] text-[var(--muted-foreground)]">{t("Add something of your own")}</label>
+      <span className="flex min-w-[240px] max-w-[440px] flex-1 gap-2">
+        <input id="desk-add" ref={input} value={text} maxLength={160} onChange={(event) => setText(event.target.value)}
+          placeholder={t("For example: go over question 3 of the past paper") as string}
+          className="h-[34px] min-w-0 flex-1 rounded-sm border border-[var(--input)] bg-[var(--card)] px-3 text-[14px]" />
+        <Button type="submit" variant="secondary" size="sm" className="h-[34px]" disabled={saving}>{t("Add to today")}</Button>
+      </span>
+    </form>
   );
 }
 

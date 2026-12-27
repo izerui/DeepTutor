@@ -18,6 +18,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import { normalizeLanguage } from "@/i18n/languages";
 import { formatDate } from "@/lib/datetime";
 
@@ -282,17 +283,10 @@ function Installed({
                       type="button"
                       disabled={busy === app.id}
                       onClick={() => {
-                        if (
-                          typeof window !== "undefined" &&
-                          !window.confirm(
-                            t('Remove "{{name}}" from this deployment?', {
-                              name: app.display_name,
-                            }),
-                          )
-                        ) {
-                          return;
-                        }
-                        void act(app.id, () => uninstallCliApp(app.id));
+                        void confirmAction(
+                          t('Remove "{{name}}" from this deployment?', { name: app.display_name }),
+                          t("Uninstall"),
+                        ).then((yes): unknown => yes && act(app.id, () => uninstallCliApp(app.id)));
                       }}
                       aria-label={t("Uninstall")}
                       className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-destructive disabled:opacity-50"

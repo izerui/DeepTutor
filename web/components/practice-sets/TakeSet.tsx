@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { primaryClass } from "@/components/common/form-styles";
 import { submitSet, takeSet, type ResultValue, type SubmitResult, type TakeView } from "@/lib/practice-sets-api";
@@ -190,9 +191,8 @@ export function TakeSet({ setId }: { setId: string }) {
             className={primaryClass}
             disabled={busy}
             onClick={() => {
-              if (unanswered === 0 || window.confirm(t("{{count}} questions are unanswered. Submit anyway?", { count: unanswered }))) {
-                void submit();
-              }
+              if (unanswered === 0) void submit();
+              else void confirmAction({ title: t("{{count}} questions are unanswered. Submit anyway?", { count: unanswered }), confirmLabel: t("Submit"), danger: false }).then((yes): unknown => yes && submit());
             }}
           >
             {busy ? t("Grading…") : t("Submit")}

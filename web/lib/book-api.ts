@@ -1,3 +1,4 @@
+import { jobsChanged } from "./jobs";
 import { activeWorkspaceId, scopedUrl } from "@/lib/workspace-scope";
 import { apiFetch, apiUrl, wsUrl } from "@/lib/api";
 import { MASTERY_TEMPLATE_HEADER, currentMasteryTemplate } from "@/lib/mastery-template-scope";
@@ -271,7 +272,7 @@ export const bookApi = {
         expected_revision,
         block_types: block_types ?? null,
       }),
-    }),
+    }).finally(jobsChanged),
 
   /** The block types the architect can plan, straight from the planner. */
   blockTypes: () =>
@@ -480,14 +481,14 @@ export const bookApi = {
     request<{ pages: Page[]; book_revision: number }>("/books/resume", {
       method: "POST",
       body: JSON.stringify({ book_id, expected_revision }),
-    }),
+    }).finally(jobsChanged),
 
   /** Stop queued and in-flight generation while preserving completed output. */
   pause: (book_id: string, expected_revision?: number) =>
     request<{ pages: Page[]; book_revision: number }>("/books/pause", {
       method: "POST",
       body: JSON.stringify({ book_id, expected_revision }),
-    }),
+    }).finally(jobsChanged),
 
   /** Destructive: discards every page and regenerates from the spine. */
   rebuild: (book_id: string, auto_compile = true, expected_revision?: number) =>

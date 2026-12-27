@@ -3,6 +3,8 @@
 import { useEffect, type ReactNode } from "react";
 import { X } from "lucide-react";
 
+import { useTutorFocus } from "@/lib/tutor-focus";
+
 /**
  * The list page (docs/design/spec/navigation-and-layout.md §3): the list fills
  * the main column and the chosen row's detail stays beside it at 344px. Below
@@ -53,6 +55,8 @@ export function ListDetail({
 
 /** Title row of a detail: name, one line of context, the main action below. */
 export function DetailHead({ title, meta, children }: { title: ReactNode; meta?: ReactNode; children?: ReactNode }) {
+  // The row being read is what a question from the tutor drawer is about.
+  useTutorFocus(typeof title === "string" ? title : null, typeof meta === "string" ? meta : undefined);
   return (
     <header className="dt-detail-head">
       <h2 className="pr-8 text-[17px] font-semibold leading-snug">{title}</h2>

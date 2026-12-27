@@ -16,6 +16,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm"
 import SessionList from "@/components/SessionList";
 import { agentGlyph } from "@/components/agents/agent-icons";
 import SpaceSectionHeader from "@/components/space/SpaceSectionHeader";
@@ -193,7 +194,7 @@ export default function MyAgentsSection() {
 
   const handleDeleteSession = useCallback(
     async (sessionId: string) => {
-      if (!window.confirm(t("Permanently delete this chat, its tutor threads, and the files generated in them? This cannot be undone."))) return;
+      if (!(await confirmAction(t("Permanently delete this chat, its tutor threads, and the files generated in them? This cannot be undone."), t("Delete this chat")))) return;
       await deleteSession(sessionId);
       if (activeSessionId === sessionId) setActiveSessionId(null);
       setSessions((prev) =>
@@ -258,7 +259,7 @@ export default function MyAgentsSection() {
             { name: agent.name, count: owned.length },
           )
         : t("Delete “{{name}}”?", { name: agent.name });
-      if (!window.confirm(message)) return;
+      if (!(await confirmAction(message, t("Delete")))) return;
       await deleteAgent(agent.id);
       await Promise.allSettled(
         owned.map((s) => deleteSession(s.session_id || s.id)),

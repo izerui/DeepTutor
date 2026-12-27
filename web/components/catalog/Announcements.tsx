@@ -3,6 +3,7 @@
 import { Pin, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
 import {
@@ -147,7 +148,7 @@ export function AnnouncementsPanel({
                 )}
                 {item.can_delete && (
                   <button type="button" className="inline-flex items-center gap-0.5 text-destructive hover:underline" disabled={busy}
-                    onClick={() => window.confirm(t("Delete this announcement?")) && void act(() => deleteItemAnnouncement(item.id))}>
+                    onClick={() => void confirmAction(t("Delete this announcement?"), t("Delete")).then((yes): unknown => yes && act(() => deleteItemAnnouncement(item.id)))}>
                     <Trash2 size={11} aria-hidden />
                     {t("Delete")}
                   </button>

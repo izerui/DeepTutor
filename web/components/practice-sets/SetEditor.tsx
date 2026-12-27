@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import { Archive, BookOpen, Plus, Save, Send, Sparkles, Trash2, X } from "lucide-react";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
@@ -294,7 +295,7 @@ export function SetEditor({
                 type="button"
                 className={actionClass}
                 onClick={() => {
-                  if (window.confirm(t("Delete this practice set?"))) void run(() => deleteSet(setId).then(onDeleted));
+                  void confirmAction(t("Delete this practice set?"), t("Delete")).then((yes): unknown => yes && run(() => deleteSet(setId).then(onDeleted)));
                 }}
               >
                 <Trash2 size={13} />
@@ -306,9 +307,7 @@ export function SetEditor({
                   type="button"
                   className={actionClass}
                   onClick={() => {
-                    if (window.confirm(t("Archive this practice set? Learners can no longer answer it; results are kept."))) {
-                      void run(() => archiveSet(setId));
-                    }
+                    void confirmAction(t("Archive this practice set? Learners can no longer answer it; results are kept."), t("Archive")).then((yes): unknown => yes && run(() => archiveSet(setId)));
                   }}
                 >
                   <Archive size={13} />

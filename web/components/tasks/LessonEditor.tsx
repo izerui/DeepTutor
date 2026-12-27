@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
@@ -220,13 +221,13 @@ export function LessonEditor({
         )}
         {task.status === "published" && (
           <button type="button" className={actionClass}
-            onClick={() => window.confirm(t("Withdraw this lesson? Learners will see it as closed.")) && void run(() => archiveTask(task.id))}>
+            onClick={() => void confirmAction(t("Withdraw this lesson? Learners will see it as closed."), t("Withdraw")).then((yes): unknown => yes && run(() => archiveTask(task.id)))}>
             {t("Withdraw")}
           </button>
         )}
         {draft && (
           <button type="button" className={actionClass}
-            onClick={() => void deleteTask(task.id).then(onDeleted).catch((err) => setError(err instanceof Error ? t(err.message) : String(err)))}>
+            onClick={() => void confirmAction(t("Delete this lesson?"), t("Delete")).then((yes) => (yes ? deleteTask(task.id).then(onDeleted) : undefined)).catch((err) => setError(err instanceof Error ? t(err.message) : String(err)))}>
             {t("Delete")}
           </button>
         )}

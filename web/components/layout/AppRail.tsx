@@ -100,7 +100,7 @@ export function AppRail({
     <aside
       data-compact={compact || undefined}
       className={`dt-rail flex h-full shrink-0 flex-col border-r border-[var(--border-soft)] bg-[var(--sidebar)] ${
-        compact ? "w-16" : "w-[232px] max-md:w-[272px]"
+        compact ? "w-16" : "w-[232px] max-rail:w-[272px]"
       }`}
     >
       <div className={`flex h-14 shrink-0 items-center ${compact ? "justify-center" : "gap-2 px-[18px]"}`}>
@@ -114,7 +114,7 @@ export function AppRail({
         </Link>
         {onNavigate ? (
           <button type="button" onClick={onNavigate} aria-label={t("Close") as string}
-            className="ml-auto flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] md:hidden">
+            className="ml-auto flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] rail:hidden">
             <X size={16} strokeWidth={1.8} aria-hidden="true" />
           </button>
         ) : null}

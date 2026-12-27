@@ -18,7 +18,7 @@ export function MobileTabBar() {
   return (
     <nav
       aria-label={t("Main navigation") as string}
-      className="dt-tab-bar flex shrink-0 items-stretch border-t border-[var(--border-soft)] bg-[var(--card)] pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="dt-tab-bar flex shrink-0 items-stretch border-t border-[var(--border-soft)] bg-[var(--card)] pb-[env(safe-area-inset-bottom)] sm:hidden"
     >
       {MOBILE_TABS.filter((key) => !hidden.includes(key)).map((key) => (
         <NavItem key={key} entry={DESTINATIONS[key]} href={landing(key)} active={area?.key === key} layout="tab"

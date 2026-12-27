@@ -18,6 +18,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 import CourseAssistantPanel from "@/components/courses/CourseAssistantPanel";
 import CourseConventions from "@/components/courses/CourseConventions";
 import { ItemMark } from "@/components/common/Marks";
@@ -281,7 +282,7 @@ export default function CourseDetailPage() {
 
   const removeSession = useCallback(
     async (sessionId: string) => {
-      if (!window.confirm(t("Permanently delete this chat, its tutor threads, and the files generated in them? This cannot be undone."))) return;
+      if (!(await confirmAction(t("Permanently delete this chat, its tutor threads, and the files generated in them? This cannot be undone."), t("Delete this chat")))) return;
       await deleteSession(sessionId);
       await load();
     },

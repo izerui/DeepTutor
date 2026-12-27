@@ -3,6 +3,7 @@
 import { Star } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { actionClass, primaryClass } from "@/components/common/form-styles";
 import {
@@ -229,8 +230,8 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
                     <button type="button" className="text-destructive hover:underline" disabled={busy}
                       aria-label={review.mine ? t("Delete my review") : t("Delete the review by {{name}}", { name: review.author || t("Learner") })}
                       onClick={() => {
-                        if (!window.confirm(review.mine ? t("Delete your review?") : t("Delete this review?"))) return;
-                        void run(() => (review.mine ? deleteMyReview(kind, itemId) : deleteReview(kind, itemId, review.user_id)));
+                        void confirmAction(review.mine ? t("Delete your review?") : t("Delete this review?"), t("Delete review")).then((yes): unknown =>
+                          yes && run(() => (review.mine ? deleteMyReview(kind, itemId) : deleteReview(kind, itemId, review.user_id))));
                       }}>
                       {t("Delete")}
                     </button>

@@ -2,9 +2,11 @@
 
 import { Bell } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useTranslation } from "react-i18next";
 
+import { jobHref, jobsState, markJobsSeen, noJobs, onJobEnd, watchJobs, type Job } from "@/lib/jobs";
+import { notify } from "@/lib/notifications";
 import {
   listNotifications,
   markNotificationsRead,
@@ -107,6 +109,46 @@ export function notificationText(item: AppNotification, t: Translate): string {
   }
 }
 
+/** What came of a long job, in one line. */
+export function jobText(job: Job, t: Translate): string {
+  const title = job.title || t("Untitled");
+  if (job.status === "done") {
+    if (job.kind === "book") return t("The book “{{title}}” is written", { title });
+    if (job.kind === "knowledge_base") return t("The knowledge base “{{title}}” is ready", { title });
+    return t("“{{title}}” is imported", { title });
+  }
+  return job.status === "failed"
+    ? t("“{{title}}” did not finish. Open it to try again.", { title })
+    : t("“{{title}}” stopped halfway. Open it to go on.", { title });
+}
+
+function jobStep(job: Job, t: Translate): string {
+  if (job.kind === "book") return job.total ? t("{{done}} of {{total}} pages written", { done: job.done, total: job.total }) : t("Writing the book");
+  if (job.kind === "knowledge_base") return job.total ? t("{{done}} of {{total}} files read", { done: job.done, total: job.total }) : t("Reading the files");
+  return t("Importing");
+}
+
+/** Work going on in the background: what it is, how far, and the way to it. */
+function RunningJob({ job, onOpen }: { job: Job; onOpen: () => void }) {
+  const { t } = useTranslation();
+  const known = job.percent !== null;
+  return (
+    <li>
+      <button type="button" onClick={onOpen} className="block w-full px-3.5 py-2.5 text-left transition-colors hover:bg-[var(--surface-hover)]">
+        <span className="flex items-baseline gap-2 text-[14px]">
+          <span className="min-w-0 flex-1 truncate font-medium">{job.title || t("Untitled")}</span>
+          {known ? <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">{job.percent}%</span> : null}
+        </span>
+        <span role="progressbar" aria-label={job.title} aria-valuemin={0} aria-valuemax={100} aria-valuenow={job.percent ?? undefined}
+          className="my-1.5 block h-1.5 overflow-hidden rounded-full bg-[var(--muted)]">
+          <span className={`dt-job-bar block h-full rounded-full bg-[var(--brand)] ${known ? "" : "dt-job-unknown"}`} style={{ width: known ? `${Math.max(2, job.percent ?? 0)}%` : "35%" }} />
+        </span>
+        <span className="text-[12px] text-[var(--muted-foreground)]">{jobStep(job, t)}</span>
+      </button>
+    </li>
+  );
+}
+
 /**
  * In-app notifications (spec 2026-11-03 batch 1 §5): unread count, a list,
  * all read at once. Opening one goes where it points; that page checks access.
@@ -125,6 +167,22 @@ export function NotificationBell({
   const [open, setOpen] = useState(false);
   const [items, setItems] = useState<AppNotification[] | null>(null);
   const box = useRef<HTMLDivElement | null>(null);
+  const { jobs, unseen } = useSyncExternalStore(watchJobs, jobsState, noJobs);
+  const runningJobs = jobs.filter((job) => job.status === "running");
+  const endedJobs = jobs.filter((job) => job.status !== "running");
+  const waiting = unread + unseen.size;
+
+  const openJob = useCallback((job: Job) => {
+    setOpen(false);
+    if (job.status !== "running") markJobsSeen([job.id]);
+    router.push(jobHref(job));
+  }, [router]);
+  useEffect(() => onJobEnd((job) => {
+    notify(jobText(job, t), {
+      tone: job.status === "done" ? "success" : "error",
+      action: { label: t("Take a look"), run: () => openJob(job) },
+    });
+  }), [openJob, t]);
 
   const refreshCount = useCallback(() => {
     unreadNotifications().then(setUnread).catch(() => undefined);
@@ -168,14 +226,17 @@ export function NotificationBell({
     <div ref={box} className="relative">
       <button
         type="button"
-        aria-label={unread ? t("Notifications ({{count}} unread)", { count: unread }) : t("Notifications")}
+        aria-label={[
+          waiting ? t("Notifications ({{count}} unread)", { count: waiting }) : t("Notifications"),
+          runningJobs.length ? t("{{count}} jobs running", { count: runningJobs.length }) : "",
+        ].filter(Boolean).join(", ")}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
         className="relative flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
       >
         <Bell size={16} strokeWidth={1.8} aria-hidden="true" />
-        {unread > 0 && (
-          <span aria-hidden="true" className="absolute right-[9px] top-2 h-[7px] w-[7px] rounded-full bg-[var(--primary)] ring-[1.5px] ring-[var(--background)]" />
+        {(waiting > 0 || runningJobs.length > 0) && (
+          <span aria-hidden="true" className={`${runningJobs.length ? "dt-bell-busy " : ""}absolute right-[9px] top-2 h-[7px] w-[7px] rounded-full bg-[var(--primary)] ring-[1.5px] ring-[var(--background)]`} />
         )}
       </button>
       {open && (
@@ -192,11 +253,12 @@ export function NotificationBell({
         >
           <div className="flex items-center justify-between border-b border-[var(--border-soft)] px-3.5 pb-2 pt-2.5">
             <span className="text-[14px] font-semibold">{t("Notifications")}</span>
-            {unread > 0 && (
+            {waiting > 0 && (
               <button
                 type="button"
                 className="text-[13px] font-medium text-[var(--primary)] hover:underline"
                 onClick={() => {
+                  markJobsSeen(endedJobs.map((job) => job.id));
                   markNotificationsRead()
                     .then((count) => {
                       setUnread(count);
@@ -209,31 +271,50 @@ export function NotificationBell({
               </button>
             )}
           </div>
-          {items === null ? (
-            <p role="status" className="px-3.5 py-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("Loading…")}</p>
-          ) : items.length === 0 ? (
-            <p className="px-3.5 py-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("No notifications yet.")}</p>
-          ) : (
-            <ul className="max-h-96 divide-y divide-[var(--border-soft)] overflow-y-auto">
-              {items.map((item) => (
-                <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => openItem(item)}
-                    className="grid w-full grid-cols-[8px_minmax(0,1fr)] gap-x-2.5 px-3.5 py-2.5 text-left text-[14px] text-[var(--foreground)] transition-colors hover:bg-[var(--surface-hover)]"
-                  >
-                    <span aria-hidden="true" className={`mt-2 h-[7px] w-[7px] rounded-full ${item.read ? "" : "bg-[var(--primary)]"}`} />
-                    <span className={item.read ? "" : "font-medium"}>{notificationText(item, t)}</span>
-                    <span className="col-start-2 block text-[12px] font-normal text-[var(--muted-foreground)]">
-                      {new Date(item.created_at * 1000).toLocaleString()}
-                    </span>
-                  </button>
-                </li>
+          <div className="max-h-[min(26rem,70dvh)] overflow-y-auto">
+          {runningJobs.length > 0 && (
+            <section aria-label={t("In progress")} className="border-b border-[var(--border-soft)] bg-[var(--surface-subtle)]">
+              <h3 className="px-3.5 pt-2.5 text-[12px] font-medium text-[var(--muted-foreground)]">{t("In progress")}</h3>
+              <ul>{runningJobs.map((job) => <RunningJob key={job.id} job={job} onOpen={() => openJob(job)} />)}</ul>
+            </section>
+          )}
+          {endedJobs.length > 0 && (
+            <ul className="divide-y divide-[var(--border-soft)] border-b border-[var(--border-soft)] last:border-b-0">
+              {endedJobs.map((job) => (
+                <NoticeRow key={job.id} read={!unseen.has(job.id)} at={job.updated_at} onOpen={() => openJob(job)}>{jobText(job, t)}</NoticeRow>
               ))}
             </ul>
           )}
+          {items === null ? (
+            <p role="status" className="px-3.5 py-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("Loading…")}</p>
+          ) : items.length === 0 ? jobs.length ? null : (
+            <p className="px-3.5 py-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("No notifications yet.")}</p>
+          ) : (
+            <ul className="divide-y divide-[var(--border-soft)]">
+              {items.map((item) => (
+                <NoticeRow key={item.id} read={item.read} at={item.created_at} onOpen={() => openItem(item)}>{notificationText(item, t)}</NoticeRow>
+              ))}
+            </ul>
+          )}
+          </div>
         </div>
       )}
     </div>
+  );
+}
+
+function NoticeRow({ read, at, onOpen, children }: { read: boolean; at: number; onOpen: () => void; children: string }) {
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={onOpen}
+        className="grid w-full grid-cols-[8px_minmax(0,1fr)] gap-x-2.5 px-3.5 py-2.5 text-left text-[14px] text-[var(--foreground)] transition-colors hover:bg-[var(--surface-hover)]"
+      >
+        <span aria-hidden="true" className={`mt-2 h-[7px] w-[7px] rounded-full ${read ? "" : "bg-[var(--primary)]"}`} />
+        <span className={read ? "" : "font-medium"}>{children}</span>
+        <span className="col-start-2 block text-[12px] font-normal text-[var(--muted-foreground)]">{new Date(at * 1000).toLocaleString()}</span>
+      </button>
+    </li>
   );
 }

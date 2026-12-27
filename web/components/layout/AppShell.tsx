@@ -4,11 +4,14 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
+import { countStudyTime, studyWay } from "@/lib/study-time";
+import { openTutor } from "@/lib/tutor-focus";
 import { navigateTask } from "@/lib/workspace-scope";
 import { PageCustomizationProvider } from "@/context/PageCustomizationContext";
 import { AppHeader } from "./AppHeader";
 import { AppRail } from "./AppRail";
 import { CommandPalette, useCommandPalette } from "./CommandPalette";
+import { useAreaAccess } from "./area-access";
 import { MobileTabBar } from "./MobileTabBar";
 import { isWorkspacePath } from "./nav-model";
 import { useRailPreference } from "./shell-state";
@@ -29,12 +32,12 @@ type Drawer = "rail" | "conversations" | null;
  *
  *   rail | [conversation column on chat] | header / page / [phone tab bar]
  *
- * ≥768px the rail is fixed at the left. It folds to icons when the learner
+ * ≥861px the rail is fixed at the left. It folds to icons when the learner
  * says so, and on its own while something is being studied — a book page, a
  * path's session, an open document — where the text needs the width; one
- * click opens it there too. <768px it becomes a drawer opened
- * from the header's menu button, and the tab bar steps aside while something
- * is being studied. The split is CSS (`md:`), so the first server paint is
+ * click opens it there too. Below that it becomes a drawer
+ * opened from the header's menu button. Phones (<640px) also get the tab bar,
+ * which steps aside while something is being studied. The split is CSS (`rail:`), so the first server paint is
  * already right on a phone; JS owns only the drawer and the fold.
  */
 export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; children: ReactNode }) {
@@ -60,17 +63,25 @@ export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; c
     if (!working) setOpenAtWork(false);
   }
 
-  // ⌘J asks the tutor from anywhere.
+  // ⌘J asks the tutor from anywhere, beside the page one is on. The chat page
+  // is that conversation already; without AI it explains what is missing.
+  const { landing } = useAreaAccess();
+  const tutorHere = pathname !== "/chat" && !pathname.startsWith("/chat/") && Boolean(landing("chat"));
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && !event.shiftKey && event.key.toLowerCase() === "j") {
-        event.preventDefault();
-        navigateTask("/chat", router.push);
-      }
+      if (!(event.metaKey || event.ctrlKey) || event.shiftKey || event.key.toLowerCase() !== "j") return;
+      event.preventDefault();
+      const composer = document.querySelector<HTMLElement>("main textarea");
+      if (tutorHere) openTutor({ toggle: true });
+      else if (pathname.startsWith("/chat") && composer) composer.focus();
+      else navigateTask("/chat", router.push);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [router.push]);
+  }, [pathname, router.push, tutorHere]);
+
+  const way = studyWay(pathname);
+  useEffect(() => (way ? countStudyTime(way) : undefined), [way]);
 
   useEffect(() => {
     if (!drawer) return;
@@ -88,10 +99,10 @@ export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; c
     <SidebarDrawerContext.Provider value={{ close }}>
       {/* dvh, not vh: iOS Safari's 100vh includes the retracted address bar. */}
       <div className="flex h-dvh overflow-hidden bg-[var(--background)]">
-        <div className="shrink-0 max-md:hidden">
+        <div className="shrink-0 max-rail:hidden">
           <AppRail compact={compact} canExpand onToggle={() => (working ? setOpenAtWork(compact) : setFolded(!folded))} />
         </div>
-        {conversations ? <div className="shrink-0 max-md:hidden">{sidebar}</div> : null}
+        {conversations ? <div className="shrink-0 max-rail:hidden">{sidebar}</div> : null}
 
         <div className="flex min-w-0 flex-1 flex-col">
           <AppHeader
@@ -104,7 +115,7 @@ export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; c
         </div>
 
         {drawer ? (
-          <div className="md:hidden">
+          <div className="rail:hidden">
             <div onClick={close} aria-hidden className="fixed inset-0 z-40 bg-[var(--overlay)]" />
             <div
               role="dialog"

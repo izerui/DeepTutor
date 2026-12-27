@@ -1,3 +1,4 @@
+import { jobsChanged } from "@/lib/jobs";
 import { apiFetch, apiUrl as baseApiUrl } from "@/lib/api";
 import { invalidateClientCache, withClientCache } from "@/lib/client-cache";
 import type { ImaKnowledgeBaseOption } from "@/lib/ima-connection";
@@ -386,6 +387,7 @@ export async function getKnowledgeUploadPolicy(options?: { force?: boolean }) {
 }
 
 export function invalidateKnowledgeCaches() {
+  jobsChanged();
   invalidateClientCache(KNOWLEDGE_CACHE_PREFIX);
 }
 

@@ -5,6 +5,7 @@ import { ArrowDown, ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { confirmAction } from "@/lib/confirm";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
 import {
@@ -155,7 +156,7 @@ function NodeRow({
         <button type="button" className={`${small} text-destructive`}
           aria-label={t("Delete {{name}}", { name: label })}
           onClick={() => {
-            if (window.confirm(t("Delete “{{name}}”?", { name: label }))) void run(() => deleteTaxonomyNode(node.id));
+            void confirmAction(t("Delete “{{name}}”?", { name: label }), t("Delete")).then((yes): unknown => yes && run(() => deleteTaxonomyNode(node.id)));
           }}>
           {t("Delete")}
         </button>
