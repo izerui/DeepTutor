@@ -1,5 +1,5 @@
 /* Notebook page chrome: a full-bleed document between an optional page tree
-   and the Dito companion. Text columns share one measure so the title, the
+   and the tutor companion. Text columns share one measure so the title, the
    blocks and the backlinks start on the same edge. */
 .dt-note-workspace {
   --note-measure: 820px;
@@ -20,7 +20,7 @@
   min-height: 0;
 }
 /* 2026-12: the page sits on a white sheet between the warm page tree and
-   the Dito panel; its bar belongs to the sheet. */
+   the tutor panel; its bar belongs to the sheet. */
 .dt-note-center {
   position: relative;
   display: flex;

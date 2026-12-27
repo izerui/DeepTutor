@@ -165,7 +165,7 @@ it('keeps conflicting edits intact and lets the user dismiss the suggestion loca
   vi.mocked(getSuggestions).mockResolvedValue({ suggestions: [proposal] })
   vi.mocked(reviewSuggestion)
     .mockRejectedValueOnce(
-      new Error('The suggested block changed. Ask Dito to revise the suggestion.')
+      new Error('The suggested block changed. Ask the tutor to revise the suggestion.')
     )
     .mockResolvedValueOnce(page)
   render(<NoteWorkspace docId={page.id} />)

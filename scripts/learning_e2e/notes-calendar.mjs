@@ -59,8 +59,8 @@ try {
   pass("legacy Markdown opens, edits save, and blocks survive reload");
 
   if (process.env.NOTES_AI === "1") {
-    await page.getByRole("button", { name: "Ask Dito", exact: true }).click();
-    const composer = page.getByRole("textbox", { name: "Message Dito", exact: true });
+    await page.getByRole("button", { name: "Ask the tutor", exact: true }).click();
+    const composer = page.getByRole("textbox", { name: "Message the tutor", exact: true });
     await composer.waitFor({ timeout: 90000 });
     await composer.fill("NOTE-EDIT Please propose an addition to this page.");
     await composer.press("Enter");

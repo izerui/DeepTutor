@@ -469,7 +469,7 @@ export default function NoteBlockPreview({
           </p>
           <small className="dt-note-preview-row">
             <Sparkles size={12} />
-            {t('Dito suggests · you accept or dismiss')}
+            {t('The tutor suggests · you accept or dismiss')}
           </small>
         </div>
       )

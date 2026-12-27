@@ -71,7 +71,7 @@ export interface AutomationItem extends ItemBase {
 export type CalendarItem = EventItem | TaskItem | ReviewItem | AutomationItem
 
 /**
- * Items the system schedules (reviews coming due, automations Dito set up).
+ * Items the system schedules (reviews coming due, automations the tutor set up).
  * They open somewhere else but are never edited or moved in the calendar.
  */
 export function isReadOnlyItem(item: CalendarItem): item is ReviewItem | AutomationItem {

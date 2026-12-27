@@ -159,7 +159,7 @@ def review(storage, doc_id, proposal_id, *, accept, blocks=None):
                 after = {**after, "children": []} if after else None
             if not same_block(after, before):
                 raise RevisionConflict(
-                    "The suggested block changed. Ask Dito to revise the suggestion."
+                    "The suggested block changed. Ask the tutor to revise the suggestion."
                 )
             replacement = blocks if blocks is not None else proposal.get("blocks")
             if proposal["operation"] != "delete" and replacement is None:

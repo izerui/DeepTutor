@@ -23,6 +23,8 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { confirmAction } from "@/lib/confirm";
+import { notify } from "@/lib/notifications";
+import { errorText } from "@/lib/server-message";
 
 import {
   listLLMOptions,
@@ -247,13 +249,7 @@ export default function MemoryRunPanel({
       clear();
       onDocUpdated?.();
     } catch (e) {
-      if (typeof window !== "undefined") {
-        window.alert(
-          t("Reset failed: {{msg}}", {
-            msg: e instanceof Error ? e.message : t("unknown error"),
-          }),
-        );
-      }
+      notify(t("Reset failed: {{msg}}", { msg: errorText(e, t) }), { tone: "error" });
     }
   }, [isRunning, t, layer, docKey, clear, onDocUpdated]);
 

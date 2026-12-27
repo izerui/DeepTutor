@@ -228,7 +228,7 @@ function NoteLibrary() {
         empty={{
           icon: <NotebookPen size={20} strokeWidth={1.8} aria-hidden="true" />,
           title: t("You have not written a page yet"),
-          description: t("Start a page for a topic, a lecture or a paper. Dito can help you write and turn it into practice."),
+          description: t("Start a page for a topic, a lecture or a paper. The tutor can help you write and turn it into practice."),
           action: actions,
         }}
       />

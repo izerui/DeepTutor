@@ -27,7 +27,7 @@ export function SettingsToolbar() {
   }, [clean]);
   if (clean)
     return toast ? <p role="status" className="dt-savebar !min-w-0 !py-2.5 !pr-4">{toast}</p> : null;
-  const listed = changed.slice(0, NAMED).join(t("list separator"));
+  const listed = changed.slice(0, NAMED).join(t("source list separator"));
   return (
     <div data-tour="tour-actions" role="region" aria-label={t("Unsaved changes")} className="dt-savebar">
       <div className="flex min-w-0 flex-1 items-start gap-2.5" role="status">

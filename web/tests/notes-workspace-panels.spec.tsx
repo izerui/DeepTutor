@@ -155,7 +155,7 @@ const suggestion = (id: string, block_id: string): NoteSuggestion => ({
   status: 'pending',
 })
 
-it('reviews pending suggestions from the Dito panel', () => {
+it('reviews pending suggestions from the tutor panel', () => {
   const onReview = vi.fn()
   const onJump = vi.fn()
   render(

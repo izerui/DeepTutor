@@ -1,6 +1,6 @@
 'use client'
 /**
- * Dito — a conversation held at one line of the page.
+ * The tutor — a conversation held at one line of the page.
  *
  * The panel opens on a line (a selection, the line's own "ask" orb, a
  * learning block's Generate) and shows that line's conversation; closing it
@@ -10,7 +10,7 @@
  *
  * The transcript is the main chat's own component, since the conversation is
  * an ordinary session in the shared runtime. The composer is the notebook's:
- * on a page Dito explains, rewrites and makes learning material in place, so
+ * on a page the tutor explains, rewrites and makes learning material in place, so
  * it offers that instead of chat's modes, skills and connectors.
  */
 import './note-companion.css'
@@ -180,16 +180,16 @@ export default function NoteCompanion(props: NoteCompanionProps) {
 function EmbeddedNotice({ pageId, onClose }: NoteCompanionProps) {
   const { t } = useTranslation()
   return (
-    <aside data-tutor-pane className="dt-note-companion" aria-label={t('Dito')}>
+    <aside data-tutor-pane className="dt-note-companion" aria-label={t('Tutor')}>
       <header className="dt-note-companion-head">
         <TutorMark size={28} />
-        <h2 className="flex-1">{t('Dito')}</h2>
+        <h2 className="flex-1">{t('Tutor')}</h2>
         <button className="dt-note-icon-button" aria-label={t('Close')} onClick={onClose}>
           <X size={16} strokeWidth={1.7} />
         </button>
       </header>
       <div className="dt-note-companion-welcome">
-        <p>{t('Dito works beside the page in the notebook, so this conversation stays yours.')}</p>
+        <p>{t('The tutor works beside the page in the notebook, so this conversation stays yours.')}</p>
         <Link className="dt-note-companion-link" href={scopedUrl(`/co-writer/${encodeURIComponent(pageId)}`)}>
           {t('Open in the notebook')} →
         </Link>
@@ -257,7 +257,7 @@ function ThreadPanel({
         block_id: anchorText === null ? '' : thread.blockId,
         markdown: message.content,
         blocks: block ? [block] : undefined,
-        explanation: t('Dito'),
+        explanation: t('Tutor'),
       })
         .then(() => {
           onSuggestions()
@@ -352,11 +352,11 @@ function ThreadPanel({
   const [make, setMake] = useState<string | null>(thread.regenerate?.kind ?? null)
   const [again, setAgain] = useState(Boolean(thread.regenerate))
   return (
-    <aside data-tutor-pane className="dt-note-companion" aria-label={t('Dito')}>
+    <aside data-tutor-pane className="dt-note-companion" aria-label={t('Tutor')}>
       <header className="dt-note-companion-head">
         <TutorMark size={28} />
         <div className="min-w-0 flex-1">
-          <h2 className="truncate">{current?.title || t('Dito')}</h2>
+          <h2 className="truncate">{current?.title || t('Tutor')}</h2>
           <p>
             {streaming
               ? t('Working…')
@@ -381,14 +381,14 @@ function ThreadPanel({
           </button>
         </Tooltip>
       </header>
-      <div className="dt-note-companion-tabs" role="tablist" aria-label={t('Dito')}>
+      <div className="dt-note-companion-tabs" role="tablist" aria-label={t('Tutor')}>
         <button
           role="tab"
           aria-selected={tab === 'ask'}
           className={tab === 'ask' ? 'is-on' : ''}
           onClick={() => setTab('ask')}
         >
-          {t('Ask Dito')}
+          {t('Ask the tutor')}
         </button>
         <button
           role="tab"
@@ -765,17 +765,17 @@ function ThreadComposer({
         rows={1}
         value={text}
         disabled={disabled}
-        aria-label={t('Message Dito')}
+        aria-label={t('Message the tutor')}
         placeholder={t(
           target
             ? target.placeholder
             : awaitingUserReply
-              ? 'Answer Dito…'
+              ? 'Answer the tutor…'
               : hasQuote
                 ? 'Ask about the selection, or say how to change it…'
                 : aboutCard
                   ? 'Ask about this block, or say how to change it…'
-                  : 'Ask about this line, or tell Dito what to write…'
+                  : 'Ask about this line, or tell the tutor what to write…'
         )}
         onChange={e => setText(e.target.value)}
         onKeyDown={e => {

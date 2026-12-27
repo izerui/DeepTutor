@@ -45,7 +45,7 @@ it("marks each changed row, counts and names them, and lets go when they are put
   expect(screen.getByText("Text size").closest("[data-setting]")).toHaveAttribute("data-changed");
   await act(async () => { fireEvent.click(touch("lines")); });
   await act(async () => { fireEvent.click(touch("dark")); });
-  expect(screen.getByText("2 not saved: Text sizelist separatorLine numbers")).toBeTruthy();
+  expect(screen.getByText("2 not saved: Text sizesource list separatorLine numbers")).toBeTruthy();
   // Chosen and in effect at once: never "changed".
   expect(screen.getByText("Theme").closest("[data-setting]")).not.toHaveAttribute("data-changed");
   await act(async () => { fireEvent.change(touch("size"), { target: { value: "100" } }); });

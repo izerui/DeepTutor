@@ -94,7 +94,7 @@ export default function NoteTopBar({
   drawer?: 'backlinks' | 'discussions' | null
   /** Opens or closes a side drawer; absent hides both buttons (embedded). */
   onDrawer?: (drawer: 'backlinks' | 'discussions' | null) => void
-  /** The flashcard review entry, rendered between the drawers and Dito. */
+  /** The flashcard review entry, rendered between the drawers and the tutor. */
   review?: ReactNode
 }) {
   const { t } = useTranslation()
@@ -223,7 +223,7 @@ export default function NoteTopBar({
         onClick={onToggleCompanion}
       >
         <Sparkles size={14} strokeWidth={1.8} />
-        {t('Ask Dito')}
+        {t('Ask the tutor')}
       </button>
       <div ref={menu} className="relative">
         <Tooltip label={t('More')} side="bottom" suppressed={open}>

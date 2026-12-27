@@ -46,8 +46,8 @@ export async function notesFlow({ learner }) {
     await page.waitForTimeout(2500);
     await flow.say("笔记按块编辑。收藏的内容作为一张卡片放进来，原文仍在收藏里，可以随时回去看。", { feature: "笔记" });
 
-    await flow.click(page.getByRole("button", { name: T("Ask Dito"), exact: true }));
-    const composer = page.getByRole("textbox", { name: T("Message Dito"), exact: true });
+    await flow.click(page.getByRole("button", { name: T("Ask the tutor"), exact: true }));
+    const composer = page.getByRole("textbox", { name: T("Message the tutor"), exact: true });
     await composer.waitFor({ timeout: 90000 });
     await flow.type(composer, "帮我在这一页末尾补一段");
     await composer.press("Enter");

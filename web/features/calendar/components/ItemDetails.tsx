@@ -172,7 +172,7 @@ export function EventDetails({
           </span>
         </Row>
       )}
-      {occurrence.source === 'dito' && <Row icon={Sparkles}>{t('Scheduled by Dito')}</Row>}
+      {occurrence.source === 'dito' && <Row icon={Sparkles}>{t('Scheduled by the tutor')}</Row>}
     </div>
   )
 }
@@ -318,7 +318,7 @@ export function AutomationDetails({
           <p className="dt-cal-detail-notes">{run.message}</p>
         </Row>
       )}
-      <ReadOnlyNote>{t('Dito set this up in a conversation and runs it at that time.')}</ReadOnlyNote>
+      <ReadOnlyNote>{t('The tutor set this up in a conversation and runs it at that time.')}</ReadOnlyNote>
       <div className="dt-cal-detail-buttons">
         {run.session_id && (
           <Link

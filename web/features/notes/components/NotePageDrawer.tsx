@@ -118,7 +118,7 @@ export default function NotePageDrawer({
             })
         ) : (
           <p className="dt-note-drawer-empty">
-            {t('No conversations on this page yet. Select a line and ask Dito to start one.')}
+            {t('No conversations on this page yet. Select a line and ask the tutor to start one.')}
           </p>
         )}
       </div>

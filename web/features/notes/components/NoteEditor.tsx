@@ -363,7 +363,7 @@ export interface NoteEditorHandle {
   insertLearningAfter: (blockId: string, kind: string, prompt: string) => string | null
   /** Keep the request a learning block is regenerated from as its prompt. */
   updateLearningPrompt: (blockId: string, prompt: string) => void
-  /** The block the caret is in, for "ask Dito" from outside the page. */
+  /** The block the caret is in, for "ask the tutor" from outside the page. */
   cursorBlockId: () => string | null
   hasBlock: (id: string) => boolean
 }
@@ -797,7 +797,7 @@ export default function NoteEditor({
           ...base,
           placeholders: {
             ...base.placeholders,
-            default: t('Write, press / to insert, or Space to ask Dito'),
+            default: t('Write, press / to insert, or Space to ask the tutor'),
           },
         }
       })(),
@@ -1034,7 +1034,7 @@ export default function NoteEditor({
     )
     const items: NoteMenuItem[] = [
       item(
-        'Ask Dito',
+        'Ask the tutor',
         'Suggested',
         'Write, explain or improve this part of your note.',
         ['ai', '生成', '续写'],
@@ -1277,7 +1277,7 @@ export default function NoteEditor({
           onClick={() => setPanel(panel === 'ai' ? null : 'ai')}
         >
           <Sparkles size={14} />
-          {t('Ask Dito')}
+          {t('Ask the tutor')}
           <ChevronDown size={12} className="opacity-60" />
         </button>
         <span className="dt-note-toolbar-sep" aria-hidden />
