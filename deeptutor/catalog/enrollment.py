@@ -164,6 +164,17 @@ def joins_by_day(keys: list[tuple[str, str]], *, days: int = 14,
     return result
 
 
+def joined_at(kind: str, item_id: str) -> dict[str, float]:
+    """When each person who is in the item now came in, however they came."""
+    with db.read() as conn:
+        return {
+            row[0]: float(row[1]) for row in conn.execute(
+                "SELECT user_id, MIN(joined_at) FROM enrollments WHERE kind = ? AND item_id = ? AND left_at IS NULL "
+                "GROUP BY user_id", (kind, item_id),
+            )
+        } if conn else {}
+
+
 def joined_by(user_id: str) -> dict[tuple[str, str], str]:
     """``{(kind, item_id): how}`` for everything the user is in now (``self``/``migrated``/``course``)."""
     with db.read() as conn:

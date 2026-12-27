@@ -489,6 +489,14 @@ export interface LearnerReport {
   paths: { template_id: string; title: string }[];
   practice_sets: string[];
   learners: LearnerRow[];
+  /** Of the learners, those who came in during the period. */
+  joined_in_period: number;
+  /** People on it per day, oldest first; a day is 24 hours back from now. 30 days when all time is asked for. */
+  visits: { new: number; returning: number }[];
+  /** A course's lessons in order, with how many learners finished each. */
+  lessons: { id: string; title: string; done: number }[];
+  /** The questions of its practice sets most got wrong at their first try. */
+  missed: { set_id: string; title: string; question: string; error_rate: number; answered: number }[];
 }
 
 export interface ReportPoints {

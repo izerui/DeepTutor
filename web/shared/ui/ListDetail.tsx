@@ -17,6 +17,7 @@ export function ListDetail({
   open,
   onClose,
   closeLabel,
+  closable = false,
 }: {
   children: ReactNode;
   /** Null hides the column: nothing is listed yet. */
@@ -26,6 +27,8 @@ export function ListDetail({
   open: boolean;
   onClose: () => void;
   closeLabel: string;
+  /** Wide screens offer to close it too: the detail is something one asked for, not the page's other half. */
+  closable?: boolean;
 }) {
   useEffect(() => {
     if (!open) return;
@@ -41,7 +44,7 @@ export function ListDetail({
       {detail ? (
         <>
           <div aria-hidden="true" className="dt-sheet-mask" data-open={open || undefined} onClick={onClose} />
-          <aside aria-label={detailLabel} className="dt-detail" data-open={open || undefined}>
+          <aside aria-label={detailLabel} className="dt-detail" data-open={open || undefined} data-closable={closable || undefined}>
             <button type="button" onClick={onClose} aria-label={closeLabel} className="dt-detail-close">
               <X size={16} strokeWidth={1.8} aria-hidden="true" />
             </button>

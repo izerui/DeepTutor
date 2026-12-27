@@ -132,6 +132,33 @@ def test_course_report_shows_its_learners(as_account, teaching_users, course):
     assert detail["tasks"]["done"] == 2
 
 
+def test_the_report_counts_days_lessons_and_missed_questions(as_account, teaching_users, course):
+    """Decision 2026-12-28: who came each day, how far they are, what they got wrong — counts, no names."""
+    _join(as_account, "sara", "course", course.id)
+    _join(as_account, "sam", "course", course.id)
+    _answer(as_account, "sara", course.set_id, choice="A")
+    _mark_done(as_account, "sara", course.note)
+    with as_account("tina"):
+        report = _reports().report("course", course.id, 7)
+        assert len(_reports().report("course", course.id)["visits"]) == 30
+    assert report["joined_in_period"] == 2
+    assert len(report["visits"]) == 7
+    # Both joined today; Sara also worked, which does not count her twice.
+    assert report["visits"][-1] == {"new": 2, "returning": 0}
+    assert [(row["title"], row["done"]) for row in report["lessons"]] == [("Do week 1", 1), ("Read chapter 1", 1)]
+    assert [(row["question"], row["error_rate"]) for row in report["missed"]] == [("2 + 2 = ?", 1.0)]
+    assert "stamps" not in str(report)
+
+
+def test_a_day_counts_new_and_returning_learners_apart():
+    from deeptutor.catalog.reports import LearnerReportService
+
+    now = 10 * 86400.0
+    visits = LearnerReportService._visits(
+        {"a": now - 86400 * 1.5, "b": now - 86400 * 20}, {"a": [now - 10, now - 20], "b": [now - 86400 * 1.2]}, 3, now)
+    assert visits == [{"new": 0, "returning": 0}, {"new": 1, "returning": 1}, {"new": 0, "returning": 1}]
+
+
 def test_only_the_author_and_administrators_read_the_report(as_account, teaching_users, course):
     from deeptutor.catalog.listings import ListingNotFound
 

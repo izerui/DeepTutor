@@ -72,6 +72,9 @@ const row = (over: Partial<LearnerRow> = {}): LearnerRow => ({
 const courseReport: LearnerReport = {
   kind: "course", id: "crs_1", title: "Physics", period_days: 7,
   paths: [{ template_id: "tpl_1", title: "Algebra" }], practice_sets: ["ps_1"],
+  joined_in_period: 1, visits: [{ new: 0, returning: 1 }, { new: 1, returning: 0 }],
+  lessons: [{ id: "tsk_1", title: "Read chapter 1", done: 2 }, { id: "tsk_2", title: "Do week 1", done: 1 }],
+  missed: [{ set_id: "ps_1", title: "Week 1 quiz", question: "2 + 2 = ?", error_rate: 0.5, answered: 2 }],
   learners: [
     row({
       tasks: { done: 2, total: 5 },
@@ -89,6 +92,8 @@ const points = {
   ],
 };
 
+const personRow = (name: string) => screen.getAllByTestId("learner-row").find((line) => within(line).queryByText(name))!;
+
 it("reports a course: tasks, practice score and an export link, no homework or attention column", async () => {
   search.value = "kind=course&id=crs_1";
   catalog.getLearnerReport.mockResolvedValue(courseReport);
@@ -97,7 +102,7 @@ it("reports a course: tasks, practice score and an export link, no homework or a
   expect(await screen.findByRole("heading", { name: "Physics" })).toBeTruthy();
   // The period defaults to the last 7 days.
   expect(catalog.getLearnerReport).toHaveBeenCalledWith("course", "crs_1", 7);
-  const sara = screen.getByRole("button", { name: "sara" }).closest("tr")!;
+  const sara = personRow("sara");
   expect(within(sara).getByText("2 / 5")).toBeTruthy();
   expect(screen.queryByText(/Homework/)).toBeNull();
   expect(within(sara).getByText("4 / 5")).toBeTruthy();
@@ -106,9 +111,10 @@ it("reports a course: tasks, practice score and an export link, no homework or a
   expect(screen.queryByLabelText("Only learners who need attention")).toBeNull();
   // Answers and tasks done in the period, on this course only.
   expect(screen.getByText("Answers in period")).toBeTruthy();
-  expect(screen.getByText("Lessons done in period")).toBeTruthy();
   expect(within(sara).getByText("12")).toBeTruthy();
-  expect(within(sara).getByText("3")).toBeTruthy();
+  // How far the lessons are, and what most got wrong: counts, not names.
+  expect(within(screen.getByRole("list", { name: "Lessons" })).getByText("1 / 2 · 50%")).toBeTruthy();
+  expect(screen.getByRole("link", { name: /2 \+ 2 = \?.*50% wrong/ }).getAttribute("href")).toBe("/practice-sets?set=ps_1&course=crs_1");
   expect(screen.getByText("Only what happened in this course is shown.")).toBeTruthy();
   // Follow-ups §7: the CSV is fetched with the sign-in credentials, not a bare link.
   catalog.downloadReport.mockResolvedValue(undefined);
@@ -121,9 +127,9 @@ it("reports a course: tasks, practice score and an export link, no homework or a
   expect(screen.queryByText("Study time in period")).toBeNull();
 
   // Another period reloads the report, and the export follows it.
-  fireEvent.change(screen.getByLabelText("Period"), { target: { value: "30" } });
+  fireEvent.click(screen.getByRole("tab", { name: "Last 30 days" }));
   await waitFor(() => expect(catalog.getLearnerReport).toHaveBeenLastCalledWith("course", "crs_1", 30));
-  fireEvent.change(screen.getByLabelText("Period"), { target: { value: "" } });
+  fireEvent.click(screen.getByRole("tab", { name: "All time" }));
   await waitFor(() => expect(catalog.getLearnerReport).toHaveBeenLastCalledWith("course", "crs_1", null));
   fireEvent.click(screen.getByRole("button", { name: "Export CSV" }));
   await waitFor(() => expect(catalog.downloadReport).toHaveBeenLastCalledWith("course", "crs_1", null));
@@ -137,10 +143,10 @@ it("lets an administrator read a course report, without the author's editing lin
   catalog.getReportPoints.mockResolvedValue(points);
   render(<LearnerReportPage />);
   expect(await screen.findByRole("heading", { name: "Physics" })).toBeTruthy();
-  expect(screen.getByRole("button", { name: "sara" })).toBeTruthy();
+  expect(personRow("sara")).toBeTruthy();
   // Back goes to the course's introduction, not the author's course editor.
   expect(screen.getByRole("link", { name: "Learning market" }).getAttribute("href")).toBe("/market/item?kind=course&id=crs_1");
-  expect(screen.queryByRole("navigation", { name: "Course views" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Course editing" })).toBeNull();
   // A practice set's results open read-only, not in its author's editor.
   expect(screen.getByRole("link", { name: "Week 1 quiz" }).getAttribute("href"))
     .toBe("/practice-sets/results?set=ps_1&course=crs_1");
@@ -169,7 +175,7 @@ it("reports a path without the course columns, and shows a learner's detail", as
   expect(screen.getByText("Only what happened in this path is shown.")).toBeTruthy();
   expect(screen.queryByText("Practice: best score")).toBeNull();
 
-  fireEvent.click(screen.getByRole("button", { name: "sara" }));
+  fireEvent.click(personRow("sara"));
   const detail = await screen.findByRole("region", { name: "Details of sara" });
   expect(catalog.getLearnerDetail).toHaveBeenCalledWith("mastery_path", "tpl_1", "u_sara");
   expect(within(detail).getByText("30%")).toBeTruthy();
@@ -177,6 +183,8 @@ it("reports a path without the course columns, and shows a learner's detail", as
   // Nothing to pick, comment on or send to the learner (spec 2026-11-05 §1.1, §1.2).
   expect(within(detail).queryByRole("checkbox")).toBeNull();
   expect(within(detail).queryByRole("button")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(screen.queryByTestId("learner-detail")).toBeNull();
 });
 
 it("shows who has mastered each point and offers nothing to send", async () => {
@@ -187,7 +195,7 @@ it("shows who has mastered each point and offers nothing to send", async () => {
   const view = await screen.findByRole("region", { name: "Knowledge points of Algebra" });
   await within(view).findByText("Fractions");
   expect(catalog.getReportPoints).toHaveBeenCalledWith("mastery_path", "tpl_1", "tpl_1");
-  expect(within(view).getByText("0 / 2 mastered")).toBeTruthy();
+  expect(within(view).getByText("0 / 2 · 0%")).toBeTruthy();
   expect(within(view).queryByRole("button")).toBeNull();
   expect(push).not.toHaveBeenCalled();
 });
@@ -196,7 +204,7 @@ it("shows the server's refusal when the viewer is not the item's author", async 
   search.value = "kind=course&id=crs_1";
   catalog.getLearnerReport.mockRejectedValue(new Error("Only the teacher who made it sees its learning report."));
   render(<LearnerReportPage />);
-  expect((await screen.findByRole("alert")).textContent).toBe("Only the teacher who made it sees its learning report.");
+  expect((await screen.findByRole("alert")).textContent).toContain("Only the teacher who made it sees its learning report.");
 });
 
 const announcement = (over: Partial<ContentAnnouncement> = {}): ContentAnnouncement => ({
@@ -273,9 +281,7 @@ it("lets the author switch from a course report back to editing it", async () =>
   catalog.getLearnerReport.mockResolvedValue(courseReport);
   catalog.getReportPoints.mockResolvedValue(points);
   render(<LearnerReportPage />);
-  const views = await screen.findByRole("navigation", { name: "Course views" });
-  expect(within(views).getByRole("link", { name: "Learning report" }).getAttribute("aria-current")).toBe("page");
-  expect(within(views).getByRole("link", { name: "Course editing" }).getAttribute("href")).toBe("/mine?edit=crs_1");
+  expect((await screen.findByRole("link", { name: "Course editing" })).getAttribute("href")).toBe("/mine?edit=crs_1");
 });
 
 // Decision 2026-12-22: /reports on its own (the rail's "Learning reports")
@@ -290,10 +296,10 @@ it("lists one's courses and Mastery Paths when no report is chosen", async () =>
   expect(await screen.findByRole("heading", { level: 1, name: "What I made" })).toBeInTheDocument();
   const rows = await screen.findAllByTestId("report-index-row");
   expect(rows).toHaveLength(2);
-  expect(rows[0]).toHaveAttribute("href", "/reports?kind=course&id=c1");
-  expect(rows[0]).toHaveTextContent("12 learners");
-  expect(rows[0]).toHaveTextContent("3 joined in the last 7 days");
-  expect(rows[1]).toHaveAttribute("href", "/reports?kind=mastery_path&id=p1");
+  expect(within(rows[0]).getByRole("link")).toHaveAttribute("href", "/reports?kind=course&id=c1");
+  expect(within(rows[0]).getByRole("cell", { name: "12" })).toBeInTheDocument();
+  expect(within(rows[0]).getByRole("cell", { name: "+3" })).toBeInTheDocument();
+  expect(within(rows[1]).getByRole("link")).toHaveAttribute("href", "/reports?kind=mastery_path&id=p1");
   expect(screen.queryByText("A book")).not.toBeInTheDocument();
   expect(screen.queryByText("Not found.")).not.toBeInTheDocument();
 });
@@ -301,7 +307,7 @@ it("lists one's courses and Mastery Paths when no report is chosen", async () =>
 it("says there is nothing to report on yet when one has listed nothing", async () => {
   catalog.listMyListings.mockResolvedValue([{ kind: "book", id: "b1", title: "A book", status: "listed", learners: 9 }]);
   render(<LearnerReportPage />);
-  expect(await screen.findByTestId("report-index-empty")).toHaveTextContent("Nothing to report on yet");
+  expect(await screen.findByText("Nothing to report on yet")).toBeInTheDocument();
   expect(screen.getByRole("link", { name: "Go to my courses" })).toHaveAttribute("href", "/mine");
 });
 

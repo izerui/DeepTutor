@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
-import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
+import { PageHeader } from "@/components/layout/FeaturePage";
 import { SetResults } from "./SetResults";
 
 /**
@@ -20,16 +20,16 @@ export default function SetResultsPage() {
   const { t } = useTranslation();
   if (!setId) return <p className="text-[13px] text-[var(--muted-foreground)]">{t("Not found.")}</p>;
   return (
-    <article className="space-y-5" data-testid="set-results-page">
+    <article data-testid="set-results-page">
       {course && (
         <Link href={`/reports?kind=course&id=${encodeURIComponent(course)}`}
-          className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          className="mb-2 inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           <ArrowLeft size={14} aria-hidden />
           {t("Learning report")}
         </Link>
       )}
-      <h1 className={PAGE_TITLE_CLASS}>{t("Practice set results")}</h1>
-      <SetResults key={setId} setId={setId} initiallyOpen />
+      <SetResults key={setId} setId={setId} initiallyOpen
+        header={(title, action) => <PageHeader title={title ?? t("Practice set results")} meta={title ? <span className="text-[13px] text-[var(--muted-foreground)]">{t("Practice set results")}</span> : null} action={action} />} />
     </article>
   );
 }

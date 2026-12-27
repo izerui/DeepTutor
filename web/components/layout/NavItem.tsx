@@ -73,7 +73,7 @@ export function NavItem({
 
   if (href === null || (entry.requires && !has(entry.requires) && href === entry.href)) {
     return (
-      <Tooltip label={t("Locked — contact your administrator to get access.") as string} side={layout === "compact" ? "right" : undefined}>
+      <Tooltip label={t("Locked — contact your administrator to get access.") as string} side={layout === "compact" ? "right" : undefined} className={layout === "tab" ? "flex min-w-0 flex-1" : undefined}>
         <span aria-disabled="true" className={`${shape} cursor-not-allowed text-[var(--muted-foreground)] opacity-60`}>
           {content}
           {layout === "rail" || layout === "menu" ? <Lock size={14} strokeWidth={1.8} aria-hidden="true" /> : null}

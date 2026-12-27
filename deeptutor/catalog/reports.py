@@ -19,6 +19,9 @@ from deeptutor.publishing import scope as scopes
 KINDS = (scopes.COURSE, scopes.MASTERY_PATH)
 #: Learners per query: with an item's tasks or sets, stays under SQLite's 999 parameters.
 CHUNK = 400
+#: Days drawn when the whole time is asked for.
+CHART_DAYS = 30
+MISSED = 5
 
 
 class LearnerReportService(LearnerData):
@@ -92,8 +95,8 @@ class LearnerReportService(LearnerData):
     @classmethod
     def _period_counts(
         cls, learners: list[str], paths: dict[str, str], sets: set[str], task_ids: list[str], since: float,
-    ) -> dict[str, dict[str, int]]:
-        out: dict[str, dict[str, int]] = {}
+    ) -> dict[str, dict[str, Any]]:
+        out: dict[str, dict[str, Any]] = {}
         for start in range(0, len(learners), CHUNK):
             out.update(cls._period_counts_chunk(learners[start:start + CHUNK], paths, sets, task_ids, since))
         return out
@@ -101,12 +104,13 @@ class LearnerReportService(LearnerData):
     @staticmethod
     def _period_counts_chunk(
         learners: list[str], paths: dict[str, str], sets: set[str], task_ids: list[str], since: float,
-    ) -> dict[str, dict[str, int]]:
+    ) -> dict[str, dict[str, Any]]:
         """Per learner, since *since*: answers on the item's paths and sets, tasks completed — on this item only."""
         from deeptutor.practice_sets import store as practice_store
         from deeptutor.tasks.store import db as task_db
 
-        out = {u: {"answers": 0, "tasks_done": 0} for u in learners}
+        # "stamps": when each of them worked on it in the period, for the day-by-day chart.
+        out: dict[str, dict[str, Any]] = {u: {"answers": 0, "tasks_done": 0, "stamps": []} for u in learners}
         if not learners:
             return out
         for user_id in learners:
@@ -114,30 +118,86 @@ class LearnerReportService(LearnerData):
                 origin = getattr(progress, "origin", None)
                 if origin is None or origin.template_id not in paths:
                     continue
-                out[user_id]["answers"] += sum(
-                    1 for a in progress.quiz_attempts
-                    if not getattr(a, "voided", False) and float(getattr(a, "timestamp", 0) or 0) >= since
-                )
+                stamps = [
+                    at for a in progress.quiz_attempts
+                    if not getattr(a, "voided", False) and (at := float(getattr(a, "timestamp", 0) or 0)) >= since
+                ]
+                out[user_id]["answers"] += len(stamps)
+                out[user_id]["stamps"] += stamps
         marks = ",".join("?" for _ in learners)
         if sets:
             set_marks = ",".join("?" for _ in sets)
             with practice_store.read() as conn:
                 for row in (conn.execute(
-                    f"SELECT student_id, COUNT(*) FROM practice_submissions WHERE set_id IN ({set_marks}) "  # nosec B608
-                    f"AND student_id IN ({marks}) AND submitted_at >= ? GROUP BY student_id",
+                    f"SELECT student_id, submitted_at FROM practice_submissions WHERE set_id IN ({set_marks}) "  # nosec B608
+                    f"AND student_id IN ({marks}) AND submitted_at >= ?",
                     (*sorted(sets), *learners, since),
                 ) if conn else []):
-                    out[row[0]]["answers"] += int(row[1])
+                    out[row[0]]["answers"] += 1
+                    out[row[0]]["stamps"].append(float(row[1]))
         if task_ids:
             task_marks = ",".join("?" for _ in task_ids)
             with task_db.read() as conn:
                 for row in (conn.execute(
-                    f"SELECT student_id, COUNT(*) FROM task_completions WHERE task_key IN ({task_marks}) "  # nosec B608
-                    f"AND student_id IN ({marks}) AND completed_at >= ? GROUP BY student_id",
+                    f"SELECT student_id, completed_at FROM task_completions WHERE task_key IN ({task_marks}) "  # nosec B608
+                    f"AND student_id IN ({marks}) AND completed_at >= ?",
                     (*task_ids, *learners, since),
                 ) if conn else []):
-                    out[row[0]]["tasks_done"] = int(row[1])
+                    out[row[0]]["tasks_done"] += 1
+                    out[row[0]]["stamps"].append(float(row[1]))
         return out
+
+    @staticmethod
+    def _visits(joined: dict[str, float], stamps: dict[str, list[float]], days: int, now: float) -> list[dict[str, int]]:
+        """People on it per day, oldest first: who joined that day, and who came back.
+
+        A day is 24 hours back from now, as in :func:`enrollment.joins_by_day`.
+        """
+        def day(at: float) -> int:
+            return days - 1 - max(0, int((now - at) // 86400))
+
+        out = [{"new": 0, "returning": 0} for _ in range(days)]
+        for user_id, seen in stamps.items():
+            first = day(joined[user_id]) if user_id in joined else -1
+            if first >= 0:
+                out[first]["new"] += 1
+            for index in {day(at) for at in seen} - {first}:
+                if index >= 0:
+                    out[index]["returning"] += 1
+        return out
+
+    @staticmethod
+    def _lessons(kind: str, item_id: str, learners: list[str]) -> list[dict[str, Any]]:
+        """The course's lessons in order, each with how many of its learners finished it."""
+        from deeptutor.tasks.store import db as task_db
+
+        if kind != scopes.COURSE:
+            return []
+        tasks = items.course_tasks(item_id)
+        here = set(learners)
+        done: dict[str, int] = {}
+        with task_db.read() as conn:
+            for task in tasks if conn else []:
+                rows = conn.execute("SELECT DISTINCT student_id FROM task_completions WHERE task_key = ?", (task["id"],))
+                done[task["id"]] = sum(1 for row in rows if row[0] in here)
+        return [{"id": t["id"], "title": t["title"], "done": done.get(t["id"], 0)} for t in tasks]
+
+    def _missed(self, sets: set[str]) -> list[dict[str, Any]]:
+        """The questions of its practice sets most got wrong at first, as the set's own results count them."""
+        from deeptutor.practice_sets.service import PracticeNotFound, PracticeSetService
+
+        found = []
+        for set_id in sorted(sets):
+            try:
+                result = PracticeSetService(self.actor).report(set_id)
+            except PracticeNotFound:
+                continue  # Someone else's set in the course: its author reads it.
+            found += [
+                {"set_id": set_id, "title": result["title"], "question": q["question"],
+                 "error_rate": q["error_rate"], "answered": q["answered"]}
+                for q in result["questions"] if q["error_rate"]
+            ]
+        return sorted(found, key=lambda q: (-q["error_rate"], -q["answered"]))[:MISSED]
 
     def report(self, kind: str, item_id: str, days: int | None = None) -> dict[str, Any]:
         from deeptutor.multi_user.accounts import accounts as _accounts
@@ -151,7 +211,9 @@ class LearnerReportService(LearnerData):
         progress = self._task_progress(task_ids, learners)
         import time
 
-        since = time.time() - days * 86400 if days else 0.0
+        now = time.time()
+        since = now - days * 86400 if days else 0.0
+        joined = enrollment.joined_at(kind, item_id)
         period = self._period_counts(learners, paths, sets, task_ids, since)
         accounts = _accounts()
         rows = []
@@ -190,6 +252,10 @@ class LearnerReportService(LearnerData):
             "kind": kind, "id": item_id, "title": info.title, "period_days": days,
             "paths": [{"template_id": t, "title": title} for t, title in paths.items()],
             "practice_sets": sorted(sets),
+            "joined_in_period": sum(1 for u in learners if joined.get(u, 0.0) >= since) if days else len(learners),
+            "visits": self._visits(joined, {u: period[u]["stamps"] for u in learners}, days or CHART_DAYS, now),
+            "lessons": self._lessons(kind, item_id, learners),
+            "missed": self._missed(sets),
             "learners": rows,
         }
 

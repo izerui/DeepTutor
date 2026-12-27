@@ -1,9 +1,10 @@
 "use client";
 
-import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import InlineMarkdown from "@/components/common/InlineMarkdown";
+import { Dialog } from "@/shared/ui/Dialog";
 import { bookApi } from "@/lib/book-api";
 import type { Book, Chapter } from "@/lib/book-types";
 import {
@@ -22,6 +23,14 @@ const RESULT_LABEL: Record<string, string> = {
   pending: "Pending",
 };
 
+const RESULT_TONE: Record<string, string> = {
+  correct: "bg-success-surface text-success-foreground",
+  partial: "bg-warning-surface text-warning-foreground",
+  incorrect: "bg-destructive-soft text-destructive-text",
+  ungraded: "bg-warning-surface text-warning-foreground",
+  pending: "bg-[var(--muted)] text-[var(--muted-foreground)]",
+};
+
 /** How many picked each option, the right one marked (spec 2026-11-03 batch 3 §6.1). */
 export function OptionBars({ question }: { question: PracticeReport["questions"][number] }) {
   const { t } = useTranslation();
@@ -34,14 +43,14 @@ export function OptionBars({ question }: { question: PracticeReport["questions"]
       : (question.correct_answer ?? "").toUpperCase().split(/[^A-Z]+/).filter(Boolean),
   );
   return (
-    <ul className="ml-14 mt-1 space-y-0.5" aria-label={t("Option distribution")}>
+    <ul className="mt-2 space-y-1" aria-label={t("Option distribution")}>
       {Object.entries(counts).map(([key, n]) => {
         const label = key === "TRUE" ? t("True") : key === "FALSE" ? t("False") : `${key}. ${question.options?.[key] ?? ""}`;
         const share = total ? Math.round((100 * n) / total) : 0;
         return (
           <li key={key} className="flex items-center gap-2 text-[12px]">
-            <span className={`w-40 truncate ${right.has(key) ? "font-semibold text-success-foreground" : ""}`}>
-              {label}
+            <span className={`w-40 shrink-0 truncate sm:w-64 ${right.has(key) ? "font-semibold text-success-foreground" : ""}`}>
+              <InlineMarkdown content={label} />
             </span>
             <span className="h-1.5 w-28 overflow-hidden rounded-full bg-[var(--muted)]">
               <span className={`block h-full ${right.has(key) ? "bg-success" : "bg-[var(--primary)]"}`} style={{ width: `${share}%` }} />
@@ -78,36 +87,26 @@ export function AttemptReview({
     };
   }, [setId, submissionId, t]);
 
-  if (error) return <p role="alert" className="text-[12px] text-destructive">{error}</p>;
-  if (!attempt) return <div aria-busy="true" className="h-20 animate-pulse rounded-lg bg-[var(--muted)]" />;
   return (
-    <div className="space-y-2 rounded-lg border border-[var(--border)] p-3" data-testid="attempt-review">
-      <div className="flex items-center justify-between gap-2">
-        <h4 className="text-[13px] font-medium">
-          {t("{{name}}'s attempt", { name: attempt.username })} · {t("Score {{score}} / {{max}}", { score: attempt.score, max: attempt.max_score })}
-        </h4>
-        <button type="button" aria-label={t("Close")} onClick={onClose}><X size={14} /></button>
-      </div>
-      <ol className="space-y-2">
-        {attempt.questions.map((q, index) => (
-          <li key={q.question_id} className="space-y-1 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[13px]">
-            <p className="whitespace-pre-line"><span className="font-semibold">{index + 1}.</span> {q.question}</p>
-            {q.answer != null && (
-              <p className="whitespace-pre-line rounded-xs bg-[var(--background)] p-1.5">
-                <span className="text-[var(--muted-foreground)]">{t("Answer")}: </span>{q.answer}
-              </p>
-            )}
-            {q.correct_answer && (
-              <p className="text-[12px] text-[var(--muted-foreground)]">{t("Reference answer")}: {q.correct_answer}</p>
-            )}
-            <div className="flex flex-wrap items-center gap-2 text-[12px]">
-              <span className={q.result === "ungraded" ? "font-medium text-warning-foreground" : ""}>{t(RESULT_LABEL[q.result] ?? q.result)}</span>
-              <span>{t("Points")} {q.points} / {q.max_points}</span>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
+    <Dialog open onClose={onClose} size="lg" closeLabel={t("Close") as string}
+      title={attempt ? t("{{name}}'s attempt", { name: attempt.username }) : t("Review answers")}
+      description={attempt ? t("Score {{score}} / {{max}}", { score: attempt.score, max: attempt.max_score }) : undefined}>
+      {error ? <p role="alert" className="text-[13px] text-destructive">{error}</p>
+        : !attempt ? <span aria-busy="true" className="dt-sk block h-24 w-full rounded-lg" /> : (
+          <ol className="divide-y divide-[var(--border-soft)]" data-testid="attempt-review">
+            {attempt.questions.map((q, index) => (
+              <li key={q.question_id} className="py-4 text-[14px] first:pt-0">
+                <div className="flex items-start gap-3">
+                  <p className="min-w-0 flex-1 whitespace-pre-line"><b className="font-semibold">{index + 1}.</b> <InlineMarkdown content={q.question} /></p>
+                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium ${RESULT_TONE[q.result] ?? RESULT_TONE.pending}`}>{t(RESULT_LABEL[q.result] ?? q.result)} · {q.points} / {q.max_points}</span>
+                </div>
+                {q.answer != null ? <p className="mt-2 whitespace-pre-line rounded-sm bg-[var(--muted)] px-3 py-2"><span className="text-[var(--muted-foreground)]">{t("Answer")}: </span>{q.answer.trim() ? <InlineMarkdown content={q.answer} /> : t("Not answered")}</p> : null}
+                {q.correct_answer ? <p className="mt-1.5 text-[13px] text-[var(--muted-foreground)]">{t("Reference answer")}: <InlineMarkdown content={q.correct_answer} /></p> : null}
+              </li>
+            ))}
+          </ol>
+        )}
+    </Dialog>
   );
 }
 
