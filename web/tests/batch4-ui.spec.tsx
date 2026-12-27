@@ -13,7 +13,6 @@ vi.mock("@/lib/workbench-api", () => ({
   getMyAiUsage: vi.fn(() => Promise.resolve({ limit: 0, used: 0, remaining_percent: null })),
   getWorkbench: vi.fn(() => Promise.resolve({ role: "learner", sent: [] })),
 }));
-vi.mock("@/components/catalog/MyListings", () => ({ MyListings: () => null }));
 vi.mock("@/hooks/useAuthStatus", () => ({ useAuthStatus: () => ({ isAdmin: false, loading: false }) }));
 vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
 

@@ -45,12 +45,11 @@ import ItemIntro from "@/components/catalog/ItemIntro";
 import { JoinButton } from "@/components/catalog/JoinButton";
 import { ReviewsSection } from "@/components/catalog/Reviews";
 import { notificationText } from "@/components/notifications/NotificationBell";
-import { LearnerCourses } from "@/components/tasks/Courses";
 import { LearnerLessonDetail } from "@/components/tasks/LearnerLessonDetail";
 import { resetTaxonomyCache } from "@/components/catalog/useTaxonomy";
 import type { CatalogItemDetail, FlagGroup, ItemReviews } from "@/lib/catalog-api";
 import type { AppNotification } from "@/lib/notifications-api";
-import type { AssignedCourse, AssignedTask } from "@/lib/tasks-api";
+import type { AssignedTask } from "@/lib/tasks-api";
 
 const item = (over: Partial<CatalogItemDetail> = {}): CatalogItemDetail => ({
   kind: "practice_set", id: "ps_1", owner_id: "u_tina", status: "listed", title: "Arithmetic", summary: "Add.",
@@ -205,18 +204,6 @@ const lesson = (over: Partial<AssignedTask> = {}): AssignedTask => ({
   target_title: "Arithmetic", settings: {}, state: "completed", completed_at: 1,
   provenance: { kind: "shared", name: "tina" }, ...over,
 } as AssignedTask);
-
-it("a taken-down course stays under Learning, marked, with the learner's records", async () => {
-  const course: AssignedCourse = {
-    id: "crs_1", title: "Waves", description: "", provenance: { kind: "shared", name: "tina" }, published_at: 1,
-    unavailable: "taken_down", tasks: [lesson()],
-  };
-  tasks.listAssignedCourses.mockResolvedValue([course]);
-  render(<LearnerCourses courseId="crs_1" onOpenTask={vi.fn()} />);
-  expect(await screen.findByTestId("course-unavailable")).toBeTruthy();
-  expect(screen.getByText("This course was taken down. Your learning records are kept.")).toBeTruthy();
-  expect(screen.getByText("Week 1")).toBeTruthy();
-});
 
 // ── §5 courses in use ──────────────────────────────────────
 

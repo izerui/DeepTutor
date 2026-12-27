@@ -272,6 +272,8 @@ def test_who_came_in_over_the_last_week_shows_per_item_and_in_all(as_account, te
     with as_account("tina"):
         mine = {row["id"]: row for row in _listings().mine()}
     assert mine[first]["recent_learners"] == 1 and mine[first]["learners"] == 2
+    # "What I made" draws the last 14 days; who came in earlier is not in them.
+    assert len(mine[first]["joins_by_day"]) == 14 and sum(mine[first]["joins_by_day"]) >= 1
 
 
 # ── §3 accounts ────────────────────────────────────────────

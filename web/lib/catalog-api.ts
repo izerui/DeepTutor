@@ -84,6 +84,8 @@ export interface CatalogEntry {
   favorited?: boolean;
   /** Polish batch §2: people who came in over the last 7 days (author page, "My listings"). */
   recent_learners?: number;
+  /** "My listings" only: who came in on each of the last 14 days, oldest first. */
+  joins_by_day?: number[];
   /** Spec 2026-11-11 §7: a favorite whose content changed since one favorited or last opened it. */
   updated?: boolean;
 }

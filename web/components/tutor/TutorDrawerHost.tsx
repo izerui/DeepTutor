@@ -5,19 +5,9 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { DESTINATIONS, destinationFor } from "@/components/layout/nav-model";
-import { currentTutorFocus, onOpenTutor, type TutorOpening } from "@/lib/tutor-focus";
+import { currentTutorFocus, onOpenTutor, selectedText, visibleTutorPane, type TutorOpening } from "@/lib/tutor-focus";
 
 const TutorDrawer = dynamic(() => import("./TutorDrawer"), { ssr: false });
-
-/** What the learner marked on the page; what they typed in a field does not count. */
-function selectedText(): string {
-  const selection = window.getSelection();
-  if (!selection || selection.isCollapsed) return "";
-  const node = selection.anchorNode;
-  const element = node instanceof Element ? node : node?.parentElement;
-  if (!element?.closest("main") || element.closest("input, textarea, [contenteditable='true']")) return "";
-  return selection.toString().trim();
-}
 
 /**
  * Mounted once in the root layout, above every page's own chat runtime, so an
@@ -35,6 +25,8 @@ export default function TutorDrawerHost() {
     openRef.current = open;
   }, [open]);
   useEffect(() => onOpenTutor((request) => {
+    // A study page keeps the tutor beside its text: that one answers instead.
+    if (visibleTutorPane()) return;
     if (request.toggle && openRef.current) {
       setOpen(false);
       return;

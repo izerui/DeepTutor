@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useCallback, useState, type KeyboardEvent } from "react";
-import { Eye, Loader2, Plus, Send, Square, X } from "lucide-react";
+import { useCallback, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Eye, Loader2, Maximize2, Plus, Send, Square, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { TutorMark } from "@/components/common/Marks";
@@ -36,12 +36,14 @@ function focusText(focus: TutorFocus) {
  * page's conversation is never switched underneath the learner.
  */
 export default function TutorDrawer({ opening, open, onClose }: { opening: TutorOpening; open: boolean; onClose: () => void }) {
+  return <TutorRuntime><Conversation opening={opening} open={open} onClose={onClose} /></TutorRuntime>;
+}
+
+export function TutorRuntime({ children }: { children: ReactNode }) {
   return (
     <ChatStateAdapterProvider aside>
       <QuizFollowupProvider>
-        <GeogebraTabProvider>
-          <Conversation opening={opening} open={open} onClose={onClose} />
-        </GeogebraTabProvider>
+        <GeogebraTabProvider>{children}</GeogebraTabProvider>
       </QuizFollowupProvider>
     </ChatStateAdapterProvider>
   );
@@ -49,14 +51,61 @@ export default function TutorDrawer({ opening, open, onClose }: { opening: Tutor
 
 function Conversation({ opening, open, onClose }: { opening: TutorOpening; open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
+  const [sentFocus, setSentFocus] = useState("");
+  return (
+    <Dialog
+      open={open}
+      onClose={onClose}
+      placement="right"
+      title={t("Ask the tutor") as string}
+      closeLabel={t("Close") as string}
+      icon={<TutorMark size={28} />}
+      actions={<TutorActions onLeave={onClose} onNew={() => setSentFocus("")} />}
+      bodyClassName="flex min-h-0 flex-1 flex-col"
+    >
+      <TutorConversation opening={opening} sentFocus={sentFocus} onSentFocus={setSentFocus} />
+    </Dialog>
+  );
+}
+
+/** Start over, or carry on in the chat page. */
+export function TutorActions({ onLeave, onNew }: { onLeave?: () => void; onNew: () => void }) {
+  const { t } = useTranslation();
   const router = useRouter();
+  const { state, newSession } = useChatStateAdapter();
+  const openFull = () => {
+    onLeave?.();
+    navigateTask(state.sessionId ? `/chat/${encodeURIComponent(state.sessionId)}` : "/chat", router.push);
+  };
+  return (
+    <>
+      {state.messages.length ? (
+        <IconButton size="sm" label={t("New conversation") as string} disabled={state.isStreaming}
+          icon={<Plus size={16} strokeWidth={1.8} aria-hidden="true" />}
+          onClick={() => { newSession(); onNew(); }} />
+      ) : null}
+      <IconButton size="sm" label={t("Open the full conversation") as string} icon={<Maximize2 size={15} strokeWidth={1.8} aria-hidden="true" />} onClick={openFull} />
+    </>
+  );
+}
+
+/** What is being looked at, the conversation, and the box to ask in. */
+export function TutorConversation({
+  opening,
+  sentFocus,
+  onSentFocus,
+}: {
+  opening: TutorOpening;
+  /** What the tutor already has: the same passage is not sent twice in a row. */
+  sentFocus: string;
+  onSentFocus: (focus: string) => void;
+}) {
+  const { t } = useTranslation();
   const chat = useChatStateAdapter();
-  const { state, sendMessage, submitUserReply, cancelStreamingTurn, newSession } = chat;
+  const { state, sendMessage, submitUserReply, cancelStreamingTurn } = chat;
   useWorkspaceChatActions();
   const [draft, setDraft] = useState("");
   const [focus, setFocus] = useState<TutorFocus | null>(null);
-  // What the tutor already has: the same passage is not sent twice in a row.
-  const [sentFocus, setSentFocus] = useState("");
   const [seen, setSeen] = useState(0);
   if (seen !== opening.id) {
     setSeen(opening.id);
@@ -82,7 +131,7 @@ function Conversation({ opening, open, onClose }: { opening: TutorOpening; open:
       const about = focus ? focusText(focus) : "";
       const quote = about && about !== sentFocus ? quoteAttachment(about) : null;
       sendMessage(content, quote ? [{ type: quote.type, filename: quote.filename, base64: quote.base64, mime_type: quote.mimeType }] : undefined);
-      if (quote) setSentFocus(about);
+      if (quote) onSentFocus(about);
       shouldAutoScrollRef.current = true;
     };
     setDraft("");
@@ -99,7 +148,7 @@ function Conversation({ opening, open, onClose }: { opening: TutorOpening; open:
       notify(t(COMMAND_CONFIRMATION_FAILED), { tone: "error" });
       setDraft(content);
     });
-  }, [awaiting, focus, sendMessage, sentFocus, shouldAutoScrollRef, submitUserReply, t]);
+  }, [awaiting, focus, onSentFocus, sendMessage, sentFocus, shouldAutoScrollRef, submitUserReply, t]);
 
   const busy = state.isStreaming && !awaiting;
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
@@ -107,32 +156,10 @@ function Conversation({ opening, open, onClose }: { opening: TutorOpening; open:
     event.preventDefault();
     if (!busy) send(draft);
   };
-  const openFull = () => {
-    onClose();
-    navigateTask(state.sessionId ? `/chat/${encodeURIComponent(state.sessionId)}` : "/chat", router.push);
-  };
   const quick = focus ? ABOUT_THIS : ABOUT_THE_DAY;
 
   return (
-    <Dialog
-      open={open}
-      onClose={onClose}
-      placement="right"
-      title={t("Ask the tutor") as string}
-      closeLabel={t("Close") as string}
-      icon={<TutorMark size={28} />}
-      actions={
-        <>
-          {messages.length ? (
-            <IconButton size="sm" label={t("New conversation") as string} disabled={state.isStreaming}
-              icon={<Plus size={16} strokeWidth={1.8} aria-hidden="true" />}
-              onClick={() => { newSession(); setSentFocus(""); }} />
-          ) : null}
-          <Button variant="ghost" size="sm" onClick={openFull}>{t("Open the full conversation")}</Button>
-        </>
-      }
-      bodyClassName="flex min-h-0 flex-1 flex-col"
-    >
+    <>
       <p className="flex shrink-0 items-start gap-2 border-b border-[var(--border-soft)] bg-[var(--surface-subtle)] px-5 py-2.5 text-[13px] text-[var(--muted-foreground)]">
         <Eye size={14} strokeWidth={1.8} aria-hidden="true" className="mt-[3px] shrink-0" />
         <span className="line-clamp-2 min-w-0 flex-1">
@@ -201,6 +228,6 @@ function Conversation({ opening, open, onClose }: { opening: TutorOpening; open:
           </div>
         </div>
       </div>
-    </Dialog>
+    </>
   );
 }

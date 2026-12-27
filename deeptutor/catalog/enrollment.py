@@ -144,6 +144,26 @@ def recent_joins(keys: list[tuple[str, str]] | None = None, *, days: int = RECEN
     return {key: counts.get(key, 0) for key in keys}
 
 
+def joins_by_day(keys: list[tuple[str, str]], *, days: int = 14,
+                 now: float | None = None) -> dict[tuple[str, str], list[int]]:
+    """How many came into each item on each of the last *days* days, oldest first.
+
+    A day is 24 hours back from now, so the last number is the past 24 hours
+    whatever the author's time zone. Someone who left since is not counted.
+    """
+    now = now if now is not None else time.time()
+    result = {key: [0] * days for key in keys}
+    with db.read() as conn:
+        rows = conn.execute(
+            "SELECT kind, item_id, joined_at FROM enrollments WHERE left_at IS NULL AND joined_at > ?",
+            (now - days * 86400,),
+        ).fetchall() if conn else []
+    for kind, item_id, joined_at in rows:
+        if (kind, item_id) in result:
+            result[(kind, item_id)][days - 1 - min(days - 1, max(0, int((now - joined_at) // 86400)))] += 1
+    return result
+
+
 def joined_by(user_id: str) -> dict[tuple[str, str], str]:
     """``{(kind, item_id): how}`` for everything the user is in now (``self``/``migrated``/``course``)."""
     with db.read() as conn:

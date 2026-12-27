@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { SourceBadge } from "@/components/common/SourceBadge";
@@ -11,7 +11,19 @@ import { markTaskDone, undoTaskDone, type AssignedTask } from "@/lib/tasks-api";
 import { KIND_LABEL, STATE_LABEL, STATE_TONE, targetHref } from "./task-format";
 
 /** One lesson as the learner sees it: what to do and where to do it (spec 2026-11-03 §3–§4). */
-export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; onChanged: (next: AssignedTask) => void }) {
+export function LearnerLessonDetail({
+  task,
+  onChanged,
+  heading = true,
+  following,
+}: {
+  task: AssignedTask;
+  onChanged: (next: AssignedTask) => void;
+  /** Off where the page's own title already names the lesson. */
+  heading?: boolean;
+  /** The way on, after this lesson's own buttons. */
+  following?: ReactNode;
+}) {
   const { t } = useTranslation();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -34,7 +46,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
     // Prototype courses.html, right: the lesson's tags, a serif title, what to do,
     // the author's note set off by a rule, then the way in.
     <article className="space-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5" data-testid="learner-lesson-detail">
-      <header className="space-y-2">
+      {heading ? <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-1.5">
           <SourceBadge provenance={task.provenance} />
           <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px]">{t(KIND_LABEL[task.kind])}</span>
@@ -43,7 +55,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
           </span>
         </div>
         <h2 className="text-[24px] font-semibold leading-snug text-[var(--foreground)]">{task.title}</h2>
-      </header>
+      </header> : null}
       {task.target_title && (
         <section className="space-y-1.5">
           <h3 className="text-[12px] text-[var(--muted-foreground)]">{t("What to do")}</h3>
@@ -80,7 +92,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
       )}
       {/* Prototype courses.html: open it, and mark it done oneself — any lesson,
           also before what it asks is met (user decision 2026-12-16). */}
-      {(href && !closed) || (!closed && task.state !== "completed") || task.self_reported ? (
+      {(href && !closed) || (!closed && task.state !== "completed") || task.self_reported || following ? (
         <div className="flex flex-wrap items-center gap-2">
           {href && !closed && (
             <Link href={href} className="inline-flex rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)]">
@@ -110,6 +122,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
               {t("Undo done")}
             </button>
           )}
+          {following}
         </div>
       ) : null}
       {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}

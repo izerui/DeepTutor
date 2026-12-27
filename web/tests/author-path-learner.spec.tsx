@@ -10,6 +10,7 @@ const api = vi.hoisted(() => ({
 }))
 const apiFetch = vi.hoisted(() => vi.fn())
 
+vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), usePathname: () => '/learning/mastery', useSearchParams: () => new URLSearchParams() }))
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, values?: Record<string, unknown>) =>
@@ -121,48 +122,36 @@ beforeEach(() => {
 })
 
 describe('TopicAtlas for learners', () => {
-  it('groups author paths first, opens them straight into Study, and hides creation without permission', () => {
-    render(
-      <TopicAtlas
-        topics={[topic(), authorTopic()]}
-        loading={false}
-        error={null}
-        onRetry={() => {}}
-      />
-    )
-    const assigned = screen.getByRole('region', { name: 'From other authors' })
-    const link = within(assigned).getByRole('link', { name: /C15 Waves/ })
-    expect(link.getAttribute('href')).toBe('/learning/mastery/assigned_tpl1/sessions')
-    expect(within(assigned).getByText('Published by tina')).toBeInTheDocument()
-    expect(within(assigned).getByText('Next: Wavelength')).toBeInTheDocument()
-    const own = screen.getByRole('region', { name: 'Active learning topics' })
-    expect(within(own).getByRole('heading', { name: 'My topics' })).toBeInTheDocument()
-    expect(within(own).queryByText('C15 Waves')).toBeNull()
-    expect(screen.queryByRole('button', { name: /New topic/ })).toBeNull()
+  it('names the author, opens a joined path straight into Study, and hides creation without permission', () => {
+    render(<TopicAtlas topics={[topic(), authorTopic()]} loading={false} error={null} onRetry={() => {}} />)
+    const rows = screen.getAllByTestId('mastery-row')
+    expect(rows).toHaveLength(2)
+    expect(rows[1]).toHaveTextContent('C15 Waves')
+    expect(rows[1]).toHaveTextContent('tina')
+    expect(rows[1]).toHaveTextContent('Wavelength')
+    fireEvent.click(rows[1])
+    const detail = screen.getByTestId('learning-detail')
+    expect(within(detail).getByRole('link', { name: 'Continue learning' })).toHaveAttribute('href', '/learning/mastery/assigned_tpl1/sessions')
+    expect(within(detail).getByText('Published by tina')).toBeInTheDocument()
+    // Its author publishes it, not the one who joined it.
+    expect(within(detail).queryByRole('button', { name: /Publish/ })).toBeNull()
+    expect(screen.queryByRole('button', { name: /New/ })).toBeNull()
+    // Where it comes from narrows the list.
+    fireEvent.change(screen.getByRole('combobox', { name: 'Source' }), { target: { value: 'joined' } })
+    expect(screen.getAllByTestId('mastery-row')).toHaveLength(1)
   })
 
-  it('keeps the create control and the single grid for personal-only libraries', () => {
+  it('keeps the create control, and no source filter when every path is one\'s own', () => {
     const onCreate = vi.fn()
-    render(
-      <TopicAtlas
-        topics={[topic()]}
-        loading={false}
-        error={null}
-        onRetry={() => {}}
-        onCreate={onCreate}
-      />
-    )
-    expect(screen.queryByRole('region', { name: 'From other authors' })).toBeNull()
-    expect(screen.queryByRole('heading', { name: 'My topics' })).toBeNull()
-    fireEvent.click(screen.getByRole('button', { name: /New topic/ }))
+    render(<TopicAtlas topics={[topic()]} loading={false} error={null} onRetry={() => {}} onCreate={onCreate} />)
+    expect(screen.queryByRole('combobox', { name: 'Source' })).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /New/ }))
     expect(onCreate).toHaveBeenCalledTimes(1)
   })
 
   it('offers no dead create control in an empty library without permission', () => {
     render(<TopicAtlas topics={[]} loading={false} error={null} onRetry={() => {}} />)
-    expect(
-      screen.getByText('Paths you join from the learning market appear here.')
-    ).toBeInTheDocument()
+    expect(screen.getByText('Paths you join from the learning market appear here.')).toBeInTheDocument()
     expect(screen.queryByRole('button')).toBeNull()
   })
 })

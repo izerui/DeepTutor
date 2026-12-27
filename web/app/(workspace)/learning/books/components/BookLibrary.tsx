@@ -1,78 +1,44 @@
 'use client'
 
-import { pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
-import { useLibraryFilter, WorkspaceLabel } from '@/components/learning/LibraryWorkspace'
-import { libraryItemKey } from '@/lib/learning-library'
-import { bookRequestRef } from '@/lib/book-sharing'
-import { bookApi } from '@/lib/book-api'
-import { SourceBadge } from '@/components/common/SourceBadge'
-import { groupByProvenance, provenanceGroupTitle } from '@/lib/provenance'
-
-import {
-  LearningShell,
-  LearningEmptyState,
-  LearningErrorState,
-  LearningSkeleton,
-} from '@/components/learning/LearningShell'
-
+import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
-import {
-  BookOpen,
-  Clock3,
-  FileText,
-  GraduationCap,
-  Layers,
-  Loader2,
-  Plus,
-  Search,
-  Sparkles,
-  Trash2,
-} from 'lucide-react'
+import { BookOpen, Plus, Share2, Trash2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import { Readout } from '@/shared/ui/Panel'
+import { SourceBadge } from '@/components/common/SourceBadge'
 import { itemTone } from '@/components/common/Marks'
-
-import type { Book, BookStatus } from '@/lib/book-types'
+import { pageActionClass } from '@/components/layout/FeaturePage'
+import { ListPage, type ListFilter } from '@/components/layout/ListPage'
+import { workspaceName } from '@/components/learning/LibraryWorkspace'
+import { bookApi } from '@/lib/book-api'
+import { bookRequestRef } from '@/lib/book-sharing'
+import type { Book, BookStatus, Page } from '@/lib/book-types'
+import { confirmAction } from '@/lib/confirm'
+import { libraryItemKey } from '@/lib/learning-library'
+import { bookRoute } from '@/lib/learning-routes'
+import { provenanceGroupTitle, type ProvenanceKind } from '@/lib/provenance'
 import { formatRelativeTime } from '@/lib/relative-time'
-import Tooltip from '@/shared/ui/Tooltip'
+import { NameCell, ProgressCell, type Column } from '@/shared/ui/DataTable'
+import { DetailHead, DetailSection } from '@/shared/ui/ListDetail'
+import { MoreMenu } from '@/shared/ui/MoreMenu'
 
-const STATUS_STYLES: Record<BookStatus, { label: string; className: string; dot: string }> = {
-  draft: {
-    label: 'Draft',
-    className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]',
-    dot: 'bg-[var(--warning)]',
-  },
-  spine_ready: {
-    label: 'Outline',
-    className: 'bg-[var(--inset)] text-[var(--ink-tag)]',
-    dot: 'bg-[var(--muted-foreground)]',
-  },
-  compiling: {
-    label: 'Compiling',
-    className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]',
-    dot: 'bg-[var(--warning)] animate-pulse',
-  },
-  paused: {
-    label: 'Paused',
-    className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]',
-    dot: 'bg-[var(--warning)]',
-  },
-  ready: {
-    label: 'Ready',
-    className: 'bg-[var(--success-surface)] text-[var(--success-foreground)]',
-    dot: 'bg-[var(--success)]',
-  },
-  error: {
-    label: 'Error',
-    className: 'bg-[color-mix(in_srgb,var(--destructive)_8%,var(--card))] text-[var(--destructive)]',
-    dot: 'bg-[var(--destructive)]',
-  },
-  archived: {
-    label: 'Archived',
-    className: 'bg-[var(--muted)] text-[var(--muted-foreground)]',
-    dot: 'bg-[var(--muted-foreground)]',
-  },
+const STATUS: Record<BookStatus, { label: string; className: string }> = {
+  draft: { label: 'Draft', className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]' },
+  spine_ready: { label: 'Outline', className: 'bg-[var(--inset)] text-[var(--ink-tag)]' },
+  compiling: { label: 'Compiling', className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]' },
+  paused: { label: 'Paused', className: 'bg-[var(--warning-surface)] text-[var(--warning-foreground)]' },
+  ready: { label: 'Ready', className: 'bg-[var(--success-surface)] text-[var(--success-foreground)]' },
+  error: { label: 'Error', className: 'bg-[color-mix(in_srgb,var(--destructive)_8%,var(--card))] text-[var(--destructive)]' },
+  archived: { label: 'Archived', className: 'bg-[var(--muted)] text-[var(--muted-foreground)]' },
+}
+
+const keyOf = (book: Book) => libraryItemKey(book, bookRequestRef(book))
+const sourceOf = (book: Book): ProvenanceKind => book.provenance?.kind ?? (book.group === 'public' ? 'shared' : 'own')
+/** Opened, half read, finished — or still being written. */
+function stageOf(book: Book): string {
+  if (book.status !== 'ready') return 'writing'
+  const percent = book.reading?.percent ?? 0
+  return percent >= 100 ? 'done' : (book.reading?.visited_pages ?? 0) > 0 ? 'doing' : 'new'
 }
 
 export interface BookLibraryProps {
@@ -87,8 +53,12 @@ export interface BookLibraryProps {
   onShareBook?: (book: Book) => void
 }
 
+/**
+ * Every book (docs/design/prototype/learning.html, 「书」): one table, the
+ * chosen book beside it with how far one has read, its quiz and its chapters.
+ */
 export default function BookLibrary({
-  books: allBooks,
+  books,
   loading,
   error,
   onRetry,
@@ -99,394 +69,177 @@ export default function BookLibrary({
   onShareBook,
 }: BookLibraryProps) {
   const { t, i18n } = useTranslation()
-  const { rows: books, control } = useLibraryFilter(allBooks)
-  const [query, setQuery] = useState('')
-  const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
+  const open = (book: Book) => onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')
+  // Most recently read first: the book one is in the middle of leads the list.
+  const rows = useMemo(() => [...books].sort((a, b) => b.updated_at - a.updated_at), [books])
+  const many = useMemo(() => new Set(books.map(book => book.content_workspace_id ?? '')).size > 1, [books])
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase()
-    if (!q) return books
-    return books.filter(b => {
-      const t = (b.title || '').toLowerCase()
-      const d = (b.description || '').toLowerCase()
-      return t.includes(q) || d.includes(q)
-    })
-  }, [books, query])
-
-  // The ready book read most recently, for the "Continue reading" lead.
-  const current = useMemo(
-    () =>
-      books
-        .filter(book => book.status === 'ready' && (book.reading?.visited_pages ?? 0) > 0)
-        .sort((a, b) => b.updated_at - a.updated_at)[0] ?? null,
-    [books],
+  const columns = useMemo<Column<Book>[]>(
+    () => [
+      {
+        key: 'name', header: t('Name'), sort: book => book.title,
+        cell: book => (
+          <NameCell
+            title={
+              <>
+                {book.title || t('Untitled book')}
+                {/* Only the states worth acting on: "Ready" on every row says nothing. */}
+                {book.status !== 'ready' ? <span className={`ml-2 rounded-full px-2 py-0.5 align-middle text-[12px] font-medium ${STATUS[book.status]?.className ?? ''}`}>{t(STATUS[book.status]?.label ?? 'Draft')}</span> : null}
+              </>
+            }
+            detail={[book.provenance && book.provenance.kind !== 'own' ? book.provenance.name : '', book.description, many ? workspaceName(book, t) : ''].filter(Boolean).join(' · ')}
+          />
+        ),
+      },
+      {
+        key: 'read', header: t('Read so far'), phone: 'second', sort: book => book.reading?.percent ?? 0,
+        cell: book => <ProgressCell value={(book.reading?.percent ?? 0) / 100} />,
+      },
+      { key: 'chapters', header: t('Chapters'), align: 'right', hideBelow: 'lg', sort: book => book.chapter_count ?? 0, cell: book => book.chapter_count || '—' },
+      {
+        key: 'last', header: t('Last opened'), align: 'right', phone: 'end', className: 'whitespace-nowrap text-[13px] text-[var(--muted-foreground)]',
+        sort: book => book.updated_at, cell: book => formatRelativeTime(book.updated_at, i18n.language) || '—',
+      },
+    ],
+    [i18n.language, many, t]
   )
-
-  const stats = useMemo(() => {
-    const total = books.length
-    const ready = books.filter(b => b.status === 'ready').length
-    const inProgress = books.filter(
-      b =>
-        b.status === 'compiling' ||
-        b.status === 'paused' ||
-        b.status === 'spine_ready' ||
-        b.status === 'draft'
-    ).length
-    const chapters = books.reduce((acc, b) => acc + (b.chapter_count || 0), 0)
-    return { total, ready, inProgress, chapters }
-  }, [books])
-
-  // Spec 2026-11-02 §3.1: one grouping by where each book comes from.
-  const sections = groupByProvenance(
-    filtered,
-    book => book.provenance ?? { kind: book.group === 'public' ? 'shared' : 'own', name: '' },
-  ).map(group => ({
-    key: group.kind,
-    label: provenanceGroupTitle(group.kind, t),
-    books: group.items,
-  }))
+  const filters = useMemo<ListFilter<Book>[]>(() => {
+    const kinds = [...new Set(books.map(sourceOf))]
+    const workspaces = many ? [...new Set(books.map(book => workspaceName(book, t)))] : []
+    return [
+      {
+        key: 'state', label: t('How far'), any: t('Whatever stage'),
+        options: [
+          { value: 'new', label: t('Not opened yet') },
+          { value: 'doing', label: t('Reading') },
+          { value: 'done', label: t('Finished') },
+          { value: 'writing', label: t('Still being written') },
+        ],
+        test: (book, value) => stageOf(book) === value,
+      },
+      // Spec 2026-11-02 §3.1: by where each book comes from.
+      { key: 'source', label: t('Source'), any: t('All sources'), options: kinds.length > 1 ? kinds.map(kind => ({ value: kind, label: provenanceGroupTitle(kind, t) })) : [], test: (book, value) => sourceOf(book) === value },
+      { key: 'workspace', label: t('Workspace'), any: t('All workspaces'), options: workspaces.map(name => ({ value: name, label: name })), test: (book, value) => workspaceName(book, t) === value },
+    ]
+  }, [books, many, t])
 
   return (
-    <LearningShell
+    <ListPage<Book>
       title={t('Books')}
-      subtitle={t('Generate, browse and study your AI-authored books.')}
       action={
-        // Prototype books.html: the library search sits beside "New book".
-        <>
-          <div className="relative w-full sm:w-[260px]" role="search" aria-label={t('Search books')}>
-            <Search
-              size={14}
-              className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
-            />
-            <input
-              type="search"
-              aria-label={t('Search books')}
-              value={query}
-              onChange={event => setQuery(event.target.value)}
-              placeholder={t('Search books')}
-              className="h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--card)] pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/15"
-            />
-          </div>
-          {canCreate && (
-            <button
-              type="button"
-              onClick={onNewBook}
-              className={pageActionClass('primary')}
-            >
-              <Plus size={14} />
-              {t('New book')}
-            </button>
-          )}
-        </>
-      }
-    >
-      {control && <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-3">{control}</div>}
-      <div>
-        {current && (
-          // Prototype books.html `.bk-hero`: the book being read leads the page.
-          <section aria-label={t('Continue reading')}
-            className="mb-6 flex flex-col gap-5 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5 sm:flex-row sm:items-center">
-            <div className="w-full shrink-0 sm:w-[120px]">
-              <BookCover title={current.title || t('Untitled book')} colorKey={`book:${current.id}`} author="" compact />
-            </div>
-            <div className="min-w-0 flex-1 space-y-2">
-              <p className="text-[12px] text-[var(--muted-foreground)]">{t('Continue reading')}</p>
-              <p className="truncate text-[24px] font-semibold leading-tight text-[var(--foreground)]">{current.title || t('Untitled book')}</p>
-              {current.description && (
-                <p className="line-clamp-1 text-[13px] text-[var(--muted-foreground)]">{current.description}</p>
-              )}
-              <div className="flex max-w-md items-center gap-3">
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--muted)]" aria-hidden>
-                  <div className="h-full rounded-full bg-[var(--brand)]" style={{ width: `${current.reading?.percent ?? 0}%` }} />
-                </div>
-                <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
-                  {t('{{percent}}% read', { percent: current.reading?.percent ?? 0 })} ({current.reading?.visited_pages ?? 0}/{current.reading?.total_pages ?? 0})
-                </span>
-              </div>
-              <button type="button"
-                onClick={() => onSelectBook(bookRequestRef(current), current.content_workspace_id ?? '')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
-                <BookOpen size={14} aria-hidden />
-                {t('Continue reading')}
-              </button>
-            </div>
-            <ChapterQuiz book={current} />
-          </section>
-        )}
-        <Readout
-          className="mb-5 lg:!grid-cols-4"
-          cells={[
-            { key: 'total', label: t('Total books'), value: stats.total },
-            { key: 'ready', label: t('Ready'), value: stats.ready },
-            { key: 'progress', label: t('In progress'), value: stats.inProgress },
-            { key: 'chapters', label: t('Chapters'), value: stats.chapters },
-          ]}
-        />
-
-        {/* Section heading */}
-        <div className="mb-3 flex items-end justify-between">
-          <div>
-            <h2 className="flex flex-wrap items-baseline gap-x-3 text-[17px] font-semibold leading-tight text-[var(--foreground)]">
-              <span>{t('My library')}</span>
-              <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">
-              {t('{{shown}} of {{total}} books', {
-                shown: filtered.length,
-                total: books.length,
-              })}
-              {query ? ` · ${t('matching “{{query}}”', { query })}` : ''}
-              </span>
-            </h2>
-          </div>
-        </div>
-
-        {error && <LearningErrorState message={error} onRetry={onRetry} />}
-        {loading ? (
-          <LearningSkeleton />
-        ) : books.length === 0 ? (
-          error ? null : (
-            <EmptyState onNewBook={canCreate ? onNewBook : undefined} />
-          )
-        ) : filtered.length === 0 ? (
-          <div className="rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_30%,transparent)] px-6 py-12 text-center text-sm text-[var(--muted-foreground)]">
-            {t('No books match “{{query}}”.', { query })}
-          </div>
-        ) : (
-          <div className="space-y-8">
-            {sections.map(section => <section key={section.key}>
-              <h2 className="mb-3 text-sm font-semibold text-[var(--muted-foreground)]">{section.label} · {section.books.length}</h2>
-              <div className={pageGridClass(3)}>
-            {section.books.map(book => {
-              const isPendingDelete = pendingDeleteId === libraryItemKey(book, bookRequestRef(book))
-              const status = STATUS_STYLES[book.status] || STATUS_STYLES.draft
-
-              return (
-                <div
-                  key={libraryItemKey(book, bookRequestRef(book))}
-                  role="button"
-                  tabIndex={0}
-                  onClick={() => onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')}
-                  onKeyDown={event => {
-                    if (event.target !== event.currentTarget) return
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')
-                    }
-                  }}
-                  className="group relative flex cursor-pointer flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] transition-all hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-md"
-                >
-                  {book.can_delete !== false && (
-                    <div className="absolute right-2 top-2 z-10">
-                      <Tooltip label={isPendingDelete ? t('Click again to confirm') : t('Delete book')}>
-                        <button
-                          type="button"
-                          onClick={event => {
-                            event.stopPropagation()
-                            if (isPendingDelete) {
-                              onDeleteBook(book)
-                              setPendingDeleteId(null)
-                            } else {
-                              setPendingDeleteId(libraryItemKey(book, bookRequestRef(book)))
-                            }
-                          }}
-                          aria-label={isPendingDelete ? t('Click again to confirm') : t('Delete book')}
-                          // Permanently visible on touch, where there is no hover
-                          // to reveal it — a control that only appears on hover
-                          // does not exist on a phone.
-                          className={`rounded-xs p-1.5 transition-colors ${
-                            isPendingDelete
-                              ? 'bg-[color-mix(in_srgb,var(--destructive)_12%,transparent)] text-[var(--destructive)]'
-                              : 'text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)] sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100'
-                          }`}
-                        >
-                          <Trash2 size={13} />
-                        </button>
-                      </Tooltip>
-                    </div>
-                  )}
-
-                  {/* Body. Prototype books.html `.bk-card`: the cover names the
-                      book, then its title, the facts, how far one has read and
-                      the way in. */}
-                  <div className="flex flex-1 flex-col gap-2 p-4">
-                    <BookCover
-                      title={book.title || t('Untitled book')}
-                      colorKey={`book:${book.id}`}
-                      author={book.provenance && book.provenance.kind !== 'own' ? book.provenance.name : ''}
-                    />
-                    <WorkspaceLabel row={book} />
-                    <div className="min-w-0 pr-1">
-                      <p className="truncate text-[15px] font-semibold text-[var(--foreground)]">
-                        {book.title || t('Untitled book')}
-                      </p>
-                      <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
-                        {book.description || t('No description yet. Open the book to view its outline.')}
-                      </p>
-                    </div>
-                    <div
-                      role="progressbar"
-                      aria-label={t('Reading progress of {{title}}', { title: book.title || t('Untitled book') })}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      aria-valuenow={book.reading?.percent ?? 0}
-                      className="h-1.5 overflow-hidden rounded-full bg-[var(--muted)]"
-                    >
-                      <div className="h-full rounded-full bg-[var(--brand)]" style={{ width: `${book.reading?.percent ?? 0}%` }} />
-                    </div>
-                    <div className="mt-auto flex items-center justify-between text-[12px] text-[var(--muted-foreground)]">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                        {/* Only the states worth acting on. A "Ready" pill on
-                            every card in a library of ready books is a word
-                            that never varies — and putting it above the title
-                            pushed one card's title lower than its neighbours'.
-                            Down here it joins the other facts and the grid
-                            keeps one baseline. */}
-                        {book.status !== 'ready' && (
-                          <span
-                            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium ${status.className}`}
-                          >
-                            <span className={`h-1.5 w-1.5 rounded-full ${status.dot}`} />
-                            {t(status.label)}
-                          </span>
-                        )}
-                        {book.can_set_visibility && onShareBook ? (
-                          <Tooltip label={t('Change who can read this book')}>
-                            <button type="button" onClick={event => {
-                              event.stopPropagation()
-                              onShareBook(book)
-                            }} className="min-h-6 rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-                              {book.visibility === 'public' ? t('Public') : t('Private')}
-                            </button>
-                          </Tooltip>
-                        ) : book.visibility === 'public' && book.group === 'mine' ? (
-                          <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
-                            {t('Public')}
-                          </span>
-                        ) : book.provenance && book.provenance.kind !== 'own' ? (
-                          <SourceBadge provenance={book.provenance} className="text-[12px]" />
-                        ) : null}
-                        <span className="inline-flex items-center gap-1">
-                          <Layers size={11} />
-                          {t('{{count}} ch', {
-                            count: book.chapter_count || 0,
-                          })}
-                        </span>
-                        <span className="inline-flex items-center gap-1">
-                          <FileText size={11} />
-                          {t('{{count}} pages', {
-                            count: book.page_count || 0,
-                          })}
-                        </span>
-                        {(book.reading?.percent ?? 0) > 0 && (
-                          <span
-                            className="inline-flex items-center gap-1 text-[var(--primary)]"
-                          >
-                            <BookOpen size={11} />
-                            {t('{{percent}}% read', {
-                              percent: book.reading?.percent ?? 0,
-                            })}{' '}
-                            ({book.reading?.visited_pages ?? 0}/
-                            {book.reading?.total_pages ?? 0})
-                          </span>
-                        )}
-                      </div>
-                      <span className="inline-flex items-center gap-1">
-                        <Clock3 size={11} />
-                        {formatRelativeTime(book.updated_at, i18n.language) || '—'}
-                      </span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={e => {
-                        e.stopPropagation()
-                        onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')
-                      }}
-                      className="mt-2 inline-flex items-center justify-center gap-1 rounded-sm bg-[var(--primary)] px-4 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
-                    >
-                      <GraduationCap size={13} />
-                      {/* Reading position is persisted, so the card can say
-                          what opening it will actually do. */}
-                      {book.status === 'draft' || book.status === 'spine_ready'
-                        ? t('Continue setup')
-                        : (book.reading?.visited_pages ?? 0) > 0
-                          ? t('Continue reading')
-                          : t('Start reading')}
-                    </button>
-                  </div>
-                </div>
-              )
-            })}
-              </div>
-            </section>)}
-          </div>
-        )}
-      </div>
-    </LearningShell>
-  )
-}
-
-
-function EmptyState({ onNewBook }: { onNewBook?: () => void }) {
-  const { t } = useTranslation()
-  return (
-    <LearningEmptyState
-      icon={<BookOpen size={28} />}
-      title={t('No books yet')}
-      description={t(
-        'Create your first AI-generated book from a knowledge base, chat selections or simply a topic.'
-      )}
-      action={
-        onNewBook && (
-          <button
-            type="button"
-            onClick={onNewBook}
-            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 text-sm text-[var(--primary-foreground)]"
-          >
-            <Plus size={14} />
+        canCreate ? (
+          <button type="button" onClick={onNewBook} className={pageActionClass('primary')}>
+            <Plus size={16} aria-hidden="true" />
             {t('New book')}
           </button>
-        )
+        ) : null
       }
+      error={error}
+      onRetry={onRetry}
+      loading={loading}
+      label={t('Books')}
+      storageKey="books"
+      rowTestId="book-row"
+      rows={rows}
+      rowKey={keyOf}
+      columns={columns}
+      filters={filters}
+      search={{ placeholder: t('Search books'), text: book => [book.title, book.description, book.provenance?.name] }}
+      onOpen={open}
+      detail={book => <BookDetail book={book} onOpen={() => open(book)} onDelete={onDeleteBook} onShare={onShareBook} />}
+      empty={{
+        icon: <BookOpen size={20} strokeWidth={1.8} aria-hidden="true" />,
+        title: t('No books yet'),
+        description: t('Create your first AI-generated book from a knowledge base, chat selections or simply a topic.'),
+        action: canCreate ? (
+          <button type="button" onClick={onNewBook} className={pageActionClass('primary')}>
+            <Plus size={16} aria-hidden="true" />
+            {t('New book')}
+          </button>
+        ) : undefined,
+      }}
     />
   )
 }
 
-/** Prototype books.html cover: the book's colour, its title, who
- * wrote it when it is not one's own, and a quiet line drawing. */
-function BookCover({ title, colorKey, author, compact = false }: { title: string; colorKey: string; author: string; compact?: boolean }) {
+function BookDetail({ book, onOpen, onDelete, onShare }: { book: Book; onOpen: () => void; onDelete: (book: Book) => void; onShare?: (book: Book) => void }) {
   const { t } = useTranslation()
+  const title = book.title || t('Untitled book')
+  const percent = book.reading?.percent ?? 0
+  const remove = async () => {
+    if (await confirmAction(t('Delete “{{title}}”? This cannot be undone.', { title }), t('Delete book'))) onDelete(book)
+  }
+  return (
+    <div data-testid="book-detail">
+      <DetailHead title={title} meta={[t('Book'), book.provenance && book.provenance.kind !== 'own' ? t('By {{name}}', { name: book.provenance.name }) : '', t(STATUS[book.status]?.label ?? 'Draft')].filter(Boolean).join(' · ')}>
+        <button type="button" onClick={onOpen} className={pageActionClass('primary')}>
+          {/* Reading position is persisted, so the button can say what opening it will do. */}
+          {book.status === 'draft' || book.status === 'spine_ready'
+            ? t('Continue setup')
+            : (book.reading?.visited_pages ?? 0) > 0
+              ? t('Continue reading')
+              : t('Start reading')}
+        </button>
+        <MoreMenu
+          label={t('More actions')}
+          items={[
+            book.can_set_visibility && onShare && { key: 'share', label: t('Change who can read this book'), icon: <Share2 size={15} aria-hidden="true" />, onSelect: () => onShare(book) },
+            book.can_delete !== false && { key: 'delete', label: t('Delete book'), icon: <Trash2 size={15} aria-hidden="true" />, danger: true, onSelect: () => void remove() },
+          ]}
+        />
+      </DetailHead>
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-soft)] px-5 py-3 text-[13px] text-[var(--muted-foreground)] empty:hidden">
+        {book.visibility === 'public' ? <span className="rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium">{t('Public')}</span> : null}
+        {book.provenance && book.provenance.kind !== 'own' ? <SourceBadge provenance={book.provenance} className="text-[12px]" /> : null}
+      </div>
+      <DetailSection title={t('Read so far')} note={`${percent}%`}>
+        <div role="progressbar" aria-label={t('Reading progress of {{title}}', { title })} aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent} className="h-1.5 overflow-hidden rounded-full bg-[var(--muted)]">
+          <span className="block h-full rounded-full bg-[var(--brand)]" style={{ width: `${percent}%` }} />
+        </div>
+        <p className="mt-2 text-[13px] text-[var(--muted-foreground)]">
+          {t('{{done}} of {{total}} pages opened', { done: book.reading?.visited_pages ?? 0, total: book.reading?.total_pages ?? book.page_count ?? 0 })}
+        </p>
+      </DetailSection>
+      <BookChapters key={keyOf(book)} book={book} />
+      <DetailSection title={t('About it')}>
+        <div className="flex gap-3.5">
+          <BookCover title={title} colorKey={`book:${book.id}`} />
+          <p className="min-w-0 flex-1 text-[13px] leading-relaxed text-[var(--ink-secondary)]">{book.description || t('No description yet. Open the book to view its outline.')}</p>
+        </div>
+      </DetailSection>
+    </div>
+  )
+}
+
+/** A small cover in the book's own colour. */
+function BookCover({ title, colorKey }: { title: string; colorKey: string }) {
   return (
     <div
       data-testid="book-cover"
       aria-hidden
-      className={`relative overflow-hidden rounded-lg ${compact ? 'h-[150px] sm:h-[160px]' : 'h-[150px]'}`}
+      className="relative h-[108px] w-[80px] shrink-0 overflow-hidden rounded-xs"
       style={{ background: `color-mix(in srgb, ${itemTone(colorKey)} 16%, var(--card))`, color: `color-mix(in srgb, ${itemTone(colorKey)} 45%, var(--foreground))` }}
     >
-      <span className="absolute inset-y-0 left-0 w-2 bg-[color-mix(in_srgb,currentColor_12%,transparent)]" />
-      <p className={`line-clamp-3 pl-6 pt-4 font-semibold leading-snug ${compact ? 'pr-4 text-[15px]' : 'pr-10 text-[18px]'}`}>{title}</p>
-      {author && (
-        <p className="absolute bottom-3 left-6 text-[12px] opacity-75">{t('By {{name}}', { name: author })}</p>
-      )}
-      <svg className="absolute bottom-0 right-0 opacity-40" width="96" height="96" viewBox="0 0 96 96" fill="none">
-        <path d="M20 96 96 20M44 96 96 44M68 96l28-28" stroke="currentColor" strokeWidth="1.4" />
-        <circle cx="62" cy="62" r="24" stroke="currentColor" strokeWidth="1.4" />
-      </svg>
+      <span className="absolute inset-y-0 left-0 w-1.5 bg-[color-mix(in_srgb,currentColor_12%,transparent)]" />
+      <p className="line-clamp-4 py-3 pl-4 pr-2 text-[12px] font-semibold leading-snug">{title}</p>
     </div>
   )
 }
 
 type QuizMark = 'right' | 'wrong' | 'answered' | 'todo'
 
-/** Prototype books.html `.bk-hero`: the reading chapter's quiz, a mark per question. */
-function ChapterQuiz({ book }: { book: Book }) {
+/** Its chapters, each a way in, and the reading chapter's quiz with a mark per question. */
+function BookChapters({ book }: { book: Book }) {
   const { t } = useTranslation()
   const [marks, setMarks] = useState<QuizMark[]>([])
+  const [pages, setPages] = useState<Page[]>([])
   const pageId = book.reading?.current_page_id ?? ''
   useEffect(() => {
-    if (!pageId) return
     let alive = true
     bookApi
       .get(bookRequestRef(book), { workspaceId: book.content_workspace_id ?? undefined })
       .then(detail => {
+        if (alive) setPages((detail.pages ?? []).filter(item => item.title))
         const page = (detail.pages ?? []).find(item => item.id === pageId)
         const attempts = detail.progress?.quiz_attempts ?? []
         const next: QuizMark[] = []
@@ -507,7 +260,6 @@ function ChapterQuiz({ book }: { book: Book }) {
       alive = false
     }
   }, [book, pageId])
-  if (marks.length === 0) return null
   const tone: Record<QuizMark, string> = {
     right: 'bg-[var(--success-surface)] text-[var(--success-foreground)]',
     wrong: 'bg-[color-mix(in_srgb,var(--destructive)_12%,var(--card))] text-[var(--destructive)]',
@@ -515,19 +267,37 @@ function ChapterQuiz({ book }: { book: Book }) {
     todo: 'border border-dashed border-[var(--border-hover)]',
   }
   return (
-    <div className="shrink-0 space-y-2 border-t border-[var(--border-soft)] pt-4 sm:w-[230px] sm:border-l sm:border-t-0 sm:pl-6 sm:pt-0">
-      <p className="text-[12px] text-[var(--muted-foreground)]">{t("This chapter's quiz")}</p>
-      <ul aria-label={t("This chapter's quiz")} className="flex flex-wrap gap-1.5">
-        {marks.map((mark, index) => (
-          <li key={index} title={mark === 'todo' ? t('Not answered yet') : undefined}
-            className={`grid h-7 min-w-[34px] place-items-center rounded-tag px-2 text-[12px] font-medium ${tone[mark]}`}>
-            {mark === 'right' ? t('Right') : mark === 'wrong' ? t('Wrong') : ''}
-          </li>
-        ))}
-      </ul>
-      {marks.includes('wrong') && (
-        <p className="text-[12px] text-[var(--muted-foreground)]">{t('Wrong answers went to your mistakes in Practice.')}</p>
-      )}
-    </div>
+    <>
+      {marks.length > 0 ? (
+        <DetailSection title={t("This chapter's quiz")}>
+          <ul aria-label={t("This chapter's quiz")} className="flex flex-wrap gap-1.5">
+            {marks.map((mark, index) => (
+              <li key={index} title={mark === 'todo' ? t('Not answered yet') : undefined}
+                className={`grid h-7 min-w-[34px] place-items-center rounded-tag px-2 text-[12px] font-medium ${tone[mark]}`}>
+                {mark === 'right' ? t('Right') : mark === 'wrong' ? t('Wrong') : ''}
+              </li>
+            ))}
+          </ul>
+          {marks.includes('wrong') && (
+            <p className="mt-2 text-[12px] text-[var(--muted-foreground)]">{t('Wrong answers went to your mistakes in Practice.')}</p>
+          )}
+        </DetailSection>
+      ) : null}
+      {pages.length > 0 ? (
+        <DetailSection title={t('Chapters')} note={pages.length}>
+          <ol className="space-y-0.5">
+            {pages.map(page => (
+              <li key={page.id}>
+                <Link href={bookRoute(bookRequestRef(book), page.id, book.content_workspace_id ?? '')} aria-current={page.id === pageId ? 'true' : undefined}
+                  className="-mx-2 flex items-center gap-2.5 rounded-sm px-2 py-1.5 text-[13px] hover:bg-[var(--surface-hover)] aria-[current]:font-medium aria-[current]:text-[var(--primary)]">
+                  <span className="min-w-0 flex-1 truncate">{page.title}</span>
+                  {page.status !== 'ready' && page.status !== 'partial' ? <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">{t('Still being written')}</span> : null}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </DetailSection>
+      ) : null}
+    </>
   )
 }

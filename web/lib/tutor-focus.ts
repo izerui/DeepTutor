@@ -56,3 +56,19 @@ export function onOpenTutor(run: (request: TutorRequest & { toggle?: boolean }) 
   window.addEventListener(OPEN_EVENT, listen);
   return () => window.removeEventListener(OPEN_EVENT, listen);
 }
+
+/** What the learner marked on the page; what they typed in a field does not count. */
+export function selectedText(): string {
+  const selection = window.getSelection();
+  if (!selection || selection.isCollapsed) return "";
+  const node = selection.anchorNode;
+  const element = node instanceof Element ? node : node?.parentElement;
+  if (!element?.closest("main") || element.closest("input, textarea, [contenteditable='true']")) return "";
+  return selection.toString().trim();
+}
+
+/** The tutor column of a study page, when there is room for it on screen. */
+export function visibleTutorPane(): HTMLElement | null {
+  const pane = document.querySelector<HTMLElement>("[data-tutor-pane]");
+  return pane && pane.getClientRects().length ? pane : null;
+}

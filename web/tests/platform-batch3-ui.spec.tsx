@@ -43,13 +43,11 @@ vi.mock("@/lib/tasks-api", async () => ({
   ...(await vi.importActual<typeof import("@/lib/tasks-api")>("@/lib/tasks-api")),
   ...tasks,
 }));
-vi.mock("@/components/catalog/MyListings", () => ({ MyListings: () => null }));
 vi.mock("@/components/catalog/AdminNav", () => ({ usePendingReviews: () => 0 }));
 
 import { AnnouncementsPanel } from "@/components/catalog/Announcements";
 import LearnerReportPage from "@/components/catalog/LearnerReport";
 import LearnerHome from "@/components/home/LearnerHome";
-import { PublishedSection } from "@/components/learning/MyLearningSections";
 import { notificationText } from "@/components/notifications/NotificationBell";
 import type { ContentAnnouncement, LearnerReport, LearnerRow } from "@/lib/catalog-api";
 import type { AppNotification } from "@/lib/notifications-api";
@@ -261,13 +259,6 @@ it("shows the newest announcements on the home, each linking to its course or pa
   expect(within(block).getByText("Lab on Friday.")).toBeTruthy();
   expect(within(block).getByRole("link", { name: "Physics" }).getAttribute("href")).toBe("/tasks?course=crs_1");
   expect(within(block).getByRole("link", { name: "Algebra" }).getAttribute("href")).toBe("/market/item?kind=mastery_path&id=tpl_1");
-});
-
-it("has no learners-who-need-attention list beside what one published", async () => {
-  workbench.getWorkbench.mockResolvedValue({ role: "learner", sent: [] });
-  render(<PublishedSection />);
-  expect(await screen.findByRole("heading", { name: "What I published" })).toBeTruthy();
-  expect(screen.queryByRole("heading", { name: /need attention/ })).toBeNull();
 });
 
 it("words a content announcement notification", () => {

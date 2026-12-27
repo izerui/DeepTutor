@@ -110,8 +110,6 @@ beforeEach(() => {
   catalog.listMyListings.mockResolvedValue([]);
 });
 
-
-
 it("registers without an invite and never lands on the classes", async () => {
   search.value = "invite=tok_1";
   auth.fetchAuthStatus.mockResolvedValue({ authenticated: false });
@@ -141,23 +139,6 @@ const task = (over: Partial<MyTask>): MyTask => ({
   id: "t", kind: "note", title: "T", description: "", target_id: "", target_title: "", settings: {},
   status: "published", created_at: 1, updated_at: 1, published_at: 1,
   course_id: "", course_title: "", total: 0, completed: 0, target_available: true, ...over,
-});
-
-it("shows courses only: what one joined and what one made, with no separate list of lessons", async () => {
-  tasks.listMyTasks.mockResolvedValue([task({ id: "t1", title: "Essay", course_id: "c1", course_title: "Waves" })]);
-  tasks.listMyCourses.mockResolvedValue([{ id: "c1", title: "Waves", status: "draft", task_count: 1, updated_at: 1 }]);
-  // The older ``/tasks?tab=tasks`` moves on to one's own courses at /mine.
-  search.value = "tab=tasks";
-  const old = render(<TasksHub />);
-  await waitFor(() => expect(replace).toHaveBeenCalledWith("/mine?tab=tasks"));
-  old.unmount();
-  search.value = "";
-  render(<TasksHub part="made" />);
-  expect(screen.getByRole("heading", { name: "What I made" })).toBeTruthy();
-  expect(await screen.findByText("Waves")).toBeTruthy();
-  expect(screen.getByText("Draft · 1 lessons")).toBeTruthy();
-  expect(screen.queryByText("Essay")).toBeNull();
-  expect(screen.queryByRole("tab", { name: "Tasks" })).toBeNull();
 });
 
 const detail = (over: Partial<TaskDetail>): TaskDetail => ({

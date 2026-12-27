@@ -439,9 +439,14 @@ class ListingService:
         keys = [(r["kind"], r["item_id"]) for r in rows]
         counts = enrollment.joined_counts(keys)
         recent = enrollment.recent_joins(keys)
+        daily = enrollment.joins_by_day(keys)
         # Polish batch §2: how many came in over the last week, beside how many are in.
         return [
-            {**describe(r, learners=counts[(r["kind"], r["item_id"])]), "recent_learners": recent[(r["kind"], r["item_id"])]}
+            {
+                **describe(r, learners=counts[(r["kind"], r["item_id"])]),
+                "recent_learners": recent[(r["kind"], r["item_id"])],
+                "joins_by_day": daily[(r["kind"], r["item_id"])],
+            }
             for r in rows
         ]
 

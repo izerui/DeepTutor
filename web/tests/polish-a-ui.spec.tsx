@@ -54,7 +54,6 @@ vi.mock("@/components/catalog/Announcements", () => ({ AnnouncementsPanel: () =>
 
 import AuthorProfile from "@/components/catalog/AuthorProfile";
 import MarketBrowser from "@/components/catalog/MarketBrowser";
-import { MyListings } from "@/components/catalog/MyListings";
 import { ReviewDetail } from "@/components/catalog/ReviewDesk";
 import { resetTaxonomyCache } from "@/components/catalog/useTaxonomy";
 import { notificationText } from "@/components/notifications/NotificationBell";
@@ -62,12 +61,10 @@ import PracticeSetsHub from "@/components/practice-sets/PracticeSetsHub";
 import { TakeSet } from "@/components/practice-sets/TakeSet";
 import { DeleteAccountCard } from "@/components/profile/DeleteAccountCard";
 import { TopicAtlas } from "@/components/space/learning/TopicAtlas";
-import { CourseAuthorView, LearnerCourses } from "@/components/tasks/Courses";
 import TasksHub from "@/components/tasks/TasksHub";
 import type { CatalogEntry } from "@/lib/catalog-api";
 import type { AppNotification } from "@/lib/notifications-api";
 import type { AssignedSet, TakeView } from "@/lib/practice-sets-api";
-import type { AssignedCourse } from "@/lib/tasks-api";
 
 const entry = (over: Partial<CatalogEntry> = {}): CatalogEntry => ({
   kind: "practice_set", id: "ps_1", owner_id: "u_tina", status: "listed", title: "Arithmetic", summary: "Add.",
@@ -135,25 +132,15 @@ it("shows one's last attempt of a set that went read-only, with nothing to submi
   expect(screen.queryByRole("button", { name: "Answer again" })).toBeNull();
 });
 
-it("marks a course its author took out of the market, still studied", async () => {
-  const course: AssignedCourse = {
-    id: "c1", title: "Algebra", description: "", provenance: { kind: "shared", name: "tina" }, published_at: 1,
-    unavailable: null, unlisted: true, tasks: [],
-  } as AssignedCourse;
-  tasks.listAssignedCourses.mockResolvedValue([course]);
-  render(<LearnerCourses courseId={null} onOpenTask={() => undefined} />);
-  expect((await screen.findByTestId("withdrawn-badge")).textContent).toBe("Taken out of the market by its author");
-  expect(screen.queryByTestId("course-unavailable")).toBeNull();
-});
-
 it("lists paths one joined that went, read-only, with how far one got", () => {
   render(
     <TopicAtlas topics={[]} loading={false} error={null} onRetry={() => undefined}
       unavailableTopics={[{ path_id: "assigned_t1", template_id: "t1", name: "Calculus", unavailable: "taken_down",
         objectives: 3, mastered: 1, updated_at: 1 }]} />,
   );
+  expect(within(screen.getByTestId("mastery-row")).getByText("Taken down")).toBeTruthy();
   const card = screen.getByTestId("unavailable-topic");
-  expect(within(card).getByText("Taken down")).toBeTruthy();
+  expect(within(card).getByText("This was taken down. Your learning records are kept.")).toBeTruthy();
   expect(within(card).getByText("1 of 3 objectives mastered")).toBeTruthy();
   expect(within(card).queryByRole("link")).toBeNull();
 });
@@ -168,7 +155,7 @@ it("words join notifications per item and day, and the author-left withdrawal", 
   );
 });
 
-it("shows who joined in the last 7 days on the author page and in My listings", async () => {
+it("shows who joined in the last 7 days on the author page", async () => {
   search.value = "id=u_tina";
   catalog.getAuthor.mockResolvedValue({
     id: "u_tina", name: "tina", role: "learner", learners: 5, recent_learners: 2, item_count: 1, rating: null,
@@ -177,10 +164,6 @@ it("shows who joined in the last 7 days on the author page and in My listings", 
   render(<AuthorProfile />);
   expect((await screen.findByTestId("author-recent-learners")).textContent).toBe("2");
   expect(screen.getByTestId("card-recent-learners").textContent).toBe("2 joined in the last 7 days");
-
-  catalog.listMyListings.mockResolvedValue([entry({ recent_learners: 0 })]);
-  render(<MyListings />);
-  expect((await screen.findByTestId("listing-recent-learners")).textContent).toBe("0 joined in the last 7 days");
 });
 
 // ── §3 ────────────────────────────────────────────────────
@@ -236,13 +219,7 @@ it("invites the first content when the market is empty", async () => {
   expect(within(empty).getByRole("link", { name: "Create a practice set" }).getAttribute("href")).toBe("/practice-sets?tab=mine");
 });
 
-it("leads an empty Learning tab and an empty joined-sets list to the market", async () => {
-  tasks.listAssignedTasks.mockResolvedValue([]);
-  tasks.listAssignedCourses.mockResolvedValue([]);
-  render(<TasksHub />);
-  const learning = await screen.findByTestId("learning-courses-empty");
-  expect(within(learning).getByRole("link", { name: "Find a course in the market" }).getAttribute("href")).toBe("/market?kind=course");
-
+it("leads an empty joined-sets list to the market", async () => {
   search.value = "tab=joined";
   sets.listMySets.mockResolvedValue([]);
   sets.listAssigned.mockResolvedValue([]);
@@ -251,16 +228,6 @@ it("leads an empty Learning tab and an empty joined-sets list to the market", as
   expect(within(joined).getByRole("link", { name: "Find practice sets in the market" }).getAttribute("href")).toBe(
     "/market?kind=practice_set",
   );
-});
-
-it("leads an empty Created tab to the title field without a duplicate create button", async () => {
-  tasks.listMyCourses.mockResolvedValue([]);
-  tasks.listMyTasks.mockResolvedValue([]);
-  render(<CourseAuthorView isAdmin={false} />);
-  const empty = await screen.findByTestId("created-courses-empty");
-  expect(within(empty).getByText("You have not created a course yet. Give it a title, then add lessons.")).toBeTruthy();
-  expect(within(empty).queryByRole("button")).toBeNull();
-  expect(screen.getByPlaceholderText("New course title")).toBeTruthy();
 });
 
 // Prototype practice-sets.html: a joined set's card — face, serif title, its

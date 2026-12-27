@@ -14,11 +14,13 @@ const api = vi.hoisted(() => ({
 }));
 
 // Platform batch 1: the market listing has its own fetches and its own spec.
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), usePathname: () => "/learning/mastery", useSearchParams: () => new URLSearchParams() }));
 vi.mock("@/components/catalog/ListingPanel", () => ({
   ListingPanel: ({ kind, itemId }: { kind: string; itemId: string }) => <div data-testid="listing-panel">{`${kind}:${itemId}`}</div>,
 }));
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
+    i18n: { language: "en" },
     t: (key: string, values?: Record<string, unknown>) =>
       key.replace(/{{(\w+)}}/g, (_match, name: string) => String(values?.[name] ?? "")),
   }),
@@ -32,10 +34,7 @@ vi.mock("@/lib/teaching-api", async (original) => ({
 import { TeachingApiError } from "@/lib/teaching-api";
 import { PublishTemplateDialog } from "@/components/space/learning/PublishTemplateDialog";
 import { ManagePathDialog } from "@/components/space/learning/ManagePathDialog";
-import {
-  AuthorCardActions,
-  UnlistedAuthorTemplates,
-} from "@/components/space/learning/AuthorCardActions";
+import { TopicAtlas } from "@/components/space/learning/TopicAtlas";
 
 function template(overrides: Partial<AuthorTemplate> = {}): AuthorTemplate {
   return {
@@ -300,28 +299,24 @@ it("lets an administrator withdraw another author's path but not list it", async
   expect(screen.getByRole("button", { name: "Archive" })).toBeVisible();
 });
 
-it("offers publishing only on an own card; other authors' paths are manage-only with a reason", () => {
+it("offers publishing only on an own path; other authors' paths are manage-only with a reason", () => {
   const onManage = vi.fn();
+  const onPublish = vi.fn();
   render(
-    <>
-      <AuthorCardActions
-        topic={topic()}
-        template={template({ current_revision: 2, assigned_count: 3, status: "published" })}
-        onPublish={vi.fn()}
-        onManage={onManage}
-      />
-      <UnlistedAuthorTemplates
-        templates={[template({ id: "tpl_tom", is_owner: false, owner_name: "tom", title: "Optics" })]}
-        onManage={onManage}
-      />
-    </>,
+    <TopicAtlas
+      topics={[{ ...topic(), metadata: { status: "active", goal: "", description: "" }, reviews: [], updated_at: 1, map: { complete: false, due_reviews: 0, counts: { mastered: 0, learning: 0, new: 1, total: 1 }, modules: [] } } as unknown as MasteryTopic]} loading={false} error={null} onRetry={vi.fn()}
+      authorTemplates={[template({ current_revision: 2, assigned_count: 3, status: "published" })]}
+      unlistedTemplates={[template({ id: "tpl_tom", is_owner: false, owner_name: "tom", title: "Optics" })]}
+      onPublish={onPublish} onManage={onManage}
+    />,
   );
   expect(screen.getByText(/Published v2/)).toBeVisible();
-  expect(screen.getAllByRole("button", { name: "Publish update" })).toHaveLength(1);
-  const others = screen.getByRole("region", { name: "Other authors' paths" });
-  expect(within(others).queryByRole("button", { name: /Publish/ })).toBeNull();
-  expect(within(others).getByText(/Only tom can edit and publish this path/)).toBeVisible();
-  fireEvent.click(within(others).getByRole("button", { name: "Manage path" }));
+  fireEvent.click(screen.getByRole("button", { name: "Publish update" }));
+  expect(onPublish).toHaveBeenCalledTimes(1);
+  fireEvent.click(screen.getAllByTestId("mastery-row")[1]);
+  expect(screen.queryByRole("button", { name: /Publish/ })).toBeNull();
+  expect(screen.getByText(/Only tom can edit and publish this path/)).toBeVisible();
+  fireEvent.click(screen.getByRole("button", { name: "Manage path" }));
   expect(onManage.mock.calls[0][0].id).toBe("tpl_tom");
 });
 

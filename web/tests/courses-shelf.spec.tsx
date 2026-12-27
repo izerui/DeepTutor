@@ -64,8 +64,9 @@ describe("courses shelf", () => {
     ] as never);
     render(<CoursesShelf />);
 
-    expect(await screen.findByText(/Materials/)).toHaveTextContent(/^Materials 1$/);
-    expect(screen.getByText(/Conversations/)).toHaveTextContent(/^Conversations 0$/);
+    const card = await screen.findByTestId("subject-card");
+    const counts = within(card).getAllByRole("definition").map((value) => `${value.previousElementSibling?.textContent} ${value.textContent}`);
+    expect(counts).toEqual(["Materials 1", "Conversations 0", "Not right yet 0"]);
   });
 });
 
@@ -84,8 +85,8 @@ describe("subject card", () => {
     render(<CoursesShelf />);
 
     const card = await screen.findByTestId("subject-card");
-    expect(await within(card).findByText("Learning path 5 / 12")).toBeTruthy();
-    expect(within(card).getByText("42%")).toBeTruthy();
+    expect(await within(card).findByText("Limits")).toBeTruthy();
+    expect(within(card).getAllByText("5 / 12")).toHaveLength(2);
     expect(within(card).getByText("Recommended next")).toBeTruthy();
     expect(within(card).getByText("2 reviews due")).toBeTruthy();
     expect(within(card).getByRole("link", { name: "Start studying this subject" }).getAttribute("href")).toBe("/courses/c1");
@@ -130,11 +131,16 @@ describe("subject card menu", () => {
 
     fireEvent.click(screen.getByRole("menuitem", { name: /Archive subject/ }));
     await waitFor(() => expect(api.updateCourse).toHaveBeenCalledWith("c1", { status: "archived" }));
+    expect(await within(screen.getByTestId("subject-row")).findByText("Archived")).toBeTruthy();
 
-    fireEvent.click(within(card).getByRole("button", { name: "Subject actions" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: /Delete subject/ }));
-    expect(api.deleteCourse).not.toHaveBeenCalled();
-    fireEvent.click(within(screen.getByRole("alertdialog")).getByRole("button", { name: "Delete subject" }));
+    const confirm = vi.spyOn(window, "confirm").mockReturnValueOnce(false).mockReturnValueOnce(true);
+    for (const times of [1, 2]) {
+      expect(api.deleteCourse).not.toHaveBeenCalled();
+      fireEvent.click(within(screen.getByTestId("subject-card")).getByRole("button", { name: "Subject actions" }));
+      fireEvent.click(screen.getByRole("menuitem", { name: /Delete subject/ }));
+      await waitFor(() => expect(confirm).toHaveBeenCalledTimes(times));
+    }
+    confirm.mockRestore();
     await waitFor(() => expect(api.deleteCourse).toHaveBeenCalledWith("c1"));
   });
 });

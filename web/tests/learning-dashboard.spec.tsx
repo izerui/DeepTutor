@@ -47,7 +47,6 @@ vi.mock('@/lib/api', () => ({
 }))
 vi.mock('@/lib/tasks-api', () => ({ getHome: vi.fn(() => Promise.resolve({ joined: [] })) }))
 vi.mock('@/lib/workbench-api', () => ({ getWorkbench: vi.fn(() => Promise.resolve({ role: 'learner', sent: [] })) }))
-vi.mock('@/components/catalog/MyListings', () => ({ MyListings: () => null }))
 vi.mock('@/hooks/useChatWorkspaces', () => ({ useChatWorkspaces: () => ({
   workspaces: [{ workspace_id: 'ws_a', display_name: 'Physics', kind: 'workspace', status: 'ready' }], error: ''
 }) }))

@@ -2176,6 +2176,33 @@ input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]).rou
 .dt-panel-in { animation: dt-panel-in 0.22s var(--ease); }
 @keyframes dt-panel-in { from { transform: translateX(100%); } }
 @media (prefers-reduced-motion: reduce) { .dt-fade-in, .dt-panel-in { animation: none; } }
+/* A form that brings its own frame, inside a panel or detail that already is one. */
+.dt-plain-panel > section { border: 0 !important; padding: 0 !important; }
+
+/* Where something is studied (prototype study.html): text, contents to its left, the tutor beside it. */
+.dt-study { display: grid; height: 100%; min-height: 0; grid-template-columns: minmax(0, 1fr); }
+.dt-study-tutor { display: none; min-height: 0; flex-direction: column; border-left: 1px solid var(--border-soft); background: var(--card); }
+@media (min-width: 1181px) {
+  .dt-study[data-tutor] { grid-template-columns: minmax(0, 1fr) 344px; }
+  .dt-study-tutor { display: flex; }
+  .dt-study .dt-study-ask { display: none; }
+}
+.dt-study-body { display: grid; align-items: start; gap: 16px 20px; }
+.dt-study-contents { font-size: 13px; }
+@media (min-width: 861px) {
+  .dt-study-body { grid-template-columns: 176px minmax(0, 1fr); }
+  .dt-study-contents { position: sticky; top: 16px; max-height: calc(100dvh - 140px); overflow-y: auto; }
+}
+.dt-study-steps { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.dt-study-steps li { flex: 1 1 0; min-width: 84px; }
+.dt-study-steps button { display: block; width: 100%; padding: 2px 0 4px; text-align: left; font-size: 12px; color: var(--muted-foreground); }
+.dt-study-steps button:not(:disabled):hover span { color: var(--foreground); }
+.dt-study-steps i { display: block; height: 5px; margin-bottom: 6px; border-radius: 999px; background: var(--muted); transition: background-color .2s var(--ease); }
+.dt-study-steps span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dt-study-steps [data-state="done"] i { background: var(--brand); }
+.dt-study-steps [data-state="now"] i { background: linear-gradient(90deg, var(--brand) 45%, var(--muted) 45%); }
+.dt-study-steps [data-state="now"] span { font-weight: 600; color: var(--foreground); }
+
 /* Stacked columns (prototype `.schart`). */
 .dt-chart-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; }
 .dt-chart-legend button { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-secondary); border-radius: 4px; }

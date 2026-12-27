@@ -55,7 +55,6 @@ vi.mock("@/components/tasks/LearnerLessonDetail", () => ({
     </div>
   ),
 }));
-vi.mock("@/components/catalog/MyListings", () => ({ MyListings: () => null }));
 vi.mock("@/components/catalog/AdminNav", () => ({ usePendingReviews: () => 0, AdminNav: () => null }));
 vi.mock("@/components/catalog/ListingPanel", () => ({ ListingPanel: () => null }));
 vi.mock("@/components/catalog/Announcements", () => ({ AnnouncementsPanel: () => null }));
@@ -69,9 +68,7 @@ import LearnerHome from "@/components/home/LearnerHome";
 import { authorTaskHref } from "@/components/home/task-links";
 import { notificationText } from "@/components/notifications/NotificationBell";
 import PracticeSetsHub from "@/components/practice-sets/PracticeSetsHub";
-import { CourseAuthorView } from "@/components/tasks/Courses";
 import { activeLearners, HandOverPanel } from "@/components/tasks/HandOver";
-import TasksHub from "@/components/tasks/TasksHub";
 import type { UserRecord } from "@/lib/admin-api";
 import type { CatalogEntry } from "@/lib/catalog-api";
 import type { AppNotification } from "@/lib/notifications-api";
@@ -221,38 +218,6 @@ it("hands over only to active learners, after confirming", async () => {
   expect(handOver).toHaveBeenCalledWith("u_zoe");
 });
 
-it("offers administrators to hand a course over and shows the server's reason", async () => {
-  auth.value = administrator;
-  admin.listUsers.mockResolvedValue([user({ id: "u_zoe", username: "zoe" })]);
-  tasks.listMyCourses.mockResolvedValue([{ id: "crs_1", title: "Physics", status: "published", task_count: 0, updated_at: 1 }]);
-  tasks.listMyTasks.mockResolvedValue([]);
-  tasks.getCourse.mockResolvedValue({ id: "crs_1", title: "Physics", description: "", status: "published", published_at: 1, tasks: [] });
-  tasks.handOverCourse.mockRejectedValueOnce(new Error("Choose an active learner."));
-  render(<CourseAuthorView isAdmin />);
-  fireEvent.click(await screen.findByRole("button", { name: /Physics/ }));
-  const panel = await screen.findByTestId("hand-over");
-  fireEvent.change(await within(panel).findByRole("combobox", { name: "Learner" }), { target: { value: "u_zoe" } });
-  fireEvent.click(within(panel).getByRole("button", { name: "Hand over" }));
-  expect(await within(panel).findByRole("alert")).toBeTruthy();
-  expect(tasks.handOverCourse).toHaveBeenCalledWith("crs_1", "u_zoe");
-
-  tasks.handOverCourse.mockResolvedValueOnce({ course: { id: "crs_1", owner_user_id: "u_zoe" } });
-  tasks.listMyCourses.mockResolvedValue([]);
-  fireEvent.click(within(panel).getByRole("button", { name: "Hand over" }));
-  await waitFor(() => expect(screen.queryByTestId("course-editor")).toBeNull());
-});
-
-it("offers no hand-over to learners", async () => {
-  tasks.listMyCourses.mockResolvedValue([{ id: "crs_1", title: "Physics", status: "draft", task_count: 0, updated_at: 1 }]);
-  tasks.listMyTasks.mockResolvedValue([]);
-  tasks.getCourse.mockResolvedValue({ id: "crs_1", title: "Physics", description: "", status: "draft", published_at: null, tasks: [] });
-  render(<CourseAuthorView isAdmin={false} />);
-  fireEvent.click(await screen.findByRole("button", { name: /Physics/ }));
-  await screen.findByTestId("course-editor");
-  expect(screen.queryByTestId("hand-over")).toBeNull();
-  expect(admin.listUsers).not.toHaveBeenCalled();
-});
-
 // ── #6 ──
 
 const joinedHome = home({
@@ -321,25 +286,6 @@ it("sends /start?task= to one's own task or to the courses one joined", async ()
   search.value = "task=t_other";
   render(<HomeRoute />);
   await waitFor(() => expect(router.replace).toHaveBeenCalledWith("/tasks?tab=joined&task=t_other"));
-});
-
-it("opens the task of a joined course from ?tab=joined&task=", async () => {
-  search.value = "tab=joined&task=t_other";
-  tasks.listAssignedTasks.mockResolvedValue([]);
-  tasks.getAssignedTask.mockResolvedValue({ key: "t_other", title: "Lab report" } as AssignedTask);
-  render(<TasksHub />);
-  expect(await screen.findByText("open Lab report")).toBeTruthy();
-  expect(tasks.getAssignedTask).toHaveBeenCalledWith("t_other");
-});
-
-it("recounts a course's done tasks once a task in it is finished", async () => {
-  search.value = "tab=joined&task=t_other";
-  tasks.listAssignedTasks.mockResolvedValue([]);
-  tasks.getAssignedTask.mockResolvedValue({ key: "t_other", title: "Lab report" } as AssignedTask);
-  render(<TasksHub />);
-  fireEvent.click(await screen.findByRole("button", { name: "finish Lab report" }));
-  // The course cards read the courses again, so their "done" count follows.
-  await waitFor(() => expect(tasks.listAssignedCourses).toHaveBeenCalledTimes(2));
 });
 
 // ── #9 ──

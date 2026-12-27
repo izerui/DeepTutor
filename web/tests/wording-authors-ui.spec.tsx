@@ -41,7 +41,6 @@ vi.mock("@/lib/book-api", () => ({ bookApi: { list: vi.fn(() => Promise.resolve(
 vi.mock("@/lib/workbench-api", () => ({
   getWorkbench: vi.fn(() => Promise.resolve({ sent: [] })), getMyAiUsage: vi.fn(() => Promise.resolve(null)),
 }));
-vi.mock("@/components/catalog/MyListings", () => ({ MyListings: () => null }));
 vi.mock("@/components/catalog/Announcements", () => ({ AnnouncementsPanel: () => null }));
 vi.mock("@/components/home/AiUsage", () => ({ AiUsageNote: () => null }));
 
@@ -51,7 +50,6 @@ import MarketBrowser from "@/components/catalog/MarketBrowser";
 import { resetTaxonomyCache } from "@/components/catalog/useTaxonomy";
 import LearnerHome from "@/components/home/LearnerHome";
 import { destinationFor } from "@/components/layout/nav-model";
-import TasksHub from "@/components/tasks/TasksHub";
 import type { AuthorPage, CatalogEntry } from "@/lib/catalog-api";
 import type { AssignedTask, TaskDetail } from "@/lib/tasks-api";
 import en from "../locales/en/app.json";
@@ -97,50 +95,6 @@ it("names the courses page My courses, under My learning, and keeps its route", 
   expect(entryOf?.label).toBe("My courses");
   expect(entryOf?.area).toBe("learning");
   expect(destinationFor("/kanban")?.label).toBe("Task Board");
-});
-
-it("lists joined lessons inside their course, not in a list of their own", async () => {
-  tasks.listAssignedTasks.mockResolvedValue([assigned()]);
-  tasks.listAssignedCourses.mockResolvedValue([
-    { id: "c_1", title: "Optics", description: "", provenance: { kind: "shared", name: "tina" }, published_at: 1, tasks: [assigned()] },
-  ]);
-  render(<TasksHub />);
-  const courses = await screen.findByTestId("learner-courses");
-  expect(within(courses).getByRole("button", { name: /Optics/ })).toBeTruthy();
-  // The lesson is in its course, not repeated in a flat list.
-  await waitFor(() => expect(screen.queryByText("Other lessons")).toBeNull());
-  expect(within(courses).getAllByText("Read chapter 1")).toHaveLength(1);
-});
-
-it("opens ?task= of a joined lesson with its course open", async () => {
-  search.value = "tab=joined&task=t_1";
-  tasks.getAssignedTask.mockResolvedValue(assigned());
-  tasks.listAssignedTasks.mockResolvedValue([assigned()]);
-  tasks.listAssignedCourses.mockResolvedValue([
-    { id: "c_1", title: "Optics", description: "", provenance: { kind: "shared", name: "tina" }, published_at: 1, tasks: [assigned()] },
-  ]);
-  render(<TasksHub />);
-  expect(await screen.findByTestId("learner-lesson-detail")).toBeTruthy();
-  // The course holding it is shown open, the lesson listed in it.
-  const courses = await screen.findByTestId("learner-courses");
-  await waitFor(() => expect(within(courses).getByText("Read chapter 1")).toBeTruthy());
-});
-
-it("opens ?task= of one's own lesson beside its course", async () => {
-  search.value = "task=t_9";
-  tasks.listMyCourses.mockResolvedValue([{ id: "c_1", title: "Optics", status: "draft", task_count: 1, updated_at: 1 }]);
-  tasks.getTask.mockResolvedValue(lesson());
-  render(<TasksHub part="made" />);
-  const pane = await screen.findByTestId("lesson-in-course");
-  expect(await within(pane).findByDisplayValue("Lab report")).toBeTruthy();
-  expect(await within(pane).findByRole("button", { name: "Back to the course" })).toBeTruthy();
-});
-
-it("sends ?task= on to what one joined when it is not one's own", async () => {
-  search.value = "task=t_1";
-  tasks.getTask.mockRejectedValue(new Error("Lesson not found."));
-  render(<TasksHub part="made" />);
-  await waitFor(() => expect(replace).toHaveBeenCalledWith("/tasks?tab=joined&task=t_1"));
 });
 
 it("shows how many items an author has, their average rating and learners", async () => {
