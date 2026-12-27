@@ -16,8 +16,7 @@ import {
   type KnowledgeBase,
 } from "@/lib/knowledge-helpers";
 
-vi.mock("@/components/knowledge/KbDocumentsTab", () => ({ default: () => null }));
-vi.mock("@/components/knowledge/KbFilesTab", () => ({ default: () => null }));
+vi.mock("@/components/knowledge/KbDocumentsTab", () => ({ default: ({ header }: { header: React.ReactNode }) => header }));
 vi.mock("@/features/knowledge/api/files", async (original) => ({
   ...(await original<typeof import("@/features/knowledge/api/files")>()),
   listKnowledgeBaseFiles: async () => [],
@@ -327,7 +326,7 @@ it.each(["header", "documents"])(
       />,
     );
     if (entry === "documents")
-      fireEvent.click(screen.getByRole("button", { name: "Sources" }));
+      fireEvent.click(screen.getByRole("tab", { name: "Sources" }));
     const buttons = screen.getAllByRole("button", { name: "Review rebuild" });
     fireEvent.click(buttons[entry === "header" ? 0 : buttons.length - 1]);
     expect(retry).not.toHaveBeenCalled();

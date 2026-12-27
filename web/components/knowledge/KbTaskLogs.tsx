@@ -34,7 +34,7 @@ export default function KbTaskLogs({
   return (
     <section
       aria-label={t("Process Logs")}
-      className="shrink-0 space-y-2 border-b border-[var(--border)] px-6 py-3"
+      className="dt-panel !mt-0 mb-4 space-y-2 px-5 py-4"
     >
       <ProcessLogs
         logs={logs}

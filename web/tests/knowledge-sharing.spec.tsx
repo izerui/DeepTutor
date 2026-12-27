@@ -3,7 +3,9 @@ import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useState } from "react";
 import KnowledgeSelector from "@/components/chat/home/KnowledgeSelector";
 import KbSettingsSection from "@/components/knowledge/KbSettingsSection";
-import KbDocumentList from "@/components/knowledge/KbDocumentList";
+import KbDocumentsTab from "@/components/knowledge/KbDocumentsTab";
+import { DEFAULT_UPLOAD_POLICY } from "@/lib/knowledge-helpers";
+import { subscribeNotifications } from "@/lib/notifications";
 import KnowledgeHome from "@/components/knowledge/KnowledgeHome";
 import { KbFileDeleteBlockedError } from "@/features/knowledge/api/client";
 import { WithdrawalConfirmationError } from "@/lib/withdrawal-confirmation";
@@ -161,11 +163,14 @@ it.each(["account", "inherited_workspace"] as const)(
   },
 );
 
+const showDocuments = (readOnly = false) => render(
+  <KbDocumentsTab kb={{ id: "kb:own", name: "own", status: "ready", read_only: readOnly }} uploadPolicy={DEFAULT_UPLOAD_POLICY} onUpload={vi.fn()} />,
+);
+
 it("preserves a read-only KB's files without delete, move or folder controls", async () => {
-  render(<KbDocumentList kbName="kb:own" readOnly collapsed={false}
-    selectedFile={null} onSelect={vi.fn()} onToggleCollapsed={vi.fn()} />);
-  expect(await screen.findByRole("button", { name: "sample.txt" })).toBeTruthy();
-  for (const name of ["Delete file", "Move to…", "New folder"]) expect(screen.queryByRole("button", { name })).toBeNull();
+  showDocuments(true);
+  expect((await screen.findAllByText("sample.txt")).length).toBeGreaterThan(0);
+  for (const name of ["Take out", "Move to…", "New folder"]) expect(screen.queryByRole("button", { name })).toBeNull();
 });
 
 it.each(["requires_confirmation", "document_referenced"] as const)("handles document deletion guard %s", async (code) => {
@@ -173,29 +178,28 @@ it.each(["requires_confirmation", "document_referenced"] as const)("handles docu
     { kb_id: "own", referrer_kind: "partner", referrer_id: "reader", created_by: "author", doc_ids: null },
   ], { total: 2, by_kind: { course: 2 } }));
   const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
-  render(<KbDocumentList kbName="kb:own" collapsed={false} selectedFile={null}
-    onSelect={vi.fn()} onToggleCollapsed={vi.fn()} />);
-  fireEvent.click(await screen.findByRole("button", { name: "Delete file" }));
-  fireEvent.click(screen.getByRole("button", { name: "Confirm delete" }));
+  const said: string[] = [];
+  const stop = subscribeNotifications((message) => said.push(message.message));
+  showDocuments();
+  fireEvent.click(await screen.findByRole("button", { name: "Take out" }));
   if (code === "requires_confirmation") {
     await waitFor(() => expect(fixture.deleteFile).toHaveBeenCalledWith("kb:own", "sample.txt", { confirm: true }));
-    expect(confirm.mock.calls[0][0]).toContain("partner:reader");
-    expect(confirm.mock.calls[0][0]).toContain("2 items from other accounts use this material");
+    expect(confirm.mock.calls[1][0]).toContain("partner:reader");
+    expect(confirm.mock.calls[1][0]).toContain("2 items from other accounts use this material");
   } else {
-    expect(await screen.findByText(/Protected/)).toBeTruthy();
+    await waitFor(() => expect(said.join()).toContain("Protected"));
     expect(fixture.deleteFile).toHaveBeenCalledTimes(1);
-    expect(confirm).not.toHaveBeenCalled();
+    expect(confirm).toHaveBeenCalledTimes(1); // the question every removal asks, nothing more
   }
+  stop();
 });
 
 it("requires explicit admin consent before force deleting a pinned document", async () => {
   fixture.auth.isAdmin = true;
   fixture.deleteFile.mockRejectedValueOnce(new KbFileDeleteBlockedError("Pinned", "document_referenced", []));
   vi.spyOn(window, "confirm").mockReturnValue(true);
-  render(<KbDocumentList kbName="kb:own" collapsed={false} selectedFile={null}
-    onSelect={vi.fn()} onToggleCollapsed={vi.fn()} />);
-  fireEvent.click(await screen.findByRole("button", { name: "Delete file" }));
-  fireEvent.click(screen.getByRole("button", { name: "Confirm delete" }));
+  showDocuments();
+  fireEvent.click(await screen.findByRole("button", { name: "Take out" }));
   await waitFor(() => expect(fixture.deleteFile).toHaveBeenLastCalledWith("kb:own", "sample.txt", { force: true }));
 });
 

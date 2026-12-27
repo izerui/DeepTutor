@@ -7,24 +7,10 @@ import type { EmbeddingModelSelection } from "@/features/knowledge/model/types";
 
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { pageActionClass } from "@/components/layout/FeaturePage";
+import { UnderTabs } from "@/components/layout/AreaTabs";
+import { FeaturePage, PageHeader, pageActionClass } from "@/components/layout/FeaturePage";
 import LightRagEmbeddingWarning from "./LightRagEmbeddingWarning";
-import {
-  ArrowLeft,
-  Database,
-  FileText,
-  FolderSync,
-  Github,
-  Globe,
-  History as HistoryIcon,
-  LayoutDashboard,
-  Layers,
-  Loader2,
-  RefreshCw,
-  ScrollText,
-  Smartphone,
-  Upload,
-} from "lucide-react";
+import { Database, RefreshCw, Upload } from "lucide-react";
 import type {
   LinkedFolderInfo,
   KnowledgeUploadPolicy,
@@ -44,6 +30,7 @@ import {
 import type { TaskState } from "@/hooks/useKnowledgeProgress";
 import type { HistoryEntry } from "@/hooks/useKnowledgeHistory";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
+import { Readout } from "@/shared/ui/Panel";
 import KbStatusBadge from "./KbStatusBadge";
 import KbTaskLogs from "./KbTaskLogs";
 import KbIndexingRun from "./KbIndexingRun";
@@ -60,9 +47,6 @@ import KbWebSourcesSection from "./KbWebSourcesSection";
 import KbMarginNoteDevicesSection from "./KbMarginNoteDevicesSection";
 import KbKiwixArticlesSection from "./KbKiwixArticlesSection";
 import type { KnowledgeBaseVisibility } from "@/lib/knowledge-helpers";
-import KnowledgeEngineIcon, {
-  knowledgeSourceIconId,
-} from "./KnowledgeEngineIcon";
 
 interface KnowledgeBaseDetailProps {
   kb: KnowledgeBase | null;
@@ -107,22 +91,18 @@ interface KnowledgeBaseDetailProps {
   onSectionChange?: (section: KbDetailSection) => void;
 }
 
-const SECTION_CHROME: Record<
-  KbDetailSection,
-  { label: string; Icon: typeof FileText }
-> = {
-  files: { label: "Documents", Icon: FileText },
-  history: { label: "Update history", Icon: HistoryIcon },
-  logs: { label: "Task log", Icon: ScrollText },
-  add: { label: "Add documents", Icon: Upload },
-  folders: { label: "Linked folders", Icon: FolderSync },
-  github: { label: "GitHub", Icon: Github },
-  web: { label: "Web", Icon: Globe },
-  versions: { label: "Index versions", Icon: Layers },
-  devices: { label: "Devices", Icon: Smartphone },
-  kiwix: { label: "Articles", Icon: FileText },
-  // Overview (2026-12 layout): the numbers, then the settings it always held.
-  settings: { label: "Overview", Icon: LayoutDashboard },
+const SECTION_LABEL: Record<KbDetailSection, string> = {
+  files: "Documents",
+  history: "Update history",
+  logs: "Task log",
+  add: "Add documents",
+  folders: "Linked folders",
+  github: "GitHub",
+  web: "Web",
+  versions: "Index versions",
+  devices: "Devices",
+  kiwix: "Articles",
+  settings: "Settings",
 };
 
 /**
@@ -135,7 +115,7 @@ const SECTION_GROUPS: Array<{ key: string; label: string; sections: KbDetailSect
   { key: "documents", label: "Documents", sections: ["files", "devices", "kiwix"] },
   { key: "sources", label: "Sources", sections: ["add", "folders", "github", "web"] },
   { key: "activity", label: "Activity", sections: ["history", "versions", "logs"] },
-  { key: "settings", label: "Overview", sections: ["settings"] },
+  { key: "settings", label: "Settings", sections: ["settings"] },
 ];
 
 export default function KnowledgeBaseDetail({
@@ -248,156 +228,87 @@ export default function KnowledgeBaseDetail({
   const docCount = kbDocCount(kb);
   const versionCount = kb.statistics?.index_versions?.length ?? 0;
 
-  return (
-    <main className="flex h-full flex-1 flex-col overflow-hidden bg-[var(--background)]">
-      {/* Header */}
-      <div className="shrink-0 px-6 pt-6 md:px-9">
-        <div className="w-full">
-        {onBack && (
-          <button
-            type="button"
-            onClick={onBack}
-            className="mb-3 inline-flex items-center gap-1 text-[13px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            {t("Knowledge bases")}
-          </button>
-        )}
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 flex-1 items-start gap-4">
-            <KnowledgeEngineIcon
-              engine={knowledgeSourceIconId({
-                provider: kbProvider(kb),
-                type: kb.metadata?.type,
-              })}
-              size={56}
-              className="shrink-0"
-            />
-            <div className="min-w-0 flex-1">
-              <h1 className="truncate text-[28px] font-semibold leading-tight text-[var(--foreground)]">
-                {kb.name}
-              </h1>
-              <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-                <KbStatusBadge
-                  kb={kb}
-                  isReindexingLocally={isReindexingLocally}
-                />
-                <KbSourceTags kb={kb} />
-              </div>
-              <p className="mt-1.5 text-[13px] text-[var(--muted-foreground)]">
-                {provider}
-                {!pageIndexProvider ? ` · ${embeddingLabel}` : ""} ·{" "}
-                {t("Updated")} {updatedLabel}
-                {lastIndexedLabel
-                  ? ` · ${t("Last indexed")} ${lastIndexedLabel}`
-                  : ""}
-              </p>
-              <LightRagEmbeddingWarning kb={kb} />
-            </div>
-          </div>
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2">
-          {canRetry && (
-            <Tooltip label={t(
-                "Retry indexing from the documents already stored in this knowledge base.",
-              )} side="top">
-              <button
-                type="button"
-                onClick={handleRetry}
-                disabled={retrySubmitting || isReindexingLocally}
-                className="dt-page-action inline-flex shrink-0 items-center gap-2 rounded-sm border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[14px] font-medium text-[var(--destructive)] transition-colors hover:bg-[color-mix(in_srgb,var(--destructive)_5%,transparent)] disabled:opacity-50"
-              >
-                {retrySubmitting || isReindexingLocally ? (
-                  <Loader2 className="h-3 w-3 animate-spin" />
-                ) : (
-                  <RefreshCw className="h-3.5 w-3.5" />
-                )}
-                {retrySubmitting || isReindexingLocally
-                  ? t("Retrying…")
-                  : t(
-                      kbProvider(kb) === "lightrag"
-                        ? "Review rebuild"
-                        : "Retry indexing",
-                    )}
+  const header = (
+    <>
+      <PageHeader
+        title={kb.name}
+        meta={
+          <span className="flex flex-wrap items-center gap-1.5">
+            <KbStatusBadge kb={kb} isReindexingLocally={isReindexingLocally} />
+            <KbSourceTags kb={kb} />
+          </span>
+        }
+        action={
+          <>
+            {canRetry && (
+              <Tooltip label={t("Retry indexing from the documents already stored in this knowledge base.")} side="top">
+                <button type="button" onClick={handleRetry} disabled={retrySubmitting || isReindexingLocally} className={pageActionClass("secondary")}>
+                  <RefreshCw size={14} aria-hidden="true" className={retrySubmitting || isReindexingLocally ? "animate-spin" : ""} />
+                  {retrySubmitting || isReindexingLocally ? t("Retrying…") : t(kbProvider(kb) === "lightrag" ? "Review rebuild" : "Retry indexing")}
+                </button>
+              </Tooltip>
+            )}
+            {sections.includes("add") && (
+              <button type="button" onClick={() => setSection("add")} className={pageActionClass("primary")}>
+                <Upload size={14} aria-hidden="true" />
+                {t("Add documents")}
               </button>
-            </Tooltip>
-          )}
-          {sections.includes("add") && (
-            <button
-              type="button"
-              onClick={() => setSection("add")}
-              className={pageActionClass("primary")}
-            >
-              <Upload className="h-3.5 w-3.5" />
-              {t("Upload")}
-            </button>
-          )}
-          </div>
-        </div>
-
-        {/* Section nav: up to four tabs, then the sections of the open one. */}
-        <nav aria-label={t("Knowledge base")} className="mt-5 flex gap-1 overflow-x-auto border-b border-[var(--border)]">
-          {groups.map((group) => {
-            const active = group.key === activeGroup?.key;
-            const { Icon } = SECTION_CHROME[group.sections[0]];
-            return (
-              <button
-                key={group.key}
-                type="button"
-                aria-current={active ? "page" : undefined}
-                onClick={() => setSection(group.sections[0])}
-                className={`-mb-px inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2.5 text-[14px] font-medium transition-colors ${
-                  active
-                    ? "border-b-2 border-[var(--foreground)] text-[var(--foreground)]"
-                    : "border-b-2 border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                }`}
-              >
-                <Icon size={13} />
-                {t(group.label)}
-              </button>
-            );
-          })}
-        </nav>
-        {activeGroup && activeGroup.sections.length > 1 && (
-          <SegmentedTabs
-            className="mt-3"
-            ariaLabel={t(activeGroup.label) as string}
-            items={activeGroup.sections.map((key) => ({ key, label: t(SECTION_CHROME[key].label) }))}
-            value={activeSection}
-            onChange={(key) => setSection(key as KbDetailSection)}
-          />
-        )}
-        </div>
-      </div>
-
-      {/* Body */}
+            )}
+          </>
+        }
+      />
+      <p className="-mt-2 mb-3 text-[13px] text-[var(--muted-foreground)]">
+        {onBack ? <><button type="button" onClick={onBack} className="dt-link">{t("Knowledge bases")}</button>{" · "}</> : null}
+        {provider}
+        {!pageIndexProvider ? ` · ${embeddingLabel}` : ""} · {t("Updated")} {updatedLabel}
+      </p>
+      <LightRagEmbeddingWarning kb={kb} />
+      <Readout
+        className="mb-4"
+        cells={[
+          { key: "documents", label: t("Documents"), value: docCount ?? "—", detail: status === "ready" ? t("Ready to be looked up") : status === "error" ? t("Indexing failed") : t("Being indexed") },
+          { key: "images", label: t("Images"), value: kb.statistics?.images ?? "—", detail: t("Figures kept from the documents") },
+          { key: "versions", label: t("Index versions"), value: versionCount || "—", detail: t("Each way of indexing keeps its own") },
+          { key: "indexed", text: true, label: t("Last indexed"), value: lastIndexedLabel || updatedLabel, detail: provider },
+        ]}
+      />
+      <UnderTabs
+        label={t("Knowledge base")}
+        className="mb-4"
+        items={groups.map((group) => ({ key: group.key, label: t(group.label), active: group.key === activeGroup?.key, onSelect: () => setSection(group.sections[0]) }))}
+      />
+      {activeGroup && activeGroup.sections.length > 1 && (
+        <SegmentedTabs
+          className="mb-4"
+          ariaLabel={t(activeGroup.label) as string}
+          items={activeGroup.sections.map((key) => ({ key, label: t(SECTION_LABEL[key]) }))}
+          value={activeSection}
+          onChange={(key) => setSection(key as KbDetailSection)}
+        />
+      )}
       <KbTaskLogs key={knowledgeBaseRef(kb)} kb={kb} task={task} />
       {/* The add/versions sections render their own banner with actions. */}
-      {activeSection === "files" && status === "error" && (
-        <div className="shrink-0 px-6 pt-4 md:px-9">
-          <div className="w-full">
-            <KbIndexFailureBanner kb={kb} />
-          </div>
-        </div>
-      )}
-      <div className="min-h-0 flex-1 overflow-hidden">
-        {activeSection === "files" ? (
-          <div className="h-full w-full px-6 pb-6 pt-4 md:px-9">
-            <KbDocumentsTab
-              key={knowledgeBaseRef(kb)}
-              kb={kb}
-              task={task}
-              uploadPolicy={uploadPolicy}
-              onUpload={(files, destSubdir) =>
-                onUpload(knowledgeBaseRef(kb), files, destSubdir)
-              }
-              onOpenAddDocuments={
-                sections.includes("add") ? () => setSection("add") : undefined
-              }
-            />
-          </div>
-        ) : (
-          <div className="h-full overflow-y-auto px-6 py-5 md:px-9">
-            <div className="mx-auto max-w-3xl">
+      {activeSection === "files" && status === "error" ? <div className="mb-4"><KbIndexFailureBanner kb={kb} /></div> : null}
+    </>
+  );
+
+  if (activeSection === "files") {
+    return (
+      <KbDocumentsTab
+        key={knowledgeBaseRef(kb)}
+        header={header}
+        kb={kb}
+        task={task}
+        uploadPolicy={uploadPolicy}
+        onUpload={(files, destSubdir) => onUpload(knowledgeBaseRef(kb), files, destSubdir)}
+        onOpenAddDocuments={sections.includes("add") ? () => setSection("add") : undefined}
+      />
+    );
+  }
+  return (
+    <FeaturePage>
+      {header}
+      <div className="max-w-3xl">
               {activeSection === "history" && (
                 <KbHistoryTab
                   kb={kb}
@@ -479,31 +390,6 @@ export default function KnowledgeBaseDetail({
                 <KbKiwixArticlesSection key={knowledgeBaseRef(kb)} kb={kb} />
               )}
               {activeSection === "settings" && (
-                <dl
-                  data-testid="kb-overview-stats"
-                  className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4"
-                >
-                  {[
-                    [docCount ?? "—", t("Documents")],
-                    [kb.statistics?.images ?? "—", t("Images")],
-                    [versionCount || "—", t("Index versions")],
-                    [lastIndexedLabel || updatedLabel, t("Last indexed")],
-                  ].map(([value, label]) => (
-                    <div
-                      key={String(label)}
-                      className="flex min-w-0 flex-col-reverse rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3"
-                    >
-                      <dt className="text-[12px] text-[var(--muted-foreground)]">
-                        {label}
-                      </dt>
-                      <dd className="truncate text-[20px] font-semibold text-[var(--foreground)]">
-                        {value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              )}
-              {activeSection === "settings" && (
                 <KbSettingsSection
                   kb={kb}
                   onMove={!kb.read_only && onMove ? (targetWorkspaceId) => onMove(kb.id && !kb.id.startsWith("kb:") ? kb.id : knowledgeBaseRef(kb), targetWorkspaceId) : undefined}
@@ -512,10 +398,7 @@ export default function KnowledgeBaseDetail({
                   onVisibilityChange={(!kb.read_only || kb.can_retire) && onVisibilityChange ? (visibility, options) => onVisibilityChange(knowledgeBaseRef(kb), visibility, options) : undefined}
                 />
               )}
-            </div>
-          </div>
-        )}
       </div>
-    </main>
+    </FeaturePage>
   );
 }

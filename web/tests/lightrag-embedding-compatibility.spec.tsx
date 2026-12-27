@@ -109,9 +109,9 @@ it("shows detail guidance while files and downloads remain accessible", async ()
   expect(
     screen.getByText(/Current embedding.*current-model/),
   ).toBeInTheDocument();
-  fireEvent.click(screen.getByRole("button", { name: "Documents" }));
-  // The Documents table opens a row in the file browser and its preview.
-  fireEvent.click(await screen.findByText("paper.txt"));
+  fireEvent.click(screen.getByRole("tab", { name: "Documents" }));
+  // The chosen document is read in place.
+  fireEvent.click(await screen.findByRole("button", { name: "Read it" }));
   expect(await screen.findByRole("link", { name: "Download" })).toHaveAttribute(
     "href",
     expect.stringContaining("/knowledge-bases/papers/files/paper.txt"),

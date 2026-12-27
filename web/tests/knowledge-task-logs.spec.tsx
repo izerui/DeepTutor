@@ -10,10 +10,7 @@ import {
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
-vi.mock("@/components/knowledge/KbDocumentsTab", () => ({ default: () => <div>File browser</div> }));
-vi.mock("@/components/knowledge/KbFilesTab", () => ({
-  default: () => <div>File browser</div>,
-}));
+vi.mock("@/components/knowledge/KbDocumentsTab", () => ({ default: ({ header }: { header: React.ReactNode }) => <div>{header}File browser</div> }));
 vi.mock("@/components/knowledge/KbDocumentsSection", () => ({
   default: () => <div>Upload form</div>,
 }));
@@ -88,7 +85,7 @@ it("shows live detailed logs on the default Files tab and keeps them visible whe
     "aria-valuenow",
     "35",
   );
-  fireEvent.click(screen.getByRole("button", { name: "Activity" }));
+  fireEvent.click(screen.getByRole("tab", { name: "Activity" }));
   fireEvent.click(screen.getByRole("tab", { name: "Index versions" }));
   expect(screen.getByText("Stored versions")).toBeVisible();
   expect(

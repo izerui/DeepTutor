@@ -27,11 +27,8 @@ vi.mock("@/shared/api/client", async (original) => ({
   ...(await original<typeof import("@/shared/api/client")>()),
   apiFetch: async () => ({ ok: true, json: async () => ({ run: fixture.run }) }),
 }));
-vi.mock("@/components/knowledge/KbFilesTab", () => ({
-  default: ({ initialSelected }: { initialSelected?: { name: string } | null }) => (
-    <div>Browsing {initialSelected?.name}</div>
-  ),
-}));
+vi.mock("@/components/knowledge/KbFilePreview", () => ({ default: ({ source }: { source: { filename: string } }) => <div>Reading {source.filename}</div> }));
+vi.mock("@/hooks/useAuthStatus", () => ({ useAuthStatus: () => ({ isAdmin: false }) }));
 
 afterEach(cleanup);
 
@@ -130,19 +127,21 @@ it("lists documents in a table with type, size and per-file state, and uploads f
       />,
     );
   });
-  const row = (await screen.findByText("broken.pdf")).closest("tr")!;
+  const table = await screen.findByRole("table", { name: "Documents" });
+  const row = within(table).getByText("broken.pdf").closest("tr")!;
   expect(within(row).getByText("PDF")).toBeInTheDocument();
   expect(within(row).getByText("Failed")).toBeInTheDocument();
-  const bookRow = screen.getByText("book.pdf").closest("tr")!;
+  const bookRow = within(table).getByText("book.pdf").closest("tr")!;
   expect(within(bookRow).getByText("2.0 KB")).toBeInTheDocument();
   expect(within(bookRow).getByText("Indexed")).toBeInTheDocument();
   // Folders group their files.
-  expect(screen.getByRole("button", { name: /notes/ })).toHaveAttribute("aria-expanded", "true");
-  expect(screen.getByText("ch2.md")).toBeInTheDocument();
+  expect(within(table).getByText(/^notes · 1 documents$/)).toBeInTheDocument();
+  expect(within(table).getByText("ch2.md")).toBeInTheDocument();
 
   fireEvent.change(screen.getByRole("searchbox", { name: "Search documents" }), { target: { value: "zzz" } });
-  expect(screen.getByText("No matching documents")).toBeInTheDocument();
+  expect(await screen.findByText("Nothing matches these conditions.")).toBeInTheDocument();
   fireEvent.change(screen.getByRole("searchbox", { name: "Search documents" }), { target: { value: "" } });
+  await screen.findByRole("table", { name: "Documents" });
 
   const input = screen.getByTestId("kb-docs-dropzone").querySelector('input[type="file"]:not([webkitdirectory])') as HTMLInputElement;
   const file = new File(["hello"], "extra.md", { type: "text/markdown" });
@@ -152,6 +151,7 @@ it("lists documents in a table with type, size and per-file state, and uploads f
   });
   expect(onUpload).toHaveBeenCalledWith([file]);
 
-  fireEvent.click(screen.getByText("book.pdf"));
-  expect(screen.getByText("Browsing book.pdf")).toBeInTheDocument();
+  fireEvent.click(within(screen.getByRole("table", { name: "Documents" })).getByText("book.pdf"));
+  fireEvent.click(screen.getByRole("button", { name: "Read it" }));
+  expect(screen.getByText("Reading book.pdf")).toBeInTheDocument();
 });

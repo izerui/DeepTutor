@@ -58,8 +58,7 @@ vi.mock("@/features/knowledge/api/catalog", () => ({
 }));
 vi.mock("@/components/knowledge/KnowledgeHome", () => ({ default: () => <div>Catalog</div> }));
 // Leaf panels that do their own I/O are irrelevant to the race.
-vi.mock("@/components/knowledge/KbDocumentsTab", () => ({ default: () => <div>Files tab</div> }));
-vi.mock("@/components/knowledge/KbFilesTab", () => ({ default: () => <div>Files tab</div> }));
+vi.mock("@/components/knowledge/KbDocumentsTab", () => ({ default: ({ header }: { header: React.ReactNode }) => <div>{header}Files tab</div> }));
 vi.mock("@/components/knowledge/KbTaskLogs", () => ({ default: () => null }));
 vi.mock("@/components/knowledge/KbIndexingRun", () => ({ default: () => null }));
 vi.mock("@/components/knowledge/KbIndexFailureBanner", () => ({ default: () => null }));
@@ -118,12 +117,12 @@ it("does not offer the interactive detail until the alias URL is replaced by the
   // Still on the alias URL: a click here would be lost to the remount.
   // (The detail panel is a dynamic import; give it time to appear if it would.)
   await expect(
-    screen.findByRole("button", { name: "Overview" }, { timeout: 500 }),
+    screen.findByRole("tab", { name: "Settings" }, { timeout: 500 }),
   ).rejects.toThrow();
 
   commitLastReplace();
   view.rerender(<RoutedPage />);
-  fireEvent.click(await screen.findByRole("button", { name: "Overview" }));
+  fireEvent.click(await screen.findByRole("tab", { name: "Settings" }));
   await waitFor(() => expect(fixture.references).toHaveBeenCalledTimes(1));
   await act(async () => { for (const resolve of deferred) resolve(refs); });
   const make = await screen.findByRole("button", { name: "Make private" });
@@ -133,7 +132,7 @@ it("does not offer the interactive detail until the alias URL is replaced by the
 it("keeps the Settings tab and a usable Make private button across a remount", async () => {
   fixture.params = { kbName: "kb:extra1" };
   const view = render(<RoutedPage />);
-  fireEvent.click(await screen.findByRole("button", { name: "Overview" }));
+  fireEvent.click(await screen.findByRole("tab", { name: "Settings" }));
   expect(await screen.findByRole("button", { name: "Make private" })).toBeTruthy();
   // The tab is written to the URL...
   await waitFor(() => expect(fixture.router.replace).toHaveBeenLastCalledWith(

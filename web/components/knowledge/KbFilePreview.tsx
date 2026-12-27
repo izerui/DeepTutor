@@ -12,8 +12,6 @@ import {
   Loader2,
   Maximize2,
   Minimize2,
-  PanelLeftClose,
-  PanelLeftOpen,
 } from "lucide-react";
 import { apiUrl } from "@/lib/api";
 import { docIconFor, formatBytes } from "@/lib/doc-attachments";
@@ -92,15 +90,10 @@ interface KbFilePreviewProps {
    * master-detail and there's no separate header above it.
    */
   metaSuffix?: React.ReactNode;
-  /** Current collapsed state of the file list. When provided, the preview
-   *  header shows a toggle so the user can claim more width without
-   *  reaching for the file list's own toggle button. */
-  fileListCollapsed?: boolean;
-  onToggleFileList?: () => void;
 }
 
 /**
- * Inline file preview pane that fits the /knowledge master-detail layout.
+ * A file of a knowledge base, read in place (inside the document's dialog).
  *
  * Unlike the chat's slide-in drawer, this is just an in-flow panel — header
  * (filename + actions) on top, body (renderer) below. It owns no animation
@@ -112,8 +105,6 @@ interface KbFilePreviewProps {
 export default function KbFilePreview({
   source,
   metaSuffix,
-  fileListCollapsed,
-  onToggleFileList,
 }: KbFilePreviewProps) {
   const { t } = useTranslation();
   const [copied, setCopied] = useState(false);
@@ -148,28 +139,6 @@ export default function KbFilePreview({
   if (!source) {
     return (
       <div className="flex h-full flex-col">
-        {onToggleFileList && (
-          <div className="flex items-center justify-end border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-3 py-1.5">
-            <Tooltip label={
-                fileListCollapsed ? t("Show file list") : t("Hide file list")
-              } side="top">
-              <button
-                type="button"
-                onClick={onToggleFileList}
-                aria-label={
-                  fileListCollapsed ? t("Show file list") : t("Hide file list")
-                }
-                className="flex h-7 w-7 items-center justify-center rounded-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-              >
-                {fileListCollapsed ? (
-                  <PanelLeftOpen size={13} strokeWidth={1.7} />
-                ) : (
-                  <PanelLeftClose size={13} strokeWidth={1.7} />
-                )}
-              </button>
-            </Tooltip>
-          </div>
-        )}
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
           <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--muted)] text-[var(--muted-foreground)]">
             <FileText className="h-5 w-5" />
@@ -214,26 +183,6 @@ export default function KbFilePreview({
     >
       {/* Header */}
       <div className="flex items-center gap-2 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_80%,transparent)] px-3 py-2">
-        {onToggleFileList && !fullscreen && (
-          <Tooltip label={
-              fileListCollapsed ? t("Show file list") : t("Hide file list")
-            } side="top">
-            <button
-              type="button"
-              onClick={onToggleFileList}
-              aria-label={
-                fileListCollapsed ? t("Show file list") : t("Hide file list")
-              }
-              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-            >
-              {fileListCollapsed ? (
-                <PanelLeftOpen size={13} strokeWidth={1.7} />
-              ) : (
-                <PanelLeftClose size={13} strokeWidth={1.7} />
-              )}
-            </button>
-          </Tooltip>
-        )}
         <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xs bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
           <HeaderIcon size={15} strokeWidth={1.6} className={spec.tint} />
         </div>
