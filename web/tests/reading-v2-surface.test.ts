@@ -38,8 +38,9 @@ test("Reading V2 uses in-product dialogs instead of blocking browser prompts", (
 
   assert.doesNotMatch(library, /window\.(?:prompt|confirm)\s*\(/);
   assert.doesNotMatch(workspace, /window\.(?:prompt|confirm)\s*\(/);
-  assert.match(library, /DeleteCollectionDialog/);
-  assert.match(library, /DeleteMaterialDialog/);
+  // Collections and materials ask through the app's own question before deleting.
+  assert.match(library, /confirmAction\(\{[\s\S]*?deleteReadingWorkspace/);
+  assert.match(library, /confirmAction\(\{[\s\S]*?deleteReadingMaterial/);
   assert.match(workspace, /WorkspaceValueDialog/);
 });
 

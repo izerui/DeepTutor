@@ -93,7 +93,7 @@ it("builds the server timeline newest first", () => {
   expect(items[0].detail).toBe("Documents added · 3 documents");
 });
 
-it("shows external sources on the knowledge-bases tab and a time-left estimate on a running card", () => {
+it("estimates the time left beside a running knowledge base, and lists the outside sources with the engines", () => {
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(Date.parse("2026-12-01T10:10:00Z"));
   try {
@@ -102,21 +102,17 @@ it("shows external sources on the knowledge-bases tab and a time-left estimate o
       status: "processing",
       progress: { stage: "processing_documents", progress_percent: 50, started_at: "2026-12-01T10:00:00Z" },
     };
-    render(
-      <KnowledgeHome
-        kbs={[running]}
-        providers={[]}
-        onOpenKb={vi.fn()}
-        onOpenSource={vi.fn()}
-        activeSection="knowledge-bases"
-        onSectionChange={vi.fn()}
-      />,
-    );
+    const onOpenSource = vi.fn();
+    const common = { kbs: [running], providers: [], onOpenKb: vi.fn(), onOpenSource, onSectionChange: vi.fn() };
+    const { rerender } = render(<KnowledgeHome {...common} activeSection="knowledge-bases" />);
     expect(screen.getByTestId("kb-eta")).toHaveTextContent("About 10 min left");
-    const external = screen.getByRole("region", { name: "External knowledge sources" });
-    expect(within(external).getByText("MarginNote 4")).toBeInTheDocument();
-    expect(within(external).getByText("Kiwix / ZIM")).toBeInTheDocument();
-    expect(within(external).getAllByText("Not connected")).toHaveLength(2);
+    rerender(<KnowledgeHome {...common} activeSection="knowledge-engines" />);
+    const rows = screen.getAllByTestId("engine-row");
+    expect(rows.map((row) => row.textContent)).toEqual([expect.stringContaining("MarginNote 4"), expect.stringContaining("Kiwix / ZIM")]);
+    expect(rows.every((row) => row.textContent?.includes("Not connected"))).toBe(true);
+    fireEvent.click(rows[1]);
+    fireEvent.click(screen.getByRole("button", { name: "Connect archive" }));
+    expect(onOpenSource).toHaveBeenCalledWith("kiwix");
   } finally {
     vi.useRealTimers();
   }

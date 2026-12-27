@@ -28,12 +28,8 @@ vi.mock('@/lib/notebook-api', () => ({
   updateNotebookRecord: vi.fn(),
   exportNotebookMarkdown: vi.fn(),
 }))
-vi.mock('@/components/notebook/NotebookRecordRow', () => ({
-  default: ({ record, expanded }: { record: { id: string; title: string }; expanded: boolean }) => (
-    <div data-testid={record.id} data-expanded={expanded}>
-      {record.title}
-    </div>
-  ),
+vi.mock('@/components/notebook/NotebookRecordDetail', () => ({
+  default: ({ record }: { record: { id: string; title: string } }) => <div data-testid={record.id}>{record.title}</div>,
 }))
 
 const source = { id: 'source', name: 'Source', records: [], record_count: 0 }
@@ -73,9 +69,8 @@ it('finds a moved source and retains the record, course and workspace in navigat
   view.rerender(
     <NotebookConsole initialNotebookId="target" initialRecordId="favorite" courseScope={course} />
   )
-  await waitFor(() =>
-    expect(screen.getByTestId('favorite')).toHaveAttribute('data-expanded', 'true')
-  )
+  // The note the link named is the one open beside the list.
+  expect(await screen.findByTestId('favorite')).toHaveTextContent('Saved source')
 })
 
 it('resolves a source even when its old collection has been removed', async () => {

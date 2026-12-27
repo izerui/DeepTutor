@@ -503,7 +503,7 @@ export default function KnowledgePage() {
           <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : (
-        <div className="flex min-h-0 flex-1">
+        <div className="flex min-h-0 flex-1 [&>*]:min-w-0 [&>*]:flex-1">
           {view === "home" ? (
             <KnowledgeHome
               kbs={kbs}

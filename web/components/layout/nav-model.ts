@@ -23,6 +23,7 @@ import {
   MASTERY_HOME,
   PRACTICE_HOME,
   READING_HOME,
+  READING_MATERIALS,
   WATCHING_HOME,
 } from '@/lib/learning-routes'
 
@@ -76,6 +77,8 @@ export interface Destination {
   icon: LucideIcon
   /** Route prefixes this destination owns. */
   routes: readonly string[]
+  /** Other addresses of the same first-level page: a list opened on one of its items. */
+  also?: RegExp
   /** The area this page belongs to; drives the rail highlight and the location bar. */
   area?: DestinationKey
   requires?: Capability
@@ -89,7 +92,7 @@ export const DESTINATIONS: Record<DestinationKey, Destination> = {
   learning: d({ key: 'learning', href: LEARNING_HUB, label: 'My learning', hint: 'Everything you are learning and how far you are', tab: 'All', icon: BookOpen, routes: [LEARNING_HUB], requires: 'llm' }),
   practice: d({ key: 'practice', href: PRACTICE_HOME, label: 'Mistake book', hint: 'Daily reviews, mistakes and your question bank', icon: NotebookText, routes: [PRACTICE_HOME], requires: 'llm' }),
   chat: d({ key: 'chat', href: '/chat', label: 'Ask the tutor', hint: 'Ask anything, with your material at hand', icon: MessageCircle, routes: ['/chat', '/session-handoff', '/whisper'], requires: 'llm' }),
-  library: d({ key: 'library', href: READING_HOME, label: 'Library', hint: 'Your reading material, notebooks, writing and knowledge bases', icon: Library, routes: [] }),
+  library: d({ key: 'library', href: READING_MATERIALS, label: 'Library', hint: 'Your reading material, notebooks, writing and knowledge bases', icon: Library, routes: [] }),
   market: d({ key: 'market', href: '/market', label: 'Learning market', hint: 'Find courses, paths, books and practice sets', icon: Compass, routes: ['/market'] }),
   calendar: d({ key: 'calendar', href: '/calendar', label: 'Calendar', hint: 'What is due and when', icon: CalendarDays, routes: ['/calendar'] }),
   mine: d({ key: 'mine', href: '/mine', label: 'What I made', hint: 'Courses and paths you made, their listing and who is learning them', tab: 'Content', icon: PenLine, routes: ['/mine'] }),
@@ -106,8 +109,8 @@ export const DESTINATIONS: Record<DestinationKey, Destination> = {
   // Inside "Ask the tutor"
   partners: d({ key: 'partners', href: '/partners', label: 'Partners', hint: 'Study companions you can talk to', icon: MessageCircle, routes: ['/partners'], area: 'chat', requires: 'llm' }),
   // Inside "Library"
-  reading: d({ key: 'reading', href: READING_HOME, label: 'Reading material', hint: 'Read your own material with the tutor beside you', tab: 'Materials', icon: Library, routes: [READING_HOME, WATCHING_HOME], area: 'library', requires: 'llm' }),
-  notebooks: d({ key: 'notebooks', href: '/notebooks', label: 'Notebooks', hint: 'What you collected while learning', icon: Library, routes: ['/notebooks'], area: 'library' }),
+  reading: d({ key: 'reading', href: READING_MATERIALS, label: 'Reading material', hint: 'Read your own material with the tutor beside you', tab: 'Materials', icon: Library, routes: [READING_HOME, WATCHING_HOME], also: /^\/learning\/(watching|reading(\/folders\/[^/]+)?)$/, area: 'library', requires: 'llm' }),
+  notebooks: d({ key: 'notebooks', href: '/notebooks', label: 'Notebooks', hint: 'What you collected while learning', icon: Library, routes: ['/notebooks'], also: /^\/notebooks\/[^/]+$/, area: 'library' }),
   notes: d({ key: 'notes', href: '/co-writer', label: 'Writing', hint: 'Write and organise your own pages', icon: Library, routes: ['/co-writer'], area: 'library' }),
   knowledge: d({ key: 'knowledge', href: '/knowledge-bases', label: 'Knowledge Bases', hint: 'Material the tutor can cite from', icon: Library, routes: ['/knowledge-bases'], area: 'library' }),
   // Inside "Calendar" and "What I made"

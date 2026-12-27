@@ -3,7 +3,10 @@
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
-import { ExternalLink, Link2, Lock, X } from 'lucide-react'
+import { ExternalLink, FolderInput, Link2, Lock, Trash2 } from 'lucide-react'
+import { pageActionClass } from '@/components/layout/FeaturePage'
+import { DetailHead } from '@/shared/ui/ListDetail'
+import { MoreMenu } from '@/shared/ui/MoreMenu'
 import { useTranslation } from 'react-i18next'
 import { notify } from '@/lib/notifications'
 import type { NotebookRecordItem, NotebookSummary } from '@/lib/notebook-api'
@@ -41,13 +44,16 @@ export default function NotebookRecordDetail({
   notebook,
   badge,
   onEdit,
-  onClose,
+  onRelocate,
+  onDelete,
 }: {
   record: NotebookRecordItem
   notebook?: NotebookSummary
   badge: string
   onEdit: (recordId: string, changes: { title?: string; summary?: string }) => Promise<void>
-  onClose: () => void
+  /** Absent with a single notebook: there is nowhere to go. */
+  onRelocate?: () => void
+  onDelete: () => void
 }) {
   const { t } = useTranslation()
   const [title, setTitle] = useState(record.title)
@@ -83,27 +89,15 @@ export default function NotebookRecordDetail({
   const when = record.created_at ? new Date(record.created_at * 1000).toLocaleString() : ''
   const notebookId = notebook?.id ?? ''
   return (
-    <aside
-      className="flex w-[380px] shrink-0 flex-col border-l border-[var(--border)] bg-[var(--background)]"
-      aria-label={t('Record detail')}
-    >
-      <header className="flex h-[60px] shrink-0 items-center gap-2 border-b border-[var(--border)] px-4">
-        <h2 className="flex-1 text-[15px] font-semibold text-[var(--foreground)]">
-          {t('Record detail')}
-        </h2>
-        <span className="rounded-full bg-[var(--secondary)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">
-          {badge}
-        </span>
-        <button
-          type="button"
-          aria-label={t('Close')}
-          onClick={onClose}
-          className="inline-flex h-7 w-7 items-center justify-center rounded-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-        >
-          <X size={15} />
-        </button>
-      </header>
-      <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+    <div data-testid="note-detail">
+      <DetailHead title={record.title} meta={[badge, notebook?.name].filter(Boolean).join(' · ')}>
+        {source && !source.external ? <Link href={scopedUrl(source.href)} className={pageActionClass('secondary')}>{t('Open where it came from')}</Link> : null}
+        <MoreMenu label={t('Record actions')} items={[
+          onRelocate && { key: 'move', label: t('Move or copy'), icon: <FolderInput size={14} aria-hidden="true" />, onSelect: onRelocate },
+          { key: 'delete', label: t('Delete'), icon: <Trash2 size={14} aria-hidden="true" />, danger: true, onSelect: onDelete },
+        ]} />
+      </DetailHead>
+      <div className="px-5 py-4">
         {failure && (
           <p
             role="alert"
@@ -189,6 +183,6 @@ export default function NotebookRecordDetail({
           favorite={favoriteSnapshot(record, notebook)}
         />
       </div>
-    </aside>
+    </div>
   )
 }

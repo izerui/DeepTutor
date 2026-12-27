@@ -18,9 +18,6 @@ vi.mock("next/navigation", () => ({ usePathname: () => '/',
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));
-vi.mock("@/components/notebook/NotebookRecordRow", () => ({
-  default: () => null,
-}));
 vi.mock("@/components/notebook/useNotebookLibrary", () => ({
   useNotebookLibrary: () => ({
     notebooks: [
@@ -48,19 +45,11 @@ vi.mock("@/components/notebook/useNotebookLibrary", () => ({
   }),
 }));
 
-it("renames a notebook from its sidebar row without using the record menu", async () => {
+it("renames the chosen notebook from the menu beside it", async () => {
   render(<NotebookConsole initialNotebookId="notebook-2" />);
-
-  const sidebar = screen.getByRole("navigation");
-  const secondNotebookRow = within(sidebar)
-    .getByText("Second notebook")
-    .closest("div");
-  expect(secondNotebookRow).not.toBeNull();
-
-  const editButton = within(secondNotebookRow!).getByRole("button", {
-    name: "Edit notebook",
-  });
-  fireEvent.click(editButton);
+  expect(screen.getByRole("button", { name: /Second notebook/, current: true })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: "Notebook actions" }));
+  fireEvent.click(screen.getByRole("menuitem", { name: "Edit notebook" }));
   const form = screen.getByRole("form", { name: "Edit notebook" });
   expect(form).toBeInTheDocument();
 

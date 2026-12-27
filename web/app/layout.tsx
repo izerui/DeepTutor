@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "@/shared/ui/menu-popover.css";
 import ThemeScript from "@/components/ThemeScript";
+import BatchHost from "@/components/common/BatchHost";
 import ConfirmHost from "@/components/common/ConfirmHost";
 import TutorDrawerHost from "@/components/tutor/TutorDrawerHost";
 import ToastViewport from "@/components/common/ToastViewport";
@@ -75,6 +76,7 @@ export default function RootLayout({
           </MotionProvider>
           <ToastViewport />
           <TutorDrawerHost />
+          <BatchHost />
           <ConfirmHost />
         </AppShellProvider>
       </body>

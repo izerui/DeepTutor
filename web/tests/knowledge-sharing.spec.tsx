@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { useState } from "react";
 import KnowledgeSelector from "@/components/chat/home/KnowledgeSelector";
@@ -207,10 +207,11 @@ it("groups public/private/connectors and removes creation and external connectio
     { name: "rules", visibility: "public", owned: false, provenance: { kind: "school", name: "" } },
     { name: "vault", connector: true },
   ]} />);
-  // Spec 2026-11-02 §3.1: grouped by where each comes from, labelled the same way.
-  for (const name of ["From other authors", "Published by the platform", "Mine", "My connectors"]) {
-    expect(screen.getByRole("heading", { name: new RegExp(name) })).toBeTruthy();
-  }
+  // Spec 2026-11-02 §3.1: named by where each comes from, and narrowed by it.
+  const source = screen.getByRole("combobox", { name: "Source" });
+  expect(within(source).getAllByRole("option").map((option) => option.textContent)).toEqual(["All sources", "Mine", "From other authors", "Published by the platform", "My connectors"]);
+  fireEvent.change(source, { target: { value: "shared" } });
+  expect(screen.getAllByTestId("kb-row").map((row) => row.textContent)).toEqual([expect.stringContaining("atlas")]);
   expect(screen.getByText("Published by tina")).toBeTruthy();
   expect(screen.queryByRole("button", { name: "New knowledge base" })).toBeNull();
   rerender(<KnowledgeHome {...common} activeSection="knowledge-engines" kbs={[]} />);

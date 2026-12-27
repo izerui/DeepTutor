@@ -3,49 +3,26 @@
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import {
-  AlertTriangle,
-  ArrowLeft,
-  Download,
-  Loader2,
-  NotebookPen,
-  Pencil,
-  Plus,
-  School,
-  Search,
-  Trash2,
-  X,
-} from 'lucide-react'
+import { AlertTriangle, Download, FolderInput, NotebookPen, Pencil, Plus, School, Trash2, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import Tooltip from '@/shared/ui/Tooltip'
-import { MoreMenu } from '@/shared/ui/MoreMenu'
-import { ConfirmDialog } from '@/components/ui/ConfirmDialog'
-import NotebookRecordRow, { recordBadgeLabel } from '@/components/notebook/NotebookRecordRow'
+
+import { ListPage, type ListFilter } from '@/components/layout/ListPage'
+import { pageActionClass } from '@/components/layout/FeaturePage'
+import { LearningErrorState } from '@/components/learning/LearningShell'
 import NotebookRecordDetail from '@/components/notebook/NotebookRecordDetail'
+import { recordBadgeLabel } from '@/components/notebook/record-badge'
 import { useNotebookLibrary } from '@/components/notebook/useNotebookLibrary'
+import { runBatch } from '@/lib/batch'
+import { confirmAction } from '@/lib/confirm'
 import { attachCourseResource } from '@/lib/courses-api'
+import { exportNotebookMarkdown, locateFavoriteRecord, type NotebookRecordItem, type NotebookSummary } from '@/lib/notebook-api'
 import { notify } from '@/lib/notifications'
-import {
-  exportNotebookMarkdown,
-  locateFavoriteRecord,
-  type NotebookSummary,
-} from '@/lib/notebook-api'
 import { notebookRoute } from '@/lib/resource-routes'
 import { scopedUrl } from '@/lib/workspace-scope'
-
-/** Wide screens show the selected record in a pane beside the list. */
-function useWideLayout(): boolean {
-  const [wide, setWide] = useState(false)
-  useEffect(() => {
-    const query = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 1280px)') : null
-    if (!query) return
-    const update = () => setWide(query.matches)
-    update()
-    query.addEventListener?.('change', update)
-    return () => query.removeEventListener?.('change', update)
-  }, [])
-  return wide
-}
+import { Button } from '@/shared/ui/Button'
+import { NameCell, type Column } from '@/shared/ui/DataTable'
+import { Dialog } from '@/shared/ui/Dialog'
+import { MoreMenu } from '@/shared/ui/MoreMenu'
 
 const SWATCHES = ['#6366F1', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#64748B'] // design:user-palette
 
@@ -68,6 +45,11 @@ interface NotebookConsoleProps {
   onScopeChanged?: () => void
 }
 
+/**
+ * Notebooks (docs/design/prototype/library.html, 「笔记本」): pick a notebook, see
+ * what it holds in one table, read and rename a note beside it. Notes come
+ * from chats, reading and research; to rework one it goes into a page of one's own.
+ */
 export default function NotebookConsole({
   initialNotebookId,
   initialRecordId = null,
@@ -78,12 +60,8 @@ export default function NotebookConsole({
   const router = useRouter()
   const library = useNotebookLibrary(initialNotebookId, courseScope?.notebookIds ?? null)
 
-  const [notebookQuery, setNotebookQuery] = useState('')
-  const [recordQuery, setRecordQuery] = useState('')
-  const [expandedRecordId, setExpandedRecordId] = useState<string | null>(initialRecordId)
   const sourceRedirect = useRef<string | null>(null)
   useEffect(() => {
-    setExpandedRecordId(initialRecordId)
     sourceRedirect.current = null
   }, [initialNotebookId, initialRecordId])
   const [creating, setCreating] = useState(false)
@@ -94,11 +72,10 @@ export default function NotebookConsole({
   const [metaDescription, setMetaDescription] = useState('')
   const [metaColor, setMetaColor] = useState(SWATCHES[0])
   const [banner, setBanner] = useState<string | null>(null)
-  const [confirmingDelete, setConfirmingDelete] = useState(false)
-  const [deleting, setDeleting] = useState(false)
-  const [sourceError, setSourceError] = useState<string | null>(null)
-  const sourceRef = useRef<HTMLDivElement>(null)
-  const wide = useWideLayout()
+  const [relocating, setRelocating] = useState<{ records: NotebookRecordItem[]; clear: () => void } | null>(null)
+  // Which source link failed, and why; another link starts clean.
+  const sourceKey = `${initialNotebookId ?? ''}:${initialRecordId ?? ''}`
+  const [sourceFailure, setSourceFailure] = useState<{ key: string; message: string } | null>(null)
 
   const { notebooks, selected, selectedId } = library
   const courseId = courseScope?.id ?? null
@@ -119,10 +96,8 @@ export default function NotebookConsole({
   )
   useEffect(() => {
     let cancelled = false
-    setSourceError(null)
     if (!initialRecordId || library.loading || library.detailLoading || library.error) return
     if (sourcePresent) {
-      sourceRef.current?.scrollIntoView?.({ block: 'nearest' })
       return
     }
     // Wait for the requested collection when the library is still switching.
@@ -152,12 +127,12 @@ export default function NotebookConsole({
             router.replace(href)
           }
         } else {
-          setSourceError(t('This favorite is no longer available.'))
+          setSourceFailure({ key: sourceKey, message: t('This favorite is no longer available.') })
         }
       })
       .catch(() => {
         if (!cancelled)
-          setSourceError(t('Could not locate this favorite. Try reopening the source link.'))
+          setSourceFailure({ key: sourceKey, message: t('Could not locate this favorite. Try reopening the source link.') })
       })
     return () => {
       cancelled = true
@@ -176,8 +151,10 @@ export default function NotebookConsole({
     courseScope,
     courseId,
     router,
+    sourceKey,
     t,
   ])
+  const sourceError = sourceFailure?.key === sourceKey && !sourcePresent ? sourceFailure.message : null
 
   // How many notebooks exist *for this visit*. Everything the console counts —
   // the badge, whether a filter box is worth showing, which empty state to use
@@ -191,14 +168,6 @@ export default function NotebookConsole({
     [courseScope, notebooks]
   )
 
-  const visibleNotebooks = useMemo(() => {
-    const needle = notebookQuery.trim().toLowerCase()
-    if (!needle) return scopedNotebooks
-    return scopedNotebooks.filter(notebook =>
-      `${notebook.name} ${notebook.description ?? ''}`.toLowerCase().includes(needle)
-    )
-  }, [scopedNotebooks, notebookQuery])
-
   // The library opens the most recent notebook by default, which under a course
   // scope can be one the course does not reference — the list then shows one
   // notebook while the pane beside it shows another. Pull the selection back
@@ -211,26 +180,6 @@ export default function NotebookConsole({
     if (selectedId && courseScope.notebookIds.includes(selectedId)) return
     scopedSelect(scopedNotebooks.length ? scopedNotebooks[0].id : null)
   }, [courseScope, scopedNotebooks, scopedSelect, selectedId])
-
-  const visibleRecords = useMemo(() => {
-    const records = selected?.records ?? []
-    const needle = recordQuery.trim().toLowerCase()
-    if (!needle) return records
-    return records.filter(
-      record =>
-        record.id === initialRecordId ||
-        `${record.title} ${record.summary ?? ''} ${record.output ?? ''}`
-          .toLowerCase()
-          .includes(needle)
-    )
-  }, [selected, recordQuery, initialRecordId])
-
-  // Wide screens always have a record in the detail pane once there is one.
-  useEffect(() => {
-    if (!wide || !selected || library.detailLoading) return
-    if (selected.records.some(record => record.id === expandedRecordId)) return
-    setExpandedRecordId(selected.records[0]?.id ?? null)
-  }, [wide, selected, library.detailLoading, expandedRecordId])
 
   const handleCreate = useCallback(async () => {
     const name = newName.trim()
@@ -278,22 +227,25 @@ export default function NotebookConsole({
     }
   }, [editingNotebookId, library, metaName, metaDescription, metaColor])
 
-  const handleDeleteNotebook = useCallback(async () => {
+  const handleDeleteNotebook = async () => {
     if (!selected) return
-    const name = selected.name
-    setDeleting(true)
+    const { name, id } = selected
+    const count = selected.records.length
+    const sure = await confirmAction({
+      title: t('Delete “{{title}}”?', { title: name }),
+      body: count > 0 ? t('Its {{count}} notes are deleted too. This cannot be undone.', { count }) : t('It is empty.'),
+      confirmLabel: t('Delete notebook'),
+    })
+    if (!sure) return
     try {
-      await library.remove(selected.id)
+      await library.remove(id)
       router.replace(scopedUrl(notebookRoute(null, courseId)))
       notify(t('Deleted "{{name}}"', { name }), { tone: 'success' })
-      setConfirmingDelete(false)
       setEditingNotebookId(null)
     } catch (err) {
       setBanner(err instanceof Error ? err.message : String(err))
-    } finally {
-      setDeleting(false)
     }
-  }, [courseId, library, router, selected, t])
+  }
 
   const handleExport = useCallback(async () => {
     if (!selected) return
@@ -314,509 +266,281 @@ export default function NotebookConsole({
     }
   }, [selected, t])
 
-  const openSession = useCallback(
-    (sessionId: string) => {
-      router.push(scopedUrl(`/chat/${encodeURIComponent(sessionId)}`))
-    },
-    [router]
-  )
-
-  if (library.loading) {
-    return (
-      <div className="flex h-full items-center justify-center">
-        <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
-      </div>
-    )
+  const failed = (err: unknown) => notify(err instanceof Error ? err.message : String(err), { tone: 'error' })
+  const removeRecords = async (records: NotebookRecordItem[], after?: () => void) => {
+    const sure = await confirmAction({
+      title: records.length === 1 ? t('Delete “{{title}}”?', { title: records[0].title }) : t('Delete {{count}} notes?', { count: records.length }),
+      body: t('This cannot be undone.'),
+      confirmLabel: t('Delete'),
+    })
+    if (!sure) return
+    try {
+      const outcome = await runBatch({ title: t('Deleting {{count}} notes', { count: records.length }), items: records.map(record => ({ key: record.id, label: record.title })), work: library.removeRecord })
+      notify(t('{{count}} deleted', { count: outcome.done.length }), { tone: 'success' })
+      after?.()
+    } catch (err) {
+      failed(err)
+    }
+  }
+  const relocate = async (records: NotebookRecordItem[], target: string, mode: 'move' | 'copy') => {
+    const name = notebooks.find(item => item.id === target)?.name ?? ''
+    const outcome = await runBatch({
+      title: t(mode === 'move' ? 'Moving {{count}} notes' : 'Copying {{count}} notes', { count: records.length }),
+      items: records.map(record => ({ key: record.id, label: record.title })),
+      work: id => library.relocateRecord(id, target, mode),
+    })
+    notify(t(mode === 'move' ? '{{count}} moved to “{{name}}”' : '{{count}} copied to “{{name}}”', { count: outcome.done.length, name }), { tone: 'success' })
   }
 
+  const records = selected?.records ?? []
+  const locating = Boolean(initialRecordId) && !sourcePresent
+  const current = notebooks.find(item => item.id === selectedId)
+  const kinds = new Map(records.map(record => [record.type, recordBadgeLabel(record, t)]))
+  const columns: Column<NotebookRecordItem>[] = [
+    { key: 'name', header: t('Name'), sort: record => record.title, cell: record => <NameCell title={record.title} detail={record.summary || record.user_query} /> },
+    { key: 'kind', header: t('Kind'), hideBelow: 'lg', phone: 'second', cell: record => <span className="whitespace-nowrap rounded-tag bg-[var(--muted)] px-2 py-0.5 text-[12px] font-medium">{recordBadgeLabel(record, t)}</span> },
+    { key: 'when', header: t('Saved on'), align: 'right', phone: 'end', className: 'whitespace-nowrap text-[13px] text-[var(--muted-foreground)]', sort: record => record.created_at ?? null, cell: record => (record.created_at ? new Date(record.created_at * 1000).toLocaleDateString() : '—') },
+  ]
+  const filters: ListFilter<NotebookRecordItem>[] = [
+    { key: 'kind', label: t('Kind'), any: t('All kinds'), options: kinds.size > 1 ? [...kinds].map(([value, label]) => ({ value, label })) : [], test: (record, value) => record.type === value },
+  ]
+  const newButton = (
+    <button type="button" className={pageActionClass('primary')} onClick={() => setCreating(true)}>
+      <Plus size={16} strokeWidth={1.8} aria-hidden="true" />
+      {t('New notebook')}
+    </button>
+  )
+  const picker = scopedNotebooks.length > 0 && (
+    <nav aria-label={t('Notebooks')} className="mb-3 flex flex-wrap items-center gap-1.5">
+      {scopedNotebooks.map(notebook => {
+        const active = notebook.id === selectedId
+        return (
+          <button
+            key={notebook.id}
+            type="button"
+            aria-current={active ? 'true' : undefined}
+            onClick={() => {
+              library.select(notebook.id)
+              router.push(scopedUrl(notebookRoute(notebook.id, courseId)))
+            }}
+            className={`inline-flex h-9 max-w-[240px] items-center gap-2 rounded-sm border px-3 text-[14px] transition-colors ${active ? 'border-[var(--primary)] bg-[var(--accent)] font-medium' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--border-hover)]'}`}
+          >
+            {/* design:user-palette */}
+            <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: notebook.color || SWATCHES[0] }} />
+            <span className="truncate">{notebook.name}</span>
+            {notebook.unreadable ? <AlertTriangle size={12} aria-label={t('This notebook could not be opened')} className="shrink-0 text-[var(--destructive)]" /> : <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">{notebook.record_count ?? 0}</span>}
+          </button>
+        )
+      })}
+      {selected ? (
+        <MoreMenu
+          label={t('Notebook actions')}
+          testId="notebook-more"
+          items={[
+            { key: 'edit', label: t('Edit notebook'), icon: <Pencil size={14} aria-hidden="true" />, onSelect: () => current && beginNotebookEdit(current) },
+            { key: 'export', label: t('Export as Markdown'), icon: <Download size={14} aria-hidden="true" />, onSelect: () => void handleExport() },
+            { key: 'delete', label: t('Delete notebook'), icon: <Trash2 size={14} aria-hidden="true" />, danger: true, onSelect: () => void handleDeleteNotebook() },
+          ]}
+        />
+      ) : null}
+    </nav>
+  )
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[var(--background)] md:flex-row">
-      {/* ── Notebook rail ─────────────────────────────────── */}
-      {/* Phones stack the rail above the records instead of squeezing both. */}
-      <aside className="flex max-h-[38vh] w-full shrink-0 flex-col border-b border-[var(--border)] bg-[var(--background)] md:max-h-none md:w-[260px] md:border-b-0 md:border-r">
-        <div className="flex flex-col gap-2.5 px-3 pb-2.5 pt-3">
-          <Link
-            href={scopedUrl('/co-writer')}
-            className="group inline-flex w-fit items-center gap-1.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
-          >
-            <ArrowLeft
-              size={13}
-              strokeWidth={1.8}
-              className="transition-transform group-hover:-translate-x-0.5"
-            />
-            {t('Notes area')}
-          </Link>
-
-          <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-1.5 text-[18px] font-semibold text-[var(--foreground)]">
-              <NotebookPen size={14} strokeWidth={1.7} />
-              {t('Notebooks')}
-              <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 font-sans text-[12px] font-normal tabular-nums text-[var(--muted-foreground)]">
-                {scopedNotebooks.length}
-              </span>
-            </h2>
-            <Tooltip label={t('New notebook')} side="top">
-              <button
-                type="button"
-                onClick={() => setCreating(v => !v)}
-                aria-label={t('New notebook')}
-                aria-expanded={creating}
-                className="rounded-xs p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-              >
-                <Plus size={15} />
-              </button>
-            </Tooltip>
-          </div>
-
-          {creating && (
-            <div className="flex flex-col gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] p-2">
-              <input
-                autoFocus
-                value={newName}
-                onChange={e => setNewName(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') void handleCreate()
-                  if (e.key === 'Escape') setCreating(false)
-                }}
-                placeholder={t('Notebook name')}
-                className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
-              />
-              <input
-                value={newDescription}
-                onChange={e => setNewDescription(e.target.value)}
-                onKeyDown={e => {
-                  if (e.key === 'Enter') void handleCreate()
-                  if (e.key === 'Escape') setCreating(false)
-                }}
-                placeholder={t('Description (optional)')}
-                className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
-              />
-              <div className="flex gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => void handleCreate()}
-                  disabled={!newName.trim()}
-                  className="flex-1 rounded-xs bg-[var(--primary)] px-2 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
-                >
-                  {t('Create')}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setCreating(false)}
-                  className="rounded-xs border border-[var(--border)] px-2 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                >
-                  {t('Cancel')}
-                </button>
-              </div>
-            </div>
-          )}
-
-          {courseScope ? (
-            <div className="flex items-center gap-1.5 rounded-xs border border-[var(--border)] bg-[var(--card)] py-1 pl-2 pr-1 text-[12px] text-[var(--muted-foreground)]">
-              <School size={11} strokeWidth={1.8} className="shrink-0" />
-              <Link
-                href={scopedUrl(`/courses/${courseScope.id}`)}
-                className="min-w-0 flex-1 truncate transition-colors hover:text-[var(--foreground)]"
-              >
-                {courseScope.name || t('This subject')}
-              </Link>
-              <Link
-                href={scopedUrl('/notebooks')}
-                aria-label={t('Show every notebook')}
-                className="shrink-0 rounded-xs p-0.5 transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-              >
-                <X size={11} />
-              </Link>
-            </div>
-          ) : null}
-
-          {scopedNotebooks.length > 6 && (
-            <div className="relative">
-              <Search
-                size={12}
-                className="pointer-events-none absolute left-2 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
-              />
-              <input
-                value={notebookQuery}
-                onChange={e => setNotebookQuery(e.target.value)}
-                placeholder={t('Filter notebooks')}
-                className="w-full rounded-xs border border-[var(--border)] bg-[var(--background)] py-1.5 pl-7 pr-2 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
-              />
-            </div>
-          )}
-        </div>
-
-        <nav className="min-h-0 flex-1 overflow-y-auto px-2 pb-3">
-          {visibleNotebooks.map(notebook => {
-            const active = selectedId === notebook.id
-            if (editingNotebookId === notebook.id) {
-              return (
-                <form
-                  key={notebook.id}
-                  aria-label={t('Edit notebook')}
-                  className="mb-0.5 flex flex-col gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] p-2"
-                  onSubmit={event => {
-                    event.preventDefault()
-                    void saveMeta()
-                  }}
-                >
-                  <input
-                    autoFocus
-                    aria-label={t('Notebook name')}
-                    value={metaName}
-                    onChange={e => setMetaName(e.target.value)}
-                    onKeyDown={e => {
-                      if (e.key === 'Escape') setEditingNotebookId(null)
-                    }}
-                    placeholder={t('Notebook name')}
-                    className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
-                  />
-                  <input
-                    aria-label={t('Description (optional)')}
-                    value={metaDescription}
-                    onChange={e => setMetaDescription(e.target.value)}
-                    onKeyDown={e => {
-                      if (e.key === 'Escape') setEditingNotebookId(null)
-                    }}
-                    placeholder={t('Description (optional)')}
-                    className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
-                  />
-                  <div className="flex items-center gap-1.5">
-                    <div className="flex items-center gap-1">
-                      {SWATCHES.map(swatch => (
-                        <button
-                          key={swatch}
-                          type="button"
-                          onClick={() => setMetaColor(swatch)}
-                          aria-label={swatch}
-                          className={`h-3.5 w-3.5 rounded-full transition-transform ${
-                            metaColor === swatch
-                              ? 'ring-2 ring-[color-mix(in_srgb,var(--foreground)_40%,transparent)] ring-offset-1 ring-offset-[var(--card)]'
-                              : 'hover:scale-110'
-                          }`}
-                          style={{ backgroundColor: swatch }}
-                        />
-                      ))}
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setEditingNotebookId(null)}
-                      className="ml-auto rounded-xs border border-[var(--border)] px-2 py-1 text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-                    >
-                      {t('Cancel')}
-                    </button>
-                    <button
-                      type="submit"
-                      disabled={!metaName.trim()}
-                      className="rounded-xs bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
-                    >
-                      {t('Save')}
-                    </button>
-                  </div>
-                </form>
-              )
-            }
-
-            return (
-              <div
-                key={notebook.id}
-                className={`group/nb relative mb-0.5 flex w-full items-start gap-2 rounded-lg border py-2 pl-3 pr-2 text-left transition-[background-color,color] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
-                  active ? 'border-[var(--border)] bg-[var(--card)]' : 'border-transparent hover:bg-[var(--secondary)]'
-                }`}
-              >
-                {/* The active row is a white pill: the dot alone carries the
-                    notebook's colour, not its selected state. */}
-                <span
-                  aria-hidden
-                  className="mt-[7px] h-2 w-2 shrink-0 rounded-full"
-                  style={{ backgroundColor: notebook.color || '#6366F1' /* design:user-palette */ }}
-                />
-                <button
-                  type="button"
-                  onClick={() => {
-                    library.select(notebook.id)
-                    router.push(scopedUrl(notebookRoute(notebook.id, courseId)))
-                  }}
-                  aria-current={active ? 'true' : undefined}
-                  className="flex min-w-0 flex-1 items-start gap-2 text-left focus-visible:outline-none"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center gap-1.5">
-                      <span
-                        className={`min-w-0 flex-1 truncate text-[14px] ${active ? 'font-semibold text-[var(--foreground)]' : 'font-medium text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]'}`}
-                      >
-                        {notebook.name}
-                      </span>
-                      {notebook.unreadable ? (
-                        <AlertTriangle size={11} className="shrink-0 text-[var(--destructive)]" />
-                      ) : (
-                        <span className="shrink-0 text-[12px] tabular-nums text-[var(--muted-foreground)]">
-                          {notebook.record_count ?? 0}
-                        </span>
-                      )}
-                    </span>
-                    {notebook.description && (
-                      <span className="mt-0.5 block truncate text-[12px] text-[var(--muted-foreground)]">
-                        {notebook.description}
-                      </span>
-                    )}
-                  </span>
-                </button>
-                <Tooltip label={t('Edit notebook')} side="bottom">
-                  <button
-                    type="button"
-                    aria-label={t('Edit notebook')}
-                    onClick={() => beginNotebookEdit(notebook)}
-                    className="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-xs text-[var(--muted-foreground)] opacity-60 transition-[background-color,color,opacity,transform] duration-150 active:scale-[0.97] hover:bg-[var(--muted)] hover:text-[var(--foreground)] hover:opacity-100 focus-visible:bg-[var(--muted)] focus-visible:text-[var(--foreground)] focus-visible:opacity-100 focus-visible:outline-none"
-                  >
-                    <Pencil size={12} />
-                  </button>
-                </Tooltip>
-              </div>
-            )
-          })}
-          {!visibleNotebooks.length && (
-            <p
-              data-test="notebooks-empty"
-              className="px-2 py-8 text-center text-[12px] text-[var(--muted-foreground)]"
-            >
-              {scopedNotebooks.length
-                ? t('No notebooks match your filter.')
-                : t('No notebooks yet.')}
-            </p>
-          )}
-        </nav>
-      </aside>
-
-      {/* ── Records ───────────────────────────────────────── */}
-      <section className="flex min-h-0 min-w-0 flex-1 flex-col bg-[var(--card)]">
-        {banner && (
-          <div
-            role="alert"
-            className="flex items-center gap-2 border-b border-[color-mix(in_srgb,var(--destructive)_30%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] px-4 py-2 text-[12px] text-[var(--destructive)]"
-          >
-            <AlertTriangle size={13} />
-            <span className="flex-1">{banner}</span>
-            <button type="button" onClick={() => setBanner(null)}>
-              <X size={13} />
-            </button>
-          </div>
-        )}
-
-        {library.error ? (
-          <ConsoleNotice
-            tone="error"
-            title={t('Could not load your notebooks')}
-            detail={library.error}
-            action={
-              <button
-                type="button"
-                onClick={() => void library.reload()}
-                className="rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
-              >
-                {t('Retry')}
-              </button>
-            }
-          />
-        ) : initialRecordId && !sourcePresent ? (
-          sourceError ? (
-            <ConsoleNotice tone="error" title={sourceError} detail="" />
-          ) : (
-            <div className="flex h-full items-center justify-center" aria-busy="true">
-              <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
-            </div>
-          )
-        ) : !selected && !library.detailLoading ? (
-          <ConsoleNotice
-            tone="empty"
-            title={
-              library.detailError
-                ? t('This notebook could not be opened')
-                : courseScope && scopedNotebooks.length === 0
-                  ? t('This subject has no notebook yet')
-                  : t('No notebook selected')
-            }
-            detail={
-              library.detailError ??
-              (courseScope && scopedNotebooks.length === 0
-                ? t(
-                    'Make one here and it joins this subject — its notes then travel with everything else in it.'
-                  )
-                : t('Pick a notebook on the left, or create one to get started.'))
-            }
-          />
-        ) : (
+    <>
+      <ListPage<NotebookRecordItem>
+        key={selectedId ?? 'none'}
+        title={t('Notebooks')}
+        meta={
+          courseScope ? (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] py-0.5 pl-2.5 pr-1 text-[13px]">
+              <School size={12} strokeWidth={1.8} aria-hidden="true" />
+              <Link href={scopedUrl(`/courses/${courseScope.id}`)} className="hover:underline">{courseScope.name || t('This subject')}</Link>
+              <Link href={scopedUrl('/notebooks')} aria-label={t('Show every notebook')} className="grid h-5 w-5 place-items-center rounded-full hover:bg-[var(--muted)]"><X size={12} aria-hidden="true" /></Link>
+            </span>
+          ) : null
+        }
+        action={newButton}
+        top={
           <>
-            <header className="mx-auto flex w-full max-w-[840px] shrink-0 flex-col gap-3 px-4 pb-4 pt-5 md:px-6 md:pt-7">
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span
-                  aria-hidden
-                  className="h-3 w-3 shrink-0 self-start rounded-full mt-3"
-                  style={{ backgroundColor: selected?.color || '#6366F1' /* design:user-palette */ }}
-                />
-                <div className="min-w-[60%] flex-1 md:min-w-0">
-                  <h1 className="truncate text-[28px] font-semibold leading-tight text-[var(--foreground)]">
-                    {selected?.name}
-                  </h1>
-                  {selected?.description && (
-                    <p className="mt-1 truncate text-[14px] text-[var(--muted-foreground)]">
-                      {selected.description}
-                    </p>
-                  )}
-                </div>
-                <span className="shrink-0 text-[13px] tabular-nums text-[var(--muted-foreground)]">
-                  {selected?.records.length ?? 0} {t('records')}
-                </span>
-                {/* Rare actions live in "⋯", deleting last (navigation-and-layout §4). */}
-                <MoreMenu
-                  label={t('More actions')}
-                  testId="notebook-more"
-                  items={[
-                    { key: 'export', label: t('Export as Markdown'), icon: <Download size={14} />, onSelect: () => void handleExport() },
-                    { key: 'delete', label: t('Delete notebook'), icon: <Trash2 size={14} />, danger: true, onSelect: () => setConfirmingDelete(true) },
-                  ]}
-                />
-              </div>
-
-              {(selected?.records.length ?? 0) > 8 && (
-                <div className="relative">
-                  <Search
-                    size={12}
-                    className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]"
-                  />
-                  <input
-                    value={recordQuery}
-                    onChange={e => setRecordQuery(e.target.value)}
-                    placeholder={t('Search records in this notebook')}
-                    className="w-full rounded-full border border-[var(--border)] bg-[var(--card)] py-2 pl-8 pr-3 text-[14px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
-                  />
-                </div>
-              )}
-            </header>
-
-            <div className="min-h-0 flex-1 overflow-y-auto">
-              {library.detailLoading ? (
-                <div className="flex h-full items-center justify-center">
-                  <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
-                </div>
-              ) : visibleRecords.length ? (
-                <div className="mx-auto w-full max-w-[840px] space-y-2 px-4 pb-10 md:px-6">
-                  {visibleRecords.map(record => (
-                    <div
-                      key={record.id}
-                      ref={record.id === initialRecordId ? sourceRef : undefined}
-                      className={`overflow-hidden rounded-lg border bg-[var(--card)] transition-colors hover:border-[var(--ring)] ${
-                        wide && expandedRecordId === record.id
-                          ? 'border-[var(--foreground)] ring-1 ring-[var(--foreground)]'
-                          : 'border-[var(--border)]'
-                      }`}
-                    >
-                      <NotebookRecordRow
-                        record={record}
-                        notebooks={notebooks}
-                        currentNotebookId={selected!.id}
-                        expanded={!wide && expandedRecordId === record.id}
-                        selected={wide ? expandedRecordId === record.id : undefined}
-                        onToggle={() =>
-                          setExpandedRecordId(
-                            wide ? record.id : expandedRecordId === record.id ? null : record.id
-                          )
-                        }
-                        onEdit={library.editRecord}
-                        onDelete={library.removeRecord}
-                        onRelocate={library.relocateRecord}
-                        onOpenSession={openSession}
-                      />
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <ConsoleNotice
-                  tone="empty"
-                  title={
-                    recordQuery ? t('No records match your search') : t('This notebook is empty')
-                  }
-                  detail={
-                    recordQuery
-                      ? t('Try a different word.')
-                      : t('Save something to it from a chat, research run, or Co-Writer document.')
-                  }
-                />
-              )}
-            </div>
+            {banner ? <LearningErrorState message={banner} onRetry={() => setBanner(null)} /> : null}
+            {picker}
           </>
+        }
+        error={library.error ? library.error : sourceError ?? library.detailError}
+        onRetry={() => void library.reload()}
+        loading={library.loading || library.detailLoading || (locating && !sourceError && !library.error)}
+        label={selected?.name ?? t('Notebooks')}
+        storageKey="notes"
+        rowTestId="note-row"
+        rows={locating ? [] : records}
+        rowKey={record => record.id}
+        initialKey={sourcePresent ? initialRecordId : null}
+        columns={columns}
+        filters={filters}
+        search={{ placeholder: t('Search records in this notebook'), text: record => [record.title, record.summary, record.output, record.user_query] }}
+        bulk={{
+          actions: (picked, clear) => (
+            <>
+              {notebooks.length > 1 ? <Button size="sm" variant="secondary" onClick={() => setRelocating({ records: picked, clear })}><FolderInput size={14} aria-hidden="true" />{t('Move or copy')}</Button> : null}
+              <Button size="sm" variant="danger" onClick={() => void removeRecords(picked, clear)}><Trash2 size={14} aria-hidden="true" />{t('Delete')}</Button>
+            </>
+          ),
+        }}
+        detail={record => (
+          <NotebookRecordDetail
+            record={record}
+            notebook={current}
+            badge={recordBadgeLabel(record, t)}
+            onEdit={library.editRecord}
+            onRelocate={notebooks.length > 1 ? () => setRelocating({ records: [record], clear: () => undefined }) : undefined}
+            onDelete={() => void removeRecords([record])}
+          />
         )}
-      </section>
-
-      {wide &&
-        selected &&
-        (() => {
-          const record = selected.records.find(item => item.id === expandedRecordId)
-          if (!record) return null
-          return (
-            <NotebookRecordDetail
-              record={record}
-              notebook={notebooks.find(item => item.id === selected.id)}
-              badge={recordBadgeLabel(record, t)}
-              onEdit={library.editRecord}
-              onClose={() => setExpandedRecordId(null)}
-            />
-          )
-        })()}
-
-      <ConfirmDialog
-        open={confirmingDelete && Boolean(selected)}
-        title={t('Delete this notebook?')}
-        confirmLabel={t('Delete')}
-        tone="danger"
-        busy={deleting}
-        onConfirm={() => void handleDeleteNotebook()}
-        onCancel={() => setConfirmingDelete(false)}
-      >
-        <p className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-          {(selected?.record_count ?? 0) > 0
-            ? t('"{{name}}" and its {{count}} records will be deleted. This cannot be undone.', {
-                name: selected?.name ?? '',
-                count: selected?.record_count ?? 0,
-              })
-            : t('"{{name}}" will be deleted.', { name: selected?.name ?? '' })}
-        </p>
-      </ConfirmDialog>
-    </div>
+        empty={{
+          icon: <NotebookPen size={20} strokeWidth={1.8} aria-hidden="true" />,
+          title: selected ? t('This notebook is empty') : courseScope ? t('This subject has no notebook yet') : t('No notebooks yet.'),
+          description: selected
+            ? t('Save something to it from a chat, research run, or Co-Writer document.')
+            : courseScope
+              ? t('Make one here and it joins this subject — its notes then travel with everything else in it.')
+              : t('A notebook keeps what is worth keeping: a good answer, a passage, a finding.'),
+          action: selected ? undefined : newButton,
+        }}
+      />
+      <NotebookDialog
+        open={creating}
+        title={t('New notebook')}
+        name={newName}
+        description={newDescription}
+        onName={setNewName}
+        onDescription={setNewDescription}
+        onClose={() => setCreating(false)}
+        onSave={() => void handleCreate()}
+        saveLabel={t('Create')}
+      />
+      <NotebookDialog
+        open={Boolean(editingNotebookId)}
+        title={t('Edit notebook')}
+        name={metaName}
+        description={metaDescription}
+        color={metaColor}
+        onName={setMetaName}
+        onDescription={setMetaDescription}
+        onColor={setMetaColor}
+        onClose={() => setEditingNotebookId(null)}
+        onSave={() => void saveMeta()}
+        saveLabel={t('Save')}
+      />
+      {relocating ? (
+        <RelocateDialog
+          count={relocating.records.length}
+          targets={notebooks.filter(item => item.id !== selectedId && !item.unreadable)}
+          onClose={() => setRelocating(null)}
+          onPick={(target, mode) => {
+            const job = relocating
+            setRelocating(null)
+            void relocate(job.records, target, mode).then(job.clear).catch(failed)
+          }}
+        />
+      ) : null}
+    </>
   )
 }
 
-function ConsoleNotice({
-  tone,
+const field = 'mt-1.5 h-9 w-full rounded-sm border border-[var(--input)] bg-[var(--card)] px-3 text-[14px] font-normal'
+
+function NotebookDialog({
+  open,
   title,
-  detail,
-  action,
+  name,
+  description,
+  color,
+  saveLabel,
+  onName,
+  onDescription,
+  onColor,
+  onClose,
+  onSave,
 }: {
-  tone: 'empty' | 'error'
+  open: boolean
   title: string
-  detail: string
-  action?: React.ReactNode
+  name: string
+  description: string
+  color?: string
+  saveLabel: string
+  onName: (value: string) => void
+  onDescription: (value: string) => void
+  onColor?: (value: string) => void
+  onClose: () => void
+  onSave: () => void
 }) {
-  const Icon = tone === 'error' ? AlertTriangle : NotebookPen
+  const { t } = useTranslation()
   return (
-    <div
-      role={tone === 'error' ? 'alert' : undefined}
-      className="flex h-full flex-col items-center justify-center gap-2.5 px-6 py-16 text-center"
-    >
-      <span
-        className={`flex h-9 w-9 items-center justify-center rounded-lg ${
-          tone === 'error'
-            ? 'bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] text-[var(--destructive)]'
-            : 'bg-[var(--muted)] text-[var(--muted-foreground)]'
-        }`}
+    <Dialog open={open} onClose={onClose} size="sm" title={title} closeLabel={t('Close')}>
+      <form
+        aria-label={title}
+        className="space-y-4"
+        onSubmit={event => {
+          event.preventDefault()
+          onSave()
+        }}
       >
-        <Icon size={16} />
-      </span>
-      <p className="text-[14px] font-medium text-[var(--foreground)]">{title}</p>
-      <p className="max-w-sm text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-        {detail}
-      </p>
-      {action}
-    </div>
+        <label className="block text-[13px] font-medium">
+          {t('Notebook name')}
+          <input data-autofocus value={name} maxLength={120} onChange={event => onName(event.target.value)} className={field} />
+        </label>
+        <label className="block text-[13px] font-medium">
+          {t('Description (optional)')}
+          <input value={description} onChange={event => onDescription(event.target.value)} className={field} />
+        </label>
+        {onColor ? (
+          <div role="group" aria-label={t('Color')} className="flex items-center gap-2">
+            {SWATCHES.map(swatch => (
+              <button
+                key={swatch}
+                type="button"
+                aria-label={swatch}
+                aria-pressed={color === swatch}
+                onClick={() => onColor(swatch)}
+                className="h-6 w-6 rounded-full aria-pressed:ring-2 aria-pressed:ring-[var(--foreground)] aria-pressed:ring-offset-2 aria-pressed:ring-offset-[var(--card)]"
+                style={{ backgroundColor: swatch }}
+              />
+            ))}
+          </div>
+        ) : null}
+        <div className="flex justify-end gap-2 pt-1">
+          <Button variant="secondary" onClick={onClose}>{t('Cancel')}</Button>
+          <Button type="submit" variant="primary" disabled={!name.trim()}>{saveLabel}</Button>
+        </div>
+      </form>
+    </Dialog>
+  )
+}
+
+function RelocateDialog({ count, targets, onClose, onPick }: { count: number; targets: NotebookSummary[]; onClose: () => void; onPick: (target: string, mode: 'move' | 'copy') => void }) {
+  const { t } = useTranslation()
+  const [target, setTarget] = useState(targets[0]?.id ?? '')
+  return (
+    <Dialog
+      open
+      size="sm"
+      onClose={onClose}
+      title={t('Move or copy')}
+      description={t('{{count}} notes', { count })}
+      closeLabel={t('Close')}
+      footer={
+        <>
+          <Button variant="secondary" disabled={!target} onClick={() => onPick(target, 'copy')}>{t('Copy there')}</Button>
+          <Button variant="primary" disabled={!target} onClick={() => onPick(target, 'move')}>{t('Move there')}</Button>
+        </>
+      }
+    >
+      <label className="block text-[13px] font-medium">
+        {t('Notebook')}
+        <select data-autofocus value={target} onChange={event => setTarget(event.target.value)} className={field}>
+          {targets.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>
+      </label>
+    </Dialog>
   )
 }

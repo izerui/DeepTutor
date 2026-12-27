@@ -75,7 +75,7 @@ export function UnderTabs({
 export function useAreaHome(): DestinationKey | null {
   const pathname = usePathname();
   const area = (Object.keys(AREA_TABS) as DestinationKey[]).find((key) =>
-    AREA_TABS[key]?.some((page) => DESTINATIONS[page].href === pathname || (page === "reading" && pathname === "/learning/reading/materials") || (page === "reading" && pathname === "/learning/watching")),
+    AREA_TABS[key]?.some((page) => DESTINATIONS[page].href === pathname || DESTINATIONS[page].also?.test(pathname)),
   );
   return area ?? null;
 }

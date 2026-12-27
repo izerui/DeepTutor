@@ -1633,6 +1633,15 @@ class LearningStore:
                 raise
         return record
 
+    def reading_progress(self) -> dict[str, tuple[float, float]]:
+        """How far each material was read at most, and when it was last read."""
+
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT material_id, furthest_percentage, updated_at FROM reading_progress"
+            ).fetchall()
+        return {str(row[0]): (float(row[1]), float(row[2])) for row in rows}
+
     def record_reading_activity(
         self,
         material_id: str,

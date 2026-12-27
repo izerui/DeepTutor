@@ -873,6 +873,25 @@ def test_library_lists_collection_membership_and_totals(client: TestClient) -> N
     assert unassigned["counts"]["all"] == 2
 
 
+def test_the_library_says_how_far_each_material_was_read(client: TestClient) -> None:
+    read, untouched = _upload(client), _upload(client, name="other.pdf", data=_pdf_bytes(["Another text."]))
+    LearningStore().record_reading_position(read["material_id"], locator=2, percentage=0.6)
+    LearningStore().record_reading_position(read["material_id"], locator=1, percentage=0.2)
+    client.put(
+        f"/api/reading/materials/{read['material_id']}/annotations",
+        json={"locator": 1, "quote": "Sequence models"},
+    )
+
+    rows = {row["material_id"]: row for row in client.get("/api/reading/library/materials").json()["materials"]}
+
+    # The furthest point counts, not the page one went back to.
+    assert rows[read["material_id"]]["read_percent"] == 60
+    assert rows[read["material_id"]]["last_read_at"] > 0
+    assert rows[read["material_id"]]["highlights"] == 1
+    assert rows[untouched["material_id"]]["read_percent"] is None
+    assert rows[untouched["material_id"]]["highlights"] == 0
+
+
 def test_duplicate_check_separates_same_content_from_same_name(
     client: TestClient,
 ) -> None:

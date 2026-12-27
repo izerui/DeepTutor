@@ -191,7 +191,7 @@ const record: NotebookRecordItem = {
 
 it('edits a record title and summary beside the list; the body stays read-only', async () => {
   const onEdit = vi.fn().mockResolvedValue(undefined)
-  render(<NotebookRecordDetail record={record} badge="Chat" onEdit={onEdit} onClose={vi.fn()} />)
+  render(<NotebookRecordDetail record={record} badge="Chat" onEdit={onEdit} onDelete={vi.fn()} />)
   const save = screen.getByRole('button', { name: 'Save title and summary' })
   expect(save).toBeDisabled()
   fireEvent.change(screen.getByLabelText('Summary (editable)'), { target: { value: 'New summary' } })

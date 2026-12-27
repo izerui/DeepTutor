@@ -144,6 +144,15 @@ def _content_facts(store: ReadingStore, record: Any) -> tuple[int, int]:
     return int(manifest.byte_size), int(manifest.unit_count)
 
 
+def _highlight_count(store: ReadingStore, record: Any) -> int:
+    if getattr(record.status, "value", record.status) != "ready":
+        return 0
+    try:
+        return len(store.annotations(record.material_id))
+    except Exception:  # noqa: BLE001 - unreadable marks are no reason to lose the list
+        return 0
+
+
 def _http_error(exc: Exception) -> HTTPException:
     """Map an engine error to the status code that describes it.
 
@@ -414,9 +423,15 @@ async def list_library_materials(
         reward_totals = await get_sqlite_session_store().reading_quiz_reward_totals(
             [row.material_id for row in rows]
         )
+        progress = LearningStore().reading_progress()
         materials: list[dict[str, Any]] = []
         for row in rows:
             payload = row.to_dict()
+            # Null until a page of it was shown: "not opened" is not "0 % read".
+            read = progress.get(row.material_id)
+            payload["read_percent"] = round(read[0] * 100) if read else None
+            payload["last_read_at"] = read[1] if read else None
+            payload["highlights"] = _highlight_count(store, row)
             payload["collections"] = membership.get(row.material_id, [])
             size_bytes, unit_count = _content_facts(store, row)
             payload["size_bytes"] = size_bytes

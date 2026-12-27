@@ -1,4 +1,4 @@
-import { ReadingFolderPage } from "@/components/reading/library/ReadingFolder";
+import { ReadingLibraryPage } from "@/components/reading/library/ReadingLibrary";
 
 export default async function ImmersiveReadingFolderRoute({
   params,
@@ -6,5 +6,5 @@ export default async function ImmersiveReadingFolderRoute({
   params: Promise<{ folderId: string }>;
 }) {
   const { folderId } = await params;
-  return <ReadingFolderPage folderId={decodeURIComponent(folderId)} />;
+  return <ReadingLibraryPage folderId={decodeURIComponent(folderId)} />;
 }

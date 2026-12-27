@@ -42,6 +42,11 @@ export interface ReadingLibraryMaterial extends LearningOrigin {
   unit_count?: number;
   /** Every collection holding this material; empty means unassigned. */
   collections?: ReadingMaterialCollection[];
+  /** How far it was read at most, 0–100; null until it was opened. */
+  read_percent?: number | null;
+  last_read_at?: number | null;
+  /** Highlights and notes made in it. */
+  highlights?: number;
   /** Server-owned reading-quiz reward total for this material. */
   quiz_stars?: number;
 }
