@@ -216,9 +216,9 @@ export function SourceNavigator({
 
   return (
     <aside
-      className={`min-h-0 min-w-0 flex-col border-r border-[var(--border)] bg-[var(--background)] ${
+      className={`min-h-0 min-w-0 flex-col bg-[var(--background)] ${
         open
-          ? "absolute inset-y-0 left-0 z-30 flex w-[min(300px,88vw)] shadow-[18px_0_42px_rgba(0,0,0,.12)] lg:static lg:w-auto lg:shadow-none"
+          ? "absolute inset-y-0 left-0 z-30 flex w-[min(300px,88vw)] shadow-[var(--shadow-raised)] lg:static lg:w-auto lg:shadow-none"
           : "hidden"
       }`}
     >
@@ -232,7 +232,7 @@ export function SourceNavigator({
         <button
           type="button"
           onClick={onClose}
-          className="flex size-8 shrink-0 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+          className="flex size-8 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
           aria-label={t("Close contents")}
         >
           <X size={13} />
@@ -241,7 +241,7 @@ export function SourceNavigator({
 
       {(
         <>
-          <label className="mx-3 flex h-9 shrink-0 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 focus-within:border-[var(--ring)]">
+          <label className="dt-filter-search mx-3 !w-auto shrink-0">
             <Search size={14} className="text-[var(--muted-foreground)]" />
             <input
               value={search}

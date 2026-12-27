@@ -660,11 +660,11 @@ export function ReadingWorkspacePage() {
           />
         )}
 
-        <section className="relative flex min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--secondary)]">
+        <section className="relative flex min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--background)]">
           {!(activeTab?.material.status === "ready" && !isMedia) && (
-            <div className="flex h-14 shrink-0 items-center gap-1 border-b border-[var(--border)] bg-[var(--background)] px-3 md:px-4">
+            <div className="flex h-14 shrink-0 items-center gap-1 border-b border-[var(--border-soft)] bg-[var(--background)] px-3 md:px-4">
               {toolbarLeading}
-              <span className="min-w-0 flex-1 truncate text-[14px] font-semibold">
+              <span className="min-w-0 flex-1 truncate text-[17px] font-semibold tracking-[-0.01em]">
                 {activeTab?.material.title || workspace.title}
               </span>
               {toolbarTrailing}

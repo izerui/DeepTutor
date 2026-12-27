@@ -1028,7 +1028,7 @@ export function PdfDocumentView({
         // `overflow-auto`, not `overflow-y-auto`: a page zoomed past the pane's
         // width overflows sideways, and a container that only scrolls vertically
         // would clip it with no way to reach the right-hand columns.
-        className="dt-reader-scroll h-full overflow-auto overscroll-contain bg-[var(--secondary)] px-6 py-4"
+        className="dt-reader-scroll h-full overflow-auto overscroll-contain bg-[var(--background)] px-6 py-4"
       >
         {!doc ? (
           <div className="flex h-full items-center justify-center gap-2 text-[12px] text-[var(--muted-foreground)]">

@@ -2,7 +2,9 @@
 
 import { Suspense, useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
-import { ArrowLeft, Loader2, MessageSquare } from 'lucide-react'
+import { ArrowLeft, Download, ListTree, Loader2, RotateCcw } from 'lucide-react'
+import { downloadAuthenticated } from '@/lib/authenticated-download'
+import { confirmAction } from '@/lib/confirm'
 import { notify } from '@/lib/notifications'
 import { randomUuid } from '@/lib/random-uuid'
 import { learningLibrary } from '@/lib/learning-library'
@@ -41,12 +43,12 @@ import BookHealthBanner from './components/BookHealthBanner'
 import BookLibrary from './components/BookLibrary'
 import BookPausedBanner from './components/BookPausedBanner'
 import BookGenerationActivity from './components/BookGenerationActivity'
-import BookSidebar from './components/BookSidebar'
+import BookContents from './components/BookContents'
 import PageReader from './components/PageReader'
 import { chapterQuizCount, chapterSections } from './components/chapter-outline'
 import LearningCapturePanel from './components/LearningCapturePanel'
 import SpineEditor from './components/SpineEditor'
-import { tutorButtonLift, tutorStartsOpen } from './components/tutor-dock'
+import { tutorStartsOpen } from './components/tutor-dock'
 import type { QuizAttemptArgs } from './components/blocks/QuizBlock'
 
 /**
@@ -1185,34 +1187,19 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
     ? 'opening' : view
   const chapterQuiz = chapterQuizCount(selectedPage, detail?.progress.quiz_attempts)
 
+  const chapters = (detail?.pages ?? []).filter(page => page.content_type !== 'overview' && !page.parent_page_id)
+  const chapterAt = chapters.findIndex(page => page.id === selectedPageId) + 1
+  const rebuild = async () => {
+    // Rebuilding deletes every page and resets progress, notes and edits.
+    if (await confirmAction({
+      title: t('Rebuild this book?'),
+      body: t('Replaces every generated chapter and clears your reading progress, bookmarks, notes and edits.'),
+      confirmLabel: t('Rebuild book'),
+      requireText: detail?.book.title,
+    })) void handleRebuildBook()
+  }
   return (
     <div className="flex h-full w-full">
-      {displayView !== 'list' && displayView !== 'creator' && displayView !== 'opening' && (
-        <BookSidebar
-          book={detail?.book || pendingBook || null}
-          requestedRef={selectedBookId ?? undefined}
-          onBackToLibrary={() => void handleSelectBook(null)}
-          pages={detail?.pages || []}
-          selectedPageId={selectedPageId}
-          onSelectPage={handleSelectPage}
-          onRebuild={detail && canEditBook ? () => void handleRebuildBook() : undefined}
-          onEditStructure={detail?.spine && canEditBook ? () => setStructureOpen(true) : undefined}
-          rebuilding={rebuildingBook}
-          visitedPageIds={detail?.progress.visited_page_ids}
-          bookmarkedPageIds={detail?.progress.bookmarked_page_ids}
-          sections={displayView === 'reader' ? chapterSections(selectedPage, t) : []}
-          chapterProgress={
-            displayView === 'reader' && selectedPage
-              ? {
-                  percent: chapterPercent,
-                  quizDone: chapterQuiz.done,
-                  quizTotal: chapterQuiz.total,
-                }
-              : null
-          }
-        />
-      )}
-
       <main className="relative flex flex-1 overflow-hidden bg-[var(--background)]">
         {structureOpen && detail?.spine && canEditBook && <BookStructureEditor key={detail.book.id} detail={detail} onChanged={refreshAfterEdit} onClose={() => setStructureOpen(false)} />}
         {/* One slot, one place, every view. The predecessor put a gradient
@@ -1304,6 +1291,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
 
           {displayView === 'spine' && detail?.spine && (
             <div className="flex h-full flex-col overflow-hidden">
+              <button type="button" onClick={() => void handleSelectBook(null)} className="inline-flex items-center gap-1.5 self-start px-5 pt-4 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"><ArrowLeft size={14} aria-hidden="true" />{t('All books')}</button>
               <div className="flex-1 overflow-hidden">
                 <SpineEditor
                   key={`${detail.spine.book_id}:${detail.spine.version}`}
@@ -1367,6 +1355,33 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
                 <div className="min-h-0 flex-1 overflow-hidden">
                   <PageReader
                     page={selectedPage}
+                    meta={
+                      <>
+                        <button type="button" className="hover:text-[var(--foreground)] hover:underline" onClick={() => void handleSelectBook(null)}>{t('All books')}</button>
+                        {' › '}{detail?.book.title}
+                        {chapterAt ? ` · ${t('Chapter {{n}} of {{total}}', { n: chapterAt, total: chapters.length })}` : ''}
+                      </>
+                    }
+                    contents={
+                      <BookContents
+                        pages={detail?.pages || []}
+                        selectedPageId={selectedPageId}
+                        onSelectPage={handleSelectPage}
+                        visitedPageIds={detail?.progress.visited_page_ids}
+                        bookmarkedPageIds={detail?.progress.bookmarked_page_ids}
+                        sections={chapterSections(selectedPage, t)}
+                        chapterProgress={selectedPage ? { percent: chapterPercent, quizDone: chapterQuiz.done, quizTotal: chapterQuiz.total } : null}
+                      />
+                    }
+                    bookActions={[
+                      detail ? {
+                        key: 'export', label: t('Export Markdown'), icon: <Download size={14} aria-hidden="true" />,
+                        onSelect: () => void downloadAuthenticated(bookApi.exportUrl(selectedBookId ?? bookRequestRef(detail.book)), 'book.md').catch(reason => notify(reason instanceof Error ? reason.message : String(reason), { tone: 'error' })),
+                      } : null,
+                      detail?.spine && canEditBook ? { key: 'structure', label: t('Edit book structure'), icon: <ListTree size={14} aria-hidden="true" />, onSelect: () => setStructureOpen(true) } : null,
+                      detail && canEditBook ? { key: 'rebuild', label: rebuildingBook ? t('Rebuilding…') : t('Rebuild book'), icon: <RotateCcw size={14} aria-hidden="true" />, danger: true, disabled: rebuildingBook, onSelect: () => void rebuild() } : null,
+                    ]}
+                    onOpenTutor={chatOpen ? undefined : () => setChatOpen(true)}
                     bookId={selectedBookId ?? undefined}
                     bookLanguage={detail?.book.language}
                     loading={!!compilingPageId && compilingPageId === selectedPage?.id}
@@ -1438,16 +1453,6 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
           )}
           </div>
         </div>
-
-        {displayView === 'reader' && !chatOpen && (
-          <button
-            onClick={() => setChatOpen(true)}
-            className={`absolute ${tutorButtonLift(pageNeighbours)} right-4 inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] shadow-lg hover:opacity-90`}
-          >
-            <MessageSquare className="h-4 w-4" />
-            {t('Chat')}
-          </button>
-        )}
 
         {displayView === 'reader' && chatOpen && (
           <BookChatPanel

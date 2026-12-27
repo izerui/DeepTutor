@@ -2,19 +2,19 @@
 
 import { bookRoute } from "@/lib/learning-routes";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import {
   Bookmark,
   BookmarkCheck,
-  Loader2,
-  Pencil,
-  RefreshCcw,
-  Plus,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  ChevronUp,
+  List,
+  Loader2,
+  MessageCircle,
+  Pencil,
+  Plus,
+  RefreshCcw,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { ActivityHeader } from "@/components/activity";
@@ -27,17 +27,22 @@ import {
   type SequentialReadDirection,
 } from "@/lib/book-reader-navigation";
 import { browserStorage } from "@/shared/storage";
+import { pageActionClass } from "@/components/layout/FeaturePage";
+import { SceneHeader, sceneIconClass } from "@/components/study/SceneHeader";
+import { notify } from "@/lib/notifications";
+import { Dialog } from "@/shared/ui/Dialog";
+import { MoreMenu, type MoreMenuItem } from "@/shared/ui/MoreMenu";
 import Tooltip from "@/shared/ui/Tooltip";
 import BlockRenderer from "./blocks/BlockRenderer";
 import type { QuizAttemptArgs } from "./blocks/QuizBlock";
 import PageOutlineNav from "./PageOutlineNav";
 
 /**
- * The page itself: a white sheet on the grey desk of the scroll area, the same
- * surface immersive reading puts a document on. 78ch of text plus its margins.
+ * The page itself: one panel on the page's own ground, like a document in the
+ * reader, wide enough for text and no wider.
  */
 const PAPER_CLASS =
-  "relative w-full max-w-[calc(78ch+6rem)] rounded-sm border border-[var(--border)] bg-[var(--card)] px-6 py-9 shadow-[0_10px_30px_rgba(60,50,30,0.07)] sm:px-12 sm:py-11";
+  "relative w-full max-w-[860px] rounded-lg border border-[var(--border-soft)] bg-[var(--card)] px-5 py-6 shadow-[var(--shadow-card)] sm:px-7 sm:py-7";
 
 const INSERTABLE_TYPES: BlockType[] = [
   "text",
@@ -121,6 +126,15 @@ export interface PageReaderProps {
   /** How far down this chapter the reader is, for the chapter progress card. */
   onReadingProgress?: (percent: number) => void;
 
+  /** One line under the title: the book, which chapter of how many. */
+  meta?: ReactNode;
+  /** The book's chapters, beside the page; behind a button on narrow screens. */
+  contents?: ReactNode;
+  /** What can be done with the whole book, in the "⋯" menu. */
+  bookActions?: readonly (MoreMenuItem | false | null | undefined)[];
+  /** Given while the tutor is closed. */
+  onOpenTutor?: () => void;
+
   onCaptureSelection?: (payload: {
     page_id: string;
     block_id: string;
@@ -158,6 +172,10 @@ export default function PageReader({
   bookmarked = false,
   onToggleBookmark,
   onReadingProgress,
+  meta,
+  contents,
+  bookActions = [],
+  onOpenTutor,
   onCaptureSelection,
 }: PageReaderProps) {
   const { t } = useTranslation();
@@ -166,6 +184,7 @@ export default function PageReader({
   /** The chapter outline starts parked so it never covers the prose unasked. */
   const [outlineCollapsed, setOutlineCollapsed] = useState(true);
   const [inserting, setInserting] = useState(false);
+  const [contentsOpen, setContentsOpen] = useState(false);
   const [scrollContainer, setScrollContainer] = useState<HTMLDivElement | null>(
     null,
   );
@@ -177,20 +196,6 @@ export default function PageReader({
   const pendingScrollPlacementRef = useRef<ChapterScrollPlacement>("start");
   const pendingScrollPlacementPageIdRef = useRef<string | null>(null);
   const lastSeenPageIdRef = useRef<string | null>(null);
-
-  // ── Collapsible header ──────────────────────────────────────────────
-  // Default expanded; collapse on user-initiated scroll-down past threshold;
-  // re-expand when user returns to the very top. Manual toggle via button.
-  const [headerCollapsed, setHeaderCollapsed] = useState(false);
-  const [userToggled, setUserToggled] = useState(false);
-  const lastScrollTopRef = useRef(0);
-
-  // Reset header + scroll bookkeeping whenever we load a new page.
-  useEffect(() => {
-    setHeaderCollapsed(false);
-    setUserToggled(false);
-    lastScrollTopRef.current = 0;
-  }, [page?.id]);
 
   const updateReadingProgress = useCallback(() => {
     if (!scrollContainer) {
@@ -283,27 +288,10 @@ export default function PageReader({
 
   useEffect(() => {
     if (!scrollContainer) return;
-    const handler = () => {
-      const top = scrollContainer.scrollTop;
-      const last = lastScrollTopRef.current;
-      lastScrollTopRef.current = top;
-      updateReadingProgress();
-      // Snap back to expanded when user scrolls all the way to the top,
-      // even if they previously toggled manually.
-      if (top <= 8) {
-        setHeaderCollapsed(false);
-        setUserToggled(false);
-        return;
-      }
-      if (userToggled) return;
-      // Collapse on downward scroll past a small threshold.
-      if (top > last && top > 80) {
-        setHeaderCollapsed(true);
-      }
-    };
+    const handler = () => updateReadingProgress();
     scrollContainer.addEventListener("scroll", handler, { passive: true });
     return () => scrollContainer.removeEventListener("scroll", handler);
-  }, [scrollContainer, userToggled, updateReadingProgress]);
+  }, [scrollContainer, updateReadingProgress]);
 
   const normalizeText = useCallback((value: string): string => {
     return (value || "").replace(/\s+/g, " ").trim();
@@ -315,13 +303,13 @@ export default function PageReader({
     }
     const selection = window.getSelection();
     if (!selection || selection.isCollapsed) {
-      window.alert(t("Please select some text before saving."));
+      notify(t("Please select some text before saving."));
       return;
     }
 
     const sourceText = normalizeText(selection.toString());
     if (!sourceText) {
-      window.alert(t("Selected text is empty."));
+      notify(t("Selected text is empty."));
       return;
     }
 
@@ -441,8 +429,6 @@ export default function PageReader({
     );
   }
 
-  const expandTip = t("Expand header");
-  const collapseTip = t("Collapse header");
   const failedBlocks = page.blocks.filter((block) => block.status === "error");
   /**
    * Is this chapter being written right now?
@@ -477,104 +463,54 @@ export default function PageReader({
     // anchor to the viewport-stable column instead of being trapped inside
     // the scrollable inner div.
     <div className="relative flex h-full flex-col">
-      <header
-        className={[
-          "border-b border-[var(--border)] bg-[var(--background)] transition-all duration-200 ease-out",
-          headerCollapsed ? "px-4 py-2.5 sm:px-6" : "px-4 py-4 sm:px-6",
-        ].join(" ")}
-      >
-        <div className="mx-auto flex w-full max-w-[calc(78ch+6rem)] flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-3">
-          <div className="min-w-0 flex-1 sm:basis-[260px]">
-            <h1
-              className={[
-                "font-semibold leading-tight tracking-[-0.01em] text-[var(--foreground)] transition-all duration-200",
-                headerCollapsed ? "truncate text-[15px]" : "text-[20px] sm:text-[24px]",
-              ].join(" ")}
-              title={page.title || t("Untitled chapter")}
-            >
-              {page.title || t("Untitled chapter")}
-            </h1>
-            {!headerCollapsed && page.learning_objectives.length > 0 && (
-              <ul className="mt-2.5 space-y-0.5 text-[14px] leading-relaxed text-[var(--muted-foreground)]">
-                {page.learning_objectives.map((obj, idx) => (
-                  <li key={idx}>• {obj}</li>
-                ))}
-              </ul>
-            )}
-          </div>
-          <div className="-ml-1 flex shrink-0 flex-wrap items-center gap-1 sm:ml-0">
-            {!headerCollapsed && (
-              <span className="mr-1 whitespace-nowrap rounded-full bg-[var(--muted)] px-2.5 py-0.5 text-[12px] text-[var(--muted-foreground)]">
-                {t(page.status)}
-              </span>
-            )}
+      <SceneHeader
+        title={page.title || t("Untitled chapter")}
+        badge={page.status !== "ready" ? <span className="shrink-0 rounded-full bg-[var(--muted)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">{t(page.status)}</span> : null}
+        meta={meta}
+        actions={
+          <>
+            {contents ? (
+              <button type="button" onClick={() => setContentsOpen(true)} className={`${pageActionClass("secondary")} max-sm:flex-1 rail:hidden`}>
+                <List size={15} aria-hidden="true" />
+                {t("Contents")}
+              </button>
+            ) : null}
             {onToggleBookmark && (
-              <Tooltip
-                label={bookmarked ? t("Remove bookmark") : t("Bookmark this chapter")}
-              >
-                <button
-                  type="button"
-                  onClick={onToggleBookmark}
-                  aria-label={bookmarked ? t("Remove bookmark") : t("Bookmark this chapter")}
-                  aria-pressed={bookmarked}
-                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-medium transition-colors ${
-                    bookmarked
-                      ? "bg-[var(--muted)] text-[var(--foreground)]"
-                      : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-                  }`}
-                >
-                  {bookmarked ? (
-                    <BookmarkCheck className="h-3.5 w-3.5" />
-                  ) : (
-                    <Bookmark className="h-3.5 w-3.5" />
-                  )}
-                  {/* Words, not a bare icon: a ribbon alone read as "save the
-                      book" or "bookmark the paragraph" equally well. */}
-                  <span className={headerCollapsed ? "sr-only" : undefined}>
-                    {bookmarked ? t("Bookmarked") : t("Bookmark this chapter")}
-                  </span>
+              <Tooltip label={bookmarked ? t("Remove bookmark") : t("Bookmark this chapter")}>
+                <button type="button" onClick={onToggleBookmark} aria-pressed={bookmarked} aria-label={bookmarked ? t("Remove bookmark") : t("Bookmark this chapter")}
+                  className={`${sceneIconClass} aria-pressed:text-[var(--primary)]`}>
+                  {bookmarked ? <BookmarkCheck size={16} aria-hidden="true" /> : <Bookmark size={16} aria-hidden="true" />}
                 </button>
               </Tooltip>
             )}
-            {!headerCollapsed && onRecompile && (
-              <button
-                onClick={onRecompile}
-                disabled={loading}
-                className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full px-3 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                {loading ? (
-                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                ) : (
-                  <RefreshCcw className="h-3.5 w-3.5" />
-                )}
-                {loading ? t("Regenerating…") : t("Force regenerate")}
+            <MoreMenu
+              label={t("More")}
+              items={[
+                onRecompile && { key: "regenerate", label: loading ? t("Regenerating…") : t("Force regenerate"), icon: <RefreshCcw size={14} aria-hidden="true" />, disabled: loading, onSelect: onRecompile },
+                ...bookActions,
+              ]}
+            />
+            {onOpenTutor ? (
+              <button type="button" onClick={onOpenTutor} className={`${pageActionClass("secondary")} max-sm:flex-1`}>
+                <MessageCircle size={15} aria-hidden="true" />
+                {t("Tutor")}
               </button>
-            )}
-            <Tooltip label={headerCollapsed ? expandTip : collapseTip}>
-              <button
-                type="button"
-                onClick={() => {
-                  setHeaderCollapsed((v) => !v);
-                  setUserToggled(true);
-                }}
-                aria-label={headerCollapsed ? expandTip : collapseTip}
-                className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-              >
-                {headerCollapsed ? (
-                  <ChevronDown className="h-4 w-4" />
-                ) : (
-                  <ChevronUp className="h-4 w-4" />
-                )}
-              </button>
-            </Tooltip>
-          </div>
-        </div>
-      </header>
+            ) : null}
+          </>
+        }
+      />
+      {contents && contentsOpen ? (
+        <Dialog open placement="right" onClose={() => setContentsOpen(false)} title={t("Contents")} closeLabel={t("Close") as string} bodyClassName="flex min-h-0 flex-1 flex-col px-4 py-3">
+          <div className="flex min-h-0 flex-1 flex-col" onClick={(event) => { if ((event.target as Element).closest("button")) setContentsOpen(false); }}>{contents}</div>
+        </Dialog>
+      ) : null}
 
+      <div className="flex min-h-0 flex-1">
+      {contents ? <div className="flex w-[232px] shrink-0 flex-col py-4 pl-4 pr-1 max-rail:hidden [&>nav]:min-h-0 [&>nav]:flex-1">{contents}</div> : null}
       <div
         ref={setScrollContainer}
         data-testid="chapter-scroll-container"
-        className="flex-1 overflow-y-auto bg-[var(--secondary)] px-4 py-7 sm:px-8"
+        className="min-w-0 flex-1 overflow-y-auto px-4 py-4 md:px-5"
       >
         {(writing || hydrating) && page.blocks.length === 0 ? (
           <div className={`${PAPER_CLASS} mx-auto`}>
@@ -611,6 +547,14 @@ export default function PageReader({
           </div>
         ) : (
           <article className={`${PAPER_CLASS} mx-auto flex flex-col gap-6 [&>:first-child]:mt-0`}>
+            {page.learning_objectives.length > 0 && (
+              <div className="rounded-sm bg-[var(--surface-subtle)] px-4 py-3 text-[14px]">
+                <p className="mb-1 text-[13px] font-semibold">{t("In this chapter you will")}</p>
+                <ul className="list-disc space-y-0.5 pl-5 leading-relaxed text-[var(--muted-foreground)]">
+                  {page.learning_objectives.map((objective, index) => <li key={index}>{objective}</li>)}
+                </ul>
+              </div>
+            )}
             {hasFailedBlocks && (
               <div className="rounded-lg border border-[color-mix(in_srgb,var(--warning)_35%,transparent)] bg-[var(--warning-surface)] px-4 py-3 text-[14px] text-[var(--warning-foreground)]">
                 <div className="mb-2 flex items-center justify-between gap-3">
@@ -762,10 +706,11 @@ export default function PageReader({
           </article>
         )}
       </div>
+      </div>
 
       {(previousPage || nextPage) && onNavigate && (
-        <footer className="border-t border-[var(--border)] bg-[var(--background)] px-3 py-2.5 sm:px-6">
-          <div className="mx-auto flex w-full max-w-[calc(78ch+6rem)] items-center justify-between gap-3">
+        <footer className="border-t border-[var(--border-soft)] bg-[var(--background)] px-3 py-2 sm:px-6">
+          <div className="mx-auto flex w-full max-w-[1100px] items-center justify-between gap-3">
             <NavButton
               page={previousPage}
               direction="previous"
@@ -808,7 +753,7 @@ export default function PageReader({
 
       {/* Floating outline lives outside the scroll container so it stays
           pinned to the viewport regardless of page scrolling. */}
-      <PageOutlineNav
+      {contents ? null : <PageOutlineNav
         key={page.id}
         blocks={page.blocks}
         scrollContainer={scrollContainer}
@@ -818,7 +763,7 @@ export default function PageReader({
         // chapter is not one.
         collapsed={outlineCollapsed}
         onCollapsedChange={setOutlineCollapsed}
-      />
+      />}
     </div>
   );
 }

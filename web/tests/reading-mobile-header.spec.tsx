@@ -129,11 +129,7 @@ describe("reader header below 768px", () => {
     const forward = screen.getByRole("button", { name: "Forward" });
     expect(forward.className).toContain("hidden");
     expect(forward.className).toContain("md:inline-flex");
-    // SVG className is not a string; read the attribute instead.
-    const fileIconClass =
-      container.querySelector(".lucide-file-text")?.getAttribute("class") ??
-      "";
-    expect(fileIconClass).toContain("hidden");
+    expect(container.querySelector(".lucide-file-text")).toBeNull();
     expect(fileIconClass).toContain("md:block");
   });
 

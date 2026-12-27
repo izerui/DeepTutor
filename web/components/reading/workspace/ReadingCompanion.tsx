@@ -20,6 +20,7 @@
  * grown to a third of it.
  */
 
+import { useOwnTutorPane } from "@/lib/tutor-focus";
 import dynamic from "next/dynamic";
 import {
   BookmarkPlus,
@@ -471,18 +472,22 @@ export function ReadingCompanion({
     (content: string) => copyText(content),
     [],
   );
+  const paneRef = useRef<HTMLElement>(null);
+  useOwnTutorPane(paneRef, (text) => prefillInputRef.current?.(text));
 
   return (
     <aside
+      ref={paneRef}
+      data-tutor-pane
       aria-label={t("Reading companion")}
-      className={`${styles.companion} absolute inset-y-0 right-0 z-30 flex w-[min(420px,100%)] min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--card)] shadow-[-18px_0_42px_rgba(0,0,0,.12)] xl:static xl:w-auto xl:shadow-none xl:my-4 xl:ml-2 xl:mr-4 xl:rounded-lg xl:border xl:border-[var(--border)]`}
+      className={`${styles.companion} absolute inset-y-0 right-0 z-30 flex w-[min(420px,100%)] min-h-0 min-w-0 flex-col overflow-hidden border-l border-[var(--border-soft)] bg-[var(--card)] shadow-[var(--shadow-raised)] xl:static xl:w-auto xl:shadow-none`}
     >
       {/* Names the column and says what it answers from. Its actions live on
           the workspace bar (new conversation, quiz) or in the workspace ⋯
           (save, export, link); the question list is the one thing that
           still opens here, over the conversation it jumps through. */}
-      <header className="flex shrink-0 items-center gap-3 border-b border-[var(--border)] px-4 py-3">
-        <TutorMark size={32} />
+      <header className="flex min-h-14 shrink-0 items-center gap-2.5 border-b border-[var(--border-soft)] py-2 pl-5 pr-3">
+        <TutorMark size={28} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-semibold text-[var(--foreground)]">
             {t("Reading companion")}

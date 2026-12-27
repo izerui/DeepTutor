@@ -4,12 +4,13 @@ import { scopedUrl } from "@/lib/workspace-scope";
 import { MASTERY_HOME, masterySessionsRoute, masteryTopicRoute } from "@/lib/learning-routes";
 
 import { browserStorage } from "@/shared/storage";
+import { SceneHeader, sceneIconClass } from "@/components/study/SceneHeader";
+import { useOwnTutorPane } from "@/lib/tutor-focus";
 import Tooltip from "@/shared/ui/Tooltip";
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
   BookmarkPlus,
   Compass,
@@ -65,7 +66,6 @@ import { isAuthorInstance } from "./teaching";
 import { topicDisplayName, type Translate } from "./format";
 
 
-import { ProgressRing } from "./ProgressRing";
 import { StudyOutline } from "./StudyOutline";
 
 const OUTLINE_STORAGE_KEY = "dt.mastery.outline";
@@ -570,6 +570,9 @@ export function MasteryStudy({
     (content: string) => copyText(content),
     [],
   );
+  // This conversation is the tutor: ⌘J and the header's button come here.
+  const paneRef = useRef<HTMLElement>(null);
+  useOwnTutorPane(paneRef, (text) => prefillInputRef.current?.(text));
 
   if (courseUnavailable) {
     return <CourseUnavailable />;
@@ -607,6 +610,8 @@ export function MasteryStudy({
   const waypoint = currentWaypoint(topic, displayName, t);
   const completed = topic.map.counts.mastered;
   const total = topic.map.counts.total;
+  // The part the current point is in: its points are the line of stages under the title.
+  const stage = topic.map.modules.find((module) => module.knowledge_points.some((point) => point.id === waypoint.id))?.knowledge_points ?? [];
 
   return (
     // R9: originals shown in this transcript are read in the path's context —
@@ -615,88 +620,60 @@ export function MasteryStudy({
       value={authorPath ? (topic.origin?.template_id ?? "") : ""}
     >
     <main className="mastery-shell flex h-full min-h-0 flex-col overflow-hidden">
-      {/* One line, not two: the topic and the waypoint the tutor is on read
-          as a single "where am I" statement, and the ring + count are one
-          unit rather than a ring on the left and its own number on the
-          right saying the same thing twice. */}
-      <header className="flex h-[56px] shrink-0 items-center gap-1 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_95%,transparent)] px-3 backdrop-blur sm:px-4">
-        <Tooltip label={t("Learning topics")} side="bottom">
-          <Link
-            href={masteryTopicRoute(pathId)}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
-            aria-label={t("Learning topics")}
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </Link>
-        </Tooltip>
-
-        <div className="ml-1.5 flex min-w-0 flex-1 items-baseline gap-2">
-          <h1 className="shrink-0 truncate text-[15px] font-semibold tracking-[-0.01em] text-[var(--foreground)]">
-            {displayName}
-          </h1>
-          <span
-            aria-hidden="true"
-            className="hidden shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] sm:inline"
-          >
-            /
-          </span>
-          {sessionMode === "study" ? (
-            <span className="hidden min-w-0 truncate text-[13px] text-[var(--muted-foreground)] sm:inline">
-              {waypoint.name}
-            </span>
-          ) : null}
-        </div>
-
-        {/* All three modes, with the live one marked. The mode decides which
-            tools the tutor may use, so it is the answer to "why can't it just
-            fix that for me" — and that question can only be asked by someone
-            who can see the other two exist. */}
-        <ModeSwitch
-          modes={authorPath ? AUTHOR_PATH_MODES : undefined}
-          mode={sessionMode}
-          onSelect={changeMode}
-          disabled={state.isStreaming || modeBusy || sessionLoading}
-          className="hidden shrink-0 sm:flex"
-        />
-
-        <div className="flex shrink-0 items-center gap-1.5 pl-2">
-          <Tooltip label={t("Save to Notebook")}>
-            <button
-              type="button"
-              onClick={() => setShowSaveModal(true)}
-              disabled={!notebookSavePayload}
-              className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-40"
-              aria-label={t("Save to Notebook")}
-            >
-              <BookmarkPlus className="h-4 w-4" />
-            </button>
-          </Tooltip>
-          <button
-            type="button"
-            onClick={() => setViewerOpen((open) => !open)}
-            className="flex h-8 w-8 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]"
-            aria-label={t("Activity")}
-            aria-pressed={viewerOpen}
-          >
-            <PanelRight className="h-4 w-4" />
-          </button>
-          <ProgressRing
-            value={total ? completed / total : 0}
-            size={18}
-            stroke={2}
-            showLabel={false}
-          />
-          <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">
-            {completed}/{total}
-          </span>
-        </div>
-      </header>
+      {/* The point being worked on is the title; the path it belongs to, and
+          how much of it is mastered, is the line under it. */}
+      <SceneHeader
+        title={sessionMode === "study" ? waypoint.name : displayName}
+        meta={
+          <>
+            <Link href={masteryTopicRoute(pathId)} className="hover:text-[var(--foreground)] hover:underline">{displayName}</Link>
+            {" · "}{t("{{done}} of {{total}} points mastered", { done: completed, total })}
+          </>
+        }
+        actions={
+          <>
+            {/* All three modes, with the live one marked. The mode decides which
+                tools the tutor may use, so it is the answer to "why can't it just
+                fix that for me" — and that question can only be asked by someone
+                who can see the other two exist. */}
+            <ModeSwitch
+              modes={authorPath ? AUTHOR_PATH_MODES : undefined}
+              mode={sessionMode}
+              onSelect={changeMode}
+              disabled={state.isStreaming || modeBusy || sessionLoading}
+              className="hidden shrink-0 sm:flex"
+            />
+            <Tooltip label={t("Save to Notebook")}>
+              <button type="button" onClick={() => setShowSaveModal(true)} disabled={!notebookSavePayload} className={sceneIconClass} aria-label={t("Save to Notebook")}>
+                <BookmarkPlus size={16} aria-hidden="true" />
+              </button>
+            </Tooltip>
+            <Tooltip label={t("Used in this one")}>
+              <button type="button" onClick={() => setViewerOpen((open) => !open)} className={sceneIconClass} aria-label={t("Used in this one")} aria-pressed={viewerOpen}>
+                <PanelRight size={16} aria-hidden="true" />
+              </button>
+            </Tooltip>
+          </>
+        }
+        tabs={stage.length > 1 ? (
+          <ol className="dt-study-steps pb-2" aria-label={t("Points of this part")}>
+            {stage.map((point) => (
+              <li key={point.id} data-state={point.status === "mastered" ? "done" : point.id === waypoint.id ? "now" : "todo"}>
+                <button type="button" disabled aria-current={point.id === waypoint.id ? "step" : undefined}>
+                  <i aria-hidden="true" />
+                  <span>{point.name}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        ) : undefined}
+      />
       <AuthorPathBanner topic={topic} compact />
 
       <div className="flex min-h-0 flex-1">
         <aside
-          className={`hidden shrink-0 overflow-y-auto border-r border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_30%,transparent)] transition-[width] duration-200 xl:block ${
-            outlineOpen ? "w-[252px] px-5 py-5" : "w-9"
+          className={`hidden shrink-0 overflow-y-auto transition-[width] duration-200 xl:block ${
+            outlineOpen ? "w-[232px] py-4 pl-5 pr-2" : "w-9"
           }`}
         >
           <StudyOutline
@@ -708,7 +685,7 @@ export function MasteryStudy({
           />
         </aside>
 
-        <section className="flex min-w-0 flex-1 flex-col bg-[var(--background)]">
+        <section ref={paneRef} data-tutor-pane className="flex min-w-0 flex-1 flex-col bg-[var(--background)]">
           <div className="relative min-h-0 flex-1">
             <div
               ref={messagesContainerRef}
@@ -737,7 +714,7 @@ export function MasteryStudy({
             >
               <div
                 data-chat-column="true"
-                className="mx-auto w-full max-w-[900px] px-4 pb-8 pt-7 sm:px-7"
+                className="mx-auto w-full max-w-[860px] px-4 pb-8 pt-5 sm:px-5"
               >
                 {/* What this sitting is not. It stays visible for the whole
                     conversation rather than only on the empty state: the
@@ -811,7 +788,7 @@ export function MasteryStudy({
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-9">
+                  <div className="space-y-6">
                     {sessionMode === "outline" && total > 0 && (
                       // The outline exists, so this sitting has produced what
                       // it was opened for. Learning happens in a different

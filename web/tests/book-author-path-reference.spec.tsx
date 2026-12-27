@@ -39,7 +39,7 @@ vi.mock("@/lib/use-book-stream", () => ({
 }));
 vi.mock("@/app/(workspace)/learning/books/components/BookLibrary", () => ({ default: () => null }));
 vi.mock("@/app/(workspace)/learning/books/components/BookCreator", () => ({ default: () => null }));
-vi.mock("@/app/(workspace)/learning/books/components/BookSidebar", () => ({ default: () => null }));
+vi.mock("@/app/(workspace)/learning/books/components/BookContents", () => ({ default: () => null }));
 vi.mock("@/app/(workspace)/learning/books/components/BookGenerationActivity", () => ({ default: () => null }));
 vi.mock("@/app/(workspace)/learning/books/components/BookPausedBanner", () => ({ default: () => null }));
 vi.mock("@/app/(workspace)/learning/books/components/BookHealthBanner", () => ({

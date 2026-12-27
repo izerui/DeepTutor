@@ -27,7 +27,7 @@ const { PageQuizDialog } = await import(
 );
 const { useReaderFollow } = await import("@/components/reading/reader-follow");
 const { default: BookSidebar } = await import(
-  "@/app/(workspace)/learning/books/components/BookSidebar"
+  "@/app/(workspace)/learning/books/components/BookContents"
 );
 const { chapterQuizCount, chapterSections } = await import(
   "@/app/(workspace)/learning/books/components/chapter-outline"
@@ -188,8 +188,6 @@ describe("book chapter list", () => {
 
     render(
       <BookSidebar
-        book={null}
-        onBackToLibrary={vi.fn()}
         pages={pages}
         selectedPageId="p2"
         visitedPageIds={["p1", "p2"]}

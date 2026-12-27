@@ -1980,6 +1980,12 @@ aside > .dt-panel:first-child { margin-top: 0; }
   .dt-detail-close { display: grid; place-items: center; position: sticky; float: right; top: 14px; z-index: 3; width: 36px; height: 36px; margin: 14px 12px -50px 0; border-radius: 8px; color: var(--muted-foreground); }
   .dt-detail-close:hover { background: var(--muted); color: var(--foreground); }
 }
+/* The tutor beside a chapter, a document or a video: a column flush with the page's
+   right edge; where there is no room beside the text it lies over it. */
+.dt-side-pane { position: relative; display: flex; height: 100%; max-width: 100%; flex: none; flex-direction: column; overflow: hidden; border-left: 1px solid var(--border-soft); background: var(--card); }
+@media (max-width: 1180px) {
+  .dt-side-pane { position: absolute; inset: 0 0 0 auto; z-index: 30; width: min(420px, 100%) !important; box-shadow: var(--shadow-raised); }
+}
 /* Settings: a changed row, the row a search led to, and the bar that counts what is not saved. */
 .dt-setting { margin-inline: -20px; padding-inline: 20px; transition: background-color .15s var(--ease), box-shadow .15s var(--ease); }
 .dt-setting[data-changed] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--primary); }

@@ -960,12 +960,8 @@ export function ReaderPane({
   return (
     <ReaderToolbarSlotContext.Provider value={toolbarSlot}>
     <div className="relative flex h-full min-w-0 flex-col bg-[var(--background)]">
-      <header className="flex h-14 shrink-0 items-center gap-1 border-b border-[var(--border)] bg-[var(--background)] px-3 md:px-4">
+      <header className="flex h-14 shrink-0 items-center gap-1 border-b border-[var(--border-soft)] bg-[var(--background)] px-3 md:px-4">
         {headerLeading}
-        <FileText
-          size={15}
-          className="hidden shrink-0 text-[var(--muted-foreground)] md:block"
-        />
         {/* The title, not the filename. A material saved from the web is
             stored under its content hash, so this line read
             "65228f9f372d6e9b.md" for every page the learner opened — the one
@@ -977,7 +973,7 @@ export function ReaderPane({
             captioned: one place says what you are reading and where. */}
         <div className="ml-1 flex min-w-0 flex-1 flex-col justify-center">
           <span
-            className="min-w-0 flex-1 truncate text-[14px] font-semibold leading-5 text-[var(--foreground)]"
+            className="min-w-0 flex-1 truncate text-[17px] font-semibold leading-6 tracking-[-0.01em] text-[var(--foreground)]"
             title={material?.filename || material?.title}
           >
             {material?.title || material?.filename || t("Immersive reading")}

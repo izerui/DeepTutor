@@ -2,7 +2,7 @@ import type { TFunction } from "i18next";
 
 import type { Page, QuizAttempt } from "@/lib/book-types";
 
-import type { ChapterSection } from "./BookSidebar";
+import type { ChapterSection } from "./BookContents";
 import { shortLabel, TYPE_LABEL_EN } from "./PageOutlineNav";
 
 /**

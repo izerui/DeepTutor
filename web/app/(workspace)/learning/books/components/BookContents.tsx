@@ -1,23 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  AlertTriangle,
-  ArrowLeft,
-  Bookmark,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Compass,
-  Loader2,
-  RotateCcw,
-} from "lucide-react";
-import { DownloadButton } from "@/components/common/DownloadButton";
-import { downloadAuthenticated } from "@/lib/authenticated-download";
-import { bookApi } from "@/lib/book-api";
-import { bookRequestRef } from "@/lib/book-sharing";
+import { AlertTriangle, Bookmark, Check, Compass, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import type { Book, Page } from "@/lib/book-types";
+import type { Page } from "@/lib/book-types";
 import Tooltip from "@/shared/ui/Tooltip";
 
 const STATUS_LABEL: Record<string, string> = {
@@ -89,17 +75,10 @@ export interface ChapterProgressSummary {
   quizTotal: number;
 }
 
-export interface BookSidebarProps {
-  book: Book | null;
-  requestedRef?: string;
-  onBackToLibrary: () => void;
+export interface BookContentsProps {
   pages?: Page[];
   selectedPageId?: string | null;
   onSelectPage?: (id: string) => void;
-  onRebuild?: () => void;
-  /** Opens the reviewed chapter/section structure editor. */
-  onEditStructure?: () => void;
-  rebuilding?: boolean;
   visitedPageIds?: string[];
   bookmarkedPageIds?: string[];
   /** The open chapter's parts, shown nested under it. */
@@ -108,41 +87,20 @@ export interface BookSidebarProps {
   chapterProgress?: ChapterProgressSummary | null;
 }
 
-export default function BookSidebar({
-  book,
-  requestedRef,
-  onBackToLibrary,
+/**
+ * The book's chapters, beside the page (prototype study.html, `#book`): the
+ * open one marked, its own parts under it, and how far down it one is.
+ */
+export default function BookContents({
   pages = [],
   selectedPageId = null,
   onSelectPage,
-  onRebuild,
-  onEditStructure,
-  rebuilding = false,
   visitedPageIds,
   bookmarkedPageIds,
   sections = [],
   chapterProgress = null,
-}: BookSidebarProps) {
+}: BookContentsProps) {
   const { t } = useTranslation();
-  // A phone has no room for a 272px chapter list beside the page: it starts
-  // as the icon rail there, and the reader can still expand it. The sidebar
-  // only mounts once the book has loaded in the browser, so reading the
-  // viewport here cannot disagree with a server render.
-  const [collapsed, setCollapsed] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      Boolean(window.matchMedia?.("(max-width: 767px)").matches),
-  );
-  const [confirmRebuild, setConfirmRebuild] = useState(false);
-
-  // Destructive controls forget: an armed state that outlives the interaction
-  // turns the next stray click into an unconfirmed rebuild.
-  useEffect(() => {
-    if (!confirmRebuild) return;
-    const timer = setTimeout(() => setConfirmRebuild(false), 3500);
-    return () => clearTimeout(timer);
-  }, [confirmRebuild]);
-
   // Which part of the open chapter is on screen, so its row can say so.
   const [activeSection, setActiveSection] = useState<string | null>(null);
   // A clicked row stays the active one while the smooth scroll it started
@@ -194,157 +152,9 @@ export default function BookSidebar({
     chapterNumbers.set(page.id, chapterNumbers.size + 1);
   }
 
-  if (collapsed) {
-    return (
-      <aside className="flex h-full w-14 flex-col items-center gap-3 border-r border-[var(--border)] bg-[var(--background)] px-2 py-4">
-        <Tooltip label={t("All books")}>
-          <button
-            onClick={onBackToLibrary}
-            aria-label={t("All books")}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-          >
-            <ArrowLeft className="h-4 w-4" />
-          </button>
-        </Tooltip>
-        <Tooltip label={t("Expand chapters")}>
-          <button
-            onClick={() => setCollapsed(false)}
-            aria-label={t("Expand chapters")}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-          >
-            <ChevronRight className="h-4 w-4" />
-          </button>
-        </Tooltip>
-        <div className="mt-1 h-px w-8 bg-[var(--border)]" />
-        <div className="flex flex-1 flex-col items-center gap-1 overflow-y-auto">
-          {pages.map((page, index) => {
-            const active = page.id === selectedPageId;
-            return (
-              <Tooltip key={page.id} label={page.title || t("Untitled")}>
-                <button
-                  onClick={() => onSelectPage?.(page.id)}
-                  aria-label={page.title || t("Untitled")}
-                  className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-[12px] font-semibold ${
-                    active
-                      ? "border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
-                      : "text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-                  }`}
-                >
-                  {page.content_type === "overview" ? (
-                    <Compass className="h-3.5 w-3.5" />
-                  ) : (
-                    index + 1
-                  )}
-                </button>
-              </Tooltip>
-            );
-          })}
-        </div>
-      </aside>
-    );
-  }
-
   return (
-    <aside className="flex h-full w-[272px] shrink-0 flex-col gap-3 border-r border-[var(--border)] bg-[var(--background)] px-3 py-4">
-      <div className="flex items-center justify-between gap-2">
-        <button
-          onClick={onBackToLibrary}
-          className="inline-flex items-center gap-1.5 self-start rounded-full px-2.5 py-1 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" /> {t("All books")}
-        </button>
-        <Tooltip label={t("Collapse chapters")}>
-          <button
-            onClick={() => setCollapsed(true)}
-            aria-label={t("Collapse chapters")}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" />
-          </button>
-        </Tooltip>
-      </div>
-
-      {book && (
-        <div className="px-1">
-          <div
-            className="line-clamp-2 text-[17px] font-semibold leading-snug text-[var(--foreground)]"
-            title={book.title || t("Untitled book")}
-          >
-            {book.title || t("Untitled book")}
-          </div>
-          <div className="mt-1 text-[12px] text-[var(--muted-foreground)]">
-            {t(book.status)} ·{" "}
-            {t("{{count}} chapters", { count: book.chapter_count || 0 })}
-          </div>
-        </div>
-      )}
-
-      <div className="flex flex-wrap gap-1.5 px-1 empty:hidden">
-        {book && (
-          <DownloadButton
-            download={() => downloadAuthenticated(bookApi.exportUrl(requestedRef || bookRequestRef(book)), "book.md")}
-            label={t("Export Markdown")}
-            icon
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
-          />
-        )}
-
-        {onEditStructure && (
-          <button
-            type="button"
-            onClick={onEditStructure}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
-          >
-            {t("Edit book structure")}
-          </button>
-        )}
-
-        {/* Rebuild deletes every page AND resets progress — reading position,
-            bookmarks, quiz history, notes and in-place edits all go. It needs the
-            same two-step confirmation the library uses for deleting a book. */}
-        {onRebuild && (
-          <div className="contents">
-            <button
-              type="button"
-              onClick={() => {
-                if (confirmRebuild) {
-                  setConfirmRebuild(false);
-                  onRebuild();
-                } else {
-                  setConfirmRebuild(true);
-                }
-              }}
-              onBlur={() => setConfirmRebuild(false)}
-              disabled={rebuilding}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors disabled:opacity-60 ${
-                confirmRebuild
-                  ? "border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_8%,transparent)] text-[var(--destructive)]"
-                  : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              }`}
-            >
-              {rebuilding ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
-                <RotateCcw className="h-3.5 w-3.5" />
-              )}
-              {rebuilding
-                ? t("Rebuilding…")
-                : confirmRebuild
-                  ? t("Click again to rebuild")
-                  : t("Rebuild book")}
-            </button>
-            {confirmRebuild && !rebuilding && (
-              <p className="w-full px-1 text-[12px] leading-snug text-[var(--muted-foreground)]">
-                {t(
-                  "Replaces every generated chapter and clears your reading progress, bookmarks, notes and edits.",
-                )}
-              </p>
-            )}
-          </div>
-        )}
-      </div>
-
-      <section className="flex-1 overflow-y-auto">
+    <nav aria-label={t("This book")} className="flex min-h-0 flex-col gap-3">
+      <section className="min-h-0 flex-1 overflow-y-auto">
         {pages.length === 0 ? (
           <div className="rounded-lg border border-dashed border-[var(--border)] px-3 py-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
             {t("Pages will appear here once the spine is confirmed.")}
@@ -352,7 +162,7 @@ export default function BookSidebar({
         ) : (
           <>
             <div className="mb-1.5 px-1 text-[12px] text-[var(--muted-foreground)]">
-              {t("Chapters")}
+              {t("This book")}
             </div>
             <ul className="space-y-0.5">
               {pages.map((page) => {
@@ -378,15 +188,9 @@ export default function BookSidebar({
                       <button
                       onClick={() => onSelectPage?.(page.id)}
                       aria-current={active ? "page" : undefined}
-                      className={`flex w-full items-center justify-between gap-2 rounded-lg border py-2 pr-2.5 text-left text-[14px] leading-snug ${
-                        page.parent_page_id ? "pl-6 text-[13px]" : "pl-2.5"
-                      } ${
-                        active
-                          ? "dt-content-selected border-transparent"
-                          : isOverview
-                            ? "border-dashed border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--muted)]"
-                            : "border-transparent text-[var(--foreground)] hover:bg-[var(--muted)]"
-                      }`}
+                      className={`flex w-full items-center justify-between gap-2 rounded-sm py-2 pr-2 text-left text-[13px] leading-snug ${
+                        page.parent_page_id ? "pl-6" : "pl-2.5"
+                      } ${active ? "dt-content-selected font-medium" : "text-[var(--foreground)] hover:bg-[var(--muted)]"}`}
                     >
                       <span className="flex min-w-0 items-start gap-2">
                         {isOverview ? (
@@ -457,8 +261,8 @@ export default function BookSidebar({
       </section>
 
       {chapterProgress && (
-        <div className="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-3">
-          <div className="flex items-baseline justify-between gap-2">
+        <div className="shrink-0 border-t border-[var(--border-soft)] px-1 pt-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-2">
             <span className="text-[13px] font-semibold text-[var(--foreground)]">
               {t("This chapter")}
             </span>
@@ -489,6 +293,6 @@ export default function BookSidebar({
           </div>
         </div>
       )}
-    </aside>
+    </nav>
   );
 }

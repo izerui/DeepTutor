@@ -3,7 +3,7 @@
  * (⌘J) arrives with it. A page says so with `useTutorFocus`; the innermost,
  * most recently mounted one wins, and leaving the page takes it back.
  */
-import { useEffect } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 export interface TutorFocus {
   /** Shown in the drawer: “Looking at: …”. */
@@ -71,4 +71,22 @@ export function selectedText(): string {
 export function visibleTutorPane(): HTMLElement | null {
   const pane = document.querySelector<HTMLElement>("[data-tutor-pane]");
   return pane && pane.getClientRects().length ? pane : null;
+}
+
+/**
+ * A page's own tutor column answers "Ask the tutor" and ⌘J in the drawer's
+ * place: the caret goes to it, with what was asked for or marked on the page.
+ */
+export function useOwnTutorPane(root: RefObject<HTMLElement | null>, fill: (text: string) => void) {
+  const latest = useRef(fill);
+  useEffect(() => {
+    latest.current = fill;
+  });
+  useEffect(() => onOpenTutor((request) => {
+    if (!root.current || visibleTutorPane() !== root.current) return;
+    const marked = request.focus?.detail ?? selectedText();
+    const text = [marked ? `> ${marked.replace(/\n+/g, "\n> ")}\n` : "", request.prompt ?? ""].filter(Boolean).join("\n");
+    if (text) latest.current(text);
+    root.current.querySelector<HTMLElement>("textarea, [contenteditable='true']")?.focus();
+  }), [root]);
 }

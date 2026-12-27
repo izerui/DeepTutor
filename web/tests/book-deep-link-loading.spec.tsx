@@ -84,7 +84,7 @@ vi.mock("@/app/(workspace)/learning/books/components/BookCreator", () => ({
 vi.mock("@/app/(workspace)/learning/books/components/SpineEditor", () => ({
   default: () => <div data-testid="spine-editor" />,
 }));
-vi.mock("@/app/(workspace)/learning/books/components/BookSidebar", () => ({
+vi.mock("@/app/(workspace)/learning/books/components/BookContents", () => ({
   default: () => <div data-testid="book-sidebar" />,
 }));
 vi.mock("@/app/(workspace)/learning/books/components/BookGenerationActivity", () => ({

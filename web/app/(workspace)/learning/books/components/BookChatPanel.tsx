@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnTutorPane } from "@/lib/tutor-focus";
 import { browserStorage } from "@/shared/storage";
 import {
   SUBMIT_CONNECT_RETRY_INTERVAL_MS,
@@ -190,7 +191,9 @@ export default function BookChatPanel({
     if (draft?.text) setInput(draft.text);
   }, [draft]);
   const [busy, setBusy] = useState(false);
-  const [width, setWidth] = useState(360);
+  const [width, setWidth] = useState(344);
+  const paneRef = useRef<HTMLElement>(null);
+  useOwnTutorPane(paneRef, (text) => setInput((current) => (current ? `${current}\n${text}` : text)));
   const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
   const attachmentLimits = useAttachmentLimits();
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
@@ -567,7 +570,10 @@ export default function BookChatPanel({
 
   return (
     <aside
-      className="relative my-4 mr-4 ml-1 flex h-[calc(100%-2rem)] max-w-[calc(100%-2rem)] shrink-0 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]"
+      ref={paneRef}
+      data-tutor-pane
+      aria-label={t("Page tutor") as string}
+      className="dt-side-pane"
       style={{ width }}
     >
       <div className="absolute inset-y-0 left-0 z-10 flex w-2">
@@ -606,8 +612,8 @@ export default function BookChatPanel({
           />
         </Tooltip>
       </div>
-      <header className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
-        <TutorMark size={32} />
+      <header className="flex min-h-14 shrink-0 items-center gap-2.5 border-b border-[var(--border-soft)] py-2 pl-5 pr-3">
+        <TutorMark size={28} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[15px] font-semibold text-[var(--foreground)]">
             {t("Page tutor")}
@@ -671,8 +677,8 @@ export default function BookChatPanel({
                 <div
                   className={
                     m.role === "user"
-                      ? "max-w-[85%] rounded-lg bg-[var(--bubble-user)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
-                      : "min-w-0 flex-1 text-[14px] leading-relaxed text-[var(--foreground)]"
+                      ? "max-w-[85%] rounded-md rounded-tr-xs border border-[var(--border-soft)] bg-[var(--bubble-user)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
+                      : "dt-answer min-w-0 flex-1 !px-3.5 !py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
                   }
                 >
                   {m.role === "user" && (
