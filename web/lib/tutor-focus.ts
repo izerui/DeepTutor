@@ -73,6 +73,12 @@ export function visibleTutorPane(): HTMLElement | null {
   return pane && pane.getClientRects().length ? pane : null;
 }
 
+/** What was asked for, with what is marked on the page quoted above it: ready for a composer. */
+function askedText(request: TutorRequest): string {
+  const marked = request.focus?.detail ?? selectedText();
+  return [marked ? `> ${marked.replace(/\n+/g, "\n> ")}\n` : "", request.prompt ?? ""].filter(Boolean).join("\n");
+}
+
 /**
  * A page's own tutor column answers "Ask the tutor" and ⌘J in the drawer's
  * place: the caret goes to it, with what was asked for or marked on the page.
@@ -84,9 +90,34 @@ export function useOwnTutorPane(root: RefObject<HTMLElement | null>, fill: (text
   });
   useEffect(() => onOpenTutor((request) => {
     if (!root.current || visibleTutorPane() !== root.current) return;
-    const marked = request.focus?.detail ?? selectedText();
-    const text = [marked ? `> ${marked.replace(/\n+/g, "\n> ")}\n` : "", request.prompt ?? ""].filter(Boolean).join("\n");
+    const text = askedText(request);
     if (text) latest.current(text);
     root.current.querySelector<HTMLElement>("textarea, [contenteditable='true']")?.focus();
   }), [root]);
+}
+
+let closedPane: ((text: string) => void) | null = null;
+
+/** The same column while it is closed: asking opens it instead of the drawer. Pass null while it is open. */
+export function useClosedTutorPane(open: ((text: string) => void) | null) {
+  const latest = useRef(open);
+  useEffect(() => {
+    latest.current = open;
+  });
+  const closed = open !== null;
+  useEffect(() => {
+    if (!closed) return;
+    const run = (text: string) => latest.current?.(text);
+    closedPane = run;
+    return () => {
+      if (closedPane === run) closedPane = null;
+    };
+  }, [closed]);
+}
+
+/** Opens the page's own column, when it has one that is closed. */
+export function openClosedTutorPane(request: TutorRequest): boolean {
+  if (!closedPane) return false;
+  closedPane(askedText(request));
+  return true;
 }

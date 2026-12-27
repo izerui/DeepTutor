@@ -1,4 +1,5 @@
 'use client'
+import { useClosedTutorPane } from '@/lib/tutor-focus'
 import dynamic from 'next/dynamic'
 import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type ComponentType } from 'react'
@@ -229,7 +230,8 @@ export default function NoteWorkspace({
         // The page tree starts open on desktop (2026-12 layout); phones keep
         // it folded until asked, since there it covers the page.
         const savedTree = browserStorage.readRaw('local', `deeptutor.notes.tree:${owner}`)
-        setTreeOpen(savedTree === null ? window.matchMedia?.('(min-width: 1024px)').matches === true : savedTree === 'true')
+        // The writing page itself first; every other page is one click away.
+        setTreeOpen(savedTree === 'true')
         setOutlineOpenState(
           browserStorage.readRaw('local', `deeptutor.notes.outline:${owner}`) !== 'false'
         )
@@ -376,6 +378,7 @@ export default function NoteWorkspace({
     },
     [ask]
   )
+  useClosedTutorPane(embedded || threads.open ? null : text => askAtCursor(text || undefined))
   /* Closing the panel folds the conversation into its orb on the line: a
      ghost of the panel shrinks into the orb, which then takes a breath. */
   const foldPanel = useCallback(() => {

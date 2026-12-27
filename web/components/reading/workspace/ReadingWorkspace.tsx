@@ -1,5 +1,6 @@
 "use client";
 
+import { useClosedTutorPane } from "@/lib/tutor-focus";
 import { scopedUrl } from "@/lib/workspace-scope";
 import { READING_HOME, readingSessionIdFromPath } from "@/lib/learning-routes";
 
@@ -422,6 +423,12 @@ export function ReadingWorkspacePage() {
     t,
     toggleCompanion,
   ]);
+
+  useClosedTutorPane(companionOpen ? null : (text) => {
+    toggleCompanion(true);
+    // The composer mounts with the column.
+    if (text) window.setTimeout(() => prefillInputRef.current?.(text), 120);
+  });
 
   if (loading) {
     return (

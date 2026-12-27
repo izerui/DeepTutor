@@ -57,8 +57,8 @@
   gap: 6px;
   height: 56px;
   flex-shrink: 0;
-  padding: 0 14px 0 12px;
-  border-bottom: 1px solid var(--border);
+  padding: 0 16px 0 12px;
+  border-bottom: 1px solid var(--border-soft);
   color: var(--muted-foreground);
 }
 .dt-note-icon-button {
@@ -152,7 +152,7 @@ a.dt-note-crumb:hover {
   height: 32px;
   padding: 0 14px 0 11px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--card);
   font-size: 14px;
   font-weight: 500;
@@ -405,7 +405,7 @@ a.dt-note-crumb:hover {
   flex-shrink: 0;
   min-height: 0;
   padding: 10px 8px 10px;
-  border-right: 1px solid var(--border);
+  border-right: 1px solid var(--border-soft);
   background: var(--background);
   font-size: 14px;
 }
@@ -427,7 +427,7 @@ a.dt-note-crumb:hover {
   height: 34px;
   margin: 4px 4px 10px;
   padding: 0 16px 0 13px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--primary);
   color: var(--primary-foreground);
   font-size: 14px;
@@ -582,7 +582,7 @@ button.dt-note-tree-toggle:hover {
   height: 34px;
   padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--card);
   color: var(--foreground);
   font-size: 14px;
@@ -687,11 +687,11 @@ button.dt-note-tree-toggle:hover {
 /* The panel exists only while a conversation is open: a card that slides
    in beside the page and folds back into its orb when closed. */
 .dt-note-companion-slot {
-  width: 380px;
+  width: 344px;
   min-width: 0;
   flex-shrink: 0;
-  border-left: 1px solid var(--border);
-  background: var(--background);
+  border-left: 1px solid var(--border-soft);
+  background: var(--card);
   animation: dt-note-panel-in 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 .dt-note-companion-slot > .dt-note-companion {
@@ -1242,7 +1242,7 @@ button.dt-note-tree-toggle:hover {
   gap: 6px;
   height: 32px;
   padding: 0 10px;
-  border-radius: 999px;
+  border-radius: 8px;
   color: var(--foreground);
   font-size: 14px;
   transition: background-color 120ms;

@@ -180,9 +180,9 @@ export default function NoteCompanion(props: NoteCompanionProps) {
 function EmbeddedNotice({ pageId, onClose }: NoteCompanionProps) {
   const { t } = useTranslation()
   return (
-    <aside className="dt-note-companion" aria-label={t('Dito')}>
+    <aside data-tutor-pane className="dt-note-companion" aria-label={t('Dito')}>
       <header className="dt-note-companion-head">
-        <TutorMark size={30} />
+        <TutorMark size={28} />
         <h2 className="flex-1">{t('Dito')}</h2>
         <button className="dt-note-icon-button" aria-label={t('Close')} onClick={onClose}>
           <X size={16} strokeWidth={1.7} />
@@ -352,9 +352,9 @@ function ThreadPanel({
   const [make, setMake] = useState<string | null>(thread.regenerate?.kind ?? null)
   const [again, setAgain] = useState(Boolean(thread.regenerate))
   return (
-    <aside className="dt-note-companion" aria-label={t('Dito')}>
+    <aside data-tutor-pane className="dt-note-companion" aria-label={t('Dito')}>
       <header className="dt-note-companion-head">
-        <TutorMark size={30} />
+        <TutorMark size={28} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate">{current?.title || t('Dito')}</h2>
           <p>

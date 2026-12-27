@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import { DESTINATIONS, destinationFor } from "@/components/layout/nav-model";
-import { currentTutorFocus, onOpenTutor, selectedText, visibleTutorPane, type TutorOpening } from "@/lib/tutor-focus";
+import { currentTutorFocus, onOpenTutor, openClosedTutorPane, selectedText, visibleTutorPane, type TutorOpening } from "@/lib/tutor-focus";
 
 const TutorDrawer = dynamic(() => import("./TutorDrawer"), { ssr: false });
 
@@ -26,7 +26,7 @@ export default function TutorDrawerHost() {
   }, [open]);
   useEffect(() => onOpenTutor((request) => {
     // A study page keeps the tutor beside its text: that one answers instead.
-    if (visibleTutorPane()) return;
+    if (visibleTutorPane() || openClosedTutorPane(request)) return;
     if (request.toggle && openRef.current) {
       setOpen(false);
       return;

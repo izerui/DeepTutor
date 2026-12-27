@@ -8,17 +8,15 @@
   flex-direction: column;
   height: 100%;
   min-height: 0;
-  background: var(--background);
+  background: var(--card);
 }
 .dt-note-companion-head {
   display: flex;
   align-items: center;
   gap: 4px;
-  height: 64px;
+  height: 56px;
   flex-shrink: 0;
-  padding: 0 10px 0 16px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 10px;
+  padding: 0 12px 0 20px;
   position: relative;
   z-index: 5;
 }
@@ -435,34 +433,31 @@
 .dt-note-companion-tabs {
   display: flex;
   flex-shrink: 0;
-  gap: 2px;
-  margin: 0 14px 10px;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--secondary);
+  gap: 20px;
+  margin-bottom: 12px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--border-soft);
 }
 .dt-note-companion-tabs button {
   display: inline-flex;
-  flex: 1;
   align-items: center;
-  justify-content: center;
   gap: 6px;
-  height: 32px;
-  border-radius: 999px;
+  height: 36px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
   font-size: 14px;
   color: var(--muted-foreground);
   transition:
-    background-color 120ms,
+    border-color 120ms,
     color 120ms;
 }
 .dt-note-companion-tabs button:hover {
   color: var(--foreground);
 }
 .dt-note-companion-tabs button.is-on {
-  background: var(--card);
+  border-color: var(--primary);
   color: var(--foreground);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
 }
 .dt-note-companion-tabs button span {
   font-variant-numeric: tabular-nums;

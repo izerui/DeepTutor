@@ -14,6 +14,7 @@ import { bookRoute } from "@/lib/learning-routes";
 import { currentMasteryTemplate } from '@/lib/mastery-template-scope'
 
 import { useTranslation } from 'react-i18next'
+import { useClosedTutorPane } from '@/lib/tutor-focus'
 
 import { BookApiError, bookApi, bookWithdrawalImpact, type BookWsEvent } from '@/lib/book-api'
 import { bookErrorMessage } from '@/lib/book-errors'
@@ -1185,6 +1186,10 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
   // Keep the previous reader, sidebar, and activity out of the new URL.
   const displayView = requestedBookId && (selectedBookId !== requestedBookId || !detail)
     ? 'opening' : view
+  useClosedTutorPane(displayView === 'reader' && !chatOpen ? text => {
+    if (text) setChatDraft({ text, id: Date.now() })
+    setChatOpen(true)
+  } : null)
   const chapterQuiz = chapterQuizCount(selectedPage, detail?.progress.quiz_attempts)
 
   const chapters = (detail?.pages ?? []).filter(page => page.content_type !== 'overview' && !page.parent_page_id)
