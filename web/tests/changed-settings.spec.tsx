@@ -22,6 +22,8 @@ function Page() {
   const [size, setSize] = useState("100");
   const [lines, setLines] = useState(false);
   const [dark, setDark] = useState(false);
+  // Stands in for the store, which knows the draft state on every render.
+  // eslint-disable-next-line react-hooks/immutability
   h.draft = size !== "100" || lines ? "unsaved" : "clean";
   return (
     <>

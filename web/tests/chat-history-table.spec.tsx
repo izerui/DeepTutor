@@ -1,8 +1,8 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { expect, it, vi } from "vitest";
 
 // Prototype space.html "聊天历史": a subject shows its face, "Reopen" is a
-// bordered button, and the action column is wide enough for all three actions.
+// bordered button, and archiving or deleting it is in the row's menu.
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key, i18n: { language: "en" } }) }));
 
 import ChatHistoryTable from "@/components/space/ChatHistoryTable";
@@ -19,6 +19,6 @@ it("shows the subject's mark and a bordered Reopen with room for every action", 
   const row = screen.getAllByRole("row")[1];
   expect(within(row).getByText("Calculus").parentElement?.querySelector("[data-item-mark]")).not.toBeNull();
   expect(within(row).getByRole("button", { name: "Reopen" }).className).toContain("border");
-  const actions = screen.getAllByRole("columnheader").at(-1)!;
-  expect(actions.className).toContain("sm:w-[190px]");
+  fireEvent.click(within(row).getByRole("button", { name: "More actions" }));
+  expect(screen.getAllByRole("menuitem").map((item) => item.textContent)).toEqual(["Archive", "Delete permanently"]);
 });

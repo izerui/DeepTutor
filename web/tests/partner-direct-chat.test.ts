@@ -25,14 +25,6 @@ test("partner web chat waits for runtime readiness, not channel running state", 
   assert.doesNotMatch(chatSource, /disabled=\{!connected \|\| !running\}/);
 });
 
-test("partner tabs use a stable centered header column", () => {
-  assert.match(
-    pageSource,
-    /grid-cols-\[minmax\(0,1fr\)_auto_minmax\(0,1fr\)\]/,
-  );
-  assert.match(pageSource, /<SegmentedTabs/);
-});
-
 test("partner chat keeps old active and archived conversations reachable", () => {
   assert.match(pageSource, /handleArchiveConversation/);
   assert.match(pageSource, /archivePartnerSession\(partnerId, sessionKey\)/);

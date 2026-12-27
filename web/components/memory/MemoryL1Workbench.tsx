@@ -139,22 +139,22 @@ export default function MemoryL1Workbench({
   }, [surface, t]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3 px-6 py-4 md:px-10">
-      <div className="flex items-center justify-between gap-3">
+    <div className="flex h-full min-h-0 flex-col gap-3 px-4 py-4 max-lg:overflow-y-auto md:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Breadcrumb label={nicelabel} t={t} />
         <LayerSwitcher t={t} />
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[180px_minmax(0,1fr)] gap-4">
+      <div className="grid min-h-0 flex-1 gap-4 max-lg:flex-none lg:grid-cols-[180px_minmax(0,1fr)]">
         {/* Left rail */}
         <aside className="min-h-0 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
-          <ul className="space-y-0.5">
+          <ul className="flex gap-0.5 max-lg:overflow-x-auto lg:flex-col">
             {L1_NAV.map(({ key, icon: Icon, label }) => {
               const active = key === surface;
               const c = counts[key];
               const p = pending[key];
               return (
-                <li key={key}>
+                <li key={key} className="shrink-0">
                   <button
                     type="button"
                     onClick={() => {
@@ -189,7 +189,7 @@ export default function MemoryL1Workbench({
         </aside>
 
         {/* Center: snapshot / changes / kb-queries preview */}
-        <section className="min-h-0 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">
+        <section className="min-h-0 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 max-lg:min-h-[280px]">
           <L1View
             surface={surface}
             onSurfaceChange={(s) => {
@@ -259,7 +259,7 @@ function LayerSwitcher({ t }: { t: (k: string) => string }) {
 
 function Breadcrumb({ label, t }: { label: string; t: (k: string) => string }) {
   return (
-    <div className="flex items-center gap-2 text-[13px]">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
       <Link
         href="/memory"
         className="inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"

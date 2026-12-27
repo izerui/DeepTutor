@@ -63,7 +63,7 @@
 | `writing.html` 写作 | `/co-writer/…` | |
 | `market.html` 学习市场 | `/market` | |
 | `calendar.html` 日历 | `/calendar`、`/kanban` | |
-| `mine.html` 我做的、`editor.html` 编辑课程 | `/mine`、`/mine?edit=…`、`/reports` | `/tasks?tab=courses` 等旧地址自动转到 `/mine` |
+| `mine.html` 我做的、`editor.html` 编辑课程 | `/mine`、`/mine?edit=…`、`/reports`、`/practice-sets/results` | `/tasks?tab=courses` 等旧地址自动转到 `/mine` |
 | `settings.html` 设置 | `/settings`、`/profile`、`/memory`、`/space`、`/agents` | |
 | `admin.html` 平台管理 | `/admin/…` | |
 | `login.html` 登录 | `/login`、`/register` | |

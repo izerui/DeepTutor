@@ -340,21 +340,21 @@ export default function MemoryWorkbench({
   }, [loadDoc, loadLines, loadOverview]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-3 px-6 py-4 md:px-10">
-      <div className="flex items-center justify-between gap-3">
+    <div className="flex h-full min-h-0 flex-col gap-3 px-4 py-4 max-lg:overflow-y-auto md:px-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <Breadcrumb layer={layer} label={nicelabel} t={t} />
         <LayerSwitcher current={layer} t={t} />
       </div>
 
-      <div className="grid min-h-0 flex-1 grid-cols-[180px_minmax(0,1fr)_360px] gap-4">
+      <div className="grid min-h-0 flex-1 gap-4 max-lg:flex-none lg:grid-cols-[180px_minmax(0,1fr)_320px] xl:grid-cols-[180px_minmax(0,1fr)_360px]">
         {/* ── Left rail ── */}
         <aside className="min-h-0 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
-          <ul className="space-y-0.5">
+          <ul className="flex gap-0.5 max-lg:overflow-x-auto lg:flex-col">
             {nav.map(({ key, icon: Icon, label }) => {
               const doc = overview[key];
               const active = key === docKey;
               return (
-                <li key={key}>
+                <li key={key} className="shrink-0">
                   <button
                     type="button"
                     onClick={() => selectDoc(key)}
@@ -380,7 +380,7 @@ export default function MemoryWorkbench({
         </aside>
 
         {/* ── Center: preview ── */}
-        <section className="flex min-h-0 flex-col gap-3">
+        <section className="flex min-h-0 min-w-0 flex-col gap-3">
           <div className="flex items-center justify-between gap-2">
             <ViewSwitch view={view} setView={setView} t={t} />
             {!editing ? (
@@ -422,7 +422,7 @@ export default function MemoryWorkbench({
           </div>
           <div
             ref={previewRef}
-            className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-5"
+            className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 max-lg:min-h-[280px]"
           >
             {editing ? (
               <textarea
@@ -460,7 +460,7 @@ export default function MemoryWorkbench({
         </section>
 
         {/* ── Right: LLM work area ── */}
-        <aside className="min-h-0">
+        <aside className="min-h-0 max-lg:h-[560px]">
           <MemoryRunPanel
             layer={layer}
             docKey={docKey}
@@ -485,7 +485,7 @@ function Breadcrumb({
   t: (k: string) => string;
 }) {
   return (
-    <div className="flex items-center gap-2 text-[13px]">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[13px]">
       <Link
         href="/memory"
         className="inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"

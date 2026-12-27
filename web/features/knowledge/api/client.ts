@@ -47,6 +47,31 @@ export async function getEmbeddingUsage(): Promise<EmbeddingUsage[]> {
   return (await res.json()).knowledge_bases;
 }
 
+export interface KnowledgeHit {
+  title: string;
+  page: string;
+  text: string;
+  score: number | null;
+}
+
+/** The passages a question finds; ``problem`` says why nothing could be looked up. */
+export async function tryKnowledgeBase(
+  kbName: string,
+  query: string,
+): Promise<{ hits: KnowledgeHit[]; problem: string | null }> {
+  const res = await apiFetch(
+    apiUrl(`/api/knowledge-bases/${encodeURIComponent(kbName)}/try`),
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query }),
+    },
+  );
+  if (!res.ok)
+    throw new Error(await readErrorDetail(res, "The lookup failed."));
+  return res.json();
+}
+
 export interface IndexingLLMSelection {
   profile_id: string;
   model_id: string;

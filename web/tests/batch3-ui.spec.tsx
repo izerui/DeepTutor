@@ -41,7 +41,7 @@ it("shows a short answer's text, read only", async () => {
   practice.getAttempt.mockResolvedValue(attempt);
   render(<AttemptReview setId="ps_1" submissionId="sub_1" onClose={vi.fn()} />);
   expect(await screen.findByText("Things fall.")).toBeTruthy();
-  expect(screen.getByText("Not graded")).toBeTruthy();
+  expect(screen.getByText(/^Not graded/)).toBeTruthy();
   expect(screen.queryByRole("spinbutton")).toBeNull();
   expect(screen.queryByRole("button", { name: "Save points" })).toBeNull();
 });

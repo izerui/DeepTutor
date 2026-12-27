@@ -1,5 +1,6 @@
 "use client";
 
+import { BackToLatest } from "@/components/chat/BackToLatest";
 import { scopedUrl } from "@/lib/workspace-scope";
 import { MASTERY_HOME, masterySessionsRoute, masteryTopicRoute } from "@/lib/learning-routes";
 
@@ -776,7 +777,7 @@ export function MasteryStudy({
                             type="button"
                             onClick={() => startFromPrompt(label)}
                             disabled={state.isStreaming || sessionLoading}
-                            className="group rounded-sm border border-[var(--border)] bg-[var(--card)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] disabled:opacity-50"
+                            className="group rounded-sm border border-[var(--border)] bg-[var(--card)] p-4 text-left transition hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] disabled:opacity-50"
                           >
                             <Icon className="h-4 w-4 text-[var(--primary)]" />
                             <span className="mt-3 block text-xs font-medium leading-5 text-[var(--foreground)]">
@@ -859,6 +860,7 @@ export function MasteryStudy({
                   </div>
                 )}
                 <div ref={messagesEndRef} className="h-px" />
+                <BackToLatest />
               </div>
             </div>
             <TurnNavigator

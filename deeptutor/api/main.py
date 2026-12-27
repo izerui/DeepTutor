@@ -591,6 +591,7 @@ from deeptutor.api.routers import (
     imports,
     jobs,
     knowledge,
+    knowledge_try,
     learning_journal,
     marginnote4,
     mastery_path,
@@ -660,6 +661,7 @@ app.include_router(
 )
 app.include_router(question.router, prefix="/api/question", tags=["question"], dependencies=_auth)
 app.include_router(knowledge.router, prefix="/api", tags=["knowledge-bases"], dependencies=_auth)
+app.include_router(knowledge_try.router, prefix="/api", tags=["knowledge-bases"], dependencies=_auth)
 app.include_router(
     file_preview.router,
     prefix="/api/file-preview",

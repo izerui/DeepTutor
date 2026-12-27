@@ -110,7 +110,7 @@ test("group page exposes a disabled-until-ready Markdown download control", () =
   );
 
   assert.match(pageSource, /downloadChatMarkdown\(exportMessages/);
-  assert.match(pageSource, /disabled=\{!groupMessages\.length\}/);
+  assert.match(pageSource, /disabled: !groupMessages\.length/);
   assert.match(pageSource, /onMessagesChange=\{setGroupMessages\}/);
   assert.match(
     chatSource,

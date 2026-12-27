@@ -1,5 +1,6 @@
 "use client";
 
+import { BackToLatest } from "@/components/chat/BackToLatest";
 import { useOwnTutorPane } from "@/lib/tutor-focus";
 import { browserStorage } from "@/shared/storage";
 import {
@@ -715,6 +716,7 @@ export default function BookChatPanel({
             ))}
           </div>
         )}
+        <BackToLatest />
       </div>
 
       <form

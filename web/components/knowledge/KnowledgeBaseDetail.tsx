@@ -37,6 +37,7 @@ import KbIndexingRun from "./KbIndexingRun";
 import KbIndexFailureBanner from "./KbIndexFailureBanner";
 import KbDocumentsTab from "./KbDocumentsTab";
 import KbHistoryTab from "./KbHistoryTab";
+import KbTrySection from "./KbTrySection";
 import KbSourceTags from "./KbSourceTags";
 import KbDocumentsSection from "./KbDocumentsSection";
 import KbIndexVersionsSection from "./KbIndexVersionsSection";
@@ -93,6 +94,7 @@ interface KnowledgeBaseDetailProps {
 
 const SECTION_LABEL: Record<KbDetailSection, string> = {
   files: "Documents",
+  try: "Try a lookup",
   history: "Update history",
   logs: "Task log",
   add: "Add documents",
@@ -106,13 +108,14 @@ const SECTION_LABEL: Record<KbDetailSection, string> = {
 };
 
 /**
- * Four tabs at most (navigation-and-layout §5 C): what is in it, where it
+ * Five tabs (prototype kb.html): what is in it, what it finds, where it
  * comes from, what happened to it, and its settings. A tab holding several
  * sections shows them as a second, smaller switch. Section keys stay the
  * URL's `?tab=` values, so old links still land on the right section.
  */
 const SECTION_GROUPS: Array<{ key: string; label: string; sections: KbDetailSection[] }> = [
   { key: "documents", label: "Documents", sections: ["files", "devices", "kiwix"] },
+  { key: "try", label: "Try a lookup", sections: ["try"] },
   { key: "sources", label: "Sources", sections: ["add", "folders", "github", "web"] },
   { key: "activity", label: "Activity", sections: ["history", "versions", "logs"] },
   { key: "settings", label: "Settings", sections: ["settings"] },
@@ -309,6 +312,7 @@ export default function KnowledgeBaseDetail({
     <FeaturePage>
       {header}
       <div className="max-w-3xl">
+              {activeSection === "try" && <KbTrySection key={knowledgeBaseRef(kb)} kbName={knowledgeBaseRef(kb)} />}
               {activeSection === "history" && (
                 <KbHistoryTab
                   kb={kb}

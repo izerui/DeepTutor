@@ -118,7 +118,8 @@ export function StackChart({
           </div>
         ) : null}
       </div>
-      <table className="sr-only">
+      {/* A table takes the width of its words even when hidden; the box around it is what stays 1px. */}
+      <div className="sr-only"><table>
         <caption>{label}</caption>
         <thead><tr><td />{series.map((item) => <th key={item.key} scope="col">{item.label}</th>)}</tr></thead>
         <tbody>
@@ -126,7 +127,7 @@ export function StackChart({
             <tr key={row.key}><th scope="row">{row.full}</th>{series.map((item) => <td key={item.key}>{format(row.values[item.key] ?? 0)}</td>)}</tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </figure>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Archive, ArchiveRestore, Loader2, RotateCcw, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, Loader2, Trash2 } from "lucide-react";
 import { ItemMark } from "@/components/common/Marks";
 import { useTranslation } from "react-i18next";
 
@@ -14,7 +14,8 @@ import {
   isPlaceholderSessionTitle,
 } from "@/lib/session-title";
 import { useUnreadSessions } from "@/lib/session-unread";
-import Tooltip from "@/shared/ui/Tooltip";
+import { DataTable, NameCell, type Column } from "@/shared/ui/DataTable";
+import { MoreMenu } from "@/shared/ui/MoreMenu";
 
 /**
  * The i18n key naming the mode a conversation was held in: the surface it
@@ -44,9 +45,6 @@ interface ChatHistoryTableProps {
   onRestore: (sessionId: string) => void;
   onDelete: (sessionId: string) => void;
 }
-
-const CELL = "px-4 py-3 align-middle";
-const HEAD = "px-4 py-2.5 text-left text-[12px] font-medium text-[var(--muted-foreground)]";
 
 /** Table view of the learning space's conversations (2026-12 prototype). */
 export default function ChatHistoryTable({
@@ -87,140 +85,62 @@ export default function ChatHistoryTable({
     return <span className="text-[12px] text-[var(--muted-foreground)]">{t("Idle")}</span>;
   };
 
+  const columns: Column<SessionSummary>[] = [
+    {
+      key: "title", header: t("Conversation"), sort: (session) => displaySessionTitle(session.title, placeholder),
+      cell: (session) => (
+        <button type="button" onClick={() => onOpen(session.session_id)} className="group block w-full min-w-0 text-left">
+          <NameCell
+            title={<span className={`group-hover:text-[var(--primary)] ${isPlaceholderSessionTitle(session.title) ? "italic" : ""}`}>{displaySessionTitle(session.title, placeholder)}</span>}
+            detail={(session as { match_excerpt?: string }).match_excerpt ?? t(sessionModeKey(session))}
+          />
+        </button>
+      ),
+    },
+    {
+      key: "subject", header: t("Personal subject label"), hideBelow: "xl", sort: (session) => courseById.get(session.preferences?.course_id ?? "")?.name ?? null,
+      cell: (session) => {
+        const course = courseById.get(session.preferences?.course_id ?? "");
+        return course ? (
+          <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
+            {/* Prototype space.html: the subject's face, as on its card. */}
+            <ItemMark id={`subject:${course.id}`} size={22} />
+            <span className="truncate">{course.name}</span>
+          </span>
+        ) : <span className="text-[var(--muted-foreground)]">{t("Unclassified")}</span>;
+      },
+    },
+    { key: "messages", header: t("Messages"), align: "right", hideBelow: "xl", sort: (session) => session.message_count ?? 0, cell: (session) => session.message_count },
+    { key: "status", header: t("Status"), hideBelow: "xl", cell: statusCell },
+    { key: "updated", header: t("Last activity"), align: "right", hideBelow: "lg", phone: "second", className: "whitespace-nowrap text-[13px] text-[var(--muted-foreground)]", sort: (session) => session.updated_at, cell: (session) => formatRelativeTime(session.updated_at, i18n.language) },
+    {
+      key: "actions", header: <span className="sr-only">{t("Actions")}</span>, align: "right", phone: "end",
+      cell: (session) => {
+        const busy = busyId === session.session_id;
+        const archived = Boolean(session.preferences?.archived);
+        return (
+          <span className="inline-flex items-center justify-end gap-1 whitespace-nowrap">
+            {archived ? (
+              <button type="button" disabled={busy} onClick={() => onRestore(session.session_id)} className={ROW_ACTION}>
+                {busy ? <Loader2 size={13} className="animate-spin" /> : <ArchiveRestore size={13} strokeWidth={1.8} />}
+                {t("Unarchive")}
+              </button>
+            ) : (
+              <button type="button" onClick={() => onOpen(session.session_id)} className={`${ROW_ACTION} max-sm:hidden`}>{t("Reopen")}</button>
+            )}
+            <MoreMenu label={t("More actions")} items={[
+              !archived && { key: "archive", label: t("Archive"), icon: <Archive size={14} strokeWidth={1.8} aria-hidden />, disabled: busy, onSelect: () => onArchive(session.session_id) },
+              { key: "delete", label: t("Delete permanently"), icon: <Trash2 size={14} strokeWidth={1.8} aria-hidden />, danger: true, disabled: busy, onSelect: () => onDelete(session.session_id) },
+            ]} />
+          </span>
+        );
+      },
+    },
+  ];
   return (
-    <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
-      <table className="w-full table-fixed border-collapse text-[14px]">
-        <thead className="border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)]">
-          <tr>
-            <th className={HEAD}>{t("Conversation")}</th>
-            <th className={`${HEAD} hidden w-[150px] md:table-cell`}>
-              {t("Personal subject label")}
-            </th>
-            <th className={`${HEAD} hidden w-[120px] lg:table-cell`}>{t("Mode")}</th>
-            <th className={`${HEAD} hidden w-[140px] sm:table-cell`}>{t("Last activity")}</th>
-            <th className={`${HEAD} hidden w-[80px] lg:table-cell`}>{t("Messages")}</th>
-            <th className={`${HEAD} hidden w-[90px] sm:table-cell`}>{t("Status")}</th>
-            <th className={`${HEAD} w-[112px] sm:w-[190px]`}>
-              <span className="sr-only">{t("Actions")}</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {sessions.map((session) => {
-            const prefs = session.preferences ?? {};
-            const course = prefs.course_id ? courseById.get(prefs.course_id) : undefined;
-            const archived = Boolean(prefs.archived);
-            const busy = busyId === session.session_id;
-            const title = displaySessionTitle(session.title, placeholder);
-            const excerpt = (session as { match_excerpt?: string }).match_excerpt;
-            return (
-              <tr
-                key={`${session.content_workspace_id ?? ""}:${session.session_id}`}
-                className="border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)] first:border-t-0 hover:bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)]"
-              >
-                <td className={CELL}>
-                  <button
-                    type="button"
-                    onClick={() => onOpen(session.session_id)}
-                    className="block w-full min-w-0 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
-                  >
-                    <span
-                      className={`block truncate font-medium text-[var(--foreground)] ${
-                        isPlaceholderSessionTitle(session.title) ? "italic" : ""
-                      }`}
-                    >
-                      {title}
-                    </span>
-                    {excerpt ? (
-                      <span className="mt-0.5 block truncate text-[12px] text-[var(--muted-foreground)]">
-                        {excerpt}
-                      </span>
-                    ) : null}
-                  </button>
-                </td>
-                <td className={`${CELL} hidden md:table-cell`}>
-                  {course ? (
-                    <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
-                      {/* Prototype space.html: the subject's face, as on its card. */}
-                      <ItemMark id={`subject:${course.id}`} size={22} />
-                      <span className="truncate">{course.name}</span>
-                    </span>
-                  ) : (
-                    <span className="text-[var(--muted-foreground)]">{t("Unclassified")}</span>
-                  )}
-                </td>
-                <td className={`${CELL} hidden truncate text-[var(--muted-foreground)] lg:table-cell`}>
-                  {t(sessionModeKey(session))}
-                </td>
-                <td className={`${CELL} hidden truncate text-[var(--muted-foreground)] sm:table-cell`}>
-                  {formatRelativeTime(session.updated_at, i18n.language)}
-                </td>
-                <td className={`${CELL} hidden tabular-nums text-[var(--muted-foreground)] lg:table-cell`}>
-                  {session.message_count}
-                </td>
-                <td className={`${CELL} hidden sm:table-cell`}>{statusCell(session)}</td>
-                <td className={`${CELL} text-right`}>
-                  <div className="inline-flex items-center justify-end gap-0.5 whitespace-nowrap">
-                    {archived ? (
-                      <button
-                        type="button"
-                        disabled={busy}
-                        onClick={() => onRestore(session.session_id)}
-                        className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-50"
-                      >
-                        {busy ? (
-                          <Loader2 size={13} className="animate-spin" />
-                        ) : (
-                          <ArchiveRestore size={13} strokeWidth={1.8} />
-                        )}
-                        {t("Unarchive")}
-                      </button>
-                    ) : (
-                      <>
-                        <button
-                          type="button"
-                          onClick={() => onOpen(session.session_id)}
-                          className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--border-hover)]"
-                        >
-                          <RotateCcw size={13} strokeWidth={1.8} aria-hidden />
-                          {/* On a phone the title needs the width; the icon stands for Reopen. */}
-                          <span className="sr-only sm:not-sr-only">{t("Reopen")}</span>
-                        </button>
-                        <Tooltip label={t("Archive")} side="top">
-                          <button
-                            type="button"
-                            disabled={busy}
-                            aria-label={t("Archive")}
-                            onClick={() => onArchive(session.session_id)}
-                            className="rounded-full p-2 text-[var(--muted-foreground)] hover:bg-[var(--secondary)] hover:text-[var(--foreground)] disabled:opacity-50"
-                          >
-                            {busy ? (
-                              <Loader2 size={14} className="animate-spin" />
-                            ) : (
-                              <Archive size={14} strokeWidth={1.8} />
-                            )}
-                          </button>
-                        </Tooltip>
-                      </>
-                    )}
-                    <Tooltip label={t("Delete permanently")} side="top">
-                      <button
-                        type="button"
-                        disabled={busy}
-                        aria-label={t("Delete permanently")}
-                        onClick={() => onDelete(session.session_id)}
-                        className="rounded-full p-2 text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)] hover:text-[var(--destructive)] disabled:opacity-50"
-                      >
-                        <Trash2 size={14} strokeWidth={1.8} />
-                      </button>
-                    </Tooltip>
-                  </div>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-    </div>
+    <DataTable label={t("Chat History")} storageKey="chat-history" rowTestId="chat-history-row" rows={sessions} columns={columns}
+      rowKey={(session) => `${session.content_workspace_id ?? ""}:${session.session_id}`} />
   );
 }
+
+const ROW_ACTION = "inline-flex h-8 items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-2.5 text-[13px] font-medium hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)] disabled:opacity-50";

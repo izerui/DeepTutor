@@ -1,5 +1,6 @@
 "use client";
 
+import { BackToLatest } from "@/components/chat/BackToLatest";
 import { useRouter } from "next/navigation";
 import { useCallback, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Eye, Loader2, Maximize2, Plus, Send, Square, X } from "lucide-react";
@@ -208,6 +209,7 @@ export function TutorConversation({
           </div>
         )}
         <div ref={endRef} className="h-px" />
+        <BackToLatest />
       </div>
       <div className="shrink-0 border-t border-[var(--border-soft)] px-5 pb-4 pt-3">
         <div className="rounded-md border border-[var(--input)] bg-[var(--card)] px-2.5 py-2 shadow-[var(--shadow-control)] focus-within:border-[var(--brand)] focus-within:ring-[3px] focus-within:ring-[var(--ring-soft)]">

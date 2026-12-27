@@ -245,7 +245,8 @@ it("filters by subject and archives a row", async () => {
   fireEvent.click(screen.getByRole("tab", { name: "Unclassified" }));
   expect(screen.getByText("Recent chat")).toBeInTheDocument();
   expect(screen.queryByText("Implicit derivatives")).toBeNull();
-  await act(async () => { fireEvent.click(screen.getByRole("button", { name: "Archive" })); });
+  fireEvent.click(screen.getByRole("button", { name: "More actions" }));
+  await act(async () => { fireEvent.click(screen.getByRole("menuitem", { name: "Archive" })); });
   expect(updateSessionOrganization).toHaveBeenCalledWith("recent", { archived: true }, "");
 });
 

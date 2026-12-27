@@ -1,5 +1,6 @@
 "use client";
 
+import { BackToLatest } from "@/components/chat/BackToLatest";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AlertCircle, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -209,6 +210,7 @@ export default function PartnerGroupChat({
         <div className="relative flex min-h-0 flex-1 flex-col">
           <div
             ref={containerRef}
+            data-chat-scroll-root="true"
             onScroll={handleScroll}
             className="min-h-0 flex-1 overflow-y-auto px-4 py-6 sm:px-8"
           >
@@ -258,6 +260,7 @@ export default function PartnerGroupChat({
                 </div>
               ) : null}
             </div>
+            <BackToLatest />
           </div>
 
           <TurnNavigator

@@ -1,5 +1,6 @@
 "use client";
 
+import { BackToLatest } from "@/components/chat/BackToLatest";
 import { TutorMark } from "@/components/common/Marks";
 
 import { AiUsageNote } from "@/components/home/AiUsage";
@@ -2810,6 +2811,7 @@ export default function ChatWorkspace() {
                         ref={messagesEndRef}
                         className="h-px w-full shrink-0"
                       />
+                      <BackToLatest />
                     </div>
                   </div>
                   {selectionTutorPrompt ? (

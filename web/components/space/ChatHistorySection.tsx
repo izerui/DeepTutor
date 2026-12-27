@@ -13,6 +13,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { pageActionClass } from "@/components/layout/FeaturePage";
 import { confirmAction } from "@/lib/confirm"
 import OrganizedSessionList from "@/components/courses/OrganizedSessionList";
 import ArchivedConversations from "@/components/space/ArchivedConversations";
@@ -348,12 +349,12 @@ export default function ChatHistorySection({
             type="button"
             onClick={() => void reload(true)}
             disabled={loading || searchLoading}
-            className="inline-flex items-center gap-1.5 rounded-sm border border-[color-mix(in_srgb,var(--border)_50%,transparent)] px-3 py-1.5 text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:border-[var(--border)] hover:text-[var(--foreground)] disabled:opacity-40"
+            className={pageActionClass("secondary")}
           >
             {loading || searchLoading ? (
-              <Loader2 className="h-3 w-3 animate-spin" />
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
             ) : (
-              <RefreshCw className="h-3 w-3" />
+              <RefreshCw className="h-3.5 w-3.5" />
             )}
             {t("Refresh")}
           </button>
@@ -363,14 +364,15 @@ export default function ChatHistorySection({
       <section>
         <div className="mb-4">
           <div className="flex flex-wrap items-center gap-2">
-            <label className="flex min-w-[220px] flex-1 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--background)] px-3.5 py-2 text-[14px] text-[var(--muted-foreground)] focus-within:border-[var(--ring)] sm:max-w-[300px]">
-              <Search size={15} strokeWidth={1.7} />
+            <label className="dt-filter-search">
+              <Search size={16} strokeWidth={1.8} aria-hidden="true" />
               <input
+                type="search"
+                aria-label={t("Search chat history...")}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 maxLength={200}
                 placeholder={t("Search chat history...")}
-                className="min-w-0 flex-1 bg-transparent text-[14px] text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]"
               />
             </label>
             <label className="sr-only" htmlFor="history-kind-filter">
@@ -380,7 +382,7 @@ export default function ChatHistorySection({
               id="history-kind-filter"
               value={kindFilter}
               onChange={(event) => setKindFilter(event.target.value)}
-              className="h-9 rounded-full border border-[var(--border)] bg-[var(--background)] px-3 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+              className="dt-filter h-9 max-w-[220px] rounded-sm border bg-[var(--card)] px-3 text-[14px]"
             >
               <option value="all">{t("All conversation types")}</option>
               <option value="chat">{t("Main conversations")}</option>

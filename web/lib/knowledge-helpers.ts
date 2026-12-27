@@ -365,6 +365,7 @@ export const isMarginNoteKb = (kb: KnowledgeBase): boolean =>
 // history · Task log · Overview ("settings"), then the ways to add sources.
 export const KB_DETAIL_SECTIONS = [
   "files",
+  "try",
   "versions",
   "history",
   "logs",
@@ -390,7 +391,7 @@ export const kbDetailSections = (kb: KnowledgeBase): KbDetailSection[] => {
   const sections: KbDetailSection[] = isMarginNoteKb(kb)
     ? ["devices", "settings"]
     : kb.metadata?.type === "kiwix"
-      ? ["kiwix", "settings"]
+      ? ["kiwix", "try", "settings"]
     : KB_DETAIL_SECTIONS.filter(
         // P1c: linked server folders are retired for every KB.
         (section) => section !== "devices" && section !== "kiwix" && section !== "folders",

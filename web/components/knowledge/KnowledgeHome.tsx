@@ -313,7 +313,7 @@ function KbSummary({ kb, engine, updated, onOpen, onRetry }: { kb: KnowledgeBase
           {minutesLeft !== null ? <p data-testid="kb-eta" className="mt-2 text-[13px] text-[var(--muted-foreground)]">{t("About {{count}} min left", { count: minutesLeft })}</p> : null}
         </DetailSection>
       ) : broken ? (
-        <p className="border-b border-[var(--border-soft)] px-5 py-3 text-[13px] text-[var(--destructive)]">{failure?.message || t("Failed")}</p>
+        <p className="border-b border-[var(--border-soft)] px-5 py-3 text-[13px] text-[var(--destructive)]">{t(failure?.message || "Failed")}</p>
       ) : null}
       <DetailSection title={t("Details")}>
         <dl className="space-y-1.5 text-[13px]">

@@ -50,7 +50,8 @@ it("lists everyone, narrows by role and by today's AI, and shows how much of it 
   fireEvent.change(screen.getByRole("combobox", { name: "Role" }), { target: { value: "admin" } });
   expect(screen.getAllByTestId("account-row")).toHaveLength(1);
   fireEvent.change(screen.getByRole("combobox", { name: "Role" }), { target: { value: "" } });
-  fireEvent.change(screen.getByRole("combobox", { name: "AI today" }), { target: { value: "low" } });
+  // The first row left is a learner; their own limit is read then.
+  await act(async () => { fireEvent.change(screen.getByRole("combobox", { name: "AI today" }), { target: { value: "low" } }); });
   expect(screen.getAllByTestId("account-row").map((item) => item.textContent)).toEqual([expect.stringContaining("sara")]);
 });
 

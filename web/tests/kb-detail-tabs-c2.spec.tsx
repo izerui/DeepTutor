@@ -53,12 +53,12 @@ it("maps durable run states to the table's document states", () => {
   expect(documentState(undefined, false)).toBeNull();
 });
 
-it("orders the detail tabs as documents, versions, history, task log, overview, then sources", () => {
+it("orders the detail tabs as documents, trying it, versions, history, task log, overview, then sources", () => {
   expect(kbDetailSections({ name: "Papers", statistics: { rag_provider: "llamaindex" } })).toEqual([
-    "files", "versions", "history", "logs", "settings", "add", "github", "web",
+    "files", "try", "versions", "history", "logs", "settings", "add", "github", "web",
   ]);
   expect(kbDetailSections({ name: "Shared", read_only: true })).toEqual([
-    "files", "versions", "history", "logs", "settings",
+    "files", "try", "versions", "history", "logs", "settings",
   ]);
 });
 

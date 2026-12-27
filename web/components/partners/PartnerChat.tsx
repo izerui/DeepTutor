@@ -11,6 +11,7 @@
  * the same retraction rules as chat.
  */
 
+import { BackToLatest } from "@/components/chat/BackToLatest";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import dynamic from "next/dynamic";
@@ -1363,6 +1364,7 @@ export default function PartnerChat({
             ))}
           </div>
         )}
+        <BackToLatest />
       </div>
 
       <div className="mx-auto w-full max-w-2xl px-1 pb-4">

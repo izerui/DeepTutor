@@ -13,6 +13,7 @@
  * on a page the tutor explains, rewrites and makes learning material in place, so
  * it offers that instead of chat's modes, skills and connectors.
  */
+import { BackToLatest } from "@/components/chat/BackToLatest";
 import './note-companion.css'
 import Link from 'next/link'
 import { scopedUrl } from '@/lib/workspace-scope'
@@ -514,6 +515,7 @@ function ThreadPanel({
           </p>
         )}
         <div ref={endRef} className="h-px" />
+        <BackToLatest />
       </div>
       <div ref={composerBoxRef} className="dt-note-companion-composer">
         <p className="dt-note-companion-where" role="note">

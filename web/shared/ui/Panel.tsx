@@ -1,4 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
+import RollingNumber from "./RollingNumber";
 import { cn } from "./styles";
 
 /**
@@ -60,7 +61,7 @@ export function Readout({ cells, loading = false, className }: { cells: readonly
         <div key={cell.key} className="dt-stat">
           <dt>{cell.label}</dt>
           <dd className={cell.text ? "dt-readout-text" : "dt-readout-value"}>
-            {loading ? <span className="dt-sk h-5 w-16" /> : <>{cell.value}{cell.unit ? <small>{cell.unit}</small> : null}</>}
+            {loading ? <span className="dt-sk h-5 w-16" /> : <>{cell.text ? cell.value : <RollingNumber value={cell.value} />}{cell.unit ? <small>{cell.unit}</small> : null}</>}
           </dd>
           {cell.detail || loading ? (
             <dd className="dt-readout-detail">{loading ? <span className="dt-sk h-2.5 w-24" /> : cell.detail}</dd>

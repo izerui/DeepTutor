@@ -20,6 +20,7 @@
  * grown to a third of it.
  */
 
+import { BackToLatest } from "@/components/chat/BackToLatest";
 import { useOwnTutorPane } from "@/lib/tutor-focus";
 import dynamic from "next/dynamic";
 import {
@@ -653,6 +654,7 @@ export function ReadingCompanion({
           onFollowUp={followUpCard}
         />
         <div ref={messagesEndRef} className="h-px" />
+        <BackToLatest />
       </div>
 
       <div
