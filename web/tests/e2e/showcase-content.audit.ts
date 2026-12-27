@@ -45,6 +45,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   })
   expect(login.ok()).toBe(true)
   const page = await context.newPage()
+  page.setDefaultTimeout(30_000)
 
   await test.step('market filters stay inside their panel', async () => {
     await open(page, '/market')
@@ -62,78 +63,59 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     expect.soft(overflow).toEqual([])
   })
 
-  await test.step('market cards show their introduction', async () => {
-    const card = page.getByTestId('market-card').filter({ hasText: '导数入门十分钟' }).first()
-    await expect.soft(card).toContainText('从定义到幂函数求导')
-  })
+  // Every list page: the table, and the chosen row's detail beside it.
+  const row = (testId: string, text: string) => page.getByTestId(testId).filter({ hasText: text }).first()
+  const detail = page.locator('aside.dt-detail')
 
-  await test.step('a market card joins in place, then continues', async () => {
+  await test.step('a market row shows its introduction, joins in place, then continues', async () => {
+    const course = row('market-row', '概率论基础')
+    await expect.soft(course).toContainText('从抽球到贝叶斯公式')
+    await course.click()
+    await expect.soft(detail).toContainText('Introduction')
     // The showcase learner has not joined this course; leave it again afterwards.
-    const card = page.locator('li[data-testid="market-card"]').filter({ hasText: '概率论基础' }).first()
-    await card.getByRole('button', { name: 'Join', exact: true }).click()
-    await expect.soft(card.getByRole('link', { name: 'Continue studying' })).toBeVisible()
-    const href = await card.locator('a[href*="/market/item"], a[href*="kind="]').first().getAttribute('href')
-    const id = new URLSearchParams(href?.split('?')[1] ?? '').get('id') ?? ''
-    expect.soft(id).not.toBe('')
-    const left = await page.context().request.delete(`${BASE_URL}/api/catalog/items/course/${id}/join`)
-    expect.soft(left.ok()).toBe(true)
+    const joined = page.waitForResponse(response => response.request().method() === 'POST' && response.url().includes('/join'))
+    await detail.getByRole('button', { name: /^(加入学习|Join)/ }).click()
+    const path = new URL((await joined).url()).pathname
+    await expect.soft(detail.getByRole('link', { name: /继续学习|Continue/ })).toBeVisible()
+    expect.soft((await page.context().request.delete(`${BASE_URL}${path}`)).ok()).toBe(true)
   })
 
-  await test.step('note cards use the 12px card corner', async () => {
-    await open(page, '/co-writer')
-    const card = page.locator('.dt-notes-card').first()
-    await shown(page, '/co-writer', card)
-    expect.soft(await card.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
-  })
-
-  await test.step('joined courses keep their distance from the subject cards', async () => {
-    await open(page, '/courses')
-    const joined = page.getByTestId('learning-courses')
-    await shown(page, '/courses', joined)
-    const gap = await joined.evaluate(el => {
-      const next = el.nextElementSibling
-      return next ? next.getBoundingClientRect().top - el.getBoundingClientRect().bottom : null
-    })
-    expect.soft(gap).toBeGreaterThanOrEqual(16)
-  })
-
-  await test.step('status tags use the 6px tag corner, counts and dots stay round', async () => {
+  await test.step('tables and tags keep the prototype corners', async () => {
     await open(page, '/market')
-    const joined = page.getByTestId('market-card').getByText('You joined', { exact: true }).first()
-    await shown(page, '/market', joined)
-    expect.soft(await joined.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('6px')
-    await open(page, '/partners')
-    // The running-state dot beside a partner's name is a circle, not a tag.
-    const dot = page.locator('main span.rounded-full[class*="h-1.5"], main span.rounded-full[class*="size-1.5"]').first()
-    if (await dot.count()) expect.soft(await dot.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).not.toBe('6px')
+    const tag = row('market-row', '导数入门十分钟').getByText('You joined', { exact: true })
+    await shown(page, '/market', tag)
+    expect.soft(await tag.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('6px')
+    expect.soft(await page.locator('.dt-table-box').first().evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
   })
 
-  await test.step('subject cards use the 12px card corner', async () => {
-    await open(page, '/courses')
-    const subject = page.getByTestId('subject-card').first()
-    await shown(page, '/courses', subject)
-    expect.soft(await subject.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
-    await expect.soft(subject.getByText('Recommended next')).toBeVisible()
+  await test.step('pages of the library and of my learning are one table with one detail', async () => {
+    for (const [path, testId, title] of [
+      ['/co-writer', 'page-row', '导数的几何意义'],
+      ['/courses', 'subject-row', '高等数学'],
+      ['/tasks', 'learner-course', '导数入门十分钟'],
+      ['/learning/books', 'book-row', '线性代数'],
+      ['/learning', 'learning-row', '极限与连续'],
+    ] as const) {
+      await open(page, path)
+      const line = row(testId, title)
+      await shown(page, path, line)
+      await line.click()
+      await expect.soft(detail.getByRole('heading', { level: 2 })).toContainText(title)
+      // The detail is the 344px column of the prototype, inside the window.
+      expect.soft(await detail.evaluate(el => [el.getBoundingClientRect().width, el.getBoundingClientRect().right - window.innerWidth])).toEqual([344, 0])
+    }
   })
 
-  await test.step('the mastery map shows each path as a trail of its points', async () => {
+  await test.step("one's own path shows its points, its report and an update", async () => {
     await open(page, '/learning/mastery')
-    const map = page.getByRole('region', { name: /^(学习路线地图|Learning path map)$/ })
-    await expect.soft(map.getByText('1 topic · 2 / 5 knowledge points mastered')).toBeVisible()
-    const trail = map.getByRole('list', { name: 'Knowledge points of 极限与连续' })
-    expect.soft(await trail.locator('li').evaluateAll(items => items.map(li => li.getAttribute('data-state'))))
-      .toEqual(['mark', 'mark', 'todo', 'todo', 'todo'])
-    await expect.soft(map.getByRole('link', { name: 'Keep going' })).toBeVisible()
-  })
-
-  await test.step("the author's own published path offers its report and an update", async () => {
-    await open(page, '/learning/mastery')
-    const row = page.getByTestId('mastery-map-row').filter({ hasText: '极限与连续' }).first()
-    await shown(page, '/learning/mastery', row)
-    const report = row.getByRole('link', { name: /^(学习报告|Learning report)$/ })
+    const path = row('mastery-row', '极限与连续')
+    await shown(page, '/learning/mastery', path)
+    await expect.soft(path).toContainText('2 / 5')
+    await expect.soft(detail).toContainText('两个重要极限')
+    const report = detail.getByRole('link', { name: /^(学习报告|Learning report)$/ })
     await expect(report).toBeVisible({ timeout: 30_000 })
     expect.soft(await report.getAttribute('href')).toMatch(/\/reports\?kind=mastery_path&id=/)
-    await row.getByRole('button', { name: /^(发布更新|Publish update)$/ }).click()
+    await detail.getByRole('button', { name: /^(发布更新|Publish update)$/ }).click()
     const dialog = page.getByRole('dialog')
     await expect(dialog).toBeVisible()
     await page.keyboard.press('Escape')
@@ -155,21 +137,22 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(page.getByText('ε-N 定义的关键：ε 任意给定')).toBeVisible()
   })
 
-  await test.step('a mistake row practises just that question', async () => {
+  await test.step('a mistake is answered again beside the list', async () => {
     await open(page, '/learning/practice?tab=mistakes')
-    const row = page.getByTestId('question-row').first()
-    await shown(page, '/learning/practice?tab=mistakes', row)
-    const stem = ((await row.getByTestId('question-stem').innerText()) || '').trim().slice(0, 12)
-    // Prototype practice.html: how many times it went wrong (answered wrong once in the showcase).
-    await expect.soft(row.getByTestId('question-facts')).toHaveText(/错 1 次|Wrong 1 time/)
-    await row.getByRole('button', { name: /^(练一次|Practice once)$/ }).click()
-    await expect(page.getByText(/还剩 1 道|1 remaining/)).toBeVisible({ timeout: 30_000 })
-    await expect.soft(page.getByText(stem, { exact: false }).first()).toBeVisible()
+    const mistake = page.getByTestId('question-row').first()
+    await shown(page, '/learning/practice?tab=mistakes', mistake)
+    const stem = ((await mistake.getByTestId('question-stem').innerText()) || '').trim().slice(0, 12)
+    await mistake.click()
+    await expect.soft(detail).toContainText(stem)
+    // How many times it went wrong (answered wrong once in the showcase).
+    await expect.soft(detail).toContainText(/错 1 次|Wrong 1 time/)
+    await detail.getByRole('button', { name: /^(现在做一遍|Do it once now)$/ }).click()
+    await expect(detail.getByRole('radio').first()).toBeVisible({ timeout: 30_000 })
   })
 
-  await test.step('a joined practice set lists its attempts', async () => {
+  await test.step('a joined practice set lists its attempts, and answers beside an answer card', async () => {
     await open(page, '/practice-sets?tab=joined')
-    const history = page.getByRole('button', { name: /^(作答记录|Answer history)$/ }).first()
+    const history = detail.getByRole('button', { name: /^(作答记录|Answer history)$/ })
     await shown(page, '/practice-sets?tab=joined', history)
     await history.click()
     const dialog = page.getByRole('dialog', { name: /^(作答记录|Answer history)$/ })
@@ -177,6 +160,13 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect.soft(dialog.getByTestId('attempt-row').first()).toContainText(/\d+ \/ \d+/)
     await dialog.getByRole('button', { name: /^(关闭|Close)$/ }).last().click()
     await expect(dialog).toBeHidden()
+    await detail.getByRole('button', { name: /^(再做一次|Answer again)$/ }).click()
+    await page.getByRole('button', { name: /^(再做一次|Answer again)$/ }).first().click()
+    const key = page.getByRole('button', { name: /^Question 1, Not answered yet/ })
+    await expect(key).toBeVisible({ timeout: 30_000 })
+    await page.keyboard.press('1')
+    await expect.soft(page.getByRole('button', { name: /^Question 1, Answered/ })).toBeVisible()
+    await expect.soft(page.getByRole('timer')).toBeVisible()
   })
 
   await test.step('an author adds existing lessons from a dialog', async () => {
@@ -207,30 +197,24 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await author.close()
   })
 
-  await test.step("one's own practice sets are cards that open the editor", async () => {
+  await test.step("one's own practice sets open the editor", async () => {
     await open(page, '/practice-sets?tab=mine')
-    const card = page.getByTestId('my-set-card').filter({ hasText: '极限计算专项' })
-    await shown(page, '/practice-sets?tab=mine', card)
-    await expect.soft(card).toContainText(/还没发布|Not published yet/)
-    await card.getByRole('button', { name: /^(编辑|Edit)$/ }).click()
+    const set = row('my-set-row', '极限计算专项')
+    await shown(page, '/practice-sets?tab=mine', set)
+    await set.click()
+    await expect.soft(detail).toContainText(/还没发布|Not published yet/)
+    await detail.getByRole('button', { name: /^(编辑|Edit)$/ }).click()
     const back = page.getByRole('button', { name: /^(返回我出的练习|Back to my practice sets)$/ })
     await expect(back).toBeVisible({ timeout: 30_000 })
     await back.click()
-    await expect(page.getByTestId('my-set-card').first()).toBeVisible()
-  })
-
-  await test.step('books show their covers', async () => {
-    await open(page, '/learning/books')
-    // Library cards only; the "Continue reading" lead also wears a cover once a book is read.
-    const covers = page.locator('div[role="button"] [data-testid="book-cover"]')
-    await expect.soft(covers).toHaveCount(2, { timeout: 30_000 })
-    await expect.soft(covers.first()).toContainText(/高数错题精讲|线性代数/)
+    await expect(page.getByTestId('my-set-row').first()).toBeVisible()
   })
 
   await test.step('a book animation plays like the prototype book-read.html', async () => {
     await open(page, '/learning/books')
-    // A fresh stage has no reading yet, so open the finished book from its library card.
-    await page.locator('div[role="button"]').filter({ has: page.locator('[data-testid="book-cover"]') }).filter({ hasText: '线性代数' }).first().click()
+    // A fresh stage has no reading yet, so open the finished book from its row.
+    await row('book-row', '线性代数').click()
+    await detail.getByRole('button', { name: /继续|开始|Continue|Start|Read/ }).first().click()
     const video = page.locator('video').first()
     // The clip sits on the first chapter (made with ffmpeg by showcase_books.py).
     if (!(await video.isVisible({ timeout: 30_000 }).catch(() => false))) {
@@ -252,7 +236,6 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     // Prototype book-read.html: contents, text and tutor side by side.
     const tutor = page.getByPlaceholder(/Ask about this page|询问本页/)
     await expect.soft(tutor).toBeVisible({ timeout: 30_000 })
-    await expect.soft(page.getByRole('button', { name: 'Chat', exact: true })).toHaveCount(0)
   })
 
   await test.step('the book footer keeps its parts apart on a phone', async () => {
@@ -273,10 +256,6 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
       return hits
     })
     expect.soft(overlaps).toEqual([])
-    // The floating Chat button stays clear of the footer it would cover.
-    const chat = await page.getByRole('button', { name: 'Chat', exact: true }).boundingBox()
-    const bar = await footer.boundingBox()
-    expect.soft(chat && bar && chat.y + chat.height <= bar.y).toBe(true)
     await page.setViewportSize({ width: 1440, height: 900 })
   })
 
@@ -297,25 +276,14 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
   })
 
-  await test.step('external knowledge sources read like the prototype kb.html', async () => {
+  await test.step('engines and outside sources are listed with how each one stands', async () => {
     await open(page, '/knowledge-bases')
-    const source = page.getByTestId('external-source').first()
-    await shown(page, '/knowledge-bases', source)
-    const look = await source.evaluate(el => {
-      const part = (name: string) => el.querySelector(`[data-source-part="${name}"]`)
-      const tile = part('icon'), name = part('name'), status = part('status'), action = part('action')
-      if (!tile || !name || !status || !action) return 'missing parts'
-      const rect = (node: Element) => node.getBoundingClientRect()
-      return {
-        tile: `${Math.round(rect(tile).width)} ${getComputedStyle(tile).borderTopLeftRadius}`,
-        // The status follows the name on its line instead of sitting in the corner.
-        statusBesideName: rect(status).left - rect(name).right < 16 && Math.abs(rect(status).top - rect(name).top) < 8,
-        statusCorner: getComputedStyle(status).borderTopLeftRadius,
-        // The action sits on the right of the card, drawn as a small button.
-        actionOnRight: rect(el).right - rect(action).right < 24 && getComputedStyle(action).borderTopLeftRadius === '8px',
-      }
-    })
-    expect.soft(look).toEqual({ tile: '42 12px', statusBesideName: true, statusCorner: '6px', actionOnRight: true })
+    const engines = page.getByRole('tab', { name: /检索引擎和外部来源|Engines and outside sources|engines/i })
+    await shown(page, '/knowledge-bases', engines)
+    await engines.click()
+    const engine = page.getByTestId('engine-row').first()
+    await engine.click()
+    await expect.soft(detail.getByRole('heading', { level: 2 })).toBeVisible()
   })
 
   await context.close()

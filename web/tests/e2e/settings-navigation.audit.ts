@@ -315,8 +315,10 @@ test.describe("Independent settings", () => {
       .click();
     await expect(page.getByText(/Could not apply:/)).toBeVisible();
     expect(state.catalog()).toEqual(state.original);
+    // Any way out of the settings asks first.
     await page
-      .getByRole("button", { name: "Back to app", exact: true })
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "My learning", exact: true })
       .click();
     await page.getByRole("button", { name: "Save draft and return" }).click();
     await expect(page.getByRole("dialog").getByRole("alert")).toHaveText(
@@ -398,8 +400,10 @@ test.describe("Independent settings", () => {
         protectedRequests.push(request.url());
     });
     await page.goto("/settings/attachments", { waitUntil: "domcontentloaded" });
+    // Spec 2026-11-06: a learner lands on General instead of a dead end.
+    await expect(page).toHaveURL(/\/settings\/general(?:\?|$)/);
     await expect(
-      page.getByRole("heading", { name: "This settings page is unavailable." }),
+      page.getByRole("heading", { name: "General", exact: true }),
     ).toBeVisible();
     expect(protectedRequests).toEqual([]);
     await nav(page)
@@ -411,7 +415,7 @@ test.describe("Independent settings", () => {
     expect(state.writes).toEqual([]);
   });
 
-  test("desktop general layout has one sidebar and no catalog writes", async ({
+  test("desktop general layout keeps the app rail beside one settings list, and no catalog writes", async ({
     page,
   }) => {
     const state = await mockSettings(page, { language: "zh" });
@@ -420,7 +424,8 @@ test.describe("Independent settings", () => {
     await expect(
       page.getByRole("heading", { name: "常规", exact: true }),
     ).toBeVisible();
-    await expect(page.locator("aside")).toHaveCount(1);
+    await expect(page.locator("[data-settings-shell] aside")).toHaveCount(1);
+    await expect(page.getByRole("link", { name: "我的学习", exact: true })).toBeVisible();
     await page.screenshot({
       path: "test-results/settings-general-desktop.png",
     });

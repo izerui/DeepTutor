@@ -125,6 +125,7 @@ export function AnnotationList({
                           onSelect(annotation);
                         }
                       }}
+                      aria-current={annotation.annotation_id === activeId || undefined}
                       className={`group/anno relative flex w-full cursor-pointer gap-2.5 rounded-lg border px-2 py-2.5 text-left transition ${
                         annotation.annotation_id === activeId
                           ? "border-[var(--border)] bg-[var(--card)]"

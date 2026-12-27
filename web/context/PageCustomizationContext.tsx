@@ -49,6 +49,8 @@ export function PageCustomizationProvider({ children }: { children: ReactNode })
       .then(async response => {
         if (!response.ok) throw new Error('Could not load page customization')
         const next = (await response.json()) as PageCustomization
+        // The shell reads this on every page: an answer without its two parts is a failed load, not a value.
+        if (!next?.chat?.controls || !next.learning?.hidden_features) throw new Error('Could not load page customization')
         if (mounted.current && revision.current === request) {
           setValue(next)
           setError(false)

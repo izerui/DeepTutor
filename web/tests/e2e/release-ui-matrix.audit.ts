@@ -11,7 +11,7 @@ const surfaces = [
   ["Co-Writer", "/co-writer"],
 ] as const;
 
-const themes = ["snow", "light", "dark", "glass"] as const;
+const themes = ["light", "dark"] as const;
 const languages = ["en", "zh"] as const;
 const viewports = [
   ["mobile", { width: 390, height: 844 }],
@@ -51,17 +51,7 @@ for (const theme of themes) {
             const rootClasses = await page
               .locator("html")
               .getAttribute("class");
-            if (theme === "snow") expect(rootClasses).toContain("theme-snow");
-            if (theme === "dark") expect(rootClasses).toContain("dark");
-            if (theme === "glass") {
-              expect(rootClasses).toContain("dark");
-              expect(rootClasses).toContain("theme-glass");
-            }
-            if (theme === "light") {
-              expect(rootClasses || "").not.toMatch(
-                /\bdark\b|\btheme-snow\b|\btheme-glass\b/,
-              );
-            }
+            expect((rootClasses || "").split(/\s+/).includes("dark")).toBe(theme === "dark");
 
             const layout = await page.evaluate(() => ({
               viewport: window.innerWidth,

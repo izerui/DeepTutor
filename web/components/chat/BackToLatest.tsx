@@ -20,14 +20,20 @@ export function BackToLatest() {
     const scroller = mark.current?.closest<HTMLElement>("[data-chat-scroll-root]");
     if (!scroller) return;
     let frame = 0;
+    let top = scroller.scrollTop;
+    // Only someone who went up needs a way back: a long opening page with nothing said yet has no "latest".
+    let wentUp = false;
     const measure = () => {
       frame ||= requestAnimationFrame(() => {
         frame = 0;
-        setAway(scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > AWAY);
+        const left = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight;
+        if (scroller.scrollTop < top - 4) wentUp = true;
+        else if (left <= AWAY) wentUp = false;
+        top = scroller.scrollTop;
+        setAway(wentUp && left > AWAY);
       });
     };
     scroller.addEventListener("scroll", measure, { passive: true });
-    measure();
     return () => {
       cancelAnimationFrame(frame);
       scroller.removeEventListener("scroll", measure);

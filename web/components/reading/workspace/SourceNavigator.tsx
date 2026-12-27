@@ -216,6 +216,7 @@ export function SourceNavigator({
 
   return (
     <aside
+      aria-label={t("Contents")}
       className={`min-h-0 min-w-0 flex-col bg-[var(--background)] ${
         open
           ? "absolute inset-y-0 left-0 z-30 flex w-[min(300px,88vw)] shadow-[var(--shadow-raised)] lg:static lg:w-auto lg:shadow-none"

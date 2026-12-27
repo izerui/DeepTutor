@@ -170,9 +170,7 @@ test("keeps the reading point when annotations toggle and the window resizes", a
   await expect(root.locator('[data-reader-unit="1"] .textLayer')).toContainText(
     "Resize regression page 1",
   );
-  await page
-    .getByRole("button", { name: "Expand contents", exact: true })
-    .click();
+  // On a wide screen the contents are open beside the page.
   await page.getByRole("tab", { name: "Annotations", exact: true }).click();
 
   await root.evaluate((element) => {
