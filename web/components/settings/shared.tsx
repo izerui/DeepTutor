@@ -1,6 +1,11 @@
 "use client";
 
-import { PageHeader } from '@/components/layout/FeaturePage'
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+
+import { PageHeader } from "@/components/layout/FeaturePage";
+import { compareSetting, controlsOf, touchSetting, useChangedSettings } from "@/lib/changed-settings";
 import type {
   CatalogProfile,
   ServiceName,
@@ -143,16 +148,43 @@ export function SettingRow({
   title,
   description,
   control,
+  instant = false,
 }: {
   title: string;
   description?: string;
   control: React.ReactNode;
+  /** Takes effect as soon as it is chosen, so it never counts as unsaved. */
+  instant?: boolean;
 }) {
+  const { t } = useTranslation();
+  const row = useRef<HTMLDivElement>(null);
+  const page = usePathname() ?? "";
+  const id = `${page}|${title}`;
+  const [differs, setDiffers] = useState(false);
+  const names = useChangedSettings();
+  const changed = differs && names.includes(title);
+  // Read off the controls themselves after every render: pages keep their
+  // drafts in different places, the controls always show the draft.
+  useEffect(() => {
+    if (row.current) setDiffers(compareSetting(id, controlsOf(row.current)));
+  });
+  const touch = () => {
+    if (row.current && !instant) touchSetting(id, title, controlsOf(row.current));
+  };
   return (
-    <div className="flex flex-col items-start justify-between gap-3 border-t border-[var(--border)] py-4 first:border-t-0 sm:flex-row sm:items-center sm:gap-6">
+    <div
+      ref={row}
+      data-setting={title}
+      data-changed={changed || undefined}
+      onPointerDownCapture={touch}
+      onKeyDownCapture={touch}
+      onFocusCapture={touch}
+      className="dt-setting flex flex-col items-start justify-between gap-3 border-t border-[var(--border-soft)] py-4 first:border-t-0 sm:flex-row sm:items-center sm:gap-6"
+    >
       <div className="min-w-0 flex-1">
-        <div className="text-[14px] font-medium text-[var(--foreground)]">
+        <div className="flex items-center gap-2 text-[14px] font-medium text-[var(--foreground)]">
           {title}
+          {changed ? <span className="dt-popover-in rounded-tag bg-[var(--accent)] px-1.5 text-[12px] font-medium leading-5 text-[var(--primary-hover)]">{t("Changed")}</span> : null}
         </div>
         {description && (
           <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
@@ -176,7 +208,7 @@ export function SettingSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mb-5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-5 pb-1.5 pt-5 sm:px-6">
+    <section className="mb-5 dt-panel !mt-0 rounded-lg px-5 pb-1.5 pt-5">
       <header className="mb-1">
         <h2 className="text-[15px] font-semibold tracking-tight text-[var(--foreground)]">
           {title}

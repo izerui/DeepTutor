@@ -1841,7 +1841,9 @@ html .dt-under-tab:focus-visible { outline-offset: -3px; }
 @media (max-width: 960px) { .dt-auth { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } }
 .dt-auth-brand { position: relative; isolation: isolate; display: flex; flex-direction: column; overflow: hidden; padding: 40px 56px; background: var(--surface-dark); color: var(--on-dark); }
 @media (max-width: 960px) { .dt-auth-brand { padding: 24px; } }
-.dt-auth-brand::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, color-mix(in srgb, var(--on-dark) 16%, transparent) 1px, transparent 1.5px) 0 0 / 22px 22px; mask-image: linear-gradient(to bottom, black, transparent 70%); }
+.dt-auth-step { animation: dt-auth-step 10.8s calc(1.4s + var(--step) * 3.6s) infinite; }
+@keyframes dt-auth-step { 0%, 30% { background: var(--on-dark-accent); color: var(--surface-dark); } 34%, 100% { background: var(--line-dark); color: var(--on-dark-accent); } }
+@media (prefers-reduced-motion: reduce) { .dt-auth-step { animation: none; } }
 .dt-aurora { position: absolute; z-index: -2; top: -20%; width: 26%; height: 90%; opacity: .34; filter: blur(46px); background: linear-gradient(to bottom, transparent, var(--light), transparent); animation: dt-sway var(--sway) ease-in-out infinite alternate; }
 @keyframes dt-sway { from { transform: translateX(-12%) skewX(-6deg); } to { transform: translateX(14%) skewX(6deg); } }
 .dt-blur-in { display: inline-block; white-space: pre; animation: dt-blur-in .9s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: calc(var(--i) * 45ms); }
@@ -1978,6 +1980,23 @@ aside > .dt-panel:first-child { margin-top: 0; }
   .dt-detail-close { display: grid; place-items: center; position: sticky; float: right; top: 14px; z-index: 3; width: 36px; height: 36px; margin: 14px 12px -50px 0; border-radius: 8px; color: var(--muted-foreground); }
   .dt-detail-close:hover { background: var(--muted); color: var(--foreground); }
 }
+/* Settings: a changed row, the row a search led to, and the bar that counts what is not saved. */
+.dt-setting { margin-inline: -20px; padding-inline: 20px; transition: background-color .15s var(--ease), box-shadow .15s var(--ease); }
+.dt-setting[data-changed] { background: var(--accent-soft); box-shadow: inset 3px 0 0 var(--primary); }
+.dt-setting[data-found] { animation: dt-setting-found 1.8s var(--ease); }
+@keyframes dt-setting-found { 0%, 45% { background: var(--accent); } }
+.dt-savebar { position: absolute; left: 50%; bottom: 20px; z-index: 30; display: flex; min-width: min(460px, calc(100% - 32px)); max-width: calc(100% - 32px); align-items: center; gap: 16px; padding: 8px 8px 8px 16px; border-radius: 12px; background: var(--surface-dark); color: var(--on-dark); font-size: 14px; box-shadow: var(--shadow-raised); transform: translateX(-50%); animation: dt-savebar-in .2s var(--ease); }
+:root[data-theme="dark"] .dt-savebar { border: 1px solid var(--line-dark); }
+@keyframes dt-savebar-in { from { opacity: 0; transform: translate(-50%, 24px); } }
+.dt-savebar-quiet { display: inline-flex; height: 36px; align-items: center; gap: 6px; padding: 0 12px; border-radius: 8px; color: var(--on-dark); white-space: nowrap; }
+.dt-savebar-quiet:hover:not(:disabled) { background: var(--surface-dark-raised); }
+.dt-savebar-quiet:disabled { opacity: .5; }
+@media (max-width: 640px) {
+  .dt-savebar { right: 12px; left: 12px; bottom: 12px; min-width: 0; max-width: none; flex-wrap: wrap; transform: none; animation-name: dt-rise; }
+  .dt-savebar > :last-child { width: 100%; }
+  .dt-savebar > :last-child > * { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .dt-savebar, .dt-setting[data-found] { animation: none; } }
 /* Something that is running now. */
 .dt-live-dot { animation: dt-live-dot 2s ease-in-out infinite; }
 @keyframes dt-live-dot { 50% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--success) 18%, transparent); } }

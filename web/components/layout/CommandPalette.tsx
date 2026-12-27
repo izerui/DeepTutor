@@ -2,10 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type KeyboardEvent } from "react";
-import { MessagesSquare, Search, Store, type LucideIcon } from "lucide-react";
+import { MessagesSquare, Search, SlidersHorizontal, Store, type LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { useCapabilityAccess } from "@/components/access/CapabilityAccessContext";
+import { SETTINGS_ITEMS, settingHref } from "@/features/settings/navigation/settings-items";
+import { settingsPageLabel, visibleSettingsPages } from "@/features/settings/navigation/settings-pages";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { setPendingPrompt } from "@/lib/pending-prompt";
 import { navigateTask } from "@/lib/workspace-scope";
@@ -42,7 +44,7 @@ export function useCommandPalette() {
  * not on the rail is reachable from here.
  */
 export function CommandPalette({ open, onClose }: { open: boolean; onClose: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const { has } = useCapabilityAccess();
   const { enabled: authEnabled, isAdmin } = useAuthStatus();
@@ -68,6 +70,33 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
       }))
       .filter((hit) => !needle || `${hit.label} ${hit.hint}`.toLowerCase().includes(needle));
     if (!text) return places;
+    // Settings pages, and the single settings on them, are found by name only.
+    const pages = visibleSettingsPages({ resolved: true, hideAdminOnly: authEnabled && !isAdmin, showLearnerOnly: authEnabled && !isAdmin });
+    const zh = i18n.language?.toLowerCase().startsWith("zh");
+    const pageName = (key: string) => {
+      const page = pages.find((item) => item.key === key);
+      if (!page) return "";
+      const label = settingsPageLabel(page.key, page.label);
+      return zh ? label.zh : (t(label.en) as string);
+    };
+    const settings: Hit[] = [
+      ...SETTINGS_ITEMS.filter((item) => pageName(item.page)).map((item) => ({
+        id: `setting-${item.page}-${item.title}`,
+        label: t(item.title) as string,
+        hint: `${t("Settings")} › ${pageName(item.page)}`,
+        words: item.words,
+        icon: SlidersHorizontal,
+        run: go(settingHref(item)),
+      })),
+      ...pages.map((page) => ({
+        id: `settings-${page.key}`,
+        label: pageName(page.key),
+        hint: `${t("Settings")} › ${zh ? page.blurb.zh : t(page.blurb.en)}`,
+        words: `${page.key} ${page.label.en} ${page.label.zh}`,
+        icon: page.icon,
+        run: go(page.href),
+      })),
+    ].filter((hit) => `${hit.label} ${hit.words}`.toLowerCase().includes(needle)).slice(0, 6);
     const actions: Hit[] = [
       {
         id: "market-search",
@@ -89,8 +118,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
         },
       });
     }
-    return [...places, ...actions];
-  }, [authEnabled, has, isAdmin, onClose, query, router.push, t]);
+    return [...places, ...settings, ...actions];
+  }, [authEnabled, has, i18n.language, isAdmin, onClose, query, router.push, t]);
 
   const active = Math.min(cursor, Math.max(hits.length - 1, 0));
   const onKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {

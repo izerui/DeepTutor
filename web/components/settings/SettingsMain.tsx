@@ -4,13 +4,14 @@ import { PageContainer } from '@/components/layout/FeaturePage'
 import { useSwitchFade } from '@/components/common/useSwitchFade'
 import { useEffect, useRef, useState } from 'react'
 import { stripBasePath } from '@/lib/workspace-scope'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { List } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import SettingsNav from './SettingsNav'
 import { SettingsToolbar } from './SettingsToolbar'
 import { SettingsLoadStatusBanner } from './SettingsLoadStatusBanner'
 import Modal from '@/components/common/Modal'
+import { SETTING_PARAM } from '@/features/settings/navigation/settings-items'
 import { useSettings } from '@/features/settings/store/SettingsStore'
 
 export default function SettingsMain({ children }: { children: React.ReactNode }) {
@@ -34,6 +35,38 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
     if (priorPath.current !== pathname) content.current?.focus({ preventScroll: true })
     priorPath.current = pathname
   }, [pathname, section, setActiveSection])
+
+  // A search led to one row: once its page has drawn it, bring it into view and mark it.
+  const wanted = useSearchParams()?.get(SETTING_PARAM) ?? ''
+  useEffect(() => {
+    const root = content.current
+    if (!wanted || !root) return
+    const title = t(wanted) as string
+    let done = false
+    const find = () => {
+      const row = [...root.querySelectorAll<HTMLElement>('[data-setting]')].find((item) => item.dataset.setting === title)
+      if (done || !row) return
+      done = true
+      watch.disconnect()
+      // Only this column scrolls; scrollIntoView would also push the app frame around it.
+      const view = scroller.current
+      if (view) {
+        const top = row.getBoundingClientRect().top - view.getBoundingClientRect().top + view.scrollTop
+        view.scrollTo({ top: top - (view.clientHeight - row.offsetHeight) / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+      }
+      row.setAttribute('data-found', '')
+      row.querySelector<HTMLElement>('input, select, textarea, button, [role=switch]')?.focus({ preventScroll: true })
+      window.setTimeout(() => row.removeAttribute('data-found'), 1900)
+    }
+    const watch = new MutationObserver(find)
+    watch.observe(root, { childList: true, subtree: true })
+    find()
+    const stop = window.setTimeout(() => watch.disconnect(), 8000)
+    return () => {
+      window.clearTimeout(stop)
+      watch.disconnect()
+    }
+  }, [t, wanted, section])
 
   // Leaving with unsaved changes asks first: any in-app link that goes outside
   // Settings waits for the answer, then continues to where it was heading.
@@ -63,7 +96,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
       <aside className="hidden w-[232px] shrink-0 flex-col border-r border-[var(--border-soft)] pt-4 md:flex">
         <SettingsNav />
       </aside>
-      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      <div className="relative flex min-w-0 flex-1 flex-col overflow-hidden">
         <div className="flex h-12 shrink-0 items-center border-b border-[var(--border-soft)] px-4 md:hidden">
           <button
             type="button"

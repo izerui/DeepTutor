@@ -79,7 +79,9 @@ export default function AppearanceSettingsPage() {
         )}
       />
 
-      <SettingRow title={t("Theme")} control={<ThemePicker />} />
+      <SettingSection title={t("Look")}>
+        <SettingRow instant title={t("Theme")} description={t("Takes effect at once, on this device.")} control={<ThemePicker />} />
+      </SettingSection>
       <SettingSection
         title={t("Learning text")}
         description={t(

@@ -4,7 +4,7 @@ import { afterAll, beforeAll, beforeEach, expect, it, vi } from 'vitest'
 import SettingsMain from '@/components/settings/SettingsMain'
 const mocks = vi.hoisted(() => ({ save: vi.fn(), push: vi.fn(), setActiveSection: vi.fn() }))
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/settings/appearance',
+  useSearchParams: () => new URLSearchParams(), usePathname: () => '/settings/appearance',
   useRouter: () => ({ push: mocks.push }),
 }))
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }))

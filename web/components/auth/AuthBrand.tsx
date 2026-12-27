@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
 import { assetPath } from "@/lib/workspace-scope";
+import { DotField } from "./DotField";
 
 const LIGHTS = [
   ["2%", "--chart-orange", "11s"],
@@ -33,6 +34,7 @@ export function AuthBrand() {
       {LIGHTS.map(([left, color, duration]) => (
         <i key={left} aria-hidden="true" className="dt-aurora" style={{ left, "--light": `var(${color})`, "--sway": duration } as CSSProperties} />
       ))}
+      <DotField />
       <span className="flex items-center gap-2.5 text-[17px] font-bold tracking-[-0.015em]">
         <Image src={assetPath("/logo.png")} alt="" width={26} height={26} className="h-[26px] w-[26px]" priority />
         <span>Deep<span className="text-[var(--on-dark-accent)]">Tutor</span></span>
@@ -51,7 +53,7 @@ export function AuthBrand() {
         <ol className="mt-8 divide-y divide-[var(--line-dark)] overflow-hidden rounded-lg border border-[var(--line-dark)] bg-[var(--surface-dark-raised)]">
           {STEPS.map(([title, detail], step) => (
             <li key={title} className="grid grid-cols-[28px_minmax(0,1fr)] gap-3 px-4 py-3.5">
-              <span aria-hidden="true" className="grid h-6 w-6 place-items-center rounded-full bg-[var(--line-dark)] text-[12px] font-semibold text-[var(--on-dark-accent)]">{step + 1}</span>
+              <span aria-hidden="true" style={{ "--step": step } as CSSProperties} className="dt-auth-step grid h-6 w-6 place-items-center rounded-full bg-[var(--line-dark)] text-[12px] font-semibold text-[var(--on-dark-accent)]">{step + 1}</span>
               <span>
                 <b className="block text-[14px] font-medium">{t(title)}</b>
                 <span className="text-[13px] text-[var(--on-dark-muted)]">{t(detail)}</span>
