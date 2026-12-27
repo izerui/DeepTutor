@@ -6,13 +6,12 @@
 <title>我做的 · DeepTutor</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/ui.css">
 <style>
-  .spark { display: flex; gap: 3px; align-items: flex-end; height: 56px; margin-top: 10px; }
-  .spark i { flex: 1; background: var(--bar); border-radius: 2px 2px 0 0; }
-  .spark i:last-child { background: var(--brand); }
   .tv { display: none; } .tv.on { display: block; }
-  .bars { display: grid; gap: 10px; }
-  .bars > div { display: grid; grid-template-columns: 150px 1fr 48px; gap: 12px; align-items: center; font-size: 14px; }
+  .bars { display: grid; gap: 2px; }
+  .bars > button { border: 0; background: transparent; text-align: left; border-radius: 6px; margin: 0 -8px; padding: 6px 8px; } .bars > button:hover { background: var(--muted-2); } .bars > button.on { background: var(--accent); }
+  .bars > button { display: grid; grid-template-columns: 150px 1fr 48px; gap: 12px; align-items: center; font-size: 14px; }
   .bars .bar { height: 8px; }
   .ro { display: flex; gap: 8px; align-items: center; font-size: 13px; color: var(--fg-2); background: var(--muted-2); border: 1px solid var(--border-soft); border-radius: 8px; padding: 8px 12px; margin-top: 16px; }
   .link-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--border-soft); font-size: 14px; }
@@ -21,54 +20,48 @@
   .link-row span { flex: 1; } .link-row small { display: block; font-size: 12px; color: var(--mfg); }
   .link-row:hover b { color: var(--primary); }
   .link-row b { font-weight: 500; }
-  @media (max-width: 640px) { .bars > div { grid-template-columns: 96px 1fr 40px; } }
+  @media (max-width: 640px) { .bars > button { grid-template-columns: 96px 1fr 40px; } }
 </style>
 </head>
-<body data-page="mine" data-crumb="作者|我做的" data-ctx="我做的内容" data-quick="大家卡在哪一节|帮我改第 3 节的讲解">
+<body data-page="mine" data-crumb="作者|我做的" data-ctx="我做的内容" data-state="ready" data-empty="还没有做过内容|把你会的讲给别人。做一门课或一条学习路线，导师可以按你的提纲先写一稿。" data-err="我做的内容没加载出来|网络断了一下，草稿和学习报告都还在。重试一次通常就好。" data-quick="大家卡在哪一节|帮我改第 3 节的讲解">
 <div class="page">
   <main class="pmain">
     <div class="ph">
       <div class="ph-t"><h1>我做的</h1><div class="lsum"><span>共<b>4</b></span><span>上架中<b>2</b></span><span>近 30 天新加入<b>251 人</b></span></div></div>
-      <div class="ph-act"><button class="btn btn-primary btn-sm" onclick="DT.toast('选课程或学习路线，导师可以按你的提纲先写一稿')"><i data-i="plus"></i>做一门新内容</button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+      <div class="ph-act"><button class="btn btn-primary btn-sm" id="mk"><i data-i="plus"></i>做一门新内容</button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
     </div>
-    <div class="tabs" id="tabs"><button class="on" data-t="list">内容 <em>4</em></button><button data-t="rep">学习报告</button></div>
+    <div class="tabs" id="tabs" data-hash><button class="on" data-t="list">内容 <em>4</em></button><button data-t="rep">学习报告</button></div>
 
     <div class="tv on" id="t-list">
-      <div class="toolbar"><select class="fsel" aria-label="状态"><option>全部状态</option><option>上架中</option><option>审核中</option><option>草稿</option></select><label class="fsearch"><i data-i="search"></i><input placeholder="搜名称" aria-label="搜名称"></label></div>
-      <div class="tblwrap"><table class="tbl"><thead><tr><th>名称</th><th>状态</th><th class="r hm">加入的人</th><th class="r hm">学完</th><th class="r">更新</th></tr></thead><tbody id="tb"></tbody></table><div class="tfoot"><span>共 4 项</span><span>任何人都可以做内容，上架前管理员会看一遍</span></div></div>
+      <div class="toolbar" id="bar"><select class="fsel" id="fst" data-f="状态" aria-label="状态"><option value="">全部状态</option><option>上架中</option><option>审核中</option><option>草稿</option></select><label class="fsearch"><i data-i="search"></i><input id="q" data-f="搜索" placeholder="搜名称" aria-label="搜名称"></label></div>
+      <div class="tblwrap" data-st="ready"><table class="tbl"><thead id="th"><tr><th>名称</th><th>状态</th><th class="r hm" data-sort="j">加入的人</th><th class="r hm" data-sort="dn">学完</th><th class="r">更新</th></tr></thead><tbody id="tb"></tbody></table><div class="tfoot" id="ft"></div></div>
     </div>
 
     <div class="tv" id="t-rep">
-      <div class="toolbar"><select class="fsel" id="repSel" aria-label="看哪门内容"><option>导数入门十分钟</option><option>极限计算专项</option></select><div class="seg"><button>7 天</button><button class="on">30 天</button><button>全部</button></div><button class="btn btn-outline btn-sm" style="margin-left:auto" onclick="DT.toast('报告导出成表格了')"><i data-i="download"></i>导出</button></div>
+      <div class="toolbar"><select class="fsel" id="repSel" data-combo aria-label="看哪门内容"><option>导数入门十分钟</option><option>极限计算专项</option></select><div id="rg"></div><button class="btn btn-outline btn-sm" style="margin-left:auto" id="exp"><i data-i="download"></i>导出</button></div>
       <div class="ro"><i data-i="file"></i>只读。你只能看到大家在这门课里的进度和作答，看不到他们自己的学习、聊天和笔记。</div>
-      <div class="readout">
-        <div><div class="l">加入的人</div><div class="v">128</div><div class="d">这个月 +41</div></div>
-        <div><div class="l">学完的人</div><div class="v">46%</div><div class="d">59 人</div></div>
-        <div><div class="l">题目答对率</div><div class="v">71%</div><div class="d">共作答 1,842 次</div></div>
-        <div><div class="l">卡得最多</div><div class="v t">第 3 节 求导公式</div><div class="d">从 81% 掉到 63%</div></div>
-      </div>
+      <div class="readout" id="ro"></div>
+      <section class="panel"><div class="panel-h"><h3>来学的人<span class="note" id="chN"></span></h3></div><div id="ch"></div></section>
       <section class="panel"><div class="panel-h"><h3>每节学到哪<span class="note">学完这一节的人占加入的人</span></h3></div><div class="panel-b bars">
-        <div>第 1 节　切线<span class="bar"><i style="width:96%"></i></span><span class="r">96%</span></div>
-        <div>第 2 节　变化快慢<span class="bar"><i style="width:81%"></i></span><span class="r">81%</span></div>
-        <div>第 3 节　求导公式<span class="bar"><i style="width:63%;background:var(--primary)"></i></span><span class="r">63%</span></div>
-        <div>第 4 节　乘除<span class="bar"><i style="width:52%"></i></span><span class="r">52%</span></div>
-        <div>第 5 节　复合函数<span class="bar"><i style="width:47%"></i></span><span class="r">47%</span></div>
-        <div>第 6 节　小测<span class="bar"><i style="width:46%"></i></span><span class="r">46%</span></div>
+        <button type="button" class="stp" data-n="1"><span>第 1 节　切线</span><span class="bar"><i style="width:96%;animation-delay:0ms"></i></span><span class="r">96%</span></button>
+        <button type="button" class="stp" data-n="2"><span>第 2 节　变化快慢</span><span class="bar"><i style="width:81%;animation-delay:30ms"></i></span><span class="r">81%</span></button>
+        <button type="button" class="stp" data-n="3"><span>第 3 节　求导公式</span><span class="bar"><i style="width:63%;background:var(--primary);animation-delay:60ms"></i></span><span class="r">63%</span></button>
+        <button type="button" class="stp" data-n="4"><span>第 4 节　乘除</span><span class="bar"><i style="width:52%;animation-delay:90ms"></i></span><span class="r">52%</span></button>
+        <button type="button" class="stp" data-n="5"><span>第 5 节　复合函数</span><span class="bar"><i style="width:47%;animation-delay:120ms"></i></span><span class="r">47%</span></button>
+        <button type="button" class="stp" data-n="6"><span>第 6 节　小测</span><span class="bar"><i style="width:46%;animation-delay:150ms"></i></span><span class="r">46%</span></button>
+        <p class="mfg" id="stpN" style="font-size:13px;margin-top:8px" aria-live="polite">点一节，看大家卡在哪。</p>
       </div></section>
-      <section class="panel"><div class="panel-h"><h3>错得最多的题<span class="note">可以考虑在讲解里多说一句</span></h3></div><div style="padding-top:12px"><table class="tbl"><thead><tr><th>题目</th><th>在哪一节</th><th class="r">答错</th><th class="hm">最常见的错答</th></tr></thead><tbody>
-        <tr><td>f(x) = 5，f′(x)</td><td>第 3 节</td><td class="r">44%</td><td class="hm">写成 5</td></tr>
-        <tr><td>f(x) = x²，f′(x)</td><td>第 3 节</td><td class="r">31%</td><td class="hm">写成 x</td></tr>
-        <tr><td>(sin x)′ 等于什么</td><td>第 5 节</td><td class="r">22%</td><td class="hm">写成 −cos x</td></tr>
+      <section class="panel"><div class="panel-h"><h3>错得最多的题<span class="note">可以考虑在讲解里多说一句</span></h3></div><div class="tblwrap" style="margin:12px 0 0;border:0;box-shadow:none"><table class="tbl"><thead><tr><th>题目</th><th class="hm">在哪一节</th><th class="hm">最常见的错答</th><th class="r">答错</th></tr></thead><tbody>
+        <tr><td>f(x) = 5，f′(x)</td><td class="hm mc">第 3 节</td><td class="hm mfg">写成 5</td><td class="r">44%</td></tr>
+        <tr><td>f(x) = x²，f′(x)</td><td class="hm mc">第 3 节</td><td class="hm mfg">写成 x</td><td class="r">31%</td></tr>
+        <tr><td>(sin x)′ 等于什么</td><td class="hm mc">第 5 节</td><td class="hm mfg">写成 −cos x</td><td class="r">22%</td></tr>
       </tbody></table></div></section>
-      <section class="panel"><div class="panel-h"><h3>加入的人<span class="note">128 人，只显示在这门课里的进度</span></h3></div><div style="padding-top:12px"><table class="tbl"><thead><tr><th>学习者</th><th>学到</th><th class="r hm">答对</th><th class="r">最近来学</th></tr></thead><tbody>
-        <tr><td>林知远</td><td><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="width:100px"><i style="width:33%"></i></span><span class="mfg" style="font-size:12px">第 2 节</span></span></td><td class="r hm">2 / 3</td><td class="r">今天</td></tr>
-        <tr><td>周小满</td><td><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="width:100px"><i style="width:100%"></i></span><span class="mfg" style="font-size:12px">学完</span></span></td><td class="r hm">17 / 18</td><td class="r">昨天</td></tr>
-        <tr><td>陈默</td><td><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="width:100px"><i style="width:66%"></i></span><span class="mfg" style="font-size:12px">第 4 节</span></span></td><td class="r hm">9 / 12</td><td class="r">12 月 19 日</td></tr>
-      </tbody></table><div class="tfoot"><span>共 128 人</span><span>上一页 · 1 / 7 · 下一页</span></div></div></section>
+      <section class="panel" style="padding-bottom:0"><div class="panel-h"><h3>加入的人<span class="note">只显示在这门课里的进度</span></h3><label class="fsearch" style="min-width:180px"><i data-i="search"></i><input id="pq" placeholder="搜名字" aria-label="搜名字"></label></div><div class="tblwrap" style="margin:12px 0 0;border:0;box-shadow:none"><table class="tbl"><thead id="pth"><tr><th>学习者</th><th class="hm" data-sort="p">学到</th><th class="r hm" data-sort="ok">答对</th><th class="r" data-sort="d">最近来学</th></tr></thead><tbody id="ptb"></tbody></table><div class="tfoot" id="pft"></div></div></section>
     </div>
   </main>
   <aside class="side detail" id="det" aria-label="详情"></aside>
 </div>
+<script src="assets/ui.js"></script>
 <script src="assets/shell.js"></script>
 <script>
   const I = DT.I;
@@ -78,29 +71,64 @@
     { n: "特征值十讲", k: "课程", c: "linalg", st: '<span class="tag tag-acc">审核中</span>', j: 0, d: "—", t: "昨天", sp: [], m: "昨天提交，通常一天内有结果", tutor: "还没设置" },
     { n: "贝叶斯小练习", k: "学习路线", c: "prob", st: '<span class="tag">草稿</span>', j: 0, d: "—", t: "12 月 3 日", sp: [], m: "写到第 3 关，还没提交", tutor: "还没设置" },
   ];
-  let sel = 0; const tb = document.getElementById("tb"), det = document.getElementById("det");
-  tb.innerHTML = R.map((r, i) => `<tr class="click" data-i="${i}"><td><span class="nm"><span class="sdot ${r.c}"></span><span class="t2"><b>${r.n}</b><small>${r.k}</small></span></span></td><td>${r.st}</td><td class="r hm">${r.j || '<span class="mfg">—</span>'}</td><td class="r hm">${r.d}</td><td class="r nowrap">${r.t}</td></tr>`).join("");
-  tb.querySelectorAll("tr").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true)));
+  const $ = DT.$, tb = $("#tb"), det = $("#det"); let sel = 0; R.forEach((r) => (r.dn = parseInt(r.d) || 0));
+  const stt = (r) => r.st.replace(/<[^>]+>/g, ""), pg = DT.pager($("#ft"), { key: "mine", unit: "项", note: "谁都可以做内容，上架前管理员会看一遍", onPage: () => render() }), sort = DT.sorter($("#th"), (r, k) => r[k], () => render());
+  function render(flash) {
+    const s = $("#fst").value, q = $("#q").value.trim(), L = pg.slice(sort(R.filter((r) => (!s || stt(r) === s) && (!q || r.n.includes(q))))); if (!L.includes(R[sel])) sel = R.indexOf(L[0]);
+    tb.innerHTML = L.map((r) => { const i = R.indexOf(r); return `<tr class="click ${i === sel ? "sel" : ""}" data-i="${i}"><td><span class="nm"><span class="sdot ${r.c}"></span><span class="t2"><b>${r.n}</b><small>${r.k}</small></span></span></td><td class="mc">${r.st}</td><td class="r hm">${r.j || '<span class="mfg">—</span>'}</td><td class="r hm">${r.d}</td><td class="r nowrap">${r.t}</td></tr>`; }).join("") || `<tr><td colspan="5"><div class="empty" style="padding:40px 0"><div class="ei">${I("search")}</div><b>没有符合条件的</b><p>换个状态或关键词试试。</p><div class="acts"><button type="button" class="btn btn-outline btn-sm" onclick="FB.clear()">清除筛选</button></div></div></td></tr>`;
+    tb.querySelectorAll("tr[data-i]").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true))); sel >= 0 ? pick(sel) : (det.innerHTML = ""); if (flash != null) DT.flash($(`tr[data-i="${flash}"]`, tb));
+    document.querySelector(".lsum b:nth-child(1)"); $("#tabs em").textContent = R.length; const b = document.querySelectorAll(".lsum b"); b[0].textContent = R.length; b[1].textContent = R.filter((r) => stt(r) === "上架中").length;
+  }
   function pick(i, user) {
     sel = i; const r = R[i];
     tb.querySelectorAll("tr").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
-    const live = r.j > 0, mx = Math.max(...r.sp, 1);
+    const live = stt(r) === "上架中", mx = Math.max(...r.sp, 1);
     det.innerHTML = `<div class="dhead"><div class="t"><h2>${r.n}</h2><span style="display:flex;gap:6px;align-items:center">${r.st}<button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div><div class="m">${r.k} · ${r.m}</div></div>
-      ${live ? `<div class="dsec"><h4>加入的人<small>近 14 天每天新加入</small></h4><div style="font-size:24px;font-weight:600;letter-spacing:-.02em">${r.j}<span class="mfg" style="font-size:13px;font-weight:400;margin-left:6px">人在学，学完 ${r.d}</span></div><div class="spark">${r.sp.map((v) => `<i style="height:${v / mx * 100}%"></i>`).join("")}</div><div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mfg);margin-top:4px"><span>12-09</span><span>今天</span></div></div>` : ""}
-      <div class="dsec"><h4>市场里怎么显示<button class="alink">编辑</button></h4><div class="kv"><span>一句话介绍</span><span>${i === 0 ? "每节十分钟，从切线讲到复合函数求导。" : "还没写"}</span><span>标签</span><span>高等数学、考研、入门</span><span>小老师</span><span>${r.tutor}</span></div></div>
+      ${live ? `<div class="dsec"><h4>加入的人<small>近 14 天每天新加入</small></h4><div class="big-n" style="font-size:24px;font-weight:600;letter-spacing:-.02em">${r.j}<span class="mfg" style="font-size:13px;font-weight:400;margin-left:6px">人在学，学完 ${r.d}</span></div><div class="spark">${r.sp.map((v, k) => `<i style="height:${v / mx * 100}%" data-tip="${k === 13 ? "今天" : `12 月 ${9 + k} 日`}：新加入 ${v} 人"></i>`).join("")}</div><div class="spark-x"><span>12-09</span><span>今天</span></div></div>` : ""}
+      <div class="dsec"><h4>市场里怎么显示<a class="alink" href="editor.html#intro">编辑</a></h4><div class="kv"><span>一句话介绍</span><span>${i === 0 ? "每节十分钟，从切线讲到复合函数求导。" : "还没写"}</span><span>标签</span><span>高等数学、考研、入门</span><span>小老师</span><span>${r.tutor}</span></div></div>
       <div class="dsec"><h4>上架</h4><div class="path"><div><span class="pd ok">${I("check")}</span><span><b>保存修改</b></span><span class="e"></span></div><div><span class="pd ${r.st.includes("审核") ? "now" : live ? "ok" : ""}">${live ? I("check") : 2}</span><span><b>提交审核</b><small>通常一天内有结果</small></span><span class="e"></span></div><div><span class="pd ${live ? "ok" : ""}">${live ? I("check") : 3}</span><span><b>通过后上架</b><small>改过的内容再审一次，通过后自动换成新版本</small></span><span class="e"></span></div></div></div>
       <div class="dsec"><h4>这门内容的</h4>
         <a class="link-row" href="#" data-rep data-silent="1">${I("filter")}<span><b>学习报告</b><small>${live ? "进度、作答、加入的人" : "上架后才有"}</small></span>${I("chev")}</a>
         <a class="link-row" href="editor.html">${I("pen")}<span><b>编辑内容</b><small>6 节，可以让导师先写一稿</small></span>${I("chev")}</a>
         <a class="link-row" href="market.html">${I("market")}<span><b>在学习市场里看</b><small>学习者看到的样子</small></span>${I("chev")}</a></div>
-      <div class="dsec"><div class="dacts">${live ? '<button class="btn btn-outline btn-xs" data-t="改动已提交审核">提交修改去审核</button><button class="btn btn-ghost btn-xs" data-t="已下架，已加入的人还能接着学">下架</button>' : '<button class="btn btn-primary btn-xs" data-t="已提交审核">提交审核</button>'}</div></div>`;
-    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
-    det.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
-    det.querySelector("[data-rep]").addEventListener("click", (e) => { e.preventDefault(); if (live) { document.querySelector('#tabs [data-t="rep"]').click(); document.getElementById("repSel").selectedIndex = i; document.body.classList.remove("sheet-on"); } else DT.toast("上架后才有学习报告"); });
+      <div class="dsec"><div class="dacts">${live ? '<button class="btn btn-outline btn-xs" data-k="copy">复制链接</button><button class="btn btn-ghost btn-xs" data-k="off">下架</button>' : stt(r) === "审核中" ? '<button class="btn btn-outline btn-xs" data-k="back">撤回审核</button>' : stt(r) === "已下架" ? '<button class="btn btn-outline btn-xs" data-k="on">重新上架</button>' : '<button class="btn btn-primary btn-xs" data-k="sub">提交审核</button><button class="btn btn-ghost btn-xs" data-k="del">删除草稿</button>'}</div></div>`;
+    const TAG = { "上架中": "tag tag-ok", "审核中": "tag tag-acc", "草稿": "tag", "已下架": "tag" }, to = (st, m) => { r.st = `<span class="${TAG[st]}">${st}</span>`; if (m) r.m = m; r.t = "刚刚"; render(i); };
+    const A = {
+      copy: () => DT.copy("https://deeptutor.example/market/" + (i + 101)),
+      off: async () => { if (await DT.confirm({ title: `下架「${r.n}」？`, body: "学习市场里不再出现，新的人加不了。", consequences: [`已加入的 ${r.j} 人可以接着学完，进度保留`, "重新上架要再审核一次"], ok: "下架", danger: false })) { to("已下架", "刚刚下架"); DT.toast("下架了，已加入的人还能接着学"); } },
+      on: () => { const m = r.m; to("审核中", "刚刚提交，通常一天内有结果"); DT.undo("提交审核了，通过后自动上架", () => to("已下架", m)); },
+      sub: () => { const m = r.m; to("审核中", "刚刚提交，通常一天内有结果"); DT.undo("提交审核了，通常一天内有结果", () => to("草稿", m)); },
+      back: () => { to("草稿", "撤回来了，改好再提交"); DT.undo("撤回了，变回草稿", () => to("审核中", "昨天提交，通常一天内有结果")); },
+      del: () => { const [x] = R.splice(i, 1); sel = 0; render(); DT.undo(`删了草稿「${x.n}」`, () => { R.splice(i, 0, x); sel = i; render(i); }); },
+    };
+    det.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => A[b.dataset.k]()));
+    det.querySelector("[data-rep]").addEventListener("click", (e) => { e.preventDefault(); if (r.sp.length) { DT.closeSheet(); $("#repSel").value = r.n; $('#tabs [data-t="rep"]').click(); report(); } else DT.note("上架后才有学习报告"); });
     if (user) DT.openSheet();
   }
-  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); document.querySelectorAll(".tv").forEach((v) => v.classList.toggle("on", v.id === "t-" + b.dataset.t)); }));
-  pick(0);
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); document.querySelectorAll(".tv").forEach((v) => v.classList.toggle("on", v.id === "t-" + b.dataset.t)); $(".page").classList.toggle("no-side", b.dataset.t === "rep"); if (b.dataset.t === "rep") report(); }));
+  // 新内容：选类型、写提纲，导师先写一稿
+  $("#mk").addEventListener("click", () => DT.sheet({ title: "做一门新内容", sub: "先存成草稿，只有你看得到。写好再提交审核。", foot: '<button type="button" class="btn btn-outline btn-sm" data-close>先不做</button><button type="button" class="btn btn-outline btn-sm" id="mk0">从空白开始</button><button type="button" class="btn btn-primary btn-sm" id="mk1" data-ai="on">让导师先写一稿</button>',
+    body: '<div><span class="flabel">做成什么</span><div class="opts" id="mkK" role="radiogroup" style="grid-template-columns:1fr 1fr"><button type="button" class="opt on" role="radio" aria-checked="true"><b>课程</b><small>一节一节讲，每节配题</small></button><button type="button" class="opt" role="radio" aria-checked="false"><b>学习路线</b><small>拆成知识点，答对才往下</small></button></div></div><div><label class="flabel" for="mkN">名字</label><input class="field" id="mkN" placeholder="比如：洛必达什么时候不能用"><div class="ferr" id="mkE"></div></div><div><label class="flabel" for="mkO">提纲<span class="mfg" style="font-weight:400">（可不填）</span></label><textarea class="field" id="mkO" rows="5" placeholder="一行一节，导师照着写"></textarea></div>',
+    onOpen: (d) => { const q = (x) => $(x, d.el); q("#mkK").addEventListener("click", (e) => { const o = e.target.closest(".opt"); if (o) q("#mkK").querySelectorAll(".opt").forEach((x) => { x.classList.toggle("on", x === o); x.setAttribute("aria-checked", x === o); }); }); const go = (ai) => { const n = q("#mkN").value.trim(); if (!n) { q("#mkE").textContent = "先起个名字，后面随时能改"; q("#mkN").setAttribute("aria-invalid", "true"); q("#mkN").focus(); return; } const k = q("#mkK .on b").textContent; d.close(); R.unshift({ n: DT.esc(n), k, c: "calc", st: '<span class="tag">草稿</span>', j: 0, d: "—", dn: 0, t: "刚刚", sp: [], m: ai ? "导师正在写第一稿" : "空白草稿", tutor: "还没设置" }); sel = 0; render(0); ai ? DT.task(`写「${n.slice(0, 12)}」第一稿`, { done: `「${n.slice(0, 12)}」写好 4 节草稿`, href: "editor.html", act: "去改" }) : DT.action("草稿建好了", "去写", () => (location.href = "editor.html")); }; q("#mk0").addEventListener("click", () => go(0)); q("#mk1").addEventListener("click", () => go(1)); } }));
+
+  /* 学习报告：只读。换内容、换时间，读数滚过去，图重画 */
+  const NM = ["林知远", "周小满", "陈默", "沈知夏", "顾言", "许安", "苏木", "叶青", "唐果", "江屿", "宋词", "白露", "何川", "陆遥", "程一", "方圆"], SEC = ["第 1 节", "第 2 节", "第 3 节", "第 4 节", "第 5 节", "第 6 节"];
+  let RP = null, PP = []; const ch = DT.stack($("#ch"), {});
+  const pp = DT.pager($("#pft"), { key: "report", unit: "人", keys: false, size: 10, note: "看不到他们自己的学习、聊天和笔记", onPage: () => people() }), ps = DT.sorter($("#pth"), (x, k) => (k === "d" ? -x.d : x[k]), () => people());
+  function people() { const q = $("#pq").value.trim(), L = pp.slice(ps(PP.filter((x) => !q || x.n.includes(q)))); $("#ptb").innerHTML = L.map((x) => `<tr><td>${x.n}</td><td class="hm mc"><span style="display:flex;gap:8px;align-items:center"><span class="bar" style="width:100px"><i style="width:${x.p}%"></i></span><span class="mfg" style="font-size:12px">${x.p === 100 ? "学完" : SEC[Math.floor(x.p / 17)]}</span></span></td><td class="r hm">${x.ok}%</td><td class="r nowrap">${x.d === 0 ? "今天" : x.d === 1 ? "昨天" : `${x.d} 天前`}</td></tr>`).join("") || `<tr><td colspan="4"><div class="empty" style="padding:28px 0"><b>没有叫「${DT.esc(q)}」的人</b></div></td></tr>`; }
+  function report() {
+    if (!RP) return; const r = R.find((x) => x.n === $("#repSel").value) || R[0], n = r.j, D = RP.days, W = "日一二三四五六", hot = r.k === "课程" ? 1 : 1.6;
+    PP = Array.from({ length: n }, (_, i) => { const p = i % 9 < 4 ? 100 : [33, 66, 50, 17, 83][i % 5]; return { n: NM[i % 16] + (i >= 16 ? " " + (Math.floor(i / 16) + 1) : ""), p, ok: 55 + ((i * 17) % 44), d: (i * 7) % 23 }; }); pp.reset(); people();
+    const nw = Math.min(n, Math.round(D * 1.4 * hot));
+    DT.swap($("#ro"), `<div><div class="l">加入的人</div><div class="v">${n}</div><div class="d">${RP.label}新加入 ${nw}</div></div><div><div class="l">学完的人</div><div class="v">${r.d}</div><div class="d">${Math.round((n * r.dn) / 100)} 人</div></div><div><div class="l">题目答对率</div><div class="v">${71 + (D > 20 ? 0 : 3)}%</div><div class="d">共作答 ${DT.fmt(Math.round(D * 61 * hot))} 次</div></div><div><div class="l">卡得最多</div><div class="v t">第 3 节 求导公式</div><div class="d">从 81% 掉到 63%</div></div>`, ".v:not(.t)");
+    const len = Math.max(7, Math.min(D, 62)); ch.set({ unit: "人", series: [{ n: "老学习者", c: "var(--bar)" }, { n: "新加入", c: "var(--s-calc)" }], rows: Array.from({ length: len }, (_, i) => { const d = new Date(+RP.b - (len - 1 - i) * 864e5), t = +d === +RP.b && d.getDate() === 22; return { label: t ? "今天" : `${d.getMonth() + 1}/${d.getDate()}`, now: t, full: `${d.getMonth() + 1} 月 ${d.getDate()} 日，周${W[d.getDay()]}`, v: [Math.round((8 + ((d.getDate() * 7) % 13)) * hot), Math.round((1 + ((d.getDate() * 5) % 4)) * hot)] }; }) }); $("#chN").textContent = `${D < 7 ? "近 7 天" : RP.label}，每天有多少人来学`;
+  }
+  const rg = DT.timeRange($("#rg"), { quick: ["7d", "30d"], value: "30d", onChange: (v) => { RP = v; DT.reload(report, $("#ro"), $("#ch"), $("#ptb")); } }); RP = rg.value;
+  $("#repSel").addEventListener("change", () => DT.reload(report, $("#ro"), $("#ch"), $("#ptb"))); $("#pq").addEventListener("input", DT.debounce(() => { pp.reset(); people(); }, 200));
+  $("#exp").addEventListener("click", () => DT.task(`导出「${$("#repSel").value}」学习报告`, { dur: 3500, done: "报告导出好了，是一张表格", href: "#", act: "下载" }));
+  document.querySelector(".bars").addEventListener("click", (e) => { const b = e.target.closest(".stp"); if (!b) return; document.querySelectorAll(".stp").forEach((x) => x.classList.toggle("on", x === b)); $("#stpN").innerHTML = { 1: "几乎都学完了，这一节不用动。", 2: "停在这里的人，多半是没做最后一道题。", 3: "<b style='color:var(--fg)'>掉得最多的一节。</b>错在「常数的导数」和「幂函数的系数」，可以在讲解里各加一个例子。", 4: "看完讲解没做题的人比较多，可以把题往前挪。", 5: "视频看到第 5 分钟停的人多，可以拆成两段。", 6: "小测只能做 2 次，很多人只做了 1 次。" }[b.dataset.n]; DT.replay($("#stpN"), "tab-in", 300); });
+  window.FB = DT.filters($("#bar"), () => { pg.reset(); render(); });
+  render(); const h0 = location.hash.slice(1); if ($(`#tabs [data-t="${h0}"]`) && h0 !== "list") $(`#tabs [data-t="${h0}"]`).click();
 </script>
 </body>
 </html>

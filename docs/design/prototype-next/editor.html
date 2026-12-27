@@ -6,11 +6,13 @@
 <title>编辑 · 导数入门十分钟 · DeepTutor</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/ui.css">
 <style>
   .tv { display: none; } .tv.on { display: block; }
   .ord { display: flex; gap: 2px; justify-content: flex-end; }
   .ord .ib { width: 30px; height: 30px; }
   .no { width: 24px; height: 24px; border-radius: 50%; background: var(--muted); color: var(--fg-2); display: grid; place-items: center; font-size: 12px; font-weight: 600; }
+  .grip { width: 24px; height: 30px; border: 0; background: transparent; color: var(--mfg); cursor: grab; border-radius: 6px; display: grid; place-items: center; } .grip:hover { background: var(--muted); } .tbl tr.drag { opacity: .4; } .tbl tr.over-t td { box-shadow: inset 0 2px 0 var(--primary); } .tbl tr.over-b td { box-shadow: inset 0 -2px 0 var(--primary); }
   .addrow td { padding: 10px 16px; }
   .form2 { display: grid; gap: 16px; max-width: 720px; }
   .form2 .panel { margin-top: 0; }
@@ -26,7 +28,7 @@
   @media (max-width: 640px) { .two { grid-template-columns: 1fr; } .pubbar { flex-wrap: wrap; } }
 </style>
 </head>
-<body data-page="mine" data-crumb="作者|我做的>mine.html|导数入门十分钟" data-ctx="正在编辑的课程「导数入门十分钟」" data-quick="帮我把第 4 节写一稿|这门课还缺什么">
+<body data-page="mine" data-crumb="作者|我做的>mine.html|导数入门十分钟" data-ctx="正在编辑的课程「导数入门十分钟」" data-state="ready" data-empty="还没有课时|先写第一节，或者让导师按目录写几节草稿，你再改。" data-err="课程内容没加载出来|网络断了一下，草稿都还在。重试一次通常就好。" data-quick="帮我把第 4 节写一稿|这门课还缺什么">
 <div class="page">
   <main class="pmain">
     <div class="ph">
@@ -35,10 +37,10 @@
     </div>
     <div class="pubbar"><i data-i="megaphone"></i><div class="t">改动先存成草稿，已加入的 128 人还在学旧版。<small>提交更新后管理员再看一遍，通过后自动换成新版，学习进度保留。</small></div><a class="btn btn-ghost btn-xs" href="mine.html">学习报告</a></div>
 
-    <div class="tabs" id="tabs"><button class="on" data-t="lessons">课时 <em>6</em></button><button data-t="intro">介绍和市场显示</button><button data-t="tutor">小老师</button><button data-t="ann">公告 <em>2</em></button><button data-t="pub">上架和撤回</button></div>
+    <div class="tabs" id="tabs" data-hash><button class="on" data-t="lessons">课时 <em>6</em></button><button data-t="intro">介绍和市场显示</button><button data-t="tutor">小老师</button><button data-t="ann">公告 <em>2</em></button><button data-t="pub">上架和撤回</button></div>
 
     <div class="tv on" id="t-lessons">
-      <div class="tblwrap"><table class="tbl"><thead><tr><th style="width:44px"></th><th>课时</th><th class="hm">类型</th><th>情况</th><th class="r">顺序</th></tr></thead><tbody id="tb"></tbody></table>
+      <div class="tblwrap" data-st="ready"><table class="tbl"><thead><tr><th style="width:72px"></th><th>课时</th><th class="hm">类型</th><th>情况</th><th class="r">顺序</th></tr></thead><tbody id="tb"></tbody></table>
         <div class="tfoot"><span id="cnt"></span><span>学习者按这个顺序学，上一节答对才打开下一节</span></div></div>
       <div class="dacts" style="margin-top:12px"><button class="btn btn-outline btn-sm" id="add"><i data-i="plus"></i>加一节</button><button class="btn btn-outline btn-sm" id="aiAdd" data-ai="on"><i data-i="spark"></i>让导师按目录写几节</button></div>
     </div>
@@ -76,19 +78,20 @@
     <div class="tv" id="t-pub"><div class="form2" style="margin-top:16px">
       <section class="panel"><div class="panel-h"><h3>现在的情况</h3></div><div class="panel-b">
         <div class="path">
-          <div class="pd ok"><b>保存草稿</b><small>12 月 18 日</small></div>
-          <div class="pd ok"><b>管理员审核通过</b><small>12 月 1 日</small></div>
-          <div class="pd ok"><b>上架中</b><small>128 人在学，学完 46%</small></div>
+          <div><span class="pd ok"><i data-i="check"></i></span><span><b>保存草稿</b><small>12 月 18 日</small></span><span class="e"></span></div>
+          <div><span class="pd ok"><i data-i="check"></i></span><span><b>管理员审核通过</b><small>12 月 1 日</small></span><span class="e"></span></div>
+          <div><span class="pd ok"><i data-i="check"></i></span><span><b>上架中</b><small>128 人在学，学完 46%</small></span><span class="e"></span></div>
         </div>
       </div></section>
       <section class="panel"><div class="panel-h"><h3>撤回或删除</h3></div><div class="panel-b" style="display:grid;gap:12px">
         <div style="display:flex;gap:12px;align-items:center"><div style="flex:1"><b style="font-weight:500">从学习市场撤回</b><p class="mfg" style="font-size:13px">新的人看不到也加不了；已加入的 128 人可以学完，进度保留。</p></div><button class="btn btn-outline btn-sm" id="wd">撤回</button></div>
-        <div style="display:flex;gap:12px;align-items:center;border-top:1px solid var(--border-soft);padding-top:12px"><div style="flex:1"><b style="font-weight:500">删除这门课</b><p class="mfg" style="font-size:13px">要先撤回。删除后学习者那边显示「作者已删除」，他们的错题和笔记还在。</p></div><button class="btn btn-ghost btn-sm" disabled title="先撤回才能删除">删除</button></div>
+        <div style="display:flex;gap:12px;align-items:center;border-top:1px solid var(--border-soft);padding-top:12px"><div style="flex:1"><b style="font-weight:500">删除这门课</b><p class="mfg" style="font-size:13px">要先撤回。删除后学习者那边显示「作者已删除」，他们的错题和笔记还在。</p></div><button class="btn btn-ghost btn-sm" id="delC" disabled data-tip="先撤回才能删除">删除</button></div>
       </div></section>
     </div></div>
   </main>
   <aside class="side detail" id="det" aria-label="编辑课时"></aside>
 </div>
+<script src="assets/ui.js"></script>
 <script src="assets/shell.js"></script>
 <script>
   const I = DT.I, $ = (s) => document.querySelector(s);
@@ -102,8 +105,8 @@
   ];
   const tag = (s) => s === "已上架" ? '<span class="tag tag-ok">已上架</span>' : s === "草稿" ? '<span class="tag">草稿</span>' : `<span class="tag tag-acc">${s}</span>`;
   const tb = $("#tb"), det = $("#det"); let sel = 0;
-  function render() {
-    tb.innerHTML = L.map((l, i) => `<tr class="click" data-i="${i}"><td><span class="no">${i + 1}</span></td><td class="t2"><b>${l.t}</b><small>${l.c}</small></td><td class="hm"><span class="tag">${l.k}</span></td><td>${tag(l.s)}</td>
+  function render(flash) {
+    tb.innerHTML = L.map((l, i) => `<tr class="click" data-i="${i}"><td class="no0"><span class="nm" style="gap:4px"><button type="button" class="grip hm" draggable="true" aria-label="拖动排序" data-tip="拖着换位置">${I("grip")}</button><span class="no">${i + 1}</span></span></td><td class="t2"><b>${l.t}</b><small>${l.c}</small></td><td class="hm"><span class="tag">${l.k}</span></td><td class="hm mc">${tag(l.s)}</td>
       <td class="r"><div class="ord"><button class="ib up" aria-label="上移" ${i === 0 ? "disabled" : ""}>${I("up")}</button><button class="ib dn" aria-label="下移" ${i === L.length - 1 ? "disabled" : ""}>${I("down")}</button></div></td></tr>`).join("");
     $("#cnt").textContent = `共 ${L.length} 节 · ${L.filter((l) => l.s !== "已上架").length} 节有没提交的改动`;
     tb.querySelectorAll("tr").forEach((tr) => {
@@ -112,9 +115,23 @@
       tr.querySelector(".up").addEventListener("click", () => move(i, -1));
       tr.querySelector(".dn").addEventListener("click", () => move(i, 1));
     });
-    pick(Math.min(sel, L.length - 1));
+    $('#tabs em').textContent = L.length; pick(Math.min(sel, L.length - 1)); if (flash != null) DT.flash(tb.children[flash]);
   }
-  function move(i, d) { const j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; sel = j; render(); saved(); DT.toast(`「${L[j].t}」移到第 ${j + 1} 节`); }
+  function move(i, d) { const j = i + d; if (j < 0 || j >= L.length) return; [L[i], L[j]] = [L[j], L[i]]; sel = j; render(j); saved(); tb.children[j].querySelector(d < 0 ? ".up" : ".dn").focus(); DT.undo(`「${L[j].t}」移到第 ${j + 1} 节`, () => { [L[i], L[j]] = [L[j], L[i]]; sel = i; render(i); }); }
+  // 拖着手柄换位置：落点画一条线
+  let from = null;
+  tb.addEventListener("dragstart", (e) => { const tr = e.target.closest("tr"); if (!tr) return; from = +tr.dataset.i; e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setDragImage(tr, 20, 20); setTimeout(() => tr.classList.add("drag"), 0); });
+  const clr = () => tb.querySelectorAll(".over-t, .over-b").forEach((x) => x.classList.remove("over-t", "over-b")), half = (e, tr) => { const b = tr.getBoundingClientRect(); return e.clientY > b.top + b.height / 2; };
+  tb.addEventListener("dragover", (e) => { const tr = e.target.closest("tr"); if (from == null || !tr) return; e.preventDefault(); clr(); tr.classList.add(half(e, tr) ? "over-b" : "over-t"); });
+  tb.addEventListener("dragend", () => { from = null; clr(); tb.querySelectorAll(".drag").forEach((x) => x.classList.remove("drag")); });
+  tb.addEventListener("drop", (e) => { const tr = e.target.closest("tr"); if (from == null || !tr) return; e.preventDefault(); let to = +tr.dataset.i + (half(e, tr) ? 1 : 0); if (to > from) to--; const f = from; from = null; clr(); if (to === f) return render(); const [x] = L.splice(f, 1); L.splice(to, 0, x); sel = to; render(to); saved(); DT.undo(`「${x.t}」移到第 ${to + 1} 节`, () => { L.splice(L.indexOf(x), 1); L.splice(f, 0, x); sel = f; render(f); }); });
+  // 正文和题目在抽屉里改；改了没存就关，会先问
+  function edit(l, quiz) {
+    const Q = [["f(x) = x²，f′(x) = ?", "2x"], ["f(x) = 5，f′(x) = ?", "0"], ["(sin x)′ = ?", "cos x"]];
+    DT.sheet({ title: quiz ? `「${l.t}」的题目` : `编辑「${l.t}」`, sub: quiz ? "学习者答对 2 道才往下。答错的自动收进他自己的错题本。" : "支持 Markdown 和公式。自动存成草稿。", width: 640, foot: '<span class="l">存成草稿，提交更新后学习者才看到</span><button type="button" class="btn btn-outline btn-sm" data-close>先不改</button><button type="button" class="btn btn-primary btn-sm" id="edGo">存成草稿</button>',
+      body: quiz ? Q.map((x, k) => `<div style="border:1px solid var(--border-soft);border-radius:8px;padding:14px"><span class="flabel">第 ${k + 1} 题</span><input class="field" value="${x[0]}" aria-label="题目"><label class="flabel" style="margin-top:12px">答案<input class="field" style="margin-top:6px;font-weight:400" value="${x[1]}"></label></div>`).join("") : `<div><label class="flabel" for="edB">正文</label><textarea class="field" id="edB" rows="14">${l.body}</textarea></div>`,
+      onOpen: (d) => d.el.querySelector("#edGo").addEventListener("click", () => { if (!quiz) l.body = DT.esc(d.el.querySelector("#edB").value); if (l.s === "已上架") l.s = "改过，未提交"; d.close(); render(L.indexOf(l)); saved(); DT.toast("存成草稿了"); }) });
+  }
   function saved() { $("#saved").textContent = "刚刚自动保存"; }
   function pick(i, user) {
     sel = i; const l = L[i];
@@ -125,24 +142,32 @@
       <div class="dsec"><h4>内容${l.k === "讲义" ? '<button class="btn btn-ghost btn-xs" data-ai="on" id="draft">' + I("spark") + '让导师写一稿</button>' : ""}</h4>${l.body ? `<div class="prev">${l.body}</div>` : '<div class="empty" style="padding:16px 0"><b>这一节还没有内容</b><p>自己写，或者让导师按标题先写一稿，你再改。</p></div>'}<button class="btn btn-outline btn-xs" style="margin-top:10px">打开编辑</button></div>
       ${l.k === "练习卷" ? `<div class="dsec"><h4>练习卷规则</h4><div class="kv"><span>题数</span><span>10 题</span><span>可做几次</span><span>2 次</span><span>成绩</span><span>取最高的一次</span></div></div>` : `<div class="dsec"><h4>随堂题<small>学习者答对才往下</small></h4><div class="kv"><span>题数</span><span>${(l.c.match(/题 (\d+)/) || [0, 0])[1]} 道</span><span>出错时</span><span>收进学习者的错题本</span></div><button class="btn btn-outline btn-xs" style="margin-top:10px">编辑题目</button></div>`}
       <div class="dsec"><div class="dacts"><button class="btn btn-ghost btn-sm" id="rm">移除这一节</button></div></div>`;
-    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
-    det.querySelector("#lt").addEventListener("input", (e) => { l.t = e.target.value; if (l.s === "已上架") l.s = "改过，未提交"; tb.querySelector(`tr[data-i="${i}"] b`).textContent = l.t; $("#saved").textContent = "正在保存…"; clearTimeout(window._sv); window._sv = setTimeout(() => { saved(); tb.querySelector(`tr[data-i="${i}"] td:nth-child(5)`).innerHTML = tag(l.s); }, 600); });
-    det.querySelector("#draft")?.addEventListener("click", () => { DT.toast("导师在写，大约半分钟，写好放进这一节的草稿"); });
-    det.querySelector("#rm").addEventListener("click", () => { const t = l.t; L.splice(i, 1); sel = Math.max(0, i - 1); render(); DT.toast(`移除了「${t}」，提交更新前都能在草稿里找回`); });
+    det.querySelector("#lt").addEventListener("input", (e) => { l.t = e.target.value; if (l.s === "已上架") l.s = "改过，未提交"; tb.querySelector(`tr[data-i="${i}"] b`).textContent = l.t; $("#saved").textContent = "正在保存…"; clearTimeout(window._sv); window._sv = setTimeout(() => { saved(); tb.querySelector(`tr[data-i="${i}"] td:nth-child(4)`).innerHTML = tag(l.s); }, 600); });
+    det.querySelector("#draft")?.addEventListener("click", () => { DT.task(`写「${l.t}」第一稿`, { done: `「${l.t}」写好一稿，放进草稿了` }); const b = det.querySelector(".prev, .dsec .empty"); if (b) b.outerHTML = '<div class="prev sk-w"><span class="sk" style="width:90%"></span><span class="sk" style="width:70%;margin-top:10px"></span><span class="sk" style="width:80%;margin-top:10px"></span></div>'; document.addEventListener("dt:taskdone", () => { l.body = "先复习：两个函数相加，导数也相加。再看乘法：(uv)′ = u′v + uv′，前导后不导，加上前不导后导……"; l.c = "图 1 张 · 题 3 道"; if (l.s === "已上架") l.s = "改过，未提交"; render(L.indexOf(l)); }, { once: true }); });
+    det.querySelector("#rm").addEventListener("click", () => { const t = l.t; L.splice(i, 1); sel = Math.max(0, i - 1); render(); DT.undo(`移除了「${t}」`, () => { L.splice(i, 0, l); sel = i; render(i); }); });
+    det.querySelectorAll(".dsec .btn-outline.btn-xs").forEach((b) => b.addEventListener("click", () => edit(l, b.textContent.includes("题目"))));
     if (user) DT.openSheet();
   }
-  $("#add").addEventListener("click", () => { L.push({ t: "新的一节", k: "讲义", c: "还没写", s: "草稿", body: "" }); sel = L.length - 1; render(); det.querySelector("#lt").select(); });
-  $("#aiAdd").addEventListener("click", () => DT.toast("导师按目录写几节草稿，大约 1 分钟，写好会出现在列表里"));
-  $("#submit").addEventListener("click", () => DT.toast("提交了，管理员通常一天内看完；通过后自动换成新版"));
-  $("#annGo").addEventListener("click", () => { const v = $("#annT").value.trim(); if (!v) { $("#annT").focus(); return; } $("#annL").insertAdjacentHTML("afterbegin", `<div class="ann"><b>${v.replace(/</g, "&lt;")}</b><small>刚刚 · 128 人可见</small></div>`); $("#annT").value = ""; DT.toast("公告发出去了"); });
-  $("#wd").addEventListener("click", () => DT.toast("撤回前会再问你一次；已加入的人可以学完"));
+  $("#add").addEventListener("click", () => { L.push({ t: "新的一节", k: "讲义", c: "还没写", s: "草稿", body: "" }); sel = L.length - 1; render(sel); tb.lastElementChild.scrollIntoView({ block: "nearest" }); det.querySelector("#lt").select(); DT.openSheet(); });
+  $("#aiAdd").addEventListener("click", () => { DT.task("按目录写 2 节草稿", { done: "2 节草稿写好了，在最后面" }); document.addEventListener("dt:taskdone", () => { L.push({ t: "隐函数求导", k: "讲义", c: "题 3 道", s: "草稿", body: "两边同时对 x 求导，把 y 当成 x 的函数……" }, { t: "高阶导数", k: "讲义", c: "题 3 道", s: "草稿", body: "求一次导再求一次，就是二阶导数……" }); render(); [L.length - 2, L.length - 1].forEach((k) => DT.flash(tb.children[k])); }, { once: true }); });
+  $("#submit").addEventListener("click", async () => {
+    const c = L.filter((l) => l.s !== "已上架"), no = c.find((l) => !l.body && l.k !== "练习卷"); if (!c.length) return DT.note("没有要提交的改动");
+    if (no) { sel = L.indexOf(no); render(sel); DT.replay(det, "nudge", 340); return DT.warn(`第 ${sel + 1} 节还没有内容，写完或移除后再提交`); }
+    if (await DT.confirm({ title: `提交 ${c.length} 节改动？`, body: "管理员通常一天内看完。", consequences: ["审核期间学习者还学旧版", "通过后自动换成新版，学习进度保留"], ok: "提交更新", danger: false })) { c.forEach((l) => (l.s = "审核中")); render(); DT.toast("提交了，有结果会通知你"); }
+  });
+  $("#annGo").addEventListener("click", () => { const v = $("#annT").value.trim(); if (!v) { $("#annT").focus(); DT.replay($("#annT"), "nudge", 340); return; } $("#annL").insertAdjacentHTML("afterbegin", `<div class="ann"><b>${v.replace(/</g, "&lt;")}</b><small>刚刚 · 128 人可见</small></div>`); $("#annT").value = ""; const n = $("#annL").firstElementChild; DT.replay(n, "fresh", 1700); $('#tabs [data-t="ann"] em').textContent = $("#annL").children.length; DT.undo("公告发出去了", () => { n.remove(); $("#annT").value = v; $('#tabs [data-t="ann"] em').textContent = $("#annL").children.length; }); });
+  $("#wd").addEventListener("click", async (e) => { const b = e.currentTarget; if (await DT.confirm({ title: "从学习市场撤回这门课？", body: "新的人看不到，也加不了。", consequences: ["已加入的 128 人可以学完，进度保留", "想重新上架要再审核一次"], ok: "撤回", danger: false })) { b.disabled = true; b.textContent = "撤回了"; $("#delC").disabled = false; $("#delC").removeAttribute("data-tip"); document.querySelector(".lsum .tag").outerHTML = '<span class="tag">已撤回</span>'; DT.toast("撤回了，已加入的人还能接着学"); } });
+  $("#delC").addEventListener("click", async () => { if (await DT.confirm({ title: "删除「导数入门十分钟」？", body: "删除后不能恢复。", consequences: ["6 节内容和学习报告一起删掉", "学习者那边显示「作者已删除」", "他们自己的错题和笔记还在"], ok: "删除这门课", requireText: "导数入门十分钟" })) { DT.toast("删掉了"); setTimeout(() => (location.href = "mine.html"), 900); } });
   document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
     document.querySelectorAll(".tv").forEach((v) => v.classList.toggle("on", v.id === "t-" + b.dataset.t));
     document.querySelector(".page").classList.toggle("no-side", b.dataset.t !== "lessons");
   }));
-  document.querySelectorAll(".panel-h .sw").forEach((b) => b.addEventListener("click", () => { b.setAttribute("aria-checked", b.getAttribute("aria-checked") !== "true"); DT.toast(b.getAttribute("aria-checked") === "true" ? "开了小老师" : "关了小老师，学习者的问题由他们自己的导师回答"); }));
-  render();
+  document.querySelectorAll(".panel-h .sw").forEach((b) => DT.sw(b, (v, back) => { const pb = b.closest(".panel").querySelector(".panel-b"); pb.style.opacity = v ? "" : ".5"; pb.inert = !v; DT.undo(v ? "开了小老师" : "关了小老师，学习者的问题由他们自己的导师回答", () => { back(); pb.style.opacity = v ? ".5" : ""; pb.inert = v; }); }));
+  // 其他页签里改了字：和课时一样自动存成草稿
+  document.querySelectorAll("#t-intro .field, #t-tutor .field").forEach((f) => f.addEventListener("input", () => { $("#saved").textContent = "正在保存…"; clearTimeout(window._sv); window._sv = setTimeout(saved, 600); }));
+  document.querySelector("#t-intro .btn-xs").addEventListener("click", (e) => { const im = ["calculus", "tangent", "summit", "matrix", "data"], b = e.currentTarget.previousElementSibling; b._k = ((b._k || 0) + 1) % im.length; b.style.backgroundImage = `url('../../../web/public/illustrations/${im[b._k]}.webp')`; DT.replay(b, "tab-in", 300); saved(); });
+  render(); const h0 = location.hash.slice(1); if (h0 && $(`#tabs [data-t="${h0}"]`)) $(`#tabs [data-t="${h0}"]`).click();
 </script>
 </body>
 </html>

@@ -6,15 +6,19 @@
 <title>考研数学一 · 知识库 · DeepTutor</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/ui.css">
 <style>
   .tv { display: none; } .tv.on { display: block; }
   .kind { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--muted-2); border: 1px solid var(--border-soft); color: var(--mfg); flex: none; }
+  .hit { animation: tabin .2s var(--ease) backwards; } .hit:nth-child(2) { animation-delay: 60ms; } .hit:nth-child(3) { animation-delay: 120ms; }
+  .sc { display: inline-flex; align-items: center; gap: 8px; } .sc .bar { width: 72px; }
   .hit { padding: 12px 0; border-top: 1px solid var(--border-soft); }
   .hit:first-child { border-top: 0; padding-top: 0; }
   .hit p { font-size: 14px; color: var(--fg-2); margin: 4px 0; }
   .hit mark { background: var(--accent); color: var(--fg); border-radius: 2px; }
   .hit small { font-size: 12px; color: var(--mfg); }
   .log { font: 13px/1.8 var(--mono); background: var(--dark); color: var(--on-dark); border-radius: 10px; padding: 14px 16px; overflow: auto; white-space: pre-wrap; }
+  .st2 { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); margin-right: 6px; animation: pulse2 1.6s ease-in-out infinite; } @keyframes pulse2 { 50% { opacity: .35; } }
   .log .e { color: var(--on-dark-accent); }
   .log .d { color: var(--on-dark-muted); }
   .form2 { display: grid; gap: 16px; max-width: 720px; margin-top: 16px; }
@@ -22,11 +26,12 @@
   .row { display: flex; gap: 12px; align-items: center; padding: 12px 0; border-top: 1px solid var(--border-soft); }
   .row:first-child { border-top: 0; padding-top: 0; }
   .row > div { flex: 1; min-width: 0; }
+  .row > .seg { flex: none; }
   .row b { font-weight: 500; display: block; }
   .row small { color: var(--mfg); font-size: 13px; }
 </style>
 </head>
-<body data-page="library" data-crumb="学习|资料库>library.html|知识库>library.html#kb|考研数学一" data-ctx="知识库「考研数学一」" data-quick="这个知识库里有没有讲洛必达的|哪份资料最常被用到">
+<body data-page="library" data-crumb="学习|资料库>library.html|知识库>library.html#kb|考研数学一" data-ctx="知识库「考研数学一」" data-state="ready" data-empty="这个知识库还没有资料|从资料库选几份，或者直接上传。加完自动整理，问导师时就能查到。" data-err="知识库没加载出来|网络断了一下，资料和索引都还在。重试一次通常就好。" data-quick="这个知识库里有没有讲洛必达的|哪份资料最常被用到">
 <div class="page">
   <main class="pmain">
     <div class="ph">
@@ -35,11 +40,11 @@
     </div>
     <div class="readout"><div><div class="l">资料</div><div class="v">9<small>份</small></div><div class="d">8 份整理好，1 份正在整理</div></div><div><div class="l">切成的小段</div><div class="v">1,862</div><div class="d">每段约 1200 字</div></div><div><div class="l">认出的概念</div><div class="v">4,210</div><div class="d">概念之间的关系 7,906 条</div></div><div><div class="l">占用</div><div class="v">86<small>MB</small></div><div class="d">资料库共 2 GB</div></div></div>
 
-    <div class="tabs" id="tabs"><button class="on" data-t="docs">资料 <em>9</em></button><button data-t="try">试着查一下</button><button data-t="ver">索引版本 <em>3</em></button><button data-t="hist">更新历史</button><button data-t="log">任务日志</button><button data-t="set">设置</button></div>
+    <div class="tabs" id="tabs" data-hash><button class="on" data-t="docs">资料 <em>9</em></button><button data-t="try">试着查一下</button><button data-t="ver">索引版本 <em>3</em></button><button data-t="hist">更新历史</button><button data-t="log">任务日志</button><button data-t="set">设置</button></div>
 
     <div class="tv on" id="t-docs">
       <div class="toolbar"><label class="fsearch"><i data-i="search"></i><input id="q" placeholder="搜资料名" aria-label="搜资料"></label><div class="seg" style="margin-left:auto"><button class="on">全部</button><button>没整理好的</button></div></div>
-      <div class="tblwrap"><table class="tbl"><thead><tr><th>资料</th><th class="hm">大小</th><th>状态</th><th class="r hm">加入</th></tr></thead><tbody id="tb"></tbody></table><div class="tfoot"><span id="cnt"></span><span>整理期间，已整理好的部分照常能查</span></div></div>
+      <div class="tblwrap" data-st="ready"><table class="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table><div class="tfoot" id="ft"></div></div>
     </div>
 
     <div class="tv" id="t-try"><div class="form2">
@@ -52,19 +57,19 @@
     <div class="tv" id="t-ver"><div class="form2">
       <p class="mfg" style="font-size:14px">每次重新整理都会留一个版本。查得不准时可以切回旧版本对比。</p>
       <section class="panel"><div class="panel-b" id="vers"></div></section>
-      <div><button class="btn btn-outline btn-sm" onclick="DT.toast('重新整理大约 18 分钟，期间旧版本照常能查')">重新整理</button></div>
+      <div><button class="btn btn-outline btn-sm" id="redo">重新整理</button></div>
     </div></div>
 
     <div class="tv" id="t-hist"><div class="form2"><section class="panel"><div class="panel-b"><div class="path">
-      <div class="pd ok"><b>加了 1 份笔记「第 2 章 导数」</b><small>今天 10:42 · 新切出 34 段</small></div>
-      <div class="pd ok"><b>重新整理，换成版本 3</b><small>11 月 20 日 · 用时 18 分钟</small></div>
-      <div class="pd ok"><b>加了「上册 课后习题答案.pdf」</b><small>11 月 18 日</small></div>
-      <div class="pd ok"><b>新建知识库，导入教材</b><small>11 月 9 日</small></div>
+      <div><span class="pd ok"><i data-i="check"></i></span><span><b>加了 1 份笔记「第 2 章 导数」</b><small>今天 10:42 · 新切出 34 段</small></span><span class="e"></span></div>
+      <div><span class="pd ok"><i data-i="check"></i></span><span><b>重新整理，换成版本 3</b><small>11 月 20 日 · 用时 18 分钟</small></span><span class="e"></span></div>
+      <div><span class="pd ok"><i data-i="check"></i></span><span><b>加了「上册 课后习题答案.pdf」</b><small>11 月 18 日</small></span><span class="e"></span></div>
+      <div><span class="pd ok"><i data-i="check"></i></span><span><b>新建知识库，导入教材</b><small>11 月 9 日</small></span><span class="e"></span></div>
     </div></div></section></div></div>
 
     <div class="tv" id="t-log"><div class="form2" style="max-width:none">
-      <div style="display:flex;align-items:center;gap:8px"><span class="mfg" style="font-size:13px;flex:1">最近一次任务 · 正在运行，日志实时刷新</span><button class="btn btn-outline btn-xs" onclick="DT.toast('日志复制了')">复制</button></div>
-<div class="log"><span class="d">10:31:05</span> 开始：整理新加的 1 份资料（本地 · 图谱和向量）
+      <div style="display:flex;align-items:center;gap:8px"><span class="mfg" style="font-size:13px;flex:1"><span class="st2"></span>最近一次任务 · 正在运行，日志实时刷新</span><button class="btn btn-outline btn-xs" id="cpl">复制</button></div>
+<div class="log" id="log"><span class="d">10:31:05</span> 开始：整理新加的 1 份资料（本地 · 图谱和向量）
 <span class="d">10:31:20</span> 切段 34 段，每段约 1200 字
 <span class="d">10:33:48</span> 认出概念 112 个、关系 208 条
 <span class="d">10:42:10</span> 完成「第 2 章 导数（来自笔记）」
@@ -78,13 +83,14 @@
         <div class="row"><div><b>名字</b></div><input class="field" style="width:260px" value="考研数学一" aria-label="名字"></div>
         <div class="row"><div><b>默认知识库</b><small>问导师时先查这里</small></div><button class="sw" role="switch" aria-checked="true" aria-label="设为默认"></button></div>
         <div class="row"><div><b>谁能用</b><small>公开后，别人做课程时可以挂上它</small></div><div class="seg"><button class="on">只有我</button><button>公开</button></div></div>
-        <div class="row"><div><b>引擎</b><small>本地 · 图谱和向量；换引擎要重新整理</small></div><button class="btn btn-outline btn-xs" onclick="DT.toast('换引擎要重新整理全部资料，大约 18 分钟')">换引擎</button></div>
+        <div class="row"><div><b>引擎</b><small>本地 · 图谱和向量；换引擎要重新整理</small></div><button class="btn btn-outline btn-xs" id="eng">换引擎</button></div>
       </div></section>
-      <section class="panel"><div class="panel-h"><h3>删除知识库</h3></div><div class="panel-b"><div class="row"><div><small>资料、整理结果和所有版本都会删除。引用它的对话和学习路线会失去这份资料。资料库里的原文件不受影响。</small></div><button class="btn btn-ghost btn-sm" onclick="DT.toast('删除前会再问你一次')">删除</button></div></div></section>
+      <section class="panel"><div class="panel-h"><h3>删除知识库</h3></div><div class="panel-b"><div class="row"><div><small>资料、整理结果和所有版本都会删除。引用它的对话和学习路线会失去这份资料。资料库里的原文件不受影响。</small></div><button class="btn btn-ghost btn-sm" id="del">删除</button></div></div></section>
     </div></div>
   </main>
   <aside class="side detail" id="det" aria-label="资料详情"></aside>
 </div>
+<script src="assets/ui.js"></script>
 <script src="assets/shell.js"></script>
 <script>
   const I = DT.I, $ = (s) => document.querySelector(s);
@@ -100,24 +106,26 @@
     { n: "极限的直观理解（字幕）", k: "play", sz: "视频字幕", st: "ok", t: "周日", seg: 12 },
   ];
   const ST = { ok: '<span class="tag tag-ok">整理好了</span>', run: '<span class="tag tag-acc">正在整理 12 / 28 页</span>', fail: '<span class="tag tag-err">没整理好</span>' };
-  const tb = $("#tb"), det = $("#det"); let sel = 0, only = false;
-  function render() {
-    const q = $("#q").value.trim(), L = D.map((d, i) => [d, i]).filter(([d]) => (!q || d.n.includes(q)) && (!only || d.st !== "ok"));
-    tb.innerHTML = L.map(([d, i]) => `<tr class="click ${i === sel ? "sel" : ""}" data-i="${i}"><td><span class="nm"><span class="kind">${I(d.k)}</span><span class="t2"><b>${d.n}</b><small>${d.seg ? d.seg + " 段" : "还在切段"}</small></span></span></td><td class="hm">${d.sz}</td><td>${ST[d.st]}</td><td class="r hm nowrap">${d.t}</td></tr>`).join("") || `<tr><td colspan="4"><div class="empty" style="padding:32px 0"><b>${only ? "都整理好了" : `没找到「${q}」`}</b></div></td></tr>`;
-    $("#cnt").textContent = `共 ${L.length} 份`;
-    tb.querySelectorAll("tr[data-i]").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true)));
-    pick(L.find(([, i]) => i === sel) ? sel : (L[0] || [, 0])[1]);
+  const tb = $("#tb"), det = $("#det"), wrap = $("#t-docs .tblwrap[data-st=ready]"), RO = !!new URLSearchParams(location.search).get("ro"); let sel = 0, only = false;
+  const bk = RO ? null : DT.bulk(wrap, { unit: "份", actions: [{ label: "重新整理", icon: "refresh", run: (ids, clear) => DT.runBatch(ids.map((i) => D[+i]), { title: "重新整理", unit: "份", name: (d) => d.n, each: (d) => (d.st === "run" ? { bad: "正在整理，先不动" } : `切成 ${d.seg} 段`), onDone: () => { clear(); render(); } }) }, { label: "从知识库移出", icon: "trash", danger: 1, run: (ids, clear) => { clear(); out(ids.map((i) => D[+i])); } }] });
+  $("#th").innerHTML = `<tr>${bk ? bk.head : ""}<th>资料</th><th class="hm" data-sort="mb">大小</th><th class="hm">状态</th><th class="r" data-sort="seg">切成几段</th></tr>`;
+  const pg = DT.pager($("#ft"), { key: "kb", unit: "份", note: RO ? "作者维护，你只能查" : "整理期间，整理好的部分照常能查", onPage: () => render() }), sort = DT.sorter($("#th"), (d, k) => (k === "seg" ? d.seg : parseFloat(d.sz) * (/KB/.test(d.sz) ? .001 : 1) || 0), () => render());
+  function out(l) { const was = D.slice(); l.forEach((d) => D.splice(D.indexOf(d), 1)); sel = 0; render(); DT.undo(l.length > 1 ? `移出了 ${l.length} 份，原文件还在资料库` : "从知识库移出了，原文件还在资料库", () => { D.splice(0, D.length, ...was); render(l); }); }
+  function render(flash) {
+    const q = $("#q").value.trim(), L = pg.slice(sort(D.filter((d) => (!q || d.n.includes(q)) && (!only || d.st !== "ok")))); if (!L.includes(D[sel])) sel = D.indexOf(L[0]); $('#tabs [data-t="docs"] em').textContent = D.length;
+    tb.innerHTML = L.map((d) => { const i = D.indexOf(d); return `<tr class="click ${i === sel ? "sel" : ""}" data-i="${i}">${bk ? bk.cell(i, d.n) : ""}<td><span class="nm"><span class="kind">${I(d.k)}</span><span class="t2"><b>${d.n}</b><small>${d.t}加入</small></span></span></td><td class="hm">${d.sz}</td><td class="hm mc">${ST[d.st]}</td><td class="r nowrap">${d.seg ? d.seg + " 段" : '<span class="mfg">还在切</span>'}</td></tr>`; }).join("") || `<tr><td colspan="5"><div class="empty" style="padding:32px 0"><div class="ei">${I(only ? "check" : "search")}</div><b>${only ? "都整理好了" : `没找到「${DT.esc(q)}」`}</b></div></td></tr>`;
+    tb.querySelectorAll("tr[data-i]").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true))); bk?.sync(); sel >= 0 ? pick(sel) : (det.innerHTML = ""); [].concat(flash || []).forEach((d) => DT.flash(tb.querySelector(`tr[data-i="${D.indexOf(d)}"]`)));
   }
   function pick(i, user) {
     sel = i; const d = D[i];
     tb.querySelectorAll("tr[data-i]").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
     det.innerHTML = `<div class="dhead"><div class="t"><h2>${d.n}</h2><span style="display:flex;gap:6px;align-items:center">${ST[d.st]}<button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div><div class="m">${d.sz} · ${d.t}加入</div></div>
-      ${d.st === "run" ? '<div class="dsec"><h4>正在整理<small>扫描件识别较慢</small></h4><div class="bar"><i style="width:43%"></i></div><p class="mfg" style="font-size:13px;margin-top:8px">第 12 / 28 页，大约还要 4 分钟。整理好的部分已经能查。</p><a class="alink" href="#log" id="toLog">看任务日志</a></div>' : ""}
+      ${d.st === "run" ? '<div class="dsec"><h4>正在整理<small>扫描件识别较慢</small></h4><div class="pbar2"><i style="width:43%"></i></div><p class="mfg" style="font-size:13px;margin-top:8px">第 12 / 28 页，大约还要 4 分钟。整理好的部分已经能查。</p><a class="alink" href="#log" id="toLog">看任务日志</a></div>' : ""}
       <div class="dsec"><div class="kv"><span>切成</span><span>${d.seg ? d.seg + " 段" : "还在切"}</span><span>被引用</span><span>${d.seg ? Math.round(d.seg / 9) + " 次（近 30 天）" : "—"}</span><span>原文件</span><span><a class="alink" href="study.html#doc">打开原文</a></span></div></div>
-      ${DT.ro ? '<div class="dsec"><p class="mfg" style="font-size:13px">作者更新后这里会跟着变。想自己改，可以把原文件导入到自己的知识库。</p></div>' : `<div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" data-t="重新整理这一份，旧的照常能查">重新整理</button><button class="btn btn-ghost btn-xs" data-t="从知识库移出了；资料库里的原文件还在">从知识库移出</button></div></div>`}`;
-    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
-    det.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
-    det.querySelector("#toLog")?.addEventListener("click", (e) => { e.preventDefault(); tabTo("log"); });
+      ${DT.ro ? '<div class="dsec"><p class="mfg" style="font-size:13px">作者更新后这里会跟着变。想自己改，可以把原文件导入到自己的知识库。</p></div>' : `<div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" data-k="redo">重新整理</button><button class="btn btn-ghost btn-xs" data-k="out">从知识库移出</button></div></div>`}`;
+    det.querySelector('[data-k="out"]')?.addEventListener("click", () => out([d]));
+    det.querySelector('[data-k="redo"]')?.addEventListener("click", () => { DT.task(`重新整理「${d.n}」`, { done: `「${d.n}」重新整理好了` }); });
+    det.querySelector("#toLog")?.addEventListener("click", (e) => { e.preventDefault(); $('#tabs [data-t="log"]').click(); });
     if (user) DT.openSheet();
   }
   function tabTo(t) {
@@ -127,21 +135,22 @@
     document.body.classList.remove("sheet-on");
     if (t === "try" && !$("#hits").innerHTML) search();
   }
-  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { history.replaceState(null, "", "#" + b.dataset.t); tabTo(b.dataset.t); }));
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => tabTo(b.dataset.t)));
   window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if ($(`#tabs [data-t="${h}"]`)) tabTo(h); });
-  $("#q").addEventListener("input", render);
-  document.querySelectorAll("#t-docs .seg button").forEach((b, k) => b.addEventListener("click", () => { only = k === 1; render(); }));
-  $("#add").addEventListener("click", () => DT.toast("从资料库选，或者直接上传；加完自动整理"));
+  $("#q").addEventListener("input", DT.debounce(() => { pg.reset(); render(); }, 160));
+  document.querySelectorAll("#t-docs .seg button").forEach((b, k) => b.addEventListener("click", () => { only = k === 1; pg.reset(); DT.reload(render, tb); }));
+  $("#add").addEventListener("click", () => { const O = [["线性代数-第二章.pdf", "36 页"], ["概率论与数理统计 笔记.md", "40 页"], ["考研数学大纲 2027.pdf", "18 页"], ["矩阵乘法怎么理解", "网页"]].filter((o) => !D.some((d) => d.n === o[0])); DT.sheet({ title: "加资料", sub: "从资料库选，加完自动整理。期间照常能查。", foot: '<span class="l" id="adN"></span><button type="button" class="btn btn-outline btn-sm" data-close>先不加</button><button type="button" class="btn btn-primary btn-sm" id="adGo" disabled>加进来</button>', body: O.length ? `<div style="display:grid">${O.map((o) => `<label style="display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--border-soft)"><input type="checkbox" value="${o[0]}"><span style="flex:1">${o[0]}</span><small class="mfg">${o[1]}</small></label>`).join("")}</div><a class="alink" href="library.html#import">要加的不在这里？先导入到资料库</a>` : '<p class="mfg">资料库里的都加进来了。</p>',
+    onOpen: (d) => { const n = () => [...d.el.querySelectorAll("input:checked")].map((x) => x.value); d.el.addEventListener("change", () => { const k = n().length; $("#adN").textContent = k ? `选了 ${k} 份` : ""; $("#adGo").disabled = !k; }); $("#adGo").addEventListener("click", () => { const l = n(); d.close(); const a = l.map((x) => ({ n: x, k: "file", sz: "3.2 MB", st: "run", t: "刚刚", seg: 0 })); D.unshift(...a); sel = 0; if (!$("#t-docs").classList.contains("on")) $('#tabs [data-t="docs"]').click(); render(a); DT.task(`整理新加的 ${l.length} 份资料`, { done: `${l.length} 份整理好了，问导师时会查到` }); document.addEventListener("dt:taskdone", () => { a.forEach((x) => { x.st = "ok"; x.seg = 60 + x.n.length; }); render(a); }, { once: true }); }); } }); });
   // 试着查
   function search() {
-    const q = $("#tq").value.trim(); if (!q) { $("#tq").focus(); return; }
+    const q = $("#tq").value.trim(); if (!q) { $("#tq").focus(); DT.replay($("#tq"), "nudge", 340); return; }
     $("#hits").innerHTML = '<span class="sk" style="height:56px"></span><span class="sk" style="height:56px;margin-top:10px"></span>';
     setTimeout(() => {
       $("#hits").innerHTML = [
-        ["同济高等数学第七版 上册.pdf", "第 135 页", "定理 2（洛必达法则）……<mark>如果 lim f′(x)/g′(x) 不存在，不能断定原极限不存在</mark>，只是这个方法用不了。", "0.86"],
-        ["上册 课后习题答案.pdf", "第 41 页", "第 3 题 (2)：这里不是 0/0 型，<mark>不能直接用洛必达法则</mark>，应先通分。", "0.79"],
-        ["第 2 章 导数（来自笔记）", "第 3 条", "洛必达求导后越来越复杂时，<mark>先化简或用等价无穷小替换</mark>。", "0.71"],
-      ].map(([f, pg, t, sc]) => `<div class="hit"><b style="font-weight:500">${f}</b> <span class="mfg" style="font-size:13px">· ${pg}</span><p>${t}</p><small>相关度 ${sc}</small></div>`).join("") + '<p class="mfg" style="font-size:13px;margin-top:8px">问导师时，它会用这几段回答，并标出出处和页码。</p>';
+        ["同济高等数学第七版 上册.pdf", "第 135 页", "定理 2（洛必达法则）……<mark>如果 lim f′(x)/g′(x) 不存在，不能断定原极限不存在</mark>，只是这个方法用不了。", 86],
+        ["上册 课后习题答案.pdf", "第 41 页", "第 3 题 (2)：这里不是 0/0 型，<mark>不能直接用洛必达法则</mark>，应先通分。", 79],
+        ["第 2 章 导数（来自笔记）", "第 3 条", "洛必达求导后越来越复杂时，<mark>先化简或用等价无穷小替换</mark>。", 71],
+      ].map(([f, pg, t, sc]) => `<div class="hit"><b style="font-weight:500">${f}</b> <span class="mfg" style="font-size:13px">· ${pg}</span><p>${t}</p><small class="sc">相关度<span class="bar"><i style="width:${sc}%"></i></span>${sc}%</small></div>`).join("") + '<p class="mfg" style="font-size:13px;margin-top:8px">问导师时，它会用这几段回答，并标出出处和页码。</p>';
     }, 600);
   }
   $("#tgo").addEventListener("click", search); $("#tq").addEventListener("keydown", (e) => { if (e.key === "Enter") search(); });
@@ -149,19 +158,26 @@
   const V = [["版本 3", "11 月 20 日 · 标准模式 · 每段 1200 字，重叠 100 字", 1], ["版本 2", "11 月 9 日 · 快速模式 · 每段 800 字", 0], ["版本 1", "10 月 30 日 · 快速模式", 0]];
   function renderV() {
     $("#vers").innerHTML = V.map(([n, d, cur], k) => `<div class="row"><div><b>${n}</b><small>${d}</small></div>${cur ? '<span class="tag tag-ok">正在用</span>' : `<button class="btn btn-outline btn-xs" data-k="${k}">切到这个版本</button>`}</div>`).join("");
-    $("#vers").querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => { V.forEach((v, k) => (v[2] = k === +b.dataset.k ? 1 : 0)); renderV(); DT.toast(`切到${V[+b.dataset.k][0]}了，问导师时立刻生效`); }));
+    $("#vers").querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => { const was = V.findIndex((v) => v[2]), to = (n) => { V.forEach((v, k) => (v[2] = k === n ? 1 : 0)); renderV(); DT.flash($("#vers").children[n]); }; to(+b.dataset.k); DT.undo(`切到${V[+b.dataset.k][0]}了，问导师时立刻生效`, () => to(was)); }));
   }
   if (new URLSearchParams(location.search).get("ro")) {
     document.querySelector("h1").textContent = "高等数学 · 同济七版（上册）";
     document.querySelector(".crumbs b, .crumb b")?.replaceChildren("高等数学 · 同济七版（上册）");
     document.querySelector(".lsum").innerHTML = '<span class="tag tag-ok">能用</span><span>来自学习市场 · 作者维护，你只能查</span>';
     $("#add").remove(); document.querySelectorAll('#tabs [data-t="ver"], #tabs [data-t="log"], #tabs [data-t="set"]').forEach((b) => b.remove());
-    D.splice(1); D[0].n = "同济高等数学第七版 上册（作者整理）"; DT.ro = 1;
+    D.splice(1); sel = 0; D[0].n = "同济高等数学第七版 上册（作者整理）"; DT.ro = 1;
     document.querySelector(".readout").innerHTML = '<div><div class="l">资料</div><div class="v">1<small>份</small></div><div class="d">412 页</div></div><div><div class="l">切成的小段</div><div class="v">1,204</div><div class="d">按目录分章节</div></div><div><div class="l">被你引用</div><div class="v">37<small>次</small></div><div class="d">近 30 天</div></div><div><div class="l">占用</div><div class="v">0<small>MB</small></div><div class="d">不占你的空间</div></div>';
     $('#tabs [data-t="docs"] em').textContent = "1";
   }
   renderV();
   render();
+  $("#redo")?.addEventListener("click", async () => { if (await DT.confirm({ title: "重新整理全部资料？", body: "大约 18 分钟，会留成一个新版本。", consequences: ["期间旧版本照常能查", "整理完自动换成新版本，不满意能切回来"], ok: "开始整理", danger: false })) DT.task("重新整理「考研数学一」", { dur: 8000, done: "整理好了，换成版本 4" }); });
+  $("#cpl")?.addEventListener("click", (e) => DT.copy($("#log").textContent, e.currentTarget));
+  // 日志自己往下走，停在底部时跟着滚
+  let pgN = 12; const lg = $("#log"); if (lg && !RO) setInterval(() => { if (!lg.offsetParent || pgN >= 28) return; pgN++; lg.insertAdjacentHTML("beforeend", `\n<span class="d">10:4${3 + Math.floor((pgN - 12) / 4)}:${String((pgN * 13) % 60).padStart(2, "0")}</span> 识别文字 … 第 ${pgN} / 28 页`); lg.scrollTop = lg.scrollHeight; }, 1600);
+  document.querySelectorAll("#t-set .sw").forEach((b) => DT.sw(b, (v, back) => DT.undo(v ? "设成默认了，问导师时先查它" : "不再是默认了", back)));
+  $("#eng")?.addEventListener("click", () => DT.sheet({ title: "换引擎", sub: "引擎决定怎么切资料、怎么查。", foot: '<button type="button" class="btn btn-outline btn-sm" data-close>先不换</button><button type="button" class="btn btn-primary btn-sm" id="egGo">换过去并重新整理</button>', body: '<div class="opts" id="egs" style="grid-template-columns:1fr" role="radiogroup"><button type="button" class="opt on" role="radio" aria-checked="true"><b>图谱和向量（正在用）</b><small>本地，适合教材和讲义这类概念多、互相引用的资料</small></button><button type="button" class="opt" role="radio" aria-checked="false"><b>按目录找页码</b><small>本地，不切块，适合长 PDF 和真题汇编</small></button><button type="button" class="opt" role="radio" aria-checked="false"><b>学校服务器</b><small>能识别扫描件和表格，资料会传到学校服务器</small></button></div><div class="notice" style="margin:0"><span>要重新整理全部资料，大约 18 分钟。旧版本留着，随时能切回来。</span></div>', onOpen: (d) => { const g = $("#egs"); g.addEventListener("click", (e) => { const o = e.target.closest(".opt"); if (o) g.querySelectorAll(".opt").forEach((x) => { x.classList.toggle("on", x === o); x.setAttribute("aria-checked", x === o); }); $("#egGo").disabled = g.firstElementChild.classList.contains("on"); }); $("#egGo").disabled = true; $("#egGo").addEventListener("click", () => { const n = g.querySelector(".on b").textContent; d.close(); DT.task(`换成「${n}」，重新整理`, { dur: 8000, done: `换成「${n}」了` }); }); } }));
+  $("#del")?.addEventListener("click", async () => { if (await DT.confirm({ title: "删除知识库「考研数学一」？", body: "删除后不能恢复。", consequences: ["9 份资料的整理结果和 3 个版本一起删掉", "12 次对话、1 条学习路线会失去这份资料", "资料库里的原文件不受影响"], ok: "删除知识库", requireText: "考研数学一" })) { DT.toast("删掉了，正在回到资料库"); setTimeout(() => (location.href = "library.html#kb"), 900); } });
   const h0 = location.hash.slice(1); if ($(`#tabs [data-t="${h0}"]`)) tabTo(h0);
 </script>
 </body>

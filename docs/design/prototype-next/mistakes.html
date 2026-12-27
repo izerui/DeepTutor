@@ -6,6 +6,7 @@
 <title>错题本 · DeepTutor</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/ui.css">
 <style>
   .math { font-family: "Times New Roman", serif; white-space: nowrap; }
   .math i { font-style: italic; }
@@ -22,38 +23,39 @@
   .tv { display: none; } .tv.on { display: block; }
 </style>
 </head>
-<body data-page="book" data-crumb="学习|错题本" data-ctx="错题本" data-state="ready" data-quick="我最近错在哪|讲讲这道题">
+<body data-page="book" data-crumb="学习|错题本" data-ctx="错题本" data-state="ready" data-err="错题本没加载出来|网络断了一下，错题和复习时间都还在。重试一次通常就好。" data-quick="我最近错在哪|讲讲这道题">
 <div class="page">
   <main class="pmain">
     <div class="ph">
       <div class="ph-t"><h1>错题本</h1><div class="lsum"><span>没过的<b>12</b></span><span>今天到期<b id="dueN">6</b></span><span>练会的<b>23</b></span></div></div>
-      <div class="ph-act"><button class="btn btn-outline btn-sm" onclick="DT.toast('拍照或选文件，导师会认出题目并归到知识点')"><i data-i="upload"></i>导入题目</button><button class="btn btn-primary btn-sm" id="startRv">开始复习 <span class="count">6</span></button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+      <div class="ph-act"><button class="btn btn-outline btn-sm" id="impQ"><i data-i="upload"></i>导入题目</button><button class="btn btn-primary btn-sm" id="startRv">开始复习 <span class="count">6</span></button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
     </div>
-    <div class="tabs" role="tablist" id="tabs"><button class="on" data-t="due">到期复习 <em>6</em></button><button data-t="all">全部没过的 <em>12</em></button><button data-t="paper">练习卷 <em>3</em></button><button data-t="done">练会的 <em>23</em></button></div>
+    <div class="tabs" id="tabs" data-hash><button class="on" data-t="due">到期复习 <em>6</em></button><button data-t="all">全部没过的 <em>12</em></button><button data-t="paper">练习卷 <em>3</em></button><button data-t="done">练会的 <em>23</em></button></div>
 
     <div class="tv on" id="t-list">
-      <div class="toolbar">
-        <select class="fsel" id="fkp" aria-label="知识点"><option value="">全部知识点</option><option>两个重要极限</option><option>基本求导公式</option><option>函数极限的性质</option><option>特征值</option><option>条件概率</option></select>
-        <select class="fsel" id="fsub" aria-label="科目"><option value="">全部科目</option><option>高等数学</option><option>线性代数</option><option>概率论</option></select>
-        <label class="fsearch"><i data-i="search"></i><input id="q" placeholder="搜题目" aria-label="搜题目"></label>
-        <span id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></span>
+      <div class="toolbar" id="bar">
+        <select class="fsel" id="fkp" data-f="知识点" data-combo aria-label="知识点"><option value="">全部知识点</option></select>
+        <select class="fsel" id="fsub" data-f="科目" aria-label="科目"><option value="">全部科目</option><option>高等数学</option><option>线性代数</option><option>概率论</option></select>
+        <select class="fsel" id="fn" data-f="错了几次" aria-label="错了几次"><option value="">错几次都看</option><option value="2">错了 2 次以上</option></select>
+        <label class="fsearch"><i data-i="search"></i><input id="q" data-f="搜索" placeholder="搜题目" aria-label="搜题目"></label>
       </div>
-      <div class="tblwrap" data-st="ready"><table class="tbl"><thead><tr><th>题目</th><th class="hm">知识点</th><th class="r hm">错了</th><th class="hm">上次的答案</th><th class="r">下次复习</th></tr></thead><tbody id="tb"></tbody></table>
-        <div class="tfoot"><span id="cnt"></span><span>答对往后推，答错明天再来；连续答对两次算练会</span></div></div>
-      <div class="tblwrap" data-st="empty"><div class="empty"><div class="ei"><i data-i="book"></i></div><b>还没有错题</b><p>学习时答错的题会自动收进来，按知识点放好，到时间再出给你。也可以把作业或试卷上的错题拍照导入。</p><div class="acts"><a class="btn btn-primary btn-sm" href="index.html">去学今天的内容</a><button class="btn btn-outline btn-sm">导入题目</button></div></div></div>
+      <div class="tblwrap" data-st="ready"><table class="tbl"><thead id="th"></thead><tbody id="tb"></tbody></table>
+        <div class="tfoot" id="ft"></div></div>
+      <div class="tblwrap" data-st="empty"><div class="empty"><div class="ei"><i data-i="book"></i></div><b>还没有错题</b><p>学习时答错的题会自动收进来，按知识点放好，到时间再出给你。也可以把作业或试卷上的错题拍照导入。</p><div class="acts"><a class="btn btn-primary btn-sm" href="index.html">去学今天的内容</a><button class="btn btn-outline btn-sm" onclick="impQ.click()">导入题目</button></div></div></div>
     </div>
     <div class="tv" id="t-paper">
-      <div class="tblwrap"><table class="tbl"><thead><tr><th>练习卷</th><th class="hm">题数</th><th class="hm">上次成绩</th><th class="r"></th></tr></thead><tbody>
+      <div class="tblwrap"><table class="tbl keep"><thead><tr><th>练习卷</th><th class="hm">题数</th><th class="hm">上次成绩</th><th class="r"></th></tr></thead><tbody id="pb">
         <tr><td class="t2"><b>极限第 3 关专练</b><small>导师按你的错法出的 · 高等数学 · 不限次数</small></td><td class="hm">8 道</td><td class="hm">5 / 8 · 12 月 20 日</td><td class="r"><a class="btn btn-outline btn-xs" href="paper.html">再做一遍</a></td></tr>
         <tr><td class="t2"><b>小测：基本求导</b><small>王一舟出的 · 课程「导数入门十分钟」· 可做 2 次，取最高分</small></td><td class="hm">10 道</td><td class="hm">7 / 10 · 还能做 1 次</td><td class="r"><a class="btn btn-outline btn-xs" href="paper.html">再做一次</a></td></tr>
         <tr><td class="t2"><b>考前 30 分钟</b><small>从没过的题里挑 · 混合 · 不限次数</small></td><td class="hm">15 道</td><td class="hm mfg">还没做过</td><td class="r"><a class="btn btn-outline btn-xs" href="paper.html">开始</a></td></tr>
-      </tbody></table><div class="tfoot"><span>共 3 张</span><button class="btn btn-primary btn-xs" onclick="DT.toast('说说范围，导师来出卷')">让导师出一张新卷子</button></div></div>
+      </tbody></table><div class="tfoot"><span id="pN">共 3 张</span><button class="btn btn-primary btn-xs" id="newPaper" data-ai="on">让导师出一张新卷子</button></div></div>
     </div>
   </main>
   <aside class="side detail" id="det" aria-label="这道题"></aside>
 </div>
 <div class="proto" role="group" aria-label="原型状态"><span>原型状态</span><button class="on" data-s="ready">有错题</button><button data-s="empty">还没有错题</button></div>
 
+<script src="assets/ui.js"></script>
 <script src="assets/shell.js"></script>
 <script>
   const I = DT.I;
@@ -66,83 +68,100 @@
     { id: 6, s: "概率论", c: "prob", k: "条件概率", q: '<span class="math"><i>P</i>(<i>A</i>|<i>B</i>) = <i>P</i>(<i>AB</i>) / ?</span>', a: "P(B)", last: "P(A)", why: "分母应该是条件那一方", n: 2, next: "今天", due: 1, src: "你导入的：条件概率例题.docx", h: [["fail", "写了 P(A)", "12 月 10 日"], ["ok", "写对了", "12 月 13 日 · 复习"], ["fail", "写了 P(A)", "12 月 19 日 · 复习"]] },
     { id: 7, s: "高等数学", c: "calc", k: "函数极限的性质", q: "局部保号性需要什么条件", a: "", last: "漏了极限不为 0", why: "", n: 1, next: "12 月 25 日", due: 0, src: "学习路线「极限与连续」第 2 关", h: [["fail", "漏了条件", "12 月 2 日"], ["ok", "答对", "12 月 9 日"]] },
     { id: 8, s: "线性代数", c: "linalg", k: "矩阵乘法", q: "AB 和 BA 一定相等吗", a: "", last: "相等", why: "", n: 1, next: "12 月 28 日", due: 0, src: "书「特征值与特征向量」第 1 章", h: [["fail", "答了相等", "12 月 14 日"]] },
+    { id: 9, s: "高等数学", c: "calc", k: "复合函数求导", q: '<span class="math">(sin 2<i>x</i>)′ = ?</span>', a: "2cos2x", last: "cos 2x", why: "漏乘里层的导数 2", n: 1, next: "12 月 23 日", due: 0, src: "导数入门十分钟 · 第 5 节", h: [["fail", "写了 cos 2x", "12 月 16 日"], ["ok", "写对了", "12 月 19 日 · 复习"]] },
+    { id: 10, s: "高等数学", c: "calc", k: "两个重要极限", q: '<span class="math">lim (1 + 1/<i>n</i>)<sup><i>n</i></sup> = ?（<i>n</i>→∞）</span>', a: "e", last: "1", why: "1 的无穷次方不一定是 1", n: 1, next: "12 月 23 日", due: 0, src: "学习路线「极限与连续」第 3 关", h: [["fail", "写了 1", "12 月 17 日"]] },
+    { id: 11, s: "概率论", c: "prob", k: "独立性", q: "互斥的两个事件一定独立吗", a: "", last: "一定", why: "", n: 1, next: "12 月 23 日", due: 0, src: "你导入的：条件概率例题.docx", h: [["fail", "答了一定", "12 月 13 日"]] },
+    { id: 12, s: "线性代数", c: "linalg", k: "行列式", q: "交换行列式两行，值怎么变", a: "变号", last: "不变", why: "每交换一次，符号变一次", n: 1, next: "12 月 26 日", due: 0, src: "线性代数-第五章.pdf", h: [["fail", "答了不变", "12 月 15 日"]] },
   ];
+  // 练会的：连续答对两次的题，留着能回看，也能放回复习
+  const OKQ = [["lim (<i>x</i>² − 1)/(<i>x</i> − 1)（<i>x</i>→1）", "代入和约分", "2"], ["(<i>x</i>³)′", "基本求导公式", "3x²"], ["(e<sup><i>x</i></sup>)′", "基本求导公式", "eˣ"], ["(ln <i>x</i>)′", "基本求导公式", "1/x"], ["lim 1/<i>n</i>（<i>n</i>→∞）", "数列极限", "0"], ["|<i>x</i>| 在 0 处可导吗", "导数的定义", "不可导"], ["(cos <i>x</i>)′", "基本求导公式", "−sin x"], ["可导一定连续吗", "导数的定义", "一定"]];
+  for (let i = 0; i < 23; i++) { const x = OKQ[i % 8], o = i % 5 === 3 ? ["线性代数", "linalg"] : i % 7 === 5 ? ["概率论", "prob"] : ["高等数学", "calc"], d = 21 - i; Q.push({ id: 100 + i, ok: 1, s: o[0], c: o[1], k: o[1] === "calc" ? x[1] : o[1] === "linalg" ? "矩阵乘法" : "古典概型", q: o[1] === "calc" ? `<span class="math">${x[0]} = ?</span>`.replace("吗 = ?", "吗") : o[1] === "linalg" ? `2 阶矩阵相乘，第 ${i + 1} 题` : `掷骰子，第 ${i + 1} 题`, a: o[1] === "calc" ? x[2] : "", last: o[1] === "calc" ? x[2] : "答对了", why: "", n: 1 + (i % 3 === 0), next: d > 0 ? `12 月 ${d} 日` : `11 月 ${30 + d} 日`, od: i, due: 0, src: "学习路线「极限与连续」", h: [["fail", "第一次没做对", "11 月"], ["ok", "答对", "隔 6 天"], ["ok", "又答对", "隔 14 天"]] }); }
   let tab = "due", sel = 1;
-  const tb = document.getElementById("tb"), det = document.getElementById("det");
+  const $ = DT.$, tb = $("#tb"), det = $("#det"), fkp = $("#fkp"), fsub = $("#fsub"), wrap = $("#t-list .tblwrap[data-st~=ready]");
+  [...new Set(Q.map((x) => x.k))].forEach((k) => fkp.add(new Option(k)));
+  const isOk = () => tab === "done";
+  const BK = DT.bulk(wrap, { unit: "道", actions: [
+    { label: "出成一张练习卷", icon: "file", run: (ids, clear) => { clear(); DT.task(`用 ${ids.length} 道错题出一张卷子`, { done: `卷子出好了，${ids.length} 道原题换了数字`, href: "mistakes.html#paper" }); addPaper(`错题重练 · ${ids.length} 道`, ids.length); } },
+    { label: "标成练会", icon: "check", run: (ids, clear) => { const l = ids.map((i) => Q.find((x) => x.id === +i)).filter((x) => !x.ok); clear(); l.forEach((x) => { x.was = [x.due, x.next]; x.ok = 1; x.due = 0; x.next = "今天"; x.od = -1; }); render(); DT.undo(`${l.length} 道标成练会了`, () => { l.forEach((x) => { x.ok = 0; [x.due, x.next] = x.was; }); render(l.map((x) => x.id)); }); } },
+    { label: "移出错题本", icon: "trash", danger: 1, run: (ids, clear) => { clear(); drop(ids.map(Number)); } },
+  ] });
+  const day = (x) => { const m = x.next.match(/(\d+) 月 (\d+) 日/); return x.next === "今天" ? 0 : m ? +m[1] * 31 + +m[2] : 0; };
+  const pg = DT.pager($("#ft"), { key: "mistakes", unit: "道", note: "答对往后推，答错明天再来；连续答对两次算练会", onPage: () => render() });
+  let sort; const head = () => { $("#th").innerHTML = `<tr>${BK.head}<th>题目</th><th class="hm">知识点</th><th class="r hm" data-sort="n">错了</th><th class="hm">${isOk() ? "答案" : "上次的答案"}</th><th class="r" data-sort="day">${isOk() ? "哪天练会的" : "下次复习"}</th></tr>`; sort?.paint(); };
+  head(); sort = DT.sorter($("#th"), (x, k) => (k === "day" ? (x.ok ? -x.od : day(x)) : x.n), () => render());
+  function drop(ids) { const was = Q.slice(), l = Q.filter((x) => ids.includes(x.id)); l.forEach((x) => Q.splice(Q.indexOf(x), 1)); render(); DT.undo(l.length > 1 ? `移出了 ${l.length} 道` : "移出错题本了", () => { Q.splice(0, Q.length, ...was); render(ids); }); }
   function list() {
-    const kp = fkp.value, su = fsub.value, q = document.getElementById("q").value.trim();
-    return Q.filter((x) => (tab === "all" || x.due) && (!kp || x.k === kp) && (!su || x.s === su) && (!q || x.q.includes(q) || x.k.includes(q)));
+    const kp = fkp.value, su = fsub.value, n = $("#fn").value, q = $("#q").value.trim(), T = (x) => x.q.replace(/<[^>]+>/g, "");
+    return Q.filter((x) => (isOk() ? x.ok : !x.ok && (tab === "all" || x.due)) && (!kp || x.k === kp) && (!su || x.s === su) && (!n || x.n >= +n) && (!q || T(x).includes(q) || x.k.includes(q)));
   }
-  function render() {
-    const L = list(); let html = "", g = "";
+  function counts() { const nn = { due: Q.filter((x) => x.due && !x.done).length, all: Q.filter((x) => !x.ok).length, done: Q.filter((x) => x.ok).length }; Object.entries(nn).forEach(([k, v]) => ($(`#tabs [data-t="${k}"] em`).textContent = v)); const b = document.querySelectorAll(".lsum b"); [nn.all, nn.due, nn.done].forEach((v, i) => DT.setNum(b[i], v)); const c = $("#startRv .count"); c.textContent = nn.due; $("#startRv").disabled = !nn.due; }
+  function render(flash) {
+    counts();
+    const all = sort(list()), L = pg.slice(all); let html = "", g = "";
     if (!L.find((x) => x.id === sel)) sel = L[0]?.id;
     L.forEach((x) => {
-      if (x.s !== g) { g = x.s; html += `<tr class="grp"><td colspan="5"><span class="nm"><span class="sdot ${x.c}"></span>${g}</span></td></tr>`; }
-      html += `<tr class="click ${x.id === sel ? "sel" : ""} ${x.done ? "doneq" : ""}" data-id="${x.id}"><td>${x.q}</td><td class="hm"><span class="tag">${x.k}</span></td><td class="r hm">${x.n} 次</td><td class="hm mfg">${x.last}</td><td class="r nowrap ${x.next === "今天" ? "due" : ""}">${x.done ? '<span class="tag tag-ok">推到 6 天后</span>' : x.next}</td></tr>`;
+      if (x.s !== g && !sort.active() && !isOk()) { g = x.s; html += `<tr class="grp"><td colspan="6"><span class="nm"><span class="sdot ${x.c}"></span>${g}</span></td></tr>`; }
+      html += `<tr class="click ${x.id === sel ? "sel" : ""} ${x.done ? "doneq" : ""}" data-id="${x.id}">${BK.cell(x.id, "这道题")}<td>${x.q}</td><td class="hm mc"><span class="tag">${x.k}</span></td><td class="r hm">${x.n} 次</td><td class="hm mfg">${x.last}</td><td class="r nowrap ${x.next === "今天" && !x.ok ? "due" : ""}">${x.done ? '<span class="tag tag-ok">推到 6 天后</span>' : x.next}</td></tr>`;
     });
-    tb.innerHTML = html || `<tr><td colspan="5"><div class="empty" style="padding:40px 0"><div class="ei">${I("filter")}</div><b>没有符合条件的题</b><p>换个知识点，或者清除筛选。</p><div class="acts"><button class="btn btn-outline btn-sm" onclick="clearF()">清除筛选</button></div></div></td></tr>`;
-    document.getElementById("cnt").textContent = `共 ${L.length} 道`;
+    tb.innerHTML = html || (tab === "due" && !FB.on
+      ? `<tr><td colspan="6"><div class="empty" style="padding:40px 0"><div class="ei">${I("check")}</div><b>今天到期的都做完了</b><p>明天还有 3 道。想多练一会儿，可以让导师出张新卷子。</p><div class="acts"><button type="button" class="btn btn-outline btn-sm" onclick="document.querySelector('#tabs [data-t=paper]').click()">去看练习卷</button></div></div></td></tr>`
+      : `<tr><td colspan="6"><div class="empty" style="padding:40px 0"><div class="ei">${I("filter")}</div><b>没有符合条件的题</b><p>换个知识点，或者清除筛选。</p><div class="acts"><button type="button" class="btn btn-outline btn-sm" onclick="FB.clear()">清除筛选</button></div></div></td></tr>`);
     tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.id, true)));
-    const ch = []; if (fkp.value) ch.push(["知识点", fkp.value, "fkp"]); if (fsub.value) ch.push(["科目", fsub.value, "fsub"]);
-    document.getElementById("chips").innerHTML = ch.map((c) => `<span class="fchip"><span class="k">${c[0]}</span>${c[1]}<button data-f="${c[2]}" aria-label="去掉">${I("x")}</button></span>`).join("") + (ch.length ? '<button class="alink" onclick="clearF()">清除全部</button>' : "");
-    document.querySelectorAll("#chips [data-f]").forEach((b) => b.addEventListener("click", () => { document.getElementById(b.dataset.f).value = ""; syncF(); }));
-    pick(sel);
+    BK.sync(); pick(sel); [].concat(flash || []).forEach((i) => DT.flash($(`tr[data-id="${i}"]`, tb)));
   }
   function pick(id, user) {
     sel = id; const x = Q.find((y) => y.id === id); if (!x) { det.innerHTML = '<div class="empty"><b>选一道题</b></div>'; return; }
     tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.id === id));
-    det.innerHTML = `<div class="dhead"><div class="t"><span style="display:flex;gap:6px;align-items:center"><span class="sdot ${x.c}"></span><span class="tag">${x.k}</span>${x.next === "今天" ? '<span class="tag tag-acc">今天到期</span>' : ""}</span><button class="ib dclose" aria-label="关闭">${I("close")}</button></div>
+    det.innerHTML = `<div class="dhead"><div class="t"><span style="display:flex;gap:6px;align-items:center"><span class="sdot ${x.c}"></span><span class="tag">${x.k}</span>${x.ok ? '<span class="tag tag-ok">练会了</span>' : x.next === "今天" ? '<span class="tag tag-acc">今天到期</span>' : ""}</span><button class="ib dclose" aria-label="关闭">${I("close")}</button></div>
         <div class="qbig">${x.q}</div><div class="m">错了 ${x.n} 次 · 来自 ${x.src}</div></div>
-      <div class="dsec"><h4>现在做一遍<small>${x.done ? "已交" : "写完按回车"}</small></h4>
+      <div class="dsec"><h4>${x.ok ? "再做一遍试试" : "现在做一遍"}<small>${x.done ? "已交" : "写完按回车"}</small></h4>
         ${x.why ? `<div class="last">上次写的是 <b style="color:var(--err)">${x.last}</b>，原因：${x.why}。</div>` : ""}
         <div class="ans"><input id="ans" placeholder="写下你的答案" aria-label="答案"><button class="btn btn-primary btn-sm" id="go">交上去</button></div><div class="res" id="res" role="status"></div>
         <div class="dacts" style="margin-top:10px"><button class="btn btn-ghost btn-xs" id="hint">给我一个提示</button><button class="btn btn-ghost btn-xs" id="show">看答案</button></div></div>
-      <div class="dsec"><h4>这道题的经过<small>再答对 2 次算练会</small></h4><div class="path">${x.h.map((s) => `<div><span class="pd ${s[0]}">${I(s[0] === "ok" ? "check" : "x")}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="e">${s[0] === "ok" ? "答对" : "答错"}</span></div>`).join("")}<div><span class="pd now">${I("clock")}</span><span><b>${x.next === "今天" ? "今天到期" : x.next + " 到期"}</b><small>按复习节奏排的</small></span><span class="e"></span></div></div></div>
+      ${x.ok ? "" : `<div class="dsec"><h4>复习节奏<small>按「标准」排的</small></h4><div class="three"><div><span>上次</span><b>${x.h.at(-1)[2].split(" · ")[0]}</b></div>${I("chev")}<div><span>这次</span><b class="${x.next === "今天" ? "hot" : ""}">${x.done ? "刚做完" : x.next}</b></div>${I("chev")}<div><span>答对后</span><b class="ok">6 天后</b></div></div></div>`}
+      <div class="dsec"><h4>这道题的经过<small>${x.ok ? "已经练会" : "再答对 2 次算练会"}</small></h4><div class="path">${x.h.map((s) => `<div><span class="pd ${s[0]}">${I(s[0] === "ok" ? "check" : "x")}</span><span><b>${s[1]}</b><small>${s[2]}</small></span><span class="e">${s[0] === "ok" ? "答对" : "答错"}</span></div>`).join("")}${x.ok ? `<div><span class="pd ok">${I("star")}</span><span><b>练会了</b><small>${x.next}</small></span><span class="e"></span></div>` : `<div><span class="pd now">${I("clock")}</span><span><b>${x.next === "今天" ? "今天到期" : x.next + " 到期"}</b><small>按复习节奏排的</small></span><span class="e"></span></div>`}</div></div>
       <div class="dsec"><h4>来源</h4><div class="kv"><span>出自</span><span>${x.src}</span><span>科目</span><span>${x.s}</span><span>知识点</span><a class="alink" href="learning.html#limits">${x.k}，看讲解</a></div></div>
-      <div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" id="askT">${I("tutor")}问导师这道题</button><button class="btn btn-ghost btn-xs" data-t="这道题标成有问题，导师会再核对">这道题有问题</button><button class="btn btn-ghost btn-xs" data-t="已移出错题本">移出错题本</button></div></div>`;
-    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
-    det.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
+      <div class="dsec"><div class="dacts"><button class="btn btn-outline btn-xs" id="askT">${I("tutor")}问导师这道题</button>${x.ok ? '<button class="btn btn-ghost btn-xs" id="backR">放回复习</button>' : ""}<button class="btn btn-ghost btn-xs" id="badQ">这道题有问题</button><button class="btn btn-ghost btn-xs" id="rmQ">移出错题本</button></div></div>`;
+    det.querySelector("#rmQ").addEventListener("click", () => drop([x.id]));
+    det.querySelector("#backR")?.addEventListener("click", () => { const was = x.next; x.ok = 0; x.due = 1; x.next = "今天"; render(); DT.undo("放回复习了，今天就能做", () => { x.ok = 1; x.due = 0; x.next = was; render(x.id); }); });
+    det.querySelector("#badQ").addEventListener("click", () => DT.task("核对这道题", { done: "核对过了，题目和答案都没问题" }));
     det.querySelector("#askT").addEventListener("click", DT.openDrawer);
     det.querySelector("#hint").addEventListener("click", () => { const r = det.querySelector("#res"); r.className = "res on"; r.style.background = "var(--muted-2)"; r.textContent = x.id === 1 ? "提示：指数 2 要拿下来乘在前面，然后指数减一。" : "提示：先想想这一类题的公式是什么。"; });
     det.querySelector("#show").addEventListener("click", () => { const r = det.querySelector("#res"); r.className = "res on bad"; r.innerHTML = `答案是 <b>${x.a || "见讲解"}</b>。看了答案算这次没答对，明天再出给你。`; });
     const ans = det.querySelector("#ans"), go = det.querySelector("#go");
     go.addEventListener("click", () => {
       const v = ans.value.replace(/\s/g, ""), r = det.querySelector("#res");
-      if (!v) { ans.focus(); DT.toast("先写一个答案"); return; }
+      if (!v) { ans.focus(); DT.replay(ans, "nudge", 340); return; }
       r.style.background = "";
       if (x.a && v.toLowerCase() === x.a.toLowerCase().replace(/\s/g, "")) {
         r.className = "res on ok"; r.innerHTML = '<b style="color:var(--ok)">答对了。</b>推到 6 天后，再答对一次就练会了。';
-        x.done = true; x.next = "12 月 28 日"; x.due = tab === "due" ? 1 : x.due;
-        const left = Q.filter((y) => y.due && !y.done).length; document.getElementById("dueN").textContent = left;
-        render();
+        const msg = r.innerHTML; x.done = true; x.next = "12 月 28 日";
+        counts(); const tr = tb.querySelector(`tr[data-id="${x.id}"]`); if (tr) { tr.classList.add("doneq"); tr.lastElementChild.innerHTML = '<span class="tag tag-ok">推到 6 天后</span>'; tr.lastElementChild.classList.remove("due"); DT.flash(tr); }
+        go.disabled = true; ans.disabled = true; r.innerHTML = msg;
         const nx = Q.find((y) => y.due && !y.done);
-        if (nx) setTimeout(() => { DT.toast("下一道"); pick(nx.id, true); }, 900);
-      } else { r.className = "res on bad"; r.innerHTML = `<b style="color:var(--err)">还不对。</b>答案是 ${x.a || "见讲解"}，明天再出给你。`; }
+        if (nx) setTimeout(() => pick(nx.id, true), 1100); else { DT.confetti(); DT.toast("今天到期的都做完了"); }
+      } else { r.className = "res on bad"; r.innerHTML = `<b style="color:var(--err)">还不对。</b>答案是 ${x.a || "见讲解"}，明天再出给你。`; DT.replay(ans, "nudge", 340); ans.select(); }
     });
     ans.addEventListener("keydown", (e) => { if (e.key === "Enter") go.click(); });
     if (user) DT.openSheet();
   }
-  const fkp = document.getElementById("fkp"), fsub = document.getElementById("fsub");
-  function syncF() { fkp.classList.toggle("set", !!fkp.value); fsub.classList.toggle("set", !!fsub.value); render(); }
-  window.clearF = () => { fkp.value = ""; fsub.value = ""; document.getElementById("q").value = ""; syncF(); };
-  fkp.addEventListener("change", syncF); fsub.addEventListener("change", syncF); document.getElementById("q").addEventListener("input", render);
   document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
-    tab = b.dataset.t;
-    document.getElementById("t-list").classList.toggle("on", tab === "due" || tab === "all");
-    document.getElementById("t-paper").classList.toggle("on", tab === "paper");
-    if (tab === "done") { document.getElementById("t-list").classList.add("on"); tab = "all"; DT.toast("练会的 23 道，这里先显示没过的"); }
-    render();
+    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); tab = b.dataset.t;
+    $("#t-list").classList.toggle("on", tab !== "paper"); $("#t-paper").classList.toggle("on", tab === "paper"); $(".page").classList.toggle("no-side", tab === "paper");
+    if (tab !== "paper") { BK.clear(); pg.reset(); head(); render(); }
   }));
+  // 练习卷
+  function addPaper(n, k) { $("#pb").insertAdjacentHTML("afterbegin", `<tr><td class="t2"><b>${n}</b><small>刚出的 · 混合 · 不限次数</small></td><td class="hm">${k} 道</td><td class="hm mfg">还没做过</td><td class="r"><a class="btn btn-primary btn-xs" href="paper.html">开始</a></td></tr>`); $("#pN").textContent = `共 ${$("#pb").children.length} 张`; $('#tabs [data-t="paper"] em').textContent = $("#pb").children.length; DT.flash($("#pb").firstElementChild); }
+  $("#newPaper").addEventListener("click", () => DT.sheet({ title: "让导师出一张新卷子", sub: "按你的错法出题，做完自动批改，错的收进错题本。", foot: '<span class="l">大约半分钟出好</span><button type="button" class="btn btn-outline btn-sm" data-close>先不出</button><button type="button" class="btn btn-primary btn-sm" id="npGo">出这张卷子</button>',
+    body: '<div><label class="flabel" for="np1">考哪些</label><input class="field" id="np1" placeholder="比如：两个重要极限和等价无穷小"><div class="ferr" id="np1e"></div></div><div><span class="flabel">几道题</span><div class="seg"><button type="button" data-n="5">5 道</button><button type="button" class="on" data-n="10">10 道</button><button type="button" data-n="15">15 道</button></div></div><div><span class="flabel">多难</span><div class="seg"><button type="button">比我现在容易</button><button type="button" class="on">差不多</button><button type="button">难一点</button></div></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" checked>混进 3 道到期的错题</label>',
+    onOpen: (d) => $("#npGo", d.el).addEventListener("click", () => { const i = $("#np1", d.el), v = i.value.trim(); if (!v) { $("#np1e", d.el).textContent = "写一下考哪些知识点"; i.setAttribute("aria-invalid", "true"); i.focus(); return; } const k = d.el.querySelector(".seg .on").dataset.n; d.close(); DT.task(`出卷子「${v.slice(0, 12)}」`, { done: `「${v.slice(0, 12)}」出好了，${k} 道`, href: "paper.html", act: "去做" }); document.addEventListener("dt:taskdone", () => addPaper(DT.esc(v), k), { once: true }); }) }));
+  $("#impQ").addEventListener("click", () => DT.sheet({ title: "导入题目", sub: "拍照、截图或选文件，导师认出题目，归到知识点。", foot: '<button type="button" class="btn btn-outline btn-sm" data-close>先不导</button><button type="button" class="btn btn-primary btn-sm" id="iqGo">导入</button>', body: '<div class="drop-z" id="dz"><b style="display:block;color:var(--fg);font-size:15px">把照片或文件拖到这里</b>JPG、PNG、PDF，一次最多 20 张<div style="margin-top:12px"><button type="button" class="btn btn-outline btn-sm" id="pick">选文件</button></div></div><div id="got"></div><div><label class="flabel" for="iqs">放进科目</label><select class="field" id="iqs"><option>让导师自己分</option><option>高等数学</option><option>线性代数</option><option>概率论</option></select></div>',
+    onOpen: (d) => { const z = $("#dz", d.el), got = $("#got", d.el); let n = 0; const add = (k) => { n = k; got.innerHTML = `<div class="notice" style="margin:0"><span>选了 <b>${k} 张</b>，大约能认出 ${k * 3} 道题</span></div>`; }; ["dragenter", "dragover"].forEach((t) => z.addEventListener(t, (e) => { e.preventDefault(); z.classList.add("over"); })); ["dragleave", "drop"].forEach((t) => z.addEventListener(t, (e) => { e.preventDefault(); z.classList.remove("over"); })); z.addEventListener("drop", (e) => add(e.dataTransfer.files.length || 1)); $("#pick", d.el).addEventListener("click", () => add(2)); $("#iqGo", d.el).addEventListener("click", () => { if (!n) return DT.replay(z, "nudge", 340); d.close(); DT.task(`认 ${n} 张照片里的题`, { done: `认出 ${n * 3} 道题，归到了 2 个知识点`, href: "mistakes.html#all" }); }); } }));
   // 地址尾巴直达页签（#paper 等）；已在本页时地址变了也响应
-  const fromHash = () => { const b = document.querySelector(`#tabs [data-t="${location.hash.slice(1)}"]`); if (b) b.click(); };
+  const fromHash = () => { const b = document.querySelector(`#tabs [data-t="${location.hash.slice(1)}"]`); if (b && !b.classList.contains("on")) b.click(); };
   window.addEventListener("hashchange", fromHash);
+  window.FB = DT.filters($("#bar"), () => { pg.reset(); render(); });
   document.getElementById("startRv").addEventListener("click", () => { document.querySelector('#tabs [data-t="due"]').click(); const f = Q.find((y) => y.due && !y.done); pick(f.id, true); setTimeout(() => det.querySelector("#ans")?.focus(), 60); });
-  document.addEventListener("keydown", (e) => {
-    if (!["ArrowDown", "ArrowUp"].includes(e.key) || e.target.closest("input,textarea,select")) return;
-    const ids = [...tb.querySelectorAll("tr[data-id]")].map((t) => +t.dataset.id), i = ids.indexOf(sel);
-    const n = ids[Math.max(0, Math.min(ids.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))]; if (n) { e.preventDefault(); pick(n, true); }
-  });
   render();
   fromHash();
 </script>

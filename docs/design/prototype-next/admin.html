@@ -6,39 +6,42 @@
 <title>平台管理 · DeepTutor</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/ui.css">
 <style>
   .tv { display: none; } .tv.on { display: block; }
   .prev { background: var(--muted-2); border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; font-size: 13px; line-height: 1.7; color: var(--fg-2); }
-  .chk { display: grid; gap: 8px; font-size: 13px; }
-  .chk label { display: flex; gap: 8px; align-items: center; }
+  .cks { display: grid; gap: 8px; font-size: 13px; }
+  .cks label { display: flex; gap: 8px; align-items: center; }
 </style>
 </head>
-<body data-page="admin" data-crumb="管理|平台管理" data-ctx="平台管理">
+<body data-page="admin" data-crumb="管理|平台管理" data-ctx="平台管理" data-state="ready" data-empty="没有等审核的|作者提交新内容或改动后会出现在这里，你也会收到通知。" data-err="没加载出来|网络断了一下，已上架的内容和账号都不受影响。重试一次通常就好。">
 <div class="page">
   <main class="pmain">
     <div class="ph">
-      <div class="ph-t"><h1>平台管理</h1><div class="lsum"><span>等审核<b>3</b></span><span>账号<b>412</b></span><span>今天 AI 用量<b>71%</b></span></div></div>
-      <div class="ph-act"><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+      <div class="ph-t"><h1>平台管理</h1><div class="lsum"><span>等审核<b id="n1">3</b></span><span>账号<b id="n2">412</b></span><span>今天 AI 用量<b>71%</b></span></div></div>
+      <div class="ph-act"><button type="button" class="ib line" id="rf" aria-label="刷新"><i data-i="refresh"></i></button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
     </div>
-    <div class="tabs" id="tabs"><button class="on" data-t="review">审核上架 <em>3</em></button><button data-t="users">账号 <em>412</em></button><button data-t="tags">分类与标签</button><button data-t="quota">AI 用量</button></div>
+    <div class="tabs" id="tabs" data-hash><button class="on" data-t="review">审核上架 <em>3</em></button><button data-t="users">账号 <em>412</em></button><button data-t="tags">分类与标签</button><button data-t="quota">AI 用量</button></div>
 
     <div class="tv on" id="t-review">
-      <div class="toolbar"><div class="seg"><button class="on">等审核</button><button>已通过</button><button>退回的</button></div><label class="fsearch"><i data-i="search"></i><input placeholder="搜名称或作者" aria-label="搜索"></label></div>
-      <div class="tblwrap"><table class="tbl"><thead><tr><th>内容</th><th class="hm">作者</th><th class="hm">类型</th><th class="hm">提交</th><th class="r">情况</th></tr></thead><tbody id="tb"></tbody></table><div class="tfoot"><span>共 3 项</span><span>管平台，不管人怎么学</span></div></div>
+      <div class="toolbar" id="bar1"><div class="seg" id="rs" data-own><button type="button" class="on" data-v="wait">等审核</button><button type="button" data-v="ok">已通过</button><button type="button" data-v="no">退回的</button></div><label class="fsearch"><i data-i="search"></i><input id="rq" data-f="搜索" placeholder="搜名称或作者" aria-label="搜索"></label></div>
+      <div class="tblwrap" data-st="ready"><table class="tbl"><thead id="rth"><tr><th>内容</th><th class="hm">作者</th><th class="hm">类型</th><th class="hm" data-sort="d">提交</th><th class="r">情况</th></tr></thead><tbody id="tb"></tbody></table><div class="tfoot" id="rft"></div></div>
     </div>
     <div class="tv" id="t-users">
-      <div class="toolbar"><select class="fsel" aria-label="角色"><option>全部角色</option><option>管理员</option><option>学习者</option></select><label class="fsearch"><i data-i="search"></i><input placeholder="搜名字或邮箱" aria-label="搜索"></label></div>
-      <div class="tblwrap"><table class="tbl"><thead><tr><th>账号</th><th>角色</th><th class="hm">做的内容</th><th class="hm">最近登录</th><th class="r"></th></tr></thead><tbody>
-        <tr><td class="t2"><b>林知远</b><small>lin@example.com</small></td><td><span class="tag tag-acc">管理员</span></td><td class="hm">0</td><td class="hm">刚刚</td><td class="r"><button class="btn btn-ghost btn-xs">改角色</button></td></tr>
-        <tr><td class="t2"><b>王一舟</b><small>wang@example.com</small></td><td><span class="tag">学习者</span></td><td class="hm">3</td><td class="hm">今天</td><td class="r"><button class="btn btn-ghost btn-xs">改角色</button></td></tr>
-        <tr><td class="t2"><b>周小满</b><small>zhou@example.com</small></td><td><span class="tag">学习者</span></td><td class="hm">0</td><td class="hm">昨天</td><td class="r"><button class="btn btn-ghost btn-xs">改角色</button></td></tr>
-      </tbody></table><div class="tfoot"><span>共 412 个账号 · 只有管理员和学习者两种</span><span>上一页 · 1 / 21 · 下一页</span></div></div>
+      <div class="toolbar" id="bar2"><select class="fsel" id="ur" data-f="角色" aria-label="角色"><option value="">全部角色</option><option>管理员</option><option>学习者</option></select><select class="fsel" id="ua" data-f="AI" aria-label="AI"><option value="">AI 开没开都看</option><option value="1">开通了 AI</option><option value="0">没开通 AI</option></select><label class="fsearch"><i data-i="search"></i><input id="uq" data-f="搜索" placeholder="搜名字或邮箱" aria-label="搜索"></label></div>
+      <div class="tblwrap" id="uw"><table class="tbl"><thead id="uth"></thead><tbody id="utb"></tbody></table><div class="tfoot" id="uft"></div></div>
     </div>
-    <div class="tv" id="t-tags"><section class="panel"><div class="panel-h"><h3>科目</h3><button class="btn btn-outline btn-xs">加一个科目</button></div><div class="panel-b" style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag">高等数学 · 48</span><span class="tag">线性代数 · 22</span><span class="tag">概率论 · 19</span><span class="tag">英语 · 31</span><span class="tag">编程 · 19</span></div></section></div>
-    <div class="tv" id="t-quota"><section class="panel"><div class="panel-h"><h3>每人每天的 AI 用量</h3></div><div class="panel-b" style="display:grid;gap:12px;max-width:520px"><label class="flabel" for="qv" style="margin:0">每人每天大约能问</label><select class="field" id="qv"><option>50 个问题</option><option selected>80 个问题</option><option>120 个问题</option></select><p class="mfg" style="font-size:13px">每天 6 点恢复。用完的人会看到说明，不会突然报错。</p><button class="btn btn-primary btn-sm" style="justify-self:start" onclick="DT.toast('保存了')">保存</button></div></section></div>
+    <div class="tv" id="t-tags"><section class="panel"><div class="panel-h"><h3>科目<span class="note">点名字改名；数字是用了它的内容</span></h3><button type="button" class="btn btn-outline btn-xs" id="tgA"><i data-i="plus"></i>加一个科目</button></div><div class="panel-b" id="tgs" style="display:flex;gap:8px;flex-wrap:wrap"></div></section></div>
+    <div class="tv" id="t-quota">
+      <div class="readout"><div><div class="l">今天用了</div><div class="v">71%</div><div class="d">全平台，明早 6 点恢复</div></div><div><div class="l">今天问过的人</div><div class="v">186<small>人</small></div><div class="d">占开通的 46%</div></div><div><div class="l">用完的人</div><div class="v">4<small>人</small></div><div class="d">昨天 7 人</div></div><div><div class="l">平均每人</div><div class="v">21<small>个问题</small></div><div class="d">上限 80 个</div></div></div>
+      <section class="panel"><div class="panel-h"><h3>每天问了多少<span class="note" id="qN"></span></h3><div id="qr"></div></div><div id="qc"></div></section>
+      <section class="panel"><div class="set-row" id="set-quota"><div><b>每人每天大约能问<span class="tag tag-acc mod">改过</span></b><small>每天 6 点恢复。用完的人会看到说明，不会突然报错。</small></div><div class="sc"><select class="fsel" id="qv" aria-label="每人每天能问多少"><option>50 个问题</option><option selected>80 个问题</option><option>120 个问题</option></select></div></div>
+        <div class="set-row" id="set-newai"><div><b>新账号自动开通 AI<span class="tag tag-acc mod">改过</span></b><small>关掉后，新注册的人能学课程、做题，不能问导师，要在「账号」里逐个开通。</small></div><div class="sc"><button type="button" class="sw" role="switch" aria-checked="true" id="nai" aria-label="新账号自动开通 AI"></button></div></div></section>
+    </div>
   </main>
   <aside class="side detail" id="det" aria-label="审核详情"></aside>
 </div>
+<script src="assets/ui.js"></script>
 <script src="assets/shell.js"></script>
 <script>
   const I = DT.I;
@@ -47,26 +50,75 @@
     { n: "极限计算专项", by: "王一舟", k: "学习路线", t: "今天", s: '<span class="tag">改了第 4 关</span>', d: "更新：洛必达法则一关加了 2 道例题。", p: "第 4 关　洛必达法则：0/0 型和 ∞/∞ 型可以分子分母分别求导……" },
     { n: "Python 入门 7 天", by: "陈默", k: "课程", t: "12 月 20 日", s: '<span class="tag tag-acc">新内容</span>', d: "7 节，每节一个小练习。", p: "第 1 天　变量和打印……" },
   ];
-  const tb = document.getElementById("tb"), det = document.getElementById("det");
-  tb.innerHTML = R.map((r, i) => `<tr class="click" data-i="${i}"><td class="t2"><b>${r.n}</b><small>${r.d}</small></td><td class="hm">${r.by}</td><td class="hm"><span class="tag">${r.k}</span></td><td class="hm nowrap">${r.t}</td><td class="r">${r.s}</td></tr>`).join("");
+  const $ = DT.$, tb = $("#tb"), det = $("#det"); let sel = 0, rs = "wait"; R.forEach((r, i) => Object.assign(r, { v: "wait", d: [1, 0, 2][i] }));
+  [["概率论基础：条件概率", "陈思", "课程", "12 月 18 日"], ["考研英语长难句", "周明", "课程", "12 月 16 日"], ["线性代数：从矩阵到特征值", "李安", "学习路线", "12 月 12 日"]].forEach(([n, by, k, t], i) => R.push({ n, by, k, t, v: "ok", d: 4 + i * 3, s: '<span class="tag tag-ok">已通过</span>', d2: "", p: "第 1 节……" })); R.push({ n: "七天背完单词", by: "刘洋", k: "课程", t: "12 月 15 日", v: "no", d: 7, s: '<span class="tag">退回了</span>', p: "第 1 天……", why: "第 2 天和第 5 天放了外部网课的二维码，去掉后再提交。" });
+  R.forEach((r) => (r.desc = r.d2 != null || r.why ? r.why || "审核过，已上架" : r.d));
+  const DS = ["10 讲，从「矩阵在做什么」讲到对角化，每讲 3 道题。", "更新：洛必达法则一关加了 2 道例题。", "7 节，每节一个小练习。"]; DS.forEach((d, i) => (R[i].desc = d));
+  const rp = DT.pager($("#rft"), { key: "review", unit: "项", note: "管平台，不管人怎么学", onPage: () => render() }), rsrt = DT.sorter($("#rth"), (r) => -r.d, () => render());
+  function render(flash) {
+    const q = $("#rq").value.trim(), n = R.filter((r) => r.v === "wait").length; DT.setNum($("#n1"), n); $('#tabs [data-t="review"] em').textContent = n;
+    const L = rp.slice(rsrt(R.filter((r) => r.v === rs && (!q || (r.n + r.by).includes(q))))); if (!L.includes(R[sel])) sel = R.indexOf(L[0]);
+    tb.innerHTML = L.map((r) => `<tr class="click ${R[sel] === r ? "sel" : ""}" data-i="${R.indexOf(r)}"><td class="t2"><b>${r.n}</b><small>${r.desc}</small></td><td class="hm mc">${r.by}</td><td class="hm"><span class="tag">${r.k}</span></td><td class="hm nowrap">${r.t}</td><td class="r">${r.s}</td></tr>`).join("") || `<tr><td colspan="5"><div class="empty" style="padding:40px 0"><div class="ei">${I(q ? "search" : "check")}</div><b>${q ? `没找到「${DT.esc(q)}」` : rs === "wait" ? "都审完了" : "这里还没有内容"}</b><p>${q ? "换个名称或作者试试。" : rs === "wait" ? "作者再提交时会通知你。" : "审过的内容会出现在这里。"}</p></div></td></tr>`;
+    tb.querySelectorAll("tr[data-i]").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true))); sel >= 0 ? pick(sel) : (det.innerHTML = ""); if (flash != null) DT.flash($(`tr[data-i="${flash}"]`, tb));
+  }
   function pick(i, user) {
-    const r = R[i]; tb.querySelectorAll("tr").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
+    sel = i; const r = R[i]; tb.querySelectorAll("tr").forEach((tr) => tr.classList.toggle("sel", +tr.dataset.i === i));
     det.innerHTML = `<div class="dhead"><div class="t"><h2>${r.n}</h2><span style="display:flex;gap:6px">${r.s}<button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div><div class="m">${r.k} · ${r.by} · ${r.t} 提交</div></div>
       <div class="dsec"><h4>内容预览</h4><div class="prev">${r.p}</div><a class="btn btn-outline btn-xs" style="margin-top:10px" href="study.html?review=1#course">打开完整内容</a></div>
-      <div class="dsec"><h4>看一遍<small>只看内容，不看作者是谁</small></h4><div class="chk"><label><input type="checkbox" checked>内容和学习有关</label><label><input type="checkbox" checked>没有广告和外部引流</label><label><input type="checkbox">题目答案核对过</label></div></div>
-      <div class="dsec"><h4>退回时写原因</h4><textarea class="field" rows="3" placeholder="作者会看到这段话，写清楚要改哪里"></textarea></div>
-      <div class="dsec"><div class="dacts"><button class="btn btn-primary btn-sm" data-t="通过了，已上架">通过并上架</button><button class="btn btn-outline btn-sm" data-t="退回了，作者会收到原因">退回</button></div></div>`;
-    det.querySelector(".dclose").addEventListener("click", () => document.body.classList.remove("sheet-on"));
-    det.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
+      ${r.v !== "wait" ? `<div class="dsec"><h4>${r.v === "ok" ? "审核结果" : "退回的原因"}</h4><p style="font-size:13px;color:var(--fg-2)">${r.why || "通过，已在学习市场上架。"}</p></div><div class="dsec"><div class="dacts">${r.v === "ok" ? '<button class="btn btn-outline btn-xs" id="off">从市场下架</button>' : '<button class="btn btn-outline btn-xs" id="re">放回等审核</button>'}</div></div>`
+      : `<div class="dsec"><h4>看一遍<small id="ckN"></small></h4><div class="cks">${["内容和学习有关", "没有广告和外部引流", "题目答案核对过"].map((t, k) => `<label><input type="checkbox" data-c ${(r.ck ||= [1, 1, 0])[k] ? "checked" : ""}>${t}</label>`).join("")}</div></div>
+      <div class="dsec"><h4>退回时写原因<small>作者会看到这段话</small></h4><textarea class="field" rows="3" id="why" placeholder="写清楚要改哪里"></textarea><div class="ferr" id="whyE"></div></div>
+      <div class="dsec"><div class="dacts"><button class="btn btn-primary btn-sm" id="pass">通过并上架</button><button class="btn btn-outline btn-sm" id="rej">退回</button></div></div>`}`;
+    const q = (x) => det.querySelector(x), move = (v, s, msg, why) => { const was = [r.v, r.s, r.why]; r.v = v; r.s = s; r.why = why; DT.closeSheet(); render(); DT.undo(msg, () => { [r.v, r.s, r.why] = was; sel = i; render(i); }); };
+    const ck = () => { r.ck = [...det.querySelectorAll("[data-c]")].map((x) => x.checked); const n = r.ck.filter(Boolean).length; if (q("#ckN")) q("#ckN").textContent = n === 3 ? "都看过了" : `还差 ${3 - n} 项`; if (q("#pass")) q("#pass").disabled = n < 3; }; ck();
+    det.querySelectorAll("[data-c]").forEach((c) => c.addEventListener("change", ck));
+    q("#pass")?.addEventListener("click", () => move("ok", '<span class="tag tag-ok">已通过</span>', `「${r.n}」通过了，已上架`));
+    q("#rej")?.addEventListener("click", () => { const v = q("#why").value.trim(); if (!v) { q("#whyE").textContent = "写一下原因，作者才知道改哪里"; q("#why").setAttribute("aria-invalid", "true"); q("#why").focus(); return; } move("no", '<span class="tag">退回了</span>', "退回了，作者会收到原因", DT.esc(v)); });
+    q("#re")?.addEventListener("click", () => move("wait", '<span class="tag">重新看</span>', "放回等审核了"));
+    q("#off")?.addEventListener("click", async () => { if (await DT.confirm({ title: `从学习市场下架「${r.n}」？`, body: "新的人看不到也加不了。", consequences: ["已加入的人可以接着学完", "作者会收到通知，改好能重新提交"], ok: "下架", danger: false })) move("no", '<span class="tag">下架了</span>', "下架了", "管理员下架"); });
     if (user) DT.openSheet();
   }
-  tb.querySelectorAll("tr").forEach((tr) => tr.addEventListener("click", () => pick(+tr.dataset.i, true)));
-  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
-    document.querySelectorAll(".tv").forEach((v) => v.classList.toggle("on", v.id === "t-" + b.dataset.t));
-    document.querySelector(".page").classList.toggle("no-side", b.dataset.t !== "review");
-  }));
-  pick(0);
+  $("#rs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b || b.dataset.v === rs) return; rs = b.dataset.v; $("#rs").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); rp.reset(); DT.reload(render, tb, det); });
+  DT.filters($("#bar1"), () => { rp.reset(); render(); });
+
+  /* 账号：412 个，真分页；改角色、开关 AI 能撤销；勾选后批量开通逐个显示结果 */
+  const A1 = ["林", "王", "周", "陈", "李", "赵", "沈", "顾", "许", "苏", "叶", "唐", "江"], A2 = ["知远", "一舟", "小满", "默", "安", "一帆", "知夏", "言", "可", "木", "青", "果", "屿", "词", "露", "川", "遥"];
+  const U = Array.from({ length: 412 }, (_, i) => ({ id: String(i), n: i === 0 ? "林知远" : i === 1 ? "王一舟" : i === 2 ? "周小满" : A1[(i * 5) % 13] + A2[(i * 7) % 17], e: i === 0 ? "lin@example.com" : i === 1 ? "wang@example.com" : i === 2 ? "zhou@example.com" : `u${1000 + i}@example.com`, r: i === 0 || i === 57 ? "管理员" : "学习者", c: i === 1 ? 3 : i % 19 === 5 ? 1 : 0, ai: i % 7 !== 6, d: i }));
+  const uw = $("#uw"), utb = $("#utb");
+  const UB = DT.bulk(uw, { unit: "个账号", actions: [
+    { label: "开通 AI", icon: "spark", run: (ids, clear) => DT.runBatch(ids.map((i) => U[+i]), { title: "给这些账号开通 AI", unit: "个", name: (u) => u.n, each: (u) => { if (u.ai) return "本来就开着"; u.ai = true; return "开通了"; }, ms: 180, onDone: (l) => { clear(); users(); if (l.length) DT.toast(`${l.length} 个账号处理完了`); } }) },
+    { label: "关掉 AI", icon: "lock", run: (ids, clear) => { const l = ids.map((i) => U[+i]).filter((u) => u.ai); l.forEach((u) => (u.ai = false)); clear(); users(); DT.undo(`关掉了 ${l.length} 个账号的 AI`, () => { l.forEach((u) => (u.ai = true)); users(); }); } }] });
+  $("#uth").innerHTML = `<tr>${UB.head}<th>账号</th><th class="hm">角色</th><th>AI</th><th class="r hm" data-sort="c">做的内容</th><th class="hm" data-sort="d">最近登录</th><th class="r"></th></tr>`;
+  const up = DT.pager($("#uft"), { key: "users", unit: "个账号", note: "只有管理员和学习者两种", keys: false, onPage: () => users() }), us = DT.sorter($("#uth"), (u, k) => (k === "d" ? -u.d : u.c), () => users());
+  function users(flash) {
+    const r = $("#ur").value, a = $("#ua").value, q = $("#uq").value.trim(), L = up.slice(us(U.filter((u) => (!r || u.r === r) && (a === "" || (a === "1") === u.ai) && (!q || (u.n + u.e).includes(q)))));
+    utb.innerHTML = L.map((u) => `<tr data-i="${u.id}">${UB.cell(u.id, u.n)}<td><span class="nm"><span class="avatar">${u.n[0]}</span><span class="t2"><b>${u.n}</b><small>${u.e}</small></span></span></td><td class="hm mc"><span class="tag ${u.r === "管理员" ? "tag-acc" : ""}">${u.r}</span></td><td class="hm"><span style="display:inline-flex;gap:8px;align-items:center"><button type="button" class="sw" role="switch" aria-checked="${u.ai}" data-ai1="${u.id}" aria-label="${u.n}的 AI"></button><span class="mfg" style="font-size:13px">${u.ai ? "开通了" : "没开通"}</span></span></td><td class="r hm">${u.c || '<span class="mfg">—</span>'}</td><td class="hm nowrap">${u.d === 0 ? "刚刚" : u.d < 60 ? "今天" : u.d < 130 ? "昨天" : `${Math.ceil(u.d / 30)} 天前`}</td><td class="r"><span class="rowact"><button type="button" class="ib" data-m="${u.id}" aria-label="${u.n}的更多操作" aria-haspopup="menu">${I("more")}</button></span></td></tr>`).join("") || `<tr><td colspan="7"><div class="empty" style="padding:40px 0"><div class="ei">${I("search")}</div><b>没有符合条件的账号</b><p>换个名字或邮箱试试。</p><div class="acts"><button type="button" class="btn btn-outline btn-sm" onclick="FU.clear()">清除筛选</button></div></div></td></tr>`;
+    UB.sync(); if (flash != null) DT.flash($(`tr[data-i="${flash}"]`, utb));
+  }
+  utb.addEventListener("click", (e) => {
+    const s = e.target.closest("[data-ai1]"), m = e.target.closest("[data-m]");
+    if (s) { const u = U[+s.dataset.ai1]; u.ai = !u.ai; s.setAttribute("aria-checked", u.ai); s.nextElementSibling.textContent = u.ai ? "开通了" : "没开通"; DT.undo(`${u.ai ? "开通了" : "关掉了"}${u.n}的 AI`, () => { u.ai = !u.ai; users(u.id); }); }
+    if (m) { const u = U[+m.dataset.m], ad = u.r === "管理员"; DT.menu(m, [{ label: ad ? "改成学习者" : "改成管理员", icon: ad ? "user" : "admin", onClick: async () => { if (!ad && !(await DT.confirm({ title: `让${u.n}当管理员？`, body: "管理员能审核上架、下架内容、管账号和 AI 用量。", consequences: ["看不到学习者私下的学习、聊天和笔记", "随时能改回学习者"], ok: "设成管理员", danger: false }))) return; if (ad && u.d === 0) return DT.warn("不能把自己改成学习者，请别的管理员来改"); u.r = ad ? "学习者" : "管理员"; users(u.id); DT.undo(`${u.n}现在是${u.r}`, () => { u.r = ad ? "管理员" : "学习者"; users(u.id); }); } }, { label: "发重设密码的链接", icon: "lock", onClick: () => DT.toast(`发到 ${u.e} 了`) }, { label: "复制邮箱", icon: "copy", onClick: () => DT.copy(u.e) }, { sep: 1 }, { label: "停用账号", icon: "x", danger: 1, onClick: async () => { if (u.d === 0) return DT.warn("不能停用自己"); if (await DT.confirm({ title: `停用${u.n}的账号？`, body: "停用后这个人登录不了。", consequences: ["学习记录、错题和笔记都保留", u.c ? `做的 ${u.c} 门内容仍在学习市场` : "随时能重新启用"], ok: "停用账号" })) DT.toast(`停用了${u.n}的账号`); } }]); }
+  });
+  window.FU = DT.filters($("#bar2"), () => { up.reset(); users(); }); users();
+
+  /* 科目标签 */
+  const TG = [["高等数学", 48], ["线性代数", 22], ["概率论", 19], ["英语", 31], ["编程", 19]];
+  function tags(f) { $("#tgs").innerHTML = TG.map(([n, c], i) => `<span class="fchip" data-i="${i}"><button type="button" style="width:auto;color:inherit;border-radius:6px" data-e="${i}">${DT.esc(n)}</button><span class="k">${c}</span><button type="button" data-x="${i}" aria-label="删掉${n}">${I("x")}</button></span>`).join(""); if (f != null) DT.flash($(`#tgs [data-i="${f}"]`)); }
+  const editTag = (i) => { const d = DT.dialog({ title: i == null ? "加一个科目" : "改名", body: `<label class="flabel" for="tgn">名字</label><input class="field" id="tgn" value="${i == null ? "" : DT.esc(TG[i][0])}" placeholder="比如：大学物理"><div class="ferr"></div>`, actions: [{ label: i == null ? "先不加" : "先不改" }, { label: i == null ? "加上" : "改好", kind: "primary", onClick: () => { const v = $("#tgn").value.trim(), e = d.body.querySelector(".ferr"); if (!v) { e.textContent = "写一个名字"; return false; } if (TG.some((t, k) => t[0] === v && k !== i)) { e.textContent = `已经有「${v}」了`; return false; } if (i == null) TG.push([v, 0]); else TG[i][0] = v; tags(i ?? TG.length - 1); DT.toast(i == null ? `加上「${v}」了` : "改好了"); } }] }); $("#tgn").addEventListener("keydown", (e) => e.key === "Enter" && d.button(1).click()); };
+  $("#tgA").addEventListener("click", () => editTag()); $("#tgs").addEventListener("click", (e) => { const x = e.target.closest("[data-x]"), b = e.target.closest("[data-e]"); if (b) editTag(+b.dataset.e); if (x) { const i = +x.dataset.x, t = TG[i]; if (t[1]) return DT.warn(`还有 ${t[1]} 门内容用着「${t[0]}」，先把它们换到别的科目`); TG.splice(i, 1); tags(); DT.undo(`删了「${t[0]}」`, () => { TG.splice(i, 0, t); tags(i); }); } }); tags();
+
+  /* AI 用量 */
+  const qc = DT.stack($("#qc"), {}), paintQ = (r) => { const n = Math.max(7, Math.min(62, r.days)); $("#qN").textContent = r.days < 7 ? "近 7 天" : r.label; qc.set({ unit: "个", series: [{ n: "问导师", c: "var(--s-calc)" }, { n: "出题和讲解", c: "var(--s-linalg)" }, { n: "整理资料", c: "var(--s-prob)" }], rows: Array.from({ length: n }, (_, i) => { const d = new Date(+r.b - (n - 1 - i) * 864e5), k = d.getDate(), t = i === n - 1 && k === 22; return { label: t ? "今天" : `${d.getMonth() + 1}/${k}`, now: t, full: `${d.getMonth() + 1} 月 ${k} 日`, v: [1900 + ((k * 137) % 900), 700 + ((k * 89) % 500), 120 + ((k * 53) % 260)] }; }) }); };
+  const qr = DT.timeRange($("#qr"), { quick: ["7d", "30d"], value: "7d", onChange: (r) => DT.reload(() => paintQ(r), $("#qc")) }); paintQ(qr.value);
+  const sv = DT.savebar({ onSave: () => { base = [$("#qv").value, $("#nai").getAttribute("aria-checked")]; mark(); }, onDiscard: () => { $("#qv").value = base[0]; $("#nai").setAttribute("aria-checked", base[1]); mark(); } }); let base = [$("#qv").value, "true"];
+  const mark = () => { const a = $("#qv").value !== base[0], b = $("#nai").getAttribute("aria-checked") !== base[1]; $("#set-quota").classList.toggle("changed", a); $("#set-newai").classList.toggle("changed", b); sv.set("q", a, "每人每天能问多少"); sv.set("n", b, "新账号自动开通"); };
+  $("#qv").addEventListener("change", mark); DT.sw($("#nai"), mark);
+
+  const showTab = (t) => { document.querySelectorAll(".tv").forEach((v) => v.classList.toggle("on", v.id === "t-" + t)); document.querySelector(".page").classList.toggle("no-side", t !== "review"); };
+  document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b)); showTab(b.dataset.t); }));
+  $("#rf").addEventListener("click", (e) => { const b = e.currentTarget; b.disabled = true; b.innerHTML = '<span class="spin"></span>'; DT.reload(() => { render(); users(); b.disabled = false; b.innerHTML = I("refresh"); }); });
+  render(); const h0 = location.hash.slice(1); if (h0 && $(`#tabs [data-t="${h0}"]`)) $(`#tabs [data-t="${h0}"]`).click();
 </script>
 </body>
 </html>

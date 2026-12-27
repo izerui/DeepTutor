@@ -6,9 +6,10 @@
 <title>问导师 · DeepTutor</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/ui.css">
 <style>
   .pmain { display: flex; flex-direction: column; padding: 0; overflow: hidden; }
-  .chead { padding: 16px 20px 0; }
+  .chead { padding: 14px 20px 12px; border-bottom: 1px solid var(--border-soft); }
   .chat { flex: 1; overflow: auto; min-height: 0; }
   .chat .thread { max-width: 780px; margin: 0 auto; padding: 20px 20px 24px; font-size: 15px; }
   .chat .msg .bd { padding: 12px 16px; }
@@ -19,17 +20,23 @@
   .cbar { max-width: 780px; width: 100%; margin: 0 auto; padding: 0 20px 16px; }
   .cbar .composer textarea { height: 56px; font-size: 15px; }
   .ctx { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
-  .conv { display: block; padding: 10px 20px; border-bottom: 1px solid var(--border-soft); cursor: pointer; }
+  .conv { position: relative; transition: background-color .15s var(--ease); display: block; padding: 10px 20px; border-bottom: 1px solid var(--border-soft); cursor: pointer; }
   .conv:hover { background: var(--muted-2); }
   .conv.sel { background: var(--accent); box-shadow: inset 3px 0 0 var(--primary); }
   .conv b { display: block; font-weight: 500; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .conv small { font-size: 12px; color: var(--mfg); display: flex; gap: 6px; align-items: center; }
+  .conv .ib { position: absolute; right: 10px; top: 12px; width: 28px; height: 28px; opacity: 0; } .conv:is(:hover, :focus-within) .ib, .conv .ib[aria-expanded="true"] { opacity: 1; background: var(--card); } .conv:has(.ib:hover) { background: var(--muted-2); }
+  .down { position: absolute; left: 50%; bottom: 12px; transform: translate(-50%, 8px); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease), transform .2s var(--ease); border-radius: 999px; } .down.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+  .cwrap { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+  .msg .tools .ib { width: 30px; height: 30px; }
+  .cbar .composer.over { border-color: var(--primary); background: var(--accent-2); }
+  .at { padding: 4px; width: 320px; } .steps3 { display: grid; gap: 6px; font-size: 13px; color: var(--mfg); } .steps3 span { display: flex; gap: 8px; align-items: center; } .steps3 .ic { width: 14px; height: 14px; color: var(--ok); }
   .grpt { padding: 8px 20px 4px; font-size: 12px; color: var(--mfg); background: var(--muted-2); }
   .rv { display: none; } .rv.on { display: block; }
   .card2 { border: 1px solid var(--border-soft); border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-bottom: 8px; }
   @media (max-width: 640px) {
     /* 手机：页头一行放下，留出对话空间；整段收进笔记本在每条回答下面也能做 */
-    .chead { padding: 12px 16px 0; }
+    .chead { padding: 12px 16px; }
     .chead .lsum { display: none; }
     .chead .ph-act { width: 100%; flex-wrap: nowrap; }
     .chead .ph-act .fsel { flex: 1; min-width: 0; }
@@ -39,6 +46,7 @@
     .cbar .mdl { display: none; }
     .cbar .seg button { padding: 0 8px; }
   }
+  .seg.md { padding: 2px; } .seg.md button { height: 26px; font-size: 13px; }
   .card2 small { display: block; font-size: 12px; color: var(--mfg); margin-top: 2px; }
 </style>
 </head>
@@ -47,10 +55,10 @@
   <main class="pmain">
     <div class="chead"><div class="ph">
       <div class="ph-t"><h1 style="font-size:20px">sin 3x / x 为什么是 3</h1><div class="lsum"><span><span class="sdot calc"></span> 高等数学</span><span>今天 10:12</span></div></div>
-      <div class="ph-act"><select class="fsel" aria-label="和谁聊" data-ai="on"><option>导师</option><option>数学小助教（学习伙伴）</option><option>王一舟的小老师</option><option value="manage">管理学习伙伴…</option></select><button class="btn btn-outline btn-sm save" onclick="DT.toast('整段对话收进笔记本了')">收进笔记本</button><button class="btn btn-primary btn-sm" id="newC" data-ai="on"><i data-i="plus"></i>新对话</button><button class="ib line side-toggle keep" aria-label="收起或展开对话记录"></button></div>
+      <div class="ph-act"><select class="fsel" aria-label="和谁聊" data-ai="on"><option>导师</option><option>数学小助教（学习伙伴）</option><option>王一舟的小老师</option><option value="manage">管理学习伙伴…</option></select><button class="btn btn-outline btn-sm save" id="saveAll">收进笔记本</button><button class="btn btn-primary btn-sm" id="newC" data-ai="on"><i data-i="plus"></i>新对话</button><button class="ib line side-toggle keep" aria-label="收起或展开对话记录"></button></div>
     </div></div>
     <div class="chat" data-ai="off"><div class="thread" id="aiNote"></div></div>
-    <div class="chat" id="chat" data-ai="on"><div class="thread" id="thread">
+    <div class="cwrap" data-ai="on"><div class="chat" id="chat"><div class="thread" id="thread">
       <div class="msg mine"><div class="bd"><span class="quote">引用讲义「两个重要极限」：弧长是 x，竖线是 sin x</span>那 sin 3x / x 为什么是 3？代进去不也是 0/0 吗？</div></div>
       <div class="msg"><span class="who"><i data-i="tutor"></i></span><div class="bd">
         <p>是 0/0，所以要变形。关键是让分子和分母里的「那个小量」一样：</p>
@@ -58,31 +66,24 @@
         <p>令 t = 3x，x 趋于 0 时 t 也趋于 0，<span class="hl">后面那一截就是 sin t / t，趋于 1</span>。所以结果是 3 × 1 = 3。</p>
         <p style="margin-top:8px">记一个口诀：<b>sin 里面是什么，分母就凑成什么</b>。</p>
         <div class="src"><span class="tag tag-line"><i data-i="file"></i>讲义：两个重要极限</span><span class="tag tag-line"><i data-i="book"></i>你的错题：lim sin x / x</span></div>
-        <div class="tools"><button class="btn btn-ghost btn-xs" data-t="出了 3 道同类题，放进错题本的练习卷">出 3 道同类题</button><button class="btn btn-ghost btn-xs" data-t="收进笔记本了">收进笔记本</button><button class="btn btn-ghost btn-xs" data-t="正在画图">画成图</button><button class="btn btn-ghost btn-xs" data-t="换个说法讲一遍">换个说法</button></div>
+        <div class="tools"></div>
       </div></div>
       <div class="msg mine"><div class="bd">那 sin 2x / 3x 呢？</div></div>
       <div class="msg"><span class="who"><i data-i="tutor"></i></span><div class="bd">你先按口诀凑一下，写出来给我看。提示：分子是 2x，分母要凑出 2x，会多出一个什么系数？</div></div>
-    </div></div>
+    </div></div><button type="button" class="btn btn-outline btn-xs down" id="dn"><i data-i="arrowdown"></i>回到最新</button></div>
     <div class="cbar" data-ai="on"><div class="composer">
-      <div class="ctx"><span class="tag tag-acc">带上：两个重要极限</span><button class="tag tag-line" style="border-style:dashed;cursor:pointer">+ 资料</button><button class="tag tag-line" style="border-style:dashed;cursor:pointer">+ 笔记本</button></div>
+      <div class="ctx" id="cx"></div>
       <textarea id="ta" placeholder="问导师。可以粘贴题目、拖入图片，或者 @ 一份资料" aria-label="问导师"></textarea>
-      <div class="cr"><div class="seg" style="padding:2px"><button class="on" style="height:26px;font-size:13px">讲解</button><button style="height:26px;font-size:13px">出题</button><button style="height:26px;font-size:13px">联网查</button><button style="height:26px;font-size:13px">深入研究</button></div><span style="flex:1"></span><select class="fsel mdl" style="height:30px;font-size:13px" aria-label="模型"><option>通用模型</option><option>推理模型</option></select><button class="btn btn-primary btn-xs" id="send">发送</button></div>
+      <div class="cr"><div class="seg md" id="md"><button type="button" class="on">讲解</button><button type="button">出题</button><button type="button">联网查</button><button type="button">深入研究</button></div><span style="flex:1"></span><select class="fsel mdl" style="height:30px;font-size:13px" aria-label="模型"><option>通用模型</option><option>推理模型</option></select><button class="btn btn-primary btn-xs" id="send">发送</button></div>
     </div></div>
   </main>
 
   <aside class="side detail" aria-label="对话记录">
     <div class="dhead" style="padding-bottom:0"><div class="t"><h2 style="font-size:15px">对话记录</h2><button class="ib dclose" aria-label="关闭"></button></div>
-      <div class="tabs" style="margin-top:8px;border:0"><button class="on" data-r="list">全部 <em>24</em></button><button data-r="ctx">这次用到的</button></div></div>
+      <div class="tabs" style="margin-top:8px;border:0"><button class="on" data-r="list">全部 <em id="cn"></em></button><button data-r="ctx">这次用到的</button></div></div>
     <div class="rv on" id="r-list">
-      <div style="padding:10px 20px"><label class="fsearch" style="min-width:0"><i data-i="search"></i><input placeholder="搜对话" aria-label="搜对话"></label></div>
-      <div class="grpt">今天</div>
-      <div class="conv sel"><b>sin 3x / x 为什么是 3</b><small><span class="sdot calc"></span>高等数学 · 10:12</small></div>
-      <div class="conv"><b>导数和极限的关系</b><small><span class="sdot calc"></span>高等数学 · 09:50</small></div>
-      <div class="grpt">这一周</div>
-      <div class="conv"><b>特征向量为什么不唯一</b><small><span class="sdot linalg"></span>线性代数 · 周日</small></div>
-      <div class="conv"><b>条件概率和独立的区别</b><small><span class="sdot prob"></span>概率论 · 周六 · 数学小助教</small></div>
-      <div class="conv"><b>考研数学一怎么安排时间</b><small>周五</small></div>
-      <div class="conv"><b>链式法则什么时候用</b><small><span class="sdot calc"></span>高等数学 · 周四 · 王一舟的小老师</small></div>
+      <div style="padding:10px 20px"><label class="fsearch" style="min-width:0"><i data-i="search"></i><input id="cq" placeholder="搜对话" aria-label="搜对话"></label></div>
+      <div id="cl"></div>
     </div>
     <div class="rv" id="r-ctx">
       <div class="dsec"><h4>带进来的</h4><a class="card2" style="display:block" href="study.html"><b>讲义：两个重要极限</b><small>学习路线「极限与连续」第 3 关</small></a></div>
@@ -91,27 +92,75 @@
     </div>
   </aside>
 </div>
+<script src="assets/ui.js"></script>
 <script src="assets/shell.js"></script>
 <script>
   document.getElementById("aiNote").innerHTML = DT.AI_NOTE;
   document.querySelector('select[aria-label="和谁聊"]').addEventListener("change", (e) => { if (e.target.value === "manage") location.href = "partners.html"; });
   document.querySelector(".dclose").innerHTML = DT.I("close");
-  const th = document.getElementById("thread"), chat = document.getElementById("chat"), ta = document.getElementById("ta");
-  const who = `<span class="who">${DT.I("tutor")}</span>`;
-  document.getElementById("send").addEventListener("click", () => {
-    const t = ta.value.trim() || "sin 2x / 3x = 2/3 · sin 2x / 2x，所以是 2/3？";
-    th.insertAdjacentHTML("beforeend", `<div class="msg mine"><div class="bd">${t}</div></div><div class="msg wait">${who}<span class="typing" aria-label="导师正在想"><i></i><i></i><i></i></span></div>`);
-    ta.value = ""; chat.scrollTop = chat.scrollHeight;
-    setTimeout(() => { th.querySelector(".wait").outerHTML = `<div class="msg">${who}<div class="bd"><b>对，是 2/3。</b>这一类你会了。要不要把那道 lim sin x / x 的错题现在再做一次？<div class="tools"><a class="btn btn-outline btn-xs" href="mistakes.html">现在做</a><button class="btn btn-ghost btn-xs">晚点再说</button></div></div></div>`; chat.scrollTop = chat.scrollHeight; }, 1100);
+  const I = DT.I, $ = DT.$, th = $("#thread"), chat = $("#chat"), ta = $("#ta"), sd = $("#send"), dn = $("#dn"), who = `<span class="who">${I("tutor")}</span>`;
+
+  /* 每条回答下面的工具：复制、出题、收笔记、换个说法、点赞点踩 */
+  const TOOLS = `<button type="button" class="btn btn-ghost btn-xs" data-k="quiz">出 3 道同类题</button><button type="button" class="btn btn-ghost btn-xs" data-k="note">收进笔记本</button><button type="button" class="btn btn-ghost btn-xs" data-k="again">换个说法</button><span style="flex:1"></span><button type="button" class="ib" data-k="copy" aria-label="复制">${I("copy")}</button><button type="button" class="ib" data-k="good" aria-label="讲得清楚" aria-pressed="false">${I("check")}</button><button type="button" class="ib" data-k="bad" aria-label="没讲明白" aria-pressed="false">${I("x")}</button>`;
+  th.querySelector(".tools").innerHTML = TOOLS;
+  th.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return; const bd = b.closest(".bd"), k = b.dataset.k;
+    if (k === "copy") { const c = bd.cloneNode(true); c.querySelector(".tools")?.remove(); DT.copy(c.textContent.trim().replace(/\n\s+/g, "\n"), b); }
+    if (k === "quiz") DT.task("出 3 道同类题", { done: "3 道同类题出好了", href: "paper.html", act: "去做" });
+    if (k === "note") { b.disabled = true; b.textContent = "收好了"; DT.undo("收进笔记本「高等数学」了", () => { b.disabled = false; b.textContent = "收进笔记本"; }); }
+    if (k === "again") say("换个说法讲一遍", ["想象两个人赛跑，都朝 0 跑。<b>sin 3x 起步速度是 x 的 3 倍</b>，所以快到终点时，它离 0 的距离总是 x 的 3 倍，比值就是 3。"]);
+    if (k === "good" || k === "bad") { const on = b.getAttribute("aria-pressed") !== "true"; bd.querySelectorAll('[data-k="good"],[data-k="bad"]').forEach((x) => x.setAttribute("aria-pressed", x === b && on)); DT.replay(b, "bump", 320); if (on) k === "good" ? DT.toast("导师记下了，这样讲你听得懂") : say("还是没明白", ["那我们退一步。你先告诉我：<b>x = 0.1 时，sin 0.3 大约是多少？</b>不用准，说个大概。"]); }
   });
-  ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); document.getElementById("send").click(); } });
-  document.querySelectorAll("[data-t]").forEach((b) => b.addEventListener("click", () => DT.toast(b.dataset.t)));
-  document.getElementById("newC").addEventListener("click", () => { th.innerHTML = '<div class="empty"><div class="ei">' + DT.I("tutor") + '</div><b>想问什么</b><p>导师知道你学到哪、错在哪。可以直接问，也可以带上一份资料或一道错题。</p></div>'; document.querySelector(".chead h1").textContent = "新对话"; ta.focus(); });
-  document.querySelectorAll(".side .tabs button").forEach((b) => b.addEventListener("click", () => {
-    document.querySelectorAll(".side .tabs button").forEach((x) => x.classList.toggle("on", x === b));
-    document.querySelectorAll(".rv").forEach((x) => x.classList.toggle("on", x.id === "r-" + b.dataset.r));
-  }));
-  document.querySelectorAll(".conv").forEach((c) => c.addEventListener("click", () => { document.querySelectorAll(".conv").forEach((x) => x.classList.toggle("sel", x === c)); document.querySelector(".chead h1").textContent = c.querySelector("b").textContent; document.body.classList.remove("sheet-on"); }));
+
+  /* 滚动：贴着底部时跟着新内容走；往上翻了就不抢，右下给一个「回到最新」 */
+  let stick = true, stop = null; const bottom = () => (chat.scrollTop = chat.scrollHeight), near = () => chat.scrollHeight - chat.scrollTop - chat.clientHeight < 60;
+  chat.addEventListener("scroll", () => { stick = near(); dn.classList.toggle("on", !stick); }, { passive: true }); dn.addEventListener("click", () => chat.scrollTo({ top: chat.scrollHeight, behavior: DT.calm() ? "auto" : "smooth" }));
+  const mode = (on) => { sd.innerHTML = on ? I("stop") + "停下" : "发送"; sd.classList.toggle("btn-primary", !on); sd.classList.toggle("btn-outline", on); };
+  function say(q, parts, steps) {
+    if (stop) return; th.querySelector(".empty")?.remove(); const cx = CTX.filter((x) => x[1] === "file").map((x) => x[0]).join("、");
+    th.insertAdjacentHTML("beforeend", `<div class="msg mine"><div class="bd">${cx ? `<span class="quote">带上：${cx}</span>` : ""}${q}</div></div><div class="msg wait">${who}${steps ? `<div class="bd steps3"></div>` : '<span class="typing" aria-label="导师正在想"><i></i><i></i><i></i></span>'}</div>`); DT.replay([...th.querySelectorAll(".msg.mine")].pop(), "msg-in", 260); stick = true; bottom(); mode(true);
+    let tm, k = 0; const w = th.querySelector(".wait");
+    const answer = () => { const n = DT.el(`<div class="msg">${who}<div class="bd">${parts.map((p) => `<p>${p}</p>`).join("")}<div class="tools">${TOOLS}</div></div></div>`); w.replaceWith(n); const iv = setInterval(() => stick && bottom(), 50); stop = DT.type(n.querySelector(".bd"), () => { clearInterval(iv); stop = null; mode(false); if (stick) bottom(); if (!n.querySelector(".tools")) n.querySelector(".bd").insertAdjacentHTML("beforeend", `<div class="tools"><span class="mfg" style="font-size:13px;align-self:center">停在这里了</span><button type="button" class="btn btn-ghost btn-xs" data-k="go">接着说</button></div>`); }); };
+    if (steps) { const box = w.querySelector(".steps3"), next = () => { if (k) box.children[k - 1].querySelector(".spin")?.replaceWith(DT.el(I("check"))); if (k < steps.length) { box.insertAdjacentHTML("beforeend", `<span><i class="spin"></i>${steps[k++]}</span>`); if (stick) bottom(); tm = setTimeout(next, 700); } else tm = setTimeout(answer, 200); }; next(); } else tm = setTimeout(answer, DT.calm() ? 0 : 800);
+    stop = () => { clearTimeout(tm); w.remove(); stop = null; mode(false); };
+  }
+  th.addEventListener("click", (e) => { if (e.target.closest('[data-k="go"]')) { e.target.closest(".tools").remove(); say("接着说", ["好，接着刚才的：把系数提出来，剩下的就是我们认识的那个极限。"]); } });
+  sd.addEventListener("click", () => {
+    if (stop) return stop(true); const t = DT.esc(ta.value.trim() || "sin 2x / 3x = 2/3 · sin 2x / 2x，所以是 2/3？"), m = $("#md .on").textContent; ta.value = ""; grow();
+    if (m === "出题") return say(t, ["好，照这个意思出一道：<b>lim sin 4x / 5x（x→0）等于多少？</b>", "写出你的凑法，不用急着给答案。"]);
+    if (m === "联网查") return say(t, ["查了 3 个来源，说法一致：两个重要极限在近 5 年的考研数学一里考了 4 次，都是和等价无穷小一起出的。"], ["搜「两个重要极限 考研」", "读了 3 篇网页", "对了一遍说法"]);
+    if (m === "深入研究") return say(t, ["整理成了 4 部分：几何来源、严格证明、常见变形、和等价无穷小的关系。", "报告放进笔记本了，这里先说结论：<b>重要极限是等价无穷小的出处，会变形就够用。</b>"], ["把问题拆成 4 个小问题", "查你的资料和笔记", "联网对照 6 个来源", "写成报告"]);
+    say(t, ["<b>对，是 2/3。</b>这一类你会了。", "要不要把那道 lim sin x / x 的错题现在再做一次？去<a href='mistakes.html'>错题本</a>就能做。"]);
+  });
+  const grow = () => { ta.style.height = "auto"; ta.style.height = Math.min(180, Math.max(56, ta.scrollHeight)) + "px"; }; ta.addEventListener("input", grow);
+  ta.addEventListener("keydown", (e) => { if (DT.pop.isOpen(at)) return; if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!stop) sd.click(); } });
+  $("#md").addEventListener("click", () => setTimeout(() => (ta.placeholder = { 讲解: "问导师。可以粘贴题目、拖入图片，或者 @ 一份资料", 出题: "想练什么，比如：重要极限，稍难一点", 联网查: "想查什么，会带上来源", 深入研究: "想弄清楚的大问题，大约要几分钟" }[$("#md .on").textContent]), 0));
+
+  /* 带上的东西：能去掉；@ 或「+ 资料」弹出可选的 */
+  const CTX = [["两个重要极限", "now"]], SRC = [["高等数学-函数与极限.md", "file"], ["同济高等数学第七版 上册.pdf", "file"], ["笔记本 · 高等数学", "file"], ["错题：lim sin x / x", "file"], ["线性代数-第五章.pdf", "file"]], at = DT.el('<div class="at" role="listbox"></div>');
+  function ctx() { $("#cx").innerHTML = CTX.map((c, i) => `<span class="fchip" style="height:26px;font-size:12px"><span class="k">${c[1] === "now" ? "正在学" : "带上"}</span>${c[0]}<button type="button" data-x="${i}" aria-label="不带「${c[0]}」" style="width:20px;height:20px">${I("x")}</button></span>`).join("") + '<button type="button" class="tag tag-line" id="cxA" style="height:26px;border-style:dashed;cursor:pointer">＋ 资料、笔记或错题</button>'; }
+  const openAt = (q) => { const l = SRC.filter((s) => !CTX.some((c) => c[0] === s[0]) && (!q || s[0].includes(q))); at.innerHTML = l.length ? l.map((s, i) => `<div class="opt2 ${i ? "" : "act"}" role="option" data-n="${s[0]}"><span>${DT.hl(s[0], q)}</span></div>`).join("") : '<div class="msg2">没有对得上的，换个词</div>'; if (!DT.pop.isOpen(at)) DT.pop.open($(".cbar .composer"), at, { up: true }); };
+  const take = (n) => { CTX.push(SRC.find((s) => s[0] === n)); ta.value = ta.value.replace(/@[^@\s]*$/, ""); DT.pop.close(at); ctx(); ta.focus(); };
+  $("#cx").addEventListener("click", (e) => { const x = e.target.closest("[data-x]"); if (x) { const [c] = CTX.splice(+x.dataset.x, 1); ctx(); DT.undo(`不带「${c[0]}」了`, () => { CTX.push(c); ctx(); }); } else if (e.target.closest("#cxA")) DT.pop.isOpen(at) ? DT.pop.close(at) : openAt(""); });
+  at.addEventListener("mousedown", (e) => { e.preventDefault(); const o = e.target.closest("[data-n]"); if (o) take(o.dataset.n); });
+  ta.addEventListener("input", () => { const m = ta.value.match(/@([^@\s]*)$/); m ? openAt(m[1]) : DT.pop.close(at); });
+  ta.addEventListener("keydown", (e) => { if (!DT.pop.isOpen(at)) return; const l = [...at.querySelectorAll(".opt2")], i = l.findIndex((x) => x.classList.contains("act")), d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && l.length) { e.preventDefault(); l.forEach((x, k) => x.classList.toggle("act", k === (i + d + l.length) % l.length)); } if (e.key === "Enter" && l[i]) { e.preventDefault(); e.stopImmediatePropagation(); take(l[i].dataset.n); } });
+  const cp = $(".cbar .composer"); ["dragenter", "dragover"].forEach((t) => cp.addEventListener(t, (e) => { e.preventDefault(); cp.classList.add("over"); })); ["dragleave", "drop"].forEach((t) => cp.addEventListener(t, (e) => { e.preventDefault(); cp.classList.remove("over"); })); cp.addEventListener("drop", (e) => { [...e.dataTransfer.files].forEach((f) => CTX.push([DT.esc(f.name), "file"])); ctx(); }); ctx();
+
+  /* 对话记录：搜、改名、置顶、删（能撤销） */
+  const C = [["sin 3x / x 为什么是 3", "calc", "高等数学", "10:12", "今天"], ["导数和极限的关系", "calc", "高等数学", "09:50", "今天"], ["特征向量为什么不唯一", "linalg", "线性代数", "周日", "这一周"], ["条件概率和独立的区别", "prob", "概率论", "周六 · 数学小助教", "这一周"], ["考研数学一怎么安排时间", "", "", "周五", "这一周"], ["链式法则什么时候用", "calc", "高等数学", "周四 · 王一舟的小老师", "这一周"]];
+  const MORE = ["洛必达什么时候不能用", "矩阵的秩怎么理解", "连续和可导哪个强", "贝叶斯公式举个例子", "泰勒展开到第几项", "向量组线性相关的判断"]; for (let i = 0; i < 18; i++) C.push([MORE[i % 6] + (i > 5 ? `（${1 + Math.floor(i / 6)}）` : ""), ["calc", "linalg", "calc", "prob", "calc", "linalg"][i % 6], ["高等数学", "线性代数", "高等数学", "概率论", "高等数学", "线性代数"][i % 6], `12 月 ${14 - (i >> 1)} 日`, "更早"]); let cs = C[0];
+  function convs(flash) { const q = $("#cq").value.trim(), l = C.filter((c) => !q || c[0].includes(q)).sort((a, b) => (b.pin || 0) - (a.pin || 0)); let g = ""; $("#cn").textContent = C.length; $("#cl").innerHTML = l.map((c) => { const gg = c.pin ? "置顶" : c[4], h = gg !== g ? `<div class="grpt">${(g = gg)}</div>` : ""; return `${h}<div class="conv ${c === cs ? "sel" : ""}" tabindex="0" role="button" data-i="${C.indexOf(c)}"><b>${DT.hl(c[0], q)}</b><small>${c[1] ? `<span class="sdot ${c[1]}"></span>${c[2]} · ` : ""}${c[3]}</small><button type="button" class="ib" aria-label="更多操作" aria-haspopup="menu">${I("more")}</button></div>`; }).join("") || `<div class="empty" style="padding:40px 16px"><div class="ei">${I("search")}</div><b>没找到「${DT.esc(q)}」</b><p>换个词，或者直接问导师。</p></div>`; if (flash) DT.replay($(`#cl [data-i="${C.indexOf(flash)}"]`), "fresh", 1700); }
+  $("#cq").addEventListener("input", DT.debounce(() => convs(), 160));
+  const openC = (c) => { if (stop) stop(true); cs = c; convs(); DT.closeSheet(); $(".chead h1").textContent = c[0]; $(".crumb b").textContent = c[0]; if (c !== C[0]) th.innerHTML = `<div class="msg mine"><div class="bd">${c[0]}？</div></div><div class="msg">${who}<div class="bd"><p>我们当时聊到一半。简单说：先回到定义，再看你手上这道题少了哪个条件。</p><div class="tools">${TOOLS}</div></div></div>`; DT.replay(th, "tab-in", 300); bottom(); };
+  $("#cl").addEventListener("click", (e) => { const n = e.target.closest(".conv"); if (!n) return; const c = C[+n.dataset.i], m = e.target.closest(".ib"); if (!m) return openC(c);
+    DT.menu(m, [{ label: c.pin ? "取消置顶" : "置顶", icon: "flag", onClick: () => { c.pin = c.pin ? 0 : 1; convs(c); } }, { label: "改名", icon: "pen", onClick: () => { const d = DT.dialog({ title: "给对话改名", body: `<input class="field" id="rn" value="${DT.esc(c[0])}" aria-label="名字">`, actions: [{ label: "先不改" }, { label: "改好", kind: "primary", onClick: () => { const v = $("#rn").value.trim(); if (!v) return false; c[0] = DT.esc(v); if (c === cs) $(".chead h1").textContent = v; convs(c); } }] }); $("#rn").addEventListener("keydown", (k) => k.key === "Enter" && d.button(1).click()); setTimeout(() => $("#rn")?.select(), 80); } }, { label: "收进笔记本", icon: "note", onClick: () => DT.toast("整段对话收进笔记本了") }, { sep: 1 }, { label: "删除", icon: "trash", danger: 1, onClick: () => { const i = C.indexOf(c); C.splice(i, 1); convs(); DT.undo("对话删掉了", () => { C.splice(i, 0, c); convs(c); }); } }]); });
+  $("#cl").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches(".conv")) openC(C[+e.target.dataset.i]); });
+  $("#saveAll").addEventListener("click", () => DT.undo("整段对话收进笔记本了", () => DT.note("从笔记本拿出来了")));
+  $("#newC").addEventListener("click", () => { if (stop) stop(true); cs = null; convs(); th.innerHTML = `<div class="empty"><div class="ei">${I("tutor")}</div><b>想问什么</b><p>导师知道你学到哪、错在哪。可以直接问，也可以带上一份资料或一道错题。</p><div class="acts">${["给我讲讲昨天错的那题", "出 3 道极限题", "这周该怎么安排"].map((x) => `<button type="button" class="btn btn-outline btn-xs" data-ask>${x}</button>`).join("")}</div></div>`; $(".chead h1").textContent = "新对话"; $(".crumb b").textContent = "新对话"; $(".chead .lsum").innerHTML = ""; dn.classList.remove("on"); ta.focus(); });
+  th.addEventListener("click", (e) => { const b = e.target.closest("[data-ask]"); if (b) { ta.value = b.textContent; sd.click(); } });
+  document.querySelectorAll(".side .tabs button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll(".side .tabs button").forEach((x) => x.classList.toggle("on", x === b)); document.querySelectorAll(".rv").forEach((x) => x.classList.toggle("on", x.id === "r-" + b.dataset.r)); }));
+  convs(); bottom();
 </script>
 </body>
 </html>
