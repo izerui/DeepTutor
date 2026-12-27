@@ -49,6 +49,7 @@ vi.mock("@/lib/auth", async () => ({
   ...(await vi.importActual<typeof import("@/lib/auth")>("@/lib/auth")),
   ...authApi,
 }));
+vi.mock("@/context/AppShellContext", () => ({ useAppShell: () => ({ sidebarCollapsed: false, setSidebarCollapsed: vi.fn() }) }));
 vi.mock("@/components/catalog/ListingPanel", () => ({ ListingPanel: () => null }));
 vi.mock("@/components/catalog/Announcements", () => ({ AnnouncementsPanel: () => null }));
 
@@ -102,14 +103,15 @@ it("keeps a taken-down set among those joined, with why and its results instead 
     assignedSet({ id: "out", title: "Out", unlisted: true, submissions: 0, best_score: null }),
   ]);
   render(<PracticeSetsHub />);
-  const gone = (await screen.findByText("Gone")).closest("li") as HTMLElement;
-  expect(within(gone).getByTestId("withdrawn-badge").textContent).toBe("Taken down");
-  expect(within(gone).getByTestId("set-unavailable").textContent).toBe("This was taken down. Your learning records are kept.");
-  expect(within(gone).queryByRole("button", { name: /Start|Answer again/ })).toBeNull();
-  expect(within(gone).getByRole("button", { name: "View my results" })).toBeTruthy();
-  const out = screen.getByText("Out").closest("li") as HTMLElement;
-  expect(within(out).getByTestId("withdrawn-badge").textContent).toBe("Taken out of the market by its author");
-  expect(within(out).getByRole("button", { name: "Start" })).toBeTruthy();
+  const rows = await screen.findAllByTestId("joined-set");
+  const detail = () => within(screen.getByTestId("joined-set-detail"));
+  expect(within(rows[0]).getByTestId("withdrawn-badge").textContent).toBe("Taken down");
+  expect(detail().getByTestId("set-unavailable").textContent).toBe("This was taken down. Your learning records are kept.");
+  expect(detail().queryByRole("button", { name: /Start|Answer again/ })).toBeNull();
+  expect(detail().getByRole("button", { name: "View my results" })).toBeTruthy();
+  expect(within(rows[1]).getByTestId("withdrawn-badge").textContent).toBe("Taken out of the market by its author");
+  fireEvent.click(rows[1]);
+  expect(detail().getByRole("button", { name: "Start" })).toBeTruthy();
 });
 
 it("shows one's last attempt of a set that went read-only, with nothing to submit", async () => {
@@ -224,23 +226,21 @@ it("leads an empty joined-sets list to the market", async () => {
   sets.listMySets.mockResolvedValue([]);
   sets.listAssigned.mockResolvedValue([]);
   render(<PracticeSetsHub />);
-  const joined = await screen.findByTestId("joined-sets-empty");
-  expect(within(joined).getByRole("link", { name: "Find practice sets in the market" }).getAttribute("href")).toBe(
+  await screen.findByText("You have not joined any practice sets yet.");
+  expect(screen.getByRole("link", { name: "Find practice sets in the market" }).getAttribute("href")).toBe(
     "/market?kind=practice_set",
   );
 });
 
-// Prototype practice-sets.html: a joined set's card — face, serif title, its
-// rules as tags, the best score set large, and how many attempts are left.
-it("shows a joined set's rules, best score and attempts left like the prototype card", async () => {
+it("shows a joined set's rules, best score and attempts left beside the list", async () => {
   search.value = "tab=joined";
   sets.listMySets.mockResolvedValue([]);
   sets.listAssigned.mockResolvedValue([
     assignedSet({ id: "s1", title: "Limits", question_count: 20, attempts_limit: 3, score_mode: "best", submissions: 2, best_score: 14, max_score: 20 }),
   ]);
   render(<PracticeSetsHub />);
-  const card = (await screen.findByText("Limits")).closest("li") as HTMLElement;
-  expect(within(card).getByText("20 questions")).toBeTruthy();
+  const card = await screen.findByTestId("joined-set-detail");
+  expect(within(card).getByText(/20 questions/)).toBeTruthy();
   expect(within(card).getByText("At most 3 attempts")).toBeTruthy();
   expect(within(card).getByText("Score counts: best attempt")).toBeTruthy();
   expect(within(card).getByTestId("set-best-score").textContent).toBe("14 / 20");
@@ -264,10 +264,11 @@ it("lists each attempt of a joined set with its score, first and best (prototype
     ],
   } as TakeView);
   render(<PracticeSetsHub />);
-  const fresh = (await screen.findByText("Fresh")).closest("li") as HTMLElement;
-  expect(within(fresh).queryByRole("button", { name: "Answer history" })).toBeNull();
-  const done = screen.getByText("Done").closest("li") as HTMLElement;
-  fireEvent.click(within(done).getByRole("button", { name: "Answer history" }));
+  const [done, fresh] = await screen.findAllByTestId("joined-set");
+  fireEvent.click(fresh);
+  expect(screen.queryByRole("button", { name: "Answer history" })).toBeNull();
+  fireEvent.click(done);
+  fireEvent.click(screen.getByRole("button", { name: "Answer history" }));
   const dialog = await screen.findByRole("dialog", { name: "Answer history" });
   await waitFor(() => expect(sets.takeSet).toHaveBeenCalledWith("done"));
   const rows = await within(dialog).findAllByTestId("attempt-row");

@@ -1980,6 +1980,28 @@ aside > .dt-panel:first-child { margin-top: 0; }
   .dt-detail-close { display: grid; place-items: center; position: sticky; float: right; top: 14px; z-index: 3; width: 36px; height: 36px; margin: 14px 12px -50px 0; border-radius: 8px; color: var(--muted-foreground); }
   .dt-detail-close:hover { background: var(--muted); color: var(--foreground); }
 }
+/* Choices of a question on a practice paper: whole boxes to press, side by side when short. */
+.dt-choices { display: grid; gap: 8px; }
+@media (min-width: 640px) { .dt-choices[data-few] { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); } }
+.dt-choice { position: relative; display: flex; min-height: 44px; align-items: center; gap: 8px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font-size: 14px; box-shadow: var(--shadow-control); cursor: pointer; transition: border-color .15s var(--ease), background-color .15s var(--ease); }
+.dt-choice > input { position: absolute; opacity: 0; pointer-events: none; }
+.dt-choice > b { font-weight: 600; color: var(--muted-foreground); }
+.dt-choice:hover:not(:has(:disabled)) { border-color: var(--border-hover); background: var(--surface-hover); }
+.dt-choice:has(:focus-visible) { border-color: var(--brand); box-shadow: 0 0 0 3px var(--ring-soft); }
+.dt-choice[data-on] { border-color: var(--primary); background: var(--accent); }
+.dt-choice[data-on] > b { color: var(--primary); }
+.dt-choice:has(:disabled) { cursor: default; box-shadow: none; }
+.dt-choice[data-mark="right"] { border-color: var(--success); background: var(--success-surface); }
+.dt-choice[data-mark="wrong"] { border-color: var(--error-line); background: var(--error-soft); }
+/* The answer card: one key per question. */
+.dt-sheet-keys { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.dt-sheet-key { position: relative; display: grid; height: 36px; place-items: center; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font-size: 14px; font-variant-numeric: tabular-nums; }
+.dt-sheet-key:hover { border-color: var(--border-hover); }
+.dt-sheet-key[data-state="answered"] { border-color: var(--filter-set); background: var(--accent); color: var(--primary-hover); }
+.dt-sheet-key[data-state="right"] { border-color: var(--success); background: var(--success-surface); color: var(--success-foreground); }
+.dt-sheet-key[data-state="wrong"] { border-color: var(--error-line); background: var(--error-soft); color: var(--destructive); }
+.dt-sheet-key[aria-current] { box-shadow: 0 0 0 2px var(--ring-soft); border-color: var(--brand); }
+.dt-sheet-key[data-flag]::after { content: ""; position: absolute; top: 4px; right: 4px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
 /* The tutor beside a chapter, a document or a video: a column flush with the page's
    right edge; where there is no room beside the text it lies over it. */
 .dt-side-pane { position: relative; display: flex; height: 100%; max-width: 100%; flex: none; flex-direction: column; overflow: hidden; border-left: 1px solid var(--border-soft); background: var(--card); }

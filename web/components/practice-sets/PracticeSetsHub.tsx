@@ -1,17 +1,16 @@
 "use client";
+
 import { UnderTabs } from "@/components/layout/AreaTabs";
-import { PageContainer, PageHeader, pageActionClass } from "@/components/layout/FeaturePage";
-import { LoadingCard, LoadingRows } from "@/shared/ui/LoadingRows";
+import { FeaturePage, PageHeader, pageActionClass } from "@/components/layout/FeaturePage";
+import { ListPage } from "@/components/layout/ListPage";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
-import { confirmAction } from "@/lib/confirm";
 import { ClipboardList, Plus } from "lucide-react";
 
-import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
-import { ItemMark } from "@/components/common/Marks";
+import { actionClass, inputClass } from "@/components/common/form-styles";
 import { SourceBadge } from "@/components/common/SourceBadge";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
@@ -23,6 +22,15 @@ import {
   type AssignedSet,
   type PracticeSetSummary,
 } from "@/lib/practice-sets-api";
+import { confirmAction } from "@/lib/confirm";
+import { formatRelativeTime } from "@/lib/relative-time";
+import { errorText } from "@/lib/server-message";
+import { Button } from "@/shared/ui/Button";
+import { NameCell, type Column } from "@/shared/ui/DataTable";
+import { Dialog } from "@/shared/ui/Dialog";
+import { DetailHead, DetailSection } from "@/shared/ui/ListDetail";
+import { LoadingCard, LoadingRows } from "@/shared/ui/LoadingRows";
+import { Panel } from "@/shared/ui/Panel";
 import { ReviewItLink, useFinishedUnreviewed } from "@/components/catalog/FinishedReview";
 import { WithdrawnBadge, withdrawnText } from "@/components/catalog/Withdrawn";
 import { SetEditor } from "./SetEditor";
@@ -55,8 +63,9 @@ const PARTS: { key: Part; label: string }[] = [
 ];
 
 /**
- * The sets one joined, to answer, and one's own sets (traceability #3).
- * ``?set=`` of a set one does not own opens it to answer.
+ * The sets one joined, to answer, and one's own sets (traceability #3), each a
+ * table with the chosen one's detail. A set being answered or edited takes the
+ * whole page. ``?set=`` of a set one does not own opens it to answer.
  */
 function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
   setParam: string | null;
@@ -69,220 +78,146 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
     setParam ? null : tabParam === "joined" ? "joined" : tabParam === "mine" || isAdmin ? "mine" : "joined",
   );
   // The set named in the address opens once, in the tab it belongs to.
-  const [openSet, setOpenSet] = useState<string | null>(setParam);
-  // How many in each part, read again on switching (a set may have been made or joined meanwhile).
-  const [counts, setCounts] = useState<Record<Part, number | null>>({ joined: null, mine: null });
+  const [open, setOpen] = useState<string | null>(setParam);
+  const [joined, setJoined] = useState<AssignedSet[] | null>(null);
+  const [mine, setMine] = useState<PracticeSetSummary[] | null>(null);
+  const [errors, setErrors] = useState<Partial<Record<Part, string>>>({});
+  const [creating, setCreating] = useState(false);
 
+  const refresh = useCallback(() => {
+    const read = <Row,>(part: Part, load: () => Promise<Row[]>, keep: (rows: Row[]) => void) =>
+      Promise.resolve().then(load).then(
+        (rows) => { keep(rows ?? []); setErrors((now) => ({ ...now, [part]: undefined })); return rows ?? []; },
+        (reason) => { setErrors((now) => ({ ...now, [part]: errorText(reason, t) })); return []; },
+      );
+    void read("joined", listAssigned, setJoined);
+    return read("mine", listMySets, setMine);
+  }, [t]);
   useEffect(() => {
-    if (tab !== null || !setParam) return;
     let alive = true;
-    listMySets()
-      .then((rows) => alive && setTab(rows.some((row) => row.id === setParam) ? "mine" : "joined"))
-      .catch(() => alive && setTab("mine"));
+    void refresh().then((own) => alive && setTab((now) => now ?? (own.some((row) => row.id === setParam) ? "mine" : "joined")));
     return () => {
       alive = false;
     };
-  }, [tab, setParam]);
+  }, [refresh, setParam]);
 
-  useEffect(() => {
-    let alive = true;
-    const count = (part: Part, read: () => Promise<unknown[]>) =>
-      Promise.resolve()
-        .then(read)
-        .then((rows) => alive && Array.isArray(rows) && setCounts((current) => ({ ...current, [part]: rows.length })))
-        .catch(() => {});
-    void count("joined", listAssigned);
-    void count("mine", listMySets);
-    return () => {
-      alive = false;
-    };
-  }, [tab]);
-
-  // Bumped by the header's "New practice set": the title field takes focus.
-  const [createRequest, setCreateRequest] = useState(0);
-  const choose = (next: Part) => {
-    setOpenSet(null);
-    setTab(next);
+  const close = () => {
+    setOpen(null);
+    void refresh();
   };
-  return (
-    <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]">
-      <PageContainer>
-        <PageHeader
-          title={t("Practice sets")}
-          action={
-            <button
-              type="button"
-              className={pageActionClass("primary")}
-              onClick={() => {
-                if (tab !== "mine") choose("mine");
-                setCreateRequest((n) => n + 1);
-              }}
-            >
-              <Plus size={16} aria-hidden />
-              {t("New practice set")}
-            </button>
-          }
-        />
+  if (tab === null) return <LoadingRows count={1} className="m-6"><LoadingCard /></LoadingRows>;
+  if (open && tab === "joined") return <TakeSet key={open} setId={open} back={{ label: t("Back to practice sets"), onBack: close }} />;
+  if (open)
+    return (
+      <FeaturePage>
+        <button type="button" className={`${actionClass} mb-3`} onClick={close}>{t("Back to my practice sets")}</button>
+        <SetEditor key={open} setId={open} onChanged={() => void refresh()} onDeleted={close}
+          // Follow-ups §3: ``&course=`` (from a course's report) goes with that set, so it can be added to the course.
+          courseId={courseParam && open === setParam ? courseParam : null} />
+      </FeaturePage>
+    );
+
+  const counts: Record<Part, number | null> = { joined: joined?.length ?? null, mine: mine?.length ?? null };
+  const create = <button type="button" className={pageActionClass("primary")} onClick={() => setCreating(true)}><Plus size={16} aria-hidden />{t("New practice set")}</button>;
+  const shared = {
+    header: (
+      <>
+        <PageHeader title={t("Practice sets")} action={create} />
         <UnderTabs
           label={t("Practice sets")}
           className="-mt-1 mb-4"
-          items={PARTS.map((item) => ({
-            key: item.key,
-            label: t(item.label),
-            count: counts[item.key],
-            active: tab === item.key,
-            onSelect: () => choose(item.key),
-          }))}
+          items={PARTS.map((item) => ({ key: item.key, label: t(item.label), count: counts[item.key], active: tab === item.key, onSelect: () => setTab(item.key) }))}
         />
-        {tab === null ? (
-          <LoadingRows count={1}><LoadingCard /></LoadingRows>
-        ) : (
-          <>
-                {tab === "mine" ? (
-                  <AuthorView initialSet={openSet} courseParam={openSet ? courseParam : null} createRequest={createRequest} onCreateHandled={() => setCreateRequest(0)} />
-                ) : (
-                  <JoinedView initialSet={openSet} />
-                )}
-            <p className="mt-6 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
-              {t("Questions you get wrong in a submitted set go to your mistakes and into today's review.")}{" "}
-              <Link href="/learning/practice?tab=mistakes" className="dt-link">{t("Open the mistake book")}</Link>
-            </p>
-          </>
-        )}
-      </PageContainer>
-    </div>
+      </>
+    ),
+    onOpen: setOpen,
+    onRetry: () => void refresh(),
+    error: errors[tab] ?? null,
+  };
+  return (
+    <>
+      {tab === "mine" ? <OwnSets key="mine" {...shared} sets={mine} isAdmin={isAdmin} create={create} /> : <JoinedSets key="joined" {...shared} sets={joined} />}
+      <NewSetDialog open={creating} onClose={() => setCreating(false)} onCreated={(id) => {
+        setCreating(false);
+        setTab("mine");
+        setOpen(id);
+        void refresh();
+      }} />
+    </>
   );
 }
 
-const statusLabel: Record<PracticeSetSummary["status"], string> = {
-  draft: "Draft",
-  published: "Published",
-  archived: "Archived",
+interface ListProps {
+  header: ReactNode;
+  error: string | null;
+  onRetry: () => void;
+  onOpen: (id: string) => void;
+}
+
+const STATUS: Record<PracticeSetSummary["status"], { label: string; tone: string }> = {
+  draft: { label: "Draft", tone: "bg-[var(--muted)] text-[var(--muted-foreground)]" },
+  published: { label: "Published", tone: "bg-success-surface text-success-foreground" },
+  archived: { label: "Archived", tone: "bg-[var(--muted)] text-[var(--muted-foreground)]" },
 };
+const tag = "whitespace-nowrap rounded-full px-2 py-0.5 text-[12px] font-medium";
 
-function AuthorView({ initialSet, courseParam, createRequest = 0, onCreateHandled }: { initialSet: string | null; courseParam: string | null; createRequest?: number; onCreateHandled?: () => void }) {
+/** How many times, and which score counts. */
+function useRules() {
   const { t } = useTranslation();
-  const { isAdmin } = useAuthStatus();
-  const [sets, setSets] = useState<PracticeSetSummary[] | null>(null);
-  // ``?set=`` of one's own set opens it (e.g. from a course's report).
-  const [selected, setSelected] = useState<string | null>(initialSet);
-  const [title, setTitle] = useState("");
-  const [error, setError] = useState("");
+  return (set: PracticeSetSummary) => [
+    set.attempts_limit ? t("At most {{count}} attempts", { count: set.attempts_limit }) : t("Unlimited attempts"),
+    set.score_mode === "first" ? t("Score counts: first attempt") : t("Score counts: best attempt"),
+  ];
+}
 
-  const refresh = useCallback(() => {
-    listMySets()
-      .then(setSets)
-      .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
-  }, [t]);
-  useEffect(refresh, [refresh]);
-  const titleInput = useRef<HTMLInputElement | null>(null);
-  useEffect(() => {
-    if (!createRequest) return;
-    // The editor (if one was open) gives way to the list first, then the field takes the caret.
-    requestAnimationFrame(() => {
-      setSelected(null);
-      requestAnimationFrame(() => titleInput.current?.focus());
-    });
-    onCreateHandled?.();
-  }, [createRequest, onCreateHandled]);
-
-  const create = async () => {
-    try {
-      const created = await createSet(title.trim());
-      setTitle("");
-      setSelected(created.id);
-      refresh();
-    } catch (err) {
-      setError(err instanceof Error ? t(err.message) : String(err));
-    }
-  };
-
-  if (selected) {
-    // Prototype practice-sets.html: the editor takes the page, with a way back to the cards.
-    return (
-      <div className="space-y-3">
-        <button type="button" className={actionClass} onClick={() => { setSelected(null); refresh(); }}>
-          {t("Back to my practice sets")}
-        </button>
-        <SetEditor key={selected} setId={selected} onChanged={refresh} onDeleted={() => { setSelected(null); refresh(); }}
-          // Follow-ups §3: ``&course=`` (from a course's report) goes with that set, so it can be added to the course.
-          courseId={courseParam && selected === initialSet ? courseParam : null} />
-      </div>
-    );
-  }
+function OwnSets({ header, error, onRetry, onOpen, sets, isAdmin, create }: ListProps & { sets: PracticeSetSummary[] | null; isAdmin: boolean; create: ReactNode }) {
+  const { t, i18n } = useTranslation();
+  const rules = useRules();
+  const columns: Column<PracticeSetSummary>[] = [
+    { key: "title", header: t("Name"), sort: (set) => set.title, cell: (set) => <NameCell title={set.title} detail={rules(set).join(" · ")} /> },
+    { key: "status", header: t("Status"), phone: "end", sort: (set) => set.status, cell: (set) => <span className={`${tag} ${STATUS[set.status].tone}`}>{t(STATUS[set.status].label)}</span> },
+    { key: "answered", header: t("Answered by"), align: "right", hideBelow: "lg", sort: (set) => set.submitted_students ?? 0, cell: (set) => (set.status === "published" ? set.submitted_students ?? 0 : "—") },
+    { key: "updated", header: t("Updated"), align: "right", hideBelow: "xl", phone: "second", className: "whitespace-nowrap text-[13px] text-[var(--muted-foreground)]", sort: (set) => set.updated_at ?? 0, cell: (set) => (set.updated_at ? formatRelativeTime(set.updated_at, i18n?.language) : "—") },
+  ];
   return (
-    <div className="space-y-4">
-      <form
-        className="flex max-w-md gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (title.trim()) void create();
-        }}
-      >
-        <input
-          ref={titleInput}
-          className={inputClass}
-          value={title}
-          maxLength={200}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder={t("New practice set title")}
-          aria-label={t("New practice set title")}
-        />
-        <button type="submit" className={`${actionClass} shrink-0`} disabled={!title.trim()}>
-          {t("Create")}
-        </button>
-      </form>
-      {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
-      {sets === null ? (
-        <LoadingRows className="grid gap-4 lg:grid-cols-2"><LoadingCard lines={3} /></LoadingRows>
-      ) : sets.length === 0 ? (
-        <div className="flex h-40 items-center justify-center rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)]">
-          <ClipboardList size={16} className="mr-2" aria-hidden />
-          {t("No practice sets yet.")}
-        </div>
-      ) : (
-        // Prototype practice-sets.html 我出的练习: a card per set — face, serif
-        // title, its rules, published or draft, how many answered, edit and scores.
-        <ul className="grid gap-4 lg:grid-cols-2">
-          {sets.map((set) => {
-            const published = set.status === "published";
-            return (
-              <li key={set.id} data-testid="my-set-card" className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
-                <div className="flex items-start gap-3">
-                  <ItemMark id={`practice_set:${set.id}`} size={40} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-[18px] font-semibold leading-snug text-[var(--foreground)]">{set.title}</p>
-                    <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
-                      {`${set.attempts_limit ? t("At most {{count}} attempts", { count: set.attempts_limit }) : t("Unlimited attempts")} · ${
-                        set.score_mode === "first" ? t("Score counts: first attempt") : t("Score counts: best attempt")}`}
-                    </p>
-                  </div>
-                  <span className={`shrink-0 rounded-full px-2 py-0.5 text-[12px] font-medium ${published
-                    ? "bg-success-surface text-success-foreground" : "bg-[var(--muted)] text-[var(--muted-foreground)]"}`}>
-                    {t(statusLabel[set.status])}
-                  </span>
-                </div>
-                {published ? (
-                  <p className="flex items-baseline gap-2 text-[13px] text-[var(--muted-foreground)]">
-                    <span className="text-[28px] font-semibold leading-none text-[var(--foreground)]">{set.submitted_students ?? 0}</span>
-                    {t("learners answered it")}
-                  </p>
-                ) : (
-                  <p className="text-[13px] text-[var(--muted-foreground)]">{t("Not published yet; only you can see it.")}</p>
-                )}
-                <div className="mt-auto flex items-center gap-3">
-                  <button type="button" className={actionClass} onClick={() => setSelected(set.id)}>{t("Edit")}</button>
-                  {published && (
-                    <Link href={`/practice-sets/results?set=${encodeURIComponent(set.id)}`} className={actionClass}>{t("Scores")}</Link>
-                  )}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
-      {isAdmin && <WithdrawSection />}
-    </div>
+    <ListPage
+      header={header}
+      label={t("My practice sets")}
+      storageKey="own-sets"
+      rowTestId="my-set-row"
+      loading={sets === null && !error}
+      error={error}
+      onRetry={onRetry}
+      rows={sets ?? []}
+      rowKey={(set) => set.id}
+      columns={columns}
+      search={{ placeholder: t("Search a practice set"), text: (set) => [set.title, set.description] }}
+      onOpen={(set) => onOpen(set.id)}
+      detail={(set) => {
+        const published = set.status === "published";
+        return (
+          <div data-testid="my-set-detail">
+            <DetailHead title={set.title} meta={rules(set).join(" · ")}>
+              <button type="button" className={pageActionClass("primary")} onClick={() => onOpen(set.id)}>{t("Edit")}</button>
+              {published ? <Link href={`/practice-sets/results?set=${encodeURIComponent(set.id)}`} className={pageActionClass("secondary")}>{t("Scores")}</Link> : null}
+            </DetailHead>
+            {set.description ? <DetailSection title={t("Introduction")}><p className="whitespace-pre-line text-[13px] leading-relaxed">{set.description}</p></DetailSection> : null}
+            <DetailSection title={t("Answered by")}>
+              {published ? (
+                <p className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">{set.submitted_students ?? 0}<small className="ml-1.5 text-[13px] font-normal text-[var(--muted-foreground)]">{t("learners answered it")}</small></p>
+              ) : <p className="text-[13px] text-[var(--muted-foreground)]">{t("Not published yet; only you can see it.")}</p>}
+            </DetailSection>
+          </div>
+        );
+      }}
+      below={isAdmin ? <WithdrawSection /> : null}
+      empty={{
+        icon: <ClipboardList size={20} strokeWidth={1.8} aria-hidden />,
+        title: t("No practice sets yet."),
+        description: t("Write questions yourself, take them from your question bank, or have AI make them from a book."),
+        action: create,
+      }}
+    />
   );
 }
 
@@ -291,161 +226,141 @@ function WithdrawSection() {
   const { t } = useTranslation();
   const [sets, setSets] = useState<(PracticeSetSummary & { owner: string })[] | null>(null);
   const [error, setError] = useState("");
-
   const refresh = useCallback(() => {
-    listWithdrawable()
-      .then(setSets)
-      .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
+    listWithdrawable().then(setSets, (reason) => setError(errorText(reason, t)));
   }, [t]);
   useEffect(refresh, [refresh]);
-
   if (!sets?.length && !error) return null;
   return (
-    <section className="space-y-2 border-t border-[var(--border)] pt-3">
-      <h2 className="text-[12px] font-medium text-[var(--muted-foreground)]">{t("Published by others")}</h2>
-      {error && <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>}
-      <ul className="space-y-1">
+    <Panel title={t("Published by others")} className="mt-4">
+      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
+      <ul className="-my-2 divide-y divide-[var(--border-soft)]">
         {(sets ?? []).map((set) => (
-          <li key={set.id} className="flex items-center gap-2 rounded-sm px-3 py-2 text-[13px]">
+          <li key={set.id} className="flex items-center gap-3 py-2 text-[14px]">
             <span className="min-w-0 flex-1">
-              <span className="block truncate font-medium text-[var(--foreground)]">{set.title}</span>
+              <span className="block truncate font-medium">{set.title}</span>
               <span className="text-[12px] text-[var(--muted-foreground)]">{set.owner}</span>
             </span>
-            <button
-              type="button"
-              className={actionClass}
+            <button type="button" className={actionClass}
               onClick={() => {
                 void confirmAction(t("Withdraw this practice set? Learners will no longer see it."), t("Withdraw"))
                   .then((yes) => (yes ? archiveSet(set.id).then(refresh) : undefined))
-                  .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
-              }}
-            >
+                  .catch((reason) => setError(errorText(reason, t)));
+              }}>
               {t("Withdraw")}
             </button>
           </li>
         ))}
       </ul>
-    </section>
+    </Panel>
   );
 }
 
 /** The sets one joined from the market, to answer. */
-function JoinedView({ initialSet }: { initialSet: string | null }) {
+function JoinedSets({ header, error, onRetry, onOpen, sets }: ListProps & { sets: AssignedSet[] | null }) {
   const { t } = useTranslation();
-  const [sets, setSets] = useState<AssignedSet[] | null>(null);
-  // ``?set=`` opens one directly (a notification, or the market's "Continue studying").
-  const [selected, setSelected] = useState<string | null>(initialSet);
-  const [error, setError] = useState("");
-  // Spec 2026-11-11 §2: read again on coming back from answering a set.
-  const [visits, setVisits] = useState(0);
-  const finishedUnreviewed = useFinishedUnreviewed(visits);
+  const rules = useRules();
+  const finishedUnreviewed = useFinishedUnreviewed(sets?.length ?? 0);
   const [historyOf, setHistoryOf] = useState<AssignedSet | null>(null);
-
-  const refresh = useCallback(() => {
-    listAssigned()
-      .then(setSets)
-      .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)));
-  }, [t]);
-  useEffect(refresh, [refresh]);
-
-  if (selected) {
-    return (
-      <div className="space-y-3">
-        <button type="button" className={actionClass} onClick={() => { setSelected(null); setVisits((n) => n + 1); refresh(); }}>
-          {t("Back to practice sets")}
-        </button>
-        <TakeSet setId={selected} />
-      </div>
-    );
-  }
-  if (error) return <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>;
-  if (sets === null) return <LoadingRows className="grid gap-4 lg:grid-cols-2"><LoadingCard lines={3} /></LoadingRows>;
-  if (sets.length === 0) {
-    // Polish batch §4: an empty list leads to the market.
-    return (
-      <div className="space-y-2 rounded-lg border border-dashed border-[var(--border)] p-6 text-center" data-testid="joined-sets-empty">
-        <p className="text-[13px] text-[var(--muted-foreground)]">
-          {t("Practice sets you join from the learning market appear here.")}
-        </p>
-        <Link href="/market?kind=practice_set" className={primaryClass}>{t("Find practice sets in the market")}</Link>
-      </div>
-    );
-  }
+  const columns: Column<AssignedSet>[] = [
+    {
+      key: "title", header: t("Name"), sort: (set) => set.title,
+      cell: (set) => <NameCell title={<>{set.title}{set.unavailable || set.unlisted ? <span className="ml-2"><WithdrawnBadge unavailable={set.unavailable} /></span> : null}</>} detail={<SourceBadge provenance={set.provenance ?? { kind: "shared", name: set.teacher }} />} />,
+    },
+    { key: "questions", header: t("Number of questions"), align: "right", hideBelow: "lg", sort: (set) => set.question_count ?? 0, cell: (set) => set.question_count ?? "—" },
+    {
+      key: "best", header: t("Best score"), align: "right", phone: "end", sort: (set) => (set.best_score === null || !set.max_score ? null : set.best_score / set.max_score),
+      cell: (set) => set.best_score !== null ? <span className="whitespace-nowrap">{set.best_score} / {set.max_score}</span> : <span className="whitespace-nowrap text-[13px] text-[var(--muted-foreground)]">{set.submissions ? t("Submitted") : t("Not answered yet")}</span>,
+    },
+    { key: "tries", header: t("Attempts"), align: "right", hideBelow: "xl", sort: (set) => set.submissions, cell: (set) => (set.attempts_limit ? `${set.submissions} / ${set.attempts_limit}` : set.submissions || "—") },
+  ];
   return (
-    // Prototype practice-sets.html: a card per set — face, serif title, its rules
-    // as tags, the best score set large, then the way in and attempts left.
     <>
-    {historyOf && <AttemptHistory set={historyOf} onClose={() => setHistoryOf(null)} />}
-    <ul className="grid gap-4 lg:grid-cols-2">
-      {sets.map((set) => {
-        const left = set.attempts_limit ? Math.max(0, set.attempts_limit - set.submissions) : null;
-        return (
-        <li key={set.id} className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
-          <div className="flex items-start gap-3">
-            <ItemMark id={`practice_set:${set.id}`} size={40} />
-            <div className="min-w-0">
-              <p className="truncate text-[18px] font-semibold leading-snug text-[var(--foreground)]">{set.title}</p>
-              <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
-                <SourceBadge provenance={set.provenance ?? { kind: "shared", name: set.teacher }} />
-                {(set.unavailable || set.unlisted) && <WithdrawnBadge unavailable={set.unavailable} />}
-                {!set.unavailable && finishedUnreviewed("practice_set", set.id) && <ReviewItLink kind="practice_set" id={set.id} />}
-              </p>
+      <ListPage
+        header={header}
+        label={t("Practice sets I joined")}
+        storageKey="joined-sets"
+        rowTestId="joined-set"
+        loading={sets === null && !error}
+        error={error}
+        onRetry={onRetry}
+        rows={sets ?? []}
+        rowKey={(set) => set.id}
+        columns={columns}
+        search={{ placeholder: t("Search a practice set"), text: (set) => [set.title, set.teacher] }}
+        onOpen={(set) => onOpen(set.id)}
+        detail={(set) => {
+          const left = set.attempts_limit ? Math.max(0, set.attempts_limit - set.submissions) : null;
+          return (
+            <div data-testid="joined-set-detail">
+              <DetailHead title={set.title} meta={[set.teacher, set.question_count ? t("{{count}} questions", { count: set.question_count }) : ""].filter(Boolean).join(" · ")}>
+                {set.unavailable ? (
+                  // Polish batch §1: kept with why; one's results stay readable, nothing to answer.
+                  set.submissions > 0 ? <button type="button" className={pageActionClass("secondary")} onClick={() => onOpen(set.id)}>{t("View my results")}</button> : null
+                ) : (
+                  <button type="button" className={pageActionClass("primary")} disabled={left === 0 && !set.submissions} onClick={() => onOpen(set.id)}>{set.submissions > 0 ? t("Answer again") : t("Start")}</button>
+                )}
+                {set.submissions > 0 ? <button type="button" className={pageActionClass("secondary")} onClick={() => setHistoryOf(set)}>{t("Answer history")}</button> : null}
+              </DetailHead>
+              {set.unavailable ? (
+                <DetailSection title={t("No longer answered")}><p className="text-[13px]" data-testid="set-unavailable">{withdrawnText(set.unavailable, t)}</p></DetailSection>
+              ) : null}
+              <DetailSection title={t("Best score")} note={left !== null ? t("{{count}} attempts left", { count: left }) : undefined}>
+                {set.best_score !== null ? <p data-testid="set-best-score" className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">{set.best_score} / {set.max_score}</p>
+                  : <p className="text-[13px] text-[var(--muted-foreground)]">{set.submissions ? t("Submitted") : t("Not answered yet")}</p>}
+              </DetailSection>
+              <DetailSection title={t("Answering rules")}>
+                <ul className="space-y-1 text-[13px]">{rules(set).map((rule) => <li key={rule}>{rule}</li>)}</ul>
+                {!set.unavailable && finishedUnreviewed("practice_set", set.id) ? <p className="mt-3"><ReviewItLink kind="practice_set" id={set.id} /></p> : null}
+              </DetailSection>
             </div>
-          </div>
-          <p className="flex flex-wrap gap-1.5 text-[12px] text-[var(--muted-foreground)]">
-            {set.question_count ? (
-              <span className="rounded-full border border-[var(--border)] px-2 py-0.5">{t("{{count}} questions", { count: set.question_count })}</span>
-            ) : null}
-            <span className="rounded-full border border-[var(--border)] px-2 py-0.5">
-              {set.attempts_limit ? t("At most {{count}} attempts", { count: set.attempts_limit }) : t("Unlimited attempts")}
-            </span>
-            <span className="rounded-full border border-[var(--border)] px-2 py-0.5">
-              {set.score_mode === "first" ? t("Score counts: first attempt") : t("Score counts: best attempt")}
-            </span>
-          </p>
-          {set.submissions === 0 ? (
-            <p className="text-[13px] text-[var(--muted-foreground)]">{t("Not answered yet")}</p>
-          ) : set.best_score === null ? (
-            <p className="text-[13px] text-[var(--muted-foreground)]">{t("Submitted")}</p>
-          ) : (
-            <p className="flex items-baseline gap-2 text-[13px] text-[var(--muted-foreground)]">
-              {t("Best score")}
-              <span data-testid="set-best-score" className="text-[28px] font-semibold leading-none text-[var(--foreground)]">
-                {set.best_score} / {set.max_score}
-              </span>
-            </p>
-          )}
-          {set.unavailable ? (
-            // Polish batch §1: kept with why; one's results stay readable, nothing to answer.
-            <>
-              <p className="text-[12px] text-[var(--muted-foreground)]" data-testid="set-unavailable">
-                {withdrawnText(set.unavailable, t)}
-              </p>
-              {set.submissions > 0 && (
-                <button type="button" className={actionClass} onClick={() => setSelected(set.id)}>
-                  {t("View my results")}
-                </button>
-              )}
-            </>
-          ) : (
-            <div className="mt-auto flex items-center gap-3">
-              <button type="button" className={primaryClass} onClick={() => setSelected(set.id)}>
-                {set.submissions > 0 ? t("Answer again") : t("Start")}
-              </button>
-              {set.submissions > 0 && (
-                <button type="button" className={actionClass} onClick={() => setHistoryOf(set)}>
-                  {t("Answer history")}
-                </button>
-              )}
-              {left !== null && (
-                <span className="ml-auto text-[12px] text-[var(--muted-foreground)]">{t("{{count}} attempts left", { count: left })}</span>
-              )}
-            </div>
-          )}
-        </li>
-        );
-      })}
-    </ul>
+          );
+        }}
+        note={t("Questions you get wrong in a submitted set go to your mistakes and into today's review.")}
+        below={
+          <p className="mt-3 text-[13px] text-[var(--muted-foreground)]"><Link href="/learning/practice?tab=mistakes" className="dt-link">{t("Open the mistake book")}</Link></p>
+        }
+        empty={{
+          // Polish batch §4: an empty list leads to the market.
+          icon: <ClipboardList size={20} strokeWidth={1.8} aria-hidden />,
+          title: t("You have not joined any practice sets yet."),
+          description: t("Practice sets you join from the learning market appear here."),
+          action: <Link href="/market?kind=practice_set" className={pageActionClass("primary")}>{t("Find practice sets in the market")}</Link>,
+        }}
+      />
+      {historyOf && <AttemptHistory set={historyOf} onClose={() => setHistoryOf(null)} />}
     </>
+  );
+}
+
+function NewSetDialog({ open, onClose, onCreated }: { open: boolean; onClose: () => void; onCreated: (id: string) => void }) {
+  const { t } = useTranslation();
+  const [title, setTitle] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const create = async () => {
+    if (!title.trim() || busy) return;
+    setBusy(true);
+    setError("");
+    try {
+      const created = await createSet(title.trim());
+      setTitle("");
+      onCreated(created.id);
+    } catch (reason) {
+      setError(errorText(reason, t));
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <Dialog open={open} onClose={onClose} size="sm" busy={busy} title={t("New practice set")} closeLabel={t("Close") as string}
+      footer={<><Button variant="secondary" disabled={busy} onClick={onClose}>{t("Cancel")}</Button><Button disabled={!title.trim() || busy} onClick={() => void create()}>{t("Create and add questions")}</Button></>}>
+      <label className="grid gap-1.5 text-[13px] font-medium">
+        {t("New practice set title")}
+        <input data-autofocus className={inputClass} value={title} maxLength={200} onChange={(event) => setTitle(event.target.value)}
+          onKeyDown={(event) => { if (event.key === "Enter" && !event.nativeEvent.isComposing) void create(); }} />
+      </label>
+      {error && <p role="alert" className="mt-2 text-[12px] text-destructive">{error}</p>}
+    </Dialog>
   );
 }

@@ -4,17 +4,18 @@ import { PanelRight, X } from "lucide-react";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { pageActionClass } from "@/components/layout/FeaturePage";
 import { useAppShell } from "@/context/AppShellContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import Tooltip from "@/shared/ui/Tooltip";
 import { SceneHeader, sceneIconClass } from "./SceneHeader";
 
 /**
- * A conversation that fills the page (prototype ask.html): its title row, the
- * talk, and one 344px column at the right. Below 1081px that column is a sheet.
+ * Work that fills the page (prototypes ask.html, paper.html): its title row, the
+ * talk or the questions, and one 344px column at the right. Below 1081px that column is a sheet.
  * Folding it is one preference, shared with the chat's own list.
  */
-export function ChatScene({ lead, title, badge, meta, tabs, actions, side, sideLabel, children }: {
+export function ChatScene({ lead, title, badge, meta, tabs, actions, side, sideLabel, keepSide = false, sideToggle, children }: {
   lead?: ReactNode;
   title: ReactNode;
   badge?: ReactNode;
@@ -24,6 +25,10 @@ export function ChatScene({ lead, title, badge, meta, tabs, actions, side, sideL
   /** The right column; none leaves the whole width to the content. */
   side?: ReactNode;
   sideLabel?: string;
+  /** The column belongs to the work (an answer card): always there on a wide screen, whatever the chat's preference. */
+  keepSide?: boolean;
+  /** Words for the button that opens it on narrow screens; an icon otherwise. */
+  sideToggle?: ReactNode;
   children: ReactNode;
 }) {
   const { t } = useTranslation();
@@ -37,7 +42,7 @@ export function ChatScene({ lead, title, badge, meta, tabs, actions, side, sideL
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [close, open]);
-  const shown = Boolean(side) && !(wide && sidebarCollapsed);
+  const shown = Boolean(side) && !(wide && sidebarCollapsed && !keepSide);
   return (
     <div className="dt-list-page" data-detail={shown ? "" : undefined}>
       <div className="flex min-h-0 min-w-0 flex-col">
@@ -50,7 +55,9 @@ export function ChatScene({ lead, title, badge, meta, tabs, actions, side, sideL
           actions={
             <>
               {actions}
-              {side ? (
+              {side && keepSide ? (
+                <button type="button" onClick={() => setOpen(true)} className={`${pageActionClass("secondary")} side:hidden max-sm:flex-1`}>{sideToggle}</button>
+              ) : side ? (
                 <Tooltip label={t("Show or hide the right column")} side="bottom">
                   <button
                     type="button"

@@ -108,7 +108,7 @@ const home = (over: Partial<HomeData> = {}): HomeData => ({
 it("opens practice sets on what a learner joined, next to their own sets", async () => {
   practice.listAssigned.mockResolvedValue([assignedSet()]);
   render(<PracticeSetsHub />);
-  expect(await screen.findByText("Fractions")).toBeTruthy();
+  expect(await screen.findByTestId("joined-set")).toBeTruthy();
   expect(screen.getByRole("tab", { name: /Practice sets I joined/ }).getAttribute("aria-selected")).toBe("true");
   expect(screen.getByRole("tab", { name: /My practice sets/ })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Start" }));
@@ -128,10 +128,10 @@ it("puts the joined sets and one's own under one title, with counts", async () =
   // Wrong answers go to the mistake book.
   expect(screen.getByRole("link", { name: "Open the mistake book" }).getAttribute("href")).toBe("/learning/practice?tab=mistakes");
   fireEvent.click(own);
-  await waitFor(() => expect(own.getAttribute("aria-selected")).toBe("true"));
+  await waitFor(() => expect(screen.getByRole("tab", { name: /My practice sets/ }).getAttribute("aria-selected")).toBe("true"));
 });
 
-it("shows one's own sets as cards that open the editor full width (prototype practice-sets.html 我出的练习)", async () => {
+it("lists one's own sets with their rules and scores; editing one takes the page", async () => {
   search.value = "tab=mine";
   practice.listAssigned.mockResolvedValue([]);
   practice.listMySets.mockResolvedValue([
@@ -139,22 +139,20 @@ it("shows one's own sets as cards that open the editor full width (prototype pra
     { id: "set_draft", title: "Series draft", status: "draft", current_revision: 0, attempts_limit: null, score_mode: "best" },
   ]);
   render(<PracticeSetsHub />);
-  const cards = await screen.findAllByTestId("my-set-card");
-  expect(cards).toHaveLength(2);
-  const published = within(cards[0]);
-  expect(published.getByText("Limits drill")).toBeTruthy();
-  expect(published.getByText("Published")).toBeTruthy();
-  expect(published.getByText("At most 3 attempts · Score counts: first attempt")).toBeTruthy();
-  expect(published.getByText("4")).toBeTruthy();
-  expect(published.getByRole("link", { name: "Scores" }).getAttribute("href")).toBe("/practice-sets/results?set=set_pub");
-  const draft = within(cards[1]);
-  expect(draft.getByText("Not published yet; only you can see it.")).toBeTruthy();
-  expect(draft.queryByRole("link", { name: "Scores" })).toBeNull();
-  fireEvent.click(draft.getByRole("button", { name: "Edit" }));
+  const rows = await screen.findAllByTestId("my-set-row");
+  expect(rows).toHaveLength(2);
+  expect(within(rows[0]).getByText("Published")).toBeTruthy();
+  expect(within(rows[0]).getByText("At most 3 attempts · Score counts: first attempt")).toBeTruthy();
+  const detail = () => within(screen.getByTestId("my-set-detail"));
+  expect(detail().getByRole("link", { name: "Scores" }).getAttribute("href")).toBe("/practice-sets/results?set=set_pub");
+  fireEvent.click(rows[1]);
+  expect(detail().getByText("Not published yet; only you can see it.")).toBeTruthy();
+  expect(detail().queryByRole("link", { name: "Scores" })).toBeNull();
+  fireEvent.click(detail().getByRole("button", { name: "Edit" }));
   expect(screen.getByText("edit set_draft")).toBeTruthy();
-  expect(screen.queryByTestId("my-set-card")).toBeNull();
+  expect(screen.queryByTestId("my-set-row")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Back to my practice sets" }));
-  expect(await screen.findAllByTestId("my-set-card")).toHaveLength(2);
+  expect(await screen.findAllByTestId("my-set-row")).toHaveLength(2);
 });
 
 it("opens a sent set from its link for a learner", async () => {
@@ -172,14 +170,13 @@ it("opens someone else's set in the Joined tab to answer, and one's own in the e
   practice.listAssigned.mockResolvedValue([]);
   const { unmount } = render(<PracticeSetsHub />);
   expect(await screen.findByText("take set_other")).toBeTruthy();
-  expect(screen.getByRole("tab", { name: /Practice sets I joined/ }).getAttribute("aria-selected")).toBe("true");
   expect(screen.queryByText("edit set_other")).toBeNull();
   unmount();
 
   search.value = "set=set_own";
   render(<PracticeSetsHub />);
   expect(await screen.findByText("edit set_own")).toBeTruthy();
-  expect(screen.getByRole("tab", { name: /My practice sets/ }).getAttribute("aria-selected")).toBe("true");
+  expect(screen.queryByText("take set_own")).toBeNull();
 });
 
 it("lists the sets one joined under their own tab", async () => {
@@ -187,7 +184,7 @@ it("lists the sets one joined under their own tab", async () => {
   practice.listAssigned.mockResolvedValue([assignedSet({ id: "set_j", title: "Joined quiz" })]);
   render(<PracticeSetsHub />);
   fireEvent.click(await screen.findByRole("tab", { name: /Practice sets I joined/ }));
-  expect(await screen.findByText("Joined quiz")).toBeTruthy();
+  expect((await screen.findByTestId("joined-set")).textContent).toContain("Joined quiz");
 });
 
 // ── #5 ──
