@@ -239,7 +239,7 @@ export default function SettingsReadinessPanel({
           >
             {t("readiness.title")}
           </h2>
-          <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
             {summary}
           </p>
         </div>
@@ -261,13 +261,13 @@ export default function SettingsReadinessPanel({
 
       <div className="border-t border-[color-mix(in_srgb,var(--border)_60%,transparent)]">
         {error && (
-          <p role="alert" className="py-3 text-[12.5px] text-warning-foreground">
+          <p role="alert" className="py-3 text-[13px] text-warning-foreground">
             {t("readiness.error")}
           </p>
         )}
 
         {!snapshot && !error && (
-          <p className="flex items-center gap-2 py-3 text-[12.5px] text-[var(--muted-foreground)]">
+          <p className="flex items-center gap-2 py-3 text-[13px] text-[var(--muted-foreground)]">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             {t("readiness.loading")}
           </p>
@@ -282,7 +282,7 @@ export default function SettingsReadinessPanel({
               {t("readiness.attention.title")}
             </h3>
             {attention.length === 0 ? (
-              <p className="flex items-center gap-2 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-2.5 text-[12.5px] text-[var(--muted-foreground)]">
+              <p className="flex items-center gap-2 border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-2.5 text-[13px] text-[var(--muted-foreground)]">
                 <Check className="h-3.5 w-3.5 text-success" />
                 {t("readiness.attention.none")}
               </p>
@@ -293,7 +293,7 @@ export default function SettingsReadinessPanel({
                     key={item.key}
                     className="flex flex-wrap items-center justify-between gap-x-4 gap-y-0.5 border-b border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-2.5"
                   >
-                    <span className="min-w-0 text-[12.5px] text-[var(--foreground)]">
+                    <span className="min-w-0 text-[13px] text-[var(--foreground)]">
                       <span className={SEVERITY_TONES[item.severity]}>
                         {item.label}
                       </span>
@@ -399,12 +399,12 @@ function ReadinessRow({ row }: { row: PanelRow }) {
         {row.href ? (
           <Link
             href={row.href}
-            className="text-[12.5px] text-[var(--foreground)] transition-opacity hover:opacity-70"
+            className="text-[13px] text-[var(--foreground)] transition-opacity hover:opacity-70"
           >
             {label}
           </Link>
         ) : (
-          <span className="text-[12.5px] text-[var(--foreground)]">
+          <span className="text-[13px] text-[var(--foreground)]">
             {label}
           </span>
         )}

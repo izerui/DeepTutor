@@ -141,7 +141,7 @@
   height: 34px;
   padding: 0 10px;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--foreground);
   text-align: left;
   transition: background-color 120ms;
@@ -195,7 +195,7 @@
   height: 28px;
   padding: 0 11px;
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
   box-shadow: inset 0 0 0 1px var(--border);
   transition:
@@ -285,7 +285,7 @@
   display: -webkit-box;
   margin-top: 2px;
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--muted-foreground);
   -webkit-box-orient: vertical;
@@ -386,13 +386,13 @@
 }
 .dt-fav-selection button {
   margin-left: 8px;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--primary);
 }
 .dt-fav-hint {
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 400;
   color: var(--muted-foreground);
   text-overflow: ellipsis;
@@ -406,7 +406,7 @@
   padding: 0 14px;
   flex-shrink: 0;
   border-radius: 9px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--foreground);
   transition:
     background-color 120ms,
@@ -568,7 +568,7 @@
   gap: 4px;
   width: 100%;
   height: 38px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
   border-top: 1px solid var(--border);
   transition:
@@ -617,7 +617,7 @@
   padding: 8px 14px;
   border-radius: 16px 16px 4px 16px;
   background: var(--secondary);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.6;
 }
 .dt-fav-turn.is-user .md-renderer > :last-child {
@@ -669,7 +669,7 @@
 }
 .dt-fav-toc nav button {
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.7;
   text-align: left;
   text-overflow: ellipsis;
@@ -828,7 +828,7 @@
   display: -webkit-box;
   margin-top: 10px;
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--muted-foreground);
   -webkit-box-orient: vertical;
@@ -850,7 +850,7 @@
   align-items: center;
   gap: 8px;
   min-width: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: color-mix(in srgb, var(--foreground) 82%, transparent);
 }
 .dt-fav-card-file .dt-fav-kind {
@@ -958,7 +958,7 @@
   padding: 0 11px;
   border-radius: 9px;
   background: var(--background);
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--foreground);
   outline: none;
   box-shadow: inset 0 0 0 1px var(--border);
@@ -1106,18 +1106,18 @@
   padding: 8px 12px;
   border-radius: 9px;
   background: color-mix(in srgb, var(--destructive) 10%, transparent);
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--destructive);
 }
 .dt-fav-record-lead {
   margin-bottom: 12px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.65;
   color: color-mix(in srgb, var(--foreground) 78%, transparent);
 }
 .dt-fav-record-query {
   margin-bottom: 12px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .dt-fav-record-query > span {

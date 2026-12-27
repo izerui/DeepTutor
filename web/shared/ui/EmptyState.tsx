@@ -27,7 +27,7 @@ export function EmptyState({
       )}
     >
       {icon ? (
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-muted text-muted-foreground">
+        <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-muted text-muted-foreground">
           {icon}
         </div>
       ) : null}

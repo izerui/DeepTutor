@@ -162,7 +162,7 @@ export default function NotebookRecordActions({
                         panel === "move" ? "move" : "copy",
                       );
                     }}
-                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"
+                    className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-left text-[13px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"
                   >
                     <span
                       aria-hidden
@@ -204,7 +204,7 @@ function MenuItem({
       type="button"
       role="menuitem"
       onClick={onClick}
-      className={`flex w-full items-center gap-2.5 rounded-sm px-2 py-1.5 text-left text-[12.5px] transition-colors ${
+      className={`flex w-full items-center gap-2.5 rounded-sm px-2 py-1.5 text-left text-[13px] transition-colors ${
         tone === "danger"
           ? "text-[var(--destructive)] hover:bg-[color-mix(in_srgb,var(--destructive)_10%,transparent)]"
           : "text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)]"

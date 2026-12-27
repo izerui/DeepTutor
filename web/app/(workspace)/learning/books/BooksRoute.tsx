@@ -1271,8 +1271,8 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
             onClose={() => setReferencedDelete(null)} busy={deleting}
             footer={<>
               <button type="button" data-autofocus disabled={deleting} onClick={() => setReferencedDelete(null)}
-                className="rounded-full px-4 py-1.5 text-[13.5px] hover:bg-[var(--muted)]">{t('Cancel')}</button>
-              <button type="button" disabled={deleting} className="rounded-full bg-[var(--destructive)] px-4 py-1.5 text-[13.5px] font-medium text-[var(--destructive-foreground)]"
+                className="rounded-full px-4 py-1.5 text-[14px] hover:bg-[var(--muted)]">{t('Cancel')}</button>
+              <button type="button" disabled={deleting} className="rounded-full bg-[var(--destructive)] px-4 py-1.5 text-[14px] font-medium text-[var(--destructive-foreground)]"
                 onClick={() => {
                   if (!referencedDelete || deleting) return
                   const { book, impact } = referencedDelete
@@ -1442,7 +1442,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
         {displayView === 'reader' && !chatOpen && (
           <button
             onClick={() => setChatOpen(true)}
-            className={`absolute ${tutorButtonLift(pageNeighbours)} right-4 inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] shadow-lg hover:opacity-90`}
+            className={`absolute ${tutorButtonLift(pageNeighbours)} right-4 inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] shadow-lg hover:opacity-90`}
           >
             <MessageSquare className="h-4 w-4" />
             {t('Chat')}

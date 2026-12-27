@@ -81,7 +81,7 @@ export function CompanionWelcome({ hasMaterial }: { hasMaterial: boolean }) {
   return (
     <div className="mx-auto flex min-h-full max-w-[290px] flex-col items-center justify-center py-10 text-center">
       <SelectPassageMark />
-      <p className="mt-5 font-serif text-[19px] font-bold tracking-[-0.01em] text-[var(--foreground)]">
+      <p className="mt-5 text-[18px] font-semibold tracking-[-0.01em] text-[var(--foreground)]">
         {t("Read and ask as you go")}
       </p>
       <p className="mt-2 text-[14px] leading-relaxed text-[var(--muted-foreground)]">
@@ -153,13 +153,13 @@ export function EmptyWorkspace({ onAdd }: { onAdd: () => void }) {
   return (
     <div className="flex h-full flex-col items-center justify-center text-center">
       <Library size={25} className="text-[var(--muted-foreground)]" />
-      <p className="mt-3 font-serif text-[19px] font-bold">
+      <p className="mt-3 text-[18px] font-semibold">
         {t("Add material to begin")}
       </p>
       <button
         type="button"
         onClick={onAdd}
-        className="mt-5 rounded-sm bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
+        className="mt-5 rounded-sm bg-[var(--primary)] px-4 py-2 text-[14px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
       >
         {t("Add material")}
       </button>
@@ -176,7 +176,7 @@ export function MaterialProcessing({
   return (
     <div className="flex h-full flex-col items-center justify-center text-center">
       <Loader2 size={24} className="animate-spin text-[var(--muted-foreground)]" />
-      <p className="mt-4 font-serif text-[19px] font-bold">
+      <p className="mt-4 text-[18px] font-semibold">
         {t("Preparing {{title}}", { title: material.title })}
       </p>
       <p className="mt-2 text-[13px] text-[var(--muted-foreground)]">
@@ -216,7 +216,7 @@ export function MaterialFailure({
   return (
     <div className="flex h-full flex-col items-center justify-center px-8 text-center">
       <CircleAlert size={24} className="text-[var(--destructive)]" />
-      <p className="mt-4 font-serif text-[19px] font-bold">
+      <p className="mt-4 text-[18px] font-semibold">
         {t("This material could not be prepared")}
       </p>
       <p className="mt-2 max-w-lg text-[13px] leading-relaxed text-[var(--muted-foreground)]">
@@ -230,7 +230,7 @@ export function MaterialFailure({
         type="button"
         onClick={() => void retry()}
         disabled={retrying}
-        className="mt-5 inline-flex h-9 items-center gap-2 rounded-sm bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
+        className="mt-5 inline-flex h-9 items-center gap-2 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90 disabled:cursor-wait disabled:opacity-60"
       >
         {retrying && <Loader2 size={12} className="animate-spin" />}
         {retrying ? t("Retrying…") : t("Retry")}

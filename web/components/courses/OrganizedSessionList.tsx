@@ -403,8 +403,8 @@ export default function OrganizedSessionList({
             >
               <span
                 className={isPlaceholderSessionTitle(session.title)
-                  ? "dt-breathing-text min-w-0 flex-1 truncate text-[12.5px] italic text-[var(--foreground)]"
-                  : "min-w-0 flex-1 truncate text-[12.5px]"}
+                  ? "dt-breathing-text min-w-0 flex-1 truncate text-[13px] italic text-[var(--foreground)]"
+                  : "min-w-0 flex-1 truncate text-[13px]"}
               >
                 {displaySessionTitle(session.title, placeholderLabel)}
               </span>
@@ -702,7 +702,7 @@ export default function OrganizedSessionList({
           // had it a hair smaller than a caption and uppercase, which shouted
           // in a list of 12.5px rows and did nothing whatsoever to the CJK
           // titles most of these groups actually carry.
-          className="group/heading flex w-full min-w-0 items-center gap-1.5 rounded-sm px-1.5 py-1 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-background/40 hover:text-[var(--foreground)]"
+          className="group/heading flex w-full min-w-0 items-center gap-1.5 rounded-sm px-1.5 py-1 text-left text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-background/40 hover:text-[var(--foreground)]"
         >
           {!recent && <GroupMark entry={entry} />}
           <span className="min-w-0 truncate">{recent ? t("Recent") : entry.label}</span>

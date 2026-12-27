@@ -47,7 +47,7 @@ export default function DeepDiveBlock({
       : undefined);
 
   return (
-    <div className="rounded-2xl border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_5%,transparent)] to-transparent p-4 shadow-sm">
+    <div className="rounded-lg border border-[color-mix(in_srgb,var(--primary)_30%,transparent)] bg-gradient-to-br from-[color-mix(in_srgb,var(--primary)_5%,transparent)] to-transparent p-4 shadow-sm">
       <div className="mb-3 flex items-center gap-2">
         <Sparkles className="h-4 w-4 text-[var(--primary)]" />
         <span className="text-[12px] font-semibold uppercase tracking-[0.16em] text-[var(--primary)]">

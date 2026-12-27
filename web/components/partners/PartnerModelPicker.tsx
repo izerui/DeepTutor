@@ -45,7 +45,7 @@ function Row({
       }`}
     >
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-[13.5px] font-medium text-[var(--foreground)]">
+        <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">
           {title}
         </span>
         {subtitle && (

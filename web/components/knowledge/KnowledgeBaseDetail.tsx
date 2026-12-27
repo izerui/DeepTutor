@@ -171,8 +171,8 @@ export default function KnowledgeBaseDetail({
   if (!kb) {
     return (
       <main className="flex flex-1 items-center justify-center bg-[var(--background)] p-6">
-        <div className="max-w-sm rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-8 text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--muted)] text-[var(--muted-foreground)]">
+        <div className="max-w-sm rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-8 text-center">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--muted)] text-[var(--muted-foreground)]">
             <Database className="h-5 w-5" />
           </div>
           <div className="text-[14px] font-medium text-[var(--foreground)]">
@@ -186,7 +186,7 @@ export default function KnowledgeBaseDetail({
           {onCreate && <button
             type="button"
             onClick={onCreate}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
           >
             {t("Create your first knowledge base")}
           </button>}
@@ -274,7 +274,7 @@ export default function KnowledgeBaseDetail({
               className="shrink-0"
             />
             <div className="min-w-0 flex-1">
-              <h1 className="truncate font-serif text-[28px] font-bold leading-tight text-[var(--foreground)]">
+              <h1 className="truncate text-[28px] font-semibold leading-tight text-[var(--foreground)]">
                 {kb.name}
               </h1>
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -417,7 +417,7 @@ export default function KnowledgeBaseDetail({
                     kbName={knowledgeBaseRef(kb)}
                     readOnly={kb.read_only}
                     defaultOpen
-                    className="rounded-3xl border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-[13px] leading-relaxed"
+                    className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-5 py-3 text-[13px] leading-relaxed"
                   />
                 </div>
               )}
@@ -491,12 +491,12 @@ export default function KnowledgeBaseDetail({
                   ].map(([value, label]) => (
                     <div
                       key={String(label)}
-                      className="flex min-w-0 flex-col-reverse rounded-3xl border border-[var(--border)] bg-[var(--card)] px-4 py-3"
+                      className="flex min-w-0 flex-col-reverse rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3"
                     >
                       <dt className="text-[12px] text-[var(--muted-foreground)]">
                         {label}
                       </dt>
-                      <dd className="truncate font-serif text-[20px] font-bold text-[var(--foreground)]">
+                      <dd className="truncate text-[20px] font-semibold text-[var(--foreground)]">
                         {value}
                       </dd>
                     </div>

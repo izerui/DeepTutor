@@ -542,7 +542,7 @@ export default function SkillsSection() {
               <button
                 onClick={() => void handleCreateTag()}
                 disabled={!newTagDraft.trim()}
-                className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-30"
+                className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-30"
               >
                 <Plus size={12} strokeWidth={2.2} />
                 {t("Add")}
@@ -591,28 +591,28 @@ export default function SkillsSection() {
           <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : skills.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
+        <div className="rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
           <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
             <Sparkles size={18} />
           </div>
           <p className="text-[14px] font-medium text-[var(--foreground)]">
             {t("No skills yet")}
           </p>
-          <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Create a skill to define reusable guidance (e.g. a patient tutor, a rigorous research assistant).",
             )}
           </p>
           <button
             onClick={openCreate}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] shadow-sm transition-opacity hover:opacity-90"
+            className="mt-4 inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] shadow-sm transition-opacity hover:opacity-90"
           >
             <Plus size={13} strokeWidth={2} />
             {t("Create your first skill")}
           </button>
         </div>
       ) : filteredSkills.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-[var(--border)] px-6 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
+        <div className="rounded-lg border border-dashed border-[var(--border)] px-6 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
           {t("No skills match this filter.")}
         </div>
       ) : (
@@ -802,11 +802,11 @@ export default function SkillsSection() {
                   <Loader2 size={18} className="animate-spin" />
                 </div>
               ) : viewer.error ? (
-                <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[12.5px] text-destructive-text">
+                <div className="rounded-sm border border-destructive-line bg-destructive-soft px-3 py-2 text-[13px] text-destructive-text">
                   {viewer.error}
                 </div>
               ) : (
-                <div className="prose-skill text-[13.5px] leading-relaxed text-[var(--foreground)]">
+                <div className="prose-skill text-[14px] leading-relaxed text-[var(--foreground)]">
                   <SkillMarkdown content={stripFrontmatter(viewer.content)} />
                 </div>
               )}
@@ -978,7 +978,7 @@ export default function SkillsSection() {
               <button
                 onClick={() => void handleSave()}
                 disabled={editor.saving}
-                className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {editor.saving && (
                   <Loader2 size={12} className="animate-spin" />

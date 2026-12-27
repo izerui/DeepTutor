@@ -158,7 +158,7 @@ export default function PartnerSummaryCard({
   return (
     <aside
       aria-label={t("Configure")}
-      className="hidden w-[300px] shrink-0 overflow-y-auto rounded-3xl border border-[var(--border)] bg-[var(--card)] px-5 py-5 xl:block"
+      className="hidden w-[300px] shrink-0 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] px-5 py-5 xl:block"
     >
       <PartnerAvatar
         name={partner.name}
@@ -167,7 +167,7 @@ export default function PartnerSummaryCard({
         image={partner.avatar}
         size={56}
       />
-      <div className="mt-3 font-serif text-[22px] font-bold leading-tight text-[var(--foreground)]">
+      <div className="mt-3 text-[22px] font-semibold leading-tight text-[var(--foreground)]">
         {partner.name}
       </div>
       {partner.description ? (

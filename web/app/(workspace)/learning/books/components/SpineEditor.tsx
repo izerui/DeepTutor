@@ -307,7 +307,7 @@ export default function SpineEditor({
           {chapters.map((chapter, idx) => (
             <div
               key={chapter.id}
-              className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm"
+              className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm"
             >
               <div className="flex items-start justify-between gap-2">
                 <input
@@ -573,7 +573,7 @@ export default function SpineEditor({
             <button
               onClick={handleConfirm}
               disabled={loading}
-              className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
             >
               {loading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

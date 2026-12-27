@@ -497,7 +497,7 @@ export function MinerUEngineSettings() {
                     type="button"
                     onClick={startDownload}
                     disabled={startingDownload}
-                    className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-80 disabled:opacity-40"
+                    className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-80 disabled:opacity-40"
                   >
                     {startingDownload && (
                       <Loader2 className="h-3 w-3 animate-spin" />

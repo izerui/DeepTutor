@@ -127,7 +127,7 @@ export function StudyOutline({
               <span className="w-[18px] shrink-0 text-[12px] font-medium tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h2 className="min-w-0 text-[12.5px] font-semibold leading-5 text-[var(--foreground)]">
+              <h2 className="min-w-0 text-[13px] font-semibold leading-5 text-[var(--foreground)]">
                 {module.name}
               </h2>
             </div>

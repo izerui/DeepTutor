@@ -27,7 +27,7 @@ export default function InteractiveBlock({ block }: InteractiveBlockProps) {
 
   if (!content.trim()) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-4 text-xs italic text-[var(--muted-foreground)]">
+      <div className="rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-4 text-xs italic text-[var(--muted-foreground)]">
         {t("(Interactive payload is empty)")}
       </div>
     );
@@ -77,7 +77,7 @@ export default function InteractiveBlock({ block }: InteractiveBlockProps) {
     <figure className="my-2">
       <div className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
         {title && (
-          <h3 className="font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">
+          <h3 className="text-[18px] font-semibold leading-snug text-[var(--foreground)]">
             {title}
           </h3>
         )}

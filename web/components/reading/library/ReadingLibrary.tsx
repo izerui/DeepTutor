@@ -494,7 +494,7 @@ function UnsettledRow({
         <>
           <span className="hidden h-[3px] w-[160px] shrink-0 overflow-hidden rounded-full bg-[var(--muted)] sm:block">
             <span
-              className="block h-full bg-[var(--action)]"
+              className="block h-full bg-[var(--primary)]"
               style={{ width: `${Math.max(4, material.progress)}%` }}
             />
           </span>
@@ -545,7 +545,7 @@ function EmptyCollections({
           <button
             type="button"
             onClick={onCreate}
-            className="inline-flex h-8 items-center rounded-sm bg-[var(--action)] px-3.5 text-xs font-semibold text-[var(--action-foreground)]"
+            className="inline-flex h-8 items-center rounded-sm bg-[var(--primary)] px-3.5 text-xs font-semibold text-[var(--primary-foreground)]"
           >
             {t("New collection")}
           </button>
@@ -571,7 +571,7 @@ export function DeleteCollectionDialog({
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
       <div className="w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg">
-        <h2 className="font-serif text-[17px] font-semibold">
+        <h2 className="text-[17px] font-semibold">
           {t("Delete collection")}
         </h2>
         <p className="mt-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">

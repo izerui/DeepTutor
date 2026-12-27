@@ -296,7 +296,7 @@ function Section({ title, description, children }: { title: string; description:
   return (
     <section>
       <header className="mb-5">
-        <h1 className="font-serif text-[28px] font-bold leading-tight">{title}</h1>
+        <h1 className="text-[28px] font-semibold leading-tight">{title}</h1>
         {description && <p className="mt-1 text-[14px] text-muted-foreground">{description}</p>}
       </header>
       {children}
@@ -416,9 +416,9 @@ function TodayReview({
       : t('Questions you get wrong come back here the next day.')
     if (open > 0)
       return (
-        <div className="rounded-2xl border border-border bg-card px-6 py-12 text-center" data-testid="practice-open-mistakes">
+        <div className="rounded-lg border border-border bg-card px-6 py-12 text-center" data-testid="practice-open-mistakes">
           <Flag className="mx-auto mb-4 text-[var(--destructive)]" size={28} />
-          <h2 className="font-serif text-2xl font-semibold">
+          <h2 className="text-2xl font-semibold">
             {t('{{count}} questions still wrong', { count: open })}
           </h2>
           <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">
@@ -436,9 +436,9 @@ function TodayReview({
         </div>
       )
     return (
-      <div className="rounded-2xl border border-border bg-card px-6 py-12 text-center">
+      <div className="rounded-lg border border-border bg-card px-6 py-12 text-center">
         <CheckCircle2 className="mx-auto mb-4 text-[var(--success)]" size={30} />
-        <h2 className="font-serif text-2xl font-semibold">{t("Today's review is done")}</h2>
+        <h2 className="text-2xl font-semibold">{t("Today's review is done")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{nextDue}</p>
       </div>
     )
@@ -459,7 +459,7 @@ function TodayReview({
 function JoinedSets({ sets }: { sets: AssignedSet[] | null }) {
   const { t } = useTranslation()
   if (!sets) return (
-    <LoadingRows count={3} className="divide-y divide-border rounded-2xl border border-border bg-card">
+    <LoadingRows count={3} className="divide-y divide-border rounded-lg border border-border bg-card">
       <div className="flex items-center justify-between px-4 py-4">
         <Skeleton className="h-3 w-2/5 animate-none" />
         <Skeleton className="h-3 w-1/5 animate-none" />
@@ -469,7 +469,7 @@ function JoinedSets({ sets }: { sets: AssignedSet[] | null }) {
   )
   if (!sets.length)
     return (
-      <div className="rounded-2xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
+      <div className="rounded-lg border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
         <p>{t('You have not joined any practice sets yet.')}</p>
         <Link href="/market" className="mt-3 inline-block text-foreground underline">
           {t('Find practice sets in the learning market')}
@@ -477,7 +477,7 @@ function JoinedSets({ sets }: { sets: AssignedSet[] | null }) {
       </div>
     )
   return (
-    <div className="overflow-hidden rounded-2xl border border-border bg-card">
+    <div className="overflow-hidden rounded-lg border border-border bg-card">
       <table className="w-full text-left text-[14px]">
         <thead>
           <tr className="border-b border-border text-[12px] text-muted-foreground">
@@ -556,8 +556,8 @@ function PracticeStats({ courseId, workspace, revision }: { courseId: string; wo
     <div className="space-y-5">
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {tiles.map(tile => (
-          <div key={tile.label} className="rounded-2xl border border-border bg-card p-4">
-            <p className="font-serif text-[28px] font-bold tabular-nums leading-tight">{tile.value}</p>
+          <div key={tile.label} className="rounded-lg border border-border bg-card p-4">
+            <p className="text-[28px] font-semibold tabular-nums leading-tight">{tile.value}</p>
             <p className="mt-1 text-[12px] text-muted-foreground">{t(tile.label)}</p>
           </div>
         ))}

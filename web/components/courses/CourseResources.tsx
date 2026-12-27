@@ -164,10 +164,10 @@ export default function CourseResources({
   };
 
   return (
-    <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+    <section className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
       <div className="flex items-baseline justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-serif text-[16px] font-semibold text-[var(--foreground)]">
+          <h2 className="text-[16px] font-semibold text-[var(--foreground)]">
             {t("Materials")}
           </h2>
           <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
@@ -210,14 +210,14 @@ export default function CourseResources({
                   {resource.kind === "teacher_course" && resource.available ? (
                     // Batch 4 §5: an author's course opens where it lives, with its progress.
                     <Link href={`/tasks?course=${encodeURIComponent(resource.ref_id)}`}
-                      className="truncate text-[12.5px] text-[var(--foreground)] hover:underline">
+                      className="truncate text-[13px] text-[var(--foreground)] hover:underline">
                       {resource.label}
                       <span className="ml-1.5 text-[12px] text-[var(--muted-foreground)]">
                         {t("{{done}} / {{total}} done", { done: Number(resource.detail.done ?? 0), total: Number(resource.detail.total ?? 0) })}
                       </span>
                     </Link>
                   ) : (
-                    <span className="truncate text-[12.5px] text-[var(--foreground)]">
+                    <span className="truncate text-[13px] text-[var(--foreground)]">
                       {resource.label}
                     </span>
                   )}

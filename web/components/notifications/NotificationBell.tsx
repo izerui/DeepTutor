@@ -222,7 +222,7 @@ export function NotificationBell({
                   <button
                     type="button"
                     onClick={() => openItem(item)}
-                    className={`w-full rounded-sm px-2 py-1.5 text-left text-[12.5px] hover:bg-[var(--muted)] ${
+                    className={`w-full rounded-sm px-2 py-1.5 text-left text-[13px] hover:bg-[var(--muted)] ${
                       item.read ? "text-[var(--muted-foreground)]" : "font-medium text-[var(--foreground)]"
                     }`}
                   >

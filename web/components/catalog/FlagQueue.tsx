@@ -78,7 +78,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
         ))}
       </dl>
 
-      <ul className="space-y-1.5 text-[12.5px]" aria-label={t("Reported content")}>
+      <ul className="space-y-1.5 text-[13px]" aria-label={t("Reported content")}>
         {group.reports.map((report, index) => (
           <li key={index} className="rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2">
             <p className="text-[12px] text-[var(--muted-foreground)]">
@@ -93,7 +93,7 @@ function FlagDetail({ group, onDone }: { group: FlagGroup; onDone: () => void })
         {takingDown ? (
           <>
             <label className="block space-y-1">
-              <span className="text-[12.5px] font-medium">{t("Why is it taken out of the market?")}</span>
+              <span className="text-[13px] font-medium">{t("Why is it taken out of the market?")}</span>
               <textarea className={`${inputClass} h-20 py-2`} value={reason} maxLength={REASON_MAX}
                 onChange={(e) => setReason(e.target.value)} />
             </label>
@@ -152,7 +152,7 @@ export function FlagQueue({ onChanged }: { onChanged?: () => void }) {
         {groups === null ? (
           !error && <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
         ) : groups.length === 0 ? (
-          <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No open reports.")}</p>
+          <p className="text-[13px] text-[var(--muted-foreground)]">{t("No open reports.")}</p>
         ) : (
           <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]" aria-label={t("Reported content")}>
             {groups.map((group) => {
@@ -161,7 +161,7 @@ export function FlagQueue({ onChanged }: { onChanged?: () => void }) {
               return (
                 <li key={key}>
                   <button type="button" aria-current={on ? "true" : undefined}
-                    className={`w-full space-y-0.5 p-2.5 text-left text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${on ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" : ""}`}
+                    className={`w-full space-y-0.5 p-2.5 text-left text-[13px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${on ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" : ""}`}
                     onClick={() => setSelected(key)}>
                     <span className="flex items-center gap-1.5">
                       <span className="min-w-0 flex-1 truncate font-medium">{group.title}</span>
@@ -187,7 +187,7 @@ export function FlagQueue({ onChanged }: { onChanged?: () => void }) {
             onChanged?.();
           }} />
         ) : (
-          <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Open a report to read it and decide.")}</p>
+          <p className="text-[13px] text-[var(--muted-foreground)]">{t("Open a report to read it and decide.")}</p>
         )}
       </div>
     </div>

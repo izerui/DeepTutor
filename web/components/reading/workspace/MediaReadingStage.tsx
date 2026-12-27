@@ -603,7 +603,7 @@ export function MediaReadingStage({
                 className={`relative aspect-video w-full overflow-hidden bg-black shadow-[0_18px_50px_rgba(0,0,0,.18)] ${
                   isFullscreen
                     ? "mx-auto max-h-[calc(100vh-136px)] max-w-full rounded-sm"
-                    : "rounded-2xl"
+                    : "rounded-lg"
                 }`}
               >
                 <YouTubeReadingPlayer
@@ -620,7 +620,7 @@ export function MediaReadingStage({
                 className={`relative aspect-video w-full overflow-hidden bg-black shadow-[0_18px_50px_rgba(0,0,0,.18)] ${
                   isFullscreen
                     ? "mx-auto max-h-[calc(100vh-136px)] max-w-full rounded-sm"
-                    : "rounded-2xl"
+                    : "rounded-lg"
                 }`}
               >
                 <BilibiliReadingPlayer
@@ -635,11 +635,11 @@ export function MediaReadingStage({
                 />
               </div>
             ) : material.render_mode === "audio" ? (
-              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--card)] p-8 shadow-[0_18px_50px_rgba(0,0,0,.08)]">
+              <div className="flex min-h-[260px] flex-col items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] p-8 shadow-[0_18px_50px_rgba(0,0,0,.08)]">
                 <span className="mb-5 flex size-20 items-center justify-center rounded-full bg-[var(--muted)] text-[var(--primary)]">
                   <FileAudio size={30} />
                 </span>
-                <p className="mb-5 max-w-md text-center font-serif text-[20px] font-medium">
+                <p className="mb-5 max-w-md text-center text-[20px] font-medium">
                   {title}
                 </p>
                 <audio
@@ -660,7 +660,7 @@ export function MediaReadingStage({
                 src={rawMaterialUrl(material.material_id)}
                 onError={handleUnplayable}
                 className={`aspect-video w-full bg-black object-contain shadow-[0_18px_50px_rgba(0,0,0,.18)] ${
-                  isFullscreen ? "rounded-sm" : "rounded-2xl"
+                  isFullscreen ? "rounded-sm" : "rounded-lg"
                 }`}
               />
             )}
@@ -809,7 +809,7 @@ export function MediaReadingStage({
                     onClick={saveNote}
                     disabled={!noteDraft.trim() || noteSaving}
                     data-testid="media-note-save"
-                    className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-2 py-1 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+                    className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
                   >
                     <StickyNote size={11} />
                     {t("Save note")}

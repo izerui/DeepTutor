@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>极限第 3 关专练 · 练习卷 · DeepTutor</title>
+<script src="assets/theme.js"></script>
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/ui.css">
+<style>
+  .wrapq { max-width: 760px; }
+  .qc { margin-top: 16px; }
+  .qc .panel-h h3 { font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .qc .stem { font-size: 16px; margin-bottom: 12px; }
+  .math { font: 18px "Times New Roman", serif; }
+  .chs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .ch { height: 44px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font: 17px "Times New Roman", serif; }
+  .ch { transition: border-color .15s var(--ease), background-color .15s var(--ease), transform .1s var(--ease); } .chs.lock .ch { cursor: default; }
+  body:not(.done) .ch:hover:not(.on) { border-color: var(--line-hover); background: var(--muted-2); }
+  .ch.on { border-color: var(--primary); background: var(--accent); box-shadow: inset 0 0 0 1px var(--primary); }
+  body.done .ch.on { box-shadow: none; border-color: transparent; }
+  body.done .ch.right { border-color: var(--ok-line); } body.done .ch.wrong { border-color: var(--err-line); }
+  .ch.right { border-color: var(--ok-line); background: var(--ok-bg); }
+  .ch.wrong { border-color: var(--err-line); background: var(--err-bg); }
+  .fill { display: flex; gap: 8px; max-width: 360px; }
+  .flagb[aria-pressed="true"] { color: var(--primary); }
+  .grid a { transition: background-color .2s var(--ease), border-color .2s var(--ease); } .grid a.cur { box-shadow: 0 0 0 2px var(--ring); } .grid a:hover { border-color: var(--line-hover); }
+  body.done .res { animation: drop .2s var(--ease) backwards; }
+  .ring { width: 120px; height: 120px; position: relative; display: grid; place-items: center; margin: 4px auto 10px; } .ring svg { position: absolute; inset: 0; transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 9; stroke: var(--muted); } .ring .v2 { stroke: var(--ok); stroke-linecap: round; transition: stroke-dashoffset .9s cubic-bezier(.2,.8,.2,1); }
+  .res { display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: 14px; }
+  body.done .res { display: block; }
+  .res.ok { background: var(--ok-bg); color: var(--ok); }
+  .res.bad { background: var(--err-bg); color: var(--err); }
+  .res.bad span { color: var(--fg-2); }
+  /* 答题卡 */
+  .card { padding: 16px 20px; }
+  .timer { font-size: 28px; font-weight: 600; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+  .grid a { height: 36px; border-radius: 8px; border: 1px solid var(--border); display: grid; place-items: center; font-size: 13px; font-weight: 500; color: var(--fg-2); background: var(--card); position: relative; }
+  .grid a.ans { background: var(--accent); border-color: var(--accent-line-strong); color: var(--fg); }
+  .grid a.flag::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
+  .grid a.right { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok); }
+  .grid a.wrong { background: var(--err-bg); border-color: var(--err-line); color: var(--err); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 12px; color: var(--mfg); margin-top: 10px; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; border: 1px solid var(--border); margin-right: 4px; vertical-align: -1px; }
+  .legend i.a { background: var(--accent); border-color: var(--accent-line-strong); }
+  .score { font-size: 32px; font-weight: 600; }
+  .after { display: none; } body.done .after { display: block; } body.done .before { display: none; }
+  @media (max-width: 640px) { .chs { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body data-page="mistakes" data-crumb="学习|错题本>mistakes.html|练习卷>mistakes.html#paper|极限第 3 关专练" data-ctx="练习卷「极限第 3 关专练」" data-hello="做卷子的时候我不提示，交卷后每道错题都可以问我。">
+<div class="page">
+  <main class="pmain"><div class="wrapq">
+    <div class="ph">
+      <div class="ph-t"><h1>极限第 3 关专练</h1><div class="lsum"><span>8 道</span><span>不限次数</span><span>上次 <b>5 / 8</b></span></div></div>
+      <div class="ph-act"><button class="ib line side-toggle keep" aria-label="收起或展开答题卡"></button></div>
+    </div>
+    <div class="notice before" style="margin-top:12px">做卷子时导师不提示。交卷后能看每道题的对错，错的自动收进错题本。</div>
+    <div class="after"><div class="notice" id="sumN" style="margin-top:12px"></div></div>
+    <div id="qs"></div>
+    <div class="dacts before" style="margin-top:16px"><button class="btn btn-primary" id="sub2">交卷</button><span class="mfg" style="align-self:center;font-size:13px" id="left2"></span></div>
+  </div></main>
+  <aside class="side detail" aria-label="答题卡">
+    <div class="dhead"><div class="t"><h2>答题卡</h2><button class="ib dclose" aria-label="关闭"></button></div><div class="m before">点题号跳过去；标了的题交卷前再看一眼</div><div class="m after">绿的答对，红的答错，点题号看解析</div></div>
+    <div class="dsec before"><h4>用时<small>不限时，只是记一下</small></h4><div style="display:flex;align-items:center;gap:10px"><div class="timer" id="tm">00:00</div><button type="button" class="ib line" id="ps" aria-label="先停一下"></button></div><div class="bar" style="margin-top:10px"><i id="pb" style="width:0;transition:width .3s var(--ease)"></i></div></div>
+    <div class="dsec after"><h4>这次成绩</h4><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="v2" id="rg" cx="60" cy="60" r="52" stroke-dasharray="327" stroke-dashoffset="327"/></svg><div class="score" id="sc" style="font-size:26px"></div></div><div class="mfg" style="font-size:13px;text-align:center" id="sc2"></div></div>
+    <div class="dsec"><h4>题目<small id="prog"></small></h4><div class="grid" id="grid"></div>
+      <div class="legend before"><span><i class="a"></i>已答</span><span><i></i>没答</span><span>右上角点：标了回头看</span><span class="kbh" style="flex-basis:100%">按 <kbd>1</kbd> 到 <kbd>4</kbd> 选，<kbd>F</kbd> 标记</span></div></div>
+    <div class="dsec before"><button class="btn btn-primary" style="width:100%" id="sub">交卷</button></div>
+    <div class="dsec after"><div class="dacts"><a class="btn btn-primary btn-sm" href="mistakes.html">去错题本复习</a><button class="btn btn-outline btn-sm" id="again">再做一遍</button></div></div>
+  </aside>
+</div>
+<div class="modal-mask" id="pz" role="dialog" aria-modal="true" aria-label="停下了"><div class="modal" style="width:360px"><div class="empty" style="padding:28px 20px"><div class="ei"><i data-i="pause"></i></div><b>停下了，不计时</b><p>题目先盖住，回来接着做。</p><div class="acts"><button type="button" class="btn btn-primary btn-sm" data-close>接着做</button></div></div></div></div>
+<div class="modal-mask" id="cf" role="dialog" aria-modal="true" aria-labelledby="cfT"><div class="modal" style="width:440px">
+  <div class="mh2"><h3 id="cfT">还有题没答，现在交卷？</h3><p id="cfP"></p></div>
+  <div class="mf"><button class="btn btn-outline btn-sm" id="cfX" data-close>回去接着做</button><button class="btn btn-primary btn-sm" id="cfGo">交卷</button></div>
+</div></div>
+<script src="assets/ui.js"></script>
+<script src="assets/shell.js"></script>
+<script>
+  const I = DT.I, $ = (s) => document.querySelector(s);
+  const Q = [
+    { q: "lim sin 2<i>x</i> / <i>x</i> = ?（<i>x</i>→0）", c: ["0", "1", "2", "不存在"], a: "2", k: "两个重要极限", why: "分子分母同乘 2：sin 2x / 2x → 1，再乘 2。" },
+    { q: "lim sin <i>x</i> / 3<i>x</i> = ?（<i>x</i>→0）", c: ["3", "1/3", "1", "0"], a: "1/3", k: "两个重要极限", why: "= (1/3) · sin x / x → 1/3。" },
+    { q: "lim tan <i>x</i> / <i>x</i> = ?（<i>x</i>→0）", c: ["0", "1", "∞", "不存在"], a: "1", k: "两个重要极限", why: "tan x = sin x / cos x，cos x → 1。" },
+    { q: "lim (1 + 1/<i>n</i>)<sup><i>n</i></sup> = ?（<i>n</i>→∞）", f: 1, a: "e", k: "两个重要极限", why: "这是 e 的定义。" },
+    { q: "lim (1 − cos <i>x</i>) / <i>x</i>² = ?（<i>x</i>→0）", c: ["0", "1/2", "1", "2"], a: "1/2", k: "等价无穷小", why: "1 − cos x ~ x²/2。" },
+    { q: "lim sin 5<i>x</i> / sin 3<i>x</i> = ?（<i>x</i>→0）", f: 1, a: "5/3", k: "两个重要极限", why: "分子分母分别凑成 sin 5x / 5x 和 sin 3x / 3x。" },
+    { q: "lim <i>x</i> sin(1/<i>x</i>) = ?（<i>x</i>→0）", c: ["0", "1", "不存在", "∞"], a: "0", k: "夹逼", why: "|x sin(1/x)| ≤ |x| → 0，不是重要极限的样子。" },
+    { q: "lim (1 + 2/<i>x</i>)<sup><i>x</i></sup> = ?（<i>x</i>→∞）", c: ["e", "e²", "2", "1"], a: "e²", k: "两个重要极限", why: "= [(1 + 2/x)^(x/2)]² → e²。" },
+  ];
+  const ans = {}, flag = {}; let secs = 0, timer, paused = false, cur = 0;
+  const qs = $("#qs"), grid = $("#grid");
+  qs.innerHTML = Q.map((x, i) => `<section class="panel qc" id="q${i + 1}"><div class="panel-h"><h3>第 ${i + 1} 题 <span class="tag">${x.k}</span></h3><button class="btn btn-ghost btn-xs flagb before" aria-pressed="false" data-i="${i}">标了回头看</button></div><div class="panel-b">
+    <div class="stem math">${x.q}</div>
+    ${x.f ? `<div class="fill"><input class="field fi" data-i="${i}" placeholder="写答案" aria-label="第 ${i + 1} 题答案"></div>` : `<div class="chs" role="radiogroup" aria-label="第 ${i + 1} 题">${x.c.map((c) => `<button class="ch" role="radio" aria-checked="false" data-i="${i}" data-v="${c}">${c}</button>`).join("")}</div>`}
+    <div class="res" id="r${i}"></div></div></section>`).join("");
+  $("#ps").innerHTML = I("pause");
+  function paintGrid() {
+    grid.innerHTML = Q.map((x, i) => `<a href="#q${i + 1}" class="${document.body.classList.contains("done") ? (ok(i) ? "right" : "wrong") : (ans[i] ? "ans" : "")} ${flag[i] ? "flag" : ""} ${i === cur ? "cur" : ""}" aria-label="第 ${i + 1} 题${ans[i] ? "，已答" : ""}${flag[i] ? "，标了回头看" : ""}">${i + 1}</a>`).join("");
+    const n = Object.values(ans).filter(Boolean).length;
+    $("#prog").textContent = `答了 ${n} / ${Q.length}`; $("#pb").style.width = (n / Q.length) * 100 + "%"; $("#left2").textContent = n < Q.length ? `还有 ${Q.length - n} 道没答` : "都答了";
+    grid.querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); jump(+a.textContent - 1); DT.closeSheet(); }));
+  }
+  const jump = (i) => { cur = Math.max(0, Math.min(Q.length - 1, i)); paintGrid(); const q = $("#q" + (cur + 1)); q.scrollIntoView({ behavior: DT.calm() ? "auto" : "smooth", block: "start" }); DT.replay(q, "hit-flash", 1700); };
+  const norm = (v) => String(v || "").replace(/\s/g, "").toLowerCase();
+  const ok = (i) => norm(ans[i]) === norm(Q[i].a);
+  qs.querySelectorAll(".ch").forEach((b) => b.addEventListener("click", () => {
+    if (document.body.classList.contains("done")) return;
+    const i = +b.dataset.i; cur = i; ans[i] = ans[i] === b.dataset.v ? "" : b.dataset.v;
+    b.parentElement.querySelectorAll(".ch").forEach((x) => { const on = x === b && !!ans[i]; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+    paintGrid();
+  }));
+  qs.querySelectorAll(".fi").forEach((f) => f.addEventListener("input", () => { ans[+f.dataset.i] = f.value.trim(); paintGrid(); }));
+  qs.querySelectorAll(".flagb").forEach((b) => b.addEventListener("click", () => { const i = +b.dataset.i; flag[i] = !flag[i]; b.setAttribute("aria-pressed", flag[i]); b.textContent = flag[i] ? "已标，回头看" : "标了回头看"; paintGrid(); }));
+  timer = setInterval(() => { if (paused || document.hidden) return; secs++; $("#tm").textContent = `${String(Math.floor(secs / 60)).padStart(2, "0")}:${String(secs % 60).padStart(2, "0")}`; }, 1000);
+  $("#ps").addEventListener("click", () => { paused = true; $(".wrapq").style.filter = "blur(8px)"; DT.openModal($("#pz"), { onClose: () => { paused = false; $(".wrapq").style.filter = ""; } }); });
+  // 键盘：1 到 4 选项，↑ ↓ 换题，F 标回头看
+  document.addEventListener("keydown", (e) => { if (e.target.closest("input, textarea") || DT.layers.length || e.metaKey || e.ctrlKey || document.body.classList.contains("done")) return; const k = +e.key, q = $("#q" + (cur + 1)); if (k >= 1 && k <= 4) q.querySelectorAll(".ch")[k - 1]?.click(); else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); jump(cur + (e.key === "ArrowDown" ? 1 : -1)); q.querySelector(".fi"); } else if (e.key.toLowerCase() === "f") q.querySelector(".flagb").click(); });
+  addEventListener("beforeunload", (e) => { if (!document.body.classList.contains("done") && Object.values(ans).some(Boolean) && !window._again) { e.preventDefault(); e.returnValue = ""; } });
+  function submit() {
+    clearInterval(timer); DT.closeModal($("#cf")); document.body.classList.add("done"); qs.querySelectorAll(".chs").forEach((x) => x.classList.add("lock"));
+    let right = 0;
+    Q.forEach((x, i) => {
+      const r = $("#r" + i), good = ok(i); r.style.animationDelay = i * 40 + "ms"; if (good) right++;
+      r.className = "res " + (good ? "ok" : "bad");
+      r.innerHTML = good ? `答对了。${x.why}` : `${ans[i] ? `你写的是 ${ans[i]}，` : "没答，"}答案是 ${x.a}。<span>${x.why}</span> <a class="alink" href="ask.html" data-ai="on">问导师这道题</a>`;
+      qs.querySelectorAll(`.ch[data-i="${i}"]`).forEach((c) => { if (c.dataset.v === x.a) c.classList.add("right"); else if (c.dataset.v === ans[i]) c.classList.add("wrong"); });
+      qs.querySelectorAll(`.fi[data-i="${i}"]`).forEach((f) => (f.disabled = true));
+    });
+    const wrong = Q.length - right;
+    $("#sc").textContent = `${right} / ${Q.length}`; DT.count($("#sc")); requestAnimationFrame(() => setTimeout(() => ($("#rg").style.strokeDashoffset = 327 * (1 - right / Q.length)), 60)); if (right === Q.length || right > 5) DT.confetti();
+    $("#sc2").textContent = `用时 ${$("#tm").textContent} · 上次 5 / 8`;
+    $("#sumN").innerHTML = `<b>${right} / ${Q.length}</b>，${right > 5 ? "比上次多对了 " + (right - 5) + " 道" : right === 5 ? "和上次一样" : "比上次少对了 " + (5 - right) + " 道"}。${wrong ? `错的 ${wrong} 道已收进错题本，明天到期。` : "全对，这张卷子里的知识点算练会一轮。"}`;
+    paintGrid(); document.querySelector(".pmain").scrollTo({ top: 0, behavior: "smooth" });
+    DT.openSheet(); wrong ? DT.action(`交卷了，${wrong} 道错题收进错题本`, "去复习", () => (location.href = "mistakes.html")) : DT.toast("全对");
+  }
+  function tryS() {
+    const left = Q.length - Object.values(ans).filter(Boolean).length;
+    if (left) { $("#cfP").textContent = `还有 ${left} 道没答，没答的算错，也会收进错题本。`; DT.openModal($("#cf")); } else submit();
+  }
+  $("#sub").addEventListener("click", tryS); $("#sub2").addEventListener("click", tryS);
+  $("#cfGo").addEventListener("click", submit); 
+  $("#again").addEventListener("click", () => { window._again = 1; location.reload(); });
+  document.querySelectorAll(".dclose").forEach((b) => { if (!b.innerHTML.trim()) b.innerHTML = I("close"); });
+  paintGrid();
+</script>
+</body>
+</html>

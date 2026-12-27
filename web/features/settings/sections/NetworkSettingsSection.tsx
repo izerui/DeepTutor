@@ -377,7 +377,7 @@ export default function NetworkSettingsPage() {
           >
             <div className="py-4">
               <textarea
-                className={`${inputClass} min-h-28 resize-y font-mono text-[12.5px] leading-relaxed`}
+                className={`${inputClass} min-h-28 resize-y font-mono text-[13px] leading-relaxed`}
                 placeholder={corsPlaceholder}
                 value={corsText}
                 onChange={(event) => setCorsText(event.target.value)}
@@ -391,7 +391,7 @@ export default function NetworkSettingsPage() {
           </SettingSection>
 
           {payload.auth.enabled && !payload.auth.cookie_secure && (
-            <div className="rounded-lg border border-warning-line bg-warning-surface px-4 py-3 text-[12.5px] leading-relaxed text-warning-foreground">
+            <div className="rounded-lg border border-warning-line bg-warning-surface px-4 py-3 text-[13px] leading-relaxed text-warning-foreground">
               {t(
                 "Auth is enabled but secure cookies are off. Cross-site HTTPS deployments should set auth.cookie_secure=true and restart so SameSite=None cookies work in modern browsers.",
               )}

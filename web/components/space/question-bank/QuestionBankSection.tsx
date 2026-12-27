@@ -212,7 +212,7 @@ export default function QuestionBankSection({
           <button
             type="button"
             onClick={() => void bank.refresh()}
-            className="mt-3 rounded-sm bg-[var(--action)] px-4 py-1.5 text-[12px] font-medium text-[var(--action-foreground)]"
+            className="mt-3 rounded-sm bg-[var(--primary)] px-4 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
           >
             {t("Retry")}
           </button>

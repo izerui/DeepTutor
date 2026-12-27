@@ -105,7 +105,7 @@ export function AnnouncementsPanel({
       ) : (
         <ul className="space-y-2">
           {(items ?? []).map((item) => (
-            <li key={item.id} className="rounded-sm border border-[var(--border)] p-2.5 text-[12.5px]">
+            <li key={item.id} className="rounded-sm border border-[var(--border)] p-2.5 text-[13px]">
               {editing?.id === item.id ? (
                 <form
                   className="space-y-2"

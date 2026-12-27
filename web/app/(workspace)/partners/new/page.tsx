@@ -274,9 +274,9 @@ export default function NewPartnerPage() {
             <ArrowLeft className="h-4 w-4" />
             {t("Partners")}
           </Link>
-          <h1 className={`${PAGE_TITLE_CLASS} mb-5 text-[28px] sm:text-[30px]`}>{t("New partner")}</h1>
+          <h1 className={`${PAGE_TITLE_CLASS} mb-5 text-[28px] sm:text-[28px]`}>{t("New partner")}</h1>
 
-          <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)]">
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--card)]">
           {/* Step indicator */}
           <ol className="flex flex-wrap items-center gap-x-2 gap-y-2 border-b border-[var(--border)] px-5 py-4 sm:px-7">
             {steps.map(({ key, label }, index) => {
@@ -334,7 +334,7 @@ export default function NewPartnerPage() {
 
           {/* Step body */}
           <div key={step} className="animate-fade-in px-5 py-6 sm:px-7">
-            <h2 className="font-serif text-[20px] font-bold text-[var(--foreground)]">{stepTitle[step].title}</h2>
+            <h2 className="text-[20px] font-semibold text-[var(--foreground)]">{stepTitle[step].title}</h2>
             {stepTitle[step].subtitle ? (
               <p className="mb-5 mt-1 text-[14px] leading-relaxed text-[var(--muted-foreground)]">{stepTitle[step].subtitle}</p>
             ) : <div className="mb-5" />}
@@ -477,7 +477,7 @@ export default function NewPartnerPage() {
 
             {step === "review" && (
               <div className="space-y-3">
-                <dl className="divide-y divide-[var(--border)] rounded-2xl border border-[var(--border)]">
+                <dl className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
                   {[
                     [t("Name"), name.trim() || "—"],
                     [t("Description"), description.trim() || "—"],
@@ -515,16 +515,16 @@ export default function NewPartnerPage() {
                       key={label}
                       className="flex items-baseline gap-4 px-4 py-3"
                     >
-                      <dt className="w-24 shrink-0 text-[12.5px] text-[var(--muted-foreground)]">
+                      <dt className="w-24 shrink-0 text-[13px] text-[var(--muted-foreground)]">
                         {label}
                       </dt>
-                      <dd className="min-w-0 truncate text-[13.5px] text-[var(--foreground)]">
+                      <dd className="min-w-0 truncate text-[14px] text-[var(--foreground)]">
                         {valueText}
                       </dd>
                     </div>
                   ))}
                 </dl>
-                <p className="text-[12.5px] text-[var(--muted-foreground)]">
+                <p className="text-[13px] text-[var(--muted-foreground)]">
                   {t(
                     "You can connect Feishu, Telegram, Slack and more right after creating.",
                   )}

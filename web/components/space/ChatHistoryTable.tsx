@@ -88,7 +88,7 @@ export default function ChatHistoryTable({
   };
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+    <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
       <table className="w-full table-fixed border-collapse text-[14px]">
         <thead className="border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)]">
           <tr>

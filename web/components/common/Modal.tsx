@@ -150,7 +150,7 @@ export default function Modal({
         className={
           placement === "right"
             ? "flex h-full w-[420px] max-w-full flex-col border-l border-[var(--border)] bg-[var(--card)] shadow-2xl animate-drawer-in"
-            : `bg-[var(--card)] border border-[var(--border)] rounded-2xl shadow-2xl ${widthClasses[width]} max-h-[90vh] flex flex-col animate-in zoom-in-95`
+            : `bg-[var(--card)] border border-[var(--border)] rounded-lg shadow-2xl ${widthClasses[width]} max-h-[90vh] flex flex-col animate-in zoom-in-95`
         }
       >
         {/* Header */}
@@ -158,7 +158,7 @@ export default function Modal({
           <div className="p-4 border-b border-[var(--border)] flex items-center justify-between shrink-0">
             <h3
               id={titleId}
-              className="font-bold text-[var(--foreground)] flex items-center gap-2"
+              className="font-semibold text-[var(--foreground)] flex items-center gap-2"
             >
               {titleIcon}
               {title}

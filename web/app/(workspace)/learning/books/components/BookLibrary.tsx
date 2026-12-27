@@ -189,7 +189,7 @@ export default function BookLibrary({
             </div>
             <div className="min-w-0 flex-1 space-y-2">
               <p className="text-[12px] text-[var(--muted-foreground)]">{t('Continue reading')}</p>
-              <p className="truncate font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">{current.title || t('Untitled book')}</p>
+              <p className="truncate text-[24px] font-semibold leading-tight text-[var(--foreground)]">{current.title || t('Untitled book')}</p>
               {current.description && (
                 <p className="line-clamp-1 text-[13px] text-[var(--muted-foreground)]">{current.description}</p>
               )}
@@ -203,7 +203,7 @@ export default function BookLibrary({
               </div>
               <button type="button"
                 onClick={() => onSelectBook(bookRequestRef(current), current.content_workspace_id ?? '')}
-                className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] hover:opacity-90">
+                className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
                 <BookOpen size={14} aria-hidden />
                 {t('Continue reading')}
               </button>
@@ -232,7 +232,7 @@ export default function BookLibrary({
         {/* Section heading */}
         <div className="mb-3 flex items-end justify-between">
           <div>
-            <h2 className="flex flex-wrap items-baseline gap-x-3 font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">
+            <h2 className="flex flex-wrap items-baseline gap-x-3 text-[24px] font-semibold leading-tight text-[var(--foreground)]">
               <span>{t('My library')}</span>
               <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">
               {t('{{shown}} of {{total}} books', {
@@ -406,7 +406,7 @@ export default function BookLibrary({
                         e.stopPropagation()
                         onSelectBook(bookRequestRef(book), book.content_workspace_id ?? '')
                       }}
-                      className="mt-2 inline-flex items-center justify-center gap-1 rounded-sm bg-[var(--action)] px-4 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+                      className="mt-2 inline-flex items-center justify-center gap-1 rounded-sm bg-[var(--primary)] px-4 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
                     >
                       <GraduationCap size={13} />
                       {/* Reading position is persisted, so the card can say
@@ -468,7 +468,7 @@ function EmptyState({ onNewBook }: { onNewBook?: () => void }) {
           <button
             type="button"
             onClick={onNewBook}
-            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 text-sm text-[var(--action-foreground)]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 text-sm text-[var(--primary-foreground)]"
           >
             <Plus size={14} />
             {t('New book')}
@@ -491,7 +491,7 @@ function BookCover({ title, colorKey, author, compact = false }: { title: string
       style={{ background: faceColor(faceForKey(colorKey)), color: FACE_INK }}
     >
       <span className="absolute inset-y-0 left-0 w-2 bg-[color-mix(in_srgb,currentColor_12%,transparent)]" />
-      <p className={`line-clamp-3 pl-6 pt-4 font-serif font-bold leading-snug ${compact ? 'pr-4 text-[15px]' : 'pr-10 text-[18px]'}`}>{title}</p>
+      <p className={`line-clamp-3 pl-6 pt-4 font-semibold leading-snug ${compact ? 'pr-4 text-[15px]' : 'pr-10 text-[18px]'}`}>{title}</p>
       {author && (
         <p className="absolute bottom-3 left-6 text-[12px] opacity-75">{t('By {{name}}', { name: author })}</p>
       )}

@@ -21,7 +21,7 @@ export const READER_PREFS_KEY = "dt.reader.textPreferences";
 export const DEFAULT_READER_DISPLAY_PREFERENCES: ReaderDisplayPreferences = {
   fontSize: DEFAULT_FONT_SIZE,
   lineWidth: DEFAULT_LINE_WIDTH,
-  serif: true,
+  serif: false,
   readerTheme: "auto",
   spreadMode: "none",
 };

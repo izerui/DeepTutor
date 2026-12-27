@@ -10,7 +10,7 @@ import { formatDate } from "./practice-format";
 import { AttemptReview, OptionBars } from "./SetReview";
 
 const sectionClass = "space-y-3 rounded-lg border border-[var(--border)] p-4";
-const titleClass = "text-[13.5px] font-medium text-[var(--foreground)]";
+const titleClass = "text-[14px] font-medium text-[var(--foreground)]";
 const hintClass = "text-[12px] leading-relaxed text-[var(--muted-foreground)]";
 
 /**
@@ -57,7 +57,7 @@ export function SetResults({ setId, initiallyOpen = false }: { setId: string; in
       ) : (
         <div className="space-y-4">
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[560px] text-[12.5px]">
+            <table className="w-full min-w-[560px] text-[13px]">
               <thead className="text-left text-[12px] text-[var(--muted-foreground)]">
                 <tr>
                   <th className="px-2 py-1.5">{t("Learner")}</th>
@@ -103,8 +103,8 @@ export function SetResults({ setId, initiallyOpen = false }: { setId: string; in
               onClose={() => setReviewing(null)} />
           )}
           <div className="space-y-2">
-            <h4 className="text-[12.5px] font-medium">{t("Error rate per question")}</h4>
-            <ol className="space-y-2 text-[12.5px]">
+            <h4 className="text-[13px] font-medium">{t("Error rate per question")}</h4>
+            <ol className="space-y-2 text-[13px]">
               {report.questions.map((question, index) => (
                 <li key={question.question_id}>
                   <div className="flex gap-2">

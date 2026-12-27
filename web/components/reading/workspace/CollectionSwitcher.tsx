@@ -63,7 +63,7 @@ export function CollectionSwitcher({
   }, [open]);
 
   const rowClass =
-    "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[13.5px] text-[var(--foreground)] transition hover:bg-[var(--muted)]";
+    "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[14px] text-[var(--foreground)] transition hover:bg-[var(--muted)]";
 
   return (
     <div ref={rootRef} className="relative min-w-0 flex-1">
@@ -76,7 +76,7 @@ export function CollectionSwitcher({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`${t("Switch collection")}: ${workspace.title}`}
-        className="flex max-w-full items-center gap-1.5 rounded-full px-1.5 py-1 text-[13.5px] font-medium text-[var(--foreground)] transition hover:bg-[var(--muted)]"
+        className="flex max-w-full items-center gap-1.5 rounded-full px-1.5 py-1 text-[14px] font-medium text-[var(--foreground)] transition hover:bg-[var(--muted)]"
       >
         <FolderGlyph color={workspace.color} files={workspace.tabs?.length ?? 0} size={18} />
         <span className="min-w-0 truncate">{workspace.title}</span>
@@ -86,7 +86,7 @@ export function CollectionSwitcher({
         <div
           role="menu"
           aria-label={t("Switch collection")}
-          className="absolute left-0 top-full z-50 mt-1.5 w-[280px] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,.14)]"
+          className="absolute left-0 top-full z-50 mt-1.5 w-[280px] rounded-lg border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,.14)]"
         >
           <p className="px-2.5 pb-1 pt-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
             {t("Collections")}

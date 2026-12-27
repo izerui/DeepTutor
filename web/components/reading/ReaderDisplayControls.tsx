@@ -116,7 +116,7 @@ export function ReaderDisplayControls({
         <div
           role="dialog"
           aria-label={t("Reading display")}
-          className="absolute right-0 top-full z-50 mt-1.5 w-[252px] rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 text-[var(--foreground)] shadow-[0_20px_50px_rgba(0,0,0,.14)]"
+          className="absolute right-0 top-full z-50 mt-1.5 w-[252px] rounded-lg border border-[var(--border)] bg-[var(--card)] p-2 text-[var(--foreground)] shadow-[0_20px_50px_rgba(0,0,0,.14)]"
         >
           <div className="flex items-center gap-1 px-1.5 pb-1.5">
             <span className="min-w-0 flex-1 text-[13px] font-medium">

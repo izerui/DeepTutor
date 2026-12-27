@@ -52,7 +52,7 @@ export function AccountMenu() {
         {auth?.username ? (
           <UserAvatar username={auth.username} userId={auth.user_id} avatar={auth.avatar} role={auth.role} size={32} suppressTitle />
         ) : (
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--action-surface)] text-[var(--action)]">
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--primary)]">
             <Settings size={16} strokeWidth={1.7} aria-hidden="true" />
           </span>
         )}

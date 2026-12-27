@@ -1,65 +1,25 @@
-// Lucide (ISC), rendered locally for the standalone prototype.
-const SUN_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
-const MOON_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-moon" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"></path></svg>';
-"use strict";
-
-// Runs in <head> so navigation never paints a frame of the other theme.
-const appearance = (() => {
-  const key = "deeptutor.prototype.theme";
-  const system = matchMedia("(prefers-color-scheme: dark)");
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const root = document.documentElement;
-  const modes = { system: "跟随系统", light: "浅色", dark: "深色" };
-  let mode = "system";
-  function restore() {
-    try {
-      const saved = localStorage.getItem(key);
-      mode = Object.hasOwn(modes, saved) ? saved : "system";
-    } catch { /* Local files can have storage disabled. */ }
-    paint();
+/* 主题：在 <head> 里先跑，页面画出来之前就把 <html data-theme> 定成 light 或 dark，换页不会先闪一下另一套。
+   用户选的存在 localStorage dt.theme（light / dark）；没选就跟随系统，系统切换时跟着变。
+   顶栏按钮按「跟随系统 → 浅色 → 深色」轮换，设置里是三选一，都调这里。
+   set(偏好, 按钮)：传了按钮时，新主题从按钮处圆形扩散铺满（View Transitions；不支持的浏览器或减少动态效果时直接换）。 */
+(function () {
+  const KEY = "dt.theme", root = document.documentElement, sys = matchMedia("(prefers-color-scheme: dark)");
+  const read = () => { try { const v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : "system"; } catch { return "system"; } };
+  const resolve = (m) => (m === "system" ? (sys.matches ? "dark" : "light") : m);
+  const listeners = [];
+  function paint() { root.dataset.theme = resolve(read()); listeners.forEach((f) => f(read(), root.dataset.theme)); }
+  function set(m, from) {
+    const change = () => { try { if (m === "light" || m === "dark") localStorage.setItem(KEY, m); else localStorage.removeItem(KEY); } catch { /* 本地文件可能禁用存储 */ } paint(); };
+    if (resolve(m) === root.dataset.theme || !from || !document.startViewTransition || matchMedia("(prefers-reduced-motion: reduce)").matches) return change();
+    const r = from.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    root.style.setProperty("--vt-x", x + "px"); root.style.setProperty("--vt-y", y + "px");
+    root.style.setProperty("--vt-r", Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + "px");
+    root.classList.add("theme-vt");
+    document.startViewTransition(change).finished.finally(() => root.classList.remove("theme-vt"));
   }
-  function toggle(extra = "") {
-    const dark = root.dataset.theme === "dark";
-    const label = dark ? "切换到浅色" : "切换到深色";
-    return `<button class="theme-toggle ${extra}" title="${label}" aria-label="${label}">${SUN_ICON}${MOON_ICON}</button>`;
-  }
-  function paint() {
-    root.dataset.theme = mode === "system" ? (system.matches ? "dark" : "light") : mode;
-    document.querySelectorAll(".theme-toggle").forEach(button => {
-      const dark = root.dataset.theme === "dark";
-      button.title = dark ? "切换到浅色" : "切换到深色";
-      button.setAttribute("aria-label", button.title);
-    });
-    document.querySelectorAll(".theme-options button").forEach(button => {
-      const active = button.dataset.mode === mode;
-      button.classList.toggle("on", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  }
-  function options() {
-    return `<div class="seg theme-options" role="group" aria-label="界面主题">${Object.entries(modes).map(([id, label]) =>
-      `<button data-mode="${id}" class="${mode === id ? "on" : ""}" aria-pressed="${mode === id}">${label}</button>`).join("")}</div>`;
-  }
-  document.addEventListener("click", event => {
-    const button = event.target.closest(".theme-toggle,.theme-options button");
-    if (!button) return;
-    mode = button.dataset.mode || (root.dataset.theme === "dark" ? "light" : "dark");
-    try { localStorage.setItem(key, mode); } catch { /* Keep the session usable. */ }
-    if (!document.startViewTransition || reduced.matches || !button.matches(".theme-toggle")) {
-      paint();
-      return;
-    }
-    const rect = button.getBoundingClientRect();
-    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
-    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    document.startViewTransition(paint).ready.then(() => {
-      root.animate({clipPath: [0, radius].map(r => `circle(${r}px at ${x}px ${y}px)`)},
-        {duration: 380, easing: "ease-out", pseudoElement: "::view-transition-new(root)"});
-    }).catch(() => {}); // A second click can skip the transition.
-  });
-  system.addEventListener("change", () => { if (mode === "system") paint(); });
-  window.addEventListener("storage", event => { if (!event.key || event.key === key) restore(); });
-  window.addEventListener("pageshow", restore);
-  restore();
-  return { options, paint, toggle };
+  const NEXT = { system: "light", light: "dark", dark: "system" }, LABEL = { system: "跟随系统", light: "浅色", dark: "深色" };
+  sys.addEventListener("change", paint);
+  addEventListener("storage", (e) => { if (e.key === KEY) paint(); }); // 别的标签页改了主题，这里同步
+  window.DTTheme = { mode: read, set, cycle: (from) => set(NEXT[read()], from), next: () => NEXT[read()], label: (m) => LABEL[m], onChange: (f) => listeners.push(f) };
+  paint();
 })();

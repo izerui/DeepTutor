@@ -26,7 +26,7 @@ import { BookSource } from "./SetReview";
 import { SetResults } from "./SetResults";
 
 const sectionClass = "space-y-3 rounded-lg border border-[var(--border)] p-4";
-const titleClass = "text-[13.5px] font-medium text-[var(--foreground)]";
+const titleClass = "text-[14px] font-medium text-[var(--foreground)]";
 const hintClass = "text-[12px] leading-relaxed text-[var(--muted-foreground)]";
 
 const TYPE_LABELS: Record<PracticeQuestionType, string> = {
@@ -139,7 +139,7 @@ export function SetEditor({
     <fieldset disabled={busy} className="min-w-0 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <input
-          className={`${inputClass} h-12 min-w-0 basis-full border-transparent bg-transparent font-serif text-[24px] font-bold sm:flex-1 sm:basis-0`}
+          className={`${inputClass} h-12 min-w-0 basis-full border-transparent bg-transparent text-[24px] font-semibold sm:flex-1 sm:basis-0`}
           value={draft.title}
           maxLength={200}
           aria-label={t("Title")}
@@ -351,7 +351,7 @@ function QuestionEditor({
   const set = (update: Partial<PracticeQuestion>) => onChange({ ...question, ...update });
   const hasOptions = question.question_type === "choice" || question.question_type === "multi_choice";
   return (
-    <li className="space-y-2 rounded-sm border border-[var(--border)] p-3 text-[12.5px]">
+    <li className="space-y-2 rounded-sm border border-[var(--border)] p-3 text-[13px]">
       <div className="flex flex-wrap items-center gap-2">
         <span className="font-semibold">{index + 1}.</span>
         <select
@@ -487,7 +487,7 @@ function GeneratePanel({
     );
   }
   return (
-    <div className="space-y-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3 text-[12.5px]">
+    <div className="space-y-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-3 text-[13px]">
       <textarea
         className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2"
         rows={2}
@@ -588,7 +588,7 @@ function AddToCourse({ courseId, setId }: { courseId: string; setId: string }) {
   // Not one's own course (or gone), or already in it: nothing to offer.
   if (title === null && state !== "added") return null;
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[12.5px]" data-testid="add-to-course">
+    <div className="flex flex-wrap items-center gap-2 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[13px]" data-testid="add-to-course">
       {state === "added" ? (
         <p role="status">{t("Added to the course")}</p>
       ) : (

@@ -206,7 +206,7 @@ export default function KbSettingsSection({
 
       {(kb.is_default || (canWrite && kb.can_set_default && onSetDefault)) && <section className="space-y-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
         <div>
-          <div className="text-[12.5px] font-medium text-[var(--foreground)]">
+          <div className="text-[13px] font-medium text-[var(--foreground)]">
             {t("Default knowledge base")}
           </div>
           <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
@@ -234,7 +234,7 @@ export default function KbSettingsSection({
       {canWrite && onMove && sourceWorkspaceId !== null && isAdmin && (
         <section className="space-y-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--foreground)]">
+            <div className="text-[13px] font-medium text-[var(--foreground)]">
               {t("Move knowledge base")}
             </div>
             <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
@@ -279,7 +279,7 @@ export default function KbSettingsSection({
                   type="button"
                   disabled={moveBusy}
                   onClick={() => void commitMove()}
-                  className="inline-flex items-center gap-1 rounded-xs bg-[var(--action)] px-2.5 py-1 text-[var(--action-foreground)] disabled:opacity-50"
+                  className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[var(--primary-foreground)] disabled:opacity-50"
                 >
                   <ArrowRight className="h-3 w-3" />
                   {t("Move knowledge base")}
@@ -318,7 +318,7 @@ export default function KbSettingsSection({
                 type="button"
                 disabled={visibilityBusy}
                 onClick={() => void changeVisibility("public")}
-                className="rounded-xs bg-[var(--action)] px-2.5 py-1 text-xs text-[var(--action-foreground)] disabled:opacity-50"
+                className="rounded-xs bg-[var(--primary)] px-2.5 py-1 text-xs text-[var(--primary-foreground)] disabled:opacity-50"
               >
                 {t("Make public")}
               </button>
@@ -354,7 +354,7 @@ export default function KbSettingsSection({
 
       {(canWrite || canRetire) && onDelete && <section className="space-y-3 rounded-sm border border-destructive-line bg-destructive-soft/40 p-3">
         <div>
-          <div className="text-[12.5px] font-medium text-destructive-text">
+          <div className="text-[13px] font-medium text-destructive-text">
             {t("Danger zone")}
           </div>
           <p className="mt-0.5 text-[12px] text-destructive-text/80">
@@ -394,7 +394,7 @@ function Field({
       <dt className="text-[12px] uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
         {label}
       </dt>
-      <dd className="mt-1 text-[12.5px] text-[var(--foreground)]">
+      <dd className="mt-1 text-[13px] text-[var(--foreground)]">
         {children}
       </dd>
     </div>

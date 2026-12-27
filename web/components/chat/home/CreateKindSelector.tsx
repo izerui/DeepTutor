@@ -46,7 +46,7 @@ export default function CreateKindSelector({
               }`}
             />
             <div className="min-w-0 flex-1">
-              <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--foreground)]">
+              <div className="truncate text-[13px] font-medium leading-snug text-[var(--foreground)]">
                 {t(def.labelKey)}
               </div>
               <div className="truncate text-[12px] leading-snug text-[var(--muted-foreground)]">

@@ -99,7 +99,7 @@ export function TaxonomyPicker({
   return (
     <div className="space-y-3">
       <fieldset className="space-y-1.5" disabled={disabled}>
-        <legend className="text-[12.5px] font-medium">
+        <legend className="text-[13px] font-medium">
           {t("Stage")} <span className="font-normal text-[var(--muted-foreground)]">{t("(1 to 3)")}</span>
         </legend>
         <div className="flex flex-wrap gap-1.5">
@@ -116,7 +116,7 @@ export function TaxonomyPicker({
       </fieldset>
 
       <fieldset className="space-y-1.5" disabled={disabled}>
-        <legend className="text-[12.5px] font-medium">
+        <legend className="text-[13px] font-medium">
           {t("Subject")} <span className="font-normal text-[var(--muted-foreground)]">{t("(1 to 3)")}</span>
         </legend>
         {value.stages.length === 0 ? (
@@ -166,7 +166,7 @@ export function TaxonomyPicker({
 
       {gradeStages.length > 0 && (
         <fieldset className="space-y-1.5" disabled={disabled} data-testid="grade-picker">
-          <legend className="text-[12.5px] font-medium">
+          <legend className="text-[13px] font-medium">
             {t("Grade")} <span className="font-normal text-[var(--muted-foreground)]">{t("(optional, up to 3)")}</span>
           </legend>
           {gradeStages.map((stage) => (
@@ -190,7 +190,7 @@ export function TaxonomyPicker({
 
       {kept.length > 0 && (
         <fieldset className="space-y-1.5" disabled={disabled} data-testid="taxonomy-kept">
-          <legend className="text-[12.5px] font-medium">{t("No longer offered")}</legend>
+          <legend className="text-[13px] font-medium">{t("No longer offered")}</legend>
           <p className="text-[12px] text-[var(--muted-foreground)]">
             {t("These stay as they are; they cannot be chosen again once removed.")}
           </p>
@@ -205,7 +205,7 @@ export function TaxonomyPicker({
       )}
 
       <label className="block space-y-1">
-        <span className="text-[12.5px] font-medium">{t("Difficulty")}</span>
+        <span className="text-[13px] font-medium">{t("Difficulty")}</span>
         <select
           className="h-9 w-full max-w-xs rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[13px]"
           value={value.difficulty}

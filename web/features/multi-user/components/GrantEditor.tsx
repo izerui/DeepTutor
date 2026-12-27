@@ -295,7 +295,7 @@ export function GrantEditor({ userId }: { userId: string }) {
   if (loading && !resources) {
     return (
       <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-4">
-        <div className="flex h-[420px] items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--muted-foreground)]">
+        <div className="flex h-[420px] items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--card)] text-sm text-[var(--muted-foreground)]">
           <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           {t("Loading assignments...")}
         </div>
@@ -305,7 +305,7 @@ export function GrantEditor({ userId }: { userId: string }) {
 
   return (
     <div className="border-t border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-4">
-      <div className="flex h-[620px] max-h-[calc(100vh-170px)] min-h-[420px] flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
+      <div className="flex h-[620px] max-h-[calc(100vh-170px)] min-h-[420px] flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm">
         <div className="shrink-0 border-b border-[var(--border)] px-5 py-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
@@ -536,7 +536,7 @@ export function GrantEditor({ userId }: { userId: string }) {
           <button
             onClick={save}
             disabled={controlsDisabled || !dirty}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-xs font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-45"
           >
             {saving ? (
               <Loader2 className="h-3 w-3 animate-spin" />

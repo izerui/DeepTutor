@@ -74,7 +74,7 @@ export function WorkspaceSwitcher({ compact = false }: { compact?: boolean }) {
                   if (!selected) void selectWorkspace(row.workspace_id, pathname);
                 }}
                 className={`flex min-h-9 items-center gap-2 rounded-sm px-3 text-left text-[14px] transition-colors ${
-                  selected ? "bg-[var(--action-surface)] font-semibold text-[var(--action)]" : "hover:bg-[var(--surface-hover)]"
+                  selected ? "bg-[var(--accent)] font-semibold text-[var(--primary)]" : "hover:bg-[var(--surface-hover)]"
                 }`}
               >
                 <Folder size={15} strokeWidth={1.7} className="shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />

@@ -51,7 +51,7 @@ function HandoffPageContent() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[var(--background)] px-4">
-      <div className="w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--card)] p-7 shadow-sm">
+      <div className="w-full max-w-sm rounded-lg border border-[var(--border)] bg-[var(--card)] p-7 shadow-sm">
         <div className="flex items-center gap-2.5">
           <KeyRound size={18} className="text-[var(--primary)]" />
           <h1 className="text-lg font-semibold text-[var(--foreground)]">
@@ -86,7 +86,7 @@ function HandoffPageContent() {
             />
             <button
               type="submit"
-              className="w-full rounded-sm bg-[var(--action)] px-3.5 py-2 text-sm font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+              className="w-full rounded-sm bg-[var(--primary)] px-3.5 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               {t("Continue")}
             </button>

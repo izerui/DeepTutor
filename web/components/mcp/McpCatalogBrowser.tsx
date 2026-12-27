@@ -278,7 +278,7 @@ export default function McpCatalogBrowser({
       </div>
 
       {error && (
-        <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12.5px] text-warning-foreground">
+        <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[13px] text-warning-foreground">
           {error}
         </div>
       )}
@@ -289,18 +289,18 @@ export default function McpCatalogBrowser({
         </div>
       ) : !list || list.entries.length === 0 ? (
         filtering ? (
-          <div className="rounded-2xl border border-dashed border-[var(--border)] px-6 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
+          <div className="rounded-lg border border-dashed border-[var(--border)] px-6 py-10 text-center text-[13px] text-[var(--muted-foreground)]">
             {t("No services match this filter.")}
           </div>
         ) : (
-          <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
+          <div className="rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
             <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
               <Plug size={18} />
             </div>
             <p className="text-[14px] font-medium text-[var(--foreground)]">
               {t("The store is empty")}
             </p>
-            <p className="mx-auto mt-1 max-w-sm text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+            <p className="mx-auto mt-1 max-w-sm text-[13px] leading-relaxed text-[var(--muted-foreground)]">
               {t(
                 "This deployment ships no installable MCP services yet. You can still add one by URL.",
               )}
@@ -546,7 +546,7 @@ function EntryDetail({
       {requires && (
         <div className="rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3">
           <div className={labelClass}>{t("Requirements")}</div>
-          <p className="text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
             {requires}
           </p>
         </div>
@@ -679,7 +679,7 @@ function EntryDetail({
               type="button"
               onClick={() => void probeServer(savedConfig, target)}
               disabled={probing || installing}
-              className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {probing && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
               {t("Test connection")}
@@ -694,7 +694,7 @@ function EntryDetail({
             disabled={
               installing || probing || !ready || (atCapacity && !savedConfig)
             }
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {installing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />

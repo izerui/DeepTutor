@@ -233,8 +233,8 @@ export default function ProfilePage() {
               </div>
             </div>
             <div className="grid items-start gap-4 lg:grid-cols-2">
-              <Skeleton className="h-64 rounded-3xl" />
-              <Skeleton className="h-64 rounded-3xl" />
+              <Skeleton className="h-64 rounded-lg" />
+              <Skeleton className="h-64 rounded-lg" />
             </div>
           </div>
         ) : !profile ? null : (
@@ -250,7 +250,7 @@ export default function ProfilePage() {
                   size={80}
                 />
                 <div className="min-w-0">
-                  <h1 className={`${PAGE_TITLE_CLASS} truncate text-[28px] sm:text-[30px]`}>
+                  <h1 className={`${PAGE_TITLE_CLASS} truncate text-[28px] sm:text-[28px]`}>
                     {profile.username}
                   </h1>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[14px] text-[var(--muted-foreground)]">
@@ -281,7 +281,7 @@ export default function ProfilePage() {
             <div className="grid items-start gap-4 lg:grid-cols-2">
             <div className="min-w-0 space-y-4">
             {/* Avatar card */}
-            <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6">
+            <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-6">
               <h2 className="text-[16px] font-semibold text-[var(--foreground)]">
                 {t("Avatar")}
               </h2>
@@ -436,7 +436,7 @@ export default function ProfilePage() {
             {!isAdmin && <DeleteAccountCard />}
 
             {/* Sign out card */}
-            <div className="flex items-center justify-between gap-4 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6">
+            <div className="flex items-center justify-between gap-4 rounded-lg border border-[var(--border)] bg-[var(--card)] p-6">
               <div>
                 <h2 className="text-[16px] font-semibold text-[var(--foreground)]">
                   {t("Sign out")}
@@ -447,7 +447,7 @@ export default function ProfilePage() {
               </div>
               <button
                 onClick={() => void handleSignOut()}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[13.5px] font-medium text-[var(--destructive)] transition-colors hover:bg-[var(--secondary)]"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[14px] font-medium text-[var(--destructive)] transition-colors hover:bg-[var(--secondary)]"
               >
                 <LogOut size={14} />
                 {t("Sign out")}

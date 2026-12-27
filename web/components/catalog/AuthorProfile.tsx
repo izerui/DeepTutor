@@ -38,7 +38,7 @@ export default function AuthorProfile() {
   }, [id, t]);
 
   const back = (
-    <Link href="/market" className="mb-4 inline-flex items-center gap-1.5 text-[12.5px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+    <Link href="/market" className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
       <ArrowLeft size={14} />
       {t("Learning market")}
     </Link>
@@ -101,7 +101,7 @@ export default function AuthorProfile() {
             if (items.length === 0) return null;
             return (
               <section key={kind} className="space-y-2">
-                <h2 className="text-[13.5px] font-semibold">{kindLabel(kind, t)} <span className="font-normal text-[var(--muted-foreground)]">({items.length})</span></h2>
+                <h2 className="text-[14px] font-semibold">{kindLabel(kind, t)} <span className="font-normal text-[var(--muted-foreground)]">({items.length})</span></h2>
                 <div className={pageGridClass(3)}>
                   {items.map((entry) => <ItemCard key={`${entry.kind}:${entry.id}`} entry={entry} nameOf={nameOf} classificationOf={classificationOf} />)}
                 </div>

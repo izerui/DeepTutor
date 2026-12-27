@@ -65,7 +65,7 @@ function TargetPicker({
           {options.map((o) => <option key={o.id} value={o.id}>{o.title}</option>)}
         </select>
         {task.kind === "mastery_path" && (
-          <label className="flex items-center gap-2 text-[12.5px]">
+          <label className="flex items-center gap-2 text-[13px]">
             {t("Done when this share of points is mastered")}
             <input
               type="number" min={1} max={100} className={`${inputClass} w-20`}
@@ -92,7 +92,7 @@ function TargetPicker({
           {books.map((b) => <option key={b.id} value={b.id}>{b.title}</option>)}
         </select>
         {chapters.length > 0 && (
-          <fieldset className="space-y-1 text-[12.5px]">
+          <fieldset className="space-y-1 text-[13px]">
             <legend className="font-medium">{t("Chapters to read")}</legend>
             {chapters.map((c) => (
               <label key={c.id} className="flex items-center gap-2">
@@ -203,7 +203,7 @@ export function LessonEditor({
       {draft ? (
         <TargetPicker task={task} onChange={(fields) => save(fields)} />
       ) : task.target_title ? (
-        <p className="text-[12.5px]">{t("Asks for: {{title}}", { title: task.target_title })}</p>
+        <p className="text-[13px]">{t("Asks for: {{title}}", { title: task.target_title })}</p>
       ) : null}
 
       {draft && !task.course_id && (
@@ -248,7 +248,7 @@ function LearnersTable({ task }: { task: TaskDetail }) {
     <section className="space-y-2">
       <h3 className="text-[13px] font-semibold">{t("Learners")}</h3>
       {task.students.length === 0 ? (
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nobody has joined yet.")}</p>
+        <p className="text-[13px] text-[var(--muted-foreground)]">{t("Nobody has joined yet.")}</p>
       ) : (
         <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
           {task.students.map((learner) => (

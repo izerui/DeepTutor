@@ -97,7 +97,7 @@ export function AnnotationList({
               view === "citations" ? "No citations yet" : "No annotations yet",
             )}
           </p>
-          <p className="max-w-[220px] text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="max-w-[220px] text-[13px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               view === "citations"
                 ? "Select text in the document to save a citation."
@@ -143,7 +143,7 @@ export function AnnotationList({
                       />
                       <span className="min-w-0 flex-1 pr-3">
                       {annotation.quote && (
-                        <p className="line-clamp-2 font-serif text-[13.5px] leading-[1.5] text-[var(--foreground)]">
+                        <p className="line-clamp-2 text-[14px] leading-[1.5] text-[var(--foreground)]">
                           {annotation.quote}
                         </p>
                       )}

@@ -487,7 +487,7 @@ export default function PageReader({
           <div className="min-w-0 flex-1">
             <h1
               className={[
-                "font-serif font-bold leading-tight tracking-[-0.01em] text-[var(--foreground)] transition-all duration-200",
+                "font-semibold leading-tight tracking-[-0.01em] text-[var(--foreground)] transition-all duration-200",
                 headerCollapsed ? "truncate text-[15px]" : "text-[20px] sm:text-[24px]",
               ].join(" ")}
               title={page.title || t("Untitled chapter")}
@@ -495,7 +495,7 @@ export default function PageReader({
               {page.title || t("Untitled chapter")}
             </h1>
             {!headerCollapsed && page.learning_objectives.length > 0 && (
-              <ul className="mt-2.5 space-y-0.5 text-[13.5px] leading-relaxed text-[var(--muted-foreground)]">
+              <ul className="mt-2.5 space-y-0.5 text-[14px] leading-relaxed text-[var(--muted-foreground)]">
                 {page.learning_objectives.map((obj, idx) => (
                   <li key={idx}>• {obj}</li>
                 ))}
@@ -602,7 +602,7 @@ export default function PageReader({
               <button
                 type="button"
                 onClick={onRecompile}
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 py-2 text-[14px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
               >
                 <RefreshCcw className="h-3.5 w-3.5" />
                 {t("Generate this chapter")}
@@ -612,7 +612,7 @@ export default function PageReader({
         ) : (
           <article className={`${PAPER_CLASS} mx-auto flex flex-col gap-6 [&>:first-child]:mt-0`}>
             {hasFailedBlocks && (
-              <div className="rounded-2xl border border-[color-mix(in_srgb,var(--warning)_35%,transparent)] bg-[var(--warning-surface)] px-4 py-3 text-[14px] text-[var(--warning-foreground)]">
+              <div className="rounded-lg border border-[color-mix(in_srgb,var(--warning)_35%,transparent)] bg-[var(--warning-surface)] px-4 py-3 text-[14px] text-[var(--warning-foreground)]">
                 <div className="mb-2 flex items-center justify-between gap-3">
                   <div className="font-semibold">
                     {failedBlocks.length === 1
@@ -727,7 +727,7 @@ export default function PageReader({
                   {t("Insert block")}
                 </button>
                 {showInsertMenu && (
-                  <div className="absolute top-full mt-1 z-10 grid w-72 grid-cols-2 gap-1 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-[0_20px_50px_rgba(0,0,0,.14)]">
+                  <div className="absolute top-full mt-1 z-10 grid w-72 grid-cols-2 gap-1 rounded-lg border border-[var(--border)] bg-[var(--card)] p-2 shadow-[0_20px_50px_rgba(0,0,0,.14)]">
                     {INSERTABLE_TYPES.map((blockType) => (
                       <button
                         key={blockType}
@@ -842,7 +842,7 @@ function NavButton({
         <button
           type="button"
           onClick={() => onNavigate(page.id)}
-          className={`group inline-flex w-full min-w-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] ${
+          className={`group inline-flex w-full min-w-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-[14px] text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] ${
             isNext ? "justify-end text-right" : "justify-start text-left"
           }`}
         >

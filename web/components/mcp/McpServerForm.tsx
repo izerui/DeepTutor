@@ -395,7 +395,7 @@ export default function McpServerForm({
           type="button"
           onClick={handleTest}
           disabled={testing || saving}
-          className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {testing && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Test connection")}
@@ -404,7 +404,7 @@ export default function McpServerForm({
           type="button"
           onClick={handleSave}
           disabled={saving || testing}
-          className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Save")}
@@ -413,7 +413,7 @@ export default function McpServerForm({
           type="button"
           onClick={onCancel}
           disabled={saving}
-          className="rounded-sm px-3.5 py-2 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-60"
+          className="rounded-sm px-3.5 py-2 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {t("Cancel")}
         </button>

@@ -51,7 +51,7 @@ export default function FigureBlock({ block }: FigureBlockProps) {
 
   if (!content.trim()) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-4 text-[13px] italic text-[var(--muted-foreground)]">
+      <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--background)] p-4 text-[13px] italic text-[var(--muted-foreground)]">
         {t("(Figure payload is empty)")}
       </div>
     );

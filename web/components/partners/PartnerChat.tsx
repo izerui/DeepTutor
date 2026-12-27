@@ -1214,7 +1214,7 @@ export default function PartnerChat({
               <p className="text-[15px] font-medium text-[var(--foreground)]">
                 {partnerName}
               </p>
-              <p className="mt-1 max-w-sm text-[12.5px] text-[var(--muted-foreground)]">
+              <p className="mt-1 max-w-sm text-[13px] text-[var(--muted-foreground)]">
                 {t(
                   "Say hello — channels are optional, and any connected channel shares this partner's memory.",
                 )}
@@ -1236,7 +1236,7 @@ export default function PartnerChat({
             {messages.map((msg, i) =>
               msg.role === "user" ? (
                 <div key={i} className="flex justify-end">
-                  <div className="max-w-[75%] rounded-2xl bg-[var(--secondary)] px-4 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)] shadow-sm">
+                  <div className="max-w-[75%] rounded-lg bg-[var(--secondary)] px-4 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)] shadow-sm">
                     {msg.content ? (
                       <div className="whitespace-pre-wrap">{msg.content}</div>
                     ) : null}

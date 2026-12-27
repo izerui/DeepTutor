@@ -211,7 +211,7 @@ export default function MarketBrowser() {
             </div>
           )}
           {result && pages > 1 && (
-            <nav aria-label={t("Pages")} className="flex items-center justify-center gap-3 pt-2 text-[12.5px]">
+            <nav aria-label={t("Pages")} className="flex items-center justify-center gap-3 pt-2 text-[13px]">
               <button type="button" className={actionClass} disabled={page <= 1} onClick={() => go({ ...query, page: page - 1 })}>
                 {t("Previous")}
               </button>

@@ -334,7 +334,7 @@ export default function MyAgentsSection() {
             </p>
           )}
 
-          <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
+          <section className="rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm">
             <div className="border-b border-[color-mix(in_srgb,var(--border)_60%,transparent)] px-4 py-3">
               <label className="flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--muted-foreground)] focus-within:border-[var(--ring)]">
                 <Search size={14} strokeWidth={1.7} />
@@ -444,7 +444,7 @@ function AgentCard({
           onSelect();
         }
       }}
-      className={`group relative flex items-center gap-3 rounded-2xl border px-4 py-3 text-left transition-all ${
+      className={`group relative flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition-all ${
         active
           ? "border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] bg-[var(--card)] shadow-sm"
           : "border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_50%,transparent)] hover:border-[var(--border)] hover:bg-[var(--card)]"
@@ -461,7 +461,7 @@ function AgentCard({
             onCancel={onCancelRename}
           />
         ) : (
-          <div className="truncate text-[13.5px] font-semibold tracking-tight text-[var(--foreground)]">
+          <div className="truncate text-[14px] font-semibold tracking-tight text-[var(--foreground)]">
             {agent.name}
           </div>
         )}
@@ -576,7 +576,7 @@ function RenameInput({
         if (e.key === "Enter") onCommit(draft);
         else if (e.key === "Escape") onCancel();
       }}
-      className="w-full rounded-xs border border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[var(--background)] px-1.5 py-0.5 text-[13.5px] font-semibold text-[var(--foreground)] outline-none ring-2 ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
+      className="w-full rounded-xs border border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[var(--background)] px-1.5 py-0.5 text-[14px] font-semibold text-[var(--foreground)] outline-none ring-2 ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
     />
   );
 }
@@ -597,7 +597,7 @@ function MenuItem({
       type="button"
       role="menuitem"
       onClick={onClick}
-      className={`flex w-full items-center gap-2.5 rounded-sm px-2.5 py-1.5 text-left text-[12.5px] transition-colors ${
+      className={`flex w-full items-center gap-2.5 rounded-sm px-2.5 py-1.5 text-left text-[13px] transition-colors ${
         destructive
           ? "text-destructive hover:bg-destructive-soft"
           : "text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
@@ -635,7 +635,7 @@ function UngroupedCard({
           onSelect();
         }
       }}
-      className={`group flex items-center gap-3 rounded-2xl border border-dashed px-4 py-3 text-left transition-all ${
+      className={`group flex items-center gap-3 rounded-lg border border-dashed px-4 py-3 text-left transition-all ${
         active
           ? "border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] bg-[var(--card)] shadow-sm"
           : "border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] hover:bg-[var(--card)]"
@@ -645,7 +645,7 @@ function UngroupedCard({
         <glyph.Icon size={20} strokeWidth={1.6} />
       </span>
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[13.5px] font-semibold tracking-tight text-[var(--foreground)]">
+        <div className="truncate text-[14px] font-semibold tracking-tight text-[var(--foreground)]">
           {SOURCE_LABEL[source]}
         </div>
         <div className="mt-0.5 truncate text-[12px] text-[var(--muted-foreground)]">
@@ -669,15 +669,15 @@ function UngroupedCard({
 function EmptyState({ onAdd }: { onAdd: () => void }) {
   const { t } = useTranslation();
   return (
-    <section className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-16 text-center">
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm">
+    <section className="flex flex-col items-center justify-center gap-4 rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-16 text-center">
+      <span className="flex h-12 w-12 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm">
         <Bot size={20} strokeWidth={1.6} />
       </span>
       <div className="space-y-1.5">
-        <h2 className="font-serif text-[16px] font-semibold tracking-tight text-[var(--foreground)]">
+        <h2 className="text-[16px] font-semibold tracking-tight text-[var(--foreground)]">
           {t("No agents yet")}
         </h2>
-        <p className="mx-auto max-w-sm text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+        <p className="mx-auto max-w-sm text-[13px] leading-relaxed text-[var(--muted-foreground)]">
           {t(
             "Import a ChatGPT data export or add a Claude Code or Codex folder, then open any conversation to continue it in DeepTutor.",
           )}

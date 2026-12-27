@@ -16,7 +16,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variants: Record<ButtonVariant, string> = {
   primary:
-    "bg-action text-action-foreground shadow-[var(--shadow-control)] enabled:hover:bg-[var(--action-hover)]",
+    "bg-primary text-primary-foreground shadow-[var(--shadow-control)] enabled:hover:bg-[var(--primary-hover)]",
   secondary:
     "border border-border bg-card text-card-foreground shadow-[var(--shadow-control)] enabled:hover:bg-muted",
   danger:

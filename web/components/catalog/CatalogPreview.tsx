@@ -10,7 +10,7 @@ import type { TaskKind } from "@/lib/tasks-api";
 import { KIND_LABEL } from "@/components/tasks/task-format";
 
 
-const box = "rounded-lg border border-[var(--border)] p-3 text-[12.5px]";
+const box = "rounded-lg border border-[var(--border)] p-3 text-[13px]";
 
 /** The practice-set editor's names for question types (keys already translated). */
 const QUESTION_TYPE_LABELS: Record<string, string> = {

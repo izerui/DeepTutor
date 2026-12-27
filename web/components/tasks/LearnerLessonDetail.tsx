@@ -42,7 +42,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
             {t(STATE_LABEL[task.state])}
           </span>
         </div>
-        <h2 className="font-serif text-[24px] font-bold leading-snug text-[var(--foreground)]">{task.title}</h2>
+        <h2 className="text-[24px] font-semibold leading-snug text-[var(--foreground)]">{task.title}</h2>
       </header>
       {task.target_title && (
         <section className="space-y-1.5">
@@ -61,17 +61,17 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
         </section>
       )}
       {task.kind === "book" && (task.settings.chapter_titles ?? []).length > 0 && (
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">
+        <p className="text-[13px] text-[var(--muted-foreground)]">
           {t("Chapters: {{names}}", { names: (task.settings.chapter_titles ?? []).join(", ") })}
         </p>
       )}
       {task.kind === "mastery_path" && (task.settings.ratio ?? 1) < 1 && (
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">
+        <p className="text-[13px] text-[var(--muted-foreground)]">
           {t("Done when {{percent}}% of the points are mastered", { percent: Math.round((task.settings.ratio ?? 1) * 100) })}
         </p>
       )}
       {task.state === "closed" && (
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">
+        <p className="text-[13px] text-[var(--muted-foreground)]">
           {/* Audit fix B §5: say why, when its author archived what it asks for. */}
           {task.target_archived
             ? t("The author archived this. Your own results stay here.")
@@ -83,7 +83,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
       {(href && !closed) || (!closed && task.state !== "completed") || task.self_reported ? (
         <div className="flex flex-wrap items-center gap-2">
           {href && !closed && (
-            <Link href={href} className="inline-flex rounded-sm bg-[var(--action)] px-3 py-1.5 text-[13px] text-[var(--action-foreground)]">
+            <Link href={href} className="inline-flex rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)]">
               {task.target_title ? t("Open “{{title}}”", { title: task.target_title }) : t("Open")}
             </Link>
           )}
@@ -93,7 +93,7 @@ export function LearnerLessonDetail({ task, onChanged }: { task: AssignedTask; o
               disabled={busy}
               onClick={() => void run(() => markTaskDone(task.key))}
               className={task.kind === "note"
-                ? "rounded-sm bg-[var(--action)] px-3 py-1.5 text-[13px] text-[var(--action-foreground)] disabled:opacity-50"
+                ? "rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
                 : "inline-flex items-center gap-1.5 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[13px] font-medium text-[var(--foreground)] hover:border-[var(--border-hover)] disabled:opacity-50"}
             >
               {task.kind !== "note" && <Check size={14} aria-hidden />}

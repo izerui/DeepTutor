@@ -29,41 +29,31 @@ module.exports = {
     // There is no bare `rounded`: pick a tier. Pills use `rounded-full`.
     borderRadius: {
       none: '0px',
+      xxs: '2px',
+      xs: '4px',
       tag: '6px',
-      xxs: '3px',
-      xs: '5px',
       sm: '8px',
       md: '10px',
       lg: '12px',
-      xl: '14px',
-      '2xl': '16px',
-      '3xl': '18px',
-      '4xl': '22px',
+      xl: '16px',
       full: '9999px',
     },
     extend: {
       fontFamily: {
-        // Sans: Inter Tight (bundled, Latin-only) then the CJK faces, so both
-        // scripts are deterministic. Serif: 思源宋体 (bundled, covers Latin and
-        // Simplified Chinese) via --font-serif; see app/layout.tsx and DESIGN.md.
+        // Geist (bundled, app/fonts) for Latin and digits, then the system CJK
+        // sans faces. `serif` is only the reader's own font choice while
+        // reading; no part of the interface uses it (DESIGN.md "Typography").
         sans: [
           'var(--font-sans)',
           'PingFang SC',
           'Hiragino Sans GB',
-          'Microsoft YaHei',
+          'Source Han Sans SC',
           'Noto Sans SC',
-          'system-ui',
+          'Microsoft YaHei',
           'sans-serif',
         ],
-        serif: [
-          'var(--font-serif)',
-          'Songti SC',
-          'STSong',
-          'Source Han Serif SC',
-          'SimSun',
-          'Georgia',
-          'serif',
-        ],
+        serif: ['Songti SC', 'STSong', 'Source Han Serif SC', 'SimSun', 'Georgia', 'serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'SF Mono', 'Menlo', 'monospace'],
       },
       colors: {
         border: alpha('--border'),
@@ -74,12 +64,18 @@ module.exports = {
         primary: {
           DEFAULT: alpha('--primary'),
           foreground: alpha('--primary-foreground'),
+          hover: alpha('--primary-hover'),
+          disabled: alpha('--primary-disabled'),
         },
-        action: {
-          DEFAULT: alpha('--action'),
-          foreground: alpha('--action-foreground'),
-          hover: alpha('--action-hover'),
-          surface: alpha('--action-surface'),
+        brand: alpha('--brand'),
+        sidebar: alpha('--sidebar'),
+        chart: {
+          orange: alpha('--chart-orange'),
+          coffee: alpha('--chart-coffee'),
+          honey: alpha('--chart-honey'),
+          brick: alpha('--chart-brick'),
+          other: alpha('--chart-other'),
+          bar: alpha('--chart-bar'),
         },
         secondary: {
           DEFAULT: alpha('--secondary'),
@@ -99,6 +95,8 @@ module.exports = {
         accent: {
           DEFAULT: alpha('--accent'),
           foreground: alpha('--accent-foreground'),
+          soft: alpha('--accent-soft'),
+          line: alpha('--accent-line'),
         },
         popover: {
           DEFAULT: alpha('--popover'),

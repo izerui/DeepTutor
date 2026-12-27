@@ -54,7 +54,7 @@ export default function AgentSetupHelp() {
               type="button"
               onClick={() => void copy()}
               disabled={copyState === "copying"}
-              className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
             >
               {copyState === "copied" ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
               {t("settings.agentSetup.copy")}

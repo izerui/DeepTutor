@@ -188,7 +188,7 @@ export default function GroupComposer({
           </div>
         ) : null}
 
-        <div className="flex items-end gap-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2 shadow-sm focus-within:border-[var(--ring)]">
+        <div className="flex items-end gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] p-2 shadow-sm focus-within:border-[var(--ring)]">
           <textarea
             ref={textareaRef}
             value={input}
@@ -253,7 +253,7 @@ export default function GroupComposer({
                 onClick={submit}
                 disabled={!input.trim() || !connected}
                 aria-label={connected ? t("Send") : t("Connecting…")}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition-opacity disabled:opacity-35"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity disabled:opacity-35"
               >
                 <ArrowUp size={15} />
               </button>

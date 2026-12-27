@@ -141,7 +141,7 @@ export default function KbMarginNoteDevicesSection({
 
       <section className="space-y-3 rounded-sm border border-[var(--border)] bg-[var(--background)] p-3">
         <div>
-          <div className="text-[12.5px] font-medium text-[var(--foreground)]">
+          <div className="text-[13px] font-medium text-[var(--foreground)]">
             {t("Pair a device")}
           </div>
           <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
@@ -154,13 +154,13 @@ export default function KbMarginNoteDevicesSection({
             onChange={(event) => setDeviceName(event.target.value)}
             disabled={pairing}
             placeholder={t("My iPad")}
-            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           <button
             type="button"
             onClick={() => void handlePair()}
             disabled={pairing}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {pairing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -205,7 +205,7 @@ export default function KbMarginNoteDevicesSection({
       )}
 
       <section className="space-y-3">
-        <div className="text-[12.5px] font-medium text-[var(--foreground)]">
+        <div className="text-[13px] font-medium text-[var(--foreground)]">
           {t("Paired devices")}
         </div>
         {devices === null ? (
@@ -227,7 +227,7 @@ export default function KbMarginNoteDevicesSection({
                 <Smartphone className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="truncate text-[12.5px] font-medium text-[var(--foreground)]">
+                    <span className="truncate text-[13px] font-medium text-[var(--foreground)]">
                       {device.device_name || t("Unnamed device")}
                     </span>
                     {!device.active && (
@@ -272,7 +272,7 @@ function Field({
       <dt className="text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
         {label}
       </dt>
-      <dd className="mt-0.5 text-[12.5px] text-[var(--foreground)]">
+      <dd className="mt-0.5 text-[13px] text-[var(--foreground)]">
         {children}
       </dd>
     </div>

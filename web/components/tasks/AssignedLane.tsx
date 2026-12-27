@@ -25,7 +25,7 @@ export function AssignedLane() {
 
   if (!tasks || tasks.length === 0) return null;
   return (
-    <section aria-label={t("From my courses")} className="mb-4 rounded-2xl border border-border/45 bg-secondary/40 p-3">
+    <section aria-label={t("From my courses")} className="mb-4 rounded-lg border border-border/45 bg-secondary/40 p-3">
       <h2 className="mb-2 px-1 text-[13px] font-semibold">
         {t("From my courses")} <span className="font-normal text-[var(--muted-foreground)]">· {t("read-only")}</span>
       </h2>
@@ -34,7 +34,7 @@ export function AssignedLane() {
           <li key={task.key} className="w-56 shrink-0">
             <Link
               href={`/start?task=${encodeURIComponent(task.key)}`}
-              className="block rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 text-[12.5px] hover:border-[var(--ring)]"
+              className="block rounded-lg border border-[var(--border)] bg-[var(--card)] p-2.5 text-[13px] hover:border-[var(--ring)]"
             >
               <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATE_TONE[task.state]}`}>
                 {t(STATE_LABEL[task.state])}

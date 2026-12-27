@@ -275,7 +275,7 @@ function ThreadRow({
         aria-label={`${t("Open Little Tutor thread")}: ${title}`}
         className="flex min-w-0 flex-1 flex-col gap-0.5 rounded-sm px-2 py-1.5 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--ring)]"
       >
-        <span className="truncate text-[12.5px] font-medium text-[var(--foreground)]">
+        <span className="truncate text-[13px] font-medium text-[var(--foreground)]">
           {title}
         </span>
         <span className="truncate text-[12px] text-[var(--muted-foreground)]">

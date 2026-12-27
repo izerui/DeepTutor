@@ -6,7 +6,7 @@ import Tooltip from "@/shared/ui/Tooltip";
 
 /** The rule-and-words look every quoted passage shares, sent or not. */
 export const QUOTE_RULE_CLASS =
-  "border-l-2 border-[color-mix(in_srgb,var(--primary)_45%,transparent)] pl-2.5 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]";
+  "border-l-2 border-[color-mix(in_srgb,var(--primary)_45%,transparent)] pl-2.5 text-[13px] leading-relaxed text-[var(--muted-foreground)]";
 
 /**
  * A passage the next message is about, inside the box it will be sent from.

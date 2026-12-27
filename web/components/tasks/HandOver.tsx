@@ -44,7 +44,7 @@ export function HandOverPanel({
   const chosen = learners.find((learner) => learner.id === pick);
   return (
     <section className="space-y-2 rounded-sm border border-dashed border-[var(--border)] p-3" data-testid="hand-over">
-      <h3 className="text-[12.5px] font-medium">{t("Hand over to a learner")}</h3>
+      <h3 className="text-[13px] font-medium">{t("Hand over to a learner")}</h3>
       <p className="text-[12px] text-[var(--muted-foreground)]">
         {t("The learner you choose takes it over and becomes its author.")}
       </p>

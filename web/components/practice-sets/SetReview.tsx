@@ -44,7 +44,7 @@ export function OptionBars({ question }: { question: PracticeReport["questions"]
               {label}
             </span>
             <span className="h-1.5 w-28 overflow-hidden rounded-full bg-[var(--muted)]">
-              <span className={`block h-full ${right.has(key) ? "bg-success" : "bg-[var(--action)]"}`} style={{ width: `${share}%` }} />
+              <span className={`block h-full ${right.has(key) ? "bg-success" : "bg-[var(--primary)]"}`} style={{ width: `${share}%` }} />
             </span>
             <span className="tabular-nums text-[var(--muted-foreground)]">{n} · {share}%</span>
           </li>
@@ -90,7 +90,7 @@ export function AttemptReview({
       </div>
       <ol className="space-y-2">
         {attempt.questions.map((q, index) => (
-          <li key={q.question_id} className="space-y-1 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[12.5px]">
+          <li key={q.question_id} className="space-y-1 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-2 text-[13px]">
             <p className="whitespace-pre-line"><span className="font-semibold">{index + 1}.</span> {q.question}</p>
             {q.answer != null && (
               <p className="whitespace-pre-line rounded-xs bg-[var(--background)] p-1.5">

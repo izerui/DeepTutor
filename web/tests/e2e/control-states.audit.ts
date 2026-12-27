@@ -202,7 +202,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       for (const path of ['/courses', '/space']) {
         await open(page, path)
         // Cards only: a bordered link without the card fill (e.g. joined-course chips) does not lift.
-        const card = page.locator('main a.border:is(.rounded-lg, .rounded-3xl):is(.bg-card, [class*="bg-[var(--card)]"])').first()
+        const card = page.locator('main a.border:is(.rounded-lg, .rounded-lg):is(.bg-card, [class*="bg-[var(--card)]"])').first()
         // The cards come with the page's data; give them a moment before counting.
         await card.waitFor({ timeout: 15_000 }).catch(() => {})
         if (!(await card.count())) continue

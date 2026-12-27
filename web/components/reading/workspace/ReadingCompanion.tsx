@@ -475,7 +475,7 @@ export function ReadingCompanion({
   return (
     <aside
       aria-label={t("Reading companion")}
-      className={`${styles.companion} absolute inset-y-0 right-0 z-30 flex w-[min(420px,100%)] min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--card)] shadow-[-18px_0_42px_rgba(0,0,0,.12)] xl:static xl:w-auto xl:shadow-none xl:my-4 xl:ml-2 xl:mr-4 xl:rounded-3xl xl:border xl:border-[var(--border)]`}
+      className={`${styles.companion} absolute inset-y-0 right-0 z-30 flex w-[min(420px,100%)] min-h-0 min-w-0 flex-col overflow-hidden bg-[var(--card)] shadow-[-18px_0_42px_rgba(0,0,0,.12)] xl:static xl:w-auto xl:shadow-none xl:my-4 xl:ml-2 xl:mr-4 xl:rounded-lg xl:border xl:border-[var(--border)]`}
     >
       {/* Names the column and says what it answers from. Its actions live on
           the workspace bar (new conversation, quiz) or in the workspace ⋯
@@ -487,7 +487,7 @@ export function ReadingCompanion({
           <p className="truncate text-[15px] font-semibold text-[var(--foreground)]">
             {t("Reading companion")}
           </p>
-          <p className="truncate text-[12.5px] text-[var(--muted-foreground)]">
+          <p className="truncate text-[13px] text-[var(--muted-foreground)]">
             {t("Answers from this material and points back to the page.")}
           </p>
         </div>
@@ -538,7 +538,7 @@ export function ReadingCompanion({
       {turnsOpen && (
         <div className="relative z-50 h-0">
           <div className="fixed inset-0" onClick={closeTurns} />
-          <div className="absolute right-2 top-2 w-64 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 text-[13px] shadow-[0_20px_50px_rgba(0,0,0,.18)]">
+          <div className="absolute right-2 top-2 w-64 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1.5 text-[13px] shadow-[0_20px_50px_rgba(0,0,0,.18)]">
             <p className="flex w-full items-center gap-1.5 px-2.5 py-2 text-[12px] font-medium text-[var(--muted-foreground)]">
               <ListOrdered size={11} />
               {t("Jump to a question")}
@@ -679,7 +679,7 @@ export function ReadingCompanion({
         />
         {/* The same switch as "Follow the assistant" in the ⋯, put where the
             question that moves the page is asked. */}
-        <label className="mx-5 -mt-1 mb-3 flex w-fit cursor-pointer items-center gap-2 text-[12.5px] text-[var(--muted-foreground)]">
+        <label className="mx-5 -mt-1 mb-3 flex w-fit cursor-pointer items-center gap-2 text-[13px] text-[var(--muted-foreground)]">
           <input
             type="checkbox"
             checked={follow}

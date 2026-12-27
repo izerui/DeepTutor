@@ -148,7 +148,7 @@ export default function ScopePicker({
                     className="shrink-0 text-[var(--muted-foreground)]"
                   />
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-[12.5px] font-medium text-[var(--foreground)]">
+                    <span className="block truncate text-[13px] font-medium text-[var(--foreground)]">
                       {unit === "dates"
                         ? formatDay(group.label, lang)
                         : group.label}

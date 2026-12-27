@@ -267,7 +267,7 @@ export default function BookSidebar({
       {book && (
         <div className="px-1">
           <div
-            className="line-clamp-2 font-serif text-[17px] font-bold leading-snug text-[var(--foreground)]"
+            className="line-clamp-2 text-[17px] font-semibold leading-snug text-[var(--foreground)]"
             title={book.title || t("Untitled book")}
           >
             {book.title || t("Untitled book")}
@@ -285,7 +285,7 @@ export default function BookSidebar({
             download={() => downloadAuthenticated(bookApi.exportUrl(requestedRef || bookRequestRef(book)), "book.md")}
             label={t("Export Markdown")}
             icon
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
           />
         )}
 
@@ -293,7 +293,7 @@ export default function BookSidebar({
           <button
             type="button"
             onClick={onEditStructure}
-            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] disabled:opacity-50"
           >
             {t("Edit book structure")}
           </button>
@@ -316,7 +316,7 @@ export default function BookSidebar({
               }}
               onBlur={() => setConfirmRebuild(false)}
               disabled={rebuilding}
-              className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors disabled:opacity-60 ${
+              className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors disabled:opacity-60 ${
                 confirmRebuild
                   ? "border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_8%,transparent)] text-[var(--destructive)]"
                   : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -457,7 +457,7 @@ export default function BookSidebar({
       </section>
 
       {chapterProgress && (
-        <div className="shrink-0 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-3.5 py-3">
+        <div className="shrink-0 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-3">
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-[13px] font-semibold text-[var(--foreground)]">
               {t("This chapter")}

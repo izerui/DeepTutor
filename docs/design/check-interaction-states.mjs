@@ -37,6 +37,7 @@ const DEFAULTS = {
 const IDEFAULTS = {
   pages: null, // 只扫这些页面（相对原型目录）；null 表示全部 .html
   ignorePages: [], // 跳过的页面（相对原型目录）
+  ignoreExact: [], // 只排除元素本身、照常查它里面的（表头、正文这类监听挂在容器上的）
   ignoreSelectors: [], // 已核实不算问题的元素（容器委托、遮罩、品牌 logo 等）
   ignoreDelegated: [], // 脚本里 closest('…') 用到、但不是点击委托的选择器（如找外层容器的 "[id]"）
   openers: [], // 点一下会打开抽屉、弹窗、菜单的按钮，打开后再扫一遍，然后按 Esc 关掉
@@ -130,7 +131,7 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 server.unref();
 const base = `http://127.0.0.1:${server.address().port}/${cfg.prototypeDir.replace(/^\/|\/$/g, "")}/`;
 
-function scanInPage([delegatedSel, ignoreSel]) {
+function scanInPage([delegatedSel, ignoreSel, ignoreExact]) {
   const topSplit = (t) => {
     const out = [];
     let depth = 0;
@@ -201,6 +202,7 @@ function scanInPage([delegatedSel, ignoreSel]) {
     if (el === document.body || el === document.documentElement) continue;
     if (el.closest("[hidden],[inert],[aria-hidden='true']")) continue;
     if (ignoreSel.some((s) => safeMatches(el, s) || el.closest(s))) continue;
+    if (ignoreExact.some((s) => safeMatches(el, s))) continue;
     if (el.matches("input,select,textarea,:disabled,[aria-disabled='true'],svg *")) continue;
     const rect = el.getBoundingClientRect();
     if (!rect.width || !rect.height) continue;
@@ -278,7 +280,7 @@ const settle = async () => {
     await page.waitForFunction(icfg.readyExpression, null, { timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(icfg.settleMs);
 };
-const scan = () => page.evaluate(scanInPage, [[...delegated], icfg.ignoreSelectors]);
+const scan = () => page.evaluate(scanInPage, [[...delegated], icfg.ignoreSelectors, icfg.ignoreExact]);
 
 const report = {};
 let visits = 0;

@@ -165,7 +165,7 @@ function GraphCallout() {
   return (
     <Link
       href="/memory/graph"
-      className="group relative block overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition hover:-translate-y-[1px] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-sm"
+      className="group relative block overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] p-6 transition hover:-translate-y-[1px] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-sm"
     >
       <div
         className="pointer-events-none absolute inset-0 opacity-80"
@@ -221,7 +221,7 @@ function LayerCard({
   return (
     <Link
       href={href}
-      className="group flex flex-col gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 transition hover:-translate-y-[1px] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-sm"
+      className="group flex flex-col gap-4 rounded-lg border border-[var(--border)] bg-[var(--card)] p-6 transition hover:-translate-y-[1px] hover:border-[color-mix(in_srgb,var(--primary)_40%,transparent)] hover:shadow-sm"
     >
       <div className="flex items-start justify-between">
         <span className="grid h-9 w-9 place-items-center rounded-sm bg-[color-mix(in_srgb,var(--primary)_10%,transparent)] text-[var(--primary)]">

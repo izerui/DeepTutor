@@ -90,7 +90,7 @@ function OptionRow({
         {letter}
       </span>
       {/* The body is the option. It is never printed beside its own letter. */}
-      <span className={"min-w-0 flex-1 text-[13.5px] leading-relaxed " + body}>
+      <span className={"min-w-0 flex-1 text-[14px] leading-relaxed " + body}>
         <LearningText size={13.5}><InlineMarkdown content={option.body} /></LearningText>
       </span>
     </button>
@@ -222,7 +222,7 @@ const SingleMasteryQuestionCard = memo(function SingleMasteryQuestionCard({
         </div>
       ) : null}
 
-      <div className="mt-0.5 font-serif text-[15px] font-semibold leading-relaxed tracking-[-0.01em] text-[var(--foreground)]">
+      <div className="mt-0.5 text-[15px] font-semibold leading-relaxed tracking-[-0.01em] text-[var(--foreground)]">
         <LearningText size={15.5}><InlineMarkdown content={question.prompt} /></LearningText>
       </div>
       {question.visual && <div className="mt-3 space-y-2 text-xs text-[var(--muted-foreground)]">
@@ -266,7 +266,7 @@ const SingleMasteryQuestionCard = memo(function SingleMasteryQuestionCard({
               placeholder={t("Write your answer…")}
               rows={hasChoices ? 2 : 3}
               disabled={locked}
-              className="w-full resize-y rounded-sm border border-[var(--border)] bg-transparent px-2.5 py-2 text-[13.5px] leading-relaxed text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)] focus:border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] disabled:opacity-60"
+              className="w-full resize-y rounded-sm border border-[var(--border)] bg-transparent px-2.5 py-2 text-[14px] leading-relaxed text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)] focus:border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] disabled:opacity-60"
             />
           ) : (
             <button
@@ -287,7 +287,7 @@ const SingleMasteryQuestionCard = memo(function SingleMasteryQuestionCard({
       {/* The ruling, as prose under a hairline — not another coloured panel. */}
       {grade ? (
         <div className="mt-3 border-t border-[var(--border)] pt-2.5">
-          <div className="text-[12.5px] leading-relaxed">
+          <div className="text-[13px] leading-relaxed">
             <span
               className={
                 "font-semibold " +
@@ -306,11 +306,11 @@ const SingleMasteryQuestionCard = memo(function SingleMasteryQuestionCard({
             ) : null}
           </div>
           {grade.explanation ? (
-            <div className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+            <div className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
               <LearningText size={12.5}><InlineMarkdown content={grade.explanation} /></LearningText>
             </div>
           ) : null}
-          {grade.feedback && grade.feedback !== grade.explanation && <div className="mt-1 text-[12.5px]"><LearningText size={12.5}><InlineMarkdown content={grade.feedback} /></LearningText></div>}
+          {grade.feedback && grade.feedback !== grade.explanation && <div className="mt-1 text-[13px]"><LearningText size={12.5}><InlineMarkdown content={grade.feedback} /></LearningText></div>}
           {onChallenge && <button type="button" className="mt-2 text-xs underline" onClick={() => onChallenge(question.questionId)}>{t("Review or challenge this assessment")}</button>}
         </div>
       ) : null}
@@ -352,7 +352,7 @@ const SingleMasteryQuestionCard = memo(function SingleMasteryQuestionCard({
               type="button"
               onClick={handleSubmit}
               disabled={locked || !answer || sourceUnavailable}
-              className="rounded-xs bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Submit")}
             </button>
@@ -414,7 +414,7 @@ function GroupedMasteryQuestionCard({
   };
 
   return <section className="my-4" aria-label={question.prompt}>
-    {question.prompt && <div className="font-serif font-semibold"><LearningText size={16}><InlineMarkdown content={question.prompt} /></LearningText></div>}
+    {question.prompt && <div className="font-semibold"><LearningText size={16}><InlineMarkdown content={question.prompt} /></LearningText></div>}
     {questions.map((part) => {
       const partGrade = grade?.results?.find((result) => result.questionId === part.questionId) ?? null;
       return <SingleMasteryQuestionCard key={part.questionId} question={part} grade={partGrade}
@@ -433,7 +433,7 @@ function GroupedMasteryQuestionCard({
           {skipping ? t("Skipping…") : t("Skip this one")}
         </button>}
         <button type="button" onClick={handleSubmit} disabled={locked || !ready}
-          className="rounded-xs bg-[var(--action)] px-3 py-1.5 text-xs font-medium text-[var(--action-foreground)] disabled:opacity-40">
+          className="rounded-xs bg-[var(--primary)] px-3 py-1.5 text-xs font-medium text-[var(--primary-foreground)] disabled:opacity-40">
           {t("Submit")}
         </button>
       </div>

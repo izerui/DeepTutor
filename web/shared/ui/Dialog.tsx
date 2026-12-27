@@ -133,7 +133,7 @@ export function Dialog({
         tabIndex={-1}
         onKeyDown={handleKeyDown}
         className={cn(
-          "surface-raised flex max-h-[min(90vh,52rem)] w-full flex-col overflow-hidden rounded-2xl border border-border text-foreground",
+          "surface-raised flex max-h-[min(90vh,52rem)] w-full flex-col overflow-hidden rounded-lg border border-border text-foreground",
           widths[size],
           className,
         )}

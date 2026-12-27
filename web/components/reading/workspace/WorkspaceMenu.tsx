@@ -99,9 +99,9 @@ export function WorkspaceMenu({
           <div
             role="menu"
             aria-label={t("More")}
-            className="absolute right-0 top-9 z-40 max-h-[calc(100vh-4rem)] w-[min(420px,calc(100vw-1.5rem))] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 text-[13px] shadow-[0_20px_50px_rgba(0,0,0,.14)]"
+            className="absolute right-0 top-9 z-40 max-h-[calc(100vh-4rem)] w-[min(420px,calc(100vw-1.5rem))] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 text-[13px] shadow-[0_20px_50px_rgba(0,0,0,.14)]"
           >
-            <p className="px-1 pb-2.5 font-serif text-[16px] font-bold text-[var(--foreground)]">
+            <p className="px-1 pb-2.5 text-[16px] font-semibold text-[var(--foreground)]">
               {t("What else this material can do")}
             </p>
             {actions.length > 0 && (

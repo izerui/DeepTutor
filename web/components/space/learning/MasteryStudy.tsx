@@ -641,7 +641,7 @@ export function MasteryStudy({
             /
           </span>
           {sessionMode === "study" ? (
-            <span className="hidden min-w-0 truncate text-[12.5px] text-[var(--muted-foreground)] sm:inline">
+            <span className="hidden min-w-0 truncate text-[13px] text-[var(--muted-foreground)] sm:inline">
               {waypoint.name}
             </span>
           ) : null}
@@ -765,7 +765,7 @@ export function MasteryStudy({
                     </p>
                     <Link
                       href={masterySessionsRoute(pathId)}
-                      className="mt-4 inline-flex rounded-lg bg-[var(--action)] px-3 py-2 text-xs font-medium text-[var(--action-foreground)]"
+                      className="mt-4 inline-flex rounded-lg bg-[var(--primary)] px-3 py-2 text-xs font-medium text-[var(--primary-foreground)]"
                     >
                       {t("Start a new session")}
                     </Link>
@@ -781,7 +781,7 @@ export function MasteryStudy({
                     <div className="text-[12px] text-[var(--muted-foreground)]">
                       {sessionMode === "study" ? t("Next up") : t("Start here")}
                     </div>
-                    <h2 className="mt-1.5 font-serif text-[20px] font-semibold tracking-[-0.01em] text-[var(--foreground)]">
+                    <h2 className="mt-1.5 text-[20px] font-semibold tracking-[-0.01em] text-[var(--foreground)]">
                       {sessionMode === "study"
                         ? waypoint.name
                         : t(MODE_PRESENTATION[sessionMode].emptyTitleKey)}
@@ -833,7 +833,7 @@ export function MasteryStudy({
                         </div>
                         <Link
                           href={masterySessionRoute(pathId, "study", courseId)}
-                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[13px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
+                          className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[13px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
                         >
                           {t("Start learning")}
                           <ArrowRight className="h-3.5 w-3.5" />

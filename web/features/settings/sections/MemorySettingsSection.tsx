@@ -357,7 +357,7 @@ function ToggleRow({ label, help, value, onChange }: ToggleRowProps) {
           onClick={() => onChange(!value)}
           className={
             "relative inline-flex h-5 w-9 items-center rounded-full transition " +
-            (value ? "bg-[var(--action)]" : "bg-[var(--muted)]")
+            (value ? "bg-[var(--primary)]" : "bg-[var(--muted)]")
           }
         >
           <span

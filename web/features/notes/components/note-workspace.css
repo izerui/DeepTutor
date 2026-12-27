@@ -154,7 +154,7 @@ a.dt-note-crumb:hover {
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--card);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   color: var(--foreground);
   transition:
@@ -237,7 +237,7 @@ a.dt-note-crumb:hover {
   place-items: center;
   height: 32px;
   border-radius: 6px;
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1;
 }
 .dt-note-icon-grid button:hover,
@@ -331,7 +331,7 @@ a.dt-note-crumb:hover {
   height: 76px;
   margin-left: -6px;
   border-radius: 10px;
-  font-size: 52px;
+  font-size: 32px;
   line-height: 1;
   transition: background-color 120ms;
 }
@@ -385,8 +385,7 @@ a.dt-note-crumb:hover {
   overflow: hidden;
   background: transparent;
   outline: none;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 38px;
+  font-size: 28px;
   font-weight: 700;
   line-height: 1.22;
   letter-spacing: -0.01em;
@@ -431,7 +430,7 @@ a.dt-note-crumb:hover {
   border-radius: 999px;
   background: var(--primary);
   color: var(--primary-foreground);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   transition: opacity 120ms;
 }
@@ -586,7 +585,7 @@ button.dt-note-tree-toggle:hover {
   border-radius: 999px;
   background: var(--card);
   color: var(--foreground);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   transition: background-color 120ms;
@@ -677,7 +676,7 @@ button.dt-note-tree-toggle:hover {
   border-radius: 10px;
   background: var(--card);
   color: var(--foreground);
-  font-size: 13.5px;
+  font-size: 14px;
   outline: none;
 }
 .dt-note-tree-fav-input:focus {
@@ -775,7 +774,7 @@ button.dt-note-tree-toggle:hover {
   margin-left: -8px;
   padding: 0 8px;
   border-radius: 6px;
-  font-size: 13.5px;
+  font-size: 14px;
 }
 .dt-note-backlinks a:hover {
   background: var(--accent, var(--secondary));
@@ -802,7 +801,7 @@ button.dt-note-tree-toggle:hover {
     box-shadow: var(--dt-shadow-md, 8px 0 30px rgb(0 0 0 / 0.12));
   }
   .dt-note-page-title {
-    font-size: 30px;
+    font-size: 28px;
   }
   /* Phones drop the feature; the path starts at the first page. */
   .dt-note-feature {
@@ -1027,7 +1026,7 @@ button.dt-note-tree-toggle:hover {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--foreground);
   text-overflow: ellipsis;
@@ -1217,7 +1216,7 @@ button.dt-note-tree-toggle:hover {
 .dt-note-outline-text {
   min-width: 0;
   overflow: hidden;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -1245,7 +1244,7 @@ button.dt-note-tree-toggle:hover {
   padding: 0 10px;
   border-radius: 999px;
   color: var(--foreground);
-  font-size: 13.5px;
+  font-size: 14px;
   transition: background-color 120ms;
 }
 .dt-note-tool > svg {
@@ -1257,7 +1256,7 @@ button.dt-note-tree-toggle:hover {
 }
 .dt-note-tool-count {
   color: var(--muted-foreground);
-  font-size: 12.5px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
 .dt-note-topbar.is-tight .dt-note-tool-label {
@@ -1309,14 +1308,13 @@ button.dt-note-tree-toggle:hover {
   flex-shrink: 0;
 }
 .dt-note-drawer-head h2 {
-  font-family: var(--font-serif, serif);
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 700;
   color: var(--foreground);
 }
 .dt-note-drawer-head p {
   margin-top: 2px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .dt-note-drawer-body {
@@ -1382,7 +1380,7 @@ button.dt-note-tree-toggle:hover {
 }
 .dt-note-drawer-empty {
   padding: 24px 12px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--muted-foreground);
   text-align: center;

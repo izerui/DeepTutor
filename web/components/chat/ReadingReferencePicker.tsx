@@ -313,7 +313,7 @@ export default function ReadingReferencePicker({
       className="p-4 backdrop-blur-md"
       backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
-      <div className="surface-card flex h-[78vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
+      <div className="surface-card flex h-[78vh] w-full max-w-5xl flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
           resourceKind="reading"
           icon={BookMarked}
@@ -345,7 +345,7 @@ export default function ReadingReferencePicker({
                 className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-9 pr-3 text-[13px] outline-none transition focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--primary)_15%,transparent)]"
               />
             </div>
-            <div className="min-h-[130px] flex-1 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] md:min-h-0">
+            <div className="min-h-[130px] flex-1 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] md:min-h-0">
               {loadingMaterials ? (
                 <div className="flex h-full min-h-[140px] items-center justify-center">
                   <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
@@ -428,7 +428,7 @@ export default function ReadingReferencePicker({
                     {allActiveSelected ? t("Clear material") : t("Select all")}
                   </button>
                 </div>
-                <div className="divide-y divide-[var(--border)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_35%,transparent)]">
+                <div className="divide-y divide-[var(--border)] overflow-hidden rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_35%,transparent)]">
                   {activeUnits.map((unit) => {
                     const checked = selectedKeys.has(
                       unitKey(
@@ -502,7 +502,7 @@ export default function ReadingReferencePicker({
                 onApply(selected);
                 onClose();
               }}
-              className="rounded-lg bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+              className="rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               {t("Apply")}
             </button>

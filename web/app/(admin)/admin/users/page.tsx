@@ -411,7 +411,7 @@ export default function AdminUsersPage() {
         )}
 
         {/* `relative` keeps the tooltips' absolutely positioned screen-reader text inside this scroller on phones. */}
-        <div className="relative rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-x-auto shadow-sm [container-type:inline-size]">
+        <div className="relative rounded-lg border border-[var(--border)] bg-[var(--card)] overflow-x-auto shadow-sm [container-type:inline-size]">
           {loading ? (
             <div className="divide-y divide-[var(--border)]" aria-hidden>
               {[0, 1, 2].map((row) => (
@@ -799,7 +799,7 @@ export default function AdminUsersPage() {
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleCreateSubmit}
-            className="w-full max-w-sm rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xl"
+            className="w-full max-w-sm rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-base font-semibold text-[var(--foreground)]">
@@ -857,7 +857,7 @@ export default function AdminUsersPage() {
               <button
                 type="submit"
                 disabled={createSubmitting}
-                className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-sm font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-40"
+                className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40"
               >
                 {createSubmitting ? t("Creating…") : t("Create")}
               </button>
@@ -876,7 +876,7 @@ export default function AdminUsersPage() {
           <form
             onClick={(e) => e.stopPropagation()}
             onSubmit={handleImportSubmit}
-            className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-xl"
+            className="max-h-[85vh] w-full max-w-md overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-xl"
           >
             <div className="mb-4 flex items-center justify-between">
               <h2 className="text-base font-semibold text-[var(--foreground)]">
@@ -961,7 +961,7 @@ export default function AdminUsersPage() {
               <button
                 type="submit"
                 disabled={importSubmitting || !importFile}
-                className="flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-sm font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-40"
+                className="flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-40"
               >
                 <Upload size={14} />
                 {importSubmitting ? t("Importing…") : t("Import")}

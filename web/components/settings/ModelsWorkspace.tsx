@@ -848,7 +848,7 @@ function ModelEditor({
       aria-label={t("Model settings")}
       // `border-[color-mix(in_srgb,var(--primary)_35%,transparent)]` compiled to no rule at all, so this pane
       // was drawing preflight's default grey border and read as unstyled.
-      className="min-w-0 overflow-clip rounded-2xl border border-[color-mix(in_srgb,var(--primary)_35%,var(--border))]"
+      className="min-w-0 overflow-clip rounded-lg border border-[color-mix(in_srgb,var(--primary)_35%,var(--border))]"
     >
       {/* Opaque on purpose: it stays put over the scrolling body. */}
       <header className="sticky top-14 z-10 border-b border-[var(--border)] bg-[color-mix(in_srgb,var(--primary)_4%,var(--background))] px-4 py-5 sm:px-6 lg:top-0">

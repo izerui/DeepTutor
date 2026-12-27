@@ -126,7 +126,7 @@ export default function PartnerSeat({
         ) : body ? (
           <div
             data-seat-body
-            className={`rounded-2xl rounded-tl-xs border px-4 py-3 ${
+            className={`rounded-lg rounded-tl-xs border px-4 py-3 ${
               isQuestion
                 ? "border-[var(--border)] bg-transparent"
                 : "border-[var(--border)] bg-[var(--card)]"

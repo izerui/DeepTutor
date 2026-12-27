@@ -169,11 +169,11 @@ export default function BookCreator({
       <PageHeader title={t('Create a new book')} description={t('Describe what you want to learn, then pick the knowledge sources to fuse into a structured, interactive book.')} />
       <div className="space-y-5">
 
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
+      <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm">
         <button
           type="button"
           onClick={() => setFormCollapsed(v => !v)}
-          className="flex w-full items-center justify-between gap-3 rounded-t-2xl px-5 py-3 text-left hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
+          className="flex w-full items-center justify-between gap-3 rounded-t-lg px-5 py-3 text-left hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
         >
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-2">
@@ -295,7 +295,7 @@ export default function BookCreator({
               <button
                 onClick={handleCreate}
                 disabled={loading || preparing || !intent.trim()}
-                className="inline-flex items-center gap-2 rounded-lg bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
               >
                 {loading ? (
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -310,7 +310,7 @@ export default function BookCreator({
       </div>
 
       {currentProposal && onConfirmProposal && (
-        <div className="space-y-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm">
+        <div className="space-y-4 rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-sm">
           <div>
             <h2 className="text-base font-semibold text-[var(--foreground)]">{t('Proposal')}</h2>
             <p className="text-xs text-[var(--muted-foreground)]">
@@ -329,7 +329,7 @@ export default function BookCreator({
                 editProposal ? onConfirmProposal(editProposal) : onConfirmProposal(currentProposal)
               }
               disabled={confirmLoading}
-              className="inline-flex items-center gap-2 rounded-lg bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-50"
             >
               {confirmLoading && <Loader2 className="h-4 w-4 animate-spin" />}
               {t('Confirm proposal & build spine')}

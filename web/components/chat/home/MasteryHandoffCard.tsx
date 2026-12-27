@@ -86,7 +86,7 @@ function PathProgress({
       className="inline-block h-[3px] w-11 shrink-0 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--foreground)_12%,transparent)]"
     >
       <span
-        className="block h-full rounded-full bg-[var(--action)] transition-[width] duration-500 ease-out"
+        className="block h-full rounded-full bg-[var(--primary)] transition-[width] duration-500 ease-out"
         style={{ width: `${Math.round(share * 100)}%` }}
       />
     </span>
@@ -128,7 +128,7 @@ const MasteryHandoff = memo(function MasteryHandoff({
   ].filter(Boolean);
 
   return (
-    <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]">
+    <div className="mt-3 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]">
       <div className="flex items-start gap-3 p-4">
         <TopicSigil emoji={data.emoji} kind={data.kind} />
         <div className="min-w-0 flex-1">
@@ -178,7 +178,7 @@ const MasteryHandoff = memo(function MasteryHandoff({
             <button
               type="button"
               onClick={go}
-              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition hover:opacity-90"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition hover:opacity-90"
             >
               {resuming ? (
                 <RotateCcw size={12} strokeWidth={2} />

@@ -347,7 +347,7 @@ export function TurnNavigator({
               exit={{ opacity: 0, x: -4 }}
               transition={{ duration: 0.14, ease: "easeOut" }}
               style={{ top: cardY ?? "50%" }}
-              className="pointer-events-none absolute left-full z-10 ml-2 w-[290px] -translate-y-1/2 rounded-2xl border border-[var(--border)] bg-[var(--popover)] px-3.5 py-3 text-[var(--popover-foreground)] shadow-[0_16px_44px_-18px_var(--overlay)]"
+              className="pointer-events-none absolute left-full z-10 ml-2 w-[290px] -translate-y-1/2 rounded-lg border border-[var(--border)] bg-[var(--popover)] px-3.5 py-3 text-[var(--popover-foreground)] shadow-[0_16px_44px_-18px_var(--overlay)]"
             >
               <div className="flex items-baseline gap-2 text-[12px] font-medium uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
                 <span className="tabular-nums">
@@ -369,7 +369,7 @@ export function TurnNavigator({
                   </span>
                 ) : null}
               </div>
-              <div className="mt-1.5 line-clamp-3 text-[12.5px] font-medium leading-[1.5]">
+              <div className="mt-1.5 line-clamp-3 text-[13px] font-medium leading-[1.5]">
                 {hovered.title}
               </div>
               {hovered.reply ? (

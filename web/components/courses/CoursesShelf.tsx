@@ -142,7 +142,7 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
   return (
     <section aria-labelledby="courses-shelf-title">
       {variant === "section" ? (
-        <h2 id="courses-shelf-title" className="mb-4 font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">
+        <h2 id="courses-shelf-title" className="mb-4 text-[24px] font-semibold leading-tight text-[var(--foreground)]">
           {t("My subjects")}
         </h2>
       ) : (
@@ -174,7 +174,7 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
       ) : loadError !== null ? (
         <div
           role="alert"
-          className="flex min-h-32 items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-[12.5px] text-[var(--muted-foreground)]"
+          className="flex min-h-32 items-center gap-3 rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 text-[13px] text-[var(--muted-foreground)]"
         >
           <CircleAlert size={16} strokeWidth={1.8} aria-hidden />
           <span>
@@ -254,7 +254,7 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
                     style={{ backgroundColor: course.color }}
                     aria-hidden
                   />
-                  <span className="min-w-0 flex-1 truncate text-[12.5px] text-[var(--muted-foreground)]">
+                  <span className="min-w-0 flex-1 truncate text-[13px] text-[var(--muted-foreground)]">
                     {course.name}
                   </span>
                   {course.archived_at > 0 ? (
@@ -401,7 +401,7 @@ function SubjectCard({
       {actionError && <p role="alert" className="text-[12px] text-[var(--destructive)]">{actionError}</p>}
       <TutorFace kind={faceForKey(`subject:${course.id}`)} size={44} />
       <div className="min-w-0">
-        <h3 className="truncate font-serif text-[18px] font-bold text-[var(--foreground)]">{course.name}</h3>
+        <h3 className="truncate text-[18px] font-semibold text-[var(--foreground)]">{course.name}</h3>
         <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
           {course.description || t("A focused home for this subject.")}
         </p>
@@ -465,7 +465,7 @@ function SubjectCard({
       )}
       <div className="mt-auto flex gap-2">
         <Link href={`/courses/${course.id}`}
-          className="inline-flex h-9 min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap rounded-sm bg-[var(--action)] px-3 text-[13px] font-medium text-[var(--action-foreground)] hover:opacity-90">
+          className="inline-flex h-9 min-w-0 flex-1 items-center justify-center truncate whitespace-nowrap rounded-sm bg-[var(--primary)] px-3 text-[13px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
           {t("Start studying this subject")}
         </Link>
         <Link href={`/chat?course=${encodeURIComponent(course.id)}&capability=course_study`}

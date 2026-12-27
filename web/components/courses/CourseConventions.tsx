@@ -53,10 +53,10 @@ export default function CourseConventions({
   };
 
   return (
-    <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+    <section className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
       <div className="flex items-baseline justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="font-serif text-[16px] font-semibold text-[var(--foreground)]">
+          <h2 className="text-[16px] font-semibold text-[var(--foreground)]">
             {t("Subject conventions")}
           </h2>
           <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
@@ -75,7 +75,7 @@ export default function CourseConventions({
             type="button"
             onClick={save}
             disabled={saving}
-            className="shrink-0 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+            className="shrink-0 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
           >
             {saving ? t("Saving") : t("Save")}
           </button>
@@ -91,7 +91,7 @@ export default function CourseConventions({
         placeholder={t(
           "e.g. Use C for examples. Focus on POSIX. Exams are proof-based.",
         )}
-        className="mt-3 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[12.5px] leading-relaxed text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ring)]"
+        className="mt-3 w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[13px] leading-relaxed text-[var(--foreground)] outline-none transition-colors focus:border-[var(--ring)]"
       />
 
       {agentNotes ? (

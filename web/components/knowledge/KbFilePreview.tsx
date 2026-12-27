@@ -171,7 +171,7 @@ export default function KbFilePreview({
           </div>
         )}
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--muted)] text-[var(--muted-foreground)]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--muted)] text-[var(--muted-foreground)]">
             <FileText className="h-5 w-5" />
           </div>
           <div>
@@ -238,7 +238,7 @@ export default function KbFilePreview({
           <HeaderIcon size={15} strokeWidth={1.6} className={spec.tint} />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[12.5px] font-medium text-[var(--foreground)]">
+          <div className="truncate text-[13px] font-medium text-[var(--foreground)]">
             {source.filename}
           </div>
           <div className="truncate text-[12px] uppercase tracking-wide text-[var(--muted-foreground)]">

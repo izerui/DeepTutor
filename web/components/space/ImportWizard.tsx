@@ -377,7 +377,7 @@ function ImportingView({
       />
       <div className="mx-auto h-1.5 w-full max-w-sm overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
         <div
-          className="h-full rounded-full bg-[var(--action)] transition-[width] duration-200"
+          className="h-full rounded-full bg-[var(--primary)] transition-[width] duration-200"
           style={{ width: `${Math.max(6, pct)}%` }}
         />
       </div>
@@ -446,7 +446,7 @@ function CenteredStatus({
 }) {
   return (
     <div className="flex flex-col items-center justify-center gap-3 py-10 text-center">
-      <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm">
+      <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[var(--card)] text-[var(--muted-foreground)] shadow-sm">
         {icon}
       </span>
       <div className="space-y-1">

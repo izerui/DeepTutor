@@ -283,7 +283,7 @@ function SelectionSummary({
 
   return (
     <div
-      className={`rounded-2xl border p-3 ${
+      className={`rounded-lg border p-3 ${
         hasIssues
           ? "border-warning-line bg-warning-surface/80"
           : "border-success-line bg-success-surface/70"

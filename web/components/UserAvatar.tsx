@@ -69,12 +69,11 @@ export {
   fallbackAvatarFor,
 };
 
-const ADMIN_RING_COLOR = "#E9B754";
+const ADMIN_RING_COLOR = "var(--brand)";
 
-// The prototype's default user face: a warm grey disc with the name's initial.
-// Fixed colours because avatars are not recoloured by the theme.
-const DEFAULT_FACE_BG = "#D9D1C1";
-const DEFAULT_FACE_INK = "#3C3A35";
+// The default user face: an accent disc with the name's initial (DESIGN.md).
+const DEFAULT_FACE_BG = "var(--accent)";
+const DEFAULT_FACE_INK = "var(--primary-hover)";
 
 /** A Chinese name shows its last character (陈一诺 → 诺); others their first letter. */
 export function avatarInitial(username: string): string {
@@ -207,9 +206,9 @@ export function UserAvatar({
             bottom: -size / 14,
             width: Math.round(size * 0.38),
             height: Math.round(size * 0.38),
-            backgroundColor: "#FBF1DE",
+            backgroundColor: "var(--accent)",
             border: "2px solid var(--background)",
-            color: "#85570F",
+            color: "var(--primary)",
           }}
           aria-hidden
         >

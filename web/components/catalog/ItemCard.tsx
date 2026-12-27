@@ -86,7 +86,7 @@ export function ItemCard({
         )}
       </span>
       <Link href={itemHref(entry.kind, entry.id)}
-        className="line-clamp-2 font-serif text-[18px] font-bold leading-snug text-foreground after:absolute after:inset-0 after:rounded-lg after:content-['']">
+        className="line-clamp-2 text-[18px] font-semibold leading-snug text-foreground after:absolute after:inset-0 after:rounded-lg after:content-['']">
         {entry.title}
       </Link>
       {entry.owner_id ? (
@@ -130,7 +130,7 @@ export function ItemCard({
             </Link>
           ) : !mine && (
             <button type="button" disabled={joining} onClick={() => void join()}
-              className="inline-flex h-8 items-center rounded-sm bg-[var(--action)] px-3 text-[13px] font-medium text-[var(--action-foreground)] hover:opacity-90">
+              className="inline-flex h-8 items-center rounded-sm bg-[var(--primary)] px-3 text-[13px] font-medium text-[var(--primary-foreground)] hover:opacity-90">
               {joinLabel(entry.kind, t)}
             </button>
           )}

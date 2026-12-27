@@ -42,7 +42,7 @@ export default function BankSelectionBar({
 
   return (
     <div className="sticky bottom-4 z-20 mx-auto flex w-fit max-w-full flex-wrap items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 shadow-lg">
-      <span className="text-[12.5px] font-medium text-[var(--foreground)]">
+      <span className="text-[13px] font-medium text-[var(--foreground)]">
         {count} {t("selected")}
       </span>
 

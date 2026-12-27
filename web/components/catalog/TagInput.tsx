@@ -46,7 +46,7 @@ export function TagInput({
           </span>
         ))}
         <input
-          className="h-8 min-w-[10rem] flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px] outline-none focus:border-[var(--ring)]"
+          className="h-8 min-w-[10rem] flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[13px] outline-none focus:border-[var(--ring)]"
           value={draft}
           maxLength={MAX_TAG_LENGTH}
           disabled={disabled || full}

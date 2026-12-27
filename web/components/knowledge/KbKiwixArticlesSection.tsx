@@ -64,7 +64,7 @@ export default function KbKiwixArticlesSection({ kb }: { kb: KnowledgeBase }) {
       <form onSubmit={(event) => void search(event)} className="flex gap-2">
         <label className="sr-only" htmlFor="kiwix-article-query">{t("Search articles")}</label>
         <input id="kiwix-article-query" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("Search articles")} className="min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px]" />
-        <button type="submit" disabled={!query.trim() || searching} className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-3 py-2 text-[13px] font-medium text-[var(--action-foreground)] disabled:opacity-50">
+        <button type="submit" disabled={!query.trim() || searching} className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-3 py-2 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-50">
           {searching ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}{t("Search")}
         </button>
       </form>

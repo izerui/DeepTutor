@@ -108,9 +108,9 @@ export function PracticeSession({
     />
   )
   const done = complete ? (
-    <div className="rounded-2xl border border-border bg-card px-6 py-12 text-center">
+    <div className="rounded-lg border border-border bg-card px-6 py-12 text-center">
       <CheckCircle2 className="mx-auto mb-4 text-[var(--success)]" size={32} />
-      <h2 className="font-serif text-2xl font-semibold">{t('Practice complete')}</h2>
+      <h2 className="text-2xl font-semibold">{t('Practice complete')}</h2>
       <p className="mt-3 text-sm text-muted-foreground">
         {t('{{count}} reviews saved. Your next review dates have been updated.', {
           count: saved,
@@ -124,7 +124,7 @@ export function PracticeSession({
       <button
         type="button"
         onClick={onClose}
-        className="mt-6 rounded-sm bg-action px-5 py-2.5 text-sm text-action-foreground"
+        className="mt-6 rounded-sm bg-primary px-5 py-2.5 text-sm text-primary-foreground"
       >
         {backLabel ?? t('Back to practice')}
       </button>
@@ -147,7 +147,7 @@ export function PracticeSession({
                 {upNext.slice(0, 6).map((item, position) => (
                   <li
                     key={`${item.content_workspace_id}:${item.id}`}
-                    className="flex items-center gap-3 rounded-2xl border border-border bg-card px-4 py-3"
+                    className="flex items-center gap-3 rounded-lg border border-border bg-card px-4 py-3"
                   >
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-[14px] font-medium">
@@ -431,7 +431,7 @@ function PracticeTurn({
       ? mistakeReason
       : null
   return (
-    <div className="rounded-2xl border border-border bg-card p-5 sm:p-8">
+    <div className="rounded-lg border border-border bg-card p-5 sm:p-8">
       {position && (
         <div className="mb-6 flex flex-wrap items-center gap-2.5">
           <span
@@ -489,7 +489,7 @@ function PracticeTurn({
               ))}
             </div>
           )}
-          <div className="font-serif text-[20px] font-semibold leading-relaxed text-[var(--foreground)]">
+          <div className="text-[20px] font-semibold leading-relaxed text-[var(--foreground)]">
             <Markdown
               learningTextSize={20}
               content={practiceMarkdown(entry.question)}
@@ -528,7 +528,7 @@ function PracticeTurn({
                 return (
                   <label
                     key={key}
-                    className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-2xl border bg-[var(--card)] px-4 py-3 text-[15px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)] ${tone}`}
+                    className={`flex min-h-[56px] cursor-pointer items-center gap-3 rounded-lg border bg-[var(--card)] px-4 py-3 text-[15px] transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-[var(--ring)] ${tone}`}
                   >
                     <input
                       type={multi ? 'checkbox' : 'radio'}
@@ -581,7 +581,7 @@ function PracticeTurn({
                 type="button"
                 disabled={busy || (choiceMode && !answer)}
                 onClick={() => void reveal()}
-                className="rounded-sm bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+                className="rounded-sm bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
               >
                 {busy ? t('Checking…') : t('Submit and see the answer')}
               </button>
@@ -635,7 +635,7 @@ function PracticeTurn({
                   </span>
                 )}
               </div>
-              <div className="rounded-2xl bg-[var(--inset)] p-4 text-sm">
+              <div className="rounded-lg bg-[var(--inset)] p-4 text-sm">
                 <p className="mb-1 text-[12px] text-muted-foreground">{t('Answer and explanation')}</p>
                 <Markdown
                   learningTextSize={16}
@@ -670,7 +670,7 @@ function PracticeTurn({
                 )}
               </div>
               {lastAnswer || (entry.ai_judgment && !freshReason) ? (
-                <div className="space-y-2 rounded-2xl border border-border bg-[var(--card)] p-4 text-sm">
+                <div className="space-y-2 rounded-lg border border-border bg-[var(--card)] p-4 text-sm">
                   {lastAnswer ? (
                     <p>
                       <span className="text-muted-foreground">{t('Your last answer')}：</span>
@@ -694,7 +694,7 @@ function PracticeTurn({
                         type="button"
                         disabled={busy || conflict}
                         onClick={() => void rate('good')}
-                        className="rounded-sm bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+                        className="rounded-sm bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
                       >
                         {t('Mastered · Next question')}
                       </button>
@@ -713,7 +713,7 @@ function PracticeTurn({
                         type="button"
                         disabled={busy || conflict}
                         onClick={() => void rate('again')}
-                        className="rounded-sm bg-action px-5 py-2.5 text-sm font-medium text-action-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
+                        className="rounded-sm bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 disabled:opacity-40"
                       >
                         {t('Practice again this round')}
                       </button>
@@ -761,7 +761,7 @@ function PracticeTurn({
                           (!!submission.current && submission.current.rating !== rating.value)
                         }
                         onClick={() => void rate(rating.value, ownWords)}
-                        className="rounded-2xl border border-border bg-[var(--card)] p-3 text-left transition hover:border-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-35"
+                        className="rounded-lg border border-border bg-[var(--card)] p-3 text-left transition hover:border-[var(--foreground)] disabled:cursor-not-allowed disabled:opacity-35"
                       >
                         <span className="block text-sm font-semibold">{t(rating.label)}</span>
                         <span className="mt-1 block text-xs text-muted-foreground">

@@ -51,7 +51,7 @@ export default function NotebookRecordPicker({
       className="p-4 backdrop-blur-md"
       backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
-      <div className="surface-card w-full max-w-4xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
+      <div className="surface-card w-full max-w-4xl overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
           resourceKind="notebooks"
           icon={Layers}

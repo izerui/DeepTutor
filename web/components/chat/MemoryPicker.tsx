@@ -80,7 +80,7 @@ export default function MemoryPicker({
       className="p-4 backdrop-blur-md"
       backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
-      <div className="surface-card w-full max-w-xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
+      <div className="surface-card w-full max-w-xl overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
           resourceKind="memory"
           icon={Brain}
@@ -93,7 +93,7 @@ export default function MemoryPicker({
         />
 
         <div className="bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-5">
-          <div className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+          <div className="overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
             <div className="divide-y divide-[var(--border)]">
               {MEMORY_OPTIONS.map((option) => {
                 const active = selected.includes(option.key);
@@ -152,7 +152,7 @@ export default function MemoryPicker({
               <button
                 onClick={handleApply}
                 disabled={!selected.length}
-                className="btn-primary rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {t("Use Selected Memory ({{n}})", { n: selected.length })}
               </button>

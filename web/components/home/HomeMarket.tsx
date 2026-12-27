@@ -57,7 +57,7 @@ function MarketTile({ entry, onJoined }: { entry: HomeMarketEntry; onJoined: () 
         <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={44} />
         <span className="dt-tag border border-border px-2 py-0.5 text-[12px] text-muted-foreground">{kindLabel(entry.kind, t)}</span>
       </div>
-      <Link href={itemHref(entry.kind, entry.id)} className="line-clamp-2 font-serif text-[18px] font-bold leading-snug text-[var(--foreground)] hover:underline">
+      <Link href={itemHref(entry.kind, entry.id)} className="line-clamp-2 text-[18px] font-semibold leading-snug text-[var(--foreground)] hover:underline">
         {entry.title}
       </Link>
       <span className="truncate text-[12px] text-[var(--muted-foreground)]">{authorLabel(entry, t)}</span>
@@ -130,12 +130,12 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
       </div>
 
       {items.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-[var(--border)] px-6 py-10 text-center" data-testid="home-market-empty">
+        <div className="rounded-lg border border-dashed border-[var(--border)] px-6 py-10 text-center" data-testid="home-market-empty">
           <p className="text-[14px] text-[var(--muted-foreground)]">{t("Nothing new in the learning market yet.")}</p>
           <Link href="/market" className={`${ghostButton} mt-3`}>{t("Go to the learning market")}</Link>
         </div>
       ) : shown.length === 0 ? (
-        <p className="rounded-3xl border border-dashed border-[var(--border)] px-6 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
+        <p className="rounded-lg border border-dashed border-[var(--border)] px-6 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
           {t("Nothing of this kind yet.")}
         </p>
       ) : (

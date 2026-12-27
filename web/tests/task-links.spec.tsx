@@ -123,10 +123,10 @@ describe('task conversation integration', () => {
     const first = await screen.findByRole('checkbox', { name: /First task/ })
     fireEvent.click(first)
     await screen.findByRole('combobox', { name: 'First task: Task status' })
-    expect(color(view)).toBe('rgb(107, 104, 96)')
+    expect(color(view)).toBe('rgb(103, 94, 88)')
     fireEvent.click(screen.getByRole('checkbox', { name: /Second task/ }))
     await screen.findByRole('combobox', { name: 'Second task: Task status' })
-    expect(color(view)).toBe('rgb(63, 122, 87)')
+    expect(color(view)).toBe('rgb(33, 118, 60)')
     await act(async () => {
       board.cards[1].status = 'doing'
       board.colors.doing = '#112233'
@@ -141,7 +141,7 @@ describe('task conversation integration', () => {
         screen.queryByRole('combobox', { name: 'Second task: Task status' })
       ).not.toBeInTheDocument()
     )
-    expect(color(view)).toBe('rgb(107, 104, 96)')
+    expect(color(view)).toBe('rgb(103, 94, 88)')
   })
   it('lets the sidebar menu stop status sync without removing the task references', async () => {
     board.session_links = [

@@ -427,7 +427,7 @@ export default function ChatHistorySection({
           className={
             tableShown
               ? ""
-              : "rounded-2xl border border-[var(--border)] bg-[var(--card)] px-3 py-3"
+              : "rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-3"
           }
         >
           {loading || searchLoading ? (
@@ -440,7 +440,7 @@ export default function ChatHistorySection({
               ))}
             </div>
           ) : searchError ? (
-            <div role="alert" className="flex items-center justify-between gap-3 px-2 py-4 text-[12.5px] text-[var(--muted-foreground)]">
+            <div role="alert" className="flex items-center justify-between gap-3 px-2 py-4 text-[13px] text-[var(--muted-foreground)]">
               <p>{t("Could not search chat history. Try again.")}</p>
               <button
                 type="button"

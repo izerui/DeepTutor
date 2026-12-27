@@ -126,7 +126,7 @@ export default function KanbanPage() {
         />
 
         <form
-          className="mb-6 flex items-center gap-2 rounded-3xl border border-border bg-card p-1.5 transition-[border-color,box-shadow] focus-within:border-primary/40 focus-within:ring-[3px] focus-within:ring-primary/5"
+          className="mb-6 flex items-center gap-2 rounded-lg border border-border bg-card p-1.5 transition-[border-color,box-shadow] focus-within:border-primary/40 focus-within:ring-[3px] focus-within:ring-primary/5"
           onSubmit={event => {
             event.preventDefault()
             if (title.trim())
@@ -147,7 +147,7 @@ export default function KanbanPage() {
           />
           <button
             disabled={busy || !board || !title.trim()}
-            className="flex shrink-0 items-center gap-1.5 rounded-sm bg-action px-4 py-2 text-[13px] font-medium text-action-foreground transition-colors hover:opacity-90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60"
+            className="flex shrink-0 items-center gap-1.5 rounded-sm bg-primary px-4 py-2 text-[13px] font-medium text-primary-foreground transition-colors hover:opacity-90 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60"
             type="submit"
           >
             <Plus size={15} strokeWidth={1.8} /> {t('kanban.add')}
@@ -197,7 +197,7 @@ export default function KanbanPage() {
                 setDragged(null)
                 setDropTarget(null)
               }}
-              className={`min-h-[12rem] rounded-3xl border p-3 transition-colors sm:p-3.5 lg:min-h-[24rem] ${dropTarget === column.id ? 'border-primary/35 bg-primary/5 ring-2 ring-primary/10' : column.id === 'archived' ? 'border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_55%,transparent)]' : 'border-transparent bg-[var(--secondary)]'}`}
+              className={`min-h-[12rem] rounded-lg border p-3 transition-colors sm:p-3.5 lg:min-h-[24rem] ${dropTarget === column.id ? 'border-primary/35 bg-primary/5 ring-2 ring-primary/10' : column.id === 'archived' ? 'border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_55%,transparent)]' : 'border-transparent bg-[var(--secondary)]'}`}
             >
               <div className="mb-3 flex items-center justify-between px-1 py-1.5">
                 <div className="flex items-start gap-2.5">
@@ -217,7 +217,7 @@ export default function KanbanPage() {
                     />
                   )}
                   <div>
-                    <h2 className="font-serif text-[16px] font-bold leading-6">{t(column.title)}</h2>
+                    <h2 className="text-[16px] font-semibold leading-6">{t(column.title)}</h2>
                     <p className="mt-0.5 text-[12px] leading-4 text-muted-foreground">
                       {t(column.hint)}
                     </p>
@@ -243,7 +243,7 @@ export default function KanbanPage() {
                         setDragged(null)
                         setDropTarget(null)
                       }}
-                      className={`group/kanban-card rounded-xl border border-border px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow,opacity] hover:border-border hover:shadow-[0_2px_8px_rgba(0,0,0,0.045)] ${card.archived ? 'bg-[color-mix(in_srgb,var(--card)_80%,var(--background))]' : 'bg-card'} ${dragged === card.id ? 'opacity-45' : ''}`}
+                      className={`group/kanban-card rounded-lg border border-border px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition-[border-color,box-shadow,opacity] hover:border-border hover:shadow-[0_2px_8px_rgba(0,0,0,0.045)] ${card.archived ? 'bg-[color-mix(in_srgb,var(--card)_80%,var(--background))]' : 'bg-card'} ${dragged === card.id ? 'opacity-45' : ''}`}
                     >
                       {editing === card.id ? (
                         <form
@@ -276,7 +276,7 @@ export default function KanbanPage() {
                           <div className="mt-2 flex gap-2">
                             <button
                               disabled={busy || !draftTitle.trim()}
-                              className="flex items-center gap-1 rounded-sm bg-action px-3.5 py-1.5 text-[13px] font-semibold text-action-foreground disabled:opacity-40"
+                              className="flex items-center gap-1 rounded-sm bg-primary px-3.5 py-1.5 text-[13px] font-semibold text-primary-foreground disabled:opacity-40"
                               type="submit"
                             >
                               <Check size={14} /> {t('kanban.save')}
@@ -380,7 +380,7 @@ export default function KanbanPage() {
                     </article>
                   ))}
                 {board && count(column.id) === 0 && (
-                  <div className="flex min-h-28 flex-col items-center justify-center gap-2.5 rounded-xl border border-dashed border-border px-4 py-6 text-center">
+                  <div className="flex min-h-28 flex-col items-center justify-center gap-2.5 rounded-lg border border-dashed border-border px-4 py-6 text-center">
                     <column.icon
                       aria-hidden
                       size={20}
@@ -444,7 +444,7 @@ function CardMoves({
           type="button"
           disabled={busy}
           aria-label={`${card.title}: ${t('kanban.moveTo')} ${label(forward)}`}
-          className={`ml-auto inline-flex min-h-8 items-center gap-1 rounded-sm px-3 text-[13px] font-medium transition-colors disabled:opacity-40 ${forward === 'archived' ? 'text-muted-foreground hover:bg-[var(--muted)] hover:text-foreground' : 'bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90'}`}
+          className={`ml-auto inline-flex min-h-8 items-center gap-1 rounded-sm px-3 text-[13px] font-medium transition-colors disabled:opacity-40 ${forward === 'archived' ? 'text-muted-foreground hover:bg-[var(--muted)] hover:text-foreground' : 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'}`}
           onClick={() => onMove(forward)}
         >
           <span className="text-left">{t('Move to {{column}}', { column: label(forward) })}</span>

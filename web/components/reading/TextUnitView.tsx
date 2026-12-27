@@ -135,7 +135,7 @@ export function TextUnitView({
   const [error, setError] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState(DEFAULT_FONT_SIZE);
   const [lineWidth, setLineWidth] = useState(DEFAULT_LINE_WIDTH);
-  const [serif, setSerif] = useState(true);
+  const [serif, setSerif] = useState(DEFAULT_READER_DISPLAY_PREFERENCES.serif);
   const [readerTheme, setReaderTheme] = useState<ReaderTheme>("auto");
   const [spreadMode, setSpreadMode] = useState<EpubSpreadMode>("none");
   const isWebMarkdown = contentFormat === "web_markdown";
@@ -799,7 +799,7 @@ function TextWithHeadings({
               <Heading
                 id={line.heading.id}
                 data-reader-heading-id={line.heading.id}
-                className="mt-5 mb-2 font-serif text-[var(--foreground)] first:mt-0"
+                className="mt-5 mb-2 text-[var(--foreground)] first:mt-0"
               >
                 {markerPrefix && (
                   <span

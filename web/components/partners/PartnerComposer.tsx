@@ -395,7 +395,7 @@ export const PartnerComposer = memo(function PartnerComposer({
 
   return (
     <div
-      className={`relative rounded-2xl border bg-[var(--card)] shadow-sm transition-colors focus-within:border-[var(--ring)] ${
+      className={`relative rounded-lg border bg-[var(--card)] shadow-sm transition-colors focus-within:border-[var(--ring)] ${
         dragging
           ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_3%,transparent)]"
           : "border-[var(--border)]"
@@ -406,7 +406,7 @@ export const PartnerComposer = memo(function PartnerComposer({
       onDrop={handleDrop}
     >
       {dragging && (
-        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] backdrop-blur-[1px]">
+        <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)] backdrop-blur-[1px]">
           <div className="flex flex-col items-center gap-1 text-[var(--primary)]">
             <Paperclip className="h-5 w-5" strokeWidth={1.7} />
             <span className="text-[13px] font-medium">
@@ -448,7 +448,7 @@ export const PartnerComposer = memo(function PartnerComposer({
                   : "hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]"
               }`}
             >
-              <span className="font-mono text-[12.5px] text-[var(--foreground)]">
+              <span className="font-mono text-[13px] text-[var(--foreground)]">
                 {command.command}
               </span>
               {command.arg_hint && (
@@ -603,7 +603,7 @@ export const PartnerComposer = memo(function PartnerComposer({
               type="button"
               onClick={onStop}
               aria-label={t("Stop")}
-              className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+              className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               <Square className="h-3 w-3" strokeWidth={2.2} fill="currentColor" />
             </button>
@@ -614,7 +614,7 @@ export const PartnerComposer = memo(function PartnerComposer({
             onClick={submit}
             disabled={!canSend}
             aria-label={t("Send")}
-            className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-30"
+            className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-30"
           >
             <ArrowUp className="h-4 w-4" strokeWidth={2.2} />
           </button>

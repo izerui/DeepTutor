@@ -252,7 +252,7 @@ showSessions &&
               prefetch={false}
               onClick={handleHomeClick}
               aria-label={t("New chat") as string}
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+              className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               <Plus size={16} strokeWidth={2} />
             </Link>
@@ -270,7 +270,7 @@ showSessions &&
             href="/chat"
             prefetch={false}
             onClick={handleHomeClick}
-            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-4 text-[13.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+            className="inline-flex h-9 flex-1 items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
           >
             <Plus size={15} strokeWidth={2} />
             {t("New chat")}

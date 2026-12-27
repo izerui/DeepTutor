@@ -304,7 +304,7 @@ export default function PickerShell({
           />
           <motion.div
             ref={dialogRef}
-            className="relative rounded-2xl bg-[var(--card)]"
+            className="relative rounded-lg bg-[var(--card)]"
             role="dialog"
             aria-modal="true"
             aria-labelledby={labelledBy}

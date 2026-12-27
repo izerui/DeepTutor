@@ -73,7 +73,7 @@ export function AppHeader({
           <Link
             href={chat.href}
             prefetch={false}
-            className="dt-mentor-link flex min-h-9 items-center gap-2 rounded-sm border border-[var(--border-soft)] px-3.5 text-[14px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--action)] hover:bg-[var(--action-surface)] hover:text-[var(--action)] max-md:hidden"
+            className="dt-mentor-link flex min-h-9 items-center gap-2 rounded-sm border border-[var(--border-soft)] px-3.5 text-[14px] font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--primary)] hover:bg-[var(--accent)] hover:text-[var(--primary)] max-md:hidden"
           >
             <MessagesSquare size={16} strokeWidth={1.7} aria-hidden="true" />
             {t(chat.label)}

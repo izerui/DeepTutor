@@ -348,7 +348,7 @@ export default function NotebookConsole({
           </Link>
 
           <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-1.5 font-serif text-[18px] font-bold text-[var(--foreground)]">
+            <h2 className="flex items-center gap-1.5 text-[18px] font-semibold text-[var(--foreground)]">
               <NotebookPen size={14} strokeWidth={1.7} />
               {t('Notebooks')}
               <span className="rounded-full bg-[var(--muted)] px-1.5 py-0.5 font-sans text-[12px] font-normal tabular-nums text-[var(--muted-foreground)]">
@@ -379,7 +379,7 @@ export default function NotebookConsole({
                   if (e.key === 'Escape') setCreating(false)
                 }}
                 placeholder={t('Notebook name')}
-                className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
               />
               <input
                 value={newDescription}
@@ -396,7 +396,7 @@ export default function NotebookConsole({
                   type="button"
                   onClick={() => void handleCreate()}
                   disabled={!newName.trim()}
-                  className="flex-1 rounded-xs bg-[var(--action)] px-2 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+                  className="flex-1 rounded-xs bg-[var(--primary)] px-2 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
                 >
                   {t('Create')}
                 </button>
@@ -469,7 +469,7 @@ export default function NotebookConsole({
                       if (e.key === 'Escape') setEditingNotebookId(null)
                     }}
                     placeholder={t('Notebook name')}
-                    className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                    className="rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                   />
                   <input
                     aria-label={t('Description (optional)')}
@@ -508,7 +508,7 @@ export default function NotebookConsole({
                     <button
                       type="submit"
                       disabled={!metaName.trim()}
-                      className="rounded-xs bg-[var(--action)] px-2 py-1 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+                      className="rounded-xs bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
                     >
                       {t('Save')}
                     </button>
@@ -612,7 +612,7 @@ export default function NotebookConsole({
               <button
                 type="button"
                 onClick={() => void library.reload()}
-                className="rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--action-foreground)]"
+                className="rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
               >
                 {t('Retry')}
               </button>
@@ -655,7 +655,7 @@ export default function NotebookConsole({
                   style={{ backgroundColor: selected?.color || '#6366F1' /* design:user-palette */ }}
                 />
                 <div className="min-w-[60%] flex-1 md:min-w-0">
-                  <h1 className="truncate font-serif text-[28px] font-bold leading-tight text-[var(--foreground)]">
+                  <h1 className="truncate text-[28px] font-semibold leading-tight text-[var(--foreground)]">
                     {selected?.name}
                   </h1>
                   {selected?.description && (
@@ -705,7 +705,7 @@ export default function NotebookConsole({
                     <div
                       key={record.id}
                       ref={record.id === initialRecordId ? sourceRef : undefined}
-                      className={`overflow-hidden rounded-xl border bg-[var(--card)] transition-colors hover:border-[var(--ring)] ${
+                      className={`overflow-hidden rounded-lg border bg-[var(--card)] transition-colors hover:border-[var(--ring)] ${
                         wide && expandedRecordId === record.id
                           ? 'border-[var(--foreground)] ring-1 ring-[var(--foreground)]'
                           : 'border-[var(--border)]'
@@ -812,8 +812,8 @@ function ConsoleNotice({
       >
         <Icon size={16} />
       </span>
-      <p className="text-[13.5px] font-medium text-[var(--foreground)]">{title}</p>
-      <p className="max-w-sm text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="text-[14px] font-medium text-[var(--foreground)]">{title}</p>
+      <p className="max-w-sm text-[13px] leading-relaxed text-[var(--muted-foreground)]">
         {detail}
       </p>
       {action}

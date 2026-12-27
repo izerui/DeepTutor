@@ -39,7 +39,7 @@ export function AiLimitPicker({
   const preset = value === undefined ? "inherit" : AI_LIMIT_PRESETS.some((p) => p.tokens === value) ? String(value) : "custom";
   return (
     <span className="flex flex-wrap items-center gap-2">
-      <select aria-label={t("Daily AI limit")} className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px]"
+      <select aria-label={t("Daily AI limit")} className="h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[13px]"
         value={preset}
         onChange={(e) => {
           const next = e.target.value;
@@ -54,7 +54,7 @@ export function AiLimitPicker({
       {preset === "custom" && (
         // Committed when the field is left, not at every keystroke.
         <input key={value} type="number" min={1000} max={100_000_000} step={1000} aria-label={t("Tokens per day")}
-          className="h-8 w-32 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[12.5px]"
+          className="h-8 w-32 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2 text-[13px]"
           defaultValue={value ?? ""}
           onBlur={(e) => {
             const next = Math.min(100_000_000, Math.max(1000, Number(e.target.value) || 1000));
@@ -84,7 +84,7 @@ export function AiLimitSetting() {
       <div className="flex flex-wrap items-center gap-2">
         <AiLimitPicker value={value ?? 0} onChange={(v) => setValue(v ?? 0)} />
         <button type="button" disabled={value === saved}
-          className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12.5px] text-[var(--action-foreground)] disabled:opacity-50"
+          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
           onClick={() => void setSchoolAiLimit(value ?? 0).then((v) => { setSaved(v); setError(""); })
             .catch((err) => setError(err instanceof Error ? t(err.message) : String(err)))}>
           {t("Save")}

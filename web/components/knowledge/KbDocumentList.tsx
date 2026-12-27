@@ -560,7 +560,7 @@ export default function KbDocumentList({
             type="button"
             onClick={() => void handleCreateFolder()}
             disabled={busy || !newFolderName.trim()}
-            className="shrink-0 rounded-xs bg-[var(--action)] px-2 py-1 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="shrink-0 rounded-xs bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {t("Add")}
           </button>

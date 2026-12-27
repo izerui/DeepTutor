@@ -10,7 +10,8 @@
 }
 
 .dt-page-title {
-  font-size: 28px;
+  font-size: 22px;
+  line-height: 1.3;
 }
 
 .dt-page-action,
@@ -20,7 +21,7 @@
 [data-page-actions] > div > button,
 [data-page-actions] > div > a {
   min-height: 44px;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 18px;
 }
@@ -52,7 +53,7 @@
 }
 
 @container feature-page (min-width: 640px) {
-  .dt-page-title { font-size: 32px; }
+  .dt-page-title { font-size: 24px; }
   .dt-page-header {
     flex-direction: row;
     align-items: flex-end;
@@ -63,8 +64,8 @@
   [data-page-actions] > a,
   [data-page-actions] > span > button,
   [data-page-actions] > div > button,
-  [data-page-actions] > div > a { min-height: 38px; }
-  [data-page-actions] [aria-haspopup="menu"] { min-height: 38px; min-width: 38px; }
+  [data-page-actions] > div > a { min-height: 40px; }
+  [data-page-actions] [aria-haspopup="menu"] { min-height: 40px; min-width: 40px; }
 }
 
 @container feature-page (min-width: 800px) {
@@ -112,39 +113,50 @@
   :root {
     color-scheme: light;
     --background: #F1EFEC;
+    --card: #FEFDFD;
+    --popover: #FEFDFD;
+    --surface-raised: #FEFDFD;
     --foreground: #1D1A18;
     --card-foreground: #1D1A18;
     --popover-foreground: #1D1A18;
     --secondary-foreground: #1D1A18;
     --accent-foreground: #1D1A18;
-    --card: #FEFDFD;
-    --popover: #FEFDFD;
-    --surface-raised: #FEFDFD;
-    --secondary: #ECE6E0;
-    --primary: #A74F0C;
-    --primary-foreground: #FFFFFF;
-    --destructive-foreground: #FFFFFF;
-    --action-foreground: #FFFFFF;
-    --primary-hover: #923F00;
-    --inset: #F6F3F0;
-    --inset-border: #E1DDD9;
-    --border: #D5D0CC;
-    --input: #D5D0CC;
-    --border-soft: #E1DDD9;
-    --surface-hover: #EFEBE6;
-    --surface-well: #EFEBE6;
-    --muted: #EFEBE6;
-    --accent: #FBEBE1;
-    --selected: #FBEBE1;
-    --bubble-user: #FBEBE1;
-    --surface-subtle: #F8F6F4;
-    --border-hover: #C2BCB7;
-    --disabled: #E3DDD7;
-    --muted-foreground: #57504A;
-    --faint: #57504A;
     --ink-secondary: #413C38;
     --ink-tag: #413C38;
+    --muted-foreground: #675E58;
+    --faint: #675E58;
+    --primary: #A74F0C;
+    --primary-hover: #923F00;
+    --primary-disabled: #AE785A;
+    --primary-foreground: #FFFFFF;
+    --destructive-foreground: #FFFFFF;
+    --brand: #C66A28;
     --ring: #C66A28;
+    --sidebar: #EFEBE6;
+    --surface-subtle: #EFEBE6;
+    --surface-hover: #EFEBE6;
+    --inset: #EFEBE6;
+    --bubble-user: #EFEBE6;
+    --muted: #ECE6E0;
+    --secondary: #ECE6E0;
+    --surface-well: #ECE6E0;
+    --control-hover: #E3DDD7;
+    --accent: #FBEBE1;
+    --selected: #FBEBE1;
+    --fresh-tag: #FBEBE1;
+    --accent-soft: #FCF3EE;
+    --fresh: #FCF3EE;
+    --warning-surface: #FCF3EE;
+    --border-soft: #E1DDD9;
+    --inset-border: #E1DDD9;
+    --border: #D5D0CC;
+    --input: #D2CDC8;
+    --border-hover: #C2BCB7;
+    --accent-line: #E6C2AD;
+    --warning-line: #E6C2AD;
+    --accent-line-strong: #E5BAA1;
+    --filter-set: #DEB49B;
+    --avatar-line: #EED1C0;
     --success: #21763C;
     --success-foreground: #21763C;
     --success-surface: #DFF6E2;
@@ -152,55 +164,72 @@
     --warning: #9B4805;
     --warning-foreground: #9B4805;
     --fresh-text: #9B4805;
-    --warning-surface: #FBEBE1;
-    --fresh-tag: #FBEBE1;
-    --warning-line: #E6C2AD;
     --destructive: #BE2323;
     --error-text: #BE2323;
     --error-soft: #FFE9E5;
     --error-line: #F6C3BC;
-    --fresh: #FCF3EE;
-    --action: #1F4F2D;
-    --action-hover: #173C22;
-    --action-surface: #E2F0ED;
+    --chart-orange: #C55F1D;
+    --chart-coffee: #362F2A;
+    --chart-honey: #E7AA5B;
+    --chart-brick: #8A4431;
+    --chart-other: #E4DDD6;
+    --chart-bar: #D5A687;
+    --surface-dark: #1B1816;
+    --surface-dark-raised: #272320;
+    --line-dark: #3B3734;
+    --on-dark: #EAE7E4;
+    --on-dark-muted: #B1A9A3;
+    --on-dark-accent: #F4B581;
+    --success-on-dark: #76CF8A;
   }
 
   :root[data-theme="dark"] {
     color-scheme: dark;
     --background: #16110E;
+    --card: #1F1814;
+    --popover: #1F1814;
+    --surface-raised: #1F1814;
     --foreground: #EFE6DC;
     --card-foreground: #EFE6DC;
     --popover-foreground: #EFE6DC;
     --secondary-foreground: #EFE6DC;
     --accent-foreground: #EFE6DC;
-    --card: #1F1814;
-    --popover: #1F1814;
-    --surface-raised: #1F1814;
-    --secondary: #1B1511;
-    --primary: #E0955A;
-    --primary-foreground: #16110E;
-    --destructive-foreground: #16110E;
-    --action-foreground: #16110E;
-    --primary-hover: #EDAA72;
-    --inset: #1B1511;
-    --inset-border: #3A2F28;
-    --border: #3A2F28;
-    --input: #3A2F28;
-    --border-soft: #2E2520;
-    --surface-hover: #2A211C;
-    --surface-well: #2A211C;
-    --muted: #2A211C;
-    --accent: #33241A;
-    --selected: #33241A;
-    --bubble-user: #33241A;
-    --surface-subtle: #241C18;
-    --border-hover: #54463C;
-    --disabled: #352A23;
-    --muted-foreground: #B5A598;
-    --faint: #B5A598;
     --ink-secondary: #D6CABE;
     --ink-tag: #D6CABE;
+    --muted-foreground: #A8978A;
+    --faint: #A8978A;
+    --primary: #E0955A;
+    --primary-hover: #EDAA72;
+    --primary-disabled: #6E4E38;
+    --primary-foreground: #16110E;
+    --destructive-foreground: #16110E;
+    --brand: #D98A4E;
     --ring: #D98A4E;
+    --sidebar: #241C18;
+    --surface-subtle: #241C18;
+    --surface-hover: #241C18;
+    --inset: #241C18;
+    --bubble-user: #241C18;
+    --muted: #2A211C;
+    --secondary: #2A211C;
+    --surface-well: #2A211C;
+    --control-hover: #352A23;
+    --accent: #33241A;
+    --selected: #33241A;
+    --fresh-tag: #33241A;
+    --accent-soft: #2A1F18;
+    --fresh: #2A1F18;
+    --warning-surface: #2A1F18;
+    --border-soft: #2E2520;
+    --inset-border: #2E2520;
+    --border: #3A2F28;
+    --input: #43372F;
+    --border-hover: #54463C;
+    --accent-line: #5A3D2A;
+    --warning-line: #5A3D2A;
+    --accent-line-strong: #6E4A31;
+    --filter-set: #7A5236;
+    --avatar-line: #5A3D2A;
     --success: #7BCB8E;
     --success-foreground: #7BCB8E;
     --success-surface: #1C2A1F;
@@ -208,42 +237,39 @@
     --warning: #E8A45C;
     --warning-foreground: #E8A45C;
     --fresh-text: #E8A45C;
-    --warning-surface: #33241A;
-    --fresh-tag: #33241A;
-    --warning-line: #5A3D2A;
     --destructive: #F08070;
     --error-text: #F08070;
     --error-soft: #331C19;
     --error-line: #5C2D27;
-    --fresh: #2A1F18;
-    --action: #ACD6AF;
-    --action-hover: #C2E3C4;
-    --action-surface: #34332F;
+    --chart-orange: #E07A3A;
+    --chart-coffee: #E9DCCD;
+    --chart-honey: #E7AA5B;
+    --chart-brick: #C0654A;
+    --chart-other: #4A3F37;
+    --chart-bar: #A9744F;
+    --surface-dark: #110D0A;
+    --surface-dark-raised: #1B1511;
+    --line-dark: #3B3734;
+    --on-dark: #EAE7E4;
+    --on-dark-muted: #B1A9A3;
+    --on-dark-accent: #F4B581;
+    --success-on-dark: #76CF8A;
   }
   /* PALETTES:END */
 
   :root {
-    /* FIXED:BEGIN */
-    --surface-dark: #1f1e1c;
-    --surface-dark-raised: #2a2926;
-    --surface-dark-hover: #3a3833;
-    --on-dark: #eae6dc;
-    --on-dark-strong: #f2efe7;
-    --code-comment: #a29d90;
-    /* FIXED:END */
-    /* 思源宋体 is bundled (app/fonts/noto-serif-sc.css); it covers Latin and
-       Simplified Chinese, so it leads the serif stack. */
-    --font-serif: 'Noto Serif SC', 'Songti SC', 'STSong';
-    --overlay: rgba(27,27,26,.28);
+    --overlay: rgba(27,24,22,.4);
+    --ring-soft: color-mix(in srgb, var(--brand) 45%, transparent);
     --shadow-control: 0 1px 2px rgba(0,0,0,.05);
     --shadow-card: 0 1px 2px rgba(40,25,10,.04),0 4px 14px rgba(40,25,10,.04);
     --shadow-raised: 0 2px 6px rgba(40,25,10,.07),0 14px 36px rgba(40,25,10,.12);
+    --ease: cubic-bezier(.4,0,.2,1);
+    --ease-spring: cubic-bezier(.34,1.28,.64,1);
   }
   :root[data-theme="dark"] {
-    --overlay: rgba(0,0,0,.55);
-    --shadow-control: 0 1px 2px rgba(0,0,0,.4);
-    --shadow-card: 0 1px 2px rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.22);
-    --shadow-raised: 0 2px 8px rgba(0,0,0,.45),0 18px 44px rgba(0,0,0,.55);
+    --shadow-control: 0 1px 2px rgba(0,0,0,.3);
+    --shadow-card: 0 1px 2px rgba(0,0,0,.25),0 4px 14px rgba(0,0,0,.2);
+    --shadow-raised: 0 2px 6px rgba(0,0,0,.3),0 14px 36px rgba(0,0,0,.45);
   }
 
   /* User-picked colours: collection folders, highlighters, category marks.
@@ -298,6 +324,7 @@
     @apply antialiased;
     background: var(--background);
     color: var(--foreground);
+    font-variant-numeric: tabular-nums;
   }
 
   button,
@@ -312,7 +339,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
 
@@ -330,7 +357,8 @@
 
 @layer components {
   .surface-card {
-    @apply rounded-2xl border bg-[var(--card)] shadow-sm;
+    @apply rounded-lg border border-[color:var(--border-soft)] bg-[var(--card)];
+    box-shadow: var(--shadow-card);
   }
 
   .muted-chip {
@@ -427,7 +455,7 @@
 
 /* ─── Prose: base ─── */
 .prose {
-  @apply font-serif text-[16px];
+  @apply font-sans text-[16px];
 }
 
 /* ─── Prose: language-aware CJK stacks ───
@@ -442,7 +470,6 @@
    trailing fallbacks for machines without the regional fonts. `zh` and `en`
    match no rule here and keep the default stacks — do not reorder the shared
    stacks to fix this, Chinese text would pick up Japanese glyph forms. */
-.prose:lang(ja),
 .font-serif:lang(ja) {
   font-family:
     'Hiragino Mincho ProN',
@@ -458,7 +485,7 @@
     serif;
 }
 
-.prose:lang(ja) :is(h1, h2, h3, h4, h5, h6),
+.prose:lang(ja),
 .font-sans:lang(ja) {
   font-family:
     var(--font-sans),
@@ -474,7 +501,6 @@
     sans-serif;
 }
 
-.prose:lang(ko),
 .font-serif:lang(ko) {
   font-family:
     'Nanum Myeongjo',
@@ -489,7 +515,7 @@
     serif;
 }
 
-.prose:lang(ko) :is(h1, h2, h3, h4, h5, h6),
+.prose:lang(ko),
 .font-sans:lang(ko) {
   font-family:
     var(--font-sans),
@@ -505,8 +531,6 @@
     sans-serif;
 }
 
-.prose:lang(zh-Hant),
-.prose:lang(zh-TW),
 .font-serif:lang(zh-Hant),
 .font-serif:lang(zh-TW) {
   font-family:
@@ -522,8 +546,8 @@
     serif;
 }
 
-.prose:lang(zh-Hant) :is(h1, h2, h3, h4, h5, h6),
-.prose:lang(zh-TW) :is(h1, h2, h3, h4, h5, h6),
+.prose:lang(zh-Hant),
+.prose:lang(zh-TW),
 .font-sans:lang(zh-Hant),
 .font-sans:lang(zh-TW) {
   font-family:
@@ -1336,7 +1360,7 @@ a[href^="#dt-locator-"] {
   border-radius: 5px;
   background: color-mix(in srgb, var(--primary) 12%, transparent);
   padding: 0 4px;
-  font-family: var(--font-geist-mono, ui-monospace), monospace;
+  font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 0.78em;
   font-weight: 500;
   line-height: 1.5;
@@ -1636,22 +1660,20 @@ a[href^="#dt-locator-"]:hover {
    phone bottom sheet (.dt-reader-sheet) stays light. */
 .dt-reader-popover {
   --popover: var(--surface-dark);
-  --popover-foreground: var(--on-dark-strong);
-  --foreground: var(--on-dark-strong);
-  --muted-foreground: #c9c4b8;
-  --muted: var(--surface-dark-hover);
+  --popover-foreground: var(--on-dark);
+  --foreground: var(--on-dark);
+  --muted-foreground: var(--on-dark-muted);
+  --muted: var(--line-dark);
   --secondary: var(--surface-dark-raised);
-  --accent: var(--surface-dark-hover);
-  --accent-foreground: var(--on-dark-strong);
+  --accent: var(--line-dark);
+  --accent-foreground: var(--on-dark);
   --card: var(--surface-dark-raised);
-  --border: var(--surface-dark-hover);
-  --input: var(--surface-dark-hover);
-  --primary: #f7f6f2;
-  --primary-foreground: #1b1b1a;
-  --action: #f7f6f2;
-  --action-foreground: #1b1b1a;
-  --action-hover: var(--primary);
-  --ring: #c9c4b8;
+  --border: var(--line-dark);
+  --input: var(--line-dark);
+  --primary: var(--on-dark-accent);
+  --primary-foreground: var(--surface-dark);
+  --primary-hover: var(--on-dark);
+  --ring: var(--on-dark-accent);
   color: var(--foreground);
 }
 
@@ -1700,7 +1722,7 @@ body::before {
   height: 2px;
   z-index: 300;
   pointer-events: none;
-  background: linear-gradient(90deg,var(--primary),var(--primary-hover));
+  background: var(--primary);
   opacity: 0;
   transform-origin: left;
   transition: transform .18s ease-out, opacity .25s .18s;
@@ -1712,17 +1734,19 @@ body:has(.dt-navigation-pending, main [aria-busy="true"]:not(button), main [data
   animation: dt-loading-line 1.4s cubic-bezier(.1,.6,.2,1);
 }
 /* Shell navigation (docs/design/spec/navigation-and-layout.md §3). */
-.dt-nav-item { color: var(--ink-secondary); transition: background-color 150ms, color 150ms; }
-.dt-nav-item:hover { background: var(--surface-hover); color: var(--foreground); }
-.dt-nav-item[aria-current="page"] { background: var(--action-surface); color: var(--action); font-weight: 600; }
-.dt-nav-item:has(.dt-navigation-pending) { background: var(--surface-hover); color: var(--foreground); }
-.dt-tab-bar .dt-nav-item[aria-current="page"] { background: var(--action-surface); }
-.dt-drawer { animation: dt-drawer-in 200ms ease-out; }
+.dt-nav-item { color: var(--ink-secondary); transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.dt-nav-item:hover { background: var(--muted); color: var(--foreground); }
+.dt-nav-item[aria-current="page"] { background: var(--card); color: var(--foreground); box-shadow: var(--shadow-control); }
+.dt-nav-item[aria-current="page"] > svg { color: var(--primary); }
+.dt-nav-item:has(.dt-navigation-pending) { background: var(--muted); color: var(--foreground); }
+.dt-tab-bar .dt-nav-item:hover { background: transparent; }
+.dt-tab-bar .dt-nav-item[aria-current="page"] { background: transparent; box-shadow: none; color: var(--primary); font-weight: 600; }
+.dt-drawer { animation: dt-drawer-in 220ms var(--ease); }
 @keyframes dt-drawer-in { from { transform: translateX(-100%); } }
 @keyframes dt-loading-line { from { transform: scaleX(.02); } }
 .dt-tag, .dt-segment > button, .dt-segment > a { border-radius: 6px; }
-.dark :is(.bg-action, .bg-\[var\(--action\)\], .bg-\[var\(--success\)\]).text-white { color: var(--action-foreground); }
-.dt-segment > button:not([aria-selected="true"]):hover { background: var(--surface-subtle); }
+.dark :is(.bg-primary, .bg-\[var\(--primary\)\], .bg-\[var\(--success\)\]).text-white { color: var(--primary-foreground); }
+.dt-segment > button:not([aria-selected="true"]):hover { background: var(--control-hover); }
 .dt-loading-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,280px),1fr)); gap: 16px; }
 .dt-loading-grid[aria-busy="true"] > * {
   pointer-events: none;
@@ -1739,10 +1763,10 @@ body:has(.dt-navigation-pending, main [aria-busy="true"]:not(button), main [data
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 50%;
+  border-radius: 8px;
   color: var(--muted-foreground);
 }
-.dt-theme-toggle:hover { color: var(--primary); background: var(--surface-hover); }
+.dt-theme-toggle:hover { color: var(--foreground); background: var(--muted); }
 .dt-theme-toggle svg { position: absolute; transition: transform .4s cubic-bezier(.4,0,.2,1), opacity .3s; }
 html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90deg) scale(.4); }
 .dark .dt-theme-toggle .lucide-moon { opacity: 0; transform: rotate(-90deg) scale(.4); }
@@ -1751,7 +1775,7 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   display: flex;
   flex-wrap: wrap;
   gap: 2px;
-  background: var(--surface-hover);
+  background: var(--muted);
   border-radius: 8px;
   padding: 3px;
 }
@@ -1765,7 +1789,7 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   padding: 0 10px;
   transition: color .15s, background-color .15s;
 }
-.dt-theme-picker button:hover { color: var(--foreground); background: var(--surface-subtle); }
+.dt-theme-picker button:hover { color: var(--foreground); background: var(--control-hover); }
 .dt-theme-picker [aria-pressed="true"] { color: var(--foreground); background: var(--card); box-shadow: var(--shadow-control); }
 .dt-segment, .dt-theme-picker { isolation: isolate; }
 :is(.dt-segment,.dt-theme-picker) > :is([aria-pressed=true],[aria-selected=true],[aria-current=page]) {
@@ -1785,6 +1809,9 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   transform-origin: left center;
 }
 
+/* In the dark theme a panel is darker than the groove, so the chosen piece takes a lighter step. */
+:root[data-theme="dark"] :is(.dt-segment,.dt-theme-picker) > :is([aria-pressed=true],[aria-selected=true],[aria-current=page])::before { background: var(--border-hover); }
+
 :where(.dt-action) { position: relative; overflow: hidden; --tap-x: 50%; --tap-y: 50%; }
 :where(.dt-action)::after {
   content: "";
@@ -1799,36 +1826,19 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
   top: var(--tap-y,50%);
   translate: -50% -50%;
 }
-.dt-auth > .max-w-sm { max-width: 440px; margin-inline: 16px; }
-.dt-auth .rounded-2xl { border-radius: 12px; box-shadow: var(--shadow-card); }
-.dt-auth h1 { letter-spacing: 0; font-size: 44px; line-height: 1.2; }
-@media (max-width: 480px) { .dt-auth h1 { font-size: 32px; } }
-.dt-auth { background: radial-gradient(1200px 520px at 50% -10%, var(--surface-subtle) 0, var(--background) 60%); }
-.dt-auth button[type="submit"] { position: relative; overflow: hidden; }
-.dt-auth button[type="submit"]:enabled::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg,transparent 30%,rgb(255 255 255 / .38) 50%,transparent 70%);
-  animation: dt-login-sweep 3.6s cubic-bezier(.4,0,.2,1) 1.2s infinite backwards;
-  pointer-events: none;
-}
-@keyframes dt-login-sweep { 0%,55% { transform: translateX(-120%); } 85%,100% { transform: translateX(120%); } }
-.dt-auth input:focus {
-  border-color: var(--ring);
-  box-shadow: 0 0 0 3px var(--selected);
-}
-.dt-auth h1 { animation: dt-title-in .5s cubic-bezier(.4,0,.2,1); }
-@keyframes dt-title-in { from { opacity: 0; filter: blur(12px); transform: translateY(12px); } }
+.dt-auth h1 { font-size: 28px; line-height: 1.3; font-weight: 600; }
+.dt-auth button[type="submit"] { min-height: 44px; font-size: 15px; }
 .dt-change { animation: dt-selection-fade .16s ease-out; }
 @keyframes dt-selection-fade { from { opacity: 0; } }
+/* Clickable cards answer with a darker line and a subtle fill; they do not move. */
 .dt-lift {
+  position: relative;
   box-shadow: var(--shadow-card);
-  transition: transform .2s cubic-bezier(.4,0,.2,1), box-shadow .2s cubic-bezier(.4,0,.2,1), border-color .2s;
+  transition: border-color .15s var(--ease), background-color .15s var(--ease), box-shadow .15s var(--ease);
 }
-.dt-lift, .dt-stat { position: relative; --highlight-x: 50%; --highlight-y: 50%; }
+.dt-stat { position: relative; --highlight-x: 50%; --highlight-y: 50%; }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  :is(.dt-lift,.dt-stat)::before {
+  .dt-stat::before {
     content: "";
     position: absolute;
     inset: -1px;
@@ -1836,14 +1846,14 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
-    transition: opacity .3s;
+    transition: opacity .35s var(--ease);
     mask: linear-gradient(black 0 0) content-box exclude,linear-gradient(black 0 0);
-    background: radial-gradient(160px circle at var(--highlight-x,50%) var(--highlight-y,50%),var(--ring),transparent 70%);
+    background: radial-gradient(200px circle at var(--highlight-x,50%) var(--highlight-y,50%),var(--brand),transparent 75%);
   }
-  :is(.dt-lift,.dt-stat):hover::before { opacity: 1; }
+  .dt-stat:hover::before { opacity: 1; }
 }
 @media (hover: hover) {
-  .dt-lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-raised); border-color: var(--border-hover); }
+  .dt-lift:hover { border-color: var(--border-hover); background-color: var(--surface-subtle); }
 }
 /* Study desk (docs/design/spec/navigation-and-layout.md §5 A). */
 .dt-desk-art {
@@ -1864,21 +1874,20 @@ html:not(.dark) .dt-theme-toggle .lucide-sun { opacity: 0; transform: rotate(90d
     animation: none;
     transition: none;
   }
-  .dt-auth h1, .dt-change { animation: none; }
+  .dt-change { animation: none; }
   .dt-lift, .dt-action, .dt-theme-toggle svg, .dt-nav-item { transition: none; }
   .dt-drawer { animation: none; }
-  .dt-lift:hover, .dt-action:not(:disabled):active { transform: none; }
-  .dt-auth button[type="submit"]::after { display: none; }
+  .dt-action:not(:disabled):active { transform: none; }
 }
 
-/* Shared control states, after docs/design/prototype/assets/interaction.css.
+/* Shared control states, after docs/design/prototype/assets/{base,ui}.css.
    Older components spell these with scattered utility classes; the plain
    selectors below outrank them so every page follows the prototype from one
    place. Each rule names its exceptions instead of relying on source order. */
 
-/* Cards: the prototype's card shadow, soft border and 12px corners. A card that opts out
+/* Cards: the panel shadow, soft line and 12px corners. A card that opts out
    with `shadow-none` or names a shadow token keeps it; hover shadows win. */
-html :where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):where(:not(.shadow-none, [class*="shadow-[var"])) {
+html :where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg):where(:not(.shadow-none, [class*="shadow-[var"])) {
   border-color: var(--border-soft);
   border-radius: 12px;
   box-shadow: var(--shadow-card);
@@ -1901,21 +1910,21 @@ html select.border:not([multiple]) {
   scale: 0.97;
 }
 
-/* Disabled filled and outlined buttons switch to the disabled colours rather
-   than fading the whole control. Text-only buttons keep their own dimming. */
-:is(button, a):is(:disabled, [aria-disabled="true"]):is(.bg-action, .bg-\[var\(--action\)\], .bg-success, .bg-\[var\(--success\)\], .bg-destructive, .bg-card.border, .bg-\[var\(--card\)\].border) {
-  background-color: var(--disabled);
-  color: var(--muted-foreground);
-  border-color: transparent;
-  box-shadow: none;
+/* Disabled: a filled button takes the disabled colour; outlined and text-only
+   buttons fade to 45% and stop answering the pointer. */
+:is(button, a):is(:disabled, [aria-disabled="true"]):is(.bg-primary, .bg-\[var\(--primary\)\]) {
+  background-color: var(--primary-disabled);
   opacity: 1;
 }
+:is(button, a):is(:disabled, [aria-disabled="true"]):is(.bg-card.border, .bg-\[var\(--card\)\].border, .bg-success, .bg-\[var\(--success\)\], .bg-destructive) {
+  opacity: .45;
+}
 
-/* Keyboard focus is one 2px outline in the ring colour, offset from the
+/* Keyboard focus is one 2px outline in the primary colour, offset from the
    control. Tailwind ring utilities would draw a second, different ring.
    The leading `html` lifts these just above the matching utility classes. */
 html :is(button, a, summary, [role="button"], [role="tab"], [role="link"], [role="menuitem"], [role="option"], [role="switch"], [role="checkbox"], [role="radio"], [tabindex="0"]):focus-visible {
-  outline: 2px solid var(--ring);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
   --tw-ring-offset-shadow: 0 0 #0000;
   --tw-ring-shadow: 0 0 #0000;
@@ -1930,26 +1939,19 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
   border-color: var(--border-hover);
 }
 :is(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="color"]), textarea, select).border:focus {
-  border-color: var(--ring);
+  border-color: var(--brand);
   outline: none;
-  box-shadow: 0 0 0 3px var(--selected);
+  box-shadow: 0 0 0 3px var(--ring-soft);
 }
 
 /* Text buttons use 8px corners. Fixed-size round buttons (icons, avatars,
-   switches, send) keep their circle; the sign-in button stays a capsule. */
+   switches, send) keep their circle. */
 :is(button, a, summary).rounded-full:not([class*=" w-"], [class^="w-"], [class*=" size-"], [class^="size-"]) {
   border-radius: 8px;
 }
 /* Full-width text buttons are text buttons too (the width exclusion above is
    for fixed-size circles). */
 :where(button, a).rounded-full.w-full { border-radius: 8px; }
-.dt-auth button[type="submit"] { border-radius: 999px; min-height: 46px; }
-
-/* Serif headings are bold, as in the prototype. */
-:is(h1, h2, h3, h4).font-serif,
-.font-serif :is(h1, h2, h3, h4) {
-  font-weight: 700;
-}
 
 /* The prototype never sets labels in capitals. Code-block language tags and
    keyboard keys keep theirs. */
@@ -1958,10 +1960,9 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
   letter-spacing: normal;
 }
 
-/* Motion, after docs/design/spec/motion.md and the prototype's interaction.css. */
+/* Motion, after docs/design/spec/motion.md and the prototype's ui.css. */
 @keyframes dt-rise { from { opacity: 0; transform: translateY(6px); } }
 @keyframes dt-toast-out { to { opacity: 0; transform: translateY(6px); } }
-@keyframes dt-mark { from { background-size: 0 38%; } }
 
 /* Market facet pills (prototype market.html `.mk-c`). */
 .dt-facet-chip {
@@ -1969,21 +1970,21 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
   align-items: center;
   min-width: 0;
   max-width: 100%;
-  height: 28px;
-  padding: 0 10px;
+  height: 30px;
+  padding: 0 12px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  background: var(--inset);
+  background: var(--card);
   color: var(--foreground);
   font-size: 13px;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 .dt-facet-chip:hover { border-color: var(--border-hover); }
-.dt-facet-chip[aria-checked="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+.dt-facet-chip[aria-checked="true"] { background: var(--accent-soft); border-color: var(--filter-set); }
 .dt-facet-count { flex: none; margin-left: 3px; font-size: 12px; opacity: 0.7; }
 
-/* Messages: pills at the bottom centre, as the prototype's #toast. Errors use
-   the destructive fill so they are not mistaken for confirmations. */
+/* Messages: a dark bar at the bottom centre, as the prototype's .toast. Errors
+   turn the text and icon to the warm on-dark accent. */
 .dt-toast-stack {
   position: fixed;
   left: 50%;
@@ -2004,52 +2005,43 @@ html :is(button, a, summary, [role="button"], [role="tab"]):focus:not(:focus-vis
   align-items: center;
   gap: 8px;
   max-width: 560px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--primary);
-  color: var(--primary-foreground);
+  padding: 11px 16px;
+  border-radius: 10px;
+  background: var(--surface-dark);
+  color: var(--on-dark);
   font-size: 14px;
   box-shadow: var(--shadow-raised);
 }
-.dt-toast[data-tone="error"] { background: var(--destructive); color: var(--destructive-foreground); }
+.dt-toast[data-tone="error"] { color: var(--on-dark-accent); }
+:root[data-theme="dark"] .dt-toast { border: 1px solid var(--line-dark); }
 /* Messages enter in 200ms and leave in 160ms. */
 .dt-toast { animation: dt-rise 0.2s ease-out; }
 .dt-toast[data-leaving] { animation: dt-toast-out 0.16s ease-in forwards; }
 
-/* Modal dialogs open in 250ms. A dialog with its own entrance keeps it; one
+/* Modal dialogs open in 240ms with a light overshoot. A dialog with its own entrance keeps it; one
    that is also the full-screen backdrop only fades, so no strip shows. */
 @keyframes dt-fade { from { opacity: 0; } }
+@keyframes dt-dialog-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
 :where([role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]) {
-  animation: dt-rise 0.25s ease-out;
+  animation: dt-dialog-in 0.24s var(--ease-spring);
 }
 :where([role="dialog"][aria-modal="true"].inset-0, [role="alertdialog"][aria-modal="true"].inset-0) {
   animation-name: dt-fade;
 }
 
-/* The home title's count is underlined by a marker that draws in once. */
-.dt-mark {
-  background: linear-gradient(var(--warning-line), var(--warning-line)) no-repeat 0 88% / 100% 38%;
-  animation: dt-mark 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.35s backwards;
-}
-
-/* Clickable cards lift 2px on hover with the raised shadow and a darker
-   border, as the prototype's market, book and knowledge cards do. */
+/* Clickable cards take a darker line and the hover fill. */
 @media (hover: hover) {
-  html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):not(:disabled) {
-    transition: translate 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1),
-      border-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s, color 0.15s;
+  html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg):not(:disabled) {
+    transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease), color 0.15s var(--ease);
   }
-  html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg, .rounded-xl, .rounded-2xl, .rounded-3xl):not(:disabled):hover {
-    translate: 0 -2px;
-    transform: none;
-    box-shadow: var(--shadow-raised);
+  html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:where(.rounded-lg):not(:disabled):hover {
     border-color: var(--border-hover);
+    background-color: var(--surface-subtle);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dt-toast, .dt-mark, :where([role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]) { animation: none; }
-  html :where(a, button):where(.bg-card, .bg-\[var\(--card\)\]).border:hover { translate: none; }
+  .dt-toast, :where([role="dialog"][aria-modal="true"], [role="alertdialog"][aria-modal="true"]) { animation: none; }
 }
 
 /* Status and type tags use the prototype's 6px tag corner (base.css `.tag`).

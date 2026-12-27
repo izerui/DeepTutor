@@ -48,7 +48,7 @@ export default function BookTrial() {
 
   const intro = itemHref("book", id);
   const back = (
-    <Link href={intro} className="mb-4 inline-flex items-center gap-1.5 text-[12.5px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+    <Link href={intro} className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
       <ArrowLeft size={14} />
       {t("Back to the introduction")}
     </Link>
@@ -69,12 +69,12 @@ export default function BookTrial() {
       <header className="space-y-1">
         <p className="text-[12px] text-[var(--muted-foreground)]">{t("Try reading")}</p>
         <h1 className={PAGE_TITLE_CLASS}>{trial.book.title}</h1>
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">
+        <p className="text-[13px] text-[var(--muted-foreground)]">
           {t("You are reading the first chapter. Join to read the whole book.")}
         </p>
       </header>
 
-      <nav aria-label={t("Chapters")} className="rounded-lg border border-[var(--border)] p-3 text-[12.5px]">
+      <nav aria-label={t("Chapters")} className="rounded-lg border border-[var(--border)] p-3 text-[13px]">
         <ol className="list-decimal space-y-0.5 pl-5">
           {trial.chapters.map((chapter) => (
             <li key={chapter.id}>

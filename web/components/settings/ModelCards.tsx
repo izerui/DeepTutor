@@ -79,7 +79,7 @@ export function AddCard({
     <button
       type="button"
       onClick={onClick}
-      className="flex min-h-[86px] items-center justify-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_30%,transparent)] hover:text-[var(--foreground)]"
+      className="flex min-h-[86px] items-center justify-center gap-1.5 rounded-lg border border-dashed border-[var(--border)] text-[13px] text-[var(--muted-foreground)] transition-colors hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_30%,transparent)] hover:text-[var(--foreground)]"
     >
       <Plus className="h-3.5 w-3.5" />
       {label}

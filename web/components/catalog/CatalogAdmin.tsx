@@ -115,7 +115,7 @@ function NodeRow({
   const changed = zh.trim() !== node.names.zh || en.trim() !== node.names.en || othersChanged;
   return (
     <div
-      className={`flex flex-wrap items-center gap-2 rounded-sm border border-[var(--border)] px-2 py-1.5 text-[12.5px] ${node.hidden ? "opacity-60" : ""}`}
+      className={`flex flex-wrap items-center gap-2 rounded-sm border border-[var(--border)] px-2 py-1.5 text-[13px] ${node.hidden ? "opacity-60" : ""}`}
       style={{ marginLeft: depth * 20 }}
       data-testid={`node-${node.id}`}
     >
@@ -188,7 +188,7 @@ function AddNode({ parent, label, run, depth }: { parent: string; label: string;
   }
   return (
     <form
-      className="flex flex-wrap items-center gap-2 text-[12.5px]"
+      className="flex flex-wrap items-center gap-2 text-[13px]"
       style={{ marginLeft: depth * 20 }}
       aria-label={label}
       onSubmit={(e) => {
@@ -334,7 +334,7 @@ export function TagAdmin() {
       ) : (
         <fieldset disabled={busy} className="space-y-4">
           {data.tags.length === 0 ? (
-            <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No listing has tags yet.")}</p>
+            <p className="text-[13px] text-[var(--muted-foreground)]">{t("No listing has tags yet.")}</p>
           ) : (
             <ul className="flex flex-wrap gap-1.5" aria-label={t("Tags in use")}>
               {data.tags.map((row) => (
@@ -351,7 +351,7 @@ export function TagAdmin() {
             {data.tags.map((row) => <option key={row.tag} value={row.tag} />)}
           </datalist>
           <form
-            className="flex flex-wrap items-center gap-2 text-[12.5px]"
+            className="flex flex-wrap items-center gap-2 text-[13px]"
             aria-label={t("Merge tags")}
             onSubmit={(e) => {
               e.preventDefault();
@@ -377,11 +377,11 @@ export function TagAdmin() {
           <div className="space-y-1.5">
             <h3 className="text-[13px] font-medium">{t("Merges")}</h3>
             {data.merges.length === 0 ? (
-              <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No merges yet.")}</p>
+              <p className="text-[13px] text-[var(--muted-foreground)]">{t("No merges yet.")}</p>
             ) : (
               <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
                 {data.merges.map((m) => (
-                  <li key={m.from} className="flex flex-wrap items-center gap-2 p-2 text-[12.5px]">
+                  <li key={m.from} className="flex flex-wrap items-center gap-2 p-2 text-[13px]">
                     <span>#{m.from} → #{m.to}</span>
                     <span className="text-[12px] text-[var(--muted-foreground)]">{formatDay(m.at)}</span>
                     <button type="button" className={`${small} ml-auto`}

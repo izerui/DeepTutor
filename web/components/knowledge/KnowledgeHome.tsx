@@ -137,7 +137,7 @@ function KbStatusTag({ kb }: { kb: KnowledgeBase }) {
 }
 
 const TAG = "inline-flex h-[22px] shrink-0 items-center gap-1 whitespace-nowrap rounded-tag px-2 text-[12px] font-medium";
-const CARD = "rounded-3xl border border-[var(--border)] bg-[var(--card)] transition-colors hover:border-[var(--ring)]";
+const CARD = "rounded-lg border border-[var(--border)] bg-[var(--card)] transition-colors hover:border-[var(--ring)]";
 
 export default function KnowledgeHome({
   kbs,
@@ -288,7 +288,7 @@ export default function KnowledgeHome({
         className={`ml-14 inline-flex h-8 shrink-0 items-center rounded-sm px-3 text-[13px] font-medium sm:ml-0 ${
           source.count > 0
             ? "border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
-            : "bg-[var(--action)] text-[var(--action-foreground)]"
+            : "bg-[var(--primary)] text-[var(--primary-foreground)]"
         }`}
       >
         {source.action}
@@ -375,9 +375,9 @@ export default function KnowledgeHome({
             </div>
 
             {kbs.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-[color-mix(in_srgb,var(--ring)_60%,transparent)] bg-[var(--card)] px-4 py-12 text-center">
+              <div className="rounded-lg border border-dashed border-[color-mix(in_srgb,var(--ring)_60%,transparent)] bg-[var(--card)] px-4 py-12 text-center">
                 <Database className="mx-auto mb-2 h-6 w-6 text-[var(--muted-foreground)]" />
-                <div className="font-serif text-[18px] font-bold text-[var(--foreground)]">
+                <div className="text-[18px] font-semibold text-[var(--foreground)]">
                   {t("No knowledge bases yet")}
                 </div>
                 <p className="mx-auto mt-1 max-w-sm text-[14px] leading-relaxed text-[var(--muted-foreground)]">
@@ -395,7 +395,7 @@ export default function KnowledgeHome({
                 </button>}
               </div>
             ) : filteredKbs.length === 0 ? (
-              <div className="rounded-3xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
+              <div className="rounded-lg border border-dashed border-[var(--border)] px-4 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
                 {t("No matches")}
               </div>
             ) : (
@@ -430,7 +430,7 @@ export default function KnowledgeHome({
                   <button
                     type="button"
                     onClick={onCreate}
-                    className="flex min-h-[150px] flex-col items-center justify-center gap-1.5 rounded-3xl border border-dashed border-[color-mix(in_srgb,var(--ring)_60%,transparent)] px-4 py-6 text-center transition-colors hover:bg-[var(--card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                    className="flex min-h-[150px] flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-[color-mix(in_srgb,var(--ring)_60%,transparent)] px-4 py-6 text-center transition-colors hover:bg-[var(--card)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                   >
                     <Plus className="h-5 w-5 text-[var(--muted-foreground)]" />
                     <span className="text-[14px] font-semibold text-[var(--foreground)]">{t("New knowledge base")}</span>
@@ -597,7 +597,7 @@ function KnowledgeBaseCard({
             size={40}
           />
           <div className="min-w-0 flex-1">
-            <div className="truncate font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">
+            <div className="truncate text-[18px] font-semibold leading-snug text-[var(--foreground)]">
               {kb.name}
             </div>
             <div className="mt-0.5 truncate text-[13px] text-[var(--muted-foreground)]">

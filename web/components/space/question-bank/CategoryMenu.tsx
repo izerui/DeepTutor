@@ -156,7 +156,7 @@ export default function CategoryMenu({
                       if (ok) setOpen(false);
                     })
                   }
-                  className="flex w-full items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-left text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] disabled:opacity-50"
+                  className="flex w-full items-center justify-between gap-2 rounded-sm px-2.5 py-1.5 text-left text-[13px] text-[var(--foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_70%,transparent)] disabled:opacity-50"
                 >
                   <span className="min-w-0 flex-1 truncate">
                     {category.name}
@@ -194,7 +194,7 @@ export default function CategoryMenu({
                 disabled={busy || !name.trim()}
                 onClick={() => void handleCreate()}
                 aria-label={t("Create and add")}
-                className="shrink-0 rounded-sm bg-[var(--action)] p-1.5 text-[var(--action-foreground)] transition-opacity disabled:opacity-30"
+                className="shrink-0 rounded-sm bg-[var(--primary)] p-1.5 text-[var(--primary-foreground)] transition-opacity disabled:opacity-30"
               >
                 {busy ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

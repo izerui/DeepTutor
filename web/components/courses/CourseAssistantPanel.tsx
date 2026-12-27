@@ -67,7 +67,7 @@ export default function CourseAssistantPanel({
   return (
     <section
       aria-label={t("Course assistant") as string}
-      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--secondary)]"
+      className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--secondary)]"
     >
       <header className="flex items-center gap-2.5 border-b border-[var(--border)] px-4 py-3">
         <TutorFace kind="tutor" size={30} />
@@ -81,7 +81,7 @@ export default function CourseAssistantPanel({
           type="button"
           onClick={onNewConversation}
           disabled={!ready || state.isStreaming}
-          className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 text-[12.5px] text-[var(--foreground)] transition-colors hover:bg-[var(--background)] disabled:opacity-50"
+          className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] px-3 text-[13px] text-[var(--foreground)] transition-colors hover:bg-[var(--background)] disabled:opacity-50"
         >
           <Plus size={13} strokeWidth={2} aria-hidden="true" />
           {t("New chat")}
@@ -114,7 +114,7 @@ export default function CourseAssistantPanel({
         ) : (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
             <TutorFace kind="tutor" size={44} />
-            <p className="mt-3 font-serif text-[18px] font-bold text-[var(--foreground)]">
+            <p className="mt-3 text-[18px] font-semibold text-[var(--foreground)]">
               {t("Plan “{{name}}” with the course assistant", { name: courseName })}
             </p>
             <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">

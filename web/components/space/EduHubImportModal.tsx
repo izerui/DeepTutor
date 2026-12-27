@@ -295,7 +295,7 @@ function ListView({
             <Loader2 size={20} className="animate-spin" />
           </div>
         ) : error ? (
-          <div className="mx-auto max-w-md rounded-sm border border-warning-line bg-warning-surface px-4 py-3 text-center text-[12.5px] text-warning-foreground">
+          <div className="mx-auto max-w-md rounded-sm border border-warning-line bg-warning-surface px-4 py-3 text-center text-[13px] text-warning-foreground">
             <AlertTriangle size={16} className="mx-auto mb-1.5" />
             <p>{tr("无法连接 EduHub。", "Couldn't reach EduHub.")}</p>
             <p className="mt-0.5 break-words text-[12px] opacity-80">
@@ -458,7 +458,7 @@ function DetailView({
       <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-2.5">
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 rounded-xs px-2 py-1 text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+          className="inline-flex items-center gap-1.5 rounded-xs px-2 py-1 text-[13px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
         >
           <ArrowLeft size={13} />
           {tr("返回", "Back")}
@@ -529,11 +529,11 @@ function DetailView({
             <Loader2 size={18} className="animate-spin" />
           </div>
         ) : error ? (
-          <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[12.5px] text-warning-foreground">
+          <div className="rounded-sm border border-warning-line bg-warning-surface px-3 py-2 text-[13px] text-warning-foreground">
             {error}
           </div>
         ) : detail ? (
-          <div className="prose-skill text-[13.5px] leading-relaxed text-[var(--foreground)]">
+          <div className="prose-skill text-[14px] leading-relaxed text-[var(--foreground)]">
             <SkillMarkdown content={stripFrontmatter(detail.content)} />
           </div>
         ) : null}

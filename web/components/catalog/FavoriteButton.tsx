@@ -63,7 +63,7 @@ export function FavoriteButton({
         className={
           compact
             ? `rounded-full p-1 transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${on ? "text-destructive" : "text-[var(--muted-foreground)]"}`
-            : `inline-flex h-8 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[12.5px] font-medium transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${on ? "text-destructive" : "text-[var(--foreground)]"}`
+            : `inline-flex h-8 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3 text-[13px] font-medium transition-colors hover:bg-[var(--muted)] disabled:opacity-50 ${on ? "text-destructive" : "text-[var(--foreground)]"}`
         }
       >
         <Heart size={compact ? 14 : 13} aria-hidden fill={on ? "currentColor" : "none"} />

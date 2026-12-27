@@ -223,7 +223,7 @@ export default function PageOutlineNav({
           // Mirrors the parked-drawer treatment in AppShell.
           inert={collapsed ? true : undefined}
           className={[
-            "flex w-56 flex-col text-[12.5px]",
+            "flex w-56 flex-col text-[13px]",
             collapsed ? "pointer-events-none" : "pointer-events-auto",
           ].join(" ")}
           style={{

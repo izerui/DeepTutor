@@ -71,7 +71,7 @@ export default function ConnectKiwixModal({ onClose, onConnect }: Props) {
     <Modal isOpen onClose={onClose} title={t("Connect Kiwix archive")} titleIcon={<Server className="h-4 w-4" />} footer={
       <div className="flex justify-end gap-2">
         <button type="button" onClick={onClose} disabled={!!busy} className="rounded-sm px-3 py-2 text-[13px] text-[var(--muted-foreground)]">{t("Cancel")}</button>
-        <button type="button" onClick={() => void connect()} disabled={!!busy || !name.trim() || !serverUrl.trim() || !zimName.trim()} className="rounded-sm bg-[var(--action)] px-3 py-2 text-[13px] font-medium text-[var(--action-foreground)] disabled:opacity-50">
+        <button type="button" onClick={() => void connect()} disabled={!!busy || !name.trim() || !serverUrl.trim() || !zimName.trim()} className="rounded-sm bg-[var(--primary)] px-3 py-2 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-50">
           {busy === "connect" && <Loader2 className="mr-1 inline h-3.5 w-3.5 animate-spin" />}{t("Connect archive")}
         </button>
       </div>

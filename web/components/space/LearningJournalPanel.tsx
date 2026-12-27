@@ -27,7 +27,7 @@ export default function LearningJournalPanel() {
     return () => controller.abort();
   }, [workspace, revision]);
 
-  const card = "rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 text-[14px] leading-relaxed";
+  const card = "rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 space-y-3 text-[14px] leading-relaxed";
   return (
     <section className="space-y-5">
       <SpaceSectionHeader title={t("Learning journal")} description={t("Your tutor's mission, handoff and confirmed learning records.")}
@@ -36,7 +36,7 @@ export default function LearningJournalPanel() {
         : !journal ? <p role="status">{t("Loading...")}</p>
         : <>
           <section className={card} aria-label={t("Current mission")}>
-            <h2 className="font-serif text-[17px] font-bold">{t("Current mission")}</h2>
+            <h2 className="text-[17px] font-semibold">{t("Current mission")}</h2>
             {journal.mission.topic ? <>
               <p className="font-medium break-words">{journal.mission.topic}</p>
               {journal.mission.why && <p className="whitespace-pre-wrap break-words">{journal.mission.why}</p>}
@@ -45,7 +45,7 @@ export default function LearningJournalPanel() {
             </> : <p>{t("Your tutor has no mission for you yet. Ask it to set one in conversation.")}</p>}
           </section>
           <section className={card} aria-label={t("Last-session handoff")}>
-            <h2 className="font-serif text-[17px] font-bold">{t("Last-session handoff")}</h2>
+            <h2 className="text-[17px] font-semibold">{t("Last-session handoff")}</h2>
             {journal.last_session.summary || journal.last_session.next_focus ? <>
               <p className="whitespace-pre-wrap break-words">{journal.last_session.summary}</p>
               {journal.last_session.next_focus && <p className="whitespace-pre-wrap break-words"><strong>{t("Next focus")}: </strong>{journal.last_session.next_focus}</p>}
@@ -53,7 +53,7 @@ export default function LearningJournalPanel() {
             </> : <p>{t("No session handoff yet.")}</p>}
           </section>
           <section className={card} aria-label={t("Confirmed learning records")}>
-            <h2 className="font-serif text-[17px] font-bold">{t("Confirmed learning records")}</h2>
+            <h2 className="text-[17px] font-semibold">{t("Confirmed learning records")}</h2>
             {journal.records.length ? <ol className="space-y-4">{journal.records.map((record) => <li key={record.id}>
               <h3 className="font-medium break-words">{record.title}</h3>
               <p className="whitespace-pre-wrap break-words">{record.insight}</p>

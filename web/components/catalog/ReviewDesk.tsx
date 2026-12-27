@@ -102,7 +102,7 @@ export function ClassificationEditor({
   };
   return (
     <fieldset disabled={busy} className="space-y-3 rounded-lg border border-[var(--border)] p-3" data-testid="classification-editor">
-      <legend className="px-1 text-[12.5px] font-medium">{t("Edit classification")}</legend>
+      <legend className="px-1 text-[13px] font-medium">{t("Edit classification")}</legend>
       {taxonomy ? (
         <TaxonomyPicker
           taxonomy={taxonomy}
@@ -113,7 +113,7 @@ export function ClassificationEditor({
         <p role="alert" className="text-[12px] text-destructive">{t(taxonomyError)}</p>
       ) : null}
       <div className="space-y-1">
-        <span className="text-[12.5px] font-medium">{t("Tags")}</span>
+        <span className="text-[13px] font-medium">{t("Tags")}</span>
         <TagInput value={fields.tags} onChange={(tags) => setFields({ ...fields, tags })} />
       </div>
       <div className="flex flex-wrap gap-2">
@@ -195,7 +195,7 @@ export function ReviewDetail({
         </p>
       </div>
       <p className="whitespace-pre-line text-[13px]">{item.summary}</p>
-      <dl className="grid gap-x-6 gap-y-1 text-[12.5px] sm:grid-cols-[max-content_1fr]">
+      <dl className="grid gap-x-6 gap-y-1 text-[13px] sm:grid-cols-[max-content_1fr]">
         <dt className="text-[var(--muted-foreground)]">{t("Classification")}</dt>
         <dd>{classification || t("Needs classification")}</dd>
         <dt className="text-[var(--muted-foreground)]">{t("Difficulty")}</dt>
@@ -238,7 +238,7 @@ export function ReviewDetail({
         {deciding ? (
           <>
             <label className="block space-y-1">
-              <span className="text-[12.5px] font-medium">
+              <span className="text-[13px] font-medium">
                 {deciding === "reject" ? t("Why is it not approved?") : t("Why is it taken out of the market?")}
               </span>
               <textarea className={`${inputClass} h-20 py-2`} value={reason} maxLength={REASON_MAX}
@@ -342,7 +342,7 @@ export default function ReviewDesk() {
                 </form>
               )}
               {tab === "listed" && (
-                <label className="flex items-center gap-2 text-[12.5px]">
+                <label className="flex items-center gap-2 text-[13px]">
                   <input type="checkbox" checked={onlyUnclassified} onChange={(e) => setOnlyUnclassified(e.target.checked)} />
                   {t("Only those needing classification")}
                 </label>
@@ -351,7 +351,7 @@ export default function ReviewDesk() {
               {rows === null ? (
                 !error && <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--muted)]" />
               ) : rows.length === 0 ? (
-                <p className="text-[12.5px] text-[var(--muted-foreground)]">
+                <p className="text-[13px] text-[var(--muted-foreground)]">
                   {tab === "pending" ? t("Nothing waits for review.") : t("Nothing found.")}
                 </p>
               ) : (
@@ -361,7 +361,7 @@ export default function ReviewDesk() {
                     return (
                       <li key={`${row.kind}:${row.id}`}>
                         <button type="button" aria-current={on ? "true" : undefined}
-                          className={`w-full space-y-0.5 p-2.5 text-left text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${on ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" : ""}`}
+                          className={`w-full space-y-0.5 p-2.5 text-left text-[13px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] ${on ? "bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]" : ""}`}
                           onClick={() => setSelected(row)}>
                           <span className="flex items-center gap-1.5">
                             <span className="min-w-0 flex-1 truncate font-medium">{row.title}</span>
@@ -392,7 +392,7 @@ export default function ReviewDesk() {
                   setRefresh((v) => v + 1);
                 }} />
               ) : (
-                <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Open a listing to read it and decide.")}</p>
+                <p className="text-[13px] text-[var(--muted-foreground)]">{t("Open a listing to read it and decide.")}</p>
               )}
             </div>
           </div>

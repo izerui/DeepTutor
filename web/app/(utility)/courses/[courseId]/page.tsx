@@ -310,7 +310,7 @@ export default function CourseDetailPage() {
     return (
       <div className="space-y-4" aria-label={t("Loading subject")}>
         <div className="h-10 w-64 animate-pulse rounded-xs bg-[var(--muted)]" />
-        <div className="h-48 animate-pulse rounded-2xl bg-[var(--card)]" />
+        <div className="h-48 animate-pulse rounded-lg bg-[var(--card)]" />
       </div>
     );
   }
@@ -319,7 +319,7 @@ export default function CourseDetailPage() {
     return (
       <div className="py-16 text-center">
         <BookOpen className="mx-auto text-[var(--muted-foreground)]" />
-        <h1 className="mt-4 font-serif text-xl font-semibold">
+        <h1 className="mt-4 text-xl font-semibold">
           {t("Subject not found")}
         </h1>
         <Link
@@ -407,7 +407,7 @@ export default function CourseDetailPage() {
           <TutorFace kind={faceForKey(course.id)} size={40} />
           <div className="min-w-0 flex-1 basis-40">
             <div className="flex items-center gap-2">
-              <h1 className="truncate font-serif text-[20px] font-bold leading-tight text-[var(--foreground)]">
+              <h1 className="truncate text-[20px] font-semibold leading-tight text-[var(--foreground)]">
                 {course.name}
               </h1>
               {course.status === "archived" ? (
@@ -590,7 +590,7 @@ export default function CourseDetailPage() {
 
           <div
             aria-label={t("Subject overview") as string}
-            className="min-w-0 flex-1 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-4 md:p-5 xl:min-h-0 xl:overflow-y-auto"
+            className="min-w-0 flex-1 rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 md:p-5 xl:min-h-0 xl:overflow-y-auto"
           >
             {refreshing ? (
               <p role="status" className="mb-3 text-[12px] text-[var(--muted-foreground)]">

@@ -12,7 +12,7 @@ type WhisperMessageListProps = {
 
 function bubbleClass(msg: WhisperMessage): string {
   if (msg.role === "user") {
-    return "ml-auto bg-[var(--action)] text-[var(--action-foreground)]";
+    return "ml-auto bg-[var(--primary)] text-[var(--primary-foreground)]";
   }
   if (msg.stage === "whisper") {
     return "mr-auto border border-warning-line bg-warning-surface text-[var(--foreground)]";
@@ -45,7 +45,7 @@ export default function WhisperMessageList({
 
   if (messages.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] p-4 text-xs leading-6 text-[var(--muted-foreground)]">
+      <div className="rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] p-4 text-xs leading-6 text-[var(--muted-foreground)]">
         <p className="mb-2 font-medium text-[var(--foreground)]">
           {t("Dual-seat whisper — 3 steps")}
         </p>
@@ -98,7 +98,7 @@ export default function WhisperMessageList({
             className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
           >
             <div
-              className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-6 ${bubbleClass(msg)} ${
+              className={`max-w-[85%] rounded-lg px-3.5 py-2.5 text-sm leading-6 ${bubbleClass(msg)} ${
                 rendersMarkdown(msg) ? "" : "whitespace-pre-wrap"
               }`}
             >

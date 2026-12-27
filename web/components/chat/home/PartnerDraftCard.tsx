@@ -62,10 +62,10 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
     "w-full rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12px] text-[var(--foreground)] outline-none transition focus:border-[var(--ring)]";
 
   return (
-    <div className="mt-3 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.05)]">
+    <div className="mt-3 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.04),0_8px_24px_rgba(0,0,0,0.05)]">
       <div className="flex items-start gap-3 p-4">
         <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-xl"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-xl"
           style={{ backgroundColor: `${color}22`, color }}
         >
           {emoji}
@@ -168,7 +168,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
                 onClick={() =>
                   router.push(`/partners/${encodeURIComponent(createdId)}`)
                 }
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12px] font-medium text-[var(--action-foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[12px] font-medium text-[var(--primary-foreground)]"
               >
                 <Check size={13} /> {t("Open partner")}
               </button>
@@ -177,7 +177,7 @@ export const PartnerDraftCard = memo(function PartnerDraftCard({
                 type="button"
                 disabled={creating || !name.trim() || !soul.trim()}
                 onClick={confirm}
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12px] font-medium text-[var(--action-foreground)] transition disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[12px] font-medium text-[var(--primary-foreground)] transition disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {creating ? (
                   <Loader2 size={13} className="animate-spin" />

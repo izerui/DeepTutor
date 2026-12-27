@@ -192,7 +192,7 @@ export default function KbIndexVersionsSection({
         <div className="flex items-center gap-2">
           <Layers className="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
           <div>
-            <div className="text-[12.5px] font-medium text-[var(--foreground)]">
+            <div className="text-[13px] font-medium text-[var(--foreground)]">
               {t("Index versions")}
               <span className="ml-2 rounded-full bg-[var(--muted)] px-1.5 py-0.5 text-[12px] font-normal text-[var(--muted-foreground)]">
                 {versions.length}
@@ -383,7 +383,7 @@ export default function KbIndexVersionsSection({
                     embeddingCatalog.loading ||
                     !!embeddingCatalog.error))
               }
-              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-3 w-3 animate-spin" />}
               {t(
@@ -513,7 +513,7 @@ function IndexVersionRow({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <span
-            className={`truncate text-[12.5px] font-medium ${
+            className={`truncate text-[13px] font-medium ${
               isPhantom
                 ? "text-warning-foreground line-through decoration-warning/70"
                 : "text-[var(--foreground)]"

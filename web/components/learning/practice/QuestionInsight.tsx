@@ -75,19 +75,19 @@ export function QuestionInsight({
 
   if (failed)
     return (
-      <p className="rounded-2xl border border-border bg-card p-5 text-sm text-muted-foreground">
+      <p className="rounded-lg border border-border bg-card p-5 text-sm text-muted-foreground">
         {t('The history of this question could not be loaded.')}
       </p>
     )
   if (!insight || insight.entry_id !== id)
-    return <div aria-busy="true" className="h-64 animate-pulse rounded-2xl bg-[var(--inset)]" />
+    return <div aria-busy="true" className="h-64 animate-pulse rounded-lg bg-[var(--inset)]" />
 
   const mastery = insight.mastery
   const origin = mastery?.source === 'path' ? mastery : null
   const past = insight.timeline
   return (
     <div className="space-y-4">
-      <section aria-labelledby={`origin-${id}`} className="rounded-2xl border border-border bg-card p-5">
+      <section aria-labelledby={`origin-${id}`} className="rounded-lg border border-border bg-card p-5">
         <h3 id={`origin-${id}`} className="mb-3 text-[12px] text-muted-foreground">
           {t('Where this question came from')}
         </h3>
@@ -156,7 +156,7 @@ export function QuestionInsight({
         </ol>
       </section>
 
-      <section aria-labelledby={`mastery-${id}`} className="rounded-2xl border border-border bg-card p-5">
+      <section aria-labelledby={`mastery-${id}`} className="rounded-lg border border-border bg-card p-5">
         <h3 id={`mastery-${id}`} className="mb-3 text-[12px] text-muted-foreground">
           {t('Knowledge point')}
         </h3>

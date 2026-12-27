@@ -27,7 +27,7 @@ import {
 
 import { catalogError, itemHref, kindLabel, STATUS_TONE, statusLabel } from "./catalog-format";
 
-const cell = "px-2 py-1.5 text-left text-[12.5px]";
+const cell = "px-2 py-1.5 text-left text-[13px]";
 const selectClass = "h-8 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2";
 
 function when(seconds: number | null | undefined, never: string): string {
@@ -217,12 +217,12 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
       <header className="space-y-1">
         <p className="text-[12px] text-[var(--muted-foreground)]">{kindLabel(report.kind, t)} · {t("Learning report")}</p>
         <h1 className={PAGE_TITLE_CLASS}>{report.title}</h1>
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">
+        <p className="text-[13px] text-[var(--muted-foreground)]">
           {t("{{count}} learners", { count: report.learners.length })}
         </p>
       </header>
 
-      <div className="flex flex-wrap items-center gap-3 text-[12.5px]">
+      <div className="flex flex-wrap items-center gap-3 text-[13px]">
         <label className="flex items-center gap-1.5">
           {t("Period")}
           <select aria-label={t("Period")} className={selectClass} value={days ?? ""}
@@ -237,7 +237,7 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
       {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
 
       {report.learners.length === 0 ? (
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nobody has joined it yet.")}</p>
+        <p className="text-[13px] text-[var(--muted-foreground)]">{t("Nobody has joined it yet.")}</p>
       ) : (
         <div className="overflow-x-auto">
           <table className="w-full min-w-[760px]">
@@ -301,7 +301,7 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
           <p className="text-[12px] text-[var(--muted-foreground)]">
             {t("Open a practice set's results to see the questions most got wrong.")}
           </p>
-          <ul className="space-y-1 text-[12.5px]">
+          <ul className="space-y-1 text-[13px]">
             {report.practice_sets.map((setId) => (
               <li key={setId}>
                 {/* The author reads the results in the set editor; an administrator on a read-only page. */}
@@ -386,12 +386,12 @@ function LearnerDetailView({ kind, itemId, userId }: { kind: ReportKind; itemId:
       className="space-y-3 rounded-lg border border-[var(--border)] p-3" data-testid="learner-detail">
       <h2 className="text-[13px] font-semibold text-[var(--foreground)]">{detail.username}</h2>
       {detail.tasks && (
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">
+        <p className="text-[13px] text-[var(--muted-foreground)]">
           {t("{{done}} / {{total}} lessons done", { done: detail.tasks.done, total: detail.tasks.total })}
         </p>
       )}
       {detail.practice_sets.length > 0 && (
-        <ul className="space-y-1 text-[12.5px]">
+        <ul className="space-y-1 text-[13px]">
           {detail.practice_sets.map((set) => (
             <li key={set.set_id} className="flex flex-wrap gap-x-3">
               <span className="font-medium text-[var(--foreground)]">{set.title}</span>
@@ -410,7 +410,7 @@ function LearnerDetailView({ kind, itemId, userId }: { kind: ReportKind; itemId:
       )}
       {detail.paths.map((path) => (
         <div key={path.template_id} className="space-y-1.5">
-          <p className="text-[12.5px] font-medium text-[var(--foreground)]">
+          <p className="text-[13px] font-medium text-[var(--foreground)]">
             {path.title}
             <span className="ml-2 text-[12px] font-normal text-[var(--muted-foreground)]">
               {t("{{correct}} correct · {{partial}} partial · {{incorrect}} wrong", { ...path.attempts })}
@@ -422,7 +422,7 @@ function LearnerDetailView({ kind, itemId, userId }: { kind: ReportKind; itemId:
                 <div className="flex items-center gap-2">
                   <span className="min-w-0 flex-1 truncate text-[var(--foreground)]">{kp.name}</span>
                   <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted)]">
-                    <span className={`block h-full ${kp.mastered ? "bg-success" : "bg-[var(--action)]"}`}
+                    <span className={`block h-full ${kp.mastered ? "bg-success" : "bg-[var(--primary)]"}`}
                       style={{ width: `${Math.round(kp.mastery * 100)}%` }} />
                   </span>
                   <span className="w-9 text-right tabular-nums text-[var(--muted-foreground)]">{Math.round(kp.mastery * 100)}%</span>

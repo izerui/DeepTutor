@@ -45,7 +45,7 @@ function Section({
   action?: React.ReactNode;
 }) {
   return (
-    <section className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5">
+    <section className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h3 className="text-[15px] font-semibold text-[var(--foreground)]">
@@ -338,7 +338,7 @@ export default function PartnerConfigure({
             type="button"
             onClick={() => void saveIdentity()}
             disabled={savingIdentity || !name.trim()}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {savingIdentity ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -399,7 +399,7 @@ export default function PartnerConfigure({
             type="button"
             onClick={() => void saveSoul()}
             disabled={savingSoul || !soulLoaded}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {savingSoul ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -468,7 +468,7 @@ export default function PartnerConfigure({
             type="button"
             onClick={() => void saveTools()}
             disabled={savingTools || !toolOptions}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {savingTools ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -542,7 +542,7 @@ export default function PartnerConfigure({
                 type="button"
                 onClick={() => void submitAssets()}
                 disabled={addingAssets || pendingCount === 0}
-                className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+                className="mt-3 inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
               >
                 {addingAssets ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -556,7 +556,7 @@ export default function PartnerConfigure({
           )}
 
           {assetRows.length === 0 ? (
-            <p className="text-[12.5px] text-[var(--muted-foreground)]">
+            <p className="text-[13px] text-[var(--muted-foreground)]">
               {t(
                 "Nothing assigned yet — this partner only knows what you tell it.",
               )}

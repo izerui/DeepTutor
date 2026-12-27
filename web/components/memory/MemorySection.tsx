@@ -1242,7 +1242,7 @@ function ChangeGlyph({ kind }: { kind: ChangeEntryDTO["kind"] }) {
   const cfg = map[kind];
   return (
     <span
-      className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs font-mono text-[12px] font-bold ${cfg.bg} ${cfg.fg}`}
+      className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-xs font-mono text-[12px] font-semibold ${cfg.bg} ${cfg.fg}`}
     >
       {cfg.ch}
     </span>
@@ -1290,7 +1290,7 @@ function KbQueriesList({ loading, queries, t }: KbQueriesListProps) {
                 </span>
                 <span>{formatTimestamp(q.ts, "")}</span>
               </div>
-              <p className="mt-0.5 truncate text-[12.5px] text-[var(--foreground)]">
+              <p className="mt-0.5 truncate text-[13px] text-[var(--foreground)]">
                 {query}
               </p>
             </div>

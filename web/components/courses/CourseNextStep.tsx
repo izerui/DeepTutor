@@ -181,7 +181,7 @@ export default function CourseNextStep({
   };
 
   return (
-    <section className="rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)] p-4">
+    <section className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)] p-4">
       <div className="flex items-start gap-3">
         <Signpost
           size={15}
@@ -189,7 +189,7 @@ export default function CourseNextStep({
           className="mt-0.5 shrink-0 text-[var(--muted-foreground)]"
         />
         <div className="min-w-0 flex-1">
-          <p className="font-serif text-[15px] font-semibold leading-snug text-[var(--foreground)]">
+          <p className="text-[15px] font-semibold leading-snug text-[var(--foreground)]">
             {step.headline}
           </p>
           <p className="mt-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">

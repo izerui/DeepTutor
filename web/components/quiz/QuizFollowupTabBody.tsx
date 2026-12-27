@@ -162,7 +162,7 @@ export default function QuizFollowupTabBody({
           )}
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[12.5px] font-semibold text-[var(--foreground)]">
+          <div className="truncate text-[13px] font-semibold text-[var(--foreground)]">
             {isSelectionTutor ? t("Little Tutor") : context.tabLabel}
           </div>
           <div className="truncate text-[12px] uppercase tracking-wide text-[var(--muted-foreground)]">
@@ -218,7 +218,7 @@ export default function QuizFollowupTabBody({
                 {t("About this reply")}
               </div>
               {wholeMessageExcerpt ? (
-                <div className="max-h-40 overflow-hidden text-[12.5px] leading-relaxed text-[var(--foreground)]">
+                <div className="max-h-40 overflow-hidden text-[13px] leading-relaxed text-[var(--foreground)]">
                   <MarkdownRenderer content={wholeMessageExcerpt} variant="compact" />
                 </div>
               ) : null}
@@ -294,7 +294,7 @@ export default function QuizFollowupTabBody({
                 <Sparkles size={10} />
                 {t("AI Judgment")}
               </div>
-              <div className="text-[12.5px] leading-relaxed text-[var(--foreground)]">
+              <div className="text-[13px] leading-relaxed text-[var(--foreground)]">
                 <MarkdownRenderer
                   content={context.aiJudgment}
                   variant="compact"
@@ -319,7 +319,7 @@ export default function QuizFollowupTabBody({
                 if (message.role === "user") {
                   return (
                     <div key={`user-${index}`} className="flex justify-end">
-                      <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-xl rounded-br-xs bg-[var(--action)] px-3 py-2 text-[13px] leading-[1.6] text-[var(--action-foreground)]">
+                      <div className="max-w-[88%] whitespace-pre-wrap break-words rounded-lg rounded-br-xs bg-[var(--primary)] px-3 py-2 text-[13px] leading-[1.6] text-[var(--primary-foreground)]">
                         {message.content}
                       </div>
                     </div>

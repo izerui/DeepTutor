@@ -187,7 +187,7 @@ export default function QuestionBankPicker({
       className="p-4 backdrop-blur-md"
       backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
-      <div className="surface-card w-full max-w-4xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
+      <div className="surface-card w-full max-w-4xl overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
           resourceKind="question_bank"
           icon={ClipboardList}
@@ -287,7 +287,7 @@ export default function QuestionBankPicker({
             </button>
           </div>
 
-          <div className="max-h-[56vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+          <div className="max-h-[56vh] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)]">
             {loading ? (
               <div className="flex min-h-[280px] items-center justify-center">
                 <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
@@ -383,7 +383,7 @@ export default function QuestionBankPicker({
               type="button"
               onClick={handleApply}
               disabled={!selectedById.size && !initialSelected.length}
-              className="btn-primary rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {selectedById.size
                 ? t("Use Selected Questions ({{n}})", { n: selectedById.size })

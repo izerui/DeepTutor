@@ -216,9 +216,11 @@ function AuthorView({ initialSet, courseParam, createRequest = 0, onCreateHandle
   const titleInput = useRef<HTMLInputElement | null>(null);
   useEffect(() => {
     if (!createRequest) return;
-    setSelected(null);
-    // After the editor (if one was open) has given way to the list.
-    requestAnimationFrame(() => titleInput.current?.focus());
+    // The editor (if one was open) gives way to the list first, then the field takes the caret.
+    requestAnimationFrame(() => {
+      setSelected(null);
+      requestAnimationFrame(() => titleInput.current?.focus());
+    });
     onCreateHandled?.();
   }, [createRequest, onCreateHandled]);
 
@@ -287,7 +289,7 @@ function AuthorView({ initialSet, courseParam, createRequest = 0, onCreateHandle
                 <div className="flex items-start gap-3">
                   <TutorFace kind={faceForKey(`practice_set:${set.id}`)} size={40} />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">{set.title}</p>
+                    <p className="truncate text-[18px] font-semibold leading-snug text-[var(--foreground)]">{set.title}</p>
                     <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
                       {`${set.attempts_limit ? t("At most {{count}} attempts", { count: set.attempts_limit }) : t("Unlimited attempts")} · ${
                         set.score_mode === "first" ? t("Score counts: first attempt") : t("Score counts: best attempt")}`}
@@ -300,7 +302,7 @@ function AuthorView({ initialSet, courseParam, createRequest = 0, onCreateHandle
                 </div>
                 {published ? (
                   <p className="flex items-baseline gap-2 text-[13px] text-[var(--muted-foreground)]">
-                    <span className="font-serif text-[30px] font-bold leading-none text-[var(--foreground)]">{set.submitted_students ?? 0}</span>
+                    <span className="text-[28px] font-semibold leading-none text-[var(--foreground)]">{set.submitted_students ?? 0}</span>
                     {t("learners answered it")}
                   </p>
                 ) : (
@@ -421,7 +423,7 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
           <div className="flex items-start gap-3">
             <TutorFace kind={faceForKey(`practice_set:${set.id}`)} size={40} />
             <div className="min-w-0">
-              <p className="truncate font-serif text-[18px] font-bold leading-snug text-[var(--foreground)]">{set.title}</p>
+              <p className="truncate text-[18px] font-semibold leading-snug text-[var(--foreground)]">{set.title}</p>
               <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
                 <SourceBadge provenance={set.provenance ?? { kind: "shared", name: set.teacher }} />
                 {(set.unavailable || set.unlisted) && <WithdrawnBadge unavailable={set.unavailable} />}
@@ -447,7 +449,7 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
           ) : (
             <p className="flex items-baseline gap-2 text-[13px] text-[var(--muted-foreground)]">
               {t("Best score")}
-              <span data-testid="set-best-score" className="font-serif text-[30px] font-bold leading-none text-[var(--foreground)]">
+              <span data-testid="set-best-score" className="text-[28px] font-semibold leading-none text-[var(--foreground)]">
                 {set.best_score} / {set.max_score}
               </span>
             </p>

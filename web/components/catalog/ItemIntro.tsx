@@ -98,7 +98,7 @@ export default function ItemIntro() {
   };
 
   const back = (
-    <Link href="/market" className="mb-4 inline-flex items-center gap-1.5 text-[12.5px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+    <Link href="/market" className="mb-4 inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
       <ArrowLeft size={14} />
       {t("Learning market")}
     </Link>
@@ -123,7 +123,7 @@ export default function ItemIntro() {
   const canReport = Boolean(item.can_report && !authorView && !item.reported && !reporting);
   const reportHref = `/reports?kind=${encodeURIComponent(item.kind)}&id=${encodeURIComponent(item.id)}`;
   const details = (classification || item.difficulty || item.tags.length > 0) && (
-    <dl className="grid gap-x-6 gap-y-2 text-[12.5px] sm:grid-cols-[max-content_1fr] lg:grid-cols-1">
+    <dl className="grid gap-x-6 gap-y-2 text-[13px] sm:grid-cols-[max-content_1fr] lg:grid-cols-1">
       {classification && (
         <>
           <dt className="text-[var(--muted-foreground)]">{t("Classification")}</dt>
@@ -169,7 +169,7 @@ export default function ItemIntro() {
             )}
           </p>
           <h1 className={PAGE_TITLE_CLASS}>{item.title}</h1>
-          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px] text-[var(--muted-foreground)]">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--muted-foreground)]">
             <Link href={authorHref(item.owner_id)} className="text-[var(--primary)] hover:underline">{authorLabel(item, t)}</Link>
             {/* Nobody yet reads as new, not as a zero (prototype shows counts only when there are some). */}
             {(item.learners ?? 0) > 0 ? (

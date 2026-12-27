@@ -16,7 +16,7 @@ export default function TimelineBlock({ block }: TimelineBlockProps) {
   const events = (block.payload?.events as TimelineEvent[] | undefined) || [];
   if (events.length === 0) return null;
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
+    <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
       <ol className="relative ml-3 space-y-4 border-l border-[var(--border)] pl-4">
         {events.map((ev, idx) => (
           <li key={idx} className="relative">

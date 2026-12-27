@@ -23,14 +23,14 @@ describe("UserAvatar eye faces", () => {
 });
 
 describe("UserAvatar default", () => {
-  // The prototype's user face: a warm grey disc with the name's initial,
+  // The prototype's user face: a accent disc with the name's initial,
   // identical in both themes (avatars are not recoloured by the theme).
-  it("shows the initial on the warm grey face when nothing was picked", () => {
+  it("shows the initial on the accent face when nothing was picked", () => {
     const { container } = render(<UserAvatar username="learner" size={34} />);
     const face = container.querySelector<HTMLElement>("[data-avatar-default]");
     expect(face?.textContent).toBe("L");
-    expect(face?.style.backgroundColor).toBe("rgb(217, 209, 193)");
-    expect(face?.style.color).toBe("rgb(60, 58, 53)");
+    expect(face?.style.backgroundColor).toBe("var(--accent)");
+    expect(face?.style.color).toBe("var(--primary-hover)");
     expect(container.querySelector("svg.lucide")).toBeNull();
   });
 

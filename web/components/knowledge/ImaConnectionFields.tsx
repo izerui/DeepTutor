@@ -55,7 +55,7 @@ export default function ImaConnectionFields({
                 onChange={(event) => connection.setClientId(event.target.value)}
                 disabled={submitting}
                 autoComplete="off"
-                className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+                className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
               />
             </div>
             <div>
@@ -68,7 +68,7 @@ export default function ImaConnectionFields({
                 disabled={submitting}
                 type="password"
                 autoComplete="off"
-                className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+                className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
               />
             </div>
           </div>
@@ -159,7 +159,7 @@ export default function ImaConnectionFields({
                       }`}
                     >
                       <span className="min-w-0">
-                        <span className="block truncate text-[12.5px] font-medium text-[var(--foreground)]">
+                        <span className="block truncate text-[13px] font-medium text-[var(--foreground)]">
                           {item.name}
                         </span>
                         {item.description && (
@@ -202,7 +202,7 @@ export default function ImaConnectionFields({
               }
               disabled={submitting}
               autoComplete="off"
-              className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+              className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
             />
             <button
               type="button"

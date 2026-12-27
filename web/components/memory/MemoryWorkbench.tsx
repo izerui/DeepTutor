@@ -348,7 +348,7 @@ export default function MemoryWorkbench({
 
       <div className="grid min-h-0 flex-1 grid-cols-[180px_minmax(0,1fr)_360px] gap-4">
         {/* ── Left rail ── */}
-        <aside className="min-h-0 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2">
+        <aside className="min-h-0 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
           <ul className="space-y-0.5">
             {nav.map(({ key, icon: Icon, label }) => {
               const doc = overview[key];
@@ -359,7 +359,7 @@ export default function MemoryWorkbench({
                     type="button"
                     onClick={() => selectDoc(key)}
                     className={
-                      "flex w-full items-center gap-2 rounded-xs px-2 py-1.5 text-[12.5px] text-left transition " +
+                      "flex w-full items-center gap-2 rounded-xs px-2 py-1.5 text-[13px] text-left transition " +
                       (active
                         ? "bg-[var(--muted)] text-[var(--foreground)]"
                         : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]")
@@ -408,7 +408,7 @@ export default function MemoryWorkbench({
                   type="button"
                   onClick={() => void saveDoc()}
                   disabled={saving}
-                  className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1 text-[12px] text-[var(--action-foreground)] disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1 text-[12px] text-[var(--primary-foreground)] disabled:opacity-50"
                 >
                   {saving ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -422,13 +422,13 @@ export default function MemoryWorkbench({
           </div>
           <div
             ref={previewRef}
-            className="min-h-0 flex-1 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5"
+            className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-5"
           >
             {editing ? (
               <textarea
                 value={editorValue}
                 onChange={(e) => setEditorValue(e.target.value)}
-                className="h-[60vh] w-full resize-none rounded-xs border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-[12.5px] outline-none focus:border-[var(--primary)]"
+                className="h-[60vh] w-full resize-none rounded-xs border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-[13px] outline-none focus:border-[var(--primary)]"
               />
             ) : view === "lines" ? (
               <LineNumberedView lines={lines} t={t} />
@@ -485,7 +485,7 @@ function Breadcrumb({
   t: (k: string) => string;
 }) {
   return (
-    <div className="flex items-center gap-2 text-[12.5px]">
+    <div className="flex items-center gap-2 text-[13px]">
       <Link
         href="/memory"
         className="inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
@@ -604,7 +604,7 @@ function LineNumberedView({
   if (lines.length === 0) return <EmptyState t={t} />;
   const width = Math.max(2, String(lines[lines.length - 1].number).length);
   return (
-    <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-[12.5px] leading-relaxed text-[var(--foreground)]">
+    <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-[13px] leading-relaxed text-[var(--foreground)]">
       {lines.map((line) => {
         const num = String(line.number).padStart(width, " ");
         const muted = line.kind === "blank" || line.kind === "title";

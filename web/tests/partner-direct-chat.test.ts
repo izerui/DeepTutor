@@ -30,7 +30,7 @@ test("partner tabs use a stable centered header column", () => {
     pageSource,
     /grid-cols-\[minmax\(0,1fr\)_auto_minmax\(0,1fr\)\]/,
   );
-  assert.match(pageSource, /<nav role="tablist"[^>]*className=\{`flex justify-self-center/);
+  assert.match(pageSource, /<SegmentedTabs/);
 });
 
 test("partner chat keeps old active and archived conversations reachable", () => {

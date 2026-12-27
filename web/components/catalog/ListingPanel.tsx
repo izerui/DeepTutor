@@ -210,12 +210,12 @@ export function ListingPanel({
 
       <fieldset disabled={busy} className="min-w-0 space-y-3">
         <label className="block space-y-1">
-          <span className="text-[12.5px] font-medium">{t("Title")}</span>
+          <span className="text-[13px] font-medium">{t("Title")}</span>
           <input className={inputClass} value={fields.title} maxLength={TITLE_MAX}
             onChange={(e) => setFields({ ...fields, title: e.target.value })} />
         </label>
         <label className="block space-y-1">
-          <span className="text-[12.5px] font-medium">{t("Introduction")}</span>
+          <span className="text-[13px] font-medium">{t("Introduction")}</span>
           <textarea className="min-h-20 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] p-2 text-[13px] outline-none focus:border-[var(--ring)]"
             value={fields.summary} maxLength={SUMMARY_MAX}
             onChange={(e) => setFields({ ...fields, summary: e.target.value })} />
@@ -231,7 +231,7 @@ export function ListingPanel({
           <p role="alert" className="text-[12px] text-destructive">{taxonomyError}</p>
         ) : null}
         <div className="space-y-1">
-          <span className="text-[12.5px] font-medium">{t("Tags")}</span>
+          <span className="text-[13px] font-medium">{t("Tags")}</span>
           <TagInput value={fields.tags} onChange={(tags) => setFields({ ...fields, tags })} />
         </div>
       </fieldset>

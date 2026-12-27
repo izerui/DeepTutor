@@ -150,7 +150,7 @@ export default function DocumentParsingSettingsPage() {
               <h2 className="text-[15px] font-semibold tracking-tight text-[var(--foreground)]">
                 {t("Engine")}
               </h2>
-              <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+              <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
                 {t(
                   "The active engine handles all parsing. Text-only is built in and extracts plain text; markitdown is lightweight and optional; MinerU and Docling produce richer structure, while Tika provides broad remote text extraction.",
                 )}
@@ -1234,7 +1234,7 @@ function JobButton({
       type="button"
       onClick={onStart}
       disabled={starting}
-      className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-80 disabled:opacity-40"
+      className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-80 disabled:opacity-40"
     >
       {starting ? (
         <Loader2 className="h-3 w-3 animate-spin" />

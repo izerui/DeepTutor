@@ -306,7 +306,7 @@ export default function ToolsSettingsPage() {
       )}
 
       {filteredSections && query.trim() && filteredSections.length === 0 && (
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-8 text-center text-[12.5px] text-[var(--muted-foreground)]">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-8 text-center text-[13px] text-[var(--muted-foreground)]">
           {t("No tools match “{{query}}”.", { query: query.trim() })}
         </div>
       )}
@@ -410,7 +410,7 @@ export default function ToolsSettingsPage() {
                                 )}
                               </div>
                               <p
-                                className={`mt-1 text-[12.5px] leading-relaxed ${
+                                className={`mt-1 text-[13px] leading-relaxed ${
                                   isComingSoon
                                     ? "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
                                     : "text-[var(--muted-foreground)]"
@@ -491,7 +491,7 @@ export default function ToolsSettingsPage() {
                           </div>
                         </div>
                         {isOpen && (
-                          <div className="space-y-4 border-t border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-5 py-4 text-[12.5px] leading-relaxed">
+                          <div className="space-y-4 border-t border-[color-mix(in_srgb,var(--border)_40%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-5 py-4 text-[13px] leading-relaxed">
                             {hints.when_to_use && (
                               <Field
                                 label={t("When to use")}
@@ -608,7 +608,7 @@ function Field({
         {label}
       </div>
       <p
-        className={`whitespace-pre-wrap text-[12.5px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_90%,transparent)] ${
+        className={`whitespace-pre-wrap text-[13px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_90%,transparent)] ${
           mono ? "font-mono" : ""
         }`}
       >

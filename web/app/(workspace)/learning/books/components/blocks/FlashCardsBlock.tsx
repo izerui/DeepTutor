@@ -25,7 +25,7 @@ export default function FlashCardsBlock({ block }: FlashCardsBlockProps) {
   const card = cards[Math.min(idx, cards.length - 1)] || {};
 
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 font-sans">
+    <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 font-sans">
       <div className="flex items-center justify-between">
         <span className="text-[13px] font-semibold text-[var(--muted-foreground)]">
           {t("Flash Cards")}
@@ -36,7 +36,7 @@ export default function FlashCardsBlock({ block }: FlashCardsBlockProps) {
       </div>
       <button
         onClick={() => setShowBack((v) => !v)}
-        className="mt-3 flex h-44 w-full flex-col items-center justify-center gap-2 rounded-2xl border border-[var(--border)] bg-[var(--background)] px-8 text-center shadow-[0_8px_20px_rgba(60,50,30,0.06)] transition hover:border-[var(--ring)]"
+        className="mt-3 flex h-44 w-full flex-col items-center justify-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--background)] px-8 text-center shadow-[0_8px_20px_rgba(60,50,30,0.06)] transition hover:border-[var(--ring)]"
       >
         <span className="text-[12px] text-[var(--muted-foreground)]">
           {showBack ? t("Answer") : t("Question")}

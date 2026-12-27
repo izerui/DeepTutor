@@ -55,7 +55,7 @@ export default function NotebookSelector({
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-sm">
+    <div className="flex flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-sm">
       <div className="flex items-center justify-between border-b border-[var(--border)] bg-[var(--card)] px-4 py-3.5">
         <h2 className="flex items-center gap-2 text-[14px] font-semibold text-[var(--foreground)]">
           <NotebookPen className="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
@@ -197,7 +197,7 @@ export default function NotebookSelector({
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-center gap-2">
                                         <span
-                                          className={`shrink-0 rounded-xs border px-1.5 py-0.5 text-[12px] font-bold uppercase ${getTypeColor(record.type)}`}
+                                          className={`shrink-0 rounded-xs border px-1.5 py-0.5 text-[12px] font-semibold uppercase ${getTypeColor(record.type)}`}
                                         >
                                           {record.type}
                                         </span>
@@ -232,7 +232,7 @@ export default function NotebookSelector({
         <button
           onClick={onCreateSession}
           disabled={isLoading || selectedRecords.size === 0}
-          className="btn-primary flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="btn-primary flex w-full items-center justify-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {isLoading ? (
             <>

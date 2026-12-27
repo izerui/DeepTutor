@@ -325,7 +325,7 @@ export default function MyAgentsPicker({
       className="p-4 backdrop-blur-md"
       backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
-      <div className="w-[min(48rem,92vw)] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_18px_56px_rgba(0,0,0,0.16)]">
+      <div className="w-[min(48rem,92vw)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_18px_56px_rgba(0,0,0,0.16)]">
         <PickerHeader
           resourceKind="my_agents"
           icon={Bot}
@@ -377,7 +377,7 @@ export default function MyAgentsPicker({
             </button>
           </div>
 
-          <div className="max-h-[56vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+          <div className="max-h-[56vh] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)]">
             {preview ? (
               <PreviewPane
                 preview={preview}
@@ -436,7 +436,7 @@ export default function MyAgentsPicker({
                             size={14}
                             className="shrink-0 text-[var(--muted-foreground)]"
                           />
-                          <span className="truncate text-[12.5px] font-semibold text-[var(--foreground)]">
+                          <span className="truncate text-[13px] font-semibold text-[var(--foreground)]">
                             {group.label}
                           </span>
                         </button>
@@ -528,7 +528,7 @@ export default function MyAgentsPicker({
             <button
               onClick={handleApply}
               disabled={!selectedIds.length}
-              className="btn-primary rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {t("Use Selected ({{n}})", { n: selectedIds.length })}
             </button>
@@ -632,7 +632,7 @@ function PreviewPane({
               <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
                 {m.role === "user" ? t("You") : t("Assistant")}
               </div>
-              <div className="whitespace-pre-wrap break-words rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-2 text-[12.5px] leading-relaxed text-[var(--foreground)]">
+              <div className="whitespace-pre-wrap break-words rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3 py-2 text-[13px] leading-relaxed text-[var(--foreground)]">
                 {m.content}
               </div>
             </div>
@@ -673,7 +673,7 @@ function Chip({
         <span
           className={`rounded-full px-1.5 text-[12px] font-semibold ${
             active
-              ? "bg-[color-mix(in_srgb,var(--action-foreground)_20%,transparent)]"
+              ? "bg-[color-mix(in_srgb,var(--primary-foreground)_20%,transparent)]"
               : "bg-[var(--muted)] text-[var(--muted-foreground)]"
           }`}
         >

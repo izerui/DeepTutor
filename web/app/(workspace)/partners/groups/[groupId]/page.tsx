@@ -121,7 +121,7 @@ export default function PartnerGroupPage() {
             {group.emoji || "👥"}
           </div>
           <div className="min-w-0">
-            <h1 className="truncate font-serif text-[22px] font-bold leading-tight text-[var(--foreground)]">
+            <h1 className="truncate text-[22px] font-semibold leading-tight text-[var(--foreground)]">
               {group.name}
             </h1>
             <div className="mt-0.5 flex items-center gap-2 text-[13px] text-[var(--muted-foreground)]">
@@ -296,7 +296,7 @@ function ManageGroupDialog({
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="max-h-[86vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-2xl">
+      <div className="max-h-[86vh] w-full max-w-lg overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 shadow-2xl">
         <div className="flex items-center justify-between">
           <h2 className="text-[15px] font-semibold text-[var(--foreground)]">
             {t("Manage Partner Group")}
@@ -411,7 +411,7 @@ function ManageGroupDialog({
             type="button"
             onClick={save}
             disabled={saving || !name.trim() || members.size < 2}
-            className="rounded-sm bg-[var(--action)] px-4 py-2 text-[12px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+            className="rounded-sm bg-[var(--primary)] px-4 py-2 text-[12px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
           >
             {saving ? t("Saving…") : t("Save")}
           </button>

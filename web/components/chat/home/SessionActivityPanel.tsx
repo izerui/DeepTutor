@@ -310,7 +310,7 @@ export function ActivityBody({
             aria-hidden="true"
             className="mt-[3px] shrink-0 text-[var(--muted-foreground)]"
           />
-          <p className="min-w-0 text-[12.5px] leading-[1.65] text-[var(--muted-foreground)]">
+          <p className="min-w-0 text-[13px] leading-[1.65] text-[var(--muted-foreground)]">
             {t(
               "As you chat, the tools and references you use — and the files the tutor generates — will appear here.",
             )}
@@ -438,7 +438,7 @@ function SectionCard({
           strokeWidth={1.8}
           className="shrink-0 text-[var(--muted-foreground)]"
         />
-        <h3 className="flex-1 text-[12.5px] font-semibold text-[var(--foreground)]">
+        <h3 className="flex-1 text-[13px] font-semibold text-[var(--foreground)]">
           {title}
         </h3>
         {count !== undefined && count > 0 ? (

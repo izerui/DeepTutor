@@ -261,10 +261,10 @@ export default function MemoryRunPanel({
   const turns = useMemo(() => groupByTurn(events), [events]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+    <div className="flex h-full min-h-0 flex-col rounded-lg border border-[var(--border)] bg-[var(--card)]">
       {/* Header */}
       <header className="flex items-center justify-between gap-2 border-b border-[var(--border)] px-3 py-2">
-        <div className="flex items-center gap-1.5 text-[12.5px] font-semibold text-[var(--foreground)]">
+        <div className="flex items-center gap-1.5 text-[13px] font-semibold text-[var(--foreground)]">
           <Bot className="h-3.5 w-3.5 text-[var(--muted-foreground)]" />
           {t("LLM workspace")}
         </div>
@@ -379,7 +379,7 @@ export default function MemoryRunPanel({
               <button
                 type="button"
                 onClick={handleRun}
-                className="inline-flex h-7 w-9 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition hover:opacity-90"
+                className="inline-flex h-7 w-9 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition hover:opacity-90"
                 aria-label={t("Run")}
               >
                 <Send className="h-3.5 w-3.5" />
@@ -938,7 +938,7 @@ function ModelPill({
 
 function EmptyTrace({ t }: { t: (k: string) => string }) {
   return (
-    <div className="grid h-full place-items-center text-center text-[12.5px] text-[var(--muted-foreground)]">
+    <div className="grid h-full place-items-center text-center text-[13px] text-[var(--muted-foreground)]">
       <div className="max-w-xs space-y-1.5">
         <Bot className="mx-auto h-6 w-6 opacity-60" />
         <p>

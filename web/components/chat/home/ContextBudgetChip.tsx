@@ -274,7 +274,7 @@ export default function ContextBudgetChip({
               ) : null}
             </div>
             <div className="mt-1 flex items-baseline gap-1.5">
-              <span className="text-[12.5px] font-semibold tabular-nums text-[var(--foreground)]">
+              <span className="text-[13px] font-semibold tabular-nums text-[var(--foreground)]">
                 {t("contextBudget.usage", {
                   used: formatTokens(used),
                   total: formatTokens(total),

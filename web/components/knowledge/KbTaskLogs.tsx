@@ -53,7 +53,7 @@ export default function KbTaskLogs({
             className="h-1.5 flex-1 overflow-hidden rounded-full bg-[color-mix(in_srgb,var(--border)_70%,transparent)]"
           >
             <div
-              className="h-full rounded-full bg-[var(--action)] transition-all duration-300"
+              className="h-full rounded-full bg-[var(--primary)] transition-all duration-300"
               style={{ width: `${Math.max(percent, 4)}%` }}
             />
           </div>

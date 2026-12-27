@@ -51,7 +51,7 @@ export function ChoiceRow({
       </span>
       <span
         aria-hidden
-        className={`flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${checked ? 'bg-action' : 'bg-muted-foreground/25'}`}
+        className={`flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${checked ? 'bg-primary' : 'bg-muted-foreground/25'}`}
       >
         <span
           className={`h-4 w-4 rounded-full bg-background shadow-sm transition-transform motion-reduce:transition-none ${checked ? 'translate-x-4' : ''}`}
@@ -139,7 +139,7 @@ export default function PageCustomizeDialog({
               type="button"
               disabled={saving || loading || loadError || invalid}
               onClick={() => void commit()}
-              className={`${actionClass} bg-action text-action-foreground hover:opacity-90`}
+              className={`${actionClass} bg-primary text-primary-foreground hover:opacity-90`}
             >
               {saving && <Loader2 size={14} className="animate-spin" />}
               {t(saving ? 'Saving...' : 'Save')}

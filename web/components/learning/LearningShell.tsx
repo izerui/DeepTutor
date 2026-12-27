@@ -60,7 +60,7 @@ export function LearningEmptyState({
       {icon && (
         <div className="mb-4 flex justify-center text-[var(--muted-foreground)]">{icon}</div>
       )}
-      <h2 className="font-serif text-lg font-semibold">{title}</h2>
+      <h2 className="text-lg font-semibold">{title}</h2>
       {description && (
         <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[var(--muted-foreground)]">
           {description}

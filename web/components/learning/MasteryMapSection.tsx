@@ -80,7 +80,7 @@ export function MasteryMapSection({
   const mastered = points.filter((point) => point.status === "mastered").length;
   return (
     <section aria-label={t("Mastery path map")} className="mb-10">
-      <h2 id="mastery-map-title" className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">
+      <h2 id="mastery-map-title" className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[24px] font-semibold leading-tight text-[var(--foreground)]">
         <span>{t("Mastery path map")}</span>
         {state === "loading" && (
           <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">{t("Loading…")}</span>
@@ -116,14 +116,14 @@ export function MasteryMapSection({
           {t("The network dropped or the service is briefly unavailable. Your progress is safe.")}
         </InlineAlert>
       ) : topics.length === 0 ? (
-        <div className="flex flex-col gap-6 rounded-3xl border-[1.5px] border-dashed border-[var(--border-hover)] bg-[var(--inset)] p-8 sm:flex-row sm:items-center sm:p-10">
+        <div className="flex flex-col gap-6 rounded-lg border-[1.5px] border-dashed border-[var(--border-hover)] bg-[var(--inset)] p-8 sm:flex-row sm:items-center sm:p-10">
           <div>
-            <h3 className="mb-1.5 font-serif text-[24px] font-bold text-[var(--foreground)]">{t("The map is still a blank page")}</h3>
+            <h3 className="mb-1.5 text-[24px] font-semibold text-[var(--foreground)]">{t("The map is still a blank page")}</h3>
             <p className="mb-4 max-w-[460px] text-[14px] leading-relaxed text-[var(--muted-foreground)]">
               {t("Name what you want to master and pick the material; the tutor breaks it into knowledge points with you and puts them in order. Each one you master lights up here.")}
             </p>
             <div className="flex flex-wrap gap-2">
-              <Link href={MASTERY_HOME} className={`${BUTTON} flex-none bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90`}>
+              <Link href={MASTERY_HOME} className={`${BUTTON} flex-none bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90`}>
                 {t("Draw the first map")}
               </Link>
               <Link href="/market?kind=mastery_path"
@@ -259,7 +259,7 @@ function MapRow({
         <div className="flex gap-1.5">
           {!map.complete && (
             <Link href={masterySessionRoute(topic.path_id, DEFAULT_MASTERY_MODE)}
-              className={`${BUTTON} bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90`}>
+              className={`${BUTTON} bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90`}>
               {t("Keep going")}
             </Link>
           )}

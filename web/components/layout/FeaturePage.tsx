@@ -53,9 +53,9 @@ export function FeaturePage({
   )
 }
 
-export const PAGE_TITLE_CLASS = 'dt-page-title min-w-0 break-words font-serif font-bold leading-tight text-[var(--foreground)]'
+export const PAGE_TITLE_CLASS = 'dt-page-title min-w-0 break-words font-semibold leading-tight text-[var(--foreground)]'
 export const PAGE_DESCRIPTION_CLASS = 'mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--muted-foreground)]'
-export const PAGE_SECTION_TITLE_CLASS = 'font-serif text-[18px] font-bold text-[var(--foreground)]'
+export const PAGE_SECTION_TITLE_CLASS = ' text-[18px] font-semibold text-[var(--foreground)]'
 
 /** No decorative title icon or divider. Icons belong to cards and actions.
  * Secondary sections use h2 so a feature page always has one main heading.
@@ -97,7 +97,7 @@ export function PageHeader({
 export function pageActionClass(variant: 'primary' | 'secondary' = 'primary') {
   return `dt-page-action dt-action inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-[14px] font-medium leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-60 ${
     variant === 'primary'
-      ? 'dt-page-primary bg-[var(--action)] text-[var(--action-foreground)] hover:opacity-90'
+      ? 'dt-page-primary bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'
       : 'border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]'
   }`
 }

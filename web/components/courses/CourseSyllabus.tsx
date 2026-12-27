@@ -112,10 +112,10 @@ export default function CourseSyllabus({
       : 0;
 
   return (
-    <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+    <section className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
       <div className="flex items-baseline justify-between gap-4">
         <div className="min-w-0">
-          <h2 className="flex items-center gap-2 font-serif text-[16px] font-semibold text-[var(--foreground)]">
+          <h2 className="flex items-center gap-2 text-[16px] font-semibold text-[var(--foreground)]">
             <ListTree size={15} strokeWidth={1.7} />
             {t("Syllabus")}
           </h2>
@@ -171,7 +171,7 @@ export default function CourseSyllabus({
               type="button"
               onClick={save}
               disabled={saving}
-              className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {saving ? t("Saving") : t("Save")}
             </button>
@@ -214,7 +214,7 @@ export default function CourseSyllabus({
                   </span>
                   <span className="min-w-0 flex-1">
                     <span
-                      className={`block text-[12.5px] ${
+                      className={`block text-[13px] ${
                         unit.covered
                           ? "text-[var(--muted-foreground)] line-through"
                           : "text-[var(--foreground)]"

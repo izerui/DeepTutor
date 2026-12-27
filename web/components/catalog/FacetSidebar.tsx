@@ -110,7 +110,7 @@ export function FacetSidebar({
   const stageOptions = stages.filter((s) => has("stage", s.id) || count(facets?.stages, s.id) > 0);
 
   return (
-    <aside aria-label={t("Filters")} className="rounded-3xl border border-[var(--border)] bg-[var(--card)] px-4 pb-4 pt-3.5 shadow-none" data-testid="facet-sidebar">
+    <aside aria-label={t("Filters")} className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 pb-4 pt-3.5 shadow-none" data-testid="facet-sidebar">
       <div className="flex items-center gap-2 pb-2 pt-0.5 font-semibold text-[var(--foreground)]">
         <Filter size={16} strokeWidth={1.8} aria-hidden />
         {t("Filters")}

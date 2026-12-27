@@ -25,15 +25,15 @@ function cssVar(name: string, fallback: string): string {
 function themeVariablesFromCss() {
   // Mermaid expects opaque colors; we pull from the theme's --foreground /
   // --card / --border / --primary tokens so diagrams blend with the chat
-  // surface in every theme (light, dark, snow, glass).
+  // surface in both themes.
   return {
     primaryColor: cssVar("--card", "#ffffff"),
-    primaryTextColor: cssVar("--foreground", "#1B1B1A"),
-    primaryBorderColor: cssVar("--border", "#E6E3DB"),
-    lineColor: cssVar("--muted-foreground", "#6B6860"),
-    secondaryColor: cssVar("--muted", "#ECEAE3"),
-    tertiaryColor: cssVar("--background", "#F7F6F2"),
-    textColor: cssVar("--foreground", "#1B1B1A"),
+    primaryTextColor: cssVar("--foreground", "#1D1A18"),
+    primaryBorderColor: cssVar("--border", "#D5D0CC"),
+    lineColor: cssVar("--muted-foreground", "#675E58"),
+    secondaryColor: cssVar("--muted", "#ECE6E0"),
+    tertiaryColor: cssVar("--background", "#F1EFEC"),
+    textColor: cssVar("--foreground", "#1D1A18"),
     mainBkg: cssVar("--card", "#ffffff"),
   };
 }
@@ -53,7 +53,7 @@ function applyMermaidTheme(mermaid: (typeof import("mermaid"))["default"]) {
     startOnLoad: false,
     theme: "base",
     securityLevel: "strict",
-    fontFamily: "ui-sans-serif, system-ui, sans-serif",
+    fontFamily: "Geist, PingFang SC, system-ui, sans-serif",
     flowchart: {
       useMaxWidth: true,
       htmlLabels: false,

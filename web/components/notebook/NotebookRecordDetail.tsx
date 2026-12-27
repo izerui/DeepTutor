@@ -175,13 +175,13 @@ export default function NotebookRecordDetail({
             type="button"
             disabled={busy || !dirty}
             onClick={() => void save()}
-            className="inline-flex h-9 items-center rounded-full border border-[var(--border)] bg-[var(--card)] px-4 text-[13.5px] font-medium text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-45"
+            className="inline-flex h-9 items-center rounded-full border border-[var(--border)] bg-[var(--card)] px-4 text-[14px] font-medium text-[var(--foreground)] hover:bg-[var(--secondary)] disabled:opacity-45"
           >
             {t('Save title and summary')}
           </button>
         </div>
         <AddToNote
-          className="mt-3 text-[13.5px]"
+          className="mt-3 text-[14px]"
           title={record.title}
           markdown={record.output || ''}
           sourceId={record.id}

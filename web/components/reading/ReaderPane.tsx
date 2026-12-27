@@ -1078,7 +1078,7 @@ export function ReaderPane({
           ref={moreToolsMenuRef}
           role="menu"
           aria-label={t("More")}
-          className="absolute top-14 right-3 z-40 w-72 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,.14)]"
+          className="absolute top-14 right-3 z-40 w-72 rounded-lg border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,.14)]"
         >
           {locationHistory.entries.length > 0 && (
             <MenuToolButton
@@ -1143,7 +1143,7 @@ export function ReaderPane({
       {showHistory && locationHistory.entries.length > 0 && (
         <div
           ref={historyPanelRef}
-          className="absolute top-14 right-3 z-30 max-h-72 w-72 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,.14)]">
+          className="absolute top-14 right-3 z-30 max-h-72 w-72 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,.14)]">
           {[...locationHistory.entries]
             .map((entry, index) => ({ entry, index }))
             .reverse()

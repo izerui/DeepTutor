@@ -23,7 +23,7 @@ export default function SetResultsPage() {
     <article className="space-y-5" data-testid="set-results-page">
       {course && (
         <Link href={`/reports?kind=course&id=${encodeURIComponent(course)}`}
-          className="inline-flex items-center gap-1.5 text-[12.5px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
           <ArrowLeft size={14} aria-hidden />
           {t("Learning report")}
         </Link>

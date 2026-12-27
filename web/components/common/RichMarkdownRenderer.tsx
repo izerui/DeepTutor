@@ -292,7 +292,7 @@ export default function RichMarkdownRenderer({
       return (
         <h1
           id={headingId(clean)}
-          className={`scroll-mt-20 font-sans text-2xl font-bold tracking-tight ${textColor} ${
+          className={`scroll-mt-20 font-sans text-2xl font-semibold tracking-tight ${textColor} ${
             variant === "compact" ? "mt-5 mb-2" : "mt-8 mb-4"
           } ${headingClassName || ""}`}
           {...lineAttr(node)}
@@ -696,8 +696,8 @@ export default function RichMarkdownRenderer({
   const rootClasses = isTrace
     ? "md-renderer max-w-none font-sans text-[12px] leading-[1.55] text-[var(--muted-foreground)]"
     : variant === "prose"
-      ? "md-renderer prose max-w-none font-serif"
-      : "md-renderer prose prose-sm max-w-none font-serif";
+      ? "md-renderer prose max-w-none "
+      : "md-renderer prose prose-sm max-w-none ";
 
   // Linkify exact generated-filename mentions in the assistant's prose into
   // clickable file links (no-op outside a chat message — fileCtx is null).

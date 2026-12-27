@@ -32,7 +32,7 @@ export default function QueuedMessages({
       {messages.map((message) => (
         <li
           key={message.id}
-          className="group flex items-start gap-2 text-[12.5px] leading-relaxed"
+          className="group flex items-start gap-2 text-[13px] leading-relaxed"
         >
           <CornerDownRight
             size={13}

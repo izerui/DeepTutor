@@ -427,7 +427,7 @@ function SentMidTurn({ messages }: { messages: string[] }) {
       {messages.map((text, index) => (
         <div
           key={index}
-          className="max-w-[85%] whitespace-pre-wrap rounded-2xl rounded-br-xs bg-[var(--bubble-user)] px-3.5 py-2 text-[13.5px] leading-relaxed text-[var(--foreground)]"
+          className="max-w-[85%] whitespace-pre-wrap rounded-lg rounded-br-xs bg-[var(--bubble-user)] px-3.5 py-2 text-[14px] leading-relaxed text-[var(--foreground)]"
         >
           {text}
         </div>
@@ -657,7 +657,7 @@ export function GeneratedFileCards({
                 />
                 <span className="flex items-center justify-between gap-2 px-3 py-2">
                   <span className="min-w-0">
-                    <span className="block truncate text-[12.5px] font-medium text-[var(--foreground)]">
+                    <span className="block truncate text-[13px] font-medium text-[var(--foreground)]">
                       {a.title || humanizeFilename(filename)}
                     </span>
                     {caption ? (
@@ -694,7 +694,7 @@ export function GeneratedFileCards({
                 className="flex w-full items-center justify-between gap-2 px-3 py-2 text-left transition hover:bg-[color-mix(in_srgb,var(--muted)_30%,transparent)]"
               >
                 <span className="min-w-0">
-                  <span className="block truncate text-[12.5px] font-medium text-[var(--foreground)]">
+                  <span className="block truncate text-[13px] font-medium text-[var(--foreground)]">
                     {a.title || humanizeFilename(filename)}
                   </span>
                   {caption ? (
@@ -1827,7 +1827,7 @@ export const UserMessage = memo(function UserMessage({
           </div>
         )}
         {editing ? (
-          <div className="w-[min(620px,75vw)] rounded-2xl border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[var(--secondary)] px-3 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)] shadow-sm">
+          <div className="w-[min(620px,75vw)] rounded-lg border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[var(--secondary)] px-3 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)] shadow-sm">
             {msg.failedSubmission ? quotes : editQuotes.map((text, index) => (
               <QuotedPassage key={index} quote={text} onRemove={() => setEditQuotes((prev) => prev.filter((_, i) => i !== index))} />
             ))}
@@ -1870,7 +1870,7 @@ export const UserMessage = memo(function UserMessage({
                   type="button"
                   onClick={submitEdit}
                   disabled={submittingEdit || !draft.trim() || (draft.trim() === msg.content && editQuotes.length === passages.length)}
-                  className="rounded-xs bg-[var(--action)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="rounded-xs bg-[var(--primary)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {t("Send")}
                 </button>
@@ -1881,7 +1881,7 @@ export const UserMessage = memo(function UserMessage({
         ) : (
           <div
             data-turn-bubble="true"
-            className="rounded-2xl rounded-br-xs bg-[var(--bubble-user)] px-4 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
+            className="rounded-lg rounded-br-xs bg-[var(--bubble-user)] px-4 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
           >
             {snap?.readingSelection ? (
               <ReadingPassageQuote
@@ -1990,7 +1990,7 @@ UserMessage.displayName = "UserMessage";
 function ReadingPassageQuote({ quote, href }: { quote: string; href?: string }) {
   const { t } = useTranslation();
   const className =
-    "mb-1.5 block border-l-2 border-[color-mix(in_srgb,var(--primary)_45%,transparent)] pl-2.5 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]";
+    "mb-1.5 block border-l-2 border-[color-mix(in_srgb,var(--primary)_45%,transparent)] pl-2.5 text-[13px] leading-relaxed text-[var(--muted-foreground)]";
   const text = <span className="line-clamp-3">{quote}</span>;
   return href ? (
     <a

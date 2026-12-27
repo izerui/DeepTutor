@@ -67,7 +67,7 @@ export default function SubjectSidebar({
                 key={item.id}
                 href={`/courses/${encodeURIComponent(item.id)}`}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-colors ${
+                className={`flex items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-colors ${
                   active
                     ? "dt-content-selected border-transparent"
                     : "border-transparent hover:bg-[var(--secondary)]"
@@ -94,7 +94,7 @@ export default function SubjectSidebar({
               <Link
                 key={row.path_id}
                 href={masteryTopicRoute(row.path_id)}
-                className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 hover:bg-[var(--secondary)]"
+                className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-[var(--secondary)]"
               >
                 <TutorFace kind={faceForKey(row.path_id)} size={34} />
                 <span className="min-w-0">
@@ -116,7 +116,7 @@ export default function SubjectSidebar({
         <div className="mt-auto border-t border-[var(--border)] px-2 pt-3">
           <p className="text-[12px] text-[var(--muted-foreground)]">{t("This week")}</p>
           <p className="mt-0.5 text-[13px]">
-            <b className="font-serif text-[20px]">{Math.round((week.study_minutes / 60) * 10) / 10}</b>{" "}
+            <b className="text-[20px]">{Math.round((week.study_minutes / 60) * 10) / 10}</b>{" "}
             {t("hours · {{count}} answers", { count: week.answers })}
           </p>
         </div>

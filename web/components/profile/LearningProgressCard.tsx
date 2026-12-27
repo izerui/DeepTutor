@@ -98,7 +98,7 @@ export function LearningProgressCard() {
   return (
     <section
       aria-labelledby="profile-progress-title"
-      className="rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+      className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-6"
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <h2 id="profile-progress-title" className="text-[16px] font-semibold text-[var(--foreground)]">
@@ -126,7 +126,7 @@ export function LearningProgressCard() {
                 key={tile.label}
                 className="min-w-0 rounded-lg border border-[var(--border)] bg-[var(--background)] px-3.5 py-3"
               >
-                <div className="font-serif text-[24px] font-bold leading-tight text-[var(--foreground)]">
+                <div className="text-[24px] font-semibold leading-tight text-[var(--foreground)]">
                   {tile.value}
                   {tile.unit && tile.value !== "—" && (
                     <small className="ml-1 font-sans text-[13px] font-normal text-[var(--muted-foreground)]">

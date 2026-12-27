@@ -84,7 +84,7 @@ export default function MathAnimatorViewer({
   return (
     <div
       ref={rootRef}
-      className={bare ? "space-y-3" : "mb-3 space-y-3 rounded-2xl border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] p-3"}
+      className={bare ? "space-y-3" : "mb-3 space-y-3 rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_70%,transparent)] p-3"}
     >
       {videos.length > 0 ? (
         <section className="space-y-2">

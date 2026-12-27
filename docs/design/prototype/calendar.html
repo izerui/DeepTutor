@@ -3,18 +3,161 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>日历与任务 · DeepTutor 原型</title>
+<title>日历 · DeepTutor</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/learn.css">
-<link rel="stylesheet" href="assets/interaction.css">
-<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/ui.css">
+<style>
+  .wk { overflow: auto; max-height: calc(100vh - 230px); border-top: 1px solid var(--border-soft); margin-top: 12px; }
+  .week { display: grid; grid-template-columns: 52px repeat(7, minmax(88px, 1fr)); }
+  .dh { position: sticky; top: 0; background: var(--card); z-index: 3; text-align: center; padding: 8px 0; font-size: 12px; color: var(--mfg); border-bottom: 1px solid var(--border); }
+  .dh b { display: block; font-size: 18px; color: var(--fg); font-weight: 600; }
+  .dh.today b { color: var(--on-primary); background: var(--primary); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto; font-size: 15px; }
+  .tm { font-size: 12px; color: var(--mfg); text-align: right; padding-right: 8px; height: 52px; transform: translateY(-8px); }
+  .cell { height: 52px; border-left: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); position: relative; }
+  .cell:hover { background: var(--accent-2); }
+  .ev { user-select: none; touch-action: none; transition: box-shadow .15s var(--ease), opacity .15s var(--ease); position: absolute; left: 3px; right: 3px; border-radius: 6px; padding: 4px 7px; font-size: 12px; line-height: 1.4; z-index: 2; overflow: hidden; cursor: pointer; border-left: 3px solid; background: var(--muted-2); color: var(--fg-2); }
+  .ev b { display: block; font-size: 12px; font-weight: 600; color: var(--fg); }
+  .ev.calc { border-color: var(--s-calc); background: var(--accent-2); }
+  .ev.linalg { border-color: var(--s-linalg); }
+  .ev.prob { border-color: var(--s-prob); background: var(--accent-2); }
+  .ev.rv { border-color: var(--primary); background: var(--accent); }
+  .ev:hover, .ev[aria-expanded="true"] { box-shadow: var(--sh-pop); z-index: 4; } .ev:focus-visible { outline-offset: 1px; } .ev.mv { opacity: .9; box-shadow: var(--sh-pop); z-index: 6; cursor: grabbing; }
+  .cell.add::after { content: "＋ 安排学习"; position: absolute; inset: 3px; border-radius: 6px; border: 1px dashed var(--accent-line-strong); color: var(--primary); font-size: 12px; display: grid; place-items: center; background: var(--accent-2); pointer-events: none; }
+  .now::before { animation: none; }
+  .evc { width: 280px; padding: 14px 16px; } .evc h4 { font-size: 15px; display: flex; gap: 8px; align-items: center; } .evc p { font-size: 13px; color: var(--mfg); margin: 4px 0 12px; }
+  /* 月视图：每格是那天学了多少，每周一条走势线，右边一列合计 */
+  .mon { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)) 132px; margin-top: 12px; border-top: 1px solid var(--border-soft); }
+  .mon .hd { height: 36px; display: grid; place-items: center; font-size: 12px; font-weight: 500; color: var(--mfg); background: var(--muted-2); border-bottom: 1px solid var(--border); }
+  .mrow { display: contents; } .mc2 { position: relative; min-height: 104px; border-bottom: 1px solid var(--border-soft); border-right: 1px solid var(--border-soft); padding: 8px 10px 44px; cursor: pointer; background: transparent; text-align: left; border-width: 0 1px 1px 0; } .mc2:hover { background: var(--muted-2); } .mc2.o { color: var(--mfg); } .mc2.o > * { opacity: .45; }
+  .mc2 .dn { display: flex; justify-content: space-between; gap: 6px; font-size: 13px; } .mc2 .dn b { font-weight: 600; } .mc2 .dn i { font-style: normal; color: var(--fg-2); } .mc2.td2 .dn b { background: var(--primary); color: var(--on-primary); border-radius: 999px; min-width: 24px; height: 24px; margin: -2px 0 -2px -5px; display: grid; place-items: center; } .mc2.top .dn i { color: var(--primary); font-weight: 600; } .mc2 .ds2 { display: flex; gap: 4px; margin-top: 6px; } .mc2 .ds2 i { width: 6px; height: 6px; border-radius: 50%; }
+  .wl { grid-column: 1 / -1; margin-right: 132px; height: 40px; margin-top: -41px; pointer-events: none; position: relative; z-index: 1; } .wl svg { width: 100%; height: 100%; display: block; overflow: visible; }
+  .ws { grid-column: 8; padding: 10px 14px; border-bottom: 1px solid var(--border-soft); font-size: 12px; color: var(--mfg); } .ws b { display: block; font-size: 17px; color: var(--fg); font-weight: 600; } .ws.top b { color: var(--primary); }
+  @media (max-width: 860px) { .mon { grid-template-columns: repeat(7, minmax(0, 1fr)); } .mon .hd:nth-child(8), .ws { display: none; } .mc2 { min-height: 72px; padding: 6px 6px 30px; } .mc2 .dn { flex-direction: column; gap: 0; } .mc2 .dn i { font-size: 12px; } .wl { height: 28px; margin-top: -29px; margin-right: 0; } }
+  .ev.done { background: var(--muted-2); border-color: var(--border); }
+  .ev.done b { color: var(--fg-2); font-weight: 500; }
+  .now { position: absolute; left: 0; right: 0; height: 2px; background: var(--err); z-index: 3; }
+  .now::before { content: ""; position: absolute; left: -4px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: var(--err); }
+  .mini table { width: 100%; border-collapse: collapse; text-align: center; font-size: 13px; }
+  .mini th { font-weight: 500; color: var(--mfg); font-size: 12px; padding: 4px 0; }
+  .mini td button { border: 0; background: transparent; padding: 0; } .mini td button:hover { background: var(--muted); }
+  .mini td button { display: grid; place-items: center; width: 30px; height: 30px; margin: 0 auto; border-radius: 8px; position: relative; }
+  .mini td.o button { color: var(--mfg); }
+  .mini td.wk button { background: var(--muted-2); }
+  .mini td.today button { background: var(--primary); color: var(--on-primary); font-weight: 600; }
+  .mini td.has button::after { content: ""; position: absolute; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--brand); }
+  .mini td.today.has button::after { background: var(--on-primary); }
+  .todo label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; border-top: 1px solid var(--border-soft); font-size: 14px; cursor: pointer; }
+  .todo label:first-child { border-top: 0; padding-top: 0; }
+  .todo input { margin-top: 3px; }
+  .todo small { display: block; font-size: 12px; color: var(--mfg); }
+  .todo label.dn b { color: var(--mfg); text-decoration: line-through; font-weight: 400; }
+  .todo b { font-weight: 500; }
+  .lg { display: grid; gap: 8px; font-size: 14px; }
+  .lg label { display: flex; gap: 8px; align-items: center; }
+</style>
 </head>
-<body data-page="calendar">
-<div id="board"><section class="page" id="pg-calendar"></section><div id="toast"></div><div id="modal"></div></div>
-<script src="assets/icons.js"></script>
+<body data-page="calendar" data-crumb="安排|日历" data-ctx="这周的学习安排" data-state="ready" data-empty="还没有安排学习|导师排好学习路线后会自动放进来，也可以自己加一段。" data-err="日历没加载出来|网络断了一下，安排都还在。重试一次通常就好。" data-quick="这周还能塞进什么|帮我把周六排满">
+<div class="page rail">
+  <main class="pmain"><div class="wrap">
+    <div class="ph">
+      <div class="ph-t"><h1>日历</h1><div class="lsum"><span>计划<b id="s1">—</b></span><span>学完<b id="s2">—</b></span></div></div>
+      <div class="ph-act"><div class="seg" id="vw" data-own><button type="button" data-v="day">日</button><button type="button" class="on" data-v="week">周</button><button type="button" data-v="month">月</button></div><button type="button" class="btn btn-outline btn-sm" id="tdy">今天</button><button class="btn btn-primary btn-sm" id="addE"><i data-i="plus"></i>安排一段学习</button><button class="ib line side-toggle" aria-label="收起或展开右侧信息栏"></button></div>
+    </div>
+    <section class="panel" data-st="ready">
+      <div class="panel-h"><h3 id="ttl"></h3><span style="display:flex;gap:4px"><button type="button" class="ib line" id="pv" aria-label="往前" style="width:32px;height:32px"><i data-i="chevl"></i></button><button type="button" class="ib line" id="nx" aria-label="往后" style="width:32px;height:32px"><i data-i="chev"></i></button></span></div>
+      <div id="cv" class="sk-b"></div>
+    </section>
+  </div></main>
+
+  <aside class="side rail" aria-label="右侧信息栏">
+    <section class="panel mini"><div class="panel-b" id="mini" style="padding-top:14px"></div></section>
+    <section class="panel"><div class="panel-h"><h3>今天的清单</h3><span class="mfg" style="font-size:13px" id="tN"></span></div><div class="panel-b todo" id="td">
+    </div></section>
+    <section class="panel"><div class="panel-h"><h3>显示</h3><button class="alink" id="sub">订阅到手机日历</button></div><div class="panel-b lg">
+      <label><input type="checkbox" checked data-c="calc"><span class="sdot calc"></span>高等数学</label><label><input type="checkbox" checked data-c="linalg"><span class="sdot linalg"></span>线性代数</label><label><input type="checkbox" checked data-c="prob"><span class="sdot prob"></span>概率论</label><label><input type="checkbox" checked data-c="rv"><span class="sdot" style="background:var(--primary)"></span>到期复习</label>
+    </div></section>
+  </aside>
+</div>
+<script src="assets/ui.js"></script>
 <script src="assets/shell.js"></script>
-<script src="assets/data.js"></script>
-<script src="assets/pg-calendar.js"></script>
+<script>
+  const I = DT.I, $ = DT.$, T0 = new Date(2026, 11, 22), DAY = 864e5, W = "日一二三四五六", H0 = 8, H1 = 21, HH = 52;
+  const add = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n), key = (d) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`, mon = (d) => add(d, -((d.getDay() + 6) % 7)), md = (d) => `${d.getMonth() + 1} 月 ${d.getDate()} 日`, hm = (h) => `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, "0")}`, NM = { calc: "高等数学", linalg: "线性代数", prob: "概率论", rv: "到期复习" };
+  let id = 0; const E = (dd, h, len, c, t, s, o = {}) => ({ id: ++id, d: key(add(T0, dd)), h, len, c, t, s, go: c === "rv" ? "mistakes.html" : "study.html", ...o });
+  const EV = [E(-1, 19, 1, "calc", "极限第 2 关", "函数极限的性质", { done: 1 }), E(0, 9.5, .5, "calc", "导数入门 第 1 节", "课程", { done: 1 }), E(0, 10, .5, "rv", "复习 6 道错题", "15 分钟"), E(0, 19, 1, "calc", "极限第 3 关", "两个重要极限"), E(0, 20.25, .5, "calc", "导数入门 第 2 节", "课程"), E(1, 19, 1, "linalg", "特征值 第 2 章", "书", { go: "study.html#book" }), E(2, 19, .75, "rv", "复习 3 道错题", "前一天到期的"), E(3, 19, 1, "calc", "极限第 4 关", "连续的定义"), E(4, 9, 1.5, "prob", "条件概率 第 1 节", "试读"), E(4, 14, 2, "calc", "真题一套", "练习卷", { go: "paper.html" }), E(7, 19, 1, "calc", "极限第 5 关", "间断点的分类"), E(8, 19, 1, "linalg", "特征值 第 3 章", "书", { go: "study.html#book" }), E(9, 19, .5, "rv", "复习 5 道错题", ""), E(-6, 19, 1, "calc", "极限第 1 关", "数列极限", { done: 1 }), E(-5, 19, .75, "calc", "函数的性质", "", { done: 1 }), E(-4, 19.5, .5, "linalg", "矩阵在做什么", "书", { done: 1 }), E(-2, 10, 1, "calc", "等价无穷小", "", { done: 1 })];
+  const MIN = { 16: 45, 17: 50, 18: 35, 19: 0, 20: 55, 21: 75, 22: 25 }, mins = (d) => (d > T0 ? null : d.getMonth() === 11 && MIN[d.getDate()] != null ? MIN[d.getDate()] : (d.getDate() * 17 + d.getMonth() * 7) % 9 === 0 ? 0 : 18 + ((d.getDate() * 23 + d.getMonth() * 11) % 58));
+  let view = DT.nav.get("view", "week"), at = T0; const off = new Set(), shown = () => EV.filter((e) => !off.has(e.c)), cv = $("#cv");
+
+  function grid(days) {
+    let g = `<div class="week" id="wk" style="grid-template-columns:52px repeat(${days.length}, minmax(${days.length > 1 ? 88 : 200}px, 1fr))"><div class="dh"></div>${days.map((d) => `<div class="dh ${key(d) === key(T0) ? "today" : ""}">周${W[d.getDay()]}<b>${d.getDate()}</b></div>`).join("")}`;
+    for (let h = H0; h <= H1; h++) g += `<div class="tm">${h}:00</div>` + days.map((d) => `<div class="cell" data-d="${key(d)}" data-h="${h}" tabindex="-1"></div>`).join("");
+    cv.innerHTML = `<div class="wk" id="wkS">${g}</div></div>`; const wk = $("#wk");
+    shown().forEach((e) => { const c = wk.querySelector(`.cell[data-d="${e.d}"][data-h="${Math.floor(e.h)}"]`); if (c) c.insertAdjacentHTML("beforeend", `<div class="ev ${e.c} ${e.done ? "done" : ""}" tabindex="0" role="button" aria-haspopup="dialog" data-e="${e.id}" style="top:${(e.h % 1) * HH + 2}px;height:${e.len * HH - 4}px" aria-label="${e.t}，${hm(e.h)} 到 ${hm(e.h + e.len)}"><b>${e.done ? "✓ " : ""}${e.t}</b>${e.len >= .75 ? `${hm(e.h)}${e.s ? "，" + e.s : ""}` : ""}</div>`); });
+    wk.querySelector(`.cell[data-d="${key(T0)}"][data-h="15"]`)?.insertAdjacentHTML("beforeend", '<div class="now" style="top:17px" aria-label="现在 15:20"></div>'); $("#wkS").scrollTop = 3.4 * HH;
+  }
+  function month() {
+    const f = new Date(at.getFullYear(), at.getMonth(), 1), s = mon(f), n = Math.ceil(((new Date(at.getFullYear(), at.getMonth() + 1, 0) - s) / DAY + 1) / 7); let h = "一二三四五六日".split("").map((x) => `<div class="hd">周${x}</div>`).join("") + '<div class="hd">这一周</div>', all = [], wk = [];
+    for (let w = 0; w < n; w++) { const ds = Array.from({ length: 7 }, (_, i) => add(s, w * 7 + i)); wk.push(ds); ds.forEach((d) => d.getMonth() === f.getMonth() && all.push(mins(d) || 0)); }
+    const mx = Math.max(...all, 1), sums = wk.map((ds) => ds.reduce((a, d) => a + (d.getMonth() === f.getMonth() ? mins(d) || 0 : 0), 0)), top = Math.max(...sums), avg = all.filter(Boolean).reduce((a, b) => a + b, 0) / Math.max(1, all.filter(Boolean).length);
+    wk.forEach((ds, w) => {
+      h += ds.map((d) => { const o = d.getMonth() !== f.getMonth(), m = mins(d), ev = shown().filter((e) => e.d === key(d)); return `<button type="button" class="mc2 ${o ? "o" : ""} ${key(d) === key(T0) ? "td2" : ""} ${!o && m === mx ? "top" : ""}" data-d="${+d}"><span class="dn"><b>${d.getDate()}</b><i>${o || m == null ? "" : m ? m + " 分" : "没学"}</i></span><span class="ds2">${ev.slice(0, 4).map((e) => `<i style="background:var(${{ calc: "--s-calc", linalg: "--s-linalg", prob: "--s-prob", rv: "--primary" }[e.c]})"></i>`).join("")}</span></button>`; }).join("");
+      h += `<div class="ws ${sums[w] === top && top ? "top" : ""}">${sums[w] ? `<b>${(sums[w] / 60).toFixed(1)} 小时</b>学了 ${ds.filter((d) => d.getMonth() === f.getMonth() && mins(d)).length} 天` : "<b>—</b>还没到"}</div>`;
+      const pts = ds.map((d, i) => (d.getMonth() === f.getMonth() && mins(d) != null ? [(i + .5) * 100, 36 - (mins(d) / mx) * 30, mins(d)] : null)).filter(Boolean);
+      h += `<div class="wl"><svg viewBox="0 0 700 40" preserveAspectRatio="none"><line x1="0" x2="700" y1="${36 - (avg / mx) * 30}" y2="${36 - (avg / mx) * 30}" stroke="var(--mfg)" stroke-dasharray="3 5" stroke-width="1" vector-effect="non-scaling-stroke" opacity=".45"/>${pts.length > 1 ? `<path d="M${pts[0][0]} 40 ${pts.map((p) => `L${p[0]} ${p[1]}`).join(" ")} L${pts.at(-1)[0]} 40Z" fill="color-mix(in srgb, var(--brand) 12%, transparent)"/><polyline points="${pts.map((p) => p[0] + "," + p[1]).join(" ")}" fill="none" stroke="var(--bar)" stroke-width="2" vector-effect="non-scaling-stroke"/>` : ""}</svg></div>`;
+    });
+    cv.innerHTML = `<div class="mon">${h}</div>`;
+  }
+  function mini() {
+    const f = new Date(at.getFullYear(), at.getMonth(), 1), s = mon(f), ws = mon(at); let h = "";
+    for (let w = 0; w < 6; w++) { if (w > 3 && add(s, w * 7).getMonth() !== f.getMonth()) break; h += "<tr>" + Array.from({ length: 7 }, (_, i) => { const d = add(s, w * 7 + i); return `<td class="${d.getMonth() !== f.getMonth() ? "o" : ""} ${view !== "month" && +mon(d) === +ws ? "wk" : ""} ${key(d) === key(T0) ? "today" : ""} ${EV.some((e) => e.d === key(d)) ? "has" : ""}"><button type="button" data-d="${+d}">${d.getDate()}</button></td>`; }).join("") + "</tr>"; }
+    $("#mini").innerHTML = `<div class="cal-h"><button type="button" class="ib" data-m="-1" aria-label="上个月">${I("chevl")}</button><b>${f.getFullYear()} 年 ${f.getMonth() + 1} 月</b><button type="button" class="ib" data-m="1" aria-label="下个月">${I("chev")}</button></div><table><thead><tr>${"一二三四五六日".split("").map((x) => `<th>${x}</th>`).join("")}</tr></thead><tbody>${h}</tbody></table>`;
+  }
+  function render(flash) {
+    const s = mon(at), days = view === "day" ? [at] : Array.from({ length: 7 }, (_, i) => add(s, i)); view === "month" ? month() : grid(days); mini(); todo();
+    $("#ttl").textContent = view === "month" ? `${at.getFullYear()} 年 ${at.getMonth() + 1} 月` : view === "day" ? `${md(at)}，周${W[at.getDay()]}` : `${md(s)} 至 ${md(add(s, 6))}`;
+    const L = view === "month" ? EV.filter((e) => e.d.startsWith(`${at.getFullYear()}-${at.getMonth() + 1}-`)) : EV.filter((e) => days.some((d) => key(d) === e.d)), f = (l) => { const m = Math.round(l.reduce((a, e) => a + e.len * 60, 0)); return m ? `${m >= 60 ? Math.floor(m / 60) + " 小时 " : ""}${m % 60 ? (m % 60) + " 分" : ""}`.trim() : "—"; };
+    $("#s1").textContent = f(L); $("#s2").textContent = f(L.filter((e) => e.done)); document.querySelectorAll("#vw button").forEach((b) => b.classList.toggle("on", b.dataset.v === view)); if (flash) DT.replay(cv.querySelector(`[data-e="${flash}"]`) || cv, "bump", 320);
+  }
+  const step = (n) => { at = view === "day" ? add(at, n) : view === "week" ? add(at, n * 7) : new Date(at.getFullYear(), at.getMonth() + n, 1); render(); DT.replay(cv, "tab-in", 300); };
+  const setV = (v, push = true) => { view = v; DT.nav.set({ view: v === "week" ? "" : v }, push); render(); DT.replay(cv, "tab-in", 300); };
+  $("#pv").addEventListener("click", () => step(-1)); $("#nx").addEventListener("click", () => step(1)); $("#tdy").addEventListener("click", () => { at = T0; render(); DT.replay(cv, "tab-in", 300); });
+  $("#vw").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b && b.dataset.v !== view) setV(b.dataset.v); }); DT.nav.onBack.push(() => { const v = DT.nav.get("view", "week"); if (v !== view) setV(v, false); });
+  $("#mini").addEventListener("click", (e) => { const m = e.target.closest("[data-m]"), d = e.target.closest("[data-d]"); if (m) { at = new Date(at.getFullYear(), at.getMonth() + +m.dataset.m, 1); render(); } if (d) { at = new Date(+d.dataset.d); render(); DT.replay(cv, "tab-in", 300); } });
+
+  /* 点一项：小卡片里去学、改时间、移走。拖动改到别的时间，松手后 6 秒内能撤销 */
+  function card(n) { const e = EV.find((x) => x.id === +n.dataset.e), [y, m, d] = e.d.split("-").map(Number), dt = new Date(y, m - 1, d);
+    const c = DT.el(`<div class="evc" role="dialog" aria-label="${e.t}"><h4><span class="sdot ${e.c}" ${e.c === "rv" ? 'style="background:var(--primary)"' : ""}></span>${e.t}</h4><p>${NM[e.c]}，${md(dt)} 周${W[dt.getDay()]} ${hm(e.h)} 至 ${hm(e.h + e.len)}${e.s ? "<br>" + e.s : ""}</p><div class="dacts"><a class="btn btn-primary btn-xs" href="${e.go}">${e.done ? "回看" : e.c === "rv" ? "开始复习" : "去学"}</a><button type="button" class="btn btn-outline btn-xs" data-a="ed">改时间</button><button type="button" class="btn btn-ghost btn-xs" data-a="rm">移走</button></div></div>`);
+    DT.pop.open(n, c, { align: "start", onClose: () => setTimeout(() => c.remove(), 160) }); setTimeout(() => c.querySelector("a").focus({ preventScroll: true }), 30);
+    c.addEventListener("click", (v) => { const a = v.target.closest("[data-a]")?.dataset.a; if (!a) return; DT.pop.close(c); if (a === "ed") plan(e); else { const i = EV.indexOf(e); EV.splice(i, 1); render(); DT.undo(`「${e.t}」移走了`, () => { EV.splice(i, 0, e); render(e.id); }); } }); }
+  let drag = null;
+  cv.addEventListener("pointerdown", (e) => { const n = e.target.closest(".ev"); if (!n || e.button) return; const ev = EV.find((x) => x.id === +n.dataset.e); drag = { n, ev, x: e.clientX, y: e.clientY, mv: 0 }; if (e.pointerType === "mouse") n.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", (e) => { if (!drag || e.pointerType !== "mouse" || drag.ev.done) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!drag.mv && Math.hypot(dx, dy) < 5) return; drag.mv = 1; drag.n.classList.add("mv"); drag.n.style.transform = `translate(${dx}px,${dy}px)`; });
+  const drop = (e) => { if (!drag) return; const g = drag; drag = null; if (!g.mv) return card(g.n); g.n.style.pointerEvents = "none"; const r = g.n.getBoundingClientRect(), c = document.elementsFromPoint(r.left + r.width / 2, r.top + 4).find((x) => x.matches?.(".cell")); if (!c) return render(); const b = c.getBoundingClientRect(), was = [g.ev.d, g.ev.h]; g.ev.d = c.dataset.d; g.ev.h = Math.min(H1 + 1 - g.ev.len, +c.dataset.h + Math.max(0, Math.round(((r.top - b.top) / HH) * 4) / 4)); render(g.ev.id); if (was[0] !== g.ev.d || was[1] !== g.ev.h) DT.undo(`「${g.ev.t}」改到 ${hm(g.ev.h)} 了`, () => { [g.ev.d, g.ev.h] = was; render(g.ev.id); }); };
+  cv.addEventListener("pointerup", drop); cv.addEventListener("pointercancel", () => { if (drag?.mv) render(); drag = null; });
+  cv.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".ev")) { e.preventDefault(); card(e.target); } });
+  cv.addEventListener("pointerover", (e) => { cv.querySelectorAll(".cell.add").forEach((x) => x.classList.remove("add")); if (e.pointerType === "mouse" && e.target.matches(".cell") && !e.target.children.length && !drag) e.target.classList.add("add"); });
+  cv.addEventListener("pointerleave", () => cv.querySelectorAll(".cell.add").forEach((x) => x.classList.remove("add")));
+  cv.addEventListener("click", (e) => { const m = e.target.closest(".mc2"); if (m) { at = new Date(+m.dataset.d); setV("day"); } else if (e.target.matches(".cell")) { const [y, mo, d] = e.target.dataset.d.split("-").map(Number); plan(null, new Date(y, mo - 1, d), +e.target.dataset.h); } });
+
+  /* 安排或改时间 */
+  function plan(ev, d, h) {
+    const O = [["极限第 4 关：连续的定义", "calc", 1], ["导数入门十分钟 · 第 3 节", "calc", .5], ["特征值与特征向量 · 第 3 章", "linalg", 1], ["概率论基础：条件概率", "prob", 1], ["复习到期错题", "rv", .5]]; if (ev) { const [y, m, dd] = ev.d.split("-").map(Number); d = new Date(y, m - 1, dd); h = ev.h; }
+    DT.sheet({ title: ev ? `改「${ev.t}」的时间` : "安排一段学习", sub: ev ? "" : "到点会提醒你。没学成也没关系，导师会往后挪。", width: 440, foot: `<button type="button" class="btn btn-outline btn-sm" data-close>先不${ev ? "改" : "排"}</button><button type="button" class="btn btn-primary btn-sm" id="plGo">${ev ? "改好" : "放进日历"}</button>`,
+      body: `${ev ? "" : `<div><label class="flabel" for="plW">学什么</label><select class="field" id="plW" data-combo>${O.map((o) => `<option>${o[0]}</option>`).join("")}</select></div>`}<div><span class="flabel">哪天</span><button type="button" class="btn btn-outline btn-sm btn-block dp-btn" id="plD"></button></div><div><label class="flabel" for="plH">几点开始</label><select class="field" id="plH">${Array.from({ length: 56 }, (_, i) => H0 + i / 4).map((x) => `<option value="${x}" ${x === (h ?? 19) ? "selected" : ""}>${hm(x)}</option>`).join("")}</select><div class="mfg" id="plC" style="font-size:13px;margin-top:6px"></div></div><div><span class="flabel">学多久</span><div class="seg" id="plL" data-own>${[[.5, "30 分钟"], [.75, "45 分钟"], [1, "1 小时"], [2, "2 小时"]].map(([v, t]) => `<button type="button" data-v="${v}" class="${v === (ev?.len ?? 1) ? "on" : ""}">${t}</button>`).join("")}</div></div>`,
+      onOpen: (p) => { let len = ev?.len ?? 1; const pick = DT.datePick($("#plD"), { value: d || T0, onChange: () => ck() }), ck = () => { const hh = +$("#plH").value, x = EV.find((q) => q !== ev && q.d === key(pick.value) && q.h < hh + len && hh < q.h + q.len); $("#plC").innerHTML = x ? `<span style="color:var(--warn)">和「${x.t}」（${hm(x.h)} 至 ${hm(x.h + x.len)}）撞上了，也可以照样排</span>` : `学到 ${hm(hh + len)}`; };
+        $("#plL").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; len = +b.dataset.v; $("#plL").querySelectorAll("button").forEach((q) => q.classList.toggle("on", q === b)); ck(); }); $("#plH").addEventListener("change", ck); ck();
+        $("#plGo").addEventListener("click", () => { const nd = key(pick.value), nh = +$("#plH").value; at = pick.value; if (ev) { const was = [ev.d, ev.h, ev.len]; Object.assign(ev, { d: nd, h: nh, len }); p.close(); render(ev.id); DT.undo("时间改好了", () => { [ev.d, ev.h, ev.len] = was; render(ev.id); }); } else { const o = O.find((q) => q[0] === $("#plW").value) || O[0], e = { id: ++id, d: nd, h: nh, len, c: o[1], t: o[0].split("：")[0].replace("十分钟 · ", " "), s: "你排的", go: o[1] === "rv" ? "mistakes.html" : "study.html" }; EV.push(e); p.close(); if (view === "month") view = "week"; render(e.id); DT.undo("放进日历了，到点提醒你", () => { EV.splice(EV.indexOf(e), 1); render(); }); } }); } });
+  }
+  $("#addE").addEventListener("click", () => plan(null, at < T0 ? T0 : at, 19));
+
+  /* 今天的清单和图例 */
+  const OWN = [{ t: "把真题第 3 题抄进错题本", s: "自己加的，周三前" }];
+  function todo() { const L = EV.filter((e) => e.d === key(T0)).sort((a, b) => a.h - b.h).concat(OWN); $("#tN").textContent = `${L.filter((x) => x.done).length} / ${L.length}`; $("#td").innerHTML = L.map((x, i) => `<label class="${x.done ? "dn" : ""}"><input type="checkbox" data-i="${i}" ${x.done ? "checked" : ""}><span><b>${x.t}</b><small>${x.h ? `${hm(x.h)}，${Math.round(x.len * 60)} 分钟` : x.s}</small></span></label>`).join(""); $("#td")._l = L; }
+  $("#td").addEventListener("change", (e) => { const L = $("#td")._l, x = L[+e.target.dataset.i]; x.done = e.target.checked ? 1 : 0; render(x.id); if (x.done && L.every((y) => y.done)) DT.confetti(); });
+  document.querySelectorAll(".lg input").forEach((c) => c.addEventListener("change", () => { c.checked ? off.delete(c.dataset.c) : off.add(c.dataset.c); render(); }));
+  $("#sub").addEventListener("click", () => DT.dialog({ title: "订阅到手机日历", body: '<p>把这个地址加进手机自带的日历，安排变了会自己更新。只有你能看到，别发给别人。</p><div class="urlbox" style="margin-top:12px"><code>webcal://deeptutor.example/cal/lin-3f9a.ics</code><button type="button" class="copyb" data-copy="webcal://deeptutor.example/cal/lin-3f9a.ics">' + I("copy") + "复制</button></div>", actions: [{ label: "关闭" }] }));
+  render();
+</script>
 </body>
 </html>

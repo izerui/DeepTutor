@@ -1267,7 +1267,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
   return (
     <div className="mt-3 rounded-lg border border-[var(--border)] bg-[var(--card)] px-3.5 py-3 shadow-[0_1px_2px_rgba(0,0,0,0.04),0_4px_14px_rgba(0,0,0,0.04)]">
       {payload.intro || totalQuestions === 0 ? (
-        <div className="text-[12.5px] leading-snug text-[var(--muted-foreground)]">
+        <div className="text-[13px] leading-snug text-[var(--muted-foreground)]">
           {payload.intro ? (
             <InlineMarkdown content={payload.intro} />
           ) : (
@@ -1399,7 +1399,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
                 setActiveIdx((idx) => Math.min(totalQuestions - 1, idx + 1))
               }
               disabled={locked}
-              className="inline-flex items-center gap-1 rounded-xs bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <span>{t("Next question")}</span>
               <ChevronRight size={14} strokeWidth={2} />
@@ -1409,7 +1409,7 @@ const InteractiveAskUserCard = memo(function InteractiveAskUserCard({
               type="button"
               onClick={handleSubmit}
               disabled={locked}
-              className="rounded-xs bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               {totalQuestions > 1 ? t("Submit answers") : t("Submit")}
             </button>
@@ -1515,7 +1515,7 @@ const QuestionBody = memo(function QuestionBody({
                     <InlineMarkdown content={option.label} />
                   </span>
                   {option.description ? (
-                    <span className="mt-0.5 block text-[12.5px] leading-snug text-[var(--muted-foreground)]">
+                    <span className="mt-0.5 block text-[13px] leading-snug text-[var(--muted-foreground)]">
                       <InlineMarkdown content={option.description} />
                     </span>
                   ) : null}
@@ -1632,7 +1632,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
               collapsed ? "-rotate-90" : ""
             }`}
           />
-          <span className="text-[12.5px] font-medium text-[var(--muted-foreground)]">
+          <span className="text-[13px] font-medium text-[var(--muted-foreground)]">
             {t("Your answers")}
           </span>
           {collapsed && (
@@ -1648,7 +1648,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
             const value = (byId.get(q.id) ?? "").trim();
             return (
               <div key={q.id} className="space-y-0.5">
-                <div className="text-[12.5px] leading-snug text-[var(--muted-foreground)]">
+                <div className="text-[13px] leading-snug text-[var(--muted-foreground)]">
                   <InlineMarkdown content={q.prompt} />
                 </div>
                 <div className="text-[14px] font-medium leading-snug text-[var(--foreground)]">

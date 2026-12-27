@@ -155,7 +155,7 @@ export function SettingsTourOverlay() {
       {/* Highlight ring around the target. A soft outer glow + a crisp
           inner outline reads more "spotlight" than a hard cut-out. */}
       <div
-        className="absolute rounded-2xl ring-2 ring-[var(--primary)] ring-offset-2 ring-offset-transparent transition-all duration-300"
+        className="absolute rounded-lg ring-2 ring-[var(--primary)] ring-offset-2 ring-offset-transparent transition-all duration-300"
         style={{
           left: holeLeft,
           top: holeTop,
@@ -168,7 +168,7 @@ export function SettingsTourOverlay() {
 
       {/* Tooltip */}
       <div
-        className="pointer-events-auto absolute z-10 w-[340px] overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.3)] animate-fade-in"
+        className="pointer-events-auto absolute z-10 w-[340px] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-[0_24px_60px_-12px_rgba(0,0,0,0.3)] animate-fade-in"
         style={{ top: tooltipTop, left: tooltipLeft }}
         role="dialog"
         aria-labelledby="tour-title"
@@ -211,7 +211,7 @@ export function SettingsTourOverlay() {
           >
             {t(guideStep.titleKey)}
           </h2>
-          <p className="text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <p className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
             {t(guideStep.descKey)}
           </p>
         </div>
@@ -237,7 +237,7 @@ export function SettingsTourOverlay() {
           <button
             type="button"
             onClick={advanceTour}
-            className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-80"
+            className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-80"
           >
             {isLast ? t("Got it") : t("Next")}
             <ChevronRight className="h-3 w-3" />

@@ -1,14 +1,49 @@
 {
   "prototypeDir": "docs/design/prototype",
   "previewFile": "docs/design/prototype/design-preview.html",
+  "ignoreDirs": [
+    "node_modules",
+    "refs"
+  ],
   "interaction": {
-    "ignoreDelegated": ["tr", ".li", ".ctxchip", ".sec", "[id]"],
-    "settleMs": 310,
+    "settleMs": 420,
     "openers": [
-      "[data-a=add-material]", "[data-help]", "[data-a=ch-res]",
-      "[data-a=ad-user]", "[data-a=kb-new]", "[data-a=ca-new]",
-      "[data-a=nt-newnb]", "[data-a=co-newcourse]", "[data-a=ps-new]",
-      "[data-a=me]", "[data-a=ws]", "[data-a=more]", "[data-a=home-today]"
+      "#askBtn",
+      "#ntfBtn",
+      "#avBtn",
+      "#gs",
+      ".more-btn"
+    ],
+    "ignoreDelegated": [
+      "div",
+      "tr",
+      "tbody",
+      "input, textarea",
+      "input, textarea, button, [role=slider]",
+      "input, select, textarea, .tabs, [contenteditable=true], [role=radiogroup]",
+      ".set-row",
+      ".view.on",
+      ".tools",
+      ".tblwrap, .panel",
+      ".panel",
+      ".sec",
+      ".sb",
+      ".modal",
+      ".fld",
+      ".dsec",
+      ".dhead, .tutor-h, .chead",
+      ".bd",
+      "#body > *",
+      ".chk",
+      ".stp",
+      ".ord",
+      "[data-i]"
+    ],
+    "ignoreExact": [
+      "thead",
+      ".prose",
+      ".cell",
+      ".pager button.on"
     ]
   }
 }

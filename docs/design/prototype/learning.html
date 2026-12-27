@@ -3,20 +3,202 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>个性化学习 · DeepTutor 原型</title>
+<title>我的学习 · DeepTutor</title>
 <script src="assets/theme.js"></script>
 <link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/learn.css">
-<link rel="stylesheet" href="assets/interaction.css">
-<link rel="stylesheet" href="assets/study.css">
+<link rel="stylesheet" href="assets/ui.css">
+<style>
+  .kind { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; background: var(--muted-2); border: 1px solid var(--border-soft); color: var(--mfg); flex: none; }
+  .prog { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+  .prog .bar { flex: 1; }
+  .prog span { font-size: 12px; color: var(--mfg); white-space: nowrap; width: 64px; }
+  .dhero { display: flex; gap: 12px; margin-top: 12px; }
+  .dhero > div { flex: 1; background: var(--muted-2); border-radius: 8px; padding: 10px 12px; }
+  .dhero b { white-space: nowrap; display: block; font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  .dhero span { font-size: 12px; color: var(--mfg); }
+  /* 科目分组行：右边「知识点地图」打开科目概况 */
+  .grp .gl { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .grp.sel td { background: var(--accent); box-shadow: inset 3px 0 0 var(--primary); }
+  .grp .alink { font-size: 12px; }
+  /* 知识点地图：每个点是一个知识点，按单元分组 */
+  .kmap { display: grid; gap: 12px; }
+  .kmap .u { display: grid; gap: 6px; }
+  .kmap .u > span { font-size: 12px; color: var(--mfg); }
+  .kmap .ds { display: flex; flex-wrap: wrap; gap: 6px; }
+  .kd { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--border); background: var(--card); padding: 0; }
+  .kd.ok { background: var(--ok); border-color: var(--ok); }
+  .kd.now { background: var(--primary); border-color: var(--primary); }
+  .kd.due { border-color: var(--warn); box-shadow: inset 0 0 0 3px var(--card), inset 0 0 0 9px var(--warn); }
+  .kd.re { border-style: dashed; border-color: var(--fg-2); }
+  .kd:hover, .kd:focus-visible { outline: 2px solid var(--ring); outline-offset: 1px; }
+  .klg { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 12px; color: var(--mfg); margin-top: 10px; }
+  .klg span { display: inline-flex; gap: 5px; align-items: center; }
+  .klg .kd { width: 12px; height: 12px; pointer-events: none; }
+  .klg .kd.due { box-shadow: inset 0 0 0 2px var(--card), inset 0 0 0 6px var(--warn); }
+  .big-n { font-size: 20px; font-weight: 600; letter-spacing: -.02em; }
+  .knm { font-size: 13px; margin-top: 8px; min-height: 20px; color: var(--fg-2); }
+</style>
 </head>
-<body data-page="learning">
-<div id="board"><section class="page" id="pg-learning"></section><div id="toast"></div><div id="modal"></div></div>
-<script src="assets/icons.js"></script>
+<body data-page="learning" data-crumb="学习|我的学习" data-ctx="我的学习" data-state="ready" data-err="我的学习没加载出来|网络断了一下，学习进度都还在。重试一次通常就好。" data-quick="接下来学哪个|帮我排一条线代的路线">
+<div class="page">
+  <main class="pmain">
+    <div class="ph">
+      <div class="ph-t"><h1>我的学习</h1><div class="lsum"><span>在学<b>5</b></span><span>本周学了<b>3 小时 10 分</b></span><span>掌握知识点<b>9</b></span></div></div>
+      <div class="ph-act"><a class="btn btn-outline btn-sm" href="market.html"><i data-i="market"></i>去学习市场</a><button class="btn btn-primary btn-sm" id="newBtn"><i data-i="plus"></i>开始新的学习</button><button class="ib line side-toggle" aria-label="收起或展开详情"></button></div>
+    </div>
+    <div class="tabs" id="kinds" data-q="kind"><button class="on" data-k="">全部 <em>5</em></button><button data-k="路线">学习路线 <em>2</em></button><button data-k="课程">课程 <em>1</em></button><button data-k="书">书 <em>1</em></button><button data-k="资料">资料 <em>1</em></button><button data-k="完">学完的 <em>3</em></button></div>
+    <div class="toolbar" id="bar">
+      <select class="fsel" id="subj" data-f="科目" aria-label="科目"><option value="">全部科目</option><option>高等数学</option><option>线性代数</option><option>概率论</option></select>
+      <select class="fsel" id="mis" data-f="错题" aria-label="错题"><option value="">有没有错题都看</option><option value="1">有没过的错题</option></select>
+      <label class="fsearch"><i data-i="search"></i><input id="q" data-f="搜索" placeholder="搜名称或知识点" aria-label="搜索"></label>
+    </div>
+    <div class="tblwrap" data-st="ready">
+      <table class="tbl" id="tbl">
+        <thead><tr><th>名称</th><th class="hm" data-sort="p">进度</th><th class="hm">下一步</th><th class="r hm" data-sort="mis">没过的错题</th><th class="r" data-sort="d">最近学</th></tr></thead>
+        <tbody id="tb"></tbody>
+      </table>
+      <div class="tfoot" id="ft"></div>
+    </div>
+    <div class="tblwrap" data-st="empty"><div class="empty"><div class="ei"><i data-i="learning"></i></div><b>还没有在学的内容</b><p>说一个目标，导师排成学习路线；或者去学习市场挑一门别人做好的课。</p><div class="acts"><button class="btn btn-primary btn-sm" onclick="openNew()">开始新的学习</button><a class="btn btn-outline btn-sm" href="market.html">去学习市场</a></div></div></div>
+  </main>
+
+  <aside class="side detail" id="det" aria-label="详情"></aside>
+</div>
+
+<div class="modal-mask" id="newDlg" role="dialog" aria-modal="true" aria-labelledby="newT">
+  <div class="modal">
+    <div class="mh2"><h3 id="newT">开始新的学习</h3><p>说你想学什么、学到什么程度，导师来排。也可以去学习市场挑现成的。</p></div>
+    <div class="mb">
+      <div><label class="flabel" for="goal">想学什么</label><textarea class="field" id="goal" rows="3">线性代数，考研要求，从特征值开始，每天 40 分钟</textarea><div class="ferr" id="goalE"></div></div>
+      <div><span class="flabel">用什么方式学</span><div class="opts" role="radiogroup">
+        <button class="opt on" role="radio" aria-checked="true" data-l="让导师排学习路线"><b>学习路线</b><small>拆成知识点，一关一关学，答对才往下</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-l="让导师写这本书"><b>一本书</b><small>导师写成章节，适合从头读</small></button>
+        <button class="opt" role="radio" aria-checked="false" data-l="去问导师"><b>就这一个问题</b><small>直接去问导师，不排计划</small></button>
+      </div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label class="flabel" for="ns">放进科目</label><select class="field" id="ns" data-combo><option>线性代数</option><option>高等数学</option><option>概率论</option><option>新的科目…</option></select></div>
+        <div><span class="flabel">参考资料</span><label style="display:flex;gap:8px;align-items:center;height:36px;font-size:14px"><input type="checkbox" checked>用资料库里的线性代数资料</label></div></div>
+    </div>
+    <div class="mf"><button class="btn btn-outline btn-sm" data-close>先不建</button><button class="btn btn-primary btn-sm" id="newGo">让导师排学习路线</button></div>
+  </div>
+</div>
+<div class="proto" role="group" aria-label="原型状态"><span>原型状态</span><button class="on" data-s="ready">有内容</button><button data-s="empty">还没有</button></div>
+
+<script src="assets/ui.js"></script>
 <script src="assets/shell.js"></script>
-<script src="assets/data.js"></script>
-<script src="assets/study-data.js"></script>
-<script src="assets/catalog.js"></script>
-<script src="assets/pg-learning.js"></script>
+<script>
+  const I = DT.I, $ = DT.$, tb = $("#tb"), det = $("#det");
+  const ROWS = [
+    { id: "limits", g: "高等数学", c: "calc", k: "路线", ic: "route", n: "极限与连续", sub: "学习路线 · 导师排的", p: 40, ps: "第 3 / 5 关", next: "两个重要极限", mis: 2, d: 0, sp: [0, 0, 8, 12, 0, 15, 20, 0, 10, 12, 18, 0, 15, 15], tm: [24, 31, 9], last: "今天",
+      steps: [["ok", "数列极限的定义", "11 月 18 日掌握"], ["ok", "函数极限的性质", "12 月 2 日掌握"], ["now", "两个重要极限", "正在学，错 2 道"], ["", "连续的定义", "学完第 3 关后打开"], ["", "间断点的分类", ""]], from: "导师按你的目标排的", go: "study.html" },
+    { id: "course", g: "高等数学", c: "calc", k: "课程", ic: "play", n: "导数入门十分钟", sub: "课程 · 王一舟", p: 33, ps: "第 2 / 6 节", next: "导数是变化的快慢", mis: 2, d: 0.1, sp: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 10], tm: [12, 8, 0], last: "今天",
+      steps: [["ok", "从切线说起", "学完，错 1 道"], ["now", "导数是变化的快慢", "正在学"], ["", "基本求导公式", "10 分钟"], ["", "乘法和除法的导数", "12 分钟"]], from: "学习市场 · 128 人在学", go: "study.html#course" },
+    { id: "doc", g: "高等数学", c: "calc", k: "资料", ic: "file", n: "高等数学-函数与极限.md", sub: "资料 · 你导入的", p: 40, ps: "读到 40%", next: "1.3 两个重要极限", mis: 0, d: 1, sp: [0, 0, 0, 10, 0, 0, 0, 20, 0, 0, 0, 0, 15, 0], tm: [45, 0, 6], last: "昨天",
+      steps: [["ok", "1.1 映射与函数", "读完"], ["now", "1.2 函数的极限", "3 处划线"], ["", "1.3 两个重要极限", ""]], from: "资料库", go: "study.html#doc" },
+    { id: "book", g: "线性代数", c: "linalg", k: "书", ic: "book", n: "特征值与特征向量", sub: "书 · 导师写的", p: 30, ps: "第 2 / 5 章", next: "不改变方向的向量", mis: 1, d: 2, sp: [0, 0, 0, 0, 0, 10, 0, 0, 0, 20, 0, 10, 0, 0], tm: [30, 10, 5], last: "周日",
+      steps: [["ok", "矩阵在做什么", "读完"], ["now", "不改变方向的向量", "读到一半"], ["", "怎么算特征值", ""], ["", "对角化", ""], ["", "练一练", "10 道题"]], from: "导师按你的基础写的", go: "study.html#book" },
+    { id: "linroute", g: "线性代数", c: "linalg", k: "路线", ic: "route", n: "线性代数考研主线", sub: "学习路线 · 刚排好", p: 0, ps: "还没开始", next: "矩阵在做什么", mis: 0, d: 99, sp: [], tm: [0, 0, 0], last: "—",
+      steps: [["now", "矩阵在做什么", "第 1 关"], ["", "行列式", ""], ["", "特征值", ""], ["", "二次型", ""]], from: "导师 12 月 20 日排的", go: "study.html" },
+    { id: "f1", done: 1, g: "高等数学", c: "calc", k: "课程", ic: "play", n: "考研数学大纲导读", sub: "课程 · 王一舟", p: 100, ps: "学完", next: "回看", mis: 0, d: 20, sp: [], tm: [38, 0, 2], last: "12 月 2 日", steps: [["ok", "考什么", ""], ["ok", "怎么分配时间", ""]], from: "学习市场", go: "study.html#course" },
+    { id: "f2", done: 1, g: "高等数学", c: "calc", k: "路线", ic: "route", n: "函数基础", sub: "学习路线 · 导师排的", p: 100, ps: "4 / 4 关", next: "回看", mis: 0, d: 31, sp: [], tm: [52, 40, 11], last: "11 月 21 日", steps: [["ok", "映射与函数", "11 月 15 日掌握"], ["ok", "反函数和复合函数", "11 月 18 日掌握"], ["ok", "初等函数的图像", "11 月 20 日掌握"], ["ok", "综合练习", "11 月 21 日掌握"]], from: "导师排的", go: "study.html" },
+    { id: "f3", done: 1, g: "高等数学", c: "calc", k: "资料", ic: "file", n: "数列入门.pdf", sub: "资料 · 你导入的", p: 100, ps: "读完", next: "回看", mis: 0, d: 40, sp: [], tm: [60, 0, 8], last: "11 月 12 日", steps: [["ok", "全文", "读完，11 处划线"]], from: "资料库", go: "study.html#doc" },
+  ];
+  // 科目概况：知识点地图的状态 ok 掌握 / now 在学 / due 到期复习 / re 待重新评估 / 空 没学
+  const SUBJ = {
+    calc: { n: "高等数学", goal: "考研数学一，目标 120 分", next: ["接着学：两个重要极限", "study.html"], due: "3 道到期错题，先做 10 分钟", mis: 5, ok: 9, total: 24, docs: 4, chats: 11,
+      units: [["函数与极限", [["数列极限的定义", "ok"], ["函数极限的性质", "ok"], ["两个重要极限", "now"], ["无穷小的比较", "due"], ["连续的定义", ""], ["间断点的分类", ""]]],
+              ["导数与微分", [["导数的定义", "ok"], ["基本求导公式", "due"], ["四则运算求导", "re"], ["复合函数求导", ""], ["隐函数求导", ""], ["微分", ""]]],
+              ["中值定理", [["罗尔定理", "ok"], ["拉格朗日中值定理", "ok"], ["洛必达法则", "ok"], ["泰勒公式", ""], ["函数的单调性", "ok"], ["极值与最值", "ok"], ["凹凸与拐点", "ok"], ["渐近线", ""], ["曲率", ""], ["方程的根", ""], ["不等式证明", ""], ["综合题", ""]]]] },
+    linalg: { n: "线性代数", goal: "考研数学一", next: ["开始学：矩阵在做什么", "study.html"], due: "1 道到期错题", mis: 1, ok: 0, total: 14, docs: 1, chats: 3,
+      units: [["矩阵", [["矩阵在做什么", "now"], ["矩阵乘法", "re"], ["逆矩阵", ""], ["初等变换", ""]]], ["特征值", [["特征值的定义", "due"], ["怎么算特征值", ""], ["对角化", ""], ["相似矩阵", ""]]], ["二次型", [["二次型的矩阵", ""], ["正交变换", ""], ["正定", ""], ["规范形", ""], ["惯性定理", ""], ["综合题", ""]]]] },
+  };
+  const KS = { ok: "已掌握", now: "在学", due: "到期复习", re: "待重新评估", "": "还没学" };
+  function pickSubject(c, user) {
+    const x = SUBJ[c]; if (!x) return; sel = "s-" + c;
+    tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.classList.remove("sel"));
+    tb.querySelectorAll("tr.grp").forEach((tr) => tr.classList.toggle("sel", tr.dataset.g === c));
+    if (user) history.replaceState(null, "", "#s-" + c);
+    const pct = Math.round(x.ok / x.total * 100);
+    det.innerHTML = `<div class="dhead"><div class="t"><h2><span class="sdot ${c}" style="margin-right:8px"></span>${x.n}</h2><span style="display:flex;gap:6px;align-items:center"><span class="tag">科目</span><button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div><div class="m">${x.goal}</div>
+        <div class="dhero"><div><b>${x.ok} / ${x.total}</b><span>掌握的知识点 · ${pct}%</span></div><div><b>${x.mis}</b><span>没过的错题</span></div></div>
+        <div style="margin-top:14px"><a class="btn btn-primary" style="width:100%" href="${x.next[1]}">${x.next[0]}</a><a class="alink" style="display:block;margin-top:8px" href="mistakes.html">或者：${x.due}</a></div></div>
+      <div class="dsec"><h4>知识点地图<small>点一个看名字</small></h4><div class="kmap">${x.units.map(([u, ks]) => `<div class="u"><span>${u} · ${ks.filter((k) => k[1] === "ok").length} / ${ks.length}</span><div class="ds">${ks.map(([n, st]) => `<button class="kd ${st}" aria-label="${n}，${KS[st]}" data-n="${n}" data-s="${KS[st]}"></button>`).join("")}</div></div>`).join("")}</div>
+        <div class="knm" id="knm" aria-live="polite"></div>
+        <div class="klg">${Object.entries(KS).map(([k, v]) => `<span><i class="kd ${k}"></i>${v}</span>`).join("")}</div></div>
+      <div class="dsec"><h4>这个科目里的<small>在别的页里管理</small></h4><div class="kv"><span>资料</span><a class="alink" href="library.html">${x.docs} 份，去资料库</a><span>对话</span><a class="alink" href="ask.html">${x.chats} 次，去问导师</a></div></div>
+      <div class="dsec"><div class="dacts"><a class="btn btn-outline btn-xs" href="ask.html" data-ai="on">和导师聊聊这个科目</a><button class="btn btn-outline btn-xs" onclick="openNew()">在这个科目里加学习</button></div></div>`;
+    det.querySelectorAll(".kmap .kd").forEach((k) => { const show = () => (det.querySelector("#knm").textContent = `${k.dataset.n} · ${k.dataset.s}`); k.addEventListener("mouseenter", show); k.addEventListener("focus", show); k.addEventListener("click", show); });
+    if (user) DT.openSheet();
+  }
+  let sel = location.hash.slice(1);
+  const pg = DT.pager($("#ft"), { key: "learning", unit: "项", note: "学完的在「学完的」里，随时能回看", onPage: () => render() });
+  const sort = DT.sorter($("#tbl thead"), (r, k) => (k === "d" ? -r.d : r[k]), () => render());
+  const kind = () => $("#kinds .on").dataset.k;
+  function counts() { const live = ROWS.filter((r) => !r.done); document.querySelectorAll("#kinds button").forEach((b) => { const k = b.dataset.k; $("em", b).textContent = k === "完" ? ROWS.length - live.length : live.filter((r) => !k || r.k === k).length; }); }
+  function render(flash) {
+    counts();
+    const k = kind(), s = $("#subj").value, q = $("#q").value.trim(), m = $("#mis").value;
+    const all = sort(ROWS.filter((r) => (k === "完" ? r.done : !r.done && (!k || r.k === k)) && (!s || r.g === s) && (!m || r.mis) && (!q || (r.n + r.next).includes(q)))), list = pg.slice(all);
+    if (!list.find((r) => r.id === sel) && !(sel && sel.startsWith("s-") && list.find((r) => "s-" + r.c === sel))) sel = list[0]?.id;
+    let html = "", g = "";
+    list.forEach((r) => {
+      if (r.g !== g && !sort.active()) { g = r.g; html += `<tr class="grp ${"s-" + r.c === sel ? "sel" : ""}" data-g="${r.c}"><td colspan="5"><span class="gl"><span class="nm"><span class="sdot ${r.c}"></span>${g}</span><button type="button" class="alink kopen" data-g="${r.c}">知识点地图</button></span></td></tr>`; }
+      html += `<tr class="click ${r.id === sel ? "sel" : ""}" data-id="${r.id}">
+        <td><span class="nm"><span class="kind">${I(r.ic)}</span><span class="t2"><b>${r.n}</b><small>${r.sub}</small></span></span></td>
+        <td class="hm mc"><span class="prog"><span class="bar"><i style="width:${r.p}%"></i></span><span>${r.ps}</span></span></td>
+        <td class="hm">${r.next}</td><td class="r hm">${r.mis || '<span class="mfg">—</span>'}</td><td class="r nowrap">${r.last}</td></tr>`;
+    });
+    tb.innerHTML = html || `<tr><td colspan="5"><div class="empty" style="padding:40px 0"><div class="ei">${I("search")}</div><b>${q ? `没找到「${DT.esc(q)}」` : "没有符合条件的"}</b><p>换个科目或关键词试试。</p><div class="acts"><button type="button" class="btn btn-outline btn-sm" onclick="FB.clear()">清除筛选</button></div></div></td></tr>`;
+    tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.addEventListener("click", () => pick(tr.dataset.id, true)));
+    tb.querySelectorAll(".kopen").forEach((b) => b.addEventListener("click", () => pickSubject(b.dataset.g, true)));
+    sel && sel.startsWith("s-") ? pickSubject(sel.slice(2)) : pick(sel);
+    if (flash) DT.flash($(`tr[data-id="${flash}"]`, tb));
+  }
+  function pick(id, user) {
+    sel = id; const r = ROWS.find((x) => x.id === id); if (!r) { det.innerHTML = ""; return; }
+    tb.querySelectorAll("tr[data-id]").forEach((tr) => tr.classList.toggle("sel", tr.dataset.id === id));
+    if (user) history.replaceState(null, "", "#" + id);
+    det.innerHTML = `<div class="dhead"><div class="t"><h2>${r.n}</h2><span style="display:flex;gap:6px;align-items:center"><span class="tag">${r.k === "路线" ? "学习路线" : r.k}</span><button class="ib dclose" aria-label="关闭">${I("close")}</button></span></div><div class="m"><span class="nm" style="display:inline-flex;gap:6px;align-items:center"><span class="sdot ${r.c}"></span>${r.g}</span> · ${r.from}</div>
+        <div class="dhero"><div><b>${r.p}%</b><span>${r.ps}</span></div><div><b>${r.mis}</b><span>没过的错题</span></div><div><b ${r.last.length > 4 ? 'style="font-size:15px;line-height:30px"' : ""}>${r.last}</b><span>最近学</span></div></div>
+        <div style="display:flex;gap:8px;margin-top:14px"><a class="btn btn-primary" style="flex:1" href="${r.go}">${r.done ? "回看一遍" : `${r.p ? "接着学" : "开始学"}：${r.next}`}</a></div></div>
+      <div class="dsec">${r.sp.some(Boolean) ? `<h4>近 14 天<small>共 ${r.sp.reduce((a, b) => a + b)} 分钟</small></h4><div class="spark">${r.sp.map((v, i) => `<i style="height:${(v / Math.max(...r.sp)) * 100}%" data-tip="${i === 13 ? "今天" : `12 月 ${9 + i} 日`}：${v ? v + " 分钟" : "没学"}"></i>`).join("")}</div><div class="spark-x"><span>12-09</span><span>今天</span></div></div><div class="dsec">` : ""}<h4>${r.k === "资料" ? "章节" : r.k === "课程" ? "小节" : r.k === "书" ? "章" : "关卡"}<small>答对 3 道算掌握</small></h4><div class="path">${r.steps.map((s, i) => `<div><span class="pd ${s[0]}">${s[0] === "ok" ? I("check") : i + 1}</span><span><b>${s[1]}</b>${s[2] ? `<small>${s[2]}</small>` : ""}</span><span class="e">${s[0] === "now" ? "当前" : ""}</span></div>`).join("")}</div></div>
+      ${r.tm.some(Boolean) ? `<div class="dsec"><h4>时间花在哪<small>共 ${r.tm.reduce((a, b) => a + b)} 分钟</small></h4><div class="tl10">${r.tm.map((v, i) => (v ? `<i style="flex:${v};background:var(${["--s-calc", "--s-linalg", "--s-prob"][i]})"></i>` : "")).join("")}</div><div class="tl-l">${["读和看", "做题", "问导师"].map((n, i) => `<span><i style="background:var(${["--s-calc", "--s-linalg", "--s-prob"][i]})"></i>${n}<b>${r.tm[i]} 分</b></span>`).join("")}</div></div>` : ""}
+      <div class="dsec"><h4>这里面的<small>在别的页里管理</small></h4>
+        <div class="kv"><span>错题</span><a class="alink" href="mistakes.html">${r.mis} 道没过，去错题本</a><span>笔记</span><a class="alink" href="library.html#notes">3 条，去资料库</a><span>对话</span><a class="alink" href="ask.html">2 次，去问导师</a></div></div>
+      <div class="dsec" data-ai="on"><h4>用它做点什么</h4><div class="dacts"><button class="btn btn-outline btn-xs" data-k="quiz">出几道题</button><button class="btn btn-outline btn-xs" data-k="card">做记忆卡片</button><button class="btn btn-outline btn-xs" data-k="map">画思维导图</button>${r.k === "路线" && !r.done ? '<button class="btn btn-outline btn-xs" data-k="adj">调整路线</button>' : ""}</div></div>
+      <div class="dsec"><div class="dacts"><button class="btn btn-ghost btn-xs" data-k="fin">${r.done ? "放回在学" : "标成学完"}</button><button class="btn btn-ghost btn-xs" data-k="rm">移出我的学习</button></div></div>`;
+    const A = {
+      quiz: () => DT.task(`给「${r.n}」出题`, { done: "5 道题出好了，在错题本的练习卷里", href: "mistakes.html#paper" }),
+      card: () => DT.task(`把「${r.n}」做成记忆卡片`, { done: "12 张记忆卡片做好了，在笔记本里", href: "library.html#notes" }),
+      map: () => DT.task(`给「${r.n}」画思维导图`, { done: "思维导图画好了，在笔记本里", href: "library.html#notes" }),
+      adj: () => DT.sheet({ title: "调整路线", sub: `说说想怎么改，导师重排「${r.next}」后面的关。学过的不动。`, body: '<div><label class="flabel" for="aj">想怎么改</label><textarea class="field" id="aj" rows="4" placeholder="比如：每关短一点；洛必达提前；间断点先跳过"></textarea></div><div><span class="flabel">每天学多久</span><div class="seg"><button type="button">20 分钟</button><button type="button" class="on">40 分钟</button><button type="button">1 小时</button></div></div>', foot: '<button type="button" class="btn btn-outline btn-sm" data-close>先不改</button><button type="button" class="btn btn-primary btn-sm" id="ajGo">让导师重排</button>', onOpen: (d) => $("#ajGo", d.el).addEventListener("click", () => { const t = $("#aj", d.el); if (!t.value.trim()) { t.focus(); DT.replay(t, "nudge", 340); return; } d.close(); DT.task(`重排「${r.n}」`, { done: "路线重排好了，后面 2 关变了" }); }) }),
+      // 能撤销的直接做：这一行去了别处，6 秒内点「撤销」原样放回
+      fin: () => { const was = r.done; r.done = was ? 0 : 1; render(); DT.undo(was ? `「${r.n}」放回在学了` : `「${r.n}」标成学完了`, () => { r.done = was; sel = r.id; render(r.id); }); if (!was) DT.confetti(); },
+      rm: () => { const i = ROWS.indexOf(r); ROWS.splice(i, 1); render(); DT.undo(`移出了「${r.n}」，学习记录还在`, () => { ROWS.splice(i, 0, r); sel = r.id; render(r.id); }); },
+    };
+    det.querySelectorAll("[data-k]").forEach((b) => b.addEventListener("click", () => A[b.dataset.k]()));
+    if (user) DT.openSheet();
+  }
+  document.querySelectorAll("#kinds button").forEach((b) => b.addEventListener("click", () => { document.querySelectorAll("#kinds button").forEach((x) => x.classList.toggle("on", x === b)); pg.reset(); render(); }));
+  window.FB = DT.filters($("#bar"), () => { pg.reset(); render(); });
+  // 新建
+  const dlg = $("#newDlg"), go = $("#newGo");
+  window.openNew = () => DT.openModal(dlg, { onClose: () => location.hash === "#new" && DT.nav.hash("") });
+  $("#newBtn").addEventListener("click", openNew);
+  dlg.querySelectorAll(".opt").forEach((o) => o.addEventListener("click", () => { dlg.querySelectorAll(".opt").forEach((x) => { x.classList.toggle("on", x === o); x.setAttribute("aria-checked", x === o); }); go.textContent = o.dataset.l; }));
+  $("#goal").addEventListener("input", () => { $("#goalE").textContent = ""; $("#goal").removeAttribute("aria-invalid"); });
+  go.addEventListener("click", () => {
+    const v = $("#goal").value.trim(); if (!v) { $("#goalE").textContent = "先写一句想学什么，越具体排得越准"; $("#goal").setAttribute("aria-invalid", "true"); $("#goal").focus(); return; }
+    if (go.textContent === "去问导师") { location.href = "ask.html"; return; }
+    const book = go.textContent.includes("书"), n = v.split(/[，,。]/)[0].slice(0, 14), g = $("#ns").value.startsWith("新") ? "线性代数" : $("#ns").value; DT.closeModal(dlg);
+    DT.task(`${book ? "写" : "排"}「${n}」${book ? "这本书" : "的学习路线"}`, { dur: 7000, done: `「${n}」${book ? "写好了第 1 章" : "排好了"}，在我的学习里`, href: "learning.html" }); NEW = { n, g, book };
+  });
+  // 排好时如果还在这一页：新的一行直接出现，闪一下
+  let NEW = null;
+  document.addEventListener("dt:taskdone", () => { if (!NEW) return; const x = NEW; NEW = null; ROWS.push({ id: "n" + Date.now(), g: x.g, c: { 高等数学: "calc", 线性代数: "linalg", 概率论: "prob" }[x.g], k: x.book ? "书" : "路线", ic: x.book ? "book" : "route", n: DT.esc(x.n), sub: x.book ? "书 · 导师刚写的" : "学习路线 · 刚排好", p: 0, ps: "还没开始", next: "第 1 " + (x.book ? "章" : "关"), mis: 0, d: 98, sp: [], tm: [0, 0, 0], last: "—", steps: [["now", "第一步：摸清基础", "先做 3 道题"], ["", "核心概念", ""], ["", "综合练习", ""]], from: "导师刚排的", go: "study.html" }); ROWS.sort((a, b) => ["calc", "linalg", "prob"].indexOf(a.c) - ["calc", "linalg", "prob"].indexOf(b.c)); sel = ROWS.find((r) => r.n === DT.esc(x.n)).id; render(sel); });
+  if (sel === "new") { sel = ""; openNew(); }
+  // 已在本页时（比如从 ⌘K 点「开始新的学习」）只有地址尾巴变，页面不重新打开
+  window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h === "new") openNew(); else if (ROWS.some((r) => r.id === h)) { sel = h; render(); } });
+  render();
+</script>
 </body>
 </html>

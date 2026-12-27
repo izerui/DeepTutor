@@ -47,7 +47,7 @@ export default function SpaceMain({
         </div>
       )}
       {['/space/skills', '/space/mcp'].includes(pathname) && (
-        <div className="mb-5 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[14px] text-[var(--muted-foreground)]">
+        <div className="mb-5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 py-3 text-[14px] text-[var(--muted-foreground)]">
           <ResourceLibraryNote />
         </div>
       )}

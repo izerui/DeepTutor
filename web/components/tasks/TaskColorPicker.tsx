@@ -118,7 +118,7 @@ function ColorPanel({
       role="dialog"
       aria-label={t('tasks.colors')}
       style={{ boxShadow: 'var(--shadow-raised)' }}
-      className="absolute left-0 top-full z-50 mt-2 w-[min(320px,calc(100vw-48px))] overflow-hidden rounded-2xl border border-border/70 bg-popover text-foreground backdrop-blur-xl md:left-auto md:right-0"
+      className="absolute left-0 top-full z-50 mt-2 w-[min(320px,calc(100vw-48px))] overflow-hidden rounded-lg border border-border/70 bg-popover text-foreground backdrop-blur-xl md:left-auto md:right-0"
     >
       <div className="flex items-center justify-between px-4 pb-3 pt-4">
         <h2 className="text-[13px] font-semibold">{t('tasks.colors')}</h2>
@@ -239,7 +239,7 @@ function ColorPanel({
           type="button"
           disabled={busy || !validHex || !changed}
           onClick={() => onSave(draft, onClose)}
-          className="rounded-sm bg-action px-3.5 py-1.5 text-xs font-medium text-action-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 disabled:opacity-40"
+          className="rounded-sm bg-primary px-3.5 py-1.5 text-xs font-medium text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-2 disabled:opacity-40"
         >
           {t('kanban.save')}
         </button>

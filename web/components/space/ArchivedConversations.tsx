@@ -58,7 +58,7 @@ export default function ArchivedConversations({
 
   if (archiveCount(buckets) === 0) {
     return (
-      <p className="px-2 py-6 text-center text-[12.5px] text-[var(--muted-foreground)]">
+      <p className="px-2 py-6 text-center text-[13px] text-[var(--muted-foreground)]">
         {t("Nothing is archived yet.")}
       </p>
     );

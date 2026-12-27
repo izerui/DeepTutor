@@ -176,7 +176,7 @@ export function SettingSection({
   children: React.ReactNode;
 }) {
   return (
-    <section className="mb-5 rounded-3xl border border-[var(--border)] bg-[var(--card)] px-5 pb-1.5 pt-5 sm:px-6">
+    <section className="mb-5 rounded-lg border border-[var(--border)] bg-[var(--card)] px-5 pb-1.5 pt-5 sm:px-6">
       <header className="mb-1">
         <h2 className="text-[15px] font-semibold tracking-tight text-[var(--foreground)]">
           {title}

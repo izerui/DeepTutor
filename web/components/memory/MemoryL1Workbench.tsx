@@ -147,7 +147,7 @@ export default function MemoryL1Workbench({
 
       <div className="grid min-h-0 flex-1 grid-cols-[180px_minmax(0,1fr)] gap-4">
         {/* Left rail */}
-        <aside className="min-h-0 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-2">
+        <aside className="min-h-0 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-2">
           <ul className="space-y-0.5">
             {L1_NAV.map(({ key, icon: Icon, label }) => {
               const active = key === surface;
@@ -162,7 +162,7 @@ export default function MemoryL1Workbench({
                       setFocusRef(null);
                     }}
                     className={
-                      "flex w-full items-center gap-2 rounded-xs px-2 py-1.5 text-left text-[12.5px] transition " +
+                      "flex w-full items-center gap-2 rounded-xs px-2 py-1.5 text-left text-[13px] transition " +
                       (active
                         ? "bg-[var(--muted)] text-[var(--foreground)]"
                         : "text-[var(--muted-foreground)] hover:bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] hover:text-[var(--foreground)]")
@@ -189,7 +189,7 @@ export default function MemoryL1Workbench({
         </aside>
 
         {/* Center: snapshot / changes / kb-queries preview */}
-        <section className="min-h-0 overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+        <section className="min-h-0 overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">
           <L1View
             surface={surface}
             onSurfaceChange={(s) => {
@@ -259,7 +259,7 @@ function LayerSwitcher({ t }: { t: (k: string) => string }) {
 
 function Breadcrumb({ label, t }: { label: string; t: (k: string) => string }) {
   return (
-    <div className="flex items-center gap-2 text-[12.5px]">
+    <div className="flex items-center gap-2 text-[13px]">
       <Link
         href="/memory"
         className="inline-flex items-center gap-1 rounded-xs px-2 py-1 text-[var(--muted-foreground)] transition hover:bg-[var(--muted)] hover:text-[var(--foreground)]"

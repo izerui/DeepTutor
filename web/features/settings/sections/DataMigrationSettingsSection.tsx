@@ -351,7 +351,7 @@ export default function DataMigrationSettingsSection() {
             <button
               disabled={preview.blockers.length > 0}
               onClick={() => void run('migrate')}
-              className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-3 py-2 text-sm text-[var(--action-foreground)] disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3 py-2 text-sm text-[var(--primary-foreground)] disabled:opacity-40"
             >
               <FolderInput size={14} />
               {text('Migrate these data', '迁移以上数据')}

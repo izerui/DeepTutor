@@ -13,7 +13,7 @@ export default function CodeBlock({ block }: CodeBlockProps) {
   const explanation = String(block.payload?.explanation || "");
   const fenced = `\`\`\`${language}\n${code}\n\`\`\``;
   return (
-    <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
+    <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm">
       <MarkdownRenderer content={fenced} variant="default" />
       {explanation && (
         <p className="mt-2 text-xs text-[var(--muted-foreground)]">

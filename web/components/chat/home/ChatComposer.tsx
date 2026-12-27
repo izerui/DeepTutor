@@ -153,7 +153,7 @@ function CapMenuItem({
           className="shrink-0 text-[var(--muted-foreground)]"
         />
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--muted-foreground)]">
+          <div className="truncate text-[13px] font-medium leading-snug text-[var(--muted-foreground)]">
             {t(cap.label)}
           </div>
           <div className="text-[12px] leading-snug text-[var(--muted-foreground)]">
@@ -177,7 +177,7 @@ function CapMenuItem({
         className={`shrink-0 ${selected ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
       />
       <div className="min-w-0 flex-1">
-        <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--foreground)]">
+        <div className="truncate text-[13px] font-medium leading-snug text-[var(--foreground)]">
           {t(cap.label)}
         </div>
         <div className="truncate text-[12px] leading-snug text-[var(--muted-foreground)]">
@@ -225,8 +225,8 @@ const SEND_STATE_CLASS: Record<SendState, string> = {
   blocked:
     "bg-[color-mix(in_srgb,var(--muted-foreground)_30%,transparent)] text-[var(--foreground)] hover:bg-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]",
   ready:
-    "bg-[var(--action)] text-[var(--action-foreground)] ring-[3px] ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] hover:-translate-y-px hover:ring-[5px]",
-  streaming: "bg-[var(--action)] text-[var(--action-foreground)]",
+    "bg-[var(--primary)] text-[var(--primary-foreground)] ring-[3px] ring-[color-mix(in_srgb,var(--primary)_18%,transparent)] hover:-translate-y-px hover:ring-[5px]",
+  streaming: "bg-[var(--primary)] text-[var(--primary-foreground)]",
 };
 
 export default memo(function ChatComposer({
@@ -1428,7 +1428,7 @@ export default memo(function ChatComposer({
 
       <div className="relative">
         <div
-          className={`${styles.surface} relative rounded-4xl border bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.025),0_10px_28px_-10px_rgba(0,0,0,0.08)] transition-colors ${
+          className={`${styles.surface} relative rounded-lg border bg-[var(--card)] shadow-[0_1px_2px_rgba(0,0,0,0.025),0_10px_28px_-10px_rgba(0,0,0,0.08)] transition-colors ${
             dragging
               ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_3%,transparent)]"
               : "border-[color-mix(in_srgb,var(--border)_55%,transparent)]"
@@ -1440,7 +1440,7 @@ export default memo(function ChatComposer({
           data-drag-counter={dragCounter.current}
         >
           {dragging && (
-            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-4xl border-2 border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]">
+            <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center rounded-lg border-2 border-dashed border-[color-mix(in_srgb,var(--primary)_50%,transparent)] bg-[color-mix(in_srgb,var(--primary)_4%,transparent)]">
               <div className="flex flex-col items-center gap-1 text-[var(--primary)]">
                 <Paperclip size={22} strokeWidth={1.6} />
                 <span className="text-[13px] font-medium">
@@ -1615,7 +1615,7 @@ export default memo(function ChatComposer({
                                   className={`shrink-0 ${loopSelected ? "text-[var(--primary)]" : "text-[var(--muted-foreground)]"}`}
                                 />
                                 <div className="min-w-0 flex-1">
-                                  <div className="truncate text-[12.5px] font-medium leading-snug text-[var(--foreground)]">
+                                  <div className="truncate text-[13px] font-medium leading-snug text-[var(--foreground)]">
                                     {t("More Capabilities")}
                                   </div>
                                   <div className="truncate text-[12px] leading-snug text-[var(--muted-foreground)]">

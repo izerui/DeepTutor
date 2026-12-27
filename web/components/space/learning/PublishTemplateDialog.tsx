@@ -494,7 +494,7 @@ export function PublishTemplateDialog({
             <button
               type="button"
               onClick={() => onPublished(published.template)}
-              className="inline-flex h-9 items-center rounded-sm bg-[var(--action)] px-4 text-sm font-medium text-[var(--action-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
+              className="inline-flex h-9 items-center rounded-sm bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2"
             >
               {t("Close")}
             </button>
@@ -523,7 +523,7 @@ export function PublishTemplateDialog({
                 type="button"
                 onClick={() => void submit()}
                 disabled={!canSubmit}
-                className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 text-sm font-medium text-[var(--action-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 disabled:opacity-50"
+                className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 disabled:opacity-50"
               >
                 {busy ? (
                   <Loader2 aria-hidden className="h-4 w-4 animate-spin" />

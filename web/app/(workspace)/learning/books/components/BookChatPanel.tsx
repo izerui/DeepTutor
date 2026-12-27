@@ -567,7 +567,7 @@ export default function BookChatPanel({
 
   return (
     <aside
-      className="relative my-4 mr-4 ml-1 flex h-[calc(100%-2rem)] max-w-[calc(100%-2rem)] shrink-0 flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)]"
+      className="relative my-4 mr-4 ml-1 flex h-[calc(100%-2rem)] max-w-[calc(100%-2rem)] shrink-0 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]"
       style={{ width }}
     >
       <div className="absolute inset-y-0 left-0 z-10 flex w-2">
@@ -613,7 +613,7 @@ export default function BookChatPanel({
             {t("Page tutor")}
           </div>
           {page?.title && (
-            <div className="truncate text-[12.5px] text-[var(--muted-foreground)]">
+            <div className="truncate text-[13px] text-[var(--muted-foreground)]">
               {t("Context")}: {page.title}
             </div>
           )}
@@ -647,7 +647,7 @@ export default function BookChatPanel({
       >
           {book && page && book.can_edit !== false && onBookChanged && <BookEditReview key={`${book.id}:${page.id}`} bookId={book.id} pageId={page.id} revision={book.revision || 1} refreshKey={busy} onChanged={onBookChanged} />}
         {messages.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--background)] p-4 text-[13.5px] leading-relaxed text-[var(--muted-foreground)]">
+          <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--background)] p-4 text-[14px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "Ask a question about this page. The current chapter content is sent to the assistant automatically.",
             )}
@@ -671,7 +671,7 @@ export default function BookChatPanel({
                 <div
                   className={
                     m.role === "user"
-                      ? "max-w-[85%] rounded-2xl bg-[var(--bubble-user)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
+                      ? "max-w-[85%] rounded-lg bg-[var(--bubble-user)] px-3.5 py-2.5 text-[14px] leading-relaxed text-[var(--foreground)]"
                       : "min-w-0 flex-1 text-[14px] leading-relaxed text-[var(--foreground)]"
                   }
                 >
@@ -753,7 +753,7 @@ export default function BookChatPanel({
         {attachmentError && (
           <div className="mb-2 text-[12px] text-[var(--destructive)]">{attachmentError}</div>
         )}
-        <div className="rounded-3xl border border-[var(--border)] bg-[var(--card)] px-2.5 pb-2 pt-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] focus-within:border-[var(--ring)]">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-2.5 pb-2 pt-1.5 shadow-[0_1px_3px_rgba(0,0,0,0.05)] focus-within:border-[var(--ring)]">
           <textarea
             value={input}
             onChange={(e) => setInput(e.target.value)}
@@ -786,7 +786,7 @@ export default function BookChatPanel({
                 written rather than only named in the header. */}
             {page && (
               <span
-                className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-[var(--muted)] px-2.5 py-1 text-[12.5px] text-[var(--foreground)]"
+                className="inline-flex min-w-0 items-center gap-1.5 rounded-full bg-[var(--muted)] px-2.5 py-1 text-[13px] text-[var(--foreground)]"
                 title={t("This page is sent with every question")}
               >
                 <FileText className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
@@ -803,7 +803,7 @@ export default function BookChatPanel({
                 !page
               }
               aria-label={t("Send")}
-              className="ml-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--action)] text-[var(--action-foreground)] transition-opacity disabled:opacity-40"
+              className="ml-auto inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] transition-opacity disabled:opacity-40"
             >
               {busy ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

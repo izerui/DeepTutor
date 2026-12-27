@@ -51,11 +51,11 @@ export function SubjectStudy({ state, courseId }: { state: CourseState | null; c
   }, [path, current]);
 
   if (!path)
-    return <p className="rounded-2xl border border-dashed border-[var(--border)] p-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("This subject has no Mastery Path yet")}</p>;
+    return <p className="rounded-lg border border-dashed border-[var(--border)] p-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("This subject has no Mastery Path yet")}</p>;
   if (!current)
     return (
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-6 text-center">
-        <p className="font-serif text-[18px] font-semibold">{t("Every level is mastered")}</p>
+      <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-6 text-center">
+        <p className="text-[18px] font-semibold">{t("Every level is mastered")}</p>
         <p className="mt-2 text-[13px] text-[var(--muted-foreground)]">{t("Passed levels come back on their review dates.")}</p>
       </div>
     );
@@ -85,9 +85,9 @@ export function SubjectStudy({ state, courseId }: { state: CourseState | null; c
   };
   return (
     <div className="space-y-4">
-      <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+      <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <p className="font-serif text-[20px] font-bold">
+          <p className="text-[20px] font-semibold">
             {t("Level {{n}} · {{name}}", { n: current.ordinal, name: current.name })}
           </p>
           <span className="rounded-full bg-[var(--warning-surface)] px-2 py-0.5 text-[12px] text-[var(--warning-foreground)]">{t("Learning")}</span>
@@ -99,12 +99,12 @@ export function SubjectStudy({ state, courseId }: { state: CourseState | null; c
         </div>
         <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">{current.module_name}</p>
         {error ? <p role="alert" className="mt-3 text-[13px] text-[var(--destructive)]">{error}</p> : null}
-        {!steps && !error ? <div aria-busy="true" className="mt-4 h-40 animate-pulse rounded-xl bg-[var(--inset)]" /> : null}
+        {!steps && !error ? <div aria-busy="true" className="mt-4 h-40 animate-pulse rounded-lg bg-[var(--inset)]" /> : null}
         {steps ? (
           steps.steps.length ? (
             <ol className="mt-4 space-y-2">
               {steps.steps.map((step, index) => (
-                <li key={`${step.kind}-${index}`} className="flex items-start gap-3 rounded-xl bg-[var(--inset)] px-3.5 py-3">
+                <li key={`${step.kind}-${index}`} className="flex items-start gap-3 rounded-lg bg-[var(--inset)] px-3.5 py-3">
                   <span aria-hidden="true" className={`mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full text-[12px] ${STEP_TONE[step.status]}`}>
                     {step.status === "done" ? "✓" : step.status === "warn" ? "!" : index + 1}
                   </span>
@@ -125,7 +125,7 @@ export function SubjectStudy({ state, courseId }: { state: CourseState | null; c
         {steps?.pending ? (
           <p className="mt-3 text-[12px] text-[var(--muted-foreground)]">{t("A question is waiting for your answer in the session.")}</p>
         ) : null}
-        <button type="button" onClick={continueStudy} className="mt-4 rounded-sm bg-[var(--action)] px-5 py-2.5 text-[13px] font-medium text-[var(--action-foreground)]">
+        <button type="button" onClick={continueStudy} className="mt-4 rounded-sm bg-[var(--primary)] px-5 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)]">
           {t("Continue studying")}
         </button>
       </div>
@@ -184,11 +184,11 @@ export function SubjectReview({
     <div className="space-y-4">
       <p className="text-[12px] text-[var(--muted-foreground)]">{t("Comes back on a forgetting curve: answer it right and the next review moves further out.")}</p>
       {paths.map(({ path, rows, dueCount }) => (
-        <section key={path.path_id} className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <section key={path.path_id} className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-[14px] font-semibold">{t("Levels to review on {{name}}", { name: path.name })}</p>
             {dueCount ? (
-              <Link href={masterySessionRoute(path.path_id, "review", courseId)} className="rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]">
+              <Link href={masterySessionRoute(path.path_id, "review", courseId)} className="rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] text-[var(--primary-foreground)]">
                 {t("Review {{count}} levels", { count: dueCount })}
               </Link>
             ) : null}
@@ -212,12 +212,12 @@ export function SubjectReview({
           </ul>
         </section>
       ))}
-      {questions === null ? <div aria-busy="true" className="h-24 animate-pulse rounded-2xl bg-[var(--inset)]" /> : null}
+      {questions === null ? <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--inset)]" /> : null}
       {questions && questions.length > 0 ? (
-        <section className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <section className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-[14px] font-semibold">{t("Questions due in this subject")}</p>
-            <Link href={practiceRoute(new URLSearchParams({ course: courseId }))} className="rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]">
+            <Link href={practiceRoute(new URLSearchParams({ course: courseId }))} className="rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] text-[var(--primary-foreground)]">
               {t("Review {{count}} questions", { count: questions.length })}
             </Link>
           </div>
@@ -230,7 +230,7 @@ export function SubjectReview({
           </ul>
         </section>
       ) : null}
-      {empty ? <p className="rounded-2xl border border-dashed border-[var(--border)] p-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("Nothing is due for review in this subject.")}</p> : null}
+      {empty ? <p className="rounded-lg border border-dashed border-[var(--border)] p-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("Nothing is due for review in this subject.")}</p> : null}
     </div>
   );
 }
@@ -257,17 +257,17 @@ export function SubjectMistakes({ courseId, state }: { courseId: string; state?:
         <p className="text-[12px] text-[var(--muted-foreground)]">{t("A mistake is closed when a review answers it right.")}</p>
         <Link
           href={practiceRoute(new URLSearchParams({ course: courseId, tab: "mistakes" }))}
-          className="shrink-0 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)]"
+          className="shrink-0 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] text-[var(--primary-foreground)]"
         >
           {t("Work on them in Practice")}
         </Link>
       </div>
-      {rows === null ? <div aria-busy="true" className="h-24 animate-pulse rounded-2xl bg-[var(--inset)]" /> : null}
+      {rows === null ? <div aria-busy="true" className="h-24 animate-pulse rounded-lg bg-[var(--inset)]" /> : null}
       {rows && !rows.length ? (
-        <p className="rounded-2xl border border-dashed border-[var(--border)] p-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("No open mistakes in this subject yet.")}</p>
+        <p className="rounded-lg border border-dashed border-[var(--border)] p-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("No open mistakes in this subject yet.")}</p>
       ) : null}
       {rows?.map((entry) => (
-        <div key={entry.id} className="rounded-2xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div key={entry.id} className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-4">
           <p className="text-[14px] font-medium">{plain(entry.question)}</p>
           {entry.ai_judgment ? (
             <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">{t("Why it was wrong: {{reason}}", { reason: plain(entry.ai_judgment) })}</p>

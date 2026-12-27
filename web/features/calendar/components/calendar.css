@@ -47,7 +47,7 @@
   border-radius: 8px !important;
   background: var(--card) !important;
   box-shadow: inset 0 0 0 1px var(--border);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 .dt-cal-step {
@@ -83,7 +83,7 @@
   margin-left: 8px;
   padding: 0 16px 0 13px !important;
   border-radius: 8px !important;
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 .dt-calendar button,
@@ -163,7 +163,7 @@
   flex: 0 0 248px;
   padding: 0 2px 4px 0;
   overflow-y: auto;
-  font-size: 13.5px;
+  font-size: 14px;
   scrollbar-width: thin;
 }
 .dt-cal-main {
@@ -230,7 +230,7 @@ button.dt-cal-rail-link {
   display: flex;
   align-items: flex-start;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--muted-foreground);
   margin-top: 6px;
@@ -1009,7 +1009,7 @@ button.dt-cal-rail-link {
   width: 100%;
 }
 .dt-cal-editor .dt-cal-title-input {
-  font-size: 19px !important;
+  font-size: 18px !important;
   font-weight: 500;
   border: 0 !important;
   padding: 4px 0 !important;
@@ -1371,7 +1371,7 @@ button.dt-cal-rail-link {
   align-items: center;
   gap: 7px;
   padding: 0 8px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
   cursor: pointer;
 }
@@ -1412,7 +1412,7 @@ button.dt-cal-rail-link {
 .dt-cal-editor.is-quick .dt-cal-inline-select {
   padding-right: 22px;
   color: var(--muted-foreground);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .dt-cal-field-row > .dt-cal-inline-select {
   margin-left: -8px;
@@ -1441,7 +1441,7 @@ button.dt-cal-rail-link {
   padding: 8px 10px;
   gap: 8px;
   border-radius: 8px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .dt-cal-repeat-line {
@@ -1477,7 +1477,7 @@ button.dt-cal-rail-link {
   padding: 0 4px 0 9px;
   border-radius: 999px;
   background: var(--secondary);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .dt-cal-reminder-chip button {
   display: grid;
@@ -1495,7 +1495,7 @@ button.dt-cal-rail-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .dt-cal-editor.is-quick .dt-cal-reminder-add input {
@@ -1510,7 +1510,7 @@ button.dt-cal-rail-link {
   height: 26px;
   padding: 0 8px;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .dt-cal-reminder-add button:hover,
@@ -1522,10 +1522,10 @@ button.dt-cal-rail-link {
   flex-direction: row;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .dt-cal-editor-error {
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .dt-cal-editor.is-quick .dt-cal-editor-footer {
   margin-top: 4px;
@@ -1668,7 +1668,7 @@ button.dt-cal-rail-link {
   border-radius: 12px;
   background: var(--inset);
   color: var(--foreground);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .dt-cal-readonly-note svg {

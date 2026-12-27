@@ -126,7 +126,7 @@ export default function McpAdminRegistry() {
                   type="button"
                   onClick={mcp.startAdding}
                   disabled={mcp.saving}
-                  className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3.5 py-2 text-[13px] font-medium text-[var(--foreground)] transition-colors hover:bg-[var(--muted)] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   {t("Add server")}

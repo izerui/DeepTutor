@@ -21,7 +21,7 @@ export type TutorFaceKind =
 type Eyes = "pill" | "white" | "round" | "side" | "dot";
 
 const FACES: Record<TutorFaceKind, { color: string; eyes: Eyes }> = {
-  tutor: { color: "#1F1E1C", eyes: "white" },
+  tutor: { color: "#1B1816", eyes: "white" },
   solve: { color: "#F2B49B", eyes: "pill" },
   guide: { color: "#C8C2E8", eyes: "round" },
   quiz: { color: "#CADBCF", eyes: "pill" },
@@ -41,7 +41,7 @@ export function faceColor(kind: TutorFaceKind): string {
 }
 
 /** Ink on a face colour: the colours stay light in both themes, so the ink stays dark. */
-export const FACE_INK = "#3C3A35";
+export const FACE_INK = "#413C38";
 
 /** Stable face for an arbitrary key (a subject id, a title…). */
 export function faceForKey(key: string): TutorFaceKind {
@@ -58,8 +58,8 @@ function EyesSvg({ eyes }: { eyes: Eyes }) {
     case "pill":
       return (
         <>
-          <rect x="13.2" y="13.5" width="4.6" height="10" rx="2.3" fill="#1B1B1A" />
-          <rect x="22.2" y="13.5" width="4.6" height="10" rx="2.3" fill="#1B1B1A" />
+          <rect x="13.2" y="13.5" width="4.6" height="10" rx="2.3" fill="#1D1A18" />
+          <rect x="22.2" y="13.5" width="4.6" height="10" rx="2.3" fill="#1D1A18" />
           <circle cx="15" cy="16" r="1" fill="#fff" />
           <circle cx="24" cy="16" r="1" fill="#fff" />
         </>
@@ -76,15 +76,15 @@ function EyesSvg({ eyes }: { eyes: Eyes }) {
         <>
           <circle cx="15" cy="18" r="4.4" fill="#fff" />
           <circle cx="25" cy="18" r="4.4" fill="#fff" />
-          <circle cx="16" cy="18.6" r="2.2" fill="#1B1B1A" />
-          <circle cx="26" cy="18.6" r="2.2" fill="#1B1B1A" />
+          <circle cx="16" cy="18.6" r="2.2" fill="#1D1A18" />
+          <circle cx="26" cy="18.6" r="2.2" fill="#1D1A18" />
         </>
       );
     case "side":
       return (
         <>
-          <ellipse cx="16" cy="19" rx="2" ry="3.4" fill="#1B1B1A" />
-          <ellipse cx="24" cy="19" rx="2" ry="3.4" fill="#1B1B1A" />
+          <ellipse cx="16" cy="19" rx="2" ry="3.4" fill="#1D1A18" />
+          <ellipse cx="24" cy="19" rx="2" ry="3.4" fill="#1D1A18" />
           <circle cx="16.6" cy="17.6" r=".8" fill="#fff" />
           <circle cx="24.6" cy="17.6" r=".8" fill="#fff" />
         </>
@@ -92,8 +92,8 @@ function EyesSvg({ eyes }: { eyes: Eyes }) {
     default:
       return (
         <>
-          <circle cx="15.5" cy="19" r="2.1" fill="#1B1B1A" />
-          <circle cx="24.5" cy="19" r="2.1" fill="#1B1B1A" />
+          <circle cx="15.5" cy="19" r="2.1" fill="#1D1A18" />
+          <circle cx="24.5" cy="19" r="2.1" fill="#1D1A18" />
         </>
       );
   }

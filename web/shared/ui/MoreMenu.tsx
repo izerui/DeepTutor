@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Fragment, useState, type ReactNode } from "react";
 
 import { cn } from "./styles";
+import Tooltip from "./Tooltip";
 import { useMenuPopover } from "./useMenuPopover";
 
 export interface MoreMenuItem {
@@ -46,18 +47,19 @@ export function MoreMenu({
 
   return (
     <div ref={rootRef} className={cn("relative inline-flex", className)}>
-      <button
-        type="button"
-        aria-label={label}
-        title={label}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        data-testid={testId}
-        onClick={() => setOpen((value) => !value)}
-        className="dt-action inline-flex size-9 shrink-0 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
-      >
-        <MoreHorizontal size={16} aria-hidden />
-      </button>
+      <Tooltip label={label}>
+        <button
+          type="button"
+          aria-label={label}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          data-testid={testId}
+          onClick={() => setOpen((value) => !value)}
+          className="dt-action inline-flex size-9 shrink-0 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+        >
+          <MoreHorizontal size={16} aria-hidden />
+        </button>
+      </Tooltip>
       {open && (
         <div role="menu" aria-label={label} className="dt-popover !left-auto right-0 w-max min-w-44 max-w-72 [transform-origin:top_right]">
           {ordered.map((item, index) => {

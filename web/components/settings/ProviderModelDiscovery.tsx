@@ -218,7 +218,7 @@ function DiscoveryForm({
                     );
                     setPicked([]);
                   }}
-                  className="rounded-sm bg-[var(--action)] px-3 py-2 text-xs text-[var(--action-foreground)] disabled:opacity-40"
+                  className="rounded-sm bg-[var(--primary)] px-3 py-2 text-xs text-[var(--primary-foreground)] disabled:opacity-40"
                 >
                   {t("Add selected models")}
                 </button>

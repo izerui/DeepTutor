@@ -13,9 +13,9 @@ import {
 } from "@/lib/practice-api";
 
 const METRICS: { key: PracticeMetric; label: string; color: string }[] = [
-  { key: "questions", label: "New questions", color: "#6B6860" },
-  { key: "mistakes", label: "New mistakes", color: "#C9826F" },
-  { key: "reviews", label: "Review submissions", color: "#7FA88D" },
+  { key: "questions", label: "New questions", color: "#D5A687" },
+  { key: "mistakes", label: "New mistakes", color: "#8A4431" },
+  { key: "reviews", label: "Review submissions", color: "#C55F1D" },
 ];
 const SOURCES: Record<string, string> = {
   mastery_path: "Mastery Path",
@@ -87,7 +87,7 @@ export function PracticeInsights({ courseId, revision, workspaceId }: { courseId
   return (
     <section
       aria-label={t("Practice activity")}
-      className="mb-5 overflow-hidden rounded-2xl border border-border bg-card"
+      className="mb-5 overflow-hidden rounded-lg border border-border bg-card"
     >
       <div className="flex flex-wrap items-center justify-between gap-3 px-5 pt-5">
         <div>

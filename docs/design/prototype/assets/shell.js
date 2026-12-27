@@ -1,534 +1,220 @@
-"use strict";
-/* ---------- 共用外壳：导航、toast、弹窗、抽屉、页面切换 ---------- */
+/* DeepTutor 原型 · 外壳：左侧导航、顶部细栏、⌘K、通知和后台任务、账号菜单、导师抽屉、原型状态条。
+   页面只写 <div class="page">…</div>。通用的动效、弹窗、分页等在 ui.js（window.DT）。
+   <body data-page="today" data-crumb="学习|今天" data-ctx="导师抽屉里显示的「正在看」"
+         data-state="ready" data-empty="还没有…|说明" data-err="……没加载出来|说明">
+   打开页面先按真实版式出占位和顶部细进度条，约 0.3 秒后内容整块出现、读数滚上去；切换原型状态时同一套占位。 */
+(function () {
+  const D = window.DT, { I, $, $$, esc, el, nav, pop, store } = D;
+  const body = document.body, page = body.dataset.page || "";
 
-/* 导师与伙伴身份：色块＋两只眼睛（沿用 dir-2 的头像语言） */
-const AV = {
-  tutor: { c: "#1F1E1C", e: "white" },      // 默认导师
-  guide: { c: "#C8C2E8", e: "round" },      // 引导我
-  solve: { c: "#F2B49B", e: "pill" },       // 深度解题
-  quiz: { c: "#CADBCF", e: "pill" },        // 出题
-  research: { c: "#B9D0E8", e: "dot" },     // 深度研究
-  viz: { c: "#E7D2AA", e: "side" },         // 可视化
-  reader: { c: "#F4B3C3", e: "round" },     // 阅读导师
-  calc: { c: "#F2B49B", e: "pill" },        // 高等数学
-  eng: { c: "#B8DCD6", e: "dot" },          // 考研英语
-  linear: { c: "#C9DDBD", e: "side" },      // 线性代数
-  bio: { c: "#E3C59D", e: "dot" },          // 高一生物
-  partner: { c: "#DAD3C4", e: "round" },    // 学习伙伴
-  mentor: { c: "#C8C2E8", e: "side" },
-};
+  /* ───────── 未开通 AI 的账号：?ai=off 进入，本次浏览一直保持；?ai=on 恢复 ───────── */
+  const aiq = new URLSearchParams(location.search).get("ai");
+  try { if (aiq === "off") sessionStorage.setItem("dt.ai", "off"); if (aiq === "on") sessionStorage.removeItem("dt.ai"); } catch { /* 本地文件可能禁用存储 */ }
+  const aiOff = (() => { try { return sessionStorage.getItem("dt.ai") === "off"; } catch { return aiq === "off"; } })();
+  body.classList.toggle("ai-off", aiOff);
+  const AI_NOTE = `<div class="ai-note">${I("lock")}<div><b>你的账号还没开通 AI</b><p>等管理员开通后，问导师、讲解、出题才能用。课程、资料和错题本照常能用，学习市场里的内容也能直接学。</p><a class="btn btn-outline btn-xs" href="market.html">去学习市场</a></div></div>`;
 
-const USER = { name: "陈一诺", short: "诺", role: "学习者", ws: "考研 2027" };
-const ADMIN_USER = { name: "周岚", short: "岚" };
+  /* ───────── 导航 ───────── */
+  const NAV = [
+    ["学习", [["today", "今天", "index.html"], ["learning", "我的学习", "learning.html"], ["book", "错题本", "mistakes.html", 6], ["ask", "问导师", "ask.html"], ["library", "资料库", "library.html"]]],
+    ["发现", [["market", "学习市场", "market.html"]]],
+    ["安排", [["calendar", "日历", "calendar.html"]]],
+    ["作者", [["mine", "我做的", "mine.html"]]],
+    ["管理", [["admin", "平台管理", "admin.html"]]],
+  ];
+  const DRAWN = ["login", "partners", "editor", "writing", "paper", "kb", "index", "learning", "study", "mistakes", "ask", "library", "market", "calendar", "mine", "settings", "admin"].map((x) => x + ".html");
+  const cur = { mistakes: "book" }[page] || page;
+  const crumb = (body.dataset.crumb || "").split("|").filter(Boolean);
+  const crumbHtml = (list) => list.map((c, i) => { const [t, h] = c.split(">"); return i === list.length - 1 ? `<b aria-current="page">${t}</b>` : (h ? `<a href="${h}">${t}</a>` : `<span>${t}</span>`) + I("chev"); }).join("");
 
-/* 页面键 → 文件。所有跳转都走 go(键) */
-const FILES = {
-  index: "index.html", login: "login.html",
-  home: "home.html", chat: "chat.html",
-  learning: "learning.html", learn: "learn.html", flow: "mastery-new.html",
-  read: "read.html", practice: "practice.html", "practice-sets": "practice-sets.html",
-  market: "market.html", "market-detail": "market-detail.html",
-  books: "books.html", "book-read": "book-read.html",
-  notes: "notes.html", kb: "kb.html", space: "space.html",
-  partners: "partners.html", calendar: "calendar.html", courses: "courses.html",
-  settings: "settings.html", profile: "profile.html",
-  admin: "admin.html", mobile: "mobile.html",
-  library:"library.html", lesson:"lesson.html", reports:"reports.html",
-};
-
-/* 导航与层级见 docs/design/spec/navigation-and-layout.md：主区三项、学习方式四项、我的资料两项，每个去处只出现一次。 */
-const NAVS = [
-  { k:"home", t:"学习桌", short:"学习桌", icon:"home", children:[] },
-  { k:"learning", t:"我的学习", short:"在学", icon:"layers", children:["learn","lesson","flow","courses","reports"] },
-  { k:"market", t:"学习市场", short:"市场", icon:"grid", children:["market-detail"] },
-];
-const MATERIALS = [
-  { k:"notes", t:"笔记", icon:"edit", children:["library"] },
-  { k:"kb", t:"知识库", icon:"book", children:[] },
-];
-const SURFACES = {
-  home:"学习桌", learning:"我的学习", library:"资料与笔记", market:"学习市场",
-  practice:"练习与错题", chat:"问导师", learn:"学习大纲", lesson:"随堂学习", flow:"制定学习计划",
-  read:"精读资料", books:"我的书架", "book-read":"读书", notes:"笔记", kb:"知识库",
-  partners:"学习伙伴", calendar:"学习日历", courses:"我的课程", reports:"学习报告", "practice-sets":"整套练习",
-  "market-detail":"内容介绍", space:"学习记录与工具", settings:"设置", profile:"个人资料", admin:"平台管理",
-};
-const MASTERY="learning#plan";
-const STUDY_WAYS=[
-  {key:"books",icon:"cards",name:"书籍",hint:"读一本书",pages:["books","book-read"]},
-  {key:MASTERY,icon:"target",name:"精通之路",hint:"按知识点闯关",pages:["flow","learn"]},
-  {key:"practice",icon:"check",name:"练习",hint:"做题与订正",pages:["practice","practice-sets"]},
-  {key:"read",icon:"book",name:"沉浸式阅读",hint:"精读资料",pages:["read"]},
-];
-function studyHref(key){
-  const [page,hash]=key.split("#");
-  return FILES[page]+(hash?"#"+hash:"");
-}
-Object.assign(SURFACES,{flow:"新建精通目标",read:"沉浸式阅读",books:"书籍"});
-function studyWays(){
-  return `<nav class="study-ways" aria-label="学习方式">${STUDY_WAYS.map(way=>
-    `<a href="${studyHref(way.key)}" title="${way.name}" aria-label="${way.name}" data-way="${way.key}">
-      ${ic(way.icon,19)}<span><b>${way.name}</b><small>${way.hint}</small></span>
-    </a>`).join("")}</nav>`;
-}
-function syncNavigation(){
-  const page=document.body.dataset.page;
-  const way=STUDY_WAYS.find(item=>item.pages.includes(page)||item.key===page+location.hash);
-  const parent=[...NAVS,...MATERIALS].find(n=>n.k===page) || [...NAVS,...MATERIALS].find(n=>n.children.includes(page));
-  document.querySelectorAll(".rail a[data-section],a[data-way]").forEach(link=>{
-    const active=way?link.dataset.way===way.key:parent&&link.dataset.section===parent.k;
-    if(active) link.setAttribute("aria-current","page"); else link.removeAttribute("aria-current");
-  });
-  const title=document.querySelector(".trail strong");
-  if(title)title.textContent=page==="learning"&&location.hash==="#plan"?"精通之路":SURFACES[page];
-}
-addEventListener("hashchange",syncNavigation);
-const surfaceLink=(p,label=SURFACES[p])=>`<a href="${FILES[p]}">${label}</a>`;
-const isIntroduction=()=>document.body.dataset.page==="home"&&new URLSearchParams(location.search).get("start")==="new";
-function coverFor(key) {
-  return ({eng:"language",linear:"matrix",calc:"calculus",viz:"matrix",research:"data",quiz:"calculus",partner:"data",mentor:"language",solve:"calculus"})[key]||"matrix";
-}
-
-function topnav(on, opts = {}) {
-  const page=document.body.dataset.page;
-  const group=[...NAVS,...MATERIALS].find(n=>n.k===page) || [...NAVS,...MATERIALS].find(n=>n.children.includes(page));
-  const admin = opts.admin;
-  const me = admin ? ADMIN_USER : USER;
-  return `<header class="topnav">
-    <aside class="rail">
-      <a class="brand" href="home.html" aria-label="DeepTutor 学习桌">${av("tutor",34)}<span>DeepTutor</span></a>
-      <button class="wsbtn" data-a="ws" title="切换学习空间">${ic("folder",17)}<span>${USER.ws}</span>${ic("down",14)}</button>
-      <nav class="navs" aria-label="主导航">${NAVS.map(n=>`<a href="${FILES[n.k]}" title="${n.t}" data-section="${n.k}">${ic(n.icon,19)}<span>${n.t}</span><small>${n.short}</small></a>`).join("").replace('<a href="market.html"',`<a class="tab-only" href="chat.html#new" data-section="chat">${ic("chat",19)}<span>问导师</span><small>问导师</small></a><a href="market.html"`)}<button class="tab-only" data-a="menu" aria-label="打开菜单">${ic("list",19)}<small>菜单</small></button></nav>
-      <div class="rail-ways"><h3>学习方式</h3>${studyWays()}</div>
-      <div class="rail-ways rail-materials"><h3>我的资料</h3><nav class="navs" aria-label="我的资料">${MATERIALS.map(n=>`<a href="${FILES[n.k]}" title="${n.t}" data-section="${n.k}">${ic(n.icon,19)}<span>${n.t}</span></a>`).join("")}</nav></div>
-      <div class="rail-foot">${admin?surfaceLink("admin",ic("shield")+"平台管理"):""}
-        ${surfaceLink("calendar",ic("cal")+"学习日历")}
-        ${surfaceLink("settings",ic("cpu")+"设置")}
-      </div>
-    </aside>
-    <div class="trail">${group&&group.k!==page?surfaceLink(group.k)+ic("chev",14):!group?surfaceLink("home","学习桌")+ic("chev",14):""}<strong>${SURFACES[page]}</strong></div>
-    <div class="nav-r">
-      <button class="ibtn launch" data-a="more" aria-label="搜索学习内容" title="搜索学习内容">${ic("search",18)}</button>
-      ${appearance.toggle()}
-      ${page==="chat"?"":`<a class="mentor-link" href="chat.html#new">${ic("chat",16)}问导师</a>`}
-      <button class="me" data-a="me" ${admin ? 'data-admin="1"' : ""} aria-label="${me.name}的账号"><span class="face">${me.short}</span></button>
+  const sb = `
+  <aside class="sb" id="sb" aria-label="导航">
+    <div class="sb-head"><a class="brand" href="index.html"><img src="../../../web/public/logo-ver2.png" alt=""><span>Deep<em>Tutor</em></span></a><button type="button" class="ib sb-close" aria-label="关闭导航">${I("close")}</button></div>
+    <nav class="sb-nav" id="sbNav"><i class="sb-ink" aria-hidden="true"></i>${NAV.map(([g, items]) => `<div class="sb-gt ${g === "管理" ? "sect" : ""}"><span class="sb-label">${g}</span></div>` + items.map(([k, t, h, b]) =>
+      `<a class="sb-item ${k === cur ? "on" : ""}" href="${h}" data-nav="${k}" data-tip="${t}" ${k === cur ? 'aria-current="page"' : ""}>${I(k)}<span class="sb-label">${t}</span>${b ? `<span class="badge" aria-label="${b} 道到期">${b}</span>` : ""}${k === "ask" && aiOff ? `<span class="lock">${I("lock")}</span>` : ""}</a>`).join("")).join("")}</nav>
+    ${aiOff ? `<div class="sb-ai">${I("lock")}<span class="sb-label">AI 还没开通，<a href="ask.html">看说明</a></span></div>` : ""}
+    <div class="sb-foot">
+      <a class="sb-item ${page === "settings" ? "on" : ""}" href="settings.html" data-nav="settings" data-tip="设置">${I("settings")}<span class="sb-label">设置</span></a>
+      <button type="button" class="sb-item collapse-btn">${I("fold")}<span class="sb-label">折叠导航</span></button>
+      <button type="button" class="sb-user" id="meBtn" aria-haspopup="menu" aria-expanded="false" data-tip="林知远"><span class="avatar">林</span><span class="who sb-label"><b>林知远</b><span>学习者 · 管理员</span></span></button>
     </div>
+  </aside><div class="sb-mask"></div>`;
+  const top = `
+  <header class="topbar">
+    <button type="button" class="ib menu-btn" aria-label="打开导航">${I("menu")}</button>
+    <nav class="crumb" aria-label="位置">${crumbHtml(crumb)}</nav>
+    <button type="button" class="gsearch" id="gs" aria-label="搜索（⌘K）">${I("search")}<span>搜课程、知识点、设置，或跳到任何页</span><kbd>⌘K</kbd></button>
+    <a class="pill use" href="settings.html#model" data-tip="今天的 AI 用量，明早 6 点恢复"><span class="l">今日用量</span><span class="mbar"><i style="width:62%"></i></span><b>62%</b></a>
+    <button type="button" class="pill ask-pill" id="askBtn" data-tip="问导师，⌘J">${I("tutor")}<span class="lbl">问导师</span></button>
+    <button type="button" class="ib theme-toggle" id="themeBtn"><span class="th system">${I("monitor")}</span><span class="th light">${I("sun")}</span><span class="th dark">${I("moon")}</span></button>
+    <button type="button" class="ib" id="ntfBtn" aria-label="通知" aria-haspopup="dialog" aria-expanded="false">${I("bell")}<span class="dot"></span></button>
+    <button type="button" class="avatar-btn" id="avBtn" aria-label="账号菜单" aria-haspopup="menu" aria-expanded="false"><span class="avatar">林</span></button>
   </header>`;
-}
+  const extra = `
+  <div class="drawer-mask" id="dmask"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-label="问导师"><div class="dh"><span class="avatar" style="width:28px;height:28px">${I("tutor")}</span><h3>问导师</h3><a class="btn btn-ghost btn-xs" href="ask.html">打开完整对话</a><button type="button" class="ib" id="dX" aria-label="关闭">${I("close")}</button></div>
+    <div class="dctx">正在看：${body.dataset.ctx || "这一页"}，导师会带上它。</div><div class="thread" id="dThread"></div><div class="dfoot" id="dFoot"></div></aside>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>`;
 
-function toast(msg, ok = true) {
-  const box = document.getElementById("toast");
-  const t = document.createElement("div");
-  t.className = "t";
-  t.innerHTML = (ok ? ic("check", 16) : ic("warn", 16)) + `<span>${msg}</span>`;
-  box.appendChild(t);
-  box.setAttribute("role", "status");
-  while (box.children.length > 3) box.firstElementChild.remove();
-  let left = 2400, start, timer;
-  function resume() {
-    start = performance.now();
-    timer = setTimeout(() => {
-      t.classList.add("out");
-      setTimeout(() => t.remove(), 160);
-    }, left);
+  // 组装：把页面原有内容放进主栏
+  body.classList.add("boot");
+  const prog = body.appendChild(el('<div class="topprog" aria-hidden="true"><i></i></div>'));
+  const pageEl = $(".page"), con = document.createElement("div");
+  con.className = "console" + (store.get("sb", 0) === 1 ? " collapsed" : "");
+  con.innerHTML = sb + `<div class="cmain">${top}</div>`;
+  body.prepend(con); $(".cmain", con).appendChild(pageEl);
+  const TABS = [["today", "今天", "index.html"], ["learning", "我的学习", "learning.html"], ["book", "错题本", "mistakes.html"], ["ask", "问导师", "ask.html"], ["library", "资料库", "library.html"]];
+  $(".cmain", con).insertAdjacentHTML("beforeend", `<nav class="tabbar" aria-label="主入口">${TABS.map(([k, t, h]) => `<a href="${h}" class="${k === cur ? "on" : ""}" ${k === cur ? 'aria-current="page"' : ""}>${I(k)}<span>${t}</span>${k === "book" ? '<em aria-label="6 道到期">6</em>' : ""}</a>`).join("")}</nav>`);
+  body.insertAdjacentHTML("beforeend", extra);
+
+  /* ───────── 进场占位 ───────── */
+  const progress = (on) => { if (on) { prog.className = "topprog"; void prog.offsetWidth; prog.className = "topprog run"; } else { prog.classList.add("done"); setTimeout(() => (prog.className = "topprog"), 500); } };
+  const roll = () => $$(".pmain .readout .v, .pmain .lsum b, .side .dhero b, .side .big-n").forEach((n) => n.offsetParent && D.count(n));
+  const arrive = () => { body.classList.remove("boot"); progress(false); roll(); };
+  progress(true);
+  addEventListener("DOMContentLoaded", () => setTimeout(() => body.dataset.state !== "loading" && arrive(), D.calm() ? 0 : 300));
+  addEventListener("pageshow", (e) => { if (e.persisted) arrive(); });
+
+  /* ───────── 侧栏：选中底块、折叠、滚动位置、手机抽屉 ───────── */
+  const sbNav = $("#sbNav"), ink = $(".sb-ink", sbNav);
+  const placeInk = () => { const a = $(".sb-item.on", sbNav); ink.hidden = !a; if (a) Object.assign(ink.style, { top: a.offsetTop + "px", left: a.offsetLeft + "px", width: a.offsetWidth + "px", height: a.offsetHeight + "px" }); };
+  new ResizeObserver(placeInk).observe(sbNav); placeInk(); D.placeInk = placeInk;
+  try { sbNav.scrollTop = +sessionStorage.getItem("dt.sbY") || 0; } catch { /* 无 */ }
+  addEventListener("pagehide", () => { try { sessionStorage.setItem("dt.sbY", sbNav.scrollTop); } catch { /* 无 */ } });
+  // 换页时浏览器把选中底块从上一项滑到新的一项；菜单项单独成块、画在底块上面，滑过时文字不被挡住（要用 http 打开，双击文件打开时浏览器不做转场）
+  const nameSb = (vt) => { if (!vt) return; const box = sbNav.getBoundingClientRect(), named = []; const see = (n) => { const r = n.getBoundingClientRect(); return r.height && r.top >= box.top - 1 && r.bottom <= box.bottom + 1 && r.left >= 0; }; $$(".sb-item, .sb-gt", sbNav).forEach((a, i) => { if (see(a)) { a.style.viewTransitionName = "dt-sbi-" + i; a.style.viewTransitionClass = "dt-sbi"; named.push(a); } }); if (!ink.hidden && see(ink)) { ink.style.viewTransitionName = "dt-sb-ink"; named.push(ink); } vt.finished.finally(() => named.forEach((n) => { n.style.viewTransitionName = ""; n.style.viewTransitionClass = ""; })); };
+  addEventListener("pageswap", (e) => nameSb(e.viewTransition)); addEventListener("pagereveal", (e) => nameSb(e.viewTransition));
+  const cb = $(".collapse-btn"), paintCb = () => { const c = con.classList.contains("collapsed"); cb.dataset.tip = c ? "展开导航" : ""; cb.setAttribute("aria-pressed", c); $(".sb-label", cb).textContent = c ? "展开导航" : "折叠导航"; };
+  cb.addEventListener("click", () => { con.classList.toggle("collapsed"); store.set("sb", con.classList.contains("collapsed") ? 1 : 0); paintCb(); }); paintCb();
+
+  /* 整页级的层（手机导航、底部详情、导师抽屉）：同一套开关，Esc 和浏览器后退都能关 */
+  function panel(cls, focusSel) {
+    let api = null;
+    const open = () => { if (api) return; const back = document.activeElement; let ov; body.classList.add(cls); api = { close(fromBack) { if (!api) return; const a = api; api = null; body.classList.remove(cls); D.layers.splice(D.layers.indexOf(a), 1); if (!fromBack) nav.drop(ov); back?.focus?.({ preventScroll: true }); } }; D.layers.push(api); const me = api; ov = nav.over(() => me.close(true)); setTimeout(() => { const f = $(focusSel); if (f && !(matchMedia("(pointer: coarse)").matches && /TEXTAREA|INPUT/.test(f.tagName))) f.focus({ preventScroll: true }); }, 60); };
+    // 页面脚本里直接去掉类名的（旧写法），这里跟着收掉
+    new MutationObserver(() => { if (api && !body.classList.contains(cls)) api.close(); else if (!api && body.classList.contains(cls)) { body.classList.remove(cls); open(); } }).observe(body, { attributes: true, attributeFilter: ["class"] });
+    return { open, close: () => api?.close(), toggle: () => (api ? api.close() : open()) };
   }
-  t.onmouseenter = () => { clearTimeout(timer); left -= performance.now() - start; };
-  t.onmouseleave = resume;
-  resume();
-}
+  const menuP = panel("sb-open", ".sb-close"), sheetP = panel("sheet-on", ".side.detail .dclose"), tutorP = panel("drawer-open", "#dFoot textarea");
+  $(".menu-btn").addEventListener("click", menuP.open); $(".sb-close").addEventListener("click", menuP.close); $(".sb-mask").addEventListener("click", menuP.close);
+  $("#askBtn").addEventListener("click", tutorP.open); $("#dX").addEventListener("click", tutorP.close);
+  $("#dmask").addEventListener("click", () => { tutorP.close(); sheetP.close(); });
+  D.trap($("#drawer"));
+  // 点当前所在的菜单：不重新加载
+  sbNav.addEventListener("click", (e) => { const a = e.target.closest("a.sb-item.on"); if (a && !e.metaKey && !e.ctrlKey && a.pathname === location.pathname && !location.search) { e.preventDefault(); menuP.close(); } });
 
-let modalTrigger;
-function openModal(html, wide) {
-  const m = document.getElementById("modal");
-  if (!m.classList.contains("on")) modalTrigger = document.activeElement;
-  m.innerHTML = `<div class="box${wide ? " wide" : ""}">${html}</div>`;
-  m.setAttribute("role", "dialog");
-  m.setAttribute("aria-modal", "true");
-  m.setAttribute("aria-label", m.querySelector("h3")?.textContent || "对话框");
-  m.tabIndex = -1;
-  m.classList.add("on");
-  m.focus({preventScroll:true});
-}
-function closeModal() {
-  const m = document.getElementById("modal");
-  if (!m.classList.contains("on")) return;
-  m.classList.remove("on");
-  modalTrigger?.focus({preventScroll:true});
-  modalTrigger = null;
-}
-/* 危险操作确认：onOk 为确认后执行的函数 */
-let CONFIRM_FN = null;
-function confirmBox(title, body, okText, onOk, danger = true) {
-  CONFIRM_FN = onOk;
-  openModal(`<h3>${title}</h3><p class="muted">${body}</p><div class="mfoot"><button class="btn ghost" data-a="close">取消</button><button class="btn ${danger ? "danger" : ""}" data-a="confirm-ok">${okText}</button></div>`);
-}
+  /* ───────── 主题按钮：跟随系统 → 浅色 → 深色，图标旋转互换，新主题从按钮处扩散 ───────── */
+  const tb = $("#themeBtn"), paintTb = () => { const m = DTTheme.mode(); tb.dataset.m = m; tb.setAttribute("aria-label", `主题：${DTTheme.label(m)}，点一下换成${DTTheme.label(DTTheme.next())}`); };
+  tb.addEventListener("click", () => DTTheme.cycle(tb)); DTTheme.onChange(paintTb); paintTb();
 
-/* 抽屉：挂在 host 上（需要 position:relative 的容器，默认整页） */
-function openDrawer(host, html) {
-  closeDrawer();
-  const d = document.createElement("aside");
-  d.className = "drawer";
-  d.innerHTML = html;
-  (host || document.querySelector(".page")).appendChild(d);
-}
-function closeDrawer() {
-  document.querySelectorAll(".drawer").forEach((d) => d.remove());
-}
+  /* ───────── 账号菜单 ───────── */
+  const me = (up) => (e) => D.menu(e.currentTarget, [{ label: "个人资料", icon: "user", href: "settings.html#profile" }, { label: "设置", icon: "settings", href: "settings.html", hint: "外观、语言" }, { label: "导师记得的事", icon: "tutor", href: "settings.html#memory" }, { sep: 1 }, { label: "退出登录", icon: "logout", href: "login.html" }], { header: '<div class="mh"><b>林知远</b><span>考研数学一 · lin@example.com</span></div>', align: up ? "start" : "end", up }).setAttribute("id", "meMenu");
+  $("#meBtn").addEventListener("click", me(true)); $("#avBtn").addEventListener("click", me(false));
 
-/* 页面注册与挂载 */
-const PAGES = {};
-function go(p) {
-  const cur = document.body.dataset.page;
-  if (p === cur && !location.hash) return;
-  if (p && FILES[p.split("#")[0]]) location.href = studyHref(p);
-  else toast("原型里没有这一页", false);
-}
+  /* ───────── 通知：正在进行的事 + 消息；点开逐条落下，可以全部标成已读 ───────── */
+  const N = [["mistakes.html", "6 道错题今天到期", "做对的往后推，做错的明天再来 · 07:00"], ["mine.html", "「特征值十讲」还在审核", "通常一天内有结果 · 昨天"], ["learning.html", "导师排好了「线性代数」学习路线", "12 月 20 日"]];
+  let read = new Set(store.get("read", [2])), nPop = null; const nb = $("#ntfBtn");
+  const syncBell = () => { const l = D.tasks.list(), run = l.filter((x) => !x.end).length, un = N.filter((_, i) => !read.has(i)).length + l.filter((x) => x.unread).length; $(".dot", nb).hidden = !un && !run; nb.classList.toggle("running", !!run); nb.setAttribute("aria-label", `通知${un ? `，${un} 条未读` : ""}${run ? `，${run} 件事正在进行` : ""}`); };
+  function paintN(n) {
+    const l = D.tasks.list(), run = l.filter((x) => !x.end), end = l.filter((x) => x.end);
+    n.innerHTML = `<div class="ntf-h"><b>通知</b><button type="button" class="alink" data-all>全部标成已读</button></div>${run.length ? `<div class="ntf-g">正在进行</div>${run.map((x) => { const p = Math.min(99, Math.round(((Date.now() - x.t0) / x.dur) * 100)); return `<div class="ntf-run"><b>${esc(x.name)}</b><span class="bar"><i style="width:${p}%"></i></span><small>${p}%</small></div>`; }).join("")}` : ""}<div class="ntf-list">${end.map((x) => `<a class="ntf-it ${x.unread ? "unread" : ""}" href="${x.href || "#"}" data-tk="${x.id}"><i></i><b>${esc(x.done)}</b><small>刚刚</small></a>`).join("")}${N.map(([h, b, s], i) => `<a class="ntf-it ${read.has(i) ? "" : "unread"}" href="${h}" data-n="${i}"><i></i><b>${b}</b><small>${s}</small></a>`).join("")}</div>`;
+  }
+  const markT = (f) => { const l = D.tasks.list(); l.forEach((x) => f(x) && (x.unread = 0)); D.tasks.save(l); };
+  nb.addEventListener("click", () => {
+    if (nPop) return pop.close(nPop);
+    nPop = el('<div class="ntf-pop" id="ntfMenu" role="dialog" aria-label="通知"></div>'); paintN(nPop); const n = nPop;
+    const tm = setInterval(() => $(".ntf-run", n) && $$(".ntf-run", n).forEach((r, i) => { const x = D.tasks.list().filter((y) => !y.end)[i]; if (!x) return; const p = Math.min(99, Math.round(((Date.now() - x.t0) / x.dur) * 100)); $("i", r).style.width = p + "%"; $("small", r).textContent = p + "%"; }), 300);
+    pop.open(nb, n, { align: "end", onClose: () => { clearInterval(tm); nPop = null; setTimeout(() => n.remove(), 160); } });
+    n.addEventListener("click", (e) => {
+      if (e.target.closest("[data-all]")) { read = new Set(N.keys()); store.set("read", [...read]); markT(() => 1); $$(".ntf-it", n).forEach((x) => x.classList.remove("unread")); syncBell(); return; }
+      const a = e.target.closest(".ntf-it"); if (!a) return; if (a.dataset.n) { read.add(+a.dataset.n); store.set("read", [...read]); } else markT((x) => String(x.id) === a.dataset.tk); syncBell(); if (a.getAttribute("href") === "#") { e.preventDefault(); pop.close(n); }
+    });
+  });
+  document.addEventListener("dt:tasks", syncBell); document.addEventListener("dt:taskdone", () => { syncBell(); if (nPop) paintN(nPop); }); syncBell();
 
-const HANDLERS = {
-  go: (b) => go(b.dataset.p),
-  toast: (b) => toast(b.dataset.m),
-  close: () => closeModal(),
-  "confirm-ok": () => { closeModal(); if (CONFIRM_FN) CONFIRM_FN(); CONFIRM_FN = null; },
-  xdrawer: () => closeDrawer(),
-  more: () => {
-    const items = [
-      ["lesson","隐函数与参数方程求导","高等数学 · 短课"],
-      ["book-read","线性代数：从几何看矩阵","书籍 · 第 3 章"],
-      ["read","植物会“感知”吗？","英语阅读 · Unit 3"],
-      ["notes","第 2 章 导数","笔记 · 高等数学"],
-      ["practice#wrong","订正做错的题","错题与解析"],
-      ["library","读自己的文件","教材 PDF 文章 导入资料"],
-      ["market","找现成的课","学习市场"],
-      [MASTERY,"精通之路","知识点地图与学习计划"],
-      ["flow","新建精通目标","安排学习计划"],
-      ...Object.entries(SURFACES).filter(([key])=>key!=="admin"||document.querySelector(".me[data-admin]")).map(([k,t])=>[k,t,"前往"+t])
-    ];
-    openModal(`<h3>搜索学习内容</h3><input class="inp" type="search" id="jump-q" placeholder="搜课名、笔记、知识点或想做的事" aria-label="搜索学习内容">
-      <div class="search-hits"></div><div class="mfoot"><button class="btn ghost" data-a="close">关闭</button></div>`);
-    const input = document.getElementById("jump-q");
-    const list=document.querySelector(".search-hits");
-    const search=()=>{
-      const q=input.value.trim().toLowerCase();
-      const matches=items.filter(item=>item.join(" ").toLowerCase().includes(q)).slice(0,q?6:4);
-      list.innerHTML=matches.map(([key,title,description])=>{
-        return `<a href="${studyHref(key)}">${title}<small>${description}</small></a>`;
-      }).join("");
-      if(q) list.insertAdjacentHTML("beforeend",`<a href="market.html?q=${encodeURIComponent(q)}">去学习市场搜索${ic("chev",15)}</a>`);
+  /* ───────── ⌘K：边打字边筛、关键字标出来、↑↓ 选、回车去；能直接跳到某一项设置 ───────── */
+  const ALL = [
+    ["常用", [["接着学：两个重要极限", "study.html", "route", "学习路线 · 第 3 关"], ["复习 6 道到期错题", "mistakes.html", "book", "错题本"], ["开始新的学习", "learning.html#new", "plus", "让导师排一条学习路线"], ["导入资料", "library.html#import", "upload", "资料库"], ["问导师", "ask.html", "tutor", "新对话"]]],
+    ["内容", [["两个重要极限", "study.html", "route", "知识点 · 高等数学", "极限"], ["导数入门十分钟", "learning.html#course", "learning", "课程 · 在学", "求导"], ["高等数学-函数与极限.md", "library.html", "file", "资料"], ["特征值与特征向量", "study.html#book", "book", "书 · 线性代数"], ["极限计算专项", "market.html", "market", "学习市场 · 210 人在学"], ["sin 3x / x 为什么是 3", "ask.html", "ask", "对话 · 今天"], ["考研数学一", "kb.html", "db", "知识库"]]],
+    ["页面", [["今天", "index.html", "today", "学习"], ["我的学习", "learning.html", "learning", "学习"], ["错题本", "mistakes.html", "book", "学习"], ["问导师", "ask.html", "ask", "学习"], ["学习伙伴", "partners.html", "users", "问导师", "助教 定制"], ["资料库", "library.html", "library", "学习"], ["学习市场", "market.html", "market", "发现"], ["日历", "calendar.html", "calendar", "安排"], ["我做的", "mine.html", "mine", "作者"], ["设置", "settings.html", "settings", ""], ["平台管理", "admin.html", "admin", "管理"]]],
+    ["设置项", [["主题", "settings.html#set-theme", "settings", "外观和语言", "深色 浅色 夜间 颜色"], ["界面语言", "settings.html#set-lang", "settings", "外观和语言", "英文 日文 language"], ["减少动画", "settings.html#set-calm", "settings", "外观和语言", "动效 晃眼"], ["每天大约学多久", "settings.html#set-daily", "settings", "学习习惯", "时长 计划"], ["错题复习节奏", "settings.html#set-rhythm", "settings", "学习习惯", "间隔 到期"], ["每天提醒", "settings.html#set-remind", "settings", "学习习惯", "通知 时间"], ["平常用的模型", "settings.html#set-model", "settings", "模型和用量", "推理"], ["改密码", "settings.html#set-pw", "settings", "个人资料", "安全"], ["导师记得的事", "settings.html#memory", "tutor", "设置", "记忆"]]],
+  ];
+  function openK() {
+    if ($("#cmdk")) return; const back = document.activeElement; let act = 0, items = [], closed = false;
+    const w = body.appendChild(el(`<div class="cmdk-mask" id="cmdk"><div class="cmdk" role="dialog" aria-modal="true" aria-label="搜索"><div class="ck-in">${I("search")}<input id="cmdkIn" role="combobox" aria-expanded="true" aria-controls="ckl" placeholder="搜课程、知识点、设置，或输入想做的事" autocomplete="off" spellcheck="false"><kbd>Esc</kbd><button type="button" class="ck-x">取消</button></div><div class="lst" id="ckl" role="listbox"></div><div class="ck-f"><span><kbd>↑</kbd> <kbd>↓</kbd> 选</span><span><kbd>↵</kbd> 打开</span><span><kbd>⌘J</kbd> 直接问导师</span></div></div></div>`)), inp = $("#cmdkIn", w), l = $(".lst", w);
+    const api = { close(fromBack) { if (closed) return; closed = true; D.layers.splice(D.layers.indexOf(api), 1); if (!fromBack) nav.drop(ov); w.classList.remove("on"); w.removeAttribute("id"); setTimeout(() => w.remove(), 150); back?.focus?.({ preventScroll: true }); } };
+    function paint() {
+      const q = inp.value.trim(), ql = q.toLowerCase(); items = []; let h = "";
+      ALL.forEach(([g, a]) => { const r = a.filter((x) => !q || (x[0] + (x[3] || "") + (x[4] || "")).toLowerCase().includes(ql)).slice(0, q ? 6 : 9); if (!r.length || (!q && g === "设置项")) return; h += `<div class="gl">${g}</div>` + r.map((x) => { const i = items.push(x) - 1; return `<a class="${i === act ? "act" : ""}" role="option" aria-selected="${i === act}" data-i="${i}" href="${x[1]}">${I(x[2])}<span>${D.hl(x[0], q)}</span><small>${x[3] || ""}</small>${I("enter", "ic ent")}</a>`; }).join(""); });
+      if (q && !aiOff) { const i = items.push(["", "ask.html", "", ""]) - 1; h += `<div class="gl">导师</div><a class="${i === act ? "act" : ""}" role="option" data-i="${i}" href="ask.html">${I("tutor")}<span>问导师「${esc(q)}」</span><small></small>${I("enter", "ic ent")}</a>`; }
+      l.innerHTML = h || `<div class="none">没找到「${esc(q)}」<br>可以搜页面名、知识点，或某一项设置，比如「复习节奏」。</div>`; $(".act", l)?.scrollIntoView({ block: "nearest" });
+    }
+    const go = (i) => { const x = items[i]; if (!x) return; const [f, h] = x[1].split("#"); if (location.pathname.endsWith("/" + f) && h) { api.close(); setTimeout(() => { if (location.hash === "#" + h) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; }, 30); } else location.href = x[1]; };
+    inp.addEventListener("input", () => { act = 0; paint(); });
+    inp.addEventListener("keydown", (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && items.length) { e.preventDefault(); act = (act + d + items.length) % items.length; paint(); } if (e.key === "Enter") { e.preventDefault(); go(act); } });
+    w.addEventListener("mousedown", (e) => { if (e.target === w) api.close(); });
+    w.addEventListener("click", (e) => { if (e.target.closest(".ck-x")) return api.close(); const a = e.target.closest("a[data-i]"); if (a && !e.metaKey) { e.preventDefault(); go(+a.dataset.i); } });
+    w.addEventListener("mousemove", (e) => { const a = e.target.closest("a[data-i]"); if (a && +a.dataset.i !== act) { act = +a.dataset.i; $$("a[data-i]", l).forEach((x) => x.classList.toggle("act", x === a)); } });
+    D.layers.push(api); const ov = nav.over(() => api.close(true)); paint(); requestAnimationFrame(() => { w.classList.add("on"); inp.focus(); });
+  }
+  $("#gs").addEventListener("click", openK);
+  document.addEventListener("keydown", (e) => { const k = e.key.toLowerCase(); if ((e.metaKey || e.ctrlKey) && k === "k") { e.preventDefault(); const o = D.layers.find((x) => $("#cmdk") && D.layers[D.layers.length - 1] === x); o ? o.close() : openK(); } if ((e.metaKey || e.ctrlKey) && k === "j") { e.preventDefault(); if ($("#cmdk")) D.layers[D.layers.length - 1].close(); tutorP.toggle(); } });
+
+  /* ───────── 右侧栏：开关记住；窄屏改从底部弹出；换一条记录时内容淡入 ───────── */
+  const narrow = () => matchMedia("(max-width: 1080px)").matches, sKey = "dt.side." + page;
+  if (localStorage.getItem(sKey) === "0") body.classList.add("side-off");
+  const stg = $$(".side-toggle"), paintS = () => stg.forEach((b) => { const off = body.classList.contains("side-off"); b.setAttribute("aria-pressed", off); b.dataset.tip = off ? "展开右侧栏" : "收起右侧栏"; });
+  stg.forEach((b) => { if (!b.innerHTML.trim()) b.innerHTML = I("panel"); b.addEventListener("click", () => { if (narrow()) return sheetP.toggle(); body.classList.toggle("side-off"); localStorage.setItem(sKey, body.classList.contains("side-off") ? "0" : "1"); paintS(); }); }); paintS();
+  document.addEventListener("click", (e) => { if (e.target.closest(".dclose")) sheetP.close(); });
+  const openSheet = () => { if (narrow()) sheetP.open(); };
+  const det = $("#det"); let lastH = null;
+  if (det) new MutationObserver(() => { const h = $("h2, .qbig", det)?.textContent.trim() || ""; if (h && lastH && h !== lastH && !body.classList.contains("boot")) D.replay(det, "dp-in", 400); if (h && h !== lastH) det.scrollTop = 0; lastH = h || lastH; }).observe(det, { childList: true });
+
+  // 只写了 # 的链接、没画的页：别让用户点了没反应
+  document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (!a || e.defaultPrevented) return; const h = a.getAttribute("href"), f = h.split(/[#?]/)[0]; if ((f.endsWith(".html") && !DRAWN.includes(f)) || (h === "#" && !a.dataset.silent)) { e.preventDefault(); D.note("这一页还没画"); } });
+  // 地址带 #set-xxx：滚到那一项闪一下
+  D.jump = (id) => { const n = document.getElementById(id); if (n) { n.scrollIntoView({ block: "center" }); D.replay(n, "hit-flash", 1700); } };
+
+  /* ───────── 对话：DT.chat(容器, 脚, { msgs:[["t"|"m", 文字, 引用?]], quick, ref, ask, reply, placeholder }) ─────────
+     导师的回答逐字写出来，能随时停下；往上翻时不抢滚动，右下出「回到最新」。 */
+  function chat(th, ft, o) {
+    if (aiOff) { th.innerHTML = AI_NOTE; ft.innerHTML = ""; return; }
+    const who = `<span class="who">${I("tutor")}</span>`, row = (m) => (m[0] === "t" ? `<div class="msg">${who}<div class="bd">${m[1]}</div></div>` : `<div class="msg mine"><div class="bd">${m[2] ? `<span class="quote">${m[2]}</span>` : ""}${m[1]}</div></div>`);
+    th.innerHTML = o.msgs.map(row).join("") + (o.quick ? `<div class="quick">${o.quick.map((q) => `<button type="button" class="btn btn-outline btn-xs">${q}</button>`).join("")}</div>` : "");
+    ft.innerHTML = `<div class="composer">${o.ref ? `<span class="ref">引用：${o.ref}<button type="button" aria-label="去掉引用">${I("x")}</button></span>` : ""}<textarea placeholder="${o.placeholder || "问导师，会带上你正在看的内容"}" aria-label="问导师"></textarea>
+      <div class="cr"><span class="tag">通用模型</span><span class="mfg kbh" style="font-size:12px;margin-left:auto">Enter 发送</span><button type="button" class="btn btn-primary btn-xs send">发送</button></div></div>`;
+    const ta = $("textarea", ft), sb = $(".send", ft); let stop = null, stick = true;
+    th.addEventListener("scroll", () => (stick = th.scrollHeight - th.scrollTop - th.clientHeight < 40), { passive: true });
+    const end = () => stick && (th.scrollTop = th.scrollHeight), mode = (on) => { sb.innerHTML = on ? I("stop") + "停下" : "发送"; sb.classList.toggle("btn-outline", on); sb.classList.toggle("btn-primary", !on); };
+    const send = (txt) => {
+      if (stop) return stop(true); const t = txt || ta.value.trim() || o.ask || "能再举一个例子吗？"; $(".quick", th)?.remove(); stick = true;
+      th.insertAdjacentHTML("beforeend", row(["m", esc(t)]) + `<div class="msg wait">${who}<span class="typing" aria-label="导师正在想"><i></i><i></i><i></i></span></div>`); D.replay($$(".msg.mine", th).pop(), "msg-in", 260); ta.value = ""; th.scrollTop = th.scrollHeight; mode(true);
+      let tm = setTimeout(() => { const n = el(row(["t", o.reply || "好。换一个：lim(x→0) tan x / x 也是 1，因为 tan x = sin x / cos x，而 cos x 趋于 1。"])); $(".wait", th).replaceWith(n); const iv = setInterval(end, 60); stop = D.type($(".bd", n), () => { clearInterval(iv); stop = null; mode(false); end(); }); }, D.calm() ? 0 : 700);
+      stop = () => { clearTimeout(tm); $(".wait", th)?.remove(); stop = null; mode(false); };
     };
-    input.addEventListener("input",search);
-    list.addEventListener("click",closeModal);
-    search();
-    input.addEventListener("keydown", e => {
-      if (!e.isComposing && e.key === "Enter") list.querySelector("a")?.click();
-    });
-    input.focus();
-  },
-  menu: () => openModal(`<h3>菜单</h3><div class="search-hits">${[
-      ...STUDY_WAYS.map(way=>[studyHref(way.key),way.name,way.hint]),
-      ...MATERIALS.map(n=>[FILES[n.k],n.t,"我的资料"]),
-      [FILES.calendar,"学习日历","什么时候到期"],[FILES.settings,"设置","模型、工具和偏好"],
-    ].map(([href,title,hint])=>`<a href="${href}">${title}<small>${hint}</small></a>`).join("")}</div>
-    <div class="mfoot"><button class="btn ghost" data-a="close">关闭</button></div>`),
-  me: (b) => openModal(`<div class="row" style="gap:12px;margin-bottom:14px"><span class="face me-face">${b.dataset.admin ? ADMIN_USER.short : USER.short}</span><div><div style="font-weight:600;font-size:16px">${b.dataset.admin ? ADMIN_USER.name : USER.name}</div><div class="muted small">${b.dataset.admin ? "管理员 · zhoulan@xinghe.edu" : "学习者 · chenyinuo@xinghe.edu"}</div></div></div>
-    <div class="more-grid" style="grid-template-columns:1fr">${[["profile", "user", "个人资料", "头像、密码、学习进度和用量"], ["space", "layers", "学习空间", "学习记录、记忆和工具"], ["settings", "cpu", "设置", "常规、外观、模型与工具"]].map((x) => `<button class="more-it" data-a="go" data-p="${x[0]}">${ic(x[1], 18)}<span><b>${x[2]}</b><br><span class="muted small">${x[3]}</span></span></button>`).join("")}
-    <button class="more-it" data-a="go" data-p="login">${ic("back", 18)}<span><b>退出登录</b></span></button></div>
-    <div class="row" style="margin-top:14px;justify-content:space-between">界面主题${appearance.options()}</div>
-    <div class="row muted small" style="margin-top:14px;justify-content:space-between"><span>DeepTutor v1.7.3</span><span>已是最新版本</span></div>`),
-  ws: () => openModal(`<h3>切换学习空间</h3><p class="muted">每个空间有自己的科目、资料和对话，互不混用。</p>
-    <div class="lst">${[["考研 2027", "3 门科目，当前"], ["高一下学期", "2 门科目"], ["英语兴趣班", "从课程加入"]].map((w, i) => `<div class="li">${ic("folder", 16)}<b style="font-weight:600">${w[0]}</b><span class="muted small">${w[1]}</span>${i === 0 ? '<span class="tag ok" style="margin-left:auto">当前</span>' : '<button class="btn sm ghost" style="margin-left:auto" data-a="close">切换</button>'}</div>`).join("")}</div>
-    <div class="mfoot"><button class="btn ghost" data-a="close">关闭</button><button class="btn" data-a="close">新建空间</button></div>`),
-};
+    sb.addEventListener("click", () => send()); ta.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); if (!stop) send(); } });
+    $$(".quick button", th).forEach((b) => b.addEventListener("click", () => send(b.textContent))); $(".ref button", ft)?.addEventListener("click", (e) => e.currentTarget.parentElement.remove());
+    return { send };
+  }
+  chat($("#dThread"), $("#dFoot"), { msgs: [["t", body.dataset.hello || "在看什么卡住了？直接问，我知道你学到哪、错在哪。"]], quick: body.dataset.quick ? body.dataset.quick.split("|") : ["这一页该先做什么", "帮我定今天的计划"] });
 
-document.addEventListener("click", (e) => {
-  const b = e.target.closest("[data-a]");
-  if (b && HANDLERS[b.dataset.a]) {
-    HANDLERS[b.dataset.a](b, e);
-    return;
+  /* ───────── 原型状态：正常 / 加载中 / 空 / 出错。页面写了 data-state 就都有；空和出错页面没自己画的，这里按统一结构补 ───────── */
+  if (body.dataset.state) {
+    const box = (st, icon, t, p, act) => `<div class="tblwrap" data-st="${st}"><div class="empty"><div class="ei ${st === "error" ? "err" : ""}">${I(icon)}</div><b>${t}</b><p>${p}</p><div class="acts">${act}</div></div></div>`;
+    const at = $(".pmain [data-st~='ready']"), [et, ep] = (body.dataset.err || "没加载出来|网络断了一下，你的学习记录不受影响。重试一次通常就好。").split("|");
+    if (at && !$("[data-st~='error']")) at.insertAdjacentHTML("beforebegin", box("error", "wifioff", et, ep, `<button type="button" class="btn btn-outline btn-sm" data-retry>${I("refresh")}重试</button>`));
+    if (at && !$("[data-st~='empty']") && body.dataset.empty) { const [a, b] = body.dataset.empty.split("|"); at.insertAdjacentHTML("beforebegin", box("empty", "inbox", a, b, "")); }
+    let bar = $(".proto"); if (!bar) { bar = body.appendChild(el('<div class="proto" role="group" aria-label="原型状态"><span>原型状态</span><button type="button" class="on" data-s="ready">正常</button></div>')); }
+    [["loading", "加载中"], ["empty", "空"], ["error", "出错"]].forEach(([k, t]) => { if (!$(`[data-s="${k}"]`, bar) && (k === "loading" || $(`[data-st~="${k}"]`))) bar.insertAdjacentHTML("beforeend", `<button type="button" data-s="${k}">${t}</button>`); });
   }
-  if (e.target.id === "modal") closeModal();
-});
-document.addEventListener("keydown", (e) => {
-  const modal = document.querySelector("#modal.on");
-  if (!modal && (e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k" && document.querySelector(".topnav") &&
-      !e.target.isContentEditable && !e.target.matches("input,textarea")) {
-    e.preventDefault();
-    HANDLERS.more();
-  }
-  if (e.key === "Escape") {
-    if (modal) closeModal(); else closeDrawer();
-  }
-  if (!modal || e.key !== "Tab") return;
-  const focusable = [...modal.querySelectorAll("button,input,textarea,select,a[href],[tabindex]")]
-    .filter(el => el.tabIndex >= 0 && !el.matches(":disabled") && el.getClientRects().length);
-  const index = focusable.indexOf(document.activeElement);
-  if (index < 0 || index === (e.shiftKey ? 0 : focusable.length - 1)) {
-    e.preventDefault();
-    (focusable.at(e.shiftKey ? -1 : 0) || modal).focus();
-  }
-});
+  const setState = (s) => { body.dataset.state = s; body.classList.toggle("boot", s === "loading"); if (s === "loading") progress(true); else if (s === "ready") roll(); if (s !== "loading") progress(false); if (det) det.dataset.blank = s === "empty" ? "有内容后，点一行在这里看详情" : s === "error" ? "列表加载出来后，这里显示详情" : ""; $$(".proto button").forEach((x) => x.classList.toggle("on", x.dataset.s === s)); };
+  $$(".proto button").forEach((b) => b.addEventListener("click", () => setState(b.dataset.s)));
+  // 重试：先回到占位，再出内容
+  document.addEventListener("click", (e) => { if (e.target.closest("[data-retry]")) { setState("loading"); setTimeout(() => setState("ready"), 700); } });
+  // 分段控件：没有自己处理的，点了切换选中
+  document.addEventListener("click", (e) => { const b = e.target.closest(".seg:not([data-own]) > button"); if (b && !b.disabled) $$(":scope > button", b.parentElement).forEach((x) => x.classList.toggle("on", x === b)); }, true);
+  // 图标占位：<i data-i="file"></i>
+  $$("[data-i]").forEach((e) => { if (e.tagName === "I" && !e.children.length) e.outerHTML = I(e.dataset.i); });
 
-/* 账号还没开通 AI 时（?ai=off 打开，?ai=on 关闭，本次浏览内记住）：带锁入口照旧显示，
-   左栏一条统一说明；进到要用 AI 的页面时显示「等管理员开通」。见 spec/decisions.md 2026-12-22。 */
-const AI_LOCKED_PAGES=["learning","learn","lesson","flow","books","book-read","practice","practice-sets","read","chat","partners"];
-function aiOff(){
-  const q=new URLSearchParams(location.search).get("ai");
-  if(q==="off")sessionStorage.setItem("proto-ai-off","1");
-  if(q==="on")sessionStorage.removeItem("proto-ai-off");
-  return sessionStorage.getItem("proto-ai-off")==="1";
-}
-function applyAiOff(el,p){
-  if(!aiOff())return;
-  el.querySelectorAll('.rail a[data-section="learning"],.rail .study-ways a').forEach(a=>{
-    a.classList.add("locked");a.removeAttribute("href");a.setAttribute("aria-disabled","true");
-    a.title="要等管理员开通 AI";a.insertAdjacentHTML("beforeend",`<i class="lock">${ic("lock",12)}</i>`);
-  });
-  el.querySelector(".rail-materials")?.insertAdjacentHTML("afterend",`<div class="rail-lock-note" role="note"><b>${ic("lock",12)}AI 功能还没开通</b>带锁的入口要用到 AI，管理员给你的账号开通后就能用。学习市场和笔记现在就能用。</div>`);
-  if(!AI_LOCKED_PAGES.includes(p))return;
-  [...el.children].forEach(c=>{ if(!c.matches("header.topnav")) c.hidden=true; });
-  el.insertAdjacentHTML("beforeend",`<div class="pbody ai-locked"><div class="card ai-locked-card">
-    <span class="ai-locked-ic">${ic("lock",20)}</span><h2>等管理员开通</h2>
-    <p class="muted">这部分要用到 AI，你的账号还没开通。请联系管理员开通，开通后这里就能直接使用。</p>
-    <a class="btn ghost" href="market.html">先去逛逛学习市场</a></div></div>`);
-}
-
-/* 「我的学习」下面的页面在左栏展开成子项（2026-12-22 用户选定方案 C）：顶栏只写现在在哪，
-   不再并排列兄弟页。只在进入这一区域时展开；第一项「概览」就是区域首页。
-   原型没有单独的「我的科目」页（科目卡片在「我的学习」里），这一项只作占位。 */
-const RAIL_CHILDREN={learning:["learning","courses","subjects","reports"]};
-const CHILD_LABEL={learning:"概览",courses:"我的课程",subjects:"我的科目",reports:"学习报告"};
-const childHref=k=>FILES[k]||({subjects:"learning.html"})[k];
-/* 父项带锁（账号没开通 AI）时子项一直列出、去掉「概览」，因为课程和报告不用 AI。 */
-function applyRailChildren(el){
-  const p=document.body.dataset.page;
-  Object.entries(RAIL_CHILDREN).forEach(([area,kids])=>{
-    const parent=el.querySelector(`.rail .navs a[data-section="${area}"]:not(.tab-only)`);
-    if(!parent)return;
-    const locked=parent.classList.contains("locked");
-    if(!locked&&!kids.includes(p))return;
-    parent.removeAttribute("aria-current");
-    parent.insertAdjacentHTML("afterend",`<div class="rail-children" role="group" aria-label="${SURFACES[area]}">${kids.filter(k=>!(locked&&k===area)).map(k=>`<a href="${childHref(k)}" ${k===p?'aria-current="page"':""}>${CHILD_LABEL[k]}</a>`).join("")}</div>`);
-  });
-}
-
-window.addEventListener("DOMContentLoaded", () => {
-  // 动态生成的表单也要同步禁用状态，不覆盖控件原有的 disabled。
-  const syncDisabled = el => {
-    if (el.matches("button.dis:not(:disabled)")) {
-      el.dataset.disabledByClass = "true";
-      el.disabled = true;
-    } else if (el.matches("button[data-disabled-by-class]:not(.dis)")) {
-      el.disabled = false;
-      delete el.dataset.disabledByClass;
-    }
-  };
-  new MutationObserver(changes => {
-    for (const change of changes) {
-      if (change.type === "attributes") syncDisabled(change.target);
-      for (const node of change.addedNodes) {
-        if (node.nodeType !== 1) continue;
-        syncDisabled(node);
-        node.querySelectorAll("button.dis").forEach(syncDisabled);
-      }
-    }
-  }).observe(document.body, {subtree:true,childList:true,attributes:true,attributeFilter:["class"]});
-  const p = document.body.dataset.page;
-  const el = document.getElementById("pg-" + p);
-  if (PAGES[p] && el) PAGES[p].render(el);
-  syncNavigation();
-  if (el) applyAiOff(el, p);
-  if (el) applyRailChildren(el, p);
-  if (el) setupCompactPanels(el,p);
-  if (!document.querySelector(".theme-toggle")) {
-    document.body.insertAdjacentHTML("beforeend", appearance.toggle("standalone"));
-  }
-  appearance.paint();
-  if (el) initMotion(el);
-  if (p !== "index") {
-    const a = document.createElement("a");
-    a.href = "index.html";
-    a.className = "proto-dir";
-    a.innerHTML = `${ic("grid", 15)}原型目录`;
-    document.body.appendChild(a);
-  }
-});
-
-// Keep the original panels mounted so reading position and drafts survive a switch.
-function setupCompactPanels(page,key) {
-  const labels = {
-    chat:["对话列表","对话","资料与小老师"], read:["目录","正文","阅读伙伴"],
-    "book-read":["章节","正文","本页导师"], notes:["页面","笔记","Dito"],
-    courses:["课程列表","当前课程"], learn:["科目","学习"], partners:["伙伴列表","会话"],
-    "practice-sets":["练习集分类","练习集"], space:["分类","学习空间"],
-    calendar:["日程","日历"], settings:["设置分类","设置"], admin:["管理菜单","管理"],
-  }[key];
-  const wrap=page.querySelector(":scope > :is(.bwrap,.cwrap)");
-  if (!labels || !wrap) return;
-  const bar=document.createElement("nav");
-  bar.className="panel-nav";
-  bar.setAttribute("aria-label","切换区域");
-  wrap.before(bar);
-  const show = index => {
-    wrap.dataset.panel=index;
-    [...bar.children].forEach((button,i)=>button.setAttribute("aria-pressed",String(index===i)));
-  };
-  labels.forEach((label,i)=>{
-    const button=document.createElement("button");
-    button.textContent=label;
-    button.onclick=()=>show(i);
-    bar.append(button);
-  });
-  show(1);
-  wrap.addEventListener("click",event=>{
-    if (!bar.offsetWidth) return;
-    const item=event.target.closest("[data-a]");
-    if (!item) return;
-    if (item.matches("[data-a=ch-page],[data-a=ch-mentor]")) show(2);
-    else if(item.matches(".sit,.bl-it,.nt-node,.br-pg,.ch-hit,.side button[data-k],[data-a=ch-new]")) show(1);
-  },true);
-}
-
-/* 只在首次挂载时启动。页内筛选、重试、切换会话不会重播。 */
-function initMotion(page) {
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const skip = new URLSearchParams(location.search).has("nofl");
-  const bar = document.createElement("div");
-  bar.className = "dt-prog";
-  bar.setAttribute("aria-hidden", "true");
-  bar.innerHTML = "<i></i>";
-  document.body.append(bar);
-  let busy = false, reset, raf;
-  function sync() {
-    raf = 0;
-    const next = !!document.querySelector('.dt-boot,.lg-skel,.br-skel,[aria-busy="true"]');
-    if (busy !== next) {
-      busy = next;
-      clearTimeout(reset);
-      if (busy) {
-        bar.className = "dt-prog";
-        void bar.offsetWidth;
-        bar.classList.add("run");
-      } else {
-        bar.classList.add("done");
-        reset = setTimeout(() => bar.className = "dt-prog", 600);
-      }
-    }
-    document.querySelectorAll(".seg,.tabs").forEach(track);
-  }
-  const schedule = () => { if (!raf) raf = requestAnimationFrame(sync); };
-  /* 分段可能整块重画，用最近的有 id 容器记住旧滑块位置。 */
-  const memo = new Map();
-  function track(group) {
-    const on = group.querySelector(":scope > button.on");
-    if (!on || !on.offsetWidth) {
-      if (group.classList.contains("tracked")) group.classList.remove("tracked","sliding");
-      return;
-    }
-    const host = group.closest("[id]") || page;
-    const tabs = group.matches(".tabs");
-    const key = `${host.id}:${tabs}:${[...host.querySelectorAll(".seg,.tabs")].indexOf(group)}:${on.dataset.a || "mode"}`;
-    const pos = tabs ? [on.offsetLeft+8,group.clientHeight-1,on.offsetWidth-16,2] :
-      [on.offsetLeft,on.offsetTop,on.offsetWidth,on.offsetHeight];
-    const place = values => ["x","y","w","h"].forEach((k,i) => group.style.setProperty("--"+k,values[i]+"px"));
-    if (!group.classList.contains("tracked")) {
-      place(memo.get(key) || pos);
-      group.classList.add("tracked");
-      void group.offsetWidth;
-      group.classList.add("sliding");
-    }
-    place(pos);
-    memo.set(key,pos);
-  }
-  new MutationObserver(schedule).observe(document.getElementById("board"), {
-    subtree:true,childList:true,attributes:true,attributeFilter:["class","aria-busy"]
-  });
-  addEventListener("resize",schedule);
-  document.fonts.ready.then(schedule);
-  if (!skip && !reduced.matches) {
-    const slots = page.querySelectorAll(".witem,.sit,.stat,.mcard,.bk-card,.lg-td,.lg-sub,.lg-map,.ps-card,.pr-card,table.tb tbody td,.co-ls,.ln-kc,.kb-card");
-    if (slots.length) {
-      slots.forEach(slot => slot.classList.add("dt-slot"));
-      page.classList.add("dt-boot");
-      setTimeout(() => {
-        page.classList.remove("dt-boot");
-        slots.forEach(slot => slot.classList.remove("dt-slot"));
-      },300);
-    }
-    const title = page.querySelector(".hero h1,.md-hero h1,#lg-h");
-    if (title && !title.children.length) {
-      title.setAttribute("aria-label",title.textContent);
-      title.replaceChildren(...Array.from(title.textContent,(char,i) => {
-        const part = document.createElement("span");
-        part.className = "dt-letter";
-        part.textContent = char;
-        part.setAttribute("aria-hidden","true");
-        part.style.animationDelay = `${i*45}ms`;
-        return part;
-      }));
-    }
-    setTimeout(() => page.querySelectorAll(".hm-sum b,.stat .n").forEach(count),300);
-  }
-  function count(el) {
-    const text = el.textContent;
-    if (el.children.length || !/^\d+%?$/.test(text)) return;
-    const start = performance.now();
-    function tick(now) {
-      if (!el.isConnected) return;
-      const t = reduced.matches ? 1 : Math.min(1, Math.max(0,(now-start)/700));
-      el.textContent = Math.round(parseInt(text,10)*(1-(1-t)**3)) + (text.endsWith("%") ? "%" : "");
-      if (t < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-  sync();
-  const ask = page.querySelector("#home-ask");
-  if (ask && !skip) {
-    const original = ask.placeholder;
-    const words = [...page.querySelectorAll(".chips .chip")].map(el => el.textContent);
-    let w = 0, i = 0, back = false, timer;
-    function type() {
-      if (!ask.isConnected || !words.length || reduced.matches || document.hidden || ask.value || ask.matches(":focus")) {
-        ask.placeholder = original;
-        return;
-      }
-      i += back ? -1 : 1;
-      ask.placeholder = "比如：" + words[w].slice(0,i) + (i < words[w].length ? "▍" : "");
-      let wait = back ? 28 : 70;
-      if (i === words[w].length) { back = true; wait = 2200; }
-      if (!i) { back = false; w = (w+1)%words.length; wait = 400; }
-      timer = setTimeout(type,wait);
-    }
-    function restart() { clearTimeout(timer); ask.placeholder = original; timer = setTimeout(type,1200); }
-    ask.addEventListener("focus",restart);
-    ask.addEventListener("blur",restart);
-    document.addEventListener("visibilitychange",restart);
-    reduced.addEventListener("change",restart);
-    restart();
-  }
-  document.addEventListener("pointerdown",e => {
-    const b = e.target.closest(".btn,.sendbtn,.chip,.opt");
-    if (!b || b.matches(":disabled,.dis") || reduced.matches || e.button !== 0) return;
-    const r = b.getBoundingClientRect(), d = Math.max(r.width,r.height)*2.2;
-    const wave = document.createElement("i");
-    wave.className = "dt-ripple";
-    wave.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;
-    b.append(wave);
-    setTimeout(() => wave.remove(),600);
-  });
-  let frame;
-  page.addEventListener("pointermove",e => {
-    if (reduced.matches || e.pointerType !== "mouse") return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => {
-      const cards = [...page.querySelectorAll(".mcard,.hm-sum > div,.stat")].map(el => [el,el.getBoundingClientRect()]);
-      for (const [el,r] of cards) {
-        const x = e.clientX-r.left, y = e.clientY-r.top;
-        const dist = Math.hypot(Math.max(-x,0,x-r.width),Math.max(-y,0,y-r.height));
-        if (dist < 160) {
-          el.style.setProperty("--gx",x+"px");
-          el.style.setProperty("--gy",y+"px");
-        }
-        el.style.setProperty("--go",Math.max(0,1-dist/160));
-      }
-    });
-  });
-}
+  Object.assign(D, { aiOff, AI_NOTE, setTheme: DTTheme.set, chat, openSheet, openDrawer: tutorP.open, closeSheet: sheetP.close, narrow, crumbHtml, setState, roll });
+})();

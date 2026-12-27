@@ -891,7 +891,7 @@ export default function QuizViewer({
       </div>
       <div className="h-0.5 bg-[var(--muted)]">
         <div
-          className="h-full bg-[var(--action)] transition-all duration-300"
+          className="h-full bg-[var(--primary)] transition-all duration-300"
           style={{ width: `${navigationProgress}%` }}
         />
       </div>
@@ -1014,7 +1014,7 @@ export default function QuizViewer({
                   className={`flex w-full items-start gap-2.5 rounded-sm border px-3 py-2 text-left text-[13px] transition-all ${optionClass}`}
                 >
                   <span
-                    className={`mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[12px] font-bold ${
+                    className={`mt-[1px] flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[12px] font-semibold ${
                       isSelected && !showFeedback
                         ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
                         : showFeedback && isCorrectOption
@@ -1216,7 +1216,7 @@ export default function QuizViewer({
                 if (canAttachImage && ans.images.length > 0) return false;
                 return true;
               })()}
-              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity disabled:opacity-30"
+              className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity disabled:opacity-30"
             >
               <Eye size={13} />
               {t("Check Answer")}

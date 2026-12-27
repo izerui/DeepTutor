@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import "./fonts/noto-serif-sc.css";
 import "./globals.css";
 import "@/shared/ui/menu-popover.css";
 import ThemeScript from "@/components/ThemeScript";
@@ -15,14 +14,19 @@ import { assetPath } from "@/lib/workspace-scope";
 
 // Fonts ship with the repo (app/fonts, SIL OFL 1.1) so the build never reaches
 // for Google Fonts, and the prototype loads the very same files (DESIGN.md
-// "Typography"). Inter Tight is Latin-only: Chinese falls through to PingFang.
-// The serif, 思源宋体 700, is declared in fonts/noto-serif-sc.css as 101
-// unicode-range slices; a page downloads only the slices its characters need.
+// "Typography"). Geist has no Chinese: that falls through to the system sans.
 const fontSans = localFont({
-  src: "./fonts/InterTight-Variable-latin.woff2",
+  src: "./fonts/Geist-Variable.woff2",
   weight: "100 900",
   variable: "--font-sans",
   display: "swap",
+});
+const fontMono = localFont({
+  src: "./fonts/GeistMono-Variable.woff2",
+  weight: "100 900",
+  variable: "--font-mono",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -53,7 +57,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={fontSans.variable}
+      className={`${fontSans.variable} ${fontMono.variable}`}
     >
       <head>
         <ThemeScript />

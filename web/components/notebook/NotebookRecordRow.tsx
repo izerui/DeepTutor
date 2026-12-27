@@ -436,7 +436,7 @@ function RecordEditor({
           onChange={e => onTitleChange(e.target.value)}
           placeholder={t('Record title')}
           aria-label={t('Record title')}
-          className="w-full border-0 bg-transparent p-0 text-[13.5px] font-semibold text-[var(--foreground)] outline-none placeholder:font-normal placeholder:text-[var(--muted-foreground)]"
+          className="w-full border-0 bg-transparent p-0 text-[14px] font-semibold text-[var(--foreground)] outline-none placeholder:font-normal placeholder:text-[var(--muted-foreground)]"
         />
         <textarea
           value={summary}
@@ -444,7 +444,7 @@ function RecordEditor({
           placeholder={t('Short summary')}
           aria-label={t('Short summary')}
           rows={2}
-          className="w-full resize-none border-0 bg-transparent p-0 text-[12.5px] leading-6 text-[color-mix(in_srgb,var(--foreground)_80%,transparent)] outline-none placeholder:text-[var(--muted-foreground)]"
+          className="w-full resize-none border-0 bg-transparent p-0 text-[13px] leading-6 text-[color-mix(in_srgb,var(--foreground)_80%,transparent)] outline-none placeholder:text-[var(--muted-foreground)]"
         />
       </div>
 
@@ -488,7 +488,7 @@ function RecordEditor({
           <MarkdownRenderer
             content={output || t('Nothing to preview yet.')}
             variant="prose"
-            className="text-[12.5px] leading-relaxed text-[var(--foreground)]"
+            className="text-[13px] leading-relaxed text-[var(--foreground)]"
           />
         </div>
       ) : (
@@ -512,7 +512,7 @@ function RecordEditor({
           type="button"
           onClick={onCancel}
           disabled={busy}
-          className="rounded-sm px-2.5 py-1.5 text-[12.5px] text-[var(--muted-foreground)] transition-colors duration-150 hover:text-[var(--foreground)] disabled:opacity-40"
+          className="rounded-sm px-2.5 py-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors duration-150 hover:text-[var(--foreground)] disabled:opacity-40"
         >
           {t('Cancel')}
         </button>
@@ -520,7 +520,7 @@ function RecordEditor({
           type="button"
           onClick={onSave}
           disabled={busy || !dirty}
-          className="rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-[opacity,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
+          className="rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-[opacity,transform] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40"
         >
           {t('Save')}
         </button>

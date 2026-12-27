@@ -159,7 +159,7 @@ export default function AgentSelector({
                     }`}
                   >
                     <RowGlyph size={15} className="shrink-0" />
-                    <span className="min-w-0 flex-1 truncate text-[12.5px] font-medium text-[var(--foreground)]">
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-medium text-[var(--foreground)]">
                       {agent.name}
                     </span>
                     {active && (
@@ -193,7 +193,7 @@ export default function AgentSelector({
                 >
                   <Minus size={12} />
                 </button>
-                <span className="w-5 text-center text-[12.5px] font-semibold tabular-nums text-[var(--foreground)]">
+                <span className="w-5 text-center text-[13px] font-semibold tabular-nums text-[var(--foreground)]">
                   {budget ?? "–"}
                 </span>
                 <button

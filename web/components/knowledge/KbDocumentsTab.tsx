@@ -146,7 +146,7 @@ export default function KbDocumentsTab({
           />
         </div>
       ) : (
-        <div className="min-h-0 flex-1 overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)]">
+        <div className="min-h-0 flex-1 overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
           <KbFilesTab
             key={`${kbRef}/${opened?.name ?? ""}`}
             kb={kb}
@@ -308,7 +308,7 @@ function KbDocumentsTable({
     });
 
   const TH = "px-4 py-2.5 text-left text-[12px] font-medium text-[var(--muted-foreground)]";
-  const TD = "px-4 py-2.5 align-middle text-[13.5px]";
+  const TD = "px-4 py-2.5 align-middle text-[14px]";
 
   return (
     <div className="space-y-4">
@@ -332,7 +332,7 @@ function KbDocumentsTable({
         </span>
       </div>
 
-      <div className="overflow-x-auto rounded-3xl border border-[var(--border)] bg-[var(--card)]">
+      <div className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--card)]">
         <table className="w-full min-w-[620px] border-collapse">
           <thead>
             <tr className="border-b border-[var(--border)]">
@@ -373,7 +373,7 @@ function KbDocumentsTable({
                           type="button"
                           aria-expanded={!isCollapsed}
                           onClick={() => toggleFolder(folder)}
-                          className="inline-flex items-center gap-2 rounded-xs px-2 py-1 text-[13.5px] font-semibold text-[var(--foreground)] hover:bg-[var(--secondary)]"
+                          className="inline-flex items-center gap-2 rounded-xs px-2 py-1 text-[14px] font-semibold text-[var(--foreground)] hover:bg-[var(--secondary)]"
                         >
                           {isCollapsed ? <ChevronRight className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
                           <Folder className="h-4 w-4 text-[var(--muted-foreground)]" />
@@ -467,7 +467,7 @@ function KbDocumentsTable({
                 type="button"
                 onClick={() => void submit()}
                 disabled={!canSubmit}
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 py-2 text-[14px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {submitting || uploadingHere ? (
                   <Loader2 className="h-3.5 w-3.5 animate-spin" />

@@ -27,7 +27,7 @@ export default function VideoLessonBlock({ block }: VideoLessonBlockProps) {
 
   if (!path) {
     return (
-      <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-4 text-xs italic text-[var(--muted-foreground)]">
+      <div className="rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-4 text-xs italic text-[var(--muted-foreground)]">
         {t("This video lesson is no longer available.")}
       </div>
     );
@@ -35,7 +35,7 @@ export default function VideoLessonBlock({ block }: VideoLessonBlockProps) {
   const src = bookMediaSrc(path);
 
   return (
-    <figure className="space-y-3 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm">
+    <figure className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 shadow-sm">
       <div className="flex items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[var(--foreground)]">
           <Clapperboard size={14} className="shrink-0" />

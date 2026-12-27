@@ -61,7 +61,7 @@ export default function KbUpdateHistory({
           const durationMs = Math.max(0, entry.completedAt - entry.startedAt);
 
           return (
-            <li key={entry.id} className="text-[12.5px]">
+            <li key={entry.id} className="text-[13px]">
               <button
                 type="button"
                 onClick={() => setExpandedId(expanded ? null : entry.id)}
@@ -90,7 +90,7 @@ export default function KbUpdateHistory({
                 </span>
 
                 <span className="min-w-0 flex-1">
-                  <span className="flex items-center gap-1.5 text-[12.5px] font-medium text-[var(--foreground)]">
+                  <span className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--foreground)]">
                     <Icon className="h-3 w-3 text-[var(--muted-foreground)]" />
                     {entry.label}
                   </span>

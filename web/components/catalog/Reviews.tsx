@@ -76,7 +76,7 @@ function ReviewForm({
         e.preventDefault();
         if (stars >= 1) onSave(stars, text.trim());
       }}>
-      <p className="text-[12.5px] font-medium">{t("Your review")}</p>
+      <p className="text-[13px] font-medium">{t("Your review")}</p>
       <StarPicker value={stars} onChange={setStars} />
       <textarea className={textareaClass} value={text} maxLength={REVIEW_TEXT_MAX} aria-label={t("What did you think? (optional)")}
         placeholder={t("What did you think? (optional)")} onChange={(e) => setText(e.target.value)} />
@@ -189,13 +189,13 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
       <div className="flex flex-wrap items-center gap-2">
         <h2 id="item-reviews" className="text-[14px] font-semibold">{t("Reviews")}</h2>
         {data.average != null && data.count > 0 ? (
-          <span className="inline-flex items-center gap-1.5 text-[12.5px] text-[var(--muted-foreground)]" data-testid="review-average">
+          <span className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted-foreground)]" data-testid="review-average">
             <Stars value={data.average} />
             <span className="font-medium text-[var(--foreground)]">{formatRating(data.average)}</span>
             <span>{t("Reviews: {{count}}", { count: data.count })}</span>
           </span>
         ) : (
-          <span className="text-[12.5px] text-[var(--muted-foreground)]">{t("No reviews yet.")}</span>
+          <span className="text-[13px] text-[var(--muted-foreground)]">{t("No reviews yet.")}</span>
         )}
       </div>
       {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
@@ -248,7 +248,7 @@ export function ReviewsSection({ kind, itemId, onRated }: { kind: string; itemId
               </div>
               {review.text && <p className="whitespace-pre-line">{review.text}</p>}
               {review.reply && replying !== review.user_id && (
-                <div className="mt-1 rounded-sm bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] p-2 text-[12.5px]" data-testid="review-reply">
+                <div className="mt-1 rounded-sm bg-[color-mix(in_srgb,var(--muted)_50%,transparent)] p-2 text-[13px]" data-testid="review-reply">
                   <p className="text-[12px] font-medium text-[var(--muted-foreground)]">{t("Author's reply")}</p>
                   <p className="whitespace-pre-line">{review.reply}</p>
                 </div>

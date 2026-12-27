@@ -95,7 +95,7 @@ export function PageIndexConfigForm({
       className={
         modal
           ? "space-y-4 px-5 py-4"
-          : "space-y-4 rounded-2xl border border-[var(--border)] p-4"
+          : "space-y-4 rounded-lg border border-[var(--border)] p-4"
       }
     >
       <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
@@ -160,7 +160,7 @@ export function PageIndexConfigForm({
               type="button"
               onClick={onCancel}
               disabled={saving}
-              className="rounded-xs px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+              className="rounded-xs px-3 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
             >
               {t("Cancel")}
             </button>
@@ -169,7 +169,7 @@ export function PageIndexConfigForm({
             type="button"
             onClick={() => void save()}
             disabled={saving || loading}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
             {t(modal ? "Save" : "Save changes")}

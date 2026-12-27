@@ -231,7 +231,7 @@ export default function HistorySessionPicker({
       className="p-4 backdrop-blur-md"
       backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
-      <div className="surface-card flex h-[78vh] max-h-[660px] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
+      <div className="surface-card flex h-[78vh] max-h-[660px] w-full max-w-4xl flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
           resourceKind="chat_history"
           icon={HistoryIcon}
@@ -460,7 +460,7 @@ export default function HistorySessionPicker({
           <button
             onClick={handleApply}
             disabled={!selectedIds.length}
-            className="btn-primary rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t("Use Selected Sessions ({{n}})", { n: selectedIds.length })}
           </button>
@@ -541,7 +541,7 @@ function ConversationPreview({
               )}
               {isUser ? t("You") : t("Assistant")}
             </div>
-            <div className="whitespace-pre-wrap break-words text-[12.5px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]">
+            <div className="whitespace-pre-wrap break-words text-[13px] leading-relaxed text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]">
               {turn.text}
             </div>
           </div>

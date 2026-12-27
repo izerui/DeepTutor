@@ -76,7 +76,7 @@ export default function PersonaPicker({
       className="p-4 backdrop-blur-md"
       backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
-      <div className="surface-card w-full max-w-3xl overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
+      <div className="surface-card w-full max-w-3xl overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
           resourceKind="persona"
           icon={UserRound}
@@ -92,7 +92,7 @@ export default function PersonaPicker({
           <button
             type="button"
             onClick={() => setSelected(null)}
-            className={`mb-3 flex w-full items-start gap-3 rounded-2xl border px-4 py-3 text-left transition-colors ${
+            className={`mb-3 flex w-full items-start gap-3 rounded-lg border px-4 py-3 text-left transition-colors ${
               selected === null
                 ? "border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[color-mix(in_srgb,var(--primary)_8%,transparent)]"
                 : "border-[var(--border)] bg-[var(--card)] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]"
@@ -129,7 +129,7 @@ export default function PersonaPicker({
             </div>
           </div>
 
-          <div className="max-h-[48vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+          <div className="max-h-[48vh] overflow-y-auto rounded-lg border border-[var(--border)] bg-[var(--card)]">
             {loading ? (
               <div className="flex min-h-[220px] items-center justify-center">
                 <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
@@ -195,7 +195,7 @@ export default function PersonaPicker({
             </div>
             <button
               onClick={handleApply}
-              className="btn-primary rounded-lg bg-[var(--action)] px-4 py-2.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+              className="btn-primary rounded-lg bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
             >
               {selected ? t("Use Persona") : t("Continue without persona")}
             </button>

@@ -969,7 +969,7 @@ export default SessionViewerPanel;
 // Segmented-control look (2026-12 redesign): the strip is a rounded track and
 // the open tab a white pill.
 const TAB_PILL =
-  "inline-flex h-[30px] shrink-0 items-center rounded-full text-[12.5px] font-medium transition-colors";
+  "inline-flex h-[30px] shrink-0 items-center rounded-full text-[13px] font-medium transition-colors";
 const TAB_ACTIVE =
   "bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.06)]";
 const TAB_IDLE =
@@ -1226,12 +1226,12 @@ function ActivityOpener({
             aria-label={t("Open URL")}
             placeholder={URL_PLACEHOLDER}
             autoFocus={autoFocus}
-            className="min-w-0 flex-1 bg-transparent text-[12.5px] text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]"
+            className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]"
           />
           <button
             type="submit"
             disabled={!urlInput.trim()}
-            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--action)] text-[var(--action-foreground)] transition-[opacity,background-color] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-50"
+            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-xs bg-[var(--primary)] text-[var(--primary-foreground)] transition-[opacity,background-color] hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ring)] disabled:bg-transparent disabled:text-[var(--muted-foreground)] disabled:opacity-50"
             aria-label={t("Open URL")}
           >
             <ArrowRight size={13} strokeWidth={2} />
@@ -1240,7 +1240,7 @@ function ActivityOpener({
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className={`group flex min-h-10 w-full items-center gap-2.5 rounded-sm px-2.5 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
+          className={`group flex min-h-10 w-full items-center gap-2.5 rounded-sm px-2.5 text-left text-[13px] font-medium text-[var(--foreground)] transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
         >
           <FileUp size={15} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-[var(--muted-foreground)]" />
           <span className="min-w-0 flex-1 truncate">{t("Open a local file")}</span>
@@ -1250,7 +1250,7 @@ function ActivityOpener({
           <button
             type="button"
             onClick={onOpenMarkdownNote}
-            className={`group flex min-h-10 w-full items-center gap-2.5 rounded-sm px-2.5 text-left text-[12.5px] font-medium text-[var(--foreground)] transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
+            className={`group flex min-h-10 w-full items-center gap-2.5 rounded-sm px-2.5 text-left text-[13px] font-medium text-[var(--foreground)] transition-colors ${ACTIVITY_ROW_HOVER} focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ring)]`}
           >
             <NotebookPen size={15} strokeWidth={1.7} aria-hidden="true" className="shrink-0 text-[var(--muted-foreground)]" />
             <span className="min-w-0 flex-1 truncate">{t("Markdown note")}</span>
@@ -1456,7 +1456,7 @@ function WebTabBody({ url }: { url: string }) {
           />
         </div>
         <div className="min-w-0 flex-1">
-          <div className="truncate text-[12.5px] font-semibold text-[var(--foreground)]">
+          <div className="truncate text-[13px] font-semibold text-[var(--foreground)]">
             {host}
           </div>
           <div className="truncate text-[12px] text-[var(--muted-foreground)]">
@@ -1468,7 +1468,7 @@ function WebTabBody({ url }: { url: string }) {
           onClick={openInBrowser}
           className={`inline-flex shrink-0 items-center gap-1 rounded-xs px-2.5 py-1 text-[12px] font-semibold transition-colors ${
             blocked
-              ? "bg-[var(--action)] text-[var(--action-foreground)] hover:bg-[color-mix(in_srgb,var(--primary)_90%,transparent)]"
+              ? "bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[color-mix(in_srgb,var(--primary)_90%,transparent)]"
               : "border border-[color-mix(in_srgb,var(--border)_55%,transparent)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] hover:text-[var(--primary)]"
           }`}
         >

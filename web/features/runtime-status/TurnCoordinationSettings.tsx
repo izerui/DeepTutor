@@ -47,7 +47,7 @@ export function TurnCoordinationSettings({
   };
 
   return (
-    <section className="mt-6 rounded-2xl border border-border bg-card p-5">
+    <section className="mt-6 rounded-lg border border-border bg-card p-5">
       <h2 className="text-sm font-semibold text-foreground">
         {t("Turn coordination")}
       </h2>

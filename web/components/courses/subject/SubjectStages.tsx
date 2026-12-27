@@ -204,7 +204,7 @@ export function TodayList({
             {rows.map(({ item, title, detail, action }, index) => (
               <li
                 key={`${item.kind}-${index}`}
-                className={`flex items-center gap-3 rounded-2xl border border-[var(--border)] px-4 py-3 ${item.locked ? "bg-[var(--inset)]" : "bg-[var(--card)]"}`}
+                className={`flex items-center gap-3 rounded-lg border border-[var(--border)] px-4 py-3 ${item.locked ? "bg-[var(--inset)]" : "bg-[var(--card)]"}`}
                 data-done={item.done === true || undefined}
               >
                 <span

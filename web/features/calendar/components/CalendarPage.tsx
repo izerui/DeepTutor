@@ -411,7 +411,7 @@ export default function CalendarPage() {
         <HeaderActionButton icon={ChevronLeft} label={t('Previous')} onClick={() => navigate(-1)} />
         <HeaderActionButton icon={ChevronRight} label={t('Next')} onClick={() => navigate(1)} />
       </div>
-      <h2 className="font-serif">{heading}</h2>
+      <h2 className="">{heading}</h2>
     </>
   )
   const tools = (

@@ -19,7 +19,7 @@ export function PasswordCard({ onChanged }: { onChanged?: () => void }) {
     "h-10 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 text-sm text-[var(--foreground)]";
   return (
     <form
-      className="space-y-3 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+      className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--card)] p-6"
       onSubmit={(event) => {
         event.preventDefault();
         if (next !== confirm) {
@@ -72,7 +72,7 @@ export function PasswordCard({ onChanged }: { onChanged?: () => void }) {
       <button
         type="submit"
         disabled={busy || !current || next.length < 8 || !confirm}
-        className="rounded-sm bg-[var(--action)] px-4 py-2 text-[13.5px] font-medium text-[var(--action-foreground)] disabled:opacity-50"
+        className="rounded-sm bg-[var(--primary)] px-4 py-2 text-[14px] font-medium text-[var(--primary-foreground)] disabled:opacity-50"
       >
         {t("Change password")}
       </button>

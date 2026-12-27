@@ -146,7 +146,7 @@ export default function KbGitHubSourcesSection({
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
           >
             <Plus className="h-3 w-3" />
             {t("Add source")}
@@ -171,7 +171,7 @@ export default function KbGitHubSourcesSection({
                 value={repoInput}
                 onChange={(e) => setRepoInput(e.target.value)}
                 placeholder={t("e.g. HKUDS/DeepTutor")}
-                className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+                className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
               />
             </FormField>
             <FormField label={t("Branch")}>
@@ -180,7 +180,7 @@ export default function KbGitHubSourcesSection({
                 value={branchInput}
                 onChange={(e) => setBranchInput(e.target.value)}
                 placeholder={t("main")}
-                className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+                className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
               />
             </FormField>
             <FormField
@@ -192,7 +192,7 @@ export default function KbGitHubSourcesSection({
                 value={pathInput}
                 onChange={(e) => setPathInput(e.target.value)}
                 placeholder={t("docs/")}
-                className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+                className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
               />
             </FormField>
             <FormField label={t("Glob pattern")}>
@@ -201,7 +201,7 @@ export default function KbGitHubSourcesSection({
                 value={globInput}
                 onChange={(e) => setGlobInput(e.target.value)}
                 placeholder={t("*.md")}
-                className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+                className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
               />
             </FormField>
           </div>
@@ -210,7 +210,7 @@ export default function KbGitHubSourcesSection({
               type="button"
               onClick={() => void handleAdd()}
               disabled={submitting || !repoInput.trim()}
-              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-3 w-3 animate-spin" />}
               {t("Add")}
@@ -272,7 +272,7 @@ function SourceCard({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <Github className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
-          <span className="truncate text-[12.5px] font-medium text-[var(--foreground)]">
+          <span className="truncate text-[13px] font-medium text-[var(--foreground)]">
             {source.repo}
           </span>
           <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">

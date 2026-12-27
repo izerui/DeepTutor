@@ -151,7 +151,7 @@ export default function LearningCapturePanel({
                       <button
                         type="button"
                         onClick={() => void onApprove(capture)}
-                        className="inline-flex items-center gap-1 rounded-xs bg-[var(--action)] px-2 py-1 text-[12px] font-medium text-[var(--action-foreground)] hover:opacity-90"
+                        className="inline-flex items-center gap-1 rounded-xs bg-[var(--primary)] px-2 py-1 text-[12px] font-medium text-[var(--primary-foreground)] hover:opacity-90"
                       >
                         <Check className="h-3.5 w-3.5" />
                         {t("Approve")}

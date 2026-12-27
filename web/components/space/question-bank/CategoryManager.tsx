@@ -74,7 +74,7 @@ export default function CategoryManager({
                     if (event.key === "Enter") void commitRename();
                     if (event.key === "Escape") setRenaming(null);
                   }}
-                  className="min-w-0 flex-1 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                  className="min-w-0 flex-1 rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1 text-[13px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                 />
                 <Tooltip label={t("Save")}>
                   <button
@@ -100,7 +100,7 @@ export default function CategoryManager({
               </>
             ) : (
               <>
-                <span className="min-w-0 flex-1 truncate text-[12.5px] text-[var(--foreground)]">
+                <span className="min-w-0 flex-1 truncate text-[13px] text-[var(--foreground)]">
                   {category.name}
                   <span className="ml-1.5 tabular-nums text-[12px] text-[var(--muted-foreground)]">
                     {category.entry_count}
@@ -176,7 +176,7 @@ export default function CategoryManager({
               if (ok) setNewName("");
             })
           }
-          className="shrink-0 rounded-sm bg-[var(--action)] p-1.5 text-[var(--action-foreground)] transition-opacity disabled:opacity-30"
+          className="shrink-0 rounded-sm bg-[var(--primary)] p-1.5 text-[var(--primary-foreground)] transition-opacity disabled:opacity-30"
         >
           <Plus size={13} />
         </button>

@@ -241,7 +241,7 @@ function Installed({
                   )}
                 </div>
                 {app.description && (
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+                  <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
                     {app.description}
                   </p>
                 )}
@@ -746,7 +746,7 @@ function EntryDetail({
               type="button"
               onClick={() => void install()}
               disabled={installing}
-              className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {installing ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -836,7 +836,7 @@ function Toggle({
       disabled={busy}
       onClick={onToggle}
       className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors disabled:opacity-50 ${
-        on ? "bg-[var(--action)]" : "bg-[var(--muted)]"
+        on ? "bg-[var(--primary)]" : "bg-[var(--muted)]"
       }`}
     >
       <span
@@ -860,7 +860,7 @@ function Field({
       <div className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
         {label}
       </div>
-      <div className="text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+      <div className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
         {children}
       </div>
     </div>
@@ -881,7 +881,7 @@ function Banner({
   }[tone];
   return (
     <div
-      className={`rounded-sm border px-3 py-2 text-[12.5px] leading-relaxed ${styles}`}
+      className={`rounded-sm border px-3 py-2 text-[13px] leading-relaxed ${styles}`}
     >
       {children}
     </div>
@@ -906,14 +906,14 @@ function Empty({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
+    <div className="rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-6 py-14 text-center">
       <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
         <Terminal size={18} />
       </div>
       <p className="text-[14px] font-medium text-[var(--foreground)]">
         {title}
       </p>
-      <p className="mx-auto mt-1 max-w-md text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+      <p className="mx-auto mt-1 max-w-md text-[13px] leading-relaxed text-[var(--muted-foreground)]">
         {body}
       </p>
       {action && <div className="mt-4">{action}</div>}

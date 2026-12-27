@@ -65,7 +65,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
     >
       <aside className="hidden w-[248px] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--background)] md:flex">
         <div className="px-2.5 pb-1 pt-4">{returnButton}</div>
-        <h2 className="px-5 pb-3 pt-1 font-serif text-[22px] font-bold text-[var(--foreground)]">{t('Settings')}</h2>
+        <h2 className="px-5 pb-3 pt-1 text-[22px] font-semibold text-[var(--foreground)]">{t('Settings')}</h2>
         <SettingsNav />
       </aside>
       <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
@@ -143,7 +143,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
                 if (saved) returnToApp()
                 else setLeaveFailed(true)
               }}
-              className="rounded-sm bg-[var(--action)] px-3 py-2 text-sm text-[var(--action-foreground)] disabled:opacity-40"
+              className="rounded-sm bg-[var(--primary)] px-3 py-2 text-sm text-[var(--primary-foreground)] disabled:opacity-40"
             >
               {t('Save draft and return')}
             </button>

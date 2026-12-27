@@ -361,7 +361,7 @@ export function AddMaterialsDialog({
       <div className="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg">
         <div className="flex items-start justify-between border-b border-[var(--border)] px-5 py-4">
           <div>
-            <h2 className="font-serif text-[18px] font-semibold">{heading}</h2>
+            <h2 className="text-[18px] font-semibold">{heading}</h2>
             <p className="mt-1 text-[12px] text-[var(--muted-foreground)]">
               {mode === "create"
                 ? t(
@@ -392,7 +392,7 @@ export function AddMaterialsDialog({
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder={t("Optional — taken from the first material")}
-                className="mt-1.5 h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
+                className="mt-1.5 h-9 w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
               />
             </label>
           )}
@@ -427,7 +427,7 @@ export function AddMaterialsDialog({
               className="flex w-full flex-col items-center"
             >
               <Upload size={18} className="text-[var(--primary)]" />
-              <span className="mt-2.5 text-[12.5px] font-semibold">
+              <span className="mt-2.5 text-[13px] font-semibold">
                 {t("Drop PDF, EPUB, Word, slides, audio or video here")}
               </span>
               <span className="mt-1 text-[12px] text-[var(--muted-foreground)]">
@@ -526,7 +526,7 @@ export function AddMaterialsDialog({
             type="button"
             onClick={() => void submit()}
             disabled={working || !items.length}
-            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 text-[12px] font-semibold text-[var(--action-foreground)] disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 text-[12px] font-semibold text-[var(--primary-foreground)] disabled:opacity-50"
           >
             {working && <Loader2 size={12} className="animate-spin" />}
             {mode === "create"

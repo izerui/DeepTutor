@@ -49,25 +49,25 @@ function stackOrder(css: string, selectorBlock: string, earlier: string, later: 
   assert.ok(a < b, `${earlier} must precede ${later} in ${selectorBlock}`);
 }
 
-test("globals.css :lang CJK stacks put regional faces before SimSun/Songti SC", () => {
+test("reply text puts the regional sans faces before the Simplified ones", () => {
   const css = read("app/globals.css");
 
-  stackOrder(css, ".prose:lang(ja)", "Yu Mincho", "SimSun");
-  stackOrder(css, ".prose:lang(ja)", "Noto Serif JP", "SimSun");
-  stackOrder(css, ".prose:lang(ja)", "Hiragino Mincho ProN", "Songti SC");
+  stackOrder(css, ".prose:lang(ja)", "Hiragino Sans'", "PingFang SC");
+  stackOrder(css, ".prose:lang(ja)", "Noto Sans JP", "Microsoft YaHei");
+  stackOrder(css, ".prose:lang(ko)", "Apple SD Gothic Neo", "PingFang SC");
+  stackOrder(css, ".prose:lang(zh-Hant)", "PingFang TC", "PingFang SC");
+});
 
-  stackOrder(css, ".prose:lang(ko)", "Noto Serif KR", "SimSun");
-  stackOrder(css, ".prose:lang(ko)", "Batang", "Songti SC");
+test("the reader's own serif choice keeps regional faces first", () => {
+  const css = read("app/globals.css");
 
-  stackOrder(css, ".prose:lang(zh-Hant)", "Songti TC", "SimSun");
-  stackOrder(css, ".prose:lang(zh-Hant)", "Noto Serif TC", "Songti SC");
+  stackOrder(css, ".font-serif:lang(ja)", "Yu Mincho", "SimSun");
+  stackOrder(css, ".font-serif:lang(ko)", "Batang", "Songti SC");
+  stackOrder(css, ".font-serif:lang(zh-Hant)", "Songti TC", "SimSun");
 
   const tw = read("tailwind.config.js");
   const serifIdx = tw.indexOf("serif:");
-  const serifSlice = tw.slice(serifIdx, serifIdx + 400);
-  assert.ok(serifSlice.includes("Songti SC"));
-  assert.ok(!serifSlice.includes("Yu Mincho"));
-  assert.ok(!serifSlice.includes("Noto Serif JP"));
+  assert.ok(!tw.slice(serifIdx, serifIdx + 200).includes("Yu Mincho"));
 });
 
 test("AssistantResponse sets lang from contentLang(language)", () => {

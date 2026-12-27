@@ -396,7 +396,7 @@ function MaterialRow({
 
         <button type="button" onClick={open} className="min-w-0 text-left">
           <span className="flex min-w-0 items-center gap-1.5">
-            <span className="min-w-0 truncate text-[12.5px] font-medium">
+            <span className="min-w-0 truncate text-[13px] font-medium">
               {material.title}
             </span>
             {preparing && (
@@ -588,7 +588,7 @@ function AssignDialog({
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
       <div className="flex max-h-[80vh] w-full max-w-md flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg">
         <div className="border-b border-[var(--border)] px-5 py-4">
-          <h2 className="font-serif text-[17px] font-semibold">
+          <h2 className="text-[17px] font-semibold">
             {t("Add to a collection")}
           </h2>
           <p className="mt-1 truncate text-[12px] text-[var(--muted-foreground)]">
@@ -623,7 +623,7 @@ function AssignDialog({
                 className="flex w-full items-center gap-2.5 rounded-sm px-3 py-2.5 text-left hover:bg-[var(--muted)] disabled:opacity-60"
               >
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate font-serif text-[13px] font-semibold">
+                  <span className="block truncate text-[13px] font-semibold">
                     {collection.title}
                   </span>
                   <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
@@ -688,7 +688,7 @@ function DeleteMaterialDialog({
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4">
       <div className="w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 shadow-lg">
-        <h2 className="font-serif text-[17px] font-semibold">
+        <h2 className="text-[17px] font-semibold">
           {t("Delete material")}
         </h2>
         <p className="mt-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">

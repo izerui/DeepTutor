@@ -212,7 +212,7 @@ export default function KbWebSourcesSection({
           <button
             type="button"
             onClick={() => setShowForm((v) => !v)}
-            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-2.5 py-1 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-2.5 py-1 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
           >
             <Plus className="h-3 w-3" />
             {t("Add source")}
@@ -237,7 +237,7 @@ export default function KbWebSourcesSection({
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder={t("https://docs.deeptutor.info/")}
-              className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+              className="w-full rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
             />
           </label>
           <label className="block">
@@ -250,7 +250,7 @@ export default function KbWebSourcesSection({
               max={5}
               value={maxDepth}
               onChange={(e) => setMaxDepth(Number(e.target.value) || 3)}
-              className="w-24 rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
+              className="w-24 rounded-xs border border-[var(--border)] bg-[var(--card)] px-2.5 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--primary)]"
             />
           </label>
           <div className="flex items-center gap-2">
@@ -258,7 +258,7 @@ export default function KbWebSourcesSection({
               type="button"
               onClick={() => void handleAdd()}
               disabled={submitting || !urlInput.trim()}
-              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
             >
               {submitting && <Loader2 className="h-3 w-3 animate-spin" />}
               {t("Add")}
@@ -365,7 +365,7 @@ function WebSourceCard({
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2">
           <Globe className="h-3.5 w-3.5 shrink-0 text-[var(--muted-foreground)]" />
-          <span className="truncate text-[12.5px] font-medium text-[var(--foreground)]">
+          <span className="truncate text-[13px] font-medium text-[var(--foreground)]">
             {source.url}
           </span>
         </div>

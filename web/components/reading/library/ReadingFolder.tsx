@@ -143,7 +143,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
           <p className="mt-3 text-[13px] font-medium">{error}</p>
           <Link
             href={scopedUrl(READING_HOME)}
-            className="mt-5 rounded-sm bg-[var(--action)] px-3.5 py-2 text-[12px] font-semibold text-[var(--action-foreground)]"
+            className="mt-5 rounded-sm bg-[var(--primary)] px-3.5 py-2 text-[12px] font-semibold text-[var(--primary-foreground)]"
           >
             {t("Back to collections")}
           </Link>
@@ -182,7 +182,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
           {files.length ? (
             <Link
               href={readerHref}
-              className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 text-[12.5px] font-semibold text-[var(--action-foreground)] transition hover:opacity-90"
+              className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 text-[13px] font-semibold text-[var(--primary-foreground)] transition hover:opacity-90"
             >
               <BookOpen size={14} />
               {t("Start reading")}
@@ -191,7 +191,7 @@ export function ReadingFolderPage({ folderId }: { folderId: string }) {
           <button
             type="button"
             onClick={() => setDialog("add")}
-            className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3.5 text-[12.5px] transition hover:bg-[var(--muted)]"
+            className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-[var(--border)] px-3.5 text-[13px] transition hover:bg-[var(--muted)]"
           >
             <Plus size={14} />
             {t("Add material")}

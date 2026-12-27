@@ -81,7 +81,7 @@ export default function LearningProgressPage() {
                       aria-label={t("Furthest reading progress")}
                     >
                       <div
-                        className="h-full rounded-full bg-[var(--action)]"
+                        className="h-full rounded-full bg-[var(--primary)]"
                         style={{ width: `${Math.min(100, Math.max(0, percent(record.furthest_percentage)))}%` }}
                       />
                     </div>

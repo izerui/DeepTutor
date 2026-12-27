@@ -36,7 +36,7 @@ import { assetPath, navigateTask, scopedUrl } from "@/lib/workspace-scope";
 
 
 const primaryLink =
-  "dt-action inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-[var(--action)] px-4 text-[14px] font-medium text-[var(--action-foreground)] hover:bg-[var(--action-hover)]";
+  "dt-action inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]";
 
 /* ── Resume ─────────────────────────────────────────────────────────────── */
 
@@ -56,19 +56,19 @@ export function DeskResume({ activity }: { activity: LearningActivity | null }) 
       <div className="relative max-w-[640px]">
         {activity && surface ? (
           <>
-            <p className="flex flex-wrap items-center gap-1.5 text-[14px] font-semibold text-[var(--action)]">
+            <p className="flex flex-wrap items-center gap-1.5 text-[14px] font-semibold text-[var(--primary)]">
               {t("Pick up where you left off")}
               <span aria-hidden="true">/</span>
               {t(surface.title)}
               {activity.workspaceName ? <span className="font-normal text-[var(--muted-foreground)]">· {activity.workspaceName}</span> : null}
             </p>
-            <h1 id="desk-title" className="mt-2 break-words font-serif text-[28px] font-bold leading-tight text-[var(--foreground)] md:text-[32px]">
+            <h1 id="desk-title" className="mt-2 break-words text-[28px] font-semibold leading-tight text-[var(--foreground)] md:text-[32px]">
               {activity.title}
             </h1>
             {percent > 0 ? (
               <div className="mt-3 flex max-w-[360px] items-center gap-3 text-[12px] text-[var(--muted-foreground)]">
                 <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--muted)]">
-                  <span className="block h-full rounded-full bg-[var(--action)]" style={{ width: `${percent}%` }} />
+                  <span className="block h-full rounded-full bg-[var(--primary)]" style={{ width: `${percent}%` }} />
                 </span>
                 {t("{{percent}}% done", { percent })}
               </div>
@@ -86,7 +86,7 @@ export function DeskResume({ activity }: { activity: LearningActivity | null }) 
           </>
         ) : (
           <>
-            <h1 id="desk-title" className="font-serif text-[30px] font-bold leading-tight text-[var(--foreground)] md:text-[36px]">
+            <h1 id="desk-title" className="text-[28px] font-semibold leading-tight text-[var(--foreground)] md:text-[28px]">
               {t("What would you like to learn first?")}
             </h1>
             <p className="mt-2 text-[14px] text-[var(--muted-foreground)]">
@@ -202,7 +202,7 @@ export function DeskStart({ heading }: { heading: boolean }) {
               aria-selected={selected}
               onClick={() => setIntent(key)}
               className={`flex min-h-9 items-center gap-1.5 border-b-2 text-[14px] font-medium transition-colors ${
-                selected ? "border-[var(--action)] text-[var(--action)]" : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                selected ? "border-[var(--primary)] text-[var(--primary)]" : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
               }`}
             >
               <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
@@ -213,7 +213,7 @@ export function DeskStart({ heading }: { heading: boolean }) {
       </div>
       <form
         onSubmit={submit}
-        className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 pb-3 pt-3.5 shadow-[var(--shadow-control)] transition-colors focus-within:border-[var(--action)]"
+        className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 pb-3 pt-3.5 shadow-[var(--shadow-control)] transition-colors focus-within:border-[var(--primary)]"
       >
         {intent === "material" ? (
           <p className="min-h-[52px] text-[14px] leading-relaxed text-[var(--muted-foreground)]">
@@ -259,7 +259,7 @@ export function DeskStart({ heading }: { heading: boolean }) {
               key={key}
               type="button"
               onClick={() => setDrafts((previous) => ({ ...previous, [intent]: t(key) as string }))}
-              className="dt-tag min-h-8 bg-[var(--muted)] px-2.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--action-surface)] hover:text-[var(--action)]"
+              className="dt-tag min-h-8 bg-[var(--muted)] px-2.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--primary)]"
             >
               {t(key)}
             </button>
@@ -286,7 +286,7 @@ interface TodayRow {
 const TONE: Record<TodayRow["tone"], string> = {
   warn: "text-[var(--warning-foreground)]",
   bad: "text-[var(--destructive)]",
-  plain: "text-[var(--action)]",
+  plain: "text-[var(--primary)]",
 };
 
 /**

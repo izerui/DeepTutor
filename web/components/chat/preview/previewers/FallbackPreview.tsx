@@ -25,7 +25,7 @@ export default function FallbackPreview({
 
   return (
     <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center">
-      <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
+      <div className="flex h-20 w-20 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)]">
         <Icon size={40} strokeWidth={1.4} className={tint} />
       </div>
       <div className="space-y-1">

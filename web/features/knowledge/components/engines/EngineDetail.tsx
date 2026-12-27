@@ -373,7 +373,7 @@ function ModeSelector({
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-[12.5px] font-medium text-[var(--foreground)]">
+              <span className="font-mono text-[13px] font-medium text-[var(--foreground)]">
                 {mode}
               </span>
               {pending === mode ? (
@@ -433,7 +433,7 @@ export function LlamaIndexForm({
 
   if (!form) {
     return (
-      <div className="flex items-center justify-center rounded-2xl border border-[var(--border)] py-10">
+      <div className="flex items-center justify-center rounded-lg border border-[var(--border)] py-10">
         <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
       </div>
     );
@@ -504,7 +504,7 @@ export function LlamaIndexForm({
   ];
 
   return (
-    <div className="space-y-6 rounded-2xl border border-[var(--border)] p-4">
+    <div className="space-y-6 rounded-lg border border-[var(--border)] p-4">
       {/* Retrieval profile */}
       <div>
         <div className="mb-2 text-[12px] font-medium text-[var(--foreground)]">
@@ -525,7 +525,7 @@ export function LlamaIndexForm({
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[12.5px] font-medium text-[var(--foreground)]">
+                  <span className="font-mono text-[13px] font-medium text-[var(--foreground)]">
                     {p.id}
                   </span>
                   {active && (
@@ -625,7 +625,7 @@ export function LlamaIndexForm({
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[12.5px] font-medium text-[var(--foreground)]">
+                  <span className="font-mono text-[13px] font-medium text-[var(--foreground)]">
                     {indexType.id}
                   </span>
                   {active && (
@@ -727,7 +727,7 @@ export function LlamaIndexForm({
           type="button"
           onClick={() => void save()}
           disabled={!dirty || saving}
-          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Save changes")}
@@ -787,7 +787,7 @@ export function ImaForm({
   const keySet = config?.api_key_set ?? false;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-[var(--border)] p-4">
+    <div className="space-y-4 rounded-lg border border-[var(--border)] p-4">
       <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
         {t(
           "One IMA account reaches every library in it, so this pair is shared by all your Tencent IMA knowledge bases. Connecting one then only asks which library to point at. A knowledge base can still carry its own credentials to reach a second account.",
@@ -856,7 +856,7 @@ export function ImaForm({
             })
           }
           disabled={saving}
-          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Save changes")}
@@ -927,7 +927,7 @@ function ToggleField({
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${
-          checked ? "bg-[var(--action)]" : "bg-[var(--border)]"
+          checked ? "bg-[var(--primary)]" : "bg-[var(--border)]"
         }`}
       >
         <span
@@ -958,7 +958,7 @@ function SaveButton({
         type="button"
         onClick={onSave}
         disabled={!dirty || saving || invalid}
-        className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+        className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
       >
         {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
         {t("Save changes")}
@@ -1039,7 +1039,7 @@ export function GraphRagForm({
   };
 
   return (
-    <div className="space-y-5 rounded-2xl border border-[var(--border)] p-4">
+    <div className="space-y-5 rounded-lg border border-[var(--border)] p-4">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ResponseTypeSelect
           value={form.response_type}
@@ -1107,7 +1107,7 @@ export function LightRagForm({
   return (
     <fieldset
       disabled={!canEdit || saving}
-      className="space-y-5 rounded-2xl border border-[var(--border)] p-4"
+      className="space-y-5 rounded-lg border border-[var(--border)] p-4"
     >
       {!auth.loading && !canEdit && (
         <p className="text-xs text-[var(--muted-foreground)]">
@@ -1236,7 +1236,7 @@ export function LightRagModelsForm({
   return (
     <fieldset
       disabled={!canEdit || saving}
-      className="space-y-4 rounded-2xl border border-[var(--border)] p-4"
+      className="space-y-4 rounded-lg border border-[var(--border)] p-4"
     >
       {!auth.loading && !canEdit && (
         <p className="text-xs text-[var(--muted-foreground)]">
@@ -1348,7 +1348,7 @@ function LightRagServerForm({
   };
 
   return (
-    <div className="space-y-4 rounded-2xl border border-[var(--border)] p-4">
+    <div className="space-y-4 rounded-lg border border-[var(--border)] p-4">
       <div>
         <label className="mb-1 block text-[12px] font-medium text-[var(--foreground)]">
           {t("Server URL")}
@@ -1361,7 +1361,7 @@ function LightRagServerForm({
               setProbe(null);
             }}
             placeholder={t("LightRAG server URL placeholder")}
-            className="min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+            className="min-w-0 flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
           />
           <button
             type="button"
@@ -1396,7 +1396,7 @@ function LightRagServerForm({
               ? t("Saved key · leave blank to keep")
               : t("Only if your server requires one")
           }
-          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)]"
         />
       </label>
 
@@ -1431,7 +1431,7 @@ function LightRagServerForm({
           type="button"
           onClick={() => void save()}
           disabled={!dirty || !testedCurrentUrl || saving}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
         >
           {saving && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
           {t("Save as default")}
@@ -1443,7 +1443,7 @@ function LightRagServerForm({
 
 function FormSkeleton() {
   return (
-    <div className="flex items-center justify-center rounded-2xl border border-[var(--border)] py-10">
+    <div className="flex items-center justify-center rounded-lg border border-[var(--border)] py-10">
       <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
     </div>
   );
@@ -1528,7 +1528,7 @@ function ModelsSection({
   return (
     <Section label={t("Models")} icon={Boxes}>
       {failed ? (
-        <div className="flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] p-4">
+        <div className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border)] p-4">
           <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "This engine uses your active chat and embedding models. Manage them in the model catalog.",
@@ -1545,7 +1545,7 @@ function ModelsSection({
       ) : !data ? (
         <FormSkeleton />
       ) : (
-        <div className="space-y-4 rounded-2xl border border-[var(--border)] p-4">
+        <div className="space-y-4 rounded-lg border border-[var(--border)] p-4">
           {kinds.map((kind) => {
             const entry = data[kind];
             const activeKey = `${entry?.active.profile_id ?? ""}::${entry?.active.model_id ?? ""}`;
@@ -1638,7 +1638,7 @@ function ModelsSection({
                             void select(kind, pid, mid);
                           }}
                           disabled={busyKind === kind}
-                          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                          className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
                         >
                           {busyKind === kind ? (
                             <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -1797,7 +1797,7 @@ function EnvRequirements({
         />
       </button>
       {open && (
-        <div className="mt-3 space-y-3 rounded-2xl border border-[var(--border)] p-4">
+        <div className="mt-3 space-y-3 rounded-lg border border-[var(--border)] p-4">
           {prereq && (
             <p className="text-[12px] leading-relaxed text-[var(--muted-foreground)]">
               {t(prereq)}
@@ -1895,12 +1895,12 @@ export default function EngineDetail({
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h1 className="font-serif text-[20px] font-semibold tracking-tight text-[var(--foreground)]">
+              <h1 className="text-[20px] font-semibold tracking-tight text-[var(--foreground)]">
                 {provider.name}
               </h1>
               <StatusBadge status={status} />
             </div>
-            <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--muted-foreground)]">
+            <p className="mt-1 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
               {provider.description}
             </p>
           </div>
@@ -1989,11 +1989,11 @@ export default function EngineDetail({
           icon={Database}
         >
           {engineKbs.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-[var(--border)] px-4 py-8 text-center text-[12px] text-[var(--muted-foreground)]">
+            <div className="rounded-lg border border-dashed border-[var(--border)] px-4 py-8 text-center text-[12px] text-[var(--muted-foreground)]">
               {t("No knowledge bases use this engine yet.")}
             </div>
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[var(--border)]">
+            <div className="overflow-hidden rounded-lg border border-[var(--border)]">
               {engineKbs.map((kb, i) => {
                 const docs = kbDocCount(kb);
                 const ready = resolveKbStatus(kb) === "ready";

@@ -27,7 +27,7 @@ export function notifyPartnersChanged() {
 }
 
 const ITEM_CLASS =
-  "flex w-full min-w-0 items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left transition-colors";
+  "flex w-full min-w-0 items-center gap-2.5 rounded-lg border px-2.5 py-2 text-left transition-colors";
 
 function itemClass(active: boolean) {
   return `${ITEM_CLASS} ${
@@ -134,7 +134,7 @@ export default function PartnersRail() {
     >
       <Link
         href="/partners/new"
-        className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] text-[14px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90"
+        className="inline-flex h-10 w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] text-[14px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
       >
         <Plus className="h-4 w-4" />
         {t("New partner")}

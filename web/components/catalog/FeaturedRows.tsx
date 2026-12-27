@@ -40,7 +40,7 @@ export function FeaturedRow({
   if (items.length === 0) return null;
   return (
     <section aria-labelledby={id} className="space-y-2" data-testid={id}>
-      <h2 id={id} className="text-[13.5px] font-semibold">{title}</h2>
+      <h2 id={id} className="text-[14px] font-semibold">{title}</h2>
       <ul className="flex gap-3 overflow-x-auto pb-1">
         {items.map((entry) => (
           <li key={`${entry.kind}:${entry.id}`} className="w-60 shrink-0">

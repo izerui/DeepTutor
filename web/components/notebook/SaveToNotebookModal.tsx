@@ -457,7 +457,7 @@ export default function SaveToNotebookModal({
       className="p-4 backdrop-blur-md"
       backdropClass="bg-[color-mix(in_srgb,var(--background)_65%,transparent)]"
     >
-      <div className="surface-card flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
+      <div className="surface-card flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--card-foreground)] shadow-[0_22px_70px_rgba(0,0,0,0.18)]">
         <PickerHeader
           icon={NotebookPen}
           titleId="save-to-notebook-title"
@@ -632,13 +632,13 @@ export default function SaveToNotebookModal({
                         if (event.key === "Enter") void handleCreateNotebook();
                       }}
                       placeholder={t("Name your first notebook")}
-                      className="flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[12.5px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+                      className="flex-1 rounded-sm border border-[var(--border)] bg-[var(--background)] px-2.5 py-1.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
                     />
                     <button
                       type="button"
                       onClick={() => void handleCreateNotebook()}
                       disabled={!newNotebookName.trim() || isCreatingNotebook}
-                      className="inline-flex items-center gap-1 rounded-sm bg-[var(--action)] px-2.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] disabled:opacity-40"
+                      className="inline-flex items-center gap-1 rounded-sm bg-[var(--primary)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] disabled:opacity-40"
                     >
                       {isCreatingNotebook ? (
                         <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -730,7 +730,7 @@ export default function SaveToNotebookModal({
           <button
             onClick={handleSave}
             disabled={!canSave || isLoading}
-            className="btn-primary inline-flex items-center gap-2 rounded-lg bg-[var(--action)] px-4 py-2 text-sm font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-primary inline-flex items-center gap-2 rounded-lg bg-[var(--primary)] px-4 py-2 text-sm font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {isLoading && <Loader2 className="h-4 w-4 animate-spin" />}
             {t("Save")}

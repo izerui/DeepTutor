@@ -18,7 +18,7 @@ export function DeleteAccountCard() {
   return (
     <section
       aria-labelledby="delete-account-heading"
-      className="space-y-3 rounded-3xl border border-[var(--border)] bg-[var(--card)] p-6"
+      className="space-y-3 rounded-lg border border-[var(--border)] bg-[var(--card)] p-6"
       data-testid="delete-account"
     >
       <h2 id="delete-account-heading" className="text-[16px] font-semibold text-[var(--foreground)]">
@@ -58,7 +58,7 @@ export function DeleteAccountCard() {
             <button
               type="submit"
               disabled={busy || !password}
-              className="flex items-center gap-1.5 rounded-full bg-[var(--destructive)] px-4 py-2 text-[13.5px] font-medium text-[var(--destructive-foreground)] disabled:opacity-50"
+              className="flex items-center gap-1.5 rounded-full bg-[var(--destructive)] px-4 py-2 text-[14px] font-medium text-[var(--destructive-foreground)] disabled:opacity-50"
             >
               <Trash2 size={14} />
               {t("Delete my account")}
@@ -71,7 +71,7 @@ export function DeleteAccountCard() {
                 setPassword("");
                 setError("");
               }}
-              className="rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[13.5px]"
+              className="rounded-full border border-[var(--border)] bg-[var(--card)] px-4 py-2 text-[14px]"
             >
               {t("Cancel")}
             </button>
@@ -82,7 +82,7 @@ export function DeleteAccountCard() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[13.5px] font-medium text-[var(--destructive)] hover:bg-[var(--secondary)]"
+          className="flex items-center gap-1.5 rounded-full border border-[color-mix(in_srgb,var(--destructive)_40%,transparent)] bg-[var(--card)] px-4 py-2 text-[14px] font-medium text-[var(--destructive)] hover:bg-[var(--secondary)]"
         >
           <Trash2 size={14} />
           {t("Delete account")}

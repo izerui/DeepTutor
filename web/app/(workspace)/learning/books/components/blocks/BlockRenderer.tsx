@@ -130,7 +130,7 @@ export default function BlockRenderer({
 
   if (block.status === "pending" || block.status === "generating") {
     return (
-      <div className="flex items-center gap-2 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--muted-foreground)]">
+      <div className="flex items-center gap-2 rounded-lg border border-dashed border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-[var(--muted-foreground)]">
         <Loader2 className="h-4 w-4 animate-spin" />
         <span>{t("Generating {{type}}…", { type: t(block.type) })}</span>
       </div>
@@ -141,7 +141,7 @@ export default function BlockRenderer({
       | { kind?: string; message?: string; retryable?: boolean }
       | undefined;
     return (
-      <div className="rounded-2xl border border-[color-mix(in_srgb,var(--destructive)_35%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_6%,var(--card))] px-4 py-3 text-[14px] text-[var(--destructive)]">
+      <div className="rounded-lg border border-[color-mix(in_srgb,var(--destructive)_35%,transparent)] bg-[color-mix(in_srgb,var(--destructive)_6%,var(--card))] px-4 py-3 text-[14px] text-[var(--destructive)]">
         <div className="mb-1 flex items-center gap-2 font-medium">
           <AlertTriangle className="h-4 w-4" />
           {t("{{type}} block failed", { type: t(block.type) })}

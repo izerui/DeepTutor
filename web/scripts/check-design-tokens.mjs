@@ -8,13 +8,13 @@
  *   node scripts/check-design-tokens.mjs --all              # 列出全部问题（默认只列前 400 条）
  *
  * 检查这些事：
- *   1. 原型（docs/design/prototype 下的 html/css/js）里出现的每个颜色，都在 DESIGN.md 的 colors 里；
+ *   1. 原型 assets/base.css 的两套颜色变量与 DESIGN.md 逐个一致；html/css/js 里出现的颜色都在 colors 里；
  *   2. 原型里的字号都在 typography 里，圆角都在 rounded 档位里（胶囊 999px、圆形 50%）；
  *   3. 原型和代码的文案不出现「暂无」、按钮不写「确定」；
  *   4. 预览页 design-preview.html 的参数块与 DESIGN.md 同步；
- *   5. web/app/globals.css 里与规范对应的颜色变量，取值和 DESIGN.md 一致（对照表见 CODE_TOKEN_MAP）；
+ *   5. web/app/globals.css 里与规范对应的颜色变量，取值和 DESIGN.md 一致（对照表见 PALETTE_GROUPS）；
  *   6. 产品代码（web 下的 ts/tsx/css）：类名里不写色值、不用组件库的彩色（red-600 之类）、
- *      其余地方出现的颜色在 DESIGN.md 里（品牌标志、用户自选色板除外）、字号在层级里且不小于 12px、
+ *      其余地方出现的颜色在 DESIGN.md 里（品牌标志、用户自选色板除外）、字号在层级里且不小于 12px、不用衬线体、
  *      圆角类名用规范档位（rounded-sm / rounded-lg …，与 DESIGN.md 同名同值）。
  *
  * DESIGN.md 开头的 YAML 只用到「键: 值」和缩进嵌套，这里用一个小解析器读，不引入依赖。
@@ -30,54 +30,44 @@ const PREVIEW = join(PROTO, "design-preview.html");
 const WRITE = process.argv.includes("--write");
 const PROTOTYPE_ONLY = process.argv.includes("--prototype-only");
 
-/** 原型工具本身（原型切换条、目录浮标、手机展示外框、设置页的原型开关）的样式不属于产品界面 */
-const PROTOTYPE_CHROME_LINE = /^\s*(html,body\{|#proto\b|\.lg-proto\b|\.proto-dir\b|\.st-proto\b|\.phone\{|\.scr\{)/;
+/** 原型工具本身（左下角的状态切换条）的样式不属于产品界面 */
+const PROTOTYPE_CHROME_LINE = /^\s*\.proto\b/;
 
-/** globals.css 变量 → DESIGN.md colors 键（与 DESIGN.md 同名的变量自动对照，无需列出） */
-const CODE_TOKEN_MAP = {
-  "--background": "canvas",
-  "--foreground": "ink",
-  "--card": "surface",
-  "--card-foreground": "ink",
-  "--popover": "surface",
-  "--popover-foreground": "ink",
-  "--primary": "primary",
-  "--primary-foreground": "on-primary",
-  "--secondary": "band",
-  "--secondary-foreground": "ink",
-  "--muted": "control-groove",
-  "--muted-foreground": "muted",
-  "--accent": "nav-active",
-  "--accent-foreground": "ink",
-  "--inset": "inset",
-  "--inset-border": "inset-line",
-  "--destructive": "error",
-  "--border": "line",
-  "--input": "line",
-  "--ring": "ring",
-  "--success": "success",
-  "--success-foreground": "success-text",
-  "--success-surface": "success-soft",
-  "--warning": "warning",
-  "--warning-foreground": "warning-text",
-  "--warning-surface": "warning-soft",
-  "--bubble-user": "user-bubble",
+/** 原型 base.css 的变量 → DESIGN.md colors 键。浅色在 :root，深色在 :root[data-theme="dark"]（DESIGN.md 的 theme-dark） */
+const PROTO_TOKEN_MAP = {
+  bg: "canvas", card: "surface", "muted-2": "surface-subtle", muted: "surface-muted", "ctl-hover": "control-hover",
+  accent: "accent", "accent-2": "accent-soft", "border-soft": "line-soft", border: "line", input: "line-input",
+  "line-hover": "line-hover", "accent-line": "accent-line", "accent-line-strong": "accent-line-strong",
+  "filter-set": "filter-set-line", "avatar-line": "avatar-line", fg: "ink", "fg-2": "ink-secondary", mfg: "ink-muted",
+  primary: "primary", "primary-hover": "primary-hover", "primary-disabled": "primary-disabled", brand: "brand",
+  "on-primary": "on-primary", ok: "success", "ok-bg": "success-soft", "ok-line": "success-line", warn: "warning",
+  err: "error", "err-bg": "error-soft", "err-line": "error-line", dark: "surface-dark", "dark-2": "surface-dark-raised",
+  "line-dark": "line-dark", "on-dark": "on-dark", "on-dark-muted": "on-dark-muted", "on-dark-accent": "on-dark-accent",
+  "s-calc": "chart-orange", "s-linalg": "chart-coffee", "s-prob": "chart-honey", "s-eng": "chart-brick",
+  "s-other": "chart-other", bar: "chart-bar",
 };
 
-// Frontend aliases share the same two palettes as the confirmed prototype.
+/** DESIGN.md colors 键 → globals.css 变量名（一个取值可以有几个用途不同的变量） */
 const PALETTE_GROUPS = {
-  bg: "background", ink: "foreground card-foreground popover-foreground secondary-foreground accent-foreground",
-  card: "card popover surface-raised", band: "secondary", btn: "primary",
-  contrast: "primary-foreground destructive-foreground action-foreground", pressed: "primary-hover",
-  inset: "inset", "inset-line": "inset-border", line: "border input", line2: "border-soft",
-  hover: "surface-hover surface-well muted", selected: "accent selected bubble-user",
-  soft: "surface-subtle", strong: "border-hover", disabled: "disabled",
-  sub: "muted-foreground faint", text: "ink-secondary ink-tag", ring: "ring",
-  ok: "success success-foreground", okbg: "success-surface", goodline: "success-line",
-  warn: "warning", warnt: "warning-foreground fresh-text", warnbg: "warning-surface fresh-tag",
-  warnline: "warning-line", bad: "destructive error-text", badbg: "error-soft",
-  badline: "error-line", fresh: "fresh",
-  leaf: "action", leafpressed: "action-hover", mint: "action-surface",
+  canvas: "background", surface: "card popover surface-raised",
+  ink: "foreground card-foreground popover-foreground secondary-foreground accent-foreground",
+  "ink-secondary": "ink-secondary ink-tag", "ink-muted": "muted-foreground faint",
+  primary: "primary", "primary-hover": "primary-hover", "primary-disabled": "primary-disabled",
+  "on-primary": "primary-foreground destructive-foreground", brand: "brand ring",
+  "surface-subtle": "sidebar surface-subtle surface-hover inset bubble-user",
+  "surface-muted": "muted secondary surface-well", "control-hover": "control-hover",
+  accent: "accent selected fresh-tag", "accent-soft": "accent-soft fresh warning-surface",
+  "line-soft": "border-soft inset-border", line: "border", "line-input": "input", "line-hover": "border-hover",
+  "accent-line": "accent-line warning-line", "accent-line-strong": "accent-line-strong",
+  "filter-set-line": "filter-set", "avatar-line": "avatar-line",
+  success: "success success-foreground", "success-soft": "success-surface", "success-line": "success-line",
+  warning: "warning warning-foreground fresh-text",
+  error: "destructive error-text", "error-soft": "error-soft", "error-line": "error-line",
+  "chart-orange": "chart-orange", "chart-coffee": "chart-coffee", "chart-honey": "chart-honey",
+  "chart-brick": "chart-brick", "chart-other": "chart-other", "chart-bar": "chart-bar",
+  "surface-dark": "surface-dark", "surface-dark-raised": "surface-dark-raised", "line-dark": "line-dark",
+  "on-dark": "on-dark", "on-dark-muted": "on-dark-muted", "on-dark-accent": "on-dark-accent",
+  "success-on-dark": "success-on-dark",
 };
 const themeAliases = Object.entries(PALETTE_GROUPS).flatMap(([token, names]) =>
   names.split(" ").map(name => [`--${name}`, token]));
@@ -127,7 +117,7 @@ function flatten(obj, prefix = "") {
   return out;
 }
 
-const SKIP_DIRS = new Set(["node_modules", ".next", "shots", "public", "tests", "__tests__", "test-results", "playwright-report", "fonts", "generated"]);
+const SKIP_DIRS = new Set(["node_modules", ".next", "shots", "public", "tests", "__tests__", "test-results", "playwright-report", "fonts", "generated", "refs"]);
 /**
  * 产品代码里允许出现规范外颜色的文件：第三方品牌的标志（渠道、AI 厂商），颜色属于对方品牌，不归本规范管。
  * 新增例外要写清理由。
@@ -157,10 +147,11 @@ const colorSet = new Set(Object.values(colors).map((v) => v.toUpperCase()));
 const sizeSet = new Set(Object.values(tokens.typography ?? {}).map((t) => t.fontSize));
 const radiusNames = new Set(Object.keys(tokens.rounded ?? {}));
 const radiusPx = new Set(Object.values(tokens.rounded ?? {}).map((v) => Number.parseFloat(v)));
-/** 圆角的例外：用户气泡的小尾巴（DESIGN.md「Shapes」） */
-const RADIUS_SHAPES = new Set(["14px 14px 4px 14px"]);
-const HEX = /#[0-9A-Fa-f]{6}\b|#[0-9A-Fa-f]{3}\b(?![0-9A-Fa-f])/g;
-const fullHex = (c) => (c.length === 4 ? `#${[...c.slice(1)].map((x) => x + x).join("")}` : c).toUpperCase();
+/** 六位、带透明度的八位；三位只认 CSS 取值里的写法，不把脚本里的 "#add" 当颜色 */
+const HEX = /#[0-9A-Fa-f]{6}(?:[0-9A-Fa-f]{2})?\b|(?<=[:,(]\s?|\s)#[0-9A-Fa-f]{3}(?=[;,)\s}])/g;
+const fullHex = (c) => (c.length === 4 ? `#${[...c.slice(1)].map((x) => x + x).join("")}` : c.slice(0, 7)).toUpperCase();
+/** 某一套主题里的取值；深色没单独写的与浅色同值 */
+const themed = (mode, token) => (mode === "dark" && colors[`theme-dark.${token}`]) || colors[token];
 
 /** 文案规范（DESIGN.md「Voice & Content Strategy」）：不写「暂无」、按钮不写「确定」 */
 function copyProblems(line) {
@@ -176,7 +167,7 @@ if (WRITE) {
     const blocks = ["light", "dark"].map(mode => {
       const selector = mode === "light" ? ":root" : ':root[data-theme="dark"]';
       const declarations = themeAliases.map(([name, token]) =>
-        `    ${name}: ${colors[`prototype.${mode}.${token}`]};`);
+        `    ${name}: ${themed(mode, token)};`);
       return `  ${selector} {\n    color-scheme: ${mode};\n${declarations.join("\n")}\n  }`;
     });
     const css = readFileSync(file, "utf8");
@@ -199,7 +190,22 @@ if (WRITE) {
 
 const problems = [];
 
-// 1–3：原型
+// 1：原型的颜色变量逐个对照 DESIGN.md
+const protoCss = readFileSync(join(PROTO, "assets/base.css"), "utf8");
+const protoBlocks = {
+  light: protoCss.match(/:root \{[\s\S]*?\n\}/)?.[0] ?? "",
+  dark: protoCss.match(/:root\[data-theme="dark"\] \{ color-scheme[\s\S]*?\n\}/)?.[0] ?? "",
+};
+for (const [mode, block] of Object.entries(protoBlocks)) {
+  for (const [name, token] of Object.entries(PROTO_TOKEN_MAP)) {
+    const v = block.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{3,6})\\b`))?.[1];
+    if (!v && mode === "dark" && !colors[`theme-dark.${token}`]) continue;
+    if (!v || fullHex(v) !== themed(mode, token)?.toUpperCase())
+      problems.push(`docs/design/prototype/assets/base.css ${mode} --${name} 与 DESIGN.md colors.${token} 不一致`);
+  }
+}
+
+// 2–3：原型
 for (const file of walk(PROTO, /\.(html|css|js)$/)) {
   const rel = relative(ROOT, file);
   const isPreview = rel.endsWith("design-preview.html");
@@ -210,12 +216,12 @@ for (const file of walk(PROTO, /\.(html|css|js)$/)) {
       for (const c of line.match(HEX) ?? []) {
         if (!colorSet.has(fullHex(c))) problems.push(`${rel}:${i + 1} 颜色 ${c} 不在 DESIGN.md 里`);
       }
-      for (const [, size] of line.matchAll(/font-size:\s*([\d.]+px)/g)) {
+      for (const [, size] of line.matchAll(/font(?:-size)?:\s*(?:\d{3} )?([\d.]+px)/g)) {
         if (!sizeSet.has(size)) problems.push(`${rel}:${i + 1} 字号 ${size} 不在 DESIGN.md 的字号层级里`);
       }
       for (const [, raw] of line.matchAll(/border-radius:\s*([^;}"`']+)/g)) {
         const v = raw.trim();
-        if (v === "999px" || v === "50%" || v.startsWith("var(") || v.startsWith("${") || RADIUS_SHAPES.has(v)) continue;
+        if (v === "999px" || v === "50%" || v.startsWith("var(") || v.startsWith("${")) continue;
         const bad = (v.match(/[\d.]+px/g) ?? []).filter((x) => !radiusPx.has(Number.parseFloat(x)));
         if (bad.length) problems.push(`${rel}:${i + 1} 圆角 ${v} 不在 DESIGN.md 的圆角档位里（胶囊用 999px）`);
       }
@@ -240,24 +246,11 @@ if (!PROTOTYPE_ONLY) {
   for (const [mode, block] of Object.entries({ light, dark })) {
     for (const [name, token] of themeAliases) {
       const actual = block.match(new RegExp(`\\s${name}:\\s*(#[0-9a-fA-F]{6});`))?.[1];
-      const key = `prototype.${mode}.${token}`;
-      if (!actual || actual.toUpperCase() !== colors[key]?.toUpperCase())
-        problems.push(`globals.css ${mode} ${name} 与 DESIGN.md colors.${key} 不一致`);
+      if (!actual || actual.toUpperCase() !== themed(mode, token)?.toUpperCase())
+        problems.push(`globals.css ${mode} ${name} 与 DESIGN.md colors.${token} 不一致，运行 --write 重新生成`);
     }
   }
-  const themeBlock = css.match(/\/\* FIXED:BEGIN \*\/[\s\S]*?\/\* FIXED:END \*\//)?.[0] ?? "";
-  const sameName = Object.fromEntries(
-    Object.keys(colors)
-      .filter((k) => !k.includes(".") && new RegExp(`\\s--${k}:`).test(themeBlock) && !(`--${k}` in CODE_TOKEN_MAP))
-      .map((k) => [`--${k}`, k]),
-  );
-  for (const [cssVar, key] of Object.entries(sameName)) {
-    const m = themeBlock.match(new RegExp(`\\s${cssVar}:\\s*(#[0-9a-fA-F]{6})`));
-    const want = colors[key]?.toUpperCase();
-    if (!m) problems.push(`globals.css 缺少 ${cssVar}（对应 DESIGN.md colors.${key}）`);
-    else if (m[1].toUpperCase() !== want) problems.push(`globals.css ${cssVar} = ${m[1]}，DESIGN.md colors.${key} = ${want}`);
-  }
-  if (/\s--info(-foreground|-surface)?:/.test(themeBlock)) problems.push("globals.css 还有 --info 系列变量（DESIGN.md 不用信息蓝）");
+  if (/\s--info(-foreground|-surface)?:/.test(css)) problems.push("globals.css 还有 --info 系列变量（DESIGN.md 不用信息蓝）");
 
   // 6：产品代码
   const PALETTE =
@@ -297,6 +290,7 @@ if (!PROTOTYPE_ONLY) {
             if (!ok) problems.push(`${rel}:${i + 1} 圆角 ${whole} 不在规范档位里，用 rounded-{${[...radiusNames].join("|")}}`);
           }
         }
+        if (/\.tsx?$/.test(file) && /(?<![\w-])font-serif(?![\w-])/.test(line) && !/serif \?/.test(line)) problems.push(`${rel}:${i + 1} 用了衬线体，全站只用 Geist（阅读器里读者自选的除外）`);
         // text-[0px] 是隐藏文字的写法，不算字号
         for (const [, size] of line.matchAll(/text-\[([\d.]+px)\]|font-size:\s*([\d.]+px)/g).map((m) => [m[0], m[1] ?? m[2]])) {
           if (size !== "0px" && !sizeSet.has(size)) problems.push(`${rel}:${i + 1} 字号 ${size} 不在 DESIGN.md 的字号层级里（最小 12px）`);

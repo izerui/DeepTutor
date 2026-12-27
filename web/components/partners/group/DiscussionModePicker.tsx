@@ -114,7 +114,7 @@ export default function DiscussionModePicker({
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-baseline gap-2">
-                  <span className="text-[12.5px] font-medium text-[var(--foreground)]">
+                  <span className="text-[13px] font-medium text-[var(--foreground)]">
                     {copy.label}
                   </span>
                   {copy.cost ? (

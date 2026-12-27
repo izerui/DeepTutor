@@ -633,7 +633,7 @@ export default function CreateKbModal({
             type="button"
             onClick={handleClose}
             disabled={submitting}
-            className="rounded-xs px-3 py-1.5 text-[12.5px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
+            className="rounded-xs px-3 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)] disabled:opacity-40"
           >
             {t("Cancel")}
           </button>
@@ -641,7 +641,7 @@ export default function CreateKbModal({
             type="button"
             onClick={() => void handleSubmit()}
             disabled={!canSubmit}
-            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--action)] px-3.5 py-1.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex items-center gap-1.5 rounded-xs bg-[var(--primary)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
           >
             {submitting ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -880,7 +880,7 @@ function ModeToggle({
             type="button"
             disabled={disabled}
             onClick={() => onChange(opt.id)}
-            className={`flex flex-col gap-1 rounded-2xl border p-3 text-left transition-colors disabled:opacity-50 ${
+            className={`flex flex-col gap-1 rounded-lg border p-3 text-left transition-colors disabled:opacity-50 ${
               selected
                 ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                 : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -971,7 +971,7 @@ function NewModeFields({
                     setProvider(p.id);
                     setRetrievalMode("");
                   }}
-                  className={`group flex w-full flex-1 flex-col gap-1 rounded-2xl border p-3 text-left transition-colors disabled:opacity-50 ${
+                  className={`group flex w-full flex-1 flex-col gap-1 rounded-lg border p-3 text-left transition-colors disabled:opacity-50 ${
                     selected
                       ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                       : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -1089,7 +1089,7 @@ function NewModeFields({
             value={retrievalMode}
             onChange={(event) => setRetrievalMode(event.target.value)}
             disabled={submitting}
-            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           >
             <option value="">
               {t("Use engine default: {{mode}}", {
@@ -1124,7 +1124,7 @@ function NewModeFields({
               setPageIndexMode(event.target.value as "" | "flash" | "standard")
             }
             disabled={submitting}
-            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           >
             <option value="">
               {t("Default — Flash, summaries and full optimization")}
@@ -1212,7 +1212,7 @@ function LightRagServerFields({
             onChange={(event) => setServerUrl(event.target.value)}
             disabled={submitting}
             placeholder={EXAMPLE_SERVER_URL}
-            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           <button
             type="button"
@@ -1255,7 +1255,7 @@ function LightRagServerFields({
           type="password"
           autoComplete="off"
           placeholder={t("Only if your server requires one")}
-          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
       </div>
 
@@ -1352,7 +1352,7 @@ function WeKnoraFields({
             onChange={(event) => setServerUrl(event.target.value)}
             disabled={submitting}
             placeholder={EXAMPLE_SERVER_URL}
-            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
           <button
             type="button"
@@ -1386,7 +1386,7 @@ function WeKnoraFields({
           type="password"
           autoComplete="off"
           placeholder={t("Required to access your WeKnora knowledge base")}
-          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
         />
       </div>
 
@@ -1401,7 +1401,7 @@ function WeKnoraFields({
             onChange={(event) => setKnowledgeBaseId(event.target.value)}
             disabled={submitting}
             placeholder={t("WeKnora knowledge base ID")}
-            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] py-2 pl-9 pr-3 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] py-2 pl-9 pr-3 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
           />
         </div>
       </div>
@@ -1497,7 +1497,7 @@ function LinkModeFields({
                   disabled={disabled}
                   onClick={() => setLinkSource(p.id)}
                   aria-label={p.name}
-                  className={`group flex h-full w-full flex-col gap-1 rounded-2xl border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`group flex h-full w-full flex-col gap-1 rounded-lg border p-3 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                     selected
                       ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                       : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -1533,7 +1533,7 @@ function LinkModeFields({
             type="button"
             disabled={submitting}
             onClick={() => setLinkSource(MARGINNOTE4_SOURCE)}
-            className={`group flex flex-col gap-1 rounded-2xl border p-3 text-left transition-colors disabled:opacity-50 ${
+            className={`group flex flex-col gap-1 rounded-lg border p-3 text-left transition-colors disabled:opacity-50 ${
               linkIsMarginNote
                 ? "border-[var(--primary)] bg-[color-mix(in_srgb,var(--primary)_5%,transparent)]"
                 : "border-[var(--border)] hover:border-[var(--ring)]"
@@ -1579,7 +1579,7 @@ function LinkModeFields({
                 placeholder={
                   linkIsObsidian ? EXAMPLE_VAULT_PATH : EXAMPLE_INDEX_PATH
                 }
-                className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[12.5px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
+                className="w-full rounded-sm border border-[var(--border)] bg-[var(--background)] px-3 py-2 font-mono text-[13px] text-[var(--foreground)] outline-none transition-colors focus:border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] disabled:opacity-50"
               />
               {!linkIsObsidian && (
                 <button

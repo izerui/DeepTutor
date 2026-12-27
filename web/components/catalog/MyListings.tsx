@@ -29,18 +29,18 @@ export function MyListings() {
     <section aria-labelledby="my-listings" className="space-y-2" data-testid="my-listings">
       <div className="flex items-center justify-between">
         <h2 id="my-listings" className="text-[13px] font-semibold">{t("My listings")}</h2>
-        <Link href="/market" className="text-[12.5px] text-[var(--primary)] hover:underline">{t("Learning market")}</Link>
+        <Link href="/market" className="text-[13px] text-[var(--primary)] hover:underline">{t("Learning market")}</Link>
       </div>
       {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
       {rows === null ? (
         !error && <div aria-busy="true" className="h-16 animate-pulse rounded-lg bg-[var(--muted)]" />
       ) : rows.length === 0 ? (
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("Nothing listed yet. Publish something, then list it in the market.")}</p>
+        <p className="text-[13px] text-[var(--muted-foreground)]">{t("Nothing listed yet. Publish something, then list it in the market.")}</p>
       ) : (
         <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
           {rows.map((entry) => (
             <li key={`${entry.kind}:${entry.id}`}>
-              <Link href={manageHref(entry)} className="flex flex-wrap items-center gap-2 p-2.5 text-[12.5px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
+              <Link href={manageHref(entry)} className="flex flex-wrap items-center gap-2 p-2.5 text-[13px] hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)]">
                 <span className="w-24 shrink-0 text-[12px] text-[var(--muted-foreground)]">{kindLabel(entry.kind, t)}</span>
                 <span className="min-w-0 flex-1 truncate font-medium">{entry.title}</span>
                 {entry.needs_classification && (

@@ -122,7 +122,7 @@ export function CourseAuthorView({
             </div>
           </LoadingRows>
         ) : courses.length === 0 ? (
-          <p className="text-[12.5px] text-[var(--muted-foreground)]">
+          <p className="text-[13px] text-[var(--muted-foreground)]">
             {t("No courses yet. A course puts its lessons in order.")}
           </p>
         ) : (
@@ -146,7 +146,7 @@ export function CourseAuthorView({
         )}
         {loose.length > 0 && (
           <section className="space-y-1 pt-2" aria-labelledby="lessons-in-no-course" data-testid="lessons-in-no-course">
-            <h2 id="lessons-in-no-course" className="px-1 text-[12.5px] font-semibold text-[var(--foreground)]">
+            <h2 id="lessons-in-no-course" className="px-1 text-[13px] font-semibold text-[var(--foreground)]">
               {t("Lessons in no course")}
             </h2>
             <p className="px-1 text-[12px] text-[var(--muted-foreground)]">
@@ -286,7 +286,7 @@ function CourseEditor({
           {t("The order is a suggestion; learners can take the lessons in any order.")}
         </p>
         {course.tasks.length === 0 ? (
-          <p className="text-[12.5px] text-[var(--muted-foreground)]">{t("No lessons yet.")}</p>
+          <p className="text-[13px] text-[var(--muted-foreground)]">{t("No lessons yet.")}</p>
         ) : (
           <ol className="space-y-2" aria-labelledby={`lessons-${course.id}`}>
             {course.tasks.map((task, index) => (
@@ -518,7 +518,7 @@ export function LearnerCourses({
       {/* Middle: the chosen course and its lessons in its author's order. */}
       <div className="min-w-0 space-y-3">
         <header className="flex flex-wrap items-center gap-x-3 gap-y-2">
-          <h2 className="min-w-0 font-serif text-[20px] font-bold leading-snug text-[var(--foreground)]">{active.title}</h2>
+          <h2 className="min-w-0 text-[20px] font-semibold leading-snug text-[var(--foreground)]">{active.title}</h2>
           <SourceBadge provenance={active.provenance} />
           <span className="ml-auto flex items-center gap-3">
             <span className="hidden h-1.5 w-28 overflow-hidden rounded-full bg-[var(--muted)] sm:block" aria-hidden>
@@ -566,7 +566,7 @@ export function LearnerCourses({
                     }`}>
                     <span aria-hidden className={`grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] tabular-nums ${
                       finished
-                        ? "bg-[var(--success)] text-[var(--action-foreground)]"
+                        ? "bg-[var(--success)] text-[var(--primary-foreground)]"
                         : picked
                           ? "border-2 border-[var(--primary)] text-[var(--primary)]"
                           : "border border-[var(--border)] text-[var(--muted-foreground)]"

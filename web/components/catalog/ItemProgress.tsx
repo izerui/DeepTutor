@@ -35,7 +35,7 @@ export function ProgressLine({ progress }: { progress: ItemProgress }) {
   const bar = progress.unit !== "submissions";
   return (
     <div className="space-y-1.5" data-testid="item-progress">
-      <p className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--muted-foreground)]">
+      <p className="flex flex-wrap items-center gap-2 text-[13px] text-[var(--muted-foreground)]">
         <span>{progressText(progress, t)}</span>
         {progress.finished && (
           <span className="rounded-full bg-success-surface px-2 py-0.5 text-[12px] font-medium text-success-foreground" data-testid="item-finished">
@@ -46,7 +46,7 @@ export function ProgressLine({ progress }: { progress: ItemProgress }) {
       {bar && (
         <div role="progressbar" aria-label={t("Your progress")} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress.percent}
           className="h-1.5 max-w-sm overflow-hidden rounded-full bg-[var(--muted)]">
-          <div className="h-full rounded-full bg-[var(--action)]" style={{ width: `${progress.percent}%` }} />
+          <div className="h-full rounded-full bg-[var(--primary)]" style={{ width: `${progress.percent}%` }} />
         </div>
       )}
     </div>

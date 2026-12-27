@@ -86,9 +86,9 @@ export default function NewPartnerGroupPage() {
 
       {/* A live card of the thing being made: emoji, colour and name only mean
           something once you can see them together the way the list will. */}
-      <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[var(--border)] p-4">
+      <div className="mt-6 flex items-start gap-3 rounded-lg border border-[var(--border)] p-4">
         <div
-          className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-2xl text-xl"
+          className="flex h-[42px] w-[42px] shrink-0 items-center justify-center rounded-lg text-xl"
           // Tinted enough that picking a colour visibly changes the card.
           style={{ backgroundColor: `${color}2e`, color }}
         >
@@ -207,7 +207,7 @@ export default function NewPartnerGroupPage() {
               </p>
               <Link
                 href="/partners/new"
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-3 py-1.5 text-[12px] font-medium text-[var(--action-foreground)]"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-3 py-1.5 text-[12px] font-medium text-[var(--primary-foreground)]"
               >
                 <Plus size={13} /> {t("New partner")}
               </Link>
@@ -235,7 +235,7 @@ export default function NewPartnerGroupPage() {
                       size={34}
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[12.5px] font-medium text-[var(--foreground)]">
+                      <div className="truncate text-[13px] font-medium text-[var(--foreground)]">
                         {partner.name}
                       </div>
                       {partner.description ? (
@@ -276,7 +276,7 @@ export default function NewPartnerGroupPage() {
             type="button"
             onClick={submit}
             disabled={creating || !ready}
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--action)] px-4 py-2.5 text-[12.5px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
+            className="inline-flex items-center gap-2 rounded-sm bg-[var(--primary)] px-4 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-40"
           >
             {creating ? (
               <Loader2 size={14} className="animate-spin" />

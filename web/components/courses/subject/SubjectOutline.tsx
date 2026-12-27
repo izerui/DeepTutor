@@ -111,7 +111,7 @@ function ObjectiveDialog({
       type="button"
       disabled={busy}
       onClick={onClick}
-      className={`w-full rounded-2xl border p-4 text-left transition-colors disabled:opacity-50 ${primary ? "border-[var(--foreground)] bg-[var(--card)]" : "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]"}`}
+      className={`w-full rounded-lg border p-4 text-left transition-colors disabled:opacity-50 ${primary ? "border-[var(--foreground)] bg-[var(--card)]" : "border-[var(--border)] bg-[var(--card)] hover:bg-[var(--secondary)]"}`}
     >
       <span className="block text-[14px] font-semibold">{title}</span>
       <span className="mt-0.5 block text-[12px] text-[var(--muted-foreground)]">{description}</span>
@@ -219,7 +219,7 @@ function GoalEditor({ value, onSave }: { value: string; onSave: (description: st
         rows={3}
         onChange={(event) => setDraft(event.target.value)}
         placeholder={t("e.g. Pass the exam with 130; finish the first volume before multivariable calculus.") as string}
-        className="w-full resize-none rounded-xl border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[14px] leading-relaxed outline-none focus:border-[var(--ring)]"
+        className="w-full resize-none rounded-lg border border-[var(--border)] bg-[var(--background)] px-3 py-2.5 text-[14px] leading-relaxed outline-none focus:border-[var(--ring)]"
       />
       {dirty ? (
         <div className="mt-2 flex gap-2">
@@ -237,7 +237,7 @@ function GoalEditor({ value, onSave }: { value: string; onSave: (description: st
                 setBusy(false);
               }
             }}
-            className="rounded-sm bg-[var(--action)] px-3.5 py-1.5 text-[13px] text-[var(--action-foreground)] disabled:opacity-50"
+            className="rounded-sm bg-[var(--primary)] px-3.5 py-1.5 text-[13px] text-[var(--primary-foreground)] disabled:opacity-50"
           >
             {t("Save goal")}
           </button>
@@ -273,7 +273,7 @@ function OrderToggle({
           disabled={disabled}
           onClick={() => value !== key && onChange(key)}
           className={`h-7 rounded-full px-3 text-[12px] transition disabled:opacity-60 ${
-            value === key ? "bg-[var(--action)] text-[var(--action-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            value === key ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
           }`}
         >
           {t(ORDER_LABEL[key])}
@@ -327,7 +327,7 @@ function TeachingOrder({
         {t("Examples first: you try a few questions first and get the explanation when you are stuck. Explain first: the tutor explains, then checks.")}
       </p>
       {overridden.length ? (
-        <ul className="divide-y divide-[var(--border)] rounded-xl border border-[var(--border)]">
+        <ul className="divide-y divide-[var(--border)] rounded-lg border border-[var(--border)]">
           {overridden.map((kp) => (
             <li key={kp.id} className="flex flex-wrap items-center gap-3 px-3 py-2">
               <span className="w-14 shrink-0 text-[12px] text-[var(--muted-foreground)]">{t("Level {{n}}", { n: kp.ordinal })}</span>
@@ -566,19 +566,19 @@ export default function SubjectOutline({
   if (!path)
     return (
       <div className="space-y-5">
-        <div className="rounded-2xl border border-dashed border-[var(--border)] px-6 py-8 text-center">
-          <p className="font-serif text-[18px] font-semibold">{t("This subject has no Mastery Path yet")}</p>
+        <div className="rounded-lg border border-dashed border-[var(--border)] px-6 py-8 text-center">
+          <p className="text-[18px] font-semibold">{t("This subject has no Mastery Path yet")}</p>
           <p className="mx-auto mt-2 max-w-md text-[13px] text-[var(--muted-foreground)]">
             {t("A Mastery Path turns the subject into levels you study, review and pass. Agree the outline with the tutor, or attach one you already have under Materials.")}
           </p>
           <Link
             href={`${MASTERY_HOME}?course=${encodeURIComponent(courseId)}&create=1`}
-            className="mt-4 inline-flex rounded-sm bg-[var(--action)] px-4 py-2 text-[13px] font-medium text-[var(--action-foreground)]"
+            className="mt-4 inline-flex rounded-sm bg-[var(--primary)] px-4 py-2 text-[13px] font-medium text-[var(--primary-foreground)]"
           >
             {t("New Mastery Path")}
           </Link>
         </div>
-        <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5">
+        <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-5">
           <Section title={t("Learning goal")} summary={course?.description || t("No goal written yet.")} fresh={fresh.has("goal")}>
             <GoalEditor value={course?.description ?? ""} onSave={onSaveGoal} />
           </Section>
@@ -644,7 +644,7 @@ export default function SubjectOutline({
           {(["new", "learning", "mastered"] as const).map((status) => {
             const cards = objectives.filter((kp) => kp.status === status);
             return (
-              <div key={status} className="min-h-[200px] rounded-2xl bg-[var(--inset)] p-2.5">
+              <div key={status} className="min-h-[200px] rounded-lg bg-[var(--inset)] p-2.5">
                 <p className="flex justify-between px-1 pb-2.5 text-[13px] font-semibold">
                   {t(STATUS_LABEL[status])}
                   <span className="font-normal text-[var(--muted-foreground)]">{cards.length}</span>
@@ -655,7 +655,7 @@ export default function SubjectOutline({
                       key={kp.id}
                       type="button"
                       onClick={() => setPicked(kp)}
-                      className="block w-full rounded-xl border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-left hover:border-[var(--ring)]"
+                      className="block w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-left hover:border-[var(--ring)]"
                     >
                       <span className="block text-[12px] text-[var(--muted-foreground)]">
                         {t("Level {{n}}", { n: kp.ordinal })} · {kp.module}
@@ -671,10 +671,10 @@ export default function SubjectOutline({
         </div>
       ) : (
         <>
-          <div className="flex gap-4 rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5">
+          <div className="flex gap-4 rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">
             <TutorFace kind={faceForKey(courseId)} size={56} />
             <div className="min-w-0">
-              <p className="font-serif text-[22px] font-bold leading-tight">{course?.name}</p>
+              <p className="text-[22px] font-semibold leading-tight">{course?.name}</p>
               <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">{course?.description || t("No goal written yet.")}</p>
               <div className="mt-3 flex flex-wrap gap-1.5 text-[12px]">
                 <Link href={masteryTopicRoute(path.path_id)} className="inline-flex items-center gap-1 rounded-full bg-[var(--inset)] px-2 py-0.5 hover:underline">
@@ -697,7 +697,7 @@ export default function SubjectOutline({
             </div>
           </div>
 
-          <div className="rounded-2xl border border-[var(--border)] bg-[var(--card)] px-5">
+          <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-5">
             <Section title={t("Learning goal")} summary={course?.description || t("No goal written yet.")} fresh={fresh.has("goal")}>
               <GoalEditor value={course?.description ?? ""} onSave={onSaveGoal} />
             </Section>
@@ -734,7 +734,7 @@ export default function SubjectOutline({
               ) : null}
               <div className="space-y-2.5">
                 {path.modules.map((module) => (
-                  <div key={module.id} className="overflow-hidden rounded-xl border border-[var(--border)]">
+                  <div key={module.id} className="overflow-hidden rounded-lg border border-[var(--border)]">
                     <p className="flex justify-between bg-[var(--inset)] px-3 py-2 text-[13px] font-semibold">
                       {module.name}
                       <span className="font-normal text-[var(--muted-foreground)]">
@@ -793,14 +793,14 @@ export default function SubjectOutline({
                   </p>
                 </>
               ) : (
-                <div aria-busy="true" className="h-16 animate-pulse rounded-xl bg-[var(--inset)]" />
+                <div aria-busy="true" className="h-16 animate-pulse rounded-lg bg-[var(--inset)]" />
               )}
             </Section>
             <Section title={t("How you want to learn")} fresh={fresh.has("order")} summary={orderSummary}>
               {topic ? (
                 <TeachingOrder path={path} topic={topic} onTopic={onTopic} />
               ) : (
-                <div aria-busy="true" className="h-16 animate-pulse rounded-xl bg-[var(--inset)]" />
+                <div aria-busy="true" className="h-16 animate-pulse rounded-lg bg-[var(--inset)]" />
               )}
             </Section>
             <Section
@@ -813,7 +813,7 @@ export default function SubjectOutline({
               {topic ? (
                 <ReviewPlan topic={topic} strategies={strategies} onTopic={onTopic} locked={locked} />
               ) : (
-                <div aria-busy="true" className="h-16 animate-pulse rounded-xl bg-[var(--inset)]" />
+                <div aria-busy="true" className="h-16 animate-pulse rounded-lg bg-[var(--inset)]" />
               )}
             </Section>
             <Section title={t("Subject conventions")} fresh={fresh.has("conventions")} summary={course?.instructions || t("Nothing agreed yet")}>

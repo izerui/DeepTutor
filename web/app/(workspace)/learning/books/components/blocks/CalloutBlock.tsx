@@ -56,7 +56,7 @@ export default function CalloutBlock({ block }: CalloutBlockProps) {
       <Icon className={`mt-[3px] h-4 w-4 shrink-0 ${style.accent}`} />
       <div className="min-w-0 space-y-1">
         <div
-          className={`font-sans text-[12.5px] font-semibold ${style.accent}`}
+          className={`font-sans text-[13px] font-semibold ${style.accent}`}
         >
           {label}
         </div>

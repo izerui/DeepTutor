@@ -103,7 +103,7 @@ export function TakeSet({ setId }: { setId: string }) {
     <div className="space-y-4">
       <header className="space-y-1">
         <h2 className="text-[18px] font-semibold text-[var(--foreground)]">{view.title}</h2>
-        <p className="text-[12.5px] text-[var(--muted-foreground)]">
+        <p className="text-[13px] text-[var(--muted-foreground)]">
           {view.teacher}
           {view.submissions.length > 0 &&
             ` · ${t("Submitted {{count}} times", { count: view.submissions.length })}`}
@@ -111,7 +111,7 @@ export function TakeSet({ setId }: { setId: string }) {
         {view.description && <p className="whitespace-pre-line text-[13px]">{view.description}</p>}
         {view.unavailable && (
           // Polish batch §1: one's own last attempt, read-only; nothing more to answer.
-          <p role="status" className="rounded-sm bg-[var(--muted)] px-3 py-2 text-[12.5px] text-[var(--muted-foreground)]" data-testid="take-unavailable">
+          <p role="status" className="rounded-sm bg-[var(--muted)] px-3 py-2 text-[13px] text-[var(--muted-foreground)]" data-testid="take-unavailable">
             {withdrawnText(view.unavailable, t)}
           </p>
         )}
@@ -140,7 +140,7 @@ export function TakeSet({ setId }: { setId: string }) {
           const graded = byQuestion.get(question.question_id);
           return (
             <li key={question.question_id} className="space-y-2 rounded-lg border border-[var(--border)] p-4">
-              <p className="whitespace-pre-line text-[13.5px] text-[var(--foreground)]">
+              <p className="whitespace-pre-line text-[14px] text-[var(--foreground)]">
                 <span className="mr-1 font-semibold">{index + 1}.</span>
                 {question.question}
                 <span className="ml-2 text-[12px] text-[var(--muted-foreground)]">
@@ -154,7 +154,7 @@ export function TakeSet({ setId }: { setId: string }) {
                 onChange={(value) => setAnswers((current) => ({ ...current, [question.question_id]: value }))}
               />
               {graded && (
-                <div className="space-y-1 text-[12.5px]">
+                <div className="space-y-1 text-[13px]">
                   <p className={RESULT_TONE[graded.result]}>
                     {t(RESULT_LABEL[graded.result])}
                     {graded.points !== null && ` · ${graded.points} / ${graded.max_points}`}

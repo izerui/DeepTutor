@@ -37,7 +37,7 @@ test("reset includes typography and theme preferences", () => {
   assert.deepEqual(DEFAULT_READER_DISPLAY_PREFERENCES, {
     fontSize: 17,
     lineWidth: 84,
-    serif: true,
+    serif: false,
     readerTheme: "auto",
     spreadMode: "none",
   });
@@ -69,7 +69,7 @@ test("stored preferences are bounded and malformed values fall back", () => {
     {
       fontSize: 17,
       lineWidth: 84,
-      serif: true,
+      serif: false,
       readerTheme: "auto",
       spreadMode: "none",
     },

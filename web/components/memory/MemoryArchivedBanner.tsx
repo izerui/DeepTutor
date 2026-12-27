@@ -36,7 +36,7 @@ export default function MemoryArchivedBanner({
 
   if (variant === "full") {
     return (
-      <div className="relative flex items-start gap-3 rounded-2xl border border-[var(--border)] bg-[var(--muted)] px-5 py-4 pr-12 text-[13px]">
+      <div className="relative flex items-start gap-3 rounded-lg border border-[var(--border)] bg-[var(--muted)] px-5 py-4 pr-12 text-[13px]">
         <Archive className="mt-0.5 h-4 w-4 shrink-0 text-[var(--muted-foreground)]" />
         <div>
           <p className="font-medium text-[var(--foreground)]">

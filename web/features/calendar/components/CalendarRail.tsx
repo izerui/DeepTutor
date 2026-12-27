@@ -245,7 +245,7 @@ export function CalendarRail({
           <LayerRow
             id="footprints"
             label={t('Learning footprints')}
-            color="#6B6860"
+            color="#675E58"
             icon={Footprints}
             toggles={layers}
             onToggle={onToggleLayer}

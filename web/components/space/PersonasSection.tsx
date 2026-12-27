@@ -322,7 +322,7 @@ export default function PersonasSection() {
           <Loader2 className="h-4 w-4 animate-spin text-[var(--muted-foreground)]" />
         </div>
       ) : personas.length === 0 ? (
-        <div className="rounded-3xl border border-dashed border-[var(--border)] bg-[var(--card)] px-6 py-14 text-center">
+        <div className="rounded-lg border border-dashed border-[var(--border)] bg-[var(--card)] px-6 py-14 text-center">
           <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] text-[var(--muted-foreground)]">
             <Sparkles size={18} />
           </div>
@@ -360,7 +360,7 @@ export default function PersonasSection() {
                       void openView(persona);
                     }
                   }}
-                  className="group relative flex h-full cursor-pointer flex-col rounded-3xl border border-[var(--border)] bg-[var(--card)] p-5 transition-all hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+                  className="group relative flex h-full cursor-pointer flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 transition-all hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 flex-1 items-start gap-3">
@@ -459,7 +459,7 @@ export default function PersonasSection() {
           onClick={() => setViewer(null)}
         >
           <div
-            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl"
+            className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3">
@@ -517,7 +517,7 @@ export default function PersonasSection() {
                   {viewer.error}
                 </div>
               ) : (
-                <div className="prose-skill text-[13.5px] leading-relaxed text-[var(--foreground)]">
+                <div className="prose-skill text-[14px] leading-relaxed text-[var(--foreground)]">
                   <PersonaMarkdown content={stripFrontmatter(viewer.content)} />
                 </div>
               )}
@@ -533,7 +533,7 @@ export default function PersonasSection() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
+          <div className="flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-2xl">
             <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-3">
               <div className="flex items-center gap-2">
                 <UserRound
@@ -636,7 +636,7 @@ export default function PersonasSection() {
               <button
                 onClick={() => void handleSave()}
                 disabled={editor.saving}
-                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--action)] px-4 py-1.5 text-[13px] font-medium text-[var(--action-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--primary)] px-4 py-1.5 text-[13px] font-medium text-[var(--primary-foreground)] transition-opacity hover:opacity-90 disabled:opacity-50"
               >
                 {editor.saving && (
                   <Loader2 size={12} className="animate-spin" />

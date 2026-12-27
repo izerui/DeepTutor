@@ -72,7 +72,7 @@
   height: 34px;
   padding: 0 8px;
   border-radius: 8px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--foreground);
   text-align: left;
   transition: background-color 120ms;
@@ -89,7 +89,7 @@
 .dt-note-companion-link {
   display: inline-block;
   margin: 10px 0;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--primary);
 }
 .dt-note-companion-link:hover {
@@ -97,7 +97,7 @@
 }
 .dt-note-companion-error {
   margin: 10px 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--destructive);
 }
@@ -117,7 +117,7 @@
   border-radius: 10px;
   background: color-mix(in srgb, var(--primary) 6%, var(--secondary));
   color: var(--muted-foreground);
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   text-align: left;
   transition:
@@ -210,7 +210,7 @@
 }
 .dt-note-thread-list .dt-note-menu-empty {
   padding: 18px 10px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
   text-align: center;
 }
@@ -235,7 +235,7 @@
   padding: 0 10px;
   border: 1px solid var(--border);
   border-radius: 999px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--foreground);
   transition:
     background-color 120ms,
@@ -333,7 +333,7 @@
   padding: 4px 6px 4px 8px;
   border-radius: 8px;
   color: var(--foreground);
-  font-size: 12.5px;
+  font-size: 13px;
   text-align: left;
 }
 .dt-note-composer-focus-ask svg {
@@ -449,7 +449,7 @@
   gap: 6px;
   height: 32px;
   border-radius: 999px;
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--muted-foreground);
   transition:
     background-color 120ms,
@@ -497,7 +497,7 @@
   gap: 6px;
   min-width: 0;
   margin: 0 4px 6px;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--muted-foreground);
 }
 .dt-note-companion-where svg {

@@ -71,7 +71,7 @@ export function VersionBadge({ onNavigate, withLabel = false }: VersionBadgeProp
         href="/settings/about"
         prefetch={false}
         onClick={onNavigate}
-        className="flex min-h-8 items-center gap-2 rounded-xs px-2.5 py-1.5 text-[12.5px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
+        className="flex min-h-8 items-center gap-2 rounded-xs px-2.5 py-1.5 text-[13px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)]"
       >
         <span aria-hidden="true" className={`h-1.5 w-1.5 shrink-0 rounded-full ${state.dot}`} />
         <span className="min-w-0 truncate">

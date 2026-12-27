@@ -72,7 +72,7 @@ function RegisterPageContent() {
   return (
     <div className="w-full max-w-sm">
       <div className="mb-6 text-center">
-        <h1 className="font-serif text-[var(--foreground)]">{t("Create your account")}</h1>
+        <h1 className="text-[var(--foreground)]">{t("Create your account")}</h1>
         <p className="mt-2 text-[16px] text-[var(--muted-foreground)]">
           {t("After signing up you get your own learning space, subjects and tutors.")}
         </p>
@@ -121,7 +121,7 @@ function RegisterPageContent() {
               <button
                 type="submit"
                 disabled={loading}
-                className="mt-1.5 w-full bg-[var(--action)] px-4 text-[15px] font-medium text-[var(--action-foreground)] transition-colors hover:bg-[var(--action-hover)] disabled:cursor-not-allowed"
+                className="mt-1.5 w-full bg-[var(--primary)] px-4 text-[15px] font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed"
               >
                 {loading ? t("Creating account…") : t("Create account")}
               </button>

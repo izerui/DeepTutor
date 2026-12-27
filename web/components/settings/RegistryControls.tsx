@@ -22,7 +22,7 @@ export const registryButton =
 export const registryDanger =
   `${registryButtonBase} border-[var(--border)] text-[var(--muted-foreground)] hover:border-destructive-line hover:bg-destructive-soft hover:text-destructive disabled:hover:border-[var(--border)] disabled:hover:bg-transparent disabled:hover:text-[var(--muted-foreground)]`;
 export const registryPrimary =
-  "inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-[var(--action)] px-4 text-[13px] font-medium text-[var(--action-foreground)] outline-none transition-[background-color,box-shadow,transform] duration-150 hover:bg-[var(--action-hover)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:opacity-40 disabled:hover:bg-[var(--action)] disabled:active:scale-100";
+  "inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-[var(--primary)] px-4 text-[13px] font-medium text-[var(--primary-foreground)] outline-none transition-[background-color,box-shadow,transform] duration-150 hover:bg-[var(--primary-hover)] active:scale-[0.97] focus-visible:ring-2 focus-visible:ring-[var(--ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)] disabled:opacity-40 disabled:hover:bg-[var(--primary)] disabled:active:scale-100";
 
 export function EditableRegistryName({
   name,

@@ -77,7 +77,7 @@ export function PublishedSection() {
                 ) : (
                   <span className="flex items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
                     <span className="h-1.5 w-20 overflow-hidden rounded-full bg-[var(--muted)]">
-                      <span className="block h-full bg-[var(--action)]" style={{ width: `${item.total ? Math.round((100 * item.done) / item.total) : 0}%` }} />
+                      <span className="block h-full bg-[var(--primary)]" style={{ width: `${item.total ? Math.round((100 * item.done) / item.total) : 0}%` }} />
                     </span>
                     {t("{{done}} / {{total}} done", { done: item.done, total: item.total })}
                   </span>

@@ -96,7 +96,7 @@ export default function PartnerLinkModal({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--background)] p-5 shadow-xl"
+        className="w-full max-w-md rounded-lg border border-[var(--border)] bg-[var(--background)] p-5 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-3 flex items-start justify-between gap-3">
@@ -130,7 +130,7 @@ export default function PartnerLinkModal({
               )}
             </p>
             <div className="mt-2 flex items-center gap-2">
-              <code className="flex-1 select-all rounded-sm bg-[var(--background)] px-3 py-2 font-mono text-[13.5px] text-[var(--foreground)]">
+              <code className="flex-1 select-all rounded-sm bg-[var(--background)] px-3 py-2 font-mono text-[14px] text-[var(--foreground)]">
                 {code.command}
               </code>
               <button
@@ -155,7 +155,7 @@ export default function PartnerLinkModal({
             type="button"
             onClick={() => void issue()}
             disabled={issuing}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--action)] px-3.5 py-2.5 text-[12.5px] font-medium text-[var(--action-foreground)] hover:opacity-90 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--primary)] px-3.5 py-2.5 text-[13px] font-medium text-[var(--primary-foreground)] hover:opacity-90 disabled:opacity-60"
           >
             {issuing ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -188,7 +188,7 @@ export default function PartnerLinkModal({
                   className="flex items-center gap-2 rounded-sm border border-[var(--border)] px-3 py-2"
                 >
                   <ChannelIcon name={link.channel} size={13} />
-                  <span className="flex-1 truncate text-[12.5px] text-[var(--foreground)]">
+                  <span className="flex-1 truncate text-[13px] text-[var(--foreground)]">
                     {link.channel} · {link.sender_id}
                   </span>
                   <button

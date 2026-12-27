@@ -137,12 +137,12 @@ export default function AppearanceSettingsPage() {
           }
         />
         <div className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-4">
-          <div className="mb-3 text-[13.5px] font-medium">
+          <div className="mb-3 text-[14px] font-medium">
             {t("Learning text preview")}
           </div>
           <div
             data-testid="learning-text-preview"
-            className="learning-text space-y-3 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-4 font-serif [overflow-wrap:anywhere]"
+            className="learning-text space-y-3 rounded-sm bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] p-4 [overflow-wrap:anywhere]"
             style={
               {
                 "--learning-text-base": "16px",
@@ -177,7 +177,7 @@ export default function AppearanceSettingsPage() {
         )}
       >
         <div className="border-t border-[color-mix(in_srgb,var(--border)_50%,transparent)] py-3.5 first:border-t-0">
-          <div className="text-[13.5px] font-medium text-[var(--foreground)]">
+          <div className="text-[14px] font-medium text-[var(--foreground)]">
             {t("Preview")}
           </div>
           <p className="mb-3 mt-1 text-[12px] leading-relaxed text-[var(--muted-foreground)]">

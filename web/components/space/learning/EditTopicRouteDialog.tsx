@@ -76,7 +76,7 @@ export function EditTopicRouteDialog({
         aria-modal="true"
         aria-labelledby="edit-route-title"
         tabIndex={-1}
-        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-4xl border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:rounded-lg"
+        className="flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-t-lg border border-[var(--border)] bg-[var(--card)] shadow-2xl outline-none sm:rounded-lg"
       >
         <header className="flex items-start justify-between border-b border-[var(--border)] px-5 py-4 sm:px-7">
           <div>
@@ -128,7 +128,7 @@ export function EditTopicRouteDialog({
             type="button"
             onClick={() => void save()}
             disabled={busy || !isRouteDraftValid(draft)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--action)] px-4 text-sm font-medium text-[var(--action-foreground)] disabled:opacity-50"
+            className="inline-flex h-10 items-center gap-2 rounded-lg bg-[var(--primary)] px-4 text-sm font-medium text-[var(--primary-foreground)] disabled:opacity-50"
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" />

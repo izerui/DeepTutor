@@ -65,7 +65,7 @@ export function PracticeImport({
   return (
     <section
       aria-labelledby={bare ? undefined : "practice-import-title"}
-      className={bare ? "" : "mb-6 rounded-2xl border border-border bg-card p-5 sm:p-6"}
+      className={bare ? "" : "mb-6 rounded-lg border border-border bg-card p-5 sm:p-6"}
     >
       <div className={bare ? "hidden" : "flex items-center justify-between gap-3"}>
         <h2 id="practice-import-title" className="flex items-center gap-2 text-base font-semibold">
@@ -192,7 +192,7 @@ export function PracticeImport({
             type="button"
             disabled={busy || !preview.token}
             onClick={() => void commit()}
-            className="rounded-sm bg-action px-4 py-2 text-sm font-medium text-action-foreground disabled:opacity-40"
+            className="rounded-sm bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:opacity-40"
           >
             {t("Confirm import")}
           </button>

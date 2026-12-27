@@ -158,7 +158,7 @@ function Tile({
         <Icon size={14} strokeWidth={1.7} />
         <span className="text-[12px]">{label}</span>
       </div>
-      <p className="mt-2 font-serif text-[20px] font-semibold leading-none text-[var(--foreground)]">
+      <p className="mt-2 text-[20px] font-semibold leading-none text-[var(--foreground)]">
         {value}
       </p>
       <p className="mt-1.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">

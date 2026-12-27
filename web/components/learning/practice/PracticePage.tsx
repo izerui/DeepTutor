@@ -172,7 +172,7 @@ function ScopedPracticePage({ mode, initialImport }: { mode: "practice" | "libra
           {!libraryOnly && (
             <section
               aria-labelledby="practice-today"
-              className="mb-7 rounded-2xl border border-border bg-card p-5 sm:p-6"
+              className="mb-7 rounded-lg border border-border bg-card p-5 sm:p-6"
             >
               <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                 <div className="flex items-start gap-4">

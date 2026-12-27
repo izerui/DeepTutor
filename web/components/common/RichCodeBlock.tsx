@@ -9,11 +9,11 @@ import {
 import { useAppShell } from "../../context/AppShellContext";
 
 const MONOSPACE =
-  'ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
+  'var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace';
 
 const PLAIN_LANGS = new Set(["", "text", "txt", "plain", "plaintext", "none"]);
-const DEFAULT_CODE_BLOCK_BACKGROUND = "#1F1E1C";
-const DEFAULT_CODE_BLOCK_FOREGROUND = "#EAE6DC";
+const DEFAULT_CODE_BLOCK_BACKGROUND = "#1B1816";
+const DEFAULT_CODE_BLOCK_FOREGROUND = "#EAE7E4";
 
 function getCodeBlockThemeForeground(
   style: Record<string, React.CSSProperties>,
