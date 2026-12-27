@@ -69,7 +69,9 @@ export function learningRows(
       joined: item,
     })
   }
-  return rows
+  // Grouped by subject, loose items last: the same order the table shows, so the first row is the one selected.
+  const order = [...new Set(rows.map(row => row.subject?.id ?? ''))].sort((a, b) => Number(!a) - Number(!b))
+  return order.flatMap(id => rows.filter(row => (row.subject?.id ?? '') === id))
 }
 
 function Progress({ value }: { value?: number }) {
@@ -103,10 +105,8 @@ export function LearningTable({
       if (!map.has(id)) map.set(id, { name: row.subject?.name ?? (t('No subject yet') as string), rows: [] })
       map.get(id)!.rows.push(row)
     }
-    // Loose items close the list; a list with no subjects at all needs no group rows.
-    return [...map.entries()].sort(([a], [b]) => Number(!a) - Number(!b))
+    return [...map.entries()]
   }, [rows, t])
-  const order = groups.flatMap(([, group]) => group.rows)
   const onKeyDown = (event: KeyboardEvent<HTMLTableRowElement>, row: LearningRow) => {
     const step = event.key === 'ArrowDown' ? 1 : event.key === 'ArrowUp' ? -1 : 0
     if (event.key === 'Enter' || event.key === ' ') {
@@ -114,7 +114,7 @@ export function LearningTable({
       onSelect(row.key)
     } else if (step) {
       event.preventDefault()
-      const next = order[order.indexOf(row) + step]
+      const next = rows[rows.indexOf(row) + step]
       if (!next) return
       onSelect(next.key)
       document.getElementById(`learning-row-${next.key}`)?.focus()

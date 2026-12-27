@@ -17,9 +17,9 @@
 
 ## 次要位置
 
-- **左栏底部「其他」：**
+- **左栏的其他分组：**
   - **日历：** 任务看板并进来，做成日历里的「清单」视图。
-  - **我做的：** 作者自己的内容和学习报告，只有做过内容的人才显示。
+  - **我做的：** 作者自己的内容和学习报告。一直显示，也是新建内容的入口。
 - **账号菜单：**
   - 个人资料、设置、退出。
   - 平台管理：只有管理员看得到。
@@ -63,12 +63,12 @@
 | `writing.html` 写作 | `/co-writer/…` | |
 | `market.html` 学习市场 | `/market` | |
 | `calendar.html` 日历 | `/calendar`、`/kanban` | |
-| `mine.html` 我做的、`editor.html` 编辑课程 | `/tasks` 的创作部分、`/reports`、`/catalog/…` | |
+| `mine.html` 我做的、`editor.html` 编辑课程 | `/mine`、`/mine?edit=…`、`/reports` | `/tasks?tab=courses` 等旧地址自动转到 `/mine` |
 | `settings.html` 设置 | `/settings`、`/profile`、`/memory`、`/space`、`/agents` | |
 | `admin.html` 平台管理 | `/admin/…` | |
 | `login.html` 登录 | `/login`、`/register` | |
 
-「精通之路」改叫「学习路线」时要一起改：13 种语言文案、市场的类型名、`docs/guide/demos/` 的演示字幕、端到端脚本里按文字找的按钮、文档。
+「精通之路」已改叫「学习路线」（13 种语言文案、市场类型名、提示词、演示脚本字幕、文档）。`docs/guide/demos/` 里录好的视频还是旧画面，要重录。
 
 ## 全部功能
 

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 
-// Prototype learning.html "精通之路地图": one row per path — what it is and how
+// Prototype learning.html "学习路线地图": one row per path — what it is and how
 // far along, a trail of its knowledge points by module, the next one, and the
 // ways in. With no path yet, a blank map invites drawing the first one.
 vi.mock("react-i18next", () => ({

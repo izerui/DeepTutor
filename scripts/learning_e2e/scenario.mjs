@@ -217,8 +217,8 @@ await step("course next step", async () => {
   check("course prioritises the new mistake", ["practice_review", "open_mistakes"].includes(next.kind));
   await visit(`${F}/courses/${courseId}`);
   await todayAction(next.kind === "practice_review" ? "Go review" : "Go work on them");
-  // What is due lives on the study desk's "Today" (navigation-and-layout.md §5 A).
-  const homePractice = page.getByRole("region", { name: "Today" }).getByRole("link", { name: /Practice/i });
+  // What is due lives on Today's list, leading to the mistake book.
+  const homePractice = page.getByTestId("home-today").getByRole("link", { name: /Mistake book/i });
   await visit(`${F}/start`);
   await homePractice.waitFor();
   await homePractice.click();
@@ -234,7 +234,8 @@ await step("course next step", async () => {
   await todayAction("Continue");
   await visit(`${F}/start`);
   await page.getByTestId("home-today").waitFor();
-  check("study desk clears due practice after review", await homePractice.count() === 0);
+  await page.getByTestId("home-today").locator('[aria-busy="true"]').waitFor({ state: "detached" });
+  check("today clears due practice after review", await homePractice.count() === 0);
 });
 
 await browser.close();

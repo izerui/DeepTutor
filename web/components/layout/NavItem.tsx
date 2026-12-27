@@ -56,7 +56,7 @@ export function NavItem({
   const content = (
     <>
       <Icon size={iconSize} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-      {layout === "compact" ? null : <span className="min-w-0 flex-1 truncate">{children ?? label}</span>}
+      {layout === "compact" ? null : <span className={layout === "tab" ? "max-w-full truncate px-0.5" : "min-w-0 flex-1 truncate"}>{children ?? label}</span>}
       {badge ? (
         <span
           aria-label={t("{{count}} reviews due", { count: badge }) as string}

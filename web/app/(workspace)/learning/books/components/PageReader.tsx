@@ -483,8 +483,8 @@ export default function PageReader({
           headerCollapsed ? "px-4 py-2.5 sm:px-6" : "px-4 py-4 sm:px-6",
         ].join(" ")}
       >
-        <div className="mx-auto flex w-full max-w-[calc(78ch+6rem)] flex-col gap-2 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-          <div className="min-w-0 flex-1">
+        <div className="mx-auto flex w-full max-w-[calc(78ch+6rem)] flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-3">
+          <div className="min-w-0 flex-1 sm:basis-[260px]">
             <h1
               className={[
                 "font-semibold leading-tight tracking-[-0.01em] text-[var(--foreground)] transition-all duration-200",

@@ -68,8 +68,8 @@ export function MarketRow({
     >
       <button type="button" onClick={onSelect} aria-pressed={selected} aria-label={t("Show {{name}}", { name: entry.title })} className="absolute inset-0 !scale-100" />
       <div className="min-w-0 flex-1">
-        <p className="flex min-w-0 items-center gap-2">
-          <Link href={itemHref(entry.kind, entry.id)} className="relative z-[1] truncate text-[14px] font-medium hover:text-[var(--primary)]">
+        <p className="flex min-w-0 items-center gap-x-2 gap-y-1 max-sm:flex-wrap">
+          <Link href={itemHref(entry.kind, entry.id)} className="relative z-[1] text-[14px] font-medium max-sm:line-clamp-2 sm:truncate hover:text-[var(--primary)]">
             {entry.title}
           </Link>
           <span className={`${tag} bg-[var(--muted)]`}>{kindLabel(entry.kind, t)}</span>
@@ -88,7 +88,8 @@ export function MarketRow({
           )}
           {classification && <span className="truncate">{classification}</span>}
           {entry.difficulty && <span>{nameOf(entry.difficulty)}</span>}
-          <span>{t("{{count}} learners", { count: entry.learners ?? 0 })}</span>
+          {/* Nobody yet reads as new, not as a zero. */}
+          <span>{entry.learners ? t("{{count}} learners", { count: entry.learners }) : t("Just listed")}</span>
           {rated && (
             <span className="inline-flex items-center gap-1" data-testid="card-rating"
               aria-label={t("Rated {{rating}} out of 5 by {{count}}", { rating: formatRating(entry.rating ?? 0), count: entry.rating_count })}>

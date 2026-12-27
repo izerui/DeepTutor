@@ -60,7 +60,7 @@ class CalendarStore:
                 entry = CalendarEntry(
                     id="default",
                     name="",
-                    color="#2f6fde",
+                    color="#c55f1d",
                     visible=True,
                     position=0,
                     is_default=True,

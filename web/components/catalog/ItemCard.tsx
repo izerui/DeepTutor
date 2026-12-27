@@ -105,7 +105,7 @@ export function ItemCard({
         {entry.difficulty && <span className="rounded-full bg-[var(--muted)] px-2 py-0.5">{nameOf(entry.difficulty)}</span>}
         <span className="inline-flex items-center gap-1">
           <Users size={12} aria-hidden />
-          {t("{{count}} learners", { count: entry.learners ?? 0 })}
+          {entry.learners ? t("{{count}} learners", { count: entry.learners }) : t("Just listed")}
         </span>
         {entry.recent_learners !== undefined && (
           // Polish batch §2: on the author page, how many came in over the last week.

@@ -42,7 +42,7 @@ export function MarketDetail({
   useEffect(load, [load]);
   const classification = classificationOf?.(entry);
   const facts: [string, string][] = [
-    [t("In use by"), t("{{count}} learners", { count: entry.learners ?? 0 })],
+    ...(entry.learners ? [[t("In use by"), t("{{count}} learners", { count: entry.learners })] as [string, string]] : []),
     ...(entry.rating != null && (entry.rating_count ?? 0) > 0
       ? [[t("Rating"), t("{{rating}} ({{count}} reviews)", { rating: formatRating(entry.rating), count: entry.rating_count })] as [string, string]]
       : []),

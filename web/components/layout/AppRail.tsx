@@ -53,7 +53,7 @@ function useRailInk(key: string) {
 /**
  * The left rail (docs/design/spec/navigation-and-layout.md §2): one entry per
  * thing the learner came to do, in groups. `compact` folds it to icons —
- * while something is being studied, or when the learner asked for it.
+ * when the learner asked for it, and while something is being studied.
  */
 export function AppRail({
   compact,
@@ -62,7 +62,7 @@ export function AppRail({
   onNavigate,
 }: {
   compact: boolean;
-  /** False while something is being studied, where the rail always stays folded. */
+  /** False in the phone drawer, which is always open in full. */
   canExpand: boolean;
   onToggle?: () => void;
   /** Set inside the phone drawer: following a link closes it. */

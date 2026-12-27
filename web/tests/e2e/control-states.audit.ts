@@ -1,10 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 
-// Shared control states follow docs/design/prototype/assets/interaction.css:
+// Shared control states follow docs/design/prototype/assets/{base,ui}.css:
 // cards carry the card shadow, buttons shrink when pressed, filled buttons turn
-// to the disabled colours instead of fading, keyboard focus is one 2px outline,
-// text buttons use 8px corners, serif headings are bold, nothing is set in
-// capitals. Needs a signed-in stage, e.g. `KEEP=1 bash scripts/learning_e2e/run.sh`.
+// to the disabled colour instead of fading, keyboard focus is one 2px outline,
+// text buttons use 8px corners, one typeface throughout, nothing in capitals. Needs a signed-in stage, e.g. `KEEP=1 bash scripts/learning_e2e/run.sh`.
 const BASE_URL = process.env.WEB_BASE_URL || 'http://127.0.0.1:3020'
 const USERNAME = process.env.E2E_ADMIN_USERNAME
 const PASSWORD = process.env.E2E_ADMIN_PASSWORD
@@ -62,7 +61,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
           document.body.append(probe)
           const card = getComputedStyle(probe).color
           probe.remove()
-          return [...document.querySelectorAll<HTMLElement>('main *')]
+          return [...document.querySelectorAll<HTMLElement>('main :not(textarea, input, select)')]
             .filter(el => {
               const s = getComputedStyle(el)
               const r = el.getBoundingClientRect()
@@ -121,7 +120,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
 
     await test.step('keyboard focus is a single 2px outline', async () => {
       await open(page, '/space')
-      const ring = await cssVar(page, '--ring')
+      const ring = await cssVar(page, '--primary')
       let found: { outline: string; shadow: string } | null = null
       for (let i = 0; i < 40 && !found; i++) {
         await page.keyboard.press('Tab')
@@ -145,7 +144,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       let disabledBg = ''
       for (const path of ['/practice-sets', '/profile']) {
         await open(page, path)
-        disabledBg = await cssVar(page, '--disabled')
+        disabledBg = await cssVar(page, '--primary-disabled')
         looks.push(
           ...(await page.evaluate(() =>
             [...document.querySelectorAll<HTMLButtonElement>('main button:disabled')]
@@ -161,7 +160,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
       for (const look of looks) expect.soft(look).toEqual({ bg: disabledBg, opacity: '1' })
     })
 
-    await test.step('serif headings are bold and nothing is set in capitals', async () => {
+    await test.step('one typeface: no serif headings, nothing set in capitals', async () => {
       for (const path of ['/learning', '/market', '/admin/users', '/learning/books']) {
         await open(page, path)
         const issues = await page.evaluate(() => {
@@ -169,12 +168,8 @@ for (const colorScheme of ['light', 'dark'] as const) {
           for (const el of document.querySelectorAll<HTMLElement>('body *')) {
             if (!el.getBoundingClientRect().width) continue
             const s = getComputedStyle(el)
-            if (
-              /^h[1-4]$/i.test(el.tagName) &&
-              s.fontFamily.includes('Serif') &&
-              s.fontWeight !== '700'
-            )
-              out.push(`${el.tagName} ${s.fontWeight} "${el.textContent?.slice(0, 20)}"`)
+            if (/^h[1-4]$/i.test(el.tagName) && /song|serif (sc|tc|jp|kr)|georgia/i.test(s.fontFamily))
+              out.push(`${el.tagName} ${s.fontFamily.slice(0, 40)} "${el.textContent?.slice(0, 20)}"`)
             if (s.textTransform === 'uppercase' && !el.closest('.md-code-block, kbd'))
               out.push(`uppercase "${el.textContent?.slice(0, 20)}"`)
           }
@@ -196,32 +191,33 @@ for (const colorScheme of ['light', 'dark'] as const) {
     })
 
     await test.step('motion follows docs/design/spec/motion.md', async () => {
-      // Clickable cards lift 2px on hover. Which pages have one depends on the
-      // stage's data, so measure every page that has a card and require one.
-      let lifted = 0
+      // Clickable cards answer with a darker line and stay where they are.
+      let cards = 0
       for (const path of ['/courses', '/space']) {
         await open(page, path)
-        // Cards only: a bordered link without the card fill (e.g. joined-course chips) does not lift.
-        const card = page.locator('main a.border:is(.rounded-lg, .rounded-lg):is(.bg-card, [class*="bg-[var(--card)]"])').first()
+        const card = page.locator('main a.border.rounded-lg:is(.bg-card, [class*="bg-[var(--card)]"])').first()
         // The cards come with the page's data; give them a moment before counting.
         await card.waitFor({ timeout: 15_000 }).catch(() => {})
         if (!(await card.count())) continue
+        const before = await card.evaluate(el => getComputedStyle(el).borderTopColor)
         await card.hover()
         await page.waitForTimeout(350)
-        expect.soft(await card.evaluate(el => getComputedStyle(el).translate), `${path} card lift`).toBe('0px -2px')
-        lifted += 1
+        const after = await card.evaluate(el => ({ moved: getComputedStyle(el).translate, line: getComputedStyle(el).borderTopColor }))
+        expect.soft(after.moved, `${path} card moves`).toBe('none')
+        expect.soft(after.line, `${path} card line`).not.toBe(before)
+        cards += 1
       }
-      expect.soft(lifted, 'a clickable card to hover').toBeGreaterThan(0)
-      // The home title marks its count once.
-      await open(page, '/start')
-      const mark = page.locator('#home-today .dt-mark')
-      // The count appears once the home data arrives; a cold or restarting dev
-      // server can drop that request, so reload once before failing.
-      if (!(await mark.isVisible().catch(() => false))) {
-        await mark.waitFor({ timeout: 20_000 }).catch(() => open(page, '/start'))
-      }
-      await expect(mark).toBeVisible({ timeout: 20_000 })
-      expect.soft(await mark.evaluate(el => getComputedStyle(el).animationName)).toBe('dt-mark')
+      expect.soft(cards, 'a clickable card to hover').toBeGreaterThan(0)
+      // The tab underline sits under the current tab and slides to the next.
+      await open(page, '/learning')
+      const under = () => page.evaluate(() => {
+        const ink = document.querySelector('.dt-tab-ink')!.getBoundingClientRect()
+        const tab = document.querySelector('.dt-under-tab[data-current]')!.getBoundingClientRect()
+        return Math.abs(ink.left - tab.left) < 2 && Math.abs(ink.width - tab.width) < 2
+      })
+      await expect.poll(under, { timeout: 20_000 }).toBe(true)
+      await page.locator('.dt-under-tab').nth(1).click()
+      await expect.poll(under, { timeout: 60_000 }).toBe(true)
       // Modal dialogs open with an entrance.
       await open(page, '/admin/users')
       await page.getByRole('button', { name: 'Add user' }).click()

@@ -34,9 +34,9 @@ TaskDueDate = Annotated[
 
 class StatusColors(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    todo: TaskColor = "#2563eb"
-    doing: TaskColor = "#a16207"
-    done: TaskColor = "#15803d"
+    todo: TaskColor = "#675e58"
+    doing: TaskColor = "#c66a28"
+    done: TaskColor = "#21763c"
 
 
 class CreateCard(BaseModel):

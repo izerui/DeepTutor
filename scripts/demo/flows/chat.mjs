@@ -15,7 +15,7 @@ async function select(flow, locator) {
 export async function chatFlow({ learner }) {
   const flow = new Flow("chat", "聊天：引用追问和小老师",
     "在回答里选中一段，可以把它作为引用带进下一个问题；也可以交给「小老师」在侧边单独讲，主对话不被打断。");
-  flow.link("loop", "精通之路的学习对话里同样可以这样追问");
+  flow.link("loop", "学习路线的学习对话里同样可以这样追问");
   flow.link("notes", "有用的回答可以收藏，再整理进笔记");
   try {
     const page = await flow.open(learner);

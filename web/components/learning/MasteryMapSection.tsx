@@ -34,7 +34,7 @@ function stateOf(point: MapKnowledgePoint): PointState {
 const BUTTON = "inline-flex h-8 flex-1 items-center justify-center whitespace-nowrap rounded-sm px-3 text-[13px] font-medium";
 
 /**
- * Prototype learning.html "精通之路地图": each path one row — its name and
+ * Prototype learning.html "学习路线地图": each path one row — its name and
  * counts, its knowledge points as a trail grouped by module, the next one, and
  * the ways in. With no path yet, a blank map invites drawing the first.
  */

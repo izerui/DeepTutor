@@ -41,7 +41,7 @@ export const CALENDAR_COLORS = [
   // design:user-palette-start（用户自己挑的颜色，保留原有取值）
   '#2f6fde',
   '#0f8b6c',
-  '#d9730d',
+  '#c55f1d',
   '#e03e3e',
   '#8a5cc2',
   '#c14c8a',

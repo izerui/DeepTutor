@@ -1,9 +1,10 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
+import { navigateTask } from "@/lib/workspace-scope";
 import { PageCustomizationProvider } from "@/context/PageCustomizationContext";
 import { AppHeader } from "./AppHeader";
 import { AppRail } from "./AppRail";
@@ -28,8 +29,10 @@ type Drawer = "rail" | "conversations" | null;
  *
  *   rail | [conversation column on chat] | header / page / [phone tab bar]
  *
- * ≥768px the rail is fixed at the left and folds to icons when the learner
- * says so; the choice holds on every page. <768px it becomes a drawer opened
+ * ≥768px the rail is fixed at the left. It folds to icons when the learner
+ * says so, and on its own while something is being studied — a book page, a
+ * path's session, an open document — where the text needs the width; one
+ * click opens it there too. <768px it becomes a drawer opened
  * from the header's menu button, and the tab bar steps aside while something
  * is being studied. The split is CSS (`md:`), so the first server paint is
  * already right on a phone; JS owns only the drawer and the fold.
@@ -37,9 +40,13 @@ type Drawer = "rail" | "conversations" | null;
 export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; children: ReactNode }) {
   const { t } = useTranslation();
   const pathname = usePathname();
+  const router = useRouter();
   const working = isWorkspacePath(pathname);
   const [folded, setFolded] = useRailPreference();
+  // While something is being studied the rail starts folded; opening it holds until one leaves the work.
+  const [openAtWork, setOpenAtWork] = useState(false);
   const [drawer, setDrawer] = useState<Drawer>(null);
+  const compact = working ? !openAtWork : folded;
   const palette = useCommandPalette();
   const close = useCallback(() => setDrawer(null), []);
   const conversations = Boolean(sidebar) && (pathname === "/chat" || pathname.startsWith("/chat/"));
@@ -50,7 +57,20 @@ export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; c
   if (trackedPathname !== pathname) {
     setTrackedPathname(pathname);
     setDrawer(null);
+    if (!working) setOpenAtWork(false);
   }
+
+  // ⌘J asks the tutor from anywhere.
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && !event.shiftKey && event.key.toLowerCase() === "j") {
+        event.preventDefault();
+        navigateTask("/chat", router.push);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [router.push]);
 
   useEffect(() => {
     if (!drawer) return;
@@ -69,7 +89,7 @@ export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; c
       {/* dvh, not vh: iOS Safari's 100vh includes the retracted address bar. */}
       <div className="flex h-dvh overflow-hidden bg-[var(--background)]">
         <div className="shrink-0 max-md:hidden">
-          <AppRail compact={folded} canExpand onToggle={() => setFolded(!folded)} />
+          <AppRail compact={compact} canExpand onToggle={() => (working ? setOpenAtWork(compact) : setFolded(!folded))} />
         </div>
         {conversations ? <div className="shrink-0 max-md:hidden">{sidebar}</div> : null}
 

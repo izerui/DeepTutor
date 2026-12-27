@@ -699,7 +699,7 @@ components:
 
 ## Known Gaps
 
-- 产品代码正按这一套逐页迁移，进度见 `docs/design/spec/gaps.md`。
+- 产品代码的外壳和主要页面已按这一套迁移，还差的见 `docs/design/spec/gaps.md`。
 - 第三方品牌标志、AI 生成图示的配色（`svg-theme.css`）属于别人的品牌或学习内容，不受本规范约束，例外写在 `web/scripts/check-design-tokens.mjs`。
 - 用户自选的色板（任务、日历、笔记本、课程封面、伙伴头像、阅读纸色）保留原有取值，代码里用 `design:user-palette` 圈出。
 - `design:lint` 的预期提示：部分颜色没被组件参数引用（线、图表、用户自选色）；不可用按钮的对比度低于 4.5:1（WCAG 对不可用控件不作要求）；`motion` 官方工具还不识别。

@@ -1691,6 +1691,11 @@ a[href^="#dt-locator-"]:hover {
   background-color: var(--inset);
 }
 
+/* A field stays white wherever it sits; only plain blocks take the inset. */
+:is(.bg-\[var\(--card\)\], .bg-card, .bg-\[var\(--popover\)\]) :is(input, select, textarea).bg-\[var\(--background\)\] {
+  background-color: var(--card);
+}
+
 /* Navigation, content selection and table rows have distinct indicators. */
 .dt-session-current, .dt-nav-current {
   color: var(--foreground);

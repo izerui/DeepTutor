@@ -30,8 +30,8 @@ export async function marketFlow({ admin, author, learner }) {
     await json(await author.api.post(`${FRONT}/api/catalog/listings/course/${courseId}/submit`));
 
     const page = await flow.open(author);
-    await flow.visit("/tasks");
-    await flow.say("作者「王老师」做好了一门课《导数入门十分钟》，里面有一套练习，已经提交上架。", { feature: "我的课程 · 创作" });
+    await flow.visit("/mine");
+    await flow.say("作者「王老师」做好了一门课《导数入门十分钟》，里面有一套练习，已经提交上架。", { feature: "我做的" });
 
     await flow.loginAs(admin);
     await flow.visit("/admin/review");
@@ -51,17 +51,17 @@ export async function marketFlow({ admin, author, learner }) {
     await flow.say("点开课程，能看到简介、作者和课时列表。");
     await flow.click(page.getByRole("button", { name: T("Join"), exact: true }).first());
     await page.waitForTimeout(2000);
-    await flow.say("点「加入学习」，这门课就进了小林的课程列表。", { feature: "我的课程 · 在学" });
+    await flow.say("点「加入学习」，这门课就进了小林的课程列表。", { feature: "我的学习 · 课程" });
 
     await flow.visit("/tasks");
     await flow.click(page.getByText(LISTING.title).last());
     await page.getByText("导数小练习", { exact: true }).last().waitFor();
-    await flow.say("在「我的课程 · 在学」里能看到这门课和它的课时。");
+    await flow.say("在「我的学习 · 课程」里能看到这门课和它的课时。");
     await flow.click(page.getByText("导数小练习", { exact: true }).last());
     await page.waitForTimeout(1500);
     await flow.click(page.getByRole("link", { name: /打开「导数小练习」/ }).or(page.getByRole("button", { name: /打开「导数小练习」/ })).first());
     await page.waitForTimeout(3000);
-    await flow.say("打开练习课时开始做题。", { feature: "练习集" });
+    await flow.say("打开练习课时开始做题。", { feature: "练习卷" });
     // First answer right, second wrong (the right one is A. 0).
     for (const answer of ["B. 2x", "B. 5"]) await flow.click(page.getByText(answer, { exact: true }).first());
     await flow.say("选好答案：第一题选 2x（对），第二题选 5（错）。", { hold: 1800 });

@@ -46,10 +46,13 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   expect(login.ok()).toBe(true)
   const page = await context.newPage()
 
-  await test.step('market filters stay inside the filter card', async () => {
+  await test.step('market filters stay inside their panel', async () => {
     await open(page, '/market')
-    const aside = page.locator('aside').filter({ has: page.locator('.dt-facet-chip') }).first()
-    await shown(page, '/market', aside)
+    const toggle = page.getByRole('button', { name: /^(筛选条件|Filters)/ })
+    await shown(page, '/market', toggle)
+    await toggle.click()
+    const aside = page.getByTestId('facet-sidebar')
+    await aside.waitFor()
     const overflow = await aside.evaluate(el => {
       const edge = el.getBoundingClientRect().right
       return [...el.querySelectorAll('.dt-facet-chip')]
@@ -66,7 +69,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
 
   await test.step('a market card joins in place, then continues', async () => {
     // The showcase learner has not joined this course; leave it again afterwards.
-    const card = page.locator('.dt-loading-grid [data-testid="market-card"]').filter({ hasText: '概率论基础' }).first()
+    const card = page.locator('li[data-testid="market-card"]').filter({ hasText: '概率论基础' }).first()
     await card.getByRole('button', { name: 'Join', exact: true }).click()
     await expect.soft(card.getByRole('link', { name: 'Continue studying' })).toBeVisible()
     const href = await card.locator('a[href*="/market/item"], a[href*="kind="]').first().getAttribute('href')
@@ -106,17 +109,16 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   })
 
   await test.step('subject cards use the 12px card corner', async () => {
-    // The ways to learn moved to the rail (and the desk on phones); "My learning" keeps the subjects.
-    await open(page, '/learning')
+    await open(page, '/courses')
     const subject = page.getByTestId('subject-card').first()
-    await shown(page, '/learning', subject)
+    await shown(page, '/courses', subject)
     expect.soft(await subject.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
     await expect.soft(subject.getByText('Recommended next')).toBeVisible()
   })
 
   await test.step('the mastery map shows each path as a trail of its points', async () => {
-    await open(page, '/learning')
-    const map = page.getByRole('region', { name: 'Mastery path map' })
+    await open(page, '/learning/mastery')
+    const map = page.getByRole('region', { name: /^(学习路线地图|Learning path map)$/ })
     await expect.soft(map.getByText('1 topic · 2 / 5 knowledge points mastered')).toBeVisible()
     const trail = map.getByRole('list', { name: 'Knowledge points of 极限与连续' })
     expect.soft(await trail.locator('li').evaluateAll(items => items.map(li => li.getAttribute('data-state'))))
@@ -125,9 +127,9 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   })
 
   await test.step("the author's own published path offers its report and an update", async () => {
-    await open(page, '/learning')
+    await open(page, '/learning/mastery')
     const row = page.getByTestId('mastery-map-row').filter({ hasText: '极限与连续' }).first()
-    await shown(page, '/learning', row)
+    await shown(page, '/learning/mastery', row)
     const report = row.getByRole('link', { name: /^(学习报告|Learning report)$/ })
     await expect(report).toBeVisible({ timeout: 30_000 })
     expect.soft(await report.getAttribute('href')).toMatch(/\/reports\?kind=mastery_path&id=/)
@@ -186,7 +188,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     expect(signIn.ok()).toBe(true)
     const { courses } = await (await author.request.get(`${BASE_URL}/api/tasks/courses/mine`)).json()
     const authorPage = await author.newPage()
-    const path = `/tasks?tab=courses&edit=${encodeURIComponent(courses[0].id)}`
+    const path = `/mine?edit=${encodeURIComponent(courses[0].id)}`
     await open(authorPage, path)
     const button = authorPage.getByRole('button', { name: /^(添加已有课时|Add an existing lesson)$/ })
     await shown(authorPage, path, button)
