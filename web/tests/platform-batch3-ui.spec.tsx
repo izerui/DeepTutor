@@ -284,7 +284,7 @@ it("lets the author switch from a course report back to editing it", async () =>
   render(<LearnerReportPage />);
   const views = await screen.findByRole("navigation", { name: "Course views" });
   expect(within(views).getByRole("link", { name: "Learning report" }).getAttribute("aria-current")).toBe("page");
-  expect(within(views).getByRole("link", { name: "Course editing" }).getAttribute("href")).toBe("/tasks?tab=courses&edit=crs_1");
+  expect(within(views).getByRole("link", { name: "Course editing" }).getAttribute("href")).toBe("/mine?edit=crs_1");
 });
 
 // Decision 2026-12-22: /reports on its own (the rail's "Learning reports")
@@ -296,7 +296,7 @@ it("lists one's courses and Mastery Paths when no report is chosen", async () =>
     { kind: "book", id: "b1", title: "A book", status: "listed", learners: 9 },
   ]);
   render(<LearnerReportPage />);
-  expect(await screen.findByRole("heading", { name: "Learning reports" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { level: 1, name: "What I made" })).toBeInTheDocument();
   const rows = await screen.findAllByTestId("report-index-row");
   expect(rows).toHaveLength(2);
   expect(rows[0]).toHaveAttribute("href", "/reports?kind=course&id=c1");
@@ -311,7 +311,7 @@ it("says there is nothing to report on yet when one has listed nothing", async (
   catalog.listMyListings.mockResolvedValue([{ kind: "book", id: "b1", title: "A book", status: "listed", learners: 9 }]);
   render(<LearnerReportPage />);
   expect(await screen.findByTestId("report-index-empty")).toHaveTextContent("Nothing to report on yet");
-  expect(screen.getByRole("link", { name: "Go to my courses" })).toHaveAttribute("href", "/tasks?tab=courses");
+  expect(screen.getByRole("link", { name: "Go to my courses" })).toHaveAttribute("href", "/mine");
 });
 
 it("still says not found for a malformed report address", () => {

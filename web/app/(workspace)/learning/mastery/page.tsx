@@ -22,6 +22,7 @@ import { ManagePathDialog } from "@/components/space/learning/ManagePathDialog";
 import { unlistedTemplates } from "@/components/space/learning/teaching";
 import type { Translate } from "@/components/space/learning/format";
 import { topicDisplayName } from "@/components/space/learning/format";
+import { MasteryMapSection } from "@/components/learning/MasteryMapSection";
 import { TopicAtlas } from "@/components/space/learning/TopicAtlas";
 import { activeWorkspaceId } from "@/lib/workspace-scope";
 import { learningLibrary } from "@/lib/learning-library";
@@ -163,6 +164,7 @@ function MasteryPathRoute() {
           setManaging(template);
         }}
         finishedUnreviewed={finishedUnreviewed}
+        map={!loading && scopedTopics.length > 0 ? <MasteryMapSection topics={scopedTopics.filter((topic) => topic.metadata.status !== "archived")} /> : null}
       />
       {wizardOpen && (
         <CreateTopicWizard

@@ -1,7 +1,7 @@
 "use client";
 
 import { Archive, ArchiveRestore, Loader2, RotateCcw, Trash2 } from "lucide-react";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { useTranslation } from "react-i18next";
 
 import { deriveSessionMark } from "@/components/sidebar/SessionAvatar";
@@ -142,7 +142,7 @@ export default function ChatHistoryTable({
                   {course ? (
                     <span className="inline-flex min-w-0 max-w-full items-center gap-1.5">
                       {/* Prototype space.html: the subject's face, as on its card. */}
-                      <TutorFace kind={faceForKey(`subject:${course.id}`)} size={22} />
+                      <ItemMark id={`subject:${course.id}`} size={22} />
                       <span className="truncate">{course.name}</span>
                     </span>
                   ) : (

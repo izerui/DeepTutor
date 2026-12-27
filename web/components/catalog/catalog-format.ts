@@ -88,7 +88,7 @@ export function studyHref(target: StudyTarget): string {
 export function openHref(target: StudyTarget): string {
   switch (target.kind) {
     case "course":
-      return `/tasks?tab=courses&edit=${encodeURIComponent(target.id)}`;
+      return `/mine?edit=${encodeURIComponent(target.id)}`;
     case "mastery_path":
       return target.path_id ? masteryTopicRoute(target.path_id, target.workspace_id ?? "") : MASTERY_HOME;
     default:

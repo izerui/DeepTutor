@@ -149,12 +149,13 @@ const page = (items = 1) => ({
   },
 });
 
-it("filters from the sidebar with counts, shows the chosen conditions and clears them", async () => {
+it("filters from the panel with counts, shows the chosen conditions and clears them", async () => {
   search.value = "stage=stage.university&kind=book";
   api.searchMarket.mockResolvedValue(page());
   render(<MarketBrowser />);
-  await screen.findByText("Book 0");
+  await screen.findAllByText("Book 0");
   expect(api.searchMarket).toHaveBeenCalledWith(expect.objectContaining({ stage: ["stage.university"], kind: ["book"] }));
+  fireEvent.click(screen.getByRole("button", { name: /Filters/ }));
   const sidebar = screen.getByTestId("facet-sidebar");
   const primary = await within(sidebar).findByRole("checkbox", { name: /Primary school/ });
   expect(primary.textContent).toContain("1");
@@ -172,7 +173,6 @@ it("offers to clear the conditions when nothing matches", async () => {
   api.searchMarket.mockResolvedValue({ ...page(0), items: [] });
   render(<MarketBrowser />);
   const empty = (await screen.findByText("Nothing matches these conditions.")).parentElement as HTMLElement;
-  // The filter card offers the same action in its header; this is the one in the empty results.
   fireEvent.click(within(empty).getByRole("button", { name: "Clear filters" }));
   expect(router.replace).toHaveBeenLastCalledWith("/market");
 });
@@ -258,7 +258,7 @@ it("searches as one types, once the typing pauses", async () => {
   search.value = "kind=book";
   api.searchMarket.mockResolvedValue(page());
   render(<MarketBrowser />);
-  await screen.findByText("Book 0");
+  await screen.findAllByText("Book 0");
   router.replace.mockClear();
   fireEvent.change(screen.getByRole("searchbox", { name: "Search the market" }), { target: { value: "alg" } });
   expect(router.replace).not.toHaveBeenCalled();
@@ -269,7 +269,7 @@ it("waits for an input method to finish composing before searching", async () =>
   search.value = "";
   api.searchMarket.mockResolvedValue(page());
   render(<MarketBrowser />);
-  await screen.findByText("Book 0");
+  await screen.findAllByText("Book 0");
   router.replace.mockClear();
   const box = screen.getByRole("searchbox", { name: "Search the market" });
   fireEvent.compositionStart(box);

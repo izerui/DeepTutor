@@ -1,115 +1,125 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
+import { BookOpen, Plus } from 'lucide-react'
 
-import CoursesShelf from '@/components/courses/CoursesShelf'
-import { DeskSection } from '@/components/home/DeskSections'
-import { pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
-import { MasteryMapSection } from '@/components/learning/MasteryMapSection'
+import { PageCustomizeButton } from '@/components/customization/PageCustomizeButton'
+import { PageContainer, PageHeader, pageActionClass } from '@/components/layout/FeaturePage'
+import { STUDY_WAYS } from '@/components/layout/nav-model'
 import { useLearningIndex } from '@/hooks/useLearningIndex'
-import { learningSurfaceStats, recentLearningActivity } from '@/lib/learning-dashboard'
+import { listCourses, type StudyCourse } from '@/lib/courses-api'
+import { allLearningActivity } from '@/lib/learning-dashboard'
 import { getHome, type JoinedItem } from '@/lib/tasks-api'
-import { LearningCard } from './LearningCard'
-import { LearningEmptyState, LearningErrorState, LearningShell, LearningSkeleton } from './LearningShell'
-import { JoinedSection, PublishedSection } from './MyLearningSections'
-import { LEARNING_SURFACES, learningSurface } from './surfaces'
+import { ListDetail } from '@/shared/ui/ListDetail'
+import { LearningEmptyState, LearningErrorState, LearningSkeleton } from './LearningShell'
+import { LearningDetail, LearningTable, learningRows } from './LearningTable'
+import { LEARNING_SURFACES } from './surfaces'
 
 /**
- * "My learning" (docs/design/spec/navigation-and-layout.md §5 B): everything
- * the learner has going and how far they are — what is in progress across
- * every way of learning, what they joined, their subjects, their mastery map,
- * and what they published. What is *due today* lives on the study desk, and
- * the ways to learn live in the rail; neither is repeated here.
+ * "My learning" (docs/design/prototype/learning.html): one table of everything
+ * the learner has going — paths, books, material, videos and what they joined —
+ * grouped by subject, with the chosen row's detail beside it. What is due today
+ * lives on Today; each way of learning has its own tab.
  */
 export function LearningDashboard() {
   const { t } = useTranslation()
   const { sources, failed, loading, practice, reload } = useLearningIndex()
   const [joined, setJoined] = useState<JoinedItem[]>([])
+  const [subjects, setSubjects] = useState<StudyCourse[]>([])
+  const [chosen, setChosen] = useState('')
+  const [open, setOpen] = useState(false)
   useEffect(() => {
     let alive = true
     getHome()
       .then(home => alive && setJoined(home.joined ?? []))
       .catch(() => alive && setJoined([]))
+    // Without the subjects the list still stands; it is just not grouped.
+    listCourses()
+      .then(next => alive && setSubjects(next))
+      .catch(() => undefined)
     return () => {
       alive = false
     }
   }, [])
 
-  const recent = recentLearningActivity(sources)
-  const stats = learningSurfaceStats(sources)
-  const inProgress = stats.books.count + stats.mastery.count + stats.reading.count + stats.watching.count
-  const summary = [
-    t('{{count}} in progress', { count: inProgress }),
-    practice?.due ? t('{{count}} reviews due', { count: practice.due }) : null,
-    practice?.open_mistakes ? t('{{count}} questions still wrong', { count: practice.open_mistakes }) : null,
+  const rows = useMemo(
+    () => learningRows(allLearningActivity(sources), sources.mastery, joined, subjects, t),
+    [sources, joined, subjects, t]
+  )
+  const current = rows.find(row => row.key === chosen) ?? rows[0]
+  const select = useCallback((key: string) => {
+    setChosen(key)
+    setOpen(true)
+  }, [])
+  const close = useCallback(() => setOpen(false), [])
+  const summary: [label: string, value: number][] = [
+    [t('In progress'), rows.length],
+    [t('Due today'), practice?.due ?? 0],
+    [t('Not right yet'), practice?.open_mistakes ?? 0],
   ]
-    .filter(Boolean)
-    .join(' · ')
 
   return (
-    <LearningShell
-      title={t('My learning')}
-      subtitle={loading ? t('Everything you are learning and how far you are') : summary}
-      action={
-        <Link href="/market" prefetch={false} className={pageActionClass('secondary')}>
-          {t('Find something to learn')}
-        </Link>
-      }
+    <ListDetail
+      open={open}
+      onClose={close}
+      closeLabel={t('Close') as string}
+      detailLabel={t('Details') as string}
+      detail={!loading && current ? <LearningDetail row={current} /> : null}
     >
-      {failed.length > 0 && (
-        <LearningErrorState
-          message={t('Some learning activity could not be loaded: {{sources}}.', {
-            sources: LEARNING_SURFACES.filter(surface => surface.kind !== 'practice' && failed.includes(surface.kind))
-              .map(surface => t(surface.title))
-              .join(t('source list separator')),
-          })}
-          onRetry={reload}
+      <PageContainer>
+        <PageHeader
+          title={t('My learning')}
+          meta={
+            loading ? null : (
+              <span className="flex flex-wrap gap-x-4 text-[13px] text-[var(--muted-foreground)]">
+                {summary.filter(([, value], index) => !index || value).map(([label, value]) => (
+                  <span key={label}>{label} <b className="font-semibold text-[var(--foreground)]">{value}</b></span>
+                ))}
+              </span>
+            )
+          }
+          action={
+            <>
+              <PageCustomizeButton page="learning" compact learningKinds={[...STUDY_WAYS]} />
+              <Link href="/market" prefetch={false} className={pageActionClass('secondary')}>
+                {t('Find something to learn')}
+              </Link>
+              <Link href="/learning/mastery?create=1" prefetch={false} className={pageActionClass('primary')}>
+                <Plus size={16} strokeWidth={1.8} aria-hidden="true" />
+                {t('Start something new')}
+              </Link>
+            </>
+          }
         />
-      )}
-      <div className="space-y-12">
-        <DeskSection id="learning-recent" title={t('In progress')}>
-          {loading ? (
-            <LearningSkeleton count={4} />
-          ) : recent.length ? (
-            <div className={pageGridClass(2)}>
-              {recent.map(item => {
-                const surface = learningSurface(item.kind)
-                return (
-                  <LearningCard
-                    key={item.key}
-                    href={item.href}
-                    title={item.title}
-                    updatedAt={item.updatedAt}
-                    progress={item.progress}
-                    subtitle={<>{t(surface.title)}{item.workspaceName ? ` · ${item.workspaceName}` : ''}</>}
-                    icon={<surface.icon size={19} />}
-                  />
-                )
-              })}
-            </div>
-          ) : failed.length === 0 ? (
-            <LearningEmptyState
-              title={t('Nothing in progress yet')}
-              description={t('Start from the study desk, or join something from the learning market.')}
-              action={
-                <Link href="/start" prefetch={false} className={pageActionClass()}>
-                  {t('Go to the study desk')}
-                </Link>
-              }
-            />
-          ) : null}
-        </DeskSection>
-        <JoinedSection items={joined} />
-        <CoursesShelf variant="section" />
-        <MasteryMapSection
-          topics={sources.mastery.filter(topic => topic.metadata.status !== 'archived')}
-          state={loading ? 'loading' : failed.includes('mastery') && sources.mastery.length === 0 ? 'error' : 'ready'}
-          onRetry={reload}
-        />
-        <PublishedSection />
-      </div>
-    </LearningShell>
+        {failed.length > 0 && (
+          <LearningErrorState
+            message={t('Some learning activity could not be loaded: {{sources}}.', {
+              sources: LEARNING_SURFACES.filter(surface => surface.kind !== 'practice' && failed.includes(surface.kind))
+                .map(surface => t(surface.title))
+                .join(t('source list separator')),
+            })}
+            onRetry={reload}
+          />
+        )}
+        {loading ? (
+          <LearningSkeleton count={5} />
+        ) : rows.length ? (
+          <LearningTable rows={rows} selected={current?.key} onSelect={select} />
+        ) : failed.length === 0 ? (
+          <LearningEmptyState
+            icon={<BookOpen size={20} strokeWidth={1.8} aria-hidden="true" />}
+            title={t('Nothing in progress yet')}
+            description={t('Name a goal and the tutor turns it into a path, or pick something ready-made from the learning market.')}
+            action={
+              <Link href="/start" prefetch={false} className={pageActionClass()}>
+                {t('Start something new')}
+              </Link>
+            }
+          />
+        ) : null}
+      </PageContainer>
+    </ListDetail>
   )
 }

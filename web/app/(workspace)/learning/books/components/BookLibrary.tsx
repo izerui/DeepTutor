@@ -29,7 +29,9 @@ import {
   Trash2,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { FACE_INK, faceColor, faceForKey } from '@/components/common/TutorFace'
+
+import { Readout } from '@/shared/ui/Panel'
+import { itemTone } from '@/components/common/Marks'
 
 import type { Book, BookStatus } from '@/lib/book-types'
 import { formatRelativeTime } from '@/lib/relative-time'
@@ -195,7 +197,7 @@ export default function BookLibrary({
               )}
               <div className="flex max-w-md items-center gap-3">
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--muted)]" aria-hidden>
-                  <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${current.reading?.percent ?? 0}%` }} />
+                  <div className="h-full rounded-full bg-[var(--brand)]" style={{ width: `${current.reading?.percent ?? 0}%` }} />
                 </div>
                 <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                   {t('{{percent}}% read', { percent: current.reading?.percent ?? 0 })} ({current.reading?.visited_pages ?? 0}/{current.reading?.total_pages ?? 0})
@@ -211,28 +213,20 @@ export default function BookLibrary({
             <ChapterQuiz book={current} />
           </section>
         )}
-        {/* Stats row */}
-        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <StatCard icon={<BookOpen size={14} />} label={t('Total books')} value={stats.total} />
-          <StatCard
-            icon={<Sparkles size={14} />}
-            label={t('Ready')}
-            value={stats.ready}
-            accent="text-[var(--success)]"
-          />
-          <StatCard
-            icon={<Loader2 size={14} />}
-            label={t('In progress')}
-            value={stats.inProgress}
-            accent="text-[var(--warning)]"
-          />
-          <StatCard icon={<Layers size={14} />} label={t('Chapters')} value={stats.chapters} />
-        </div>
+        <Readout
+          className="mb-5 lg:!grid-cols-4"
+          cells={[
+            { key: 'total', label: t('Total books'), value: stats.total },
+            { key: 'ready', label: t('Ready'), value: stats.ready },
+            { key: 'progress', label: t('In progress'), value: stats.inProgress },
+            { key: 'chapters', label: t('Chapters'), value: stats.chapters },
+          ]}
+        />
 
         {/* Section heading */}
         <div className="mb-3 flex items-end justify-between">
           <div>
-            <h2 className="flex flex-wrap items-baseline gap-x-3 text-[24px] font-semibold leading-tight text-[var(--foreground)]">
+            <h2 className="flex flex-wrap items-baseline gap-x-3 text-[17px] font-semibold leading-tight text-[var(--foreground)]">
               <span>{t('My library')}</span>
               <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">
               {t('{{shown}} of {{total}} books', {
@@ -336,7 +330,7 @@ export default function BookLibrary({
                       aria-valuenow={book.reading?.percent ?? 0}
                       className="h-1.5 overflow-hidden rounded-full bg-[var(--muted)]"
                     >
-                      <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${book.reading?.percent ?? 0}%` }} />
+                      <div className="h-full rounded-full bg-[var(--brand)]" style={{ width: `${book.reading?.percent ?? 0}%` }} />
                     </div>
                     <div className="mt-auto flex items-center justify-between text-[12px] text-[var(--muted-foreground)]">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -430,29 +424,6 @@ export default function BookLibrary({
   )
 }
 
-function StatCard({
-  icon,
-  label,
-  value,
-  accent,
-}: {
-  icon: React.ReactNode
-  label: string
-  value: number
-  accent?: string
-}) {
-  return (
-    <div className="rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--secondary)_40%,transparent)] px-4 py-3">
-      <div className="flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
-        <span className={accent || 'text-[var(--muted-foreground)]'}>{icon}</span>
-        {label}
-      </div>
-      <div className={`mt-1 text-xl font-semibold ${accent || 'text-[var(--foreground)]'}`}>
-        {value}
-      </div>
-    </div>
-  )
-}
 
 function EmptyState({ onNewBook }: { onNewBook?: () => void }) {
   const { t } = useTranslation()
@@ -479,7 +450,7 @@ function EmptyState({ onNewBook }: { onNewBook?: () => void }) {
   )
 }
 
-/** Prototype books.html cover: the book's colour, its title in the serif, who
+/** Prototype books.html cover: the book's colour, its title, who
  * wrote it when it is not one's own, and a quiet line drawing. */
 function BookCover({ title, colorKey, author, compact = false }: { title: string; colorKey: string; author: string; compact?: boolean }) {
   const { t } = useTranslation()
@@ -488,7 +459,7 @@ function BookCover({ title, colorKey, author, compact = false }: { title: string
       data-testid="book-cover"
       aria-hidden
       className={`relative overflow-hidden rounded-lg ${compact ? 'h-[150px] sm:h-[160px]' : 'h-[150px]'}`}
-      style={{ background: faceColor(faceForKey(colorKey)), color: FACE_INK }}
+      style={{ background: `color-mix(in srgb, ${itemTone(colorKey)} 16%, var(--card))`, color: `color-mix(in srgb, ${itemTone(colorKey)} 45%, var(--foreground))` }}
     >
       <span className="absolute inset-y-0 left-0 w-2 bg-[color-mix(in_srgb,currentColor_12%,transparent)]" />
       <p className={`line-clamp-3 pl-6 pt-4 font-semibold leading-snug ${compact ? 'pr-4 text-[15px]' : 'pr-10 text-[18px]'}`}>{title}</p>

@@ -72,15 +72,15 @@ function LoginPageContent() {
   }
 
   return (
-    <div className="w-full max-w-sm">
-      <div className="mb-6 text-center">
+    <div className="w-full max-w-[380px]">
+      <div className="mb-6">
         <h1 className="text-[var(--foreground)]">{t("Welcome back to DeepTutor")}</h1>
-        <p className="mt-2 text-[16px] text-[var(--muted-foreground)]">
+        <p className="mt-1.5 text-[15px] text-[var(--muted-foreground)]">
           {t("Sign in to pick up yesterday's reviews and mastery paths.")}
         </p>
       </div>
 
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-7 pb-[26px] pt-6">
+      <div>
         <AuthModeSwitch mode="login" next={next} />
         {registered && (
           <AuthNote tone="info" icon={<CheckCircle2 size={16} strokeWidth={1.8} className="text-success" aria-hidden />}>
@@ -107,7 +107,7 @@ function LoginPageContent() {
           <button
             type="submit"
             disabled={loading}
-            className="mt-1.5 w-full bg-[var(--primary)] px-4 text-[15px] font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed"
+            className="dt-action mt-1.5 w-full rounded-sm bg-[var(--primary)] px-4 text-[15px] font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--primary-hover)] disabled:cursor-not-allowed"
           >
             {loading ? t("Signing in…") : t("Sign in")}
           </button>
@@ -119,10 +119,6 @@ function LoginPageContent() {
           </Link>
         </p>
       </div>
-
-      <p className="mt-[18px] text-center text-[13px] text-[var(--muted-foreground)]">
-        {t("DeepTutor · Agent-Native Learning")}
-      </p>
     </div>
   );
 }

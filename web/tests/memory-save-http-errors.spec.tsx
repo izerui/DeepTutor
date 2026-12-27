@@ -4,7 +4,7 @@ import MemoryWorkbench from "@/components/memory/MemoryWorkbench";
 import { apiFetch } from "@/lib/api";
 
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ replace: vi.fn() }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ replace: vi.fn() }) }));
 vi.mock("next/link", () => ({ default: ({ children }: { children: React.ReactNode }) => <span>{children}</span> }));
 vi.mock("next/dynamic", () => ({ default: () => ({ content }: { content: string }) => <div>{content}</div> }));
 vi.mock("@/components/memory/MemoryRunPanel", () => ({ default: () => null }));

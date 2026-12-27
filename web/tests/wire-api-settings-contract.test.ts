@@ -70,6 +70,6 @@ test("wire API settings remain usable on narrow viewports", () => {
   // breakpoint, and the shell keeps compact horizontal padding on phones.
   assert.match(editor, /grid gap-4 sm:grid-cols-2/);
   assert.match(main, /<PageContainer/);
-  assert.match(pageLayout, /min-w-0[^\"]*px-6 md:px-9/);
+  assert.match(pageLayout, /min-w-0[^\"]*px-4 md:px-5/);
   assert.match(toolbar, /flex flex-wrap/);
 });

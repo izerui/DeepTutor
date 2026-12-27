@@ -10,7 +10,7 @@ const fixture = vi.hoisted(() => ({
   get: vi.fn(),
   t: (key: string) => key,
 }))
-vi.mock('next/navigation', () => ({
+vi.mock('next/navigation', () => ({ usePathname: () => '/',
   useRouter: () => fixture,
 }))
 vi.mock('react-i18next', () => ({

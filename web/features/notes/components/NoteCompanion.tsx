@@ -41,7 +41,7 @@ import {
   AlignLeft,
   WandSparkles,
 } from 'lucide-react'
-import { TutorFace } from '@/components/common/TutorFace'
+import { TutorMark } from '@/components/common/Marks'
 import { ChatMessageList, RoughActionButton } from '@/features/chat/messages'
 import {
   useChatStateAdapter,
@@ -182,7 +182,7 @@ function EmbeddedNotice({ pageId, onClose }: NoteCompanionProps) {
   return (
     <aside className="dt-note-companion" aria-label={t('Dito')}>
       <header className="dt-note-companion-head">
-        <TutorFace kind="guide" size={30} />
+        <TutorMark size={30} />
         <h2 className="flex-1">{t('Dito')}</h2>
         <button className="dt-note-icon-button" aria-label={t('Close')} onClick={onClose}>
           <X size={16} strokeWidth={1.7} />
@@ -354,7 +354,7 @@ function ThreadPanel({
   return (
     <aside className="dt-note-companion" aria-label={t('Dito')}>
       <header className="dt-note-companion-head">
-        <TutorFace kind="guide" size={30} />
+        <TutorMark size={30} />
         <div className="min-w-0 flex-1">
           <h2 className="truncate">{current?.title || t('Dito')}</h2>
           <p>

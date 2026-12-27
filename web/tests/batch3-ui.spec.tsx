@@ -16,7 +16,7 @@ vi.mock("@/lib/workbench-api", () => workbench);
 vi.mock("@/lib/tasks-api", () => ({ getHome: vi.fn(() => Promise.resolve({ mine: [] })) }));
 vi.mock("@/lib/book-api", () => ({ bookApi: { list: vi.fn(() => Promise.resolve({ books: [] })), getSpine: vi.fn() } }));
 const push = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }), useSearchParams: () => new URLSearchParams() }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ push }), useSearchParams: () => new URLSearchParams() }));
 
 import { AiUsageNote } from "@/components/home/AiUsage";
 import { PublishedSection } from "@/components/learning/MyLearningSections";

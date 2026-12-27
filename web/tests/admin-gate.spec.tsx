@@ -6,7 +6,7 @@ const { auth, router } = vi.hoisted(() => ({
   router: { replace: vi.fn() },
 }));
 vi.mock("@/hooks/useAuthStatus", () => ({ useAuthStatus: () => auth.value }));
-vi.mock("next/navigation", () => ({ useRouter: () => router }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => router }));
 
 import { AdminGate } from "@/components/admin/AdminGate";
 

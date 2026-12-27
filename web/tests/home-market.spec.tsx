@@ -8,7 +8,7 @@ const { catalog, router } = vi.hoisted(() => ({
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string, v?: Record<string, unknown>) => key.replace(/\{\{(\w+)\}\}/g, (_, n) => String(v?.[n] ?? "")) }),
 }));
-vi.mock("next/navigation", () => ({ useRouter: () => router }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => router }));
 vi.mock("@/lib/catalog-api", async () => ({ ...(await vi.importActual<object>("@/lib/catalog-api")), ...catalog }));
 
 import { HomeMarket, type HomeMarketEntry } from "@/components/home/HomeMarket";

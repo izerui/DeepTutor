@@ -1,6 +1,6 @@
 "use client";
 
-import { PAGE_TITLE_CLASS, pageActionClass } from "@/components/layout/FeaturePage";
+import { PageContainer, pageActionClass } from "@/components/layout/FeaturePage";
 import { IconButton } from "@/shared/ui/IconButton";
 import Tooltip from "@/shared/ui/Tooltip";
 import { Fragment, useEffect, useState, useCallback } from "react";
@@ -36,7 +36,6 @@ import {
   ShieldOff,
   Trash2,
   RefreshCw,
-  ArrowLeft,
   SlidersHorizontal,
   Upload,
   UserPlus,
@@ -301,33 +300,11 @@ export default function AdminUsersPage() {
     );
 
   return (
-    <div className="h-full overflow-y-auto bg-[var(--background)] px-6 py-7 md:px-9 lg:py-9 [scrollbar-gutter:stable]">
-      <div className="w-full">
-        {/* Header */}
-        <div className="mb-8">
-          <Link
-            href="/"
-            className="mb-4 inline-flex items-center gap-1.5 text-sm md:hidden text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors"
-          >
-            <ArrowLeft size={16} />
-            {t("Back")}
-          </Link>
-          <AdminNav />
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
-              <h1 className={PAGE_TITLE_CLASS}>
-                {t("User Management")}
-              </h1>
-              <p className="mt-2 text-[14px] text-[var(--muted-foreground)]">
-                {t("Manage registered accounts")}
-              </p>
-              {/* Traceability #5: what administrators hold can go on to a learner (moved from the old admin home). */}
-              <p className="mt-1 text-[12px] text-[var(--muted-foreground)]" data-testid="admin-hand-over-hint">
-                {t("Courses and lessons you hold can be handed to a learner.")}{" "}
-                <Link href="/tasks?tab=courses" className="text-[var(--primary)] hover:underline">{t("My courses")}</Link>
-              </p>
-            </div>
-            <div data-page-actions className="flex min-w-0 flex-wrap items-center gap-2">
+    <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]">
+      <PageContainer>
+        <AdminNav
+          action={
+            <>
               <RegistrationToggle />
               <IconButton
                 label={t("Refresh")}
@@ -344,9 +321,15 @@ export default function AdminUsersPage() {
                 <UserPlus size={14} />
                 {t("Add user")}
               </button>
-            </div>
-          </div>
-        </div>
+            </>
+          }
+          description={
+            <span data-testid="admin-hand-over-hint">
+              {t("Courses and lessons you hold can be handed to a learner.")}{" "}
+              <Link href="/mine" className="text-[var(--primary)] hover:underline">{t("What I made")}</Link>
+            </span>
+          }
+        />
 
         <MigrationResultsNotice />
 
@@ -695,7 +678,7 @@ export default function AdminUsersPage() {
         <p className="mt-8 text-center text-xs text-[var(--muted-foreground)]">
           {t("DeepTutor Admin · User Management")}
         </p>
-      </div>
+      </PageContainer>
 
       <ConfirmDialog
         open={confirmTarget !== null}

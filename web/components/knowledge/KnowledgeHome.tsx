@@ -288,7 +288,7 @@ export default function KnowledgeHome({
         className={`ml-14 inline-flex h-8 shrink-0 items-center rounded-sm px-3 text-[13px] font-medium sm:ml-0 ${
           source.count > 0
             ? "border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
-            : "bg-[var(--primary)] text-[var(--primary-foreground)]"
+            : "border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]"
         }`}
       >
         {source.action}
@@ -314,7 +314,6 @@ export default function KnowledgeHome({
         />
 
         <SegmentedTabs
-          className="mt-6"
           ariaLabel={t("Knowledge Bases")}
           idFor={(key) => `${key}-tab`}
           items={[
@@ -622,7 +621,7 @@ function KnowledgeBaseCard({
               aria-valuenow={percent}
               className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-[var(--muted)]"
             >
-              <div className="h-full rounded-full bg-[var(--success)] transition-[width] duration-500" style={{ width: `${Math.max(4, percent)}%` }} />
+              <div className="h-full rounded-full bg-[var(--brand)] transition-[width] duration-500" style={{ width: `${Math.max(4, percent)}%` }} />
             </div>
             <span className="shrink-0 tabular-nums">{percent}%</span>
             {minutesLeft !== null && (

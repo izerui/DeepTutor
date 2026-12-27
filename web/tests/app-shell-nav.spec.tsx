@@ -52,6 +52,7 @@ vi.mock("@/lib/workspace-scope", () => ({
 
 import { AccountMenu } from "@/components/layout/AccountMenu";
 import { AppRail } from "@/components/layout/AppRail";
+import { PageHeader } from "@/components/layout/PageHeader";
 
 afterEach(() => {
   auth.username = "chen";
@@ -71,7 +72,11 @@ describe("navigation model", () => {
     expect(destinationFor("/learning/mastery/abc")?.key).toBe("mastery");
     expect(destinationFor("/learning/books/b1")?.key).toBe("books");
     expect(destinationFor("/learning/watching")?.key).toBe("reading");
-    expect(destinationFor("/notebooks/7")?.key).toBe("notes");
+    expect(destinationFor("/notebooks/7")?.key).toBe("notebooks");
+    expect(areaFor("/notebooks/7")?.key).toBe("library");
+    expect(areaFor("/learning/reading/ws1")?.key).toBe("library");
+    expect(areaFor("/learning/books/b1")?.key).toBe("learning");
+    expect(areaFor("/reports")?.key).toBe("mine");
     expect(areaFor("/tasks")?.key).toBe("learning");
     expect(areaFor("/courses/42")?.key).toBe("learning");
     expect(areaFor("/practice-sets")?.key).toBe("practice");
@@ -88,42 +93,45 @@ describe("navigation model", () => {
     expect(isWorkspacePath("/learning/practice")).toBe(false);
   });
 
-  it("lists each destination once across the rail and keeps four phone tabs", () => {
+  it("lists each destination once across the rail; the phone shows its first group", () => {
     const keys = RAIL_GROUPS.flatMap((group) => group.items);
     expect(new Set(keys).size).toBe(keys.length);
-    expect(MOBILE_TABS).toEqual(["desk", "learning", "chat", "market"]);
+    expect(MOBILE_TABS).toEqual(["desk", "learning", "practice", "chat", "library"]);
   });
 });
 
 describe("AppRail", () => {
-  it("shows the three groups and marks the current area", () => {
+  it("shows one entry per thing to do, in groups, and marks the current area", () => {
     fixture.pathname = "/practice-sets";
     render(<AppRail compact={false} canExpand />);
     const nav = screen.getByRole("navigation", { name: "Main navigation" });
-    for (const label of ["Study desk", "My learning", "Learning market", "Books", "Mastery Path", "Practice", "Immersive Reading", "Notes area", "Knowledge Bases"]) {
-      expect(nav).toHaveTextContent(label);
-    }
-    expect(screen.getByRole("link", { name: "Practice" })).toHaveAttribute("aria-current", "page");
+    expect(within(nav).getAllByRole("link").map((link) => link.textContent)).toEqual([
+      "Today", "My learning", "Mistake book", "Ask the tutor", "Library", "Learning market", "Calendar", "What I made",
+    ]);
+    expect(within(nav).getAllByRole("heading").map((heading) => heading.textContent)).toEqual(["Study", "Discover", "Plan ahead", "Author"]);
+    expect(screen.getByRole("link", { name: "Mistake book" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByRole("link", { name: "My learning" })).not.toHaveAttribute("aria-current");
   });
 
   it("gives administrators the platform entry, and no one else (2026-12-02)", () => {
     fixture.pathname = "/admin/review";
     const learner = render(<AppRail compact={false} canExpand />);
-    expect(screen.queryByRole("link", { name: "Admin" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Platform admin" })).toBeNull();
     learner.unmount();
     auth.isAdmin = true;
     render(<AppRail compact={false} canExpand />);
-    const entry = screen.getByRole("link", { name: "Admin" });
+    const entry = screen.getByRole("link", { name: "Platform admin" });
     expect(entry).toHaveAttribute("href", "/admin/users");
     expect(entry).toHaveAttribute("aria-current", "page");
   });
 
-  it("locks model features for accounts without model access", () => {
+  it("without AI locks only what has nothing else to offer, and opens the other areas on a page that works", () => {
     fixture.llm = false;
     render(<AppRail compact={false} canExpand />);
-    expect(screen.queryByRole("link", { name: "Books" })).toBeNull();
-    expect(screen.getByText("Books").closest("[aria-disabled]")).toHaveAttribute("aria-disabled", "true");
+    expect(screen.queryByRole("link", { name: "Ask the tutor" })).toBeNull();
+    expect(screen.getByText("Ask the tutor").closest("[aria-disabled]")).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getByRole("link", { name: "My learning" })).toHaveAttribute("href", "/tasks");
+    expect(screen.getByRole("link", { name: "Library" })).toHaveAttribute("href", "/notebooks");
     expect(screen.getByRole("link", { name: "Learning market" })).toBeInTheDocument();
     // One note explains every lock, instead of a tooltip per entry.
     expect(screen.getAllByTestId("rail-locked-note")).toHaveLength(1);
@@ -165,36 +173,31 @@ describe("AppRail", () => {
   });
 });
 
-// Decision 2026-12-22 (prototype option C): an area's pages open under it in the
-// rail; the header names where you are and no longer lists siblings beside it.
-describe("rail children", () => {
-  it("opens My learning's pages under it while you are there, the current one marked", () => {
-    fixture.pathname = "/tasks";
-    render(<AppRail compact={false} canExpand />);
-    const kids = screen.getByTestId("rail-children-learning");
-    for (const label of ["Overview", "My courses", "My subjects", "Learning reports"]) expect(kids).toHaveTextContent(label);
-    expect(within(kids).getByRole("link", { name: "My courses" })).toHaveAttribute("aria-current", "page");
-    expect(within(kids).getByRole("link", { name: "Overview" })).not.toHaveAttribute("aria-current");
-    expect(screen.getByRole("link", { name: "My learning" })).not.toHaveAttribute("aria-current");
+// docs/design/spec/navigation-and-layout.md: an area's pages are tabs under one title.
+describe("area tabs", () => {
+  it("titles every page of an area with the area and marks the current tab", () => {
+    fixture.pathname = "/learning/books";
+    render(<PageHeader title="Books" description="Read a book" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("My learning");
+    const tabs = screen.getByRole("navigation", { name: "My learning" });
+    expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["All", "Courses", "Mastery Path", "Books", "By subject"]);
+    expect(within(tabs).getByRole("link", { name: "Books" })).toHaveAttribute("aria-current", "page");
   });
 
-  it("keeps them folded elsewhere and in the icon rail", () => {
-    fixture.pathname = "/start";
-    const elsewhere = render(<AppRail compact={false} canExpand />);
-    expect(screen.queryByTestId("rail-children-learning")).toBeNull();
-    elsewhere.unmount();
-    fixture.pathname = "/tasks";
-    render(<AppRail compact canExpand />);
-    expect(screen.queryByTestId("rail-children-learning")).toBeNull();
-  });
-
-  it("keeps the pages that need no AI reachable when My learning is locked", () => {
+  it("leaves out the pages an account cannot open", () => {
     fixture.llm = false;
-    fixture.pathname = "/start";
-    render(<AppRail compact={false} canExpand />);
-    const kids = screen.getByTestId("rail-children-learning");
-    expect(within(kids).queryByText("Overview")).toBeNull();
-    expect(within(kids).getByRole("link", { name: "My subjects" })).toHaveAttribute("href", "/courses");
+    fixture.pathname = "/tasks";
+    render(<PageHeader title="My courses" />);
+    const tabs = screen.getByRole("navigation", { name: "My learning" });
+    expect(within(tabs).getAllByRole("link").map((link) => link.textContent)).toEqual(["Courses", "By subject"]);
+  });
+
+  it("keeps a deeper page's own title", () => {
+    fixture.pathname = "/learning/books/b1";
+    render(<PageHeader title="Linear algebra" description="Matrices as maps" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Linear algebra");
+    expect(screen.getByText("Matrices as maps")).toBeInTheDocument();
+    expect(screen.queryByRole("navigation")).toBeNull();
   });
 });
 

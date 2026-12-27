@@ -5,7 +5,7 @@ import { initI18n } from "@/i18n/init";
 import * as api from "@/lib/practice-api";
 
 const replace = vi.fn();
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useSearchParams: () => new URLSearchParams("course=course-a&workspace=work-a&view=mistakes"),
   useRouter: () => ({ replace }),
 }));

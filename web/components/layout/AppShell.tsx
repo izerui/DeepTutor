@@ -24,16 +24,15 @@ export function useSidebarDrawer() {
 type Drawer = "rail" | "conversations" | null;
 
 /**
- * The app frame (docs/design/spec/navigation-and-layout.md §3):
+ * The app frame (docs/design/spec/navigation-and-layout.md §2):
  *
  *   rail | [conversation column on chat] | header / page / [phone tab bar]
  *
- * ≥768px the rail is fixed at the left; it folds to icons during level-three
- * work (a book page, a mastery session, an open reader, a conversation) or
- * when the learner folds it. <768px the rail becomes a drawer opened from the
- * tab bar's "Menu", and the tab bar steps aside during level-three work.
- * The layout split is CSS (`md:`), so the first server paint is already right
- * on a phone; JS owns only what is stateful: the drawer and the fold.
+ * ≥768px the rail is fixed at the left and folds to icons when the learner
+ * says so; the choice holds on every page. <768px it becomes a drawer opened
+ * from the header's menu button, and the tab bar steps aside while something
+ * is being studied. The split is CSS (`md:`), so the first server paint is
+ * already right on a phone; JS owns only the drawer and the fold.
  */
 export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; children: ReactNode }) {
   const { t } = useTranslation();
@@ -70,17 +69,18 @@ export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; c
       {/* dvh, not vh: iOS Safari's 100vh includes the retracted address bar. */}
       <div className="flex h-dvh overflow-hidden bg-[var(--background)]">
         <div className="shrink-0 max-md:hidden">
-          <AppRail compact={working || folded} canExpand={!working} onToggle={() => setFolded(!folded)} />
+          <AppRail compact={folded} canExpand onToggle={() => setFolded(!folded)} />
         </div>
         {conversations ? <div className="shrink-0 max-md:hidden">{sidebar}</div> : null}
 
         <div className="flex min-w-0 flex-1 flex-col">
           <AppHeader
             onSearch={() => palette.setOpen(true)}
+            onOpenMenu={() => setDrawer("rail")}
             onOpenConversations={conversations ? () => setDrawer("conversations") : undefined}
           />
           <main className="min-h-0 flex-1 overflow-hidden">{children}</main>
-          {working ? null : <MobileTabBar menuOpen={drawer === "rail"} onOpenMenu={() => setDrawer("rail")} />}
+          {working ? null : <MobileTabBar />}
         </div>
 
         {drawer ? (

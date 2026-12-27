@@ -1,25 +1,32 @@
 "use client";
 
-import { Search } from "lucide-react";
+import { Compass, Search, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { actionClass, primaryClass } from "@/components/common/form-styles";
-import { PageHeader, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
-import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
+import { UnderTabs } from "@/components/layout/AreaTabs";
+import { PageContainer, PageHeader, pageActionClass, SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { LearningEmptyState, LearningSkeleton } from "@/components/learning/LearningShell";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
-import { marketQueryString, searchMarket, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
+import { CATALOG_KINDS, marketQueryString, searchMarket, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
 
-import { catalogError } from "./catalog-format";
+import { ListDetail } from "@/shared/ui/ListDetail";
+import { catalogError, kindLabel } from "./catalog-format";
 import { ActiveFilters, FacetSidebar } from "./FacetSidebar";
 import { FeaturedRows, useFeatured } from "./FeaturedRows";
-import { ItemCard } from "./ItemCard";
-import { clearConditions, hasConditions, parseMarketQuery } from "./market-query";
+import { MarketDetail } from "./MarketDetail";
+import { MarketRow } from "./MarketRow";
+import { clearConditions, FACET_KEYS, hasConditions, parseMarketQuery } from "./market-query";
 import { subjectLabel, useTaxonomy } from "./useTaxonomy";
 
-/** The learning market (platform batch 1 §5.1); every condition lives in the address. */
+/**
+ * The learning market (docs/design/prototype/market.html): kinds as tabs, sort,
+ * filters and search on one row, the list, and the chosen item's introduction
+ * beside it. Every condition lives in the address.
+ */
 export default function MarketBrowser() {
   const { t } = useTranslation();
   const router = useRouter();
@@ -32,6 +39,9 @@ export default function MarketBrowser() {
   const subjectNameOf = (id: string) => subjectLabel(id, index, language, (query.stage ?? []).length !== 1);
   // The newest answer, and the address it answers; older answers stay shown while loading.
   const [answer, setAnswer] = useState<{ key: string; result: MarketPage | null; error: string } | null>(null);
+  // Bumped after joining or leaving from the detail, so the row's state follows.
+  const [reads, setReads] = useState(0);
+  const reload = useCallback(() => setReads((n) => n + 1), []);
   const result = answer?.result ?? null;
   const loading = answer?.key !== queryKey;
   const error = loading ? "" : answer?.error ?? "";
@@ -51,7 +61,7 @@ export default function MarketBrowser() {
     return () => {
       alive = false;
     };
-  }, [query, queryKey, t]);
+  }, [query, queryKey, reads, t]);
 
   const go = (next: MarketQuery) => {
     const qs = marketQueryString(next);
@@ -86,143 +96,168 @@ export default function MarketBrowser() {
   const pages = result ? Math.max(1, Math.ceil(result.total / pageSize)) : 1;
   const page = query.page ?? 1;
 
+  const items = result?.items ?? [];
+  const kinds = query.kind ?? [];
+  const facetCount = FACET_KEYS.filter((key) => key !== "kind").reduce((sum, key) => sum + (query[key] ?? []).length, 0);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  // The chosen row; until one is chosen the first row's detail stands beside the list.
+  const [chosen, setChosen] = useState("");
+  const [sheet, setSheet] = useState(false);
+  const closeSheet = useCallback(() => setSheet(false), []);
+  const current = items.find((entry) => itemKey(entry) === chosen) ?? items[0] ?? null;
+  const viewerId = auth.loading ? undefined : auth.userId;
+
   return (
-    <div data-testid="market-browser">
-      {/* Prototype market.html: the search sits beside the title; tabs and sort share one bar. */}
+    <ListDetail
+      open={sheet}
+      onClose={closeSheet}
+      closeLabel={t("Close")}
+      detailLabel={t("Details")}
+      detail={current ? <MarketDetail key={itemKey(current)} entry={current} nameOf={nameOf} classificationOf={classificationOf} onChanged={reload} /> : null}
+    >
+    <PageContainer data-testid="market-browser">
       <PageHeader
         title={t("Learning market")}
-        description={t("Find books, knowledge bases, Mastery Paths, practice sets and courses, and join to learn.")}
-        action={
-          <form
-            role="search"
-            className="relative w-full sm:w-[360px]"
-            onSubmit={(e) => {
-              e.preventDefault();
-              go({ ...query, q: words, page: 1 });
-            }}
-          >
-            <Search size={16} aria-hidden className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
-            {/* Typing searches after a pause; Enter searches at once. The prototype has no separate button. */}
-            <input type="search" className="h-11 w-full rounded-full border border-border bg-card pl-10 pr-4 text-[14px] text-foreground shadow-[var(--shadow-control)] outline-none placeholder:text-[var(--muted-foreground)]" value={words} maxLength={100}
-              aria-label={t("Search the market")} placeholder={t("Search titles, introductions, authors and tags")}
-              onChange={(e) => setWords(e.target.value)}
-              onCompositionStart={() => { composing.current = true; }}
-              onCompositionEnd={() => { composing.current = false; setComposed((n) => n + 1); }} />
-          </form>
-        }
+        meta={result ? (
+          <span className="text-[13px] text-[var(--muted-foreground)]" role="status">{t("{{count}} results", { count: result.total })}</span>
+        ) : undefined}
+        action={<Link href="/mine?create=1" className={pageActionClass("secondary")}>{t("Make one yourself")}</Link>}
       />
-      <div className="mb-5 flex flex-wrap items-center gap-3">
-        {/* Follow-ups §1: "My favorites" is a tab of the market (``favorites=1`` in the address). */}
-        <SegmentedTabs
-          ariaLabel={t("Learning market")}
-          items={[
-            { key: "all", label: t("All") },
-            { key: "favorites", label: t("My favorites") },
-          ]}
-          value={Boolean(query.favorites) ? "favorites" : "all"}
-          onChange={(key) => go({ ...query, favorites: key === "favorites", page: 1 })}
-        />
-        <div className="ml-auto flex items-center gap-2">
-          <span id="market-sort" className="text-[12px] text-[var(--muted-foreground)]">{t("Sort")}</span>
-          <div role="group" aria-labelledby="market-sort" className={SEGMENT_TRACK_CLASS}>
-            {([
-              ["newest", t("Newest")],
-              ["popular", t("Most learners")],
-              ["rating", t("Highest rated")],
-            ] as const).map(([sort, label]) => {
-              const on = (query.sort ?? "newest") === sort;
-              return (
-                <button key={sort} type="button" aria-pressed={on} className={segmentTabClass(on)}
-                  onClick={() => go({ ...query, sort: sort as SortOrder, page: 1 })}>
-                  {label}
-                </button>
-              );
-            })}
-          </div>
+      <UnderTabs
+        label={t("Learning market")}
+        className="-mt-1 mb-4"
+        items={[
+          { key: "all", label: t("All"), active: !query.favorites && !kinds.length, onSelect: () => go({ ...query, kind: [], favorites: false, page: 1 }) },
+          ...CATALOG_KINDS.map((kind) => ({
+            key: kind as string,
+            label: kindLabel(kind, t),
+            count: result?.facets.kinds?.[kind] ?? null,
+            active: !query.favorites && kinds.length === 1 && kinds[0] === kind,
+            onSelect: () => go({ ...query, kind: [kind], favorites: false, page: 1 }),
+          })),
+          // Follow-ups §1: "My favorites" is a tab of the market (``favorites=1`` in the address).
+          { key: "favorites", label: t("My favorites"), active: Boolean(query.favorites), onSelect: () => go({ ...query, favorites: true, page: 1 }) },
+        ]}
+      />
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        <div role="group" aria-label={t("Sort")} className={SEGMENT_TRACK_CLASS}>
+          {([
+            ["newest", t("Newest")],
+            ["popular", t("Most learners")],
+            ["rating", t("Highest rated")],
+          ] as const).map(([sort, label]) => {
+            const on = (query.sort ?? "newest") === sort;
+            return (
+              <button key={sort} type="button" aria-pressed={on} className={segmentTabClass(on)}
+                onClick={() => go({ ...query, sort: sort as SortOrder, page: 1 })}>
+                {label}
+              </button>
+            );
+          })}
         </div>
+        <button type="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen((open) => !open)}
+          className={`${actionClass} aria-expanded:border-[var(--border-hover)] aria-expanded:bg-[var(--muted)]`}>
+          <SlidersHorizontal size={14} strokeWidth={1.8} aria-hidden />
+          {t("Filters")}
+          {facetCount ? <span className="min-w-5 rounded-full bg-[var(--primary)] px-1.5 text-center text-[12px] font-semibold leading-5 text-[var(--primary-foreground)]">{facetCount}</span> : null}
+        </button>
+        <form
+          role="search"
+          className="relative ml-auto w-full sm:w-[300px]"
+          onSubmit={(e) => {
+            e.preventDefault();
+            go({ ...query, q: words, page: 1 });
+          }}
+        >
+          <Search size={16} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
+          {/* Typing searches after a pause; Enter searches at once. */}
+          <input type="search" className="h-9 w-full rounded-sm border border-border bg-card pl-9 pr-3 text-[14px] text-foreground shadow-[var(--shadow-control)] outline-none placeholder:text-[var(--muted-foreground)]" value={words} maxLength={100}
+            aria-label={t("Search the market")} placeholder={t("Search titles, introductions, authors and tags")}
+            onChange={(e) => setWords(e.target.value)}
+            onCompositionStart={() => { composing.current = true; }}
+            onCompositionEnd={() => { composing.current = false; setComposed((n) => n + 1); }} />
+        </form>
       </div>
-
-      <div className="flex flex-col gap-7 md:flex-row md:items-start">
-        <div className="md:w-[236px] md:shrink-0">
+      {filtersOpen ? (
+        <div className="dt-popover-in mb-3">
           <FacetSidebar query={query} facets={result?.facets ?? null} taxonomy={taxonomy} index={index} onChange={go} />
         </div>
-        <div className="min-w-0 flex-1 space-y-3">
-          <ActiveFilters query={query} nameOf={nameOf} subjectNameOf={subjectNameOf} authorNames={authorNames} onChange={go} />
-          {plain && <FeaturedRows featured={featured} nameOf={nameOf} classificationOf={classificationOf} />}
-          {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
-          {result && (
-            <p className="text-[12px] text-[var(--muted-foreground)]" role="status">
-              {t("{{count}} results", { count: result.total })}
-            </p>
-          )}
-          {!result && loading ? (
-            <div aria-busy="true" className="dt-loading-grid">
-              {Array.from({length: 8}, (_, index) => (
-                <div key={index} aria-hidden className="min-h-[210px] rounded-lg border border-[var(--border-soft)]" />
-              ))}
+      ) : null}
+      <div className="space-y-3">
+        <ActiveFilters query={query} nameOf={nameOf} subjectNameOf={subjectNameOf} authorNames={authorNames} onChange={go} />
+        {error && <p role="alert" className="text-[13px] text-destructive">{error}</p>}
+        {!result && loading ? (
+          <LearningSkeleton count={6} />
+        ) : result && items.length === 0 ? (
+          !query.favorites && !hasConditions(query) ? (
+            // Polish batch §4: an empty market invites the first content.
+            <div data-testid="market-empty">
+              <LearningEmptyState
+                icon={<Compass size={20} strokeWidth={1.8} aria-hidden />}
+                title={t("Nothing here yet. Create the first course or practice set.")}
+                action={
+                  <>
+                    <Link href="/mine?create=1" className={primaryClass}>{t("Create a course")}</Link>
+                    <Link href="/practice-sets?tab=mine" className={actionClass}>{t("Create a practice set")}</Link>
+                  </>
+                }
+              />
             </div>
-          ) : result && result.items.length === 0 ? (
-            !query.favorites && !hasConditions(query) ? (
-              // Polish batch §4: an empty market invites the first content.
-              <div className="space-y-3 rounded-lg border border-dashed border-[var(--border)] p-8 text-center" data-testid="market-empty">
-                <p className="text-[13px] text-[var(--muted-foreground)]">
-                  {t("Nothing here yet. Create the first course or practice set.")}
-                </p>
-                <div className="flex flex-wrap justify-center gap-2">
-                  <Link href="/tasks?tab=courses" className={primaryClass}>{t("Create a course")}</Link>
-                  <Link href="/practice-sets?tab=mine" className={actionClass}>{t("Create a practice set")}</Link>
-                </div>
-              </div>
-            ) : (
-            <div className="space-y-2 rounded-lg border border-dashed border-[var(--border)] p-8 text-center">
-              <p className="text-[13px] text-[var(--muted-foreground)]">
-                {query.favorites && !hasConditions(query)
-                  ? t("No favorites yet. Use the heart on anything in the market to keep it here.")
-                  : t("Nothing matches these conditions.")}
-              </p>
-              {hasConditions(query) && (
+          ) : (
+            <LearningEmptyState
+              title={query.favorites && !hasConditions(query)
+                ? t("No favorites yet. Use the heart on anything in the market to keep it here.")
+                : t("Nothing matches these conditions.")}
+              action={hasConditions(query) ? (
                 <button type="button" className={actionClass} onClick={() => go(clearConditions(query))}>
                   {t("Clear filters")}
                 </button>
-              )}
-            </div>
-            )
-          ) : (
-            <div className="dt-page-container">
-            <div className="dt-loading-grid" aria-busy={loading} inert={loading}>
-              {(result?.items ?? []).map((entry) => (
-                <ItemCard key={`${entry.kind}:${entry.id}`} entry={entry} nameOf={nameOf} classificationOf={classificationOf}
-                  viewerId={auth.loading ? undefined : auth.userId}
-                  onFavoriteChanged={(favorited) => {
-                    // On "My favorites", an item taken out leaves the list at once.
-                    if (query.favorites && !favorited) {
-                      setAnswer((cur) => cur?.result ? {
-                        ...cur,
-                        result: {
-                          ...cur.result,
-                          total: Math.max(0, cur.result.total - 1),
-                          items: cur.result.items.filter((item) => item.kind !== entry.kind || item.id !== entry.id),
-                        },
-                      } : cur);
-                    }
-                  }} />
-              ))}
-            </div>
-            </div>
-          )}
-          {result && pages > 1 && (
-            <nav aria-label={t("Pages")} className="flex items-center justify-center gap-3 pt-2 text-[13px]">
-              <button type="button" className={actionClass} disabled={page <= 1} onClick={() => go({ ...query, page: page - 1 })}>
-                {t("Previous")}
-              </button>
-              <span>{t("Page {{page}} of {{pages}}", { page, pages })}</span>
-              <button type="button" className={actionClass} disabled={page >= pages} onClick={() => go({ ...query, page: page + 1 })}>
-                {t("Next")}
-              </button>
-            </nav>
-          )}
-        </div>
+              ) : undefined}
+            />
+          )
+        ) : result ? (
+          <ul aria-busy={loading} inert={loading}
+            className={`divide-y divide-[var(--border-soft)] overflow-hidden rounded-lg border border-[var(--border-soft)] bg-[var(--card)] shadow-[var(--shadow-card)] transition-opacity ${loading ? "opacity-50" : ""}`}>
+            {items.map((entry) => (
+              <MarketRow key={itemKey(entry)} entry={entry} nameOf={nameOf} classificationOf={classificationOf}
+                viewerId={viewerId}
+                selected={current === entry}
+                onSelect={() => {
+                  setChosen(itemKey(entry));
+                  setSheet(true);
+                }}
+                onFavoriteChanged={(favorited) => {
+                  // On "My favorites", an item taken out leaves the list at once.
+                  if (query.favorites && !favorited) {
+                    setAnswer((cur) => cur?.result ? {
+                      ...cur,
+                      result: {
+                        ...cur.result,
+                        total: Math.max(0, cur.result.total - 1),
+                        items: cur.result.items.filter((item) => item.kind !== entry.kind || item.id !== entry.id),
+                      },
+                    } : cur);
+                  }
+                }} />
+            ))}
+          </ul>
+        ) : null}
+        {result && pages > 1 && (
+          <nav aria-label={t("Pages")} className="flex items-center justify-end gap-3 pt-1 text-[13px] text-[var(--muted-foreground)]">
+            <button type="button" className={actionClass} disabled={page <= 1} onClick={() => go({ ...query, page: page - 1 })}>
+              {t("Previous")}
+            </button>
+            <span>{t("Page {{page}} of {{pages}}", { page, pages })}</span>
+            <button type="button" className={actionClass} disabled={page >= pages} onClick={() => go({ ...query, page: page + 1 })}>
+              {t("Next")}
+            </button>
+          </nav>
+        )}
+        {plain && <FeaturedRows featured={featured} nameOf={nameOf} classificationOf={classificationOf} />}
       </div>
-    </div>
+    </PageContainer>
+    </ListDetail>
   );
 }
+
+const itemKey = (entry: { kind: string; id: string }) => `${entry.kind}:${entry.id}`;

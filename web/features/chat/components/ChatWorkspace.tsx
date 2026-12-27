@@ -1,6 +1,6 @@
 "use client";
 
-import { TutorFace } from "@/components/common/TutorFace";
+import { TutorMark } from "@/components/common/Marks";
 
 import { AiUsageNote } from "@/components/home/AiUsage";
 import { COMMAND_CONFIRMATION_FAILED } from "@/features/chat/transport/command-delivery";
@@ -2682,17 +2682,8 @@ export default function ChatWorkspace() {
                 // running up under the chat bar or down under the composer.
                 <div className="flex w-full flex-1 flex-col items-center pb-14 pt-4 animate-fade-in px-6">
                   <div className="mt-auto w-full max-w-[960px] flex flex-col items-center justify-center gap-4">
-                    <div className="flex" aria-hidden="true">
-                      {(["tutor", "solve", "guide", "quiz"] as const).map((kind, index) => (
-                        <span
-                          key={kind}
-                          className={`rounded-full ring-[3px] ring-[var(--background)] ${index ? "-ml-2" : ""}`}
-                        >
-                          <TutorFace kind={kind} size={44} />
-                        </span>
-                      ))}
-                    </div>
-                    <h1 className="text-center text-[28px] font-semibold leading-[1.15] sm:text-[32px] tracking-[-0.01em] text-[var(--foreground)]">
+                    <TutorMark size={48} />
+                    <h1 className="text-center text-[24px] font-semibold leading-tight text-[var(--foreground)]">
                       {t(welcomeGreeting)}
                     </h1>
                   </div>

@@ -6,7 +6,7 @@ import { AlertTriangle, Eye, EyeOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 /**
- * Pieces of the sign-in / sign-up card in docs/design/prototype/login.html:
+ * Pieces of the sign-in / sign-up form in docs/design/prototype/login.html:
  * the mode switch, the labelled fields, the password field that can be shown,
  * and the notes above the form.
  */
@@ -23,14 +23,14 @@ export function AuthModeSwitch({ mode, next }: { mode: "login" | "register"; nex
     ["register", "/register", t("Sign up")],
   ] as const;
   return (
-    <nav aria-label={t("Sign in or sign up") as string} className="dt-segment mb-5 flex w-full gap-0.5 rounded-sm bg-[var(--surface-hover)] p-[3px]">
+    <nav aria-label={t("Sign in or sign up") as string} className="dt-segment mb-5 flex w-full gap-0.5 rounded-sm bg-[var(--muted)] p-[3px]">
       {modes.map(([key, path, label]) => (
         <Link
           key={key}
           href={`${path}${query}`}
           aria-current={mode === key ? "page" : undefined}
-          className={`flex h-[34px] flex-1 items-center justify-center text-[14px] font-medium transition-colors ${
-            mode === key ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:bg-[var(--surface-subtle)] hover:text-[var(--foreground)]"
+          className={`flex h-[30px] flex-1 items-center justify-center text-[14px] font-medium transition-colors ${
+            mode === key ? "text-[var(--foreground)]" : "text-[var(--muted-foreground)] hover:bg-[var(--control-hover)] hover:text-[var(--foreground)]"
           }`}
         >
           {label}
@@ -44,7 +44,7 @@ export function AuthField({ id, label, aside, children }: { id: string; label: s
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
-        <label htmlFor={id} className="text-[13px] text-[var(--muted-foreground)]">{label}</label>
+        <label htmlFor={id} className="text-[13px] font-medium">{label}</label>
         {aside}
       </div>
       {children}

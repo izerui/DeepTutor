@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import AssistantResponse from "@/components/common/AssistantResponse";
-import { TutorFace } from "@/components/common/TutorFace";
+import { TutorMark } from "@/components/common/Marks";
 import {
   AskUserOptions,
   extractMessageSegments,
@@ -607,7 +607,7 @@ export default function BookChatPanel({
         </Tooltip>
       </div>
       <header className="flex items-center gap-3 border-b border-[var(--border)] px-4 py-3">
-        <TutorFace kind="reader" size={32} />
+        <TutorMark size={32} />
         <div className="min-w-0 flex-1">
           <div className="truncate text-[15px] font-semibold text-[var(--foreground)]">
             {t("Page tutor")}
@@ -665,7 +665,7 @@ export default function BookChatPanel({
               >
                 {m.role === "assistant" && (
                   <span className="mt-0.5 shrink-0">
-                    <TutorFace kind="reader" size={26} />
+                    <TutorMark size={26} />
                   </span>
                 )}
                 <div

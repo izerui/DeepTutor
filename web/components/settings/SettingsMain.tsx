@@ -3,14 +3,13 @@
 import { PageContainer } from '@/components/layout/FeaturePage'
 import { useSwitchFade } from '@/components/common/useSwitchFade'
 import { useEffect, useRef, useState } from 'react'
-import { browserStorage } from '@/shared/storage'
+import { stripBasePath } from '@/lib/workspace-scope'
 import { usePathname, useRouter } from 'next/navigation'
-import { ArrowLeft, Menu } from 'lucide-react'
+import { List } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import SettingsNav from './SettingsNav'
 import { SettingsToolbar } from './SettingsToolbar'
 import { SettingsLoadStatusBanner } from './SettingsLoadStatusBanner'
-import { SETTINGS_RETURN_KEY } from './SettingsReturnTracker'
 import Modal from '@/components/common/Modal'
 import { useSettings } from '@/features/settings/store/SettingsStore'
 
@@ -18,9 +17,10 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
   const { t } = useTranslation()
   const pathname = usePathname()
   const router = useRouter()
-  const { hasUnsavedChanges, saveDraft, saving, applying, toast, setActiveSection } = useSettings()
+  const { hasUnsavedChanges, saveDraft, saving, toast, setActiveSection } = useSettings()
   const [mobileOpen, setMobileOpen] = useState(false)
-  const [leaving, setLeaving] = useState(false)
+  /** Where the learner was heading when unsaved changes stopped them. */
+  const [leaving, setLeaving] = useState<string | null>(null)
   const [leaveFailed, setLeaveFailed] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
@@ -35,50 +35,44 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
     priorPath.current = pathname
   }, [pathname, section, setActiveSection])
 
-  const returnToApp = () => {
-    let destination = '/'
-    try {
-      const stored = browserStorage.readRaw('session', SETTINGS_RETURN_KEY)
-      if (stored?.startsWith('/') && !stored.startsWith('//') && !stored.startsWith('/settings'))
-        destination = stored
-    } catch {
-      /* Home is a safe fallback. */
+  // Leaving with unsaved changes asks first: any in-app link that goes outside
+  // Settings waits for the answer, then continues to where it was heading.
+  useEffect(() => {
+    if (!hasUnsavedChanges) return
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
+      if (!link || link.target || link.origin !== window.location.origin) return
+      const path = stripBasePath(link.pathname)
+      if (path === '/settings' || path.startsWith('/settings/')) return
+      event.preventDefault()
+      event.stopPropagation()
+      setLeaving(path + link.search + link.hash)
     }
-    router.push(destination)
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [hasUnsavedChanges])
+  const leave = () => {
+    const destination = leaving
+    setLeaving(null)
+    if (destination) router.push(destination)
   }
-  const returnButton = (
-    <button
-      type="button"
-      disabled={saving || applying}
-      onClick={() => (hasUnsavedChanges ? setLeaving(true) : returnToApp())}
-      className="flex items-center gap-2 rounded-full px-2.5 py-1.5 text-[13px] font-medium text-[var(--muted-foreground)] outline-none transition-colors hover:bg-[var(--secondary)] hover:text-foreground focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"
-    >
-      <ArrowLeft size={16} strokeWidth={1.7} />
-      {t('Back to app')}
-    </button>
-  )
 
   return (
-    <div
-      className="fixed inset-0 flex overflow-hidden bg-[var(--background)] max-md:h-dvh"
-      data-settings-shell
-    >
-      <aside className="hidden w-[248px] shrink-0 flex-col border-r border-[var(--border)] bg-[var(--background)] md:flex">
-        <div className="px-2.5 pb-1 pt-4">{returnButton}</div>
-        <h2 className="px-5 pb-3 pt-1 text-[22px] font-semibold text-[var(--foreground)]">{t('Settings')}</h2>
+    <div className="flex h-full min-h-0" data-settings-shell>
+      <aside className="hidden w-[232px] shrink-0 flex-col border-r border-[var(--border-soft)] pt-4 md:flex">
         <SettingsNav />
       </aside>
-      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <div className="flex h-14 shrink-0 items-center justify-between border-b border-border/50 px-3 md:hidden">
-          {returnButton}
+      <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
+        <div className="flex h-12 shrink-0 items-center border-b border-[var(--border-soft)] px-4 md:hidden">
           <button
             type="button"
-            aria-label={t('Settings sections')}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen(true)}
-            className="rounded-xs p-2 hover:bg-accent"
+            className="inline-flex h-9 items-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 text-[14px] font-medium"
           >
-            <Menu size={20} />
+            <List size={16} strokeWidth={1.8} aria-hidden="true" />
+            {t('Settings sections')}
           </button>
         </div>
         <div
@@ -87,7 +81,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
           className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden [scrollbar-gutter:stable]"
         >
           <PageContainer ref={content} tabIndex={-1} className="pb-20 outline-none">
-            {/* Forms keep a reading width inside the full-width page (DESIGN.md「宽屏」). */}
+            {/* Forms keep a reading width inside the page. */}
             <div className="max-w-[980px]">
               <SettingsLoadStatusBanner />
               {children}
@@ -95,7 +89,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
           </PageContainer>
         </div>
         <SettingsToolbar />
-      </main>
+      </div>
       <Modal
         isOpen={mobileOpen}
         onClose={() => setMobileOpen(false)}
@@ -107,9 +101,9 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
         </div>
       </Modal>
       <Modal
-        isOpen={leaving}
+        isOpen={leaving !== null}
         onClose={() => {
-          if (!saving) setLeaving(false)
+          if (!saving) setLeaving(null)
         }}
         title={t('Keep your changes?')}
         width="sm"
@@ -129,7 +123,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
             <button
               type="button"
               disabled={saving}
-              onClick={() => setLeaving(false)}
+              onClick={() => setLeaving(null)}
               className="rounded-sm border border-[var(--border)] px-3 py-2 text-sm"
             >
               {t('Keep editing')}
@@ -140,7 +134,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
               onClick={async () => {
                 const saved = await saveDraft()
                 if (saved === null) return
-                if (saved) returnToApp()
+                if (saved) leave()
                 else setLeaveFailed(true)
               }}
               className="rounded-sm bg-[var(--primary)] px-3 py-2 text-sm text-[var(--primary-foreground)] disabled:opacity-40"
@@ -151,7 +145,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
           <button
             type="button"
             disabled={saving}
-            onClick={returnToApp}
+            onClick={leave}
             className="text-xs text-[var(--muted-foreground)] underline underline-offset-4"
           >
             {t('Leave without saving')}

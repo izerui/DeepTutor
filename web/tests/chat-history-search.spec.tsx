@@ -12,7 +12,7 @@ const fixture = vi.hoisted(() => ({
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key, i18n: { language: "en" } }),
 }));
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useRouter: () => ({ push: vi.fn() }),
 }));
 vi.mock("@/context/AppShellContext", () => ({

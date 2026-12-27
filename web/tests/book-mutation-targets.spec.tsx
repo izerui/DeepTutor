@@ -14,7 +14,7 @@ const fixture = vi.hoisted(() => ({
   notify: vi.fn(),
   t: (key: string) => key,
 }));
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useParams: () => ({ bookId: fixture.requestedRef }),
   useSearchParams: () => new URLSearchParams(window.location.search),
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),

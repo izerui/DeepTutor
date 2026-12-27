@@ -56,7 +56,7 @@ const assigned = (over: Partial<AssignedTask> = {}): AssignedTask => ({
 
 beforeEach(() => {
   for (const mock of Object.values(tasks)) mock.mockReset();
-  search.value = "tab=courses";
+  search.value = "";
   Object.assign(auth, { isAdmin: false, loading: false });
   tasks.listAssignedTasks.mockResolvedValue([]);
   tasks.listAssignedCourses.mockResolvedValue([]);
@@ -67,7 +67,7 @@ beforeEach(() => {
 it("lists one's lessons in no course under the courses and opens one in the lesson editor", async () => {
   tasks.listMyTasks.mockResolvedValue([mine(), mine({ id: "t_in", title: "Inside", course_id: "c_1", course_title: "Optics" })]);
   tasks.getTask.mockResolvedValue({ ...mine(), students: [] } as TaskDetail);
-  render(<TasksHub />);
+  render(<TasksHub part="made" />);
   const section = await screen.findByRole("region", { name: "Lessons in no course" });
   expect(within(section).getByText("Add them to a course from the course editor, or open one to delete or withdraw it.")).toBeTruthy();
   expect(within(section).getByText("Stray note")).toBeTruthy();
@@ -81,7 +81,7 @@ it("lists one's lessons in no course under the courses and opens one in the less
 
 it("hides the lessons-in-no-course section when every lesson is in a course", async () => {
   tasks.listMyTasks.mockResolvedValue([mine({ id: "t_in", title: "Inside", course_id: "c_1", course_title: "Optics" })]);
-  render(<TasksHub />);
+  render(<TasksHub part="made" />);
   expect(await screen.findByText("Optics")).toBeTruthy();
   await waitFor(() => expect(tasks.listMyTasks).toHaveBeenCalled());
   expect(screen.queryByText("Lessons in no course")).toBeNull();
@@ -96,19 +96,20 @@ it("translates the new strings in every locale", () => {
   expect((zh as Record<string, string>)["Lessons in no course"]).toBe("不在任何课程里的课时");
 });
 
-it("does not repeat a Courses heading under the page title on either tab", async () => {
+it("does not repeat a Courses heading under the page title on either page", async () => {
   search.value = "tab=joined";
   tasks.listAssignedTasks.mockResolvedValue([assigned()]);
   tasks.listAssignedCourses.mockResolvedValue([
     { id: "c_9", title: "Waves", description: "", provenance: { kind: "shared", name: "tina" }, published_at: 1, tasks: [assigned()] },
   ]);
-  render(<TasksHub />);
+  const joined = render(<TasksHub />);
   expect(await screen.findByRole("button", { name: /Waves/ })).toBeTruthy();
-  expect(screen.getByRole("heading", { level: 1, name: "My courses" })).toBeTruthy();
+  expect(screen.getByRole("heading", { level: 1, name: "My learning" })).toBeTruthy();
   expect(screen.queryByRole("heading", { name: "Courses" })).toBeNull();
   // Still a named region for assistive technology.
   expect(screen.getByRole("region", { name: "Courses" })).toBeTruthy();
-  fireEvent.click(screen.getByRole("tab", { name: "Courses tab: created" }));
+  joined.unmount();
+  render(<TasksHub part="made" />);
   expect(await screen.findByText("Optics")).toBeTruthy();
   expect(screen.queryByRole("heading", { name: "Courses" })).toBeNull();
 });

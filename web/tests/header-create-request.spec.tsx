@@ -15,22 +15,19 @@ const { api, i18n } = vi.hoisted(() => ({
 vi.mock("react-i18next", () => ({ useTranslation: () => i18n }));
 vi.mock("@/lib/tasks-api", async (orig) => ({ ...(await orig<object>()), ...api }));
 vi.mock("@/hooks/useAuthStatus", () => ({ useAuthStatus: () => ({ isAdmin: false, loading: false }) }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ push: vi.fn(), replace: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
 
 import TasksHub from "@/components/tasks/TasksHub";
 
-it("the header's create opens Created with the title ready, once", async () => {
-  render(<TasksHub />);
+it("the header's create puts the caret in the new course's title, once", async () => {
+  const view = render(<TasksHub part="made" />);
   fireEvent.click(screen.getByRole("button", { name: "Create a course" }));
   const title = await screen.findByPlaceholderText("New course title");
   await waitFor(() => expect(document.activeElement).toBe(title));
-  await act(async () => { for (let i = 0; i < 5; i += 1) await Promise.resolve(); });
+  view.unmount();
 
-  // Going to "Learning" and back is a plain visit: the field is not grabbed again.
-  title.blur();
-  fireEvent.click(screen.getByRole("tab", { name: "Courses tab: learning" }));
-  await act(async () => { for (let i = 0; i < 5; i += 1) await Promise.resolve(); });
-  fireEvent.click(screen.getByRole("tab", { name: "Courses tab: created" }));
+  // Coming back later is a plain visit: the field is not grabbed again.
+  render(<TasksHub part="made" />);
   const again = await screen.findByPlaceholderText("New course title");
   await act(async () => { for (let i = 0; i < 5; i += 1) await Promise.resolve(); });
   expect(document.activeElement).not.toBe(again);

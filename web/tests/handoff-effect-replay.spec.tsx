@@ -4,7 +4,7 @@ import HandoffPage from "@/app/handoff/page";
 
 const runtime = vi.hoisted(() => ({ fetch: vi.fn(), replace: vi.fn() }));
 vi.mock("@/lib/api", () => ({ apiFetch: runtime.fetch, apiUrl: (url: string) => url }));
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useRouter: () => ({ replace: runtime.replace }),
   useSearchParams: () => new URLSearchParams("code=example-code&next=%2Fprofile"),
 }));

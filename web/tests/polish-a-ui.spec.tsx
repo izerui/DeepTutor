@@ -232,7 +232,7 @@ it("invites the first content when the market is empty", async () => {
     stages: {}, subjects: {}, kinds: {}, difficulties: {}, tags: [], authors: [] } });
   render(<MarketBrowser />);
   const empty = await screen.findByTestId("market-empty");
-  expect(within(empty).getByRole("link", { name: "Create a course" }).getAttribute("href")).toBe("/tasks?tab=courses");
+  expect(within(empty).getByRole("link", { name: "Create a course" }).getAttribute("href")).toBe("/mine?create=1");
   expect(within(empty).getByRole("link", { name: "Create a practice set" }).getAttribute("href")).toBe("/practice-sets?tab=mine");
 });
 

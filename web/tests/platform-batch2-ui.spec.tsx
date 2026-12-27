@@ -59,6 +59,7 @@ vi.mock("@/lib/auth", () => auth);
 vi.mock("@/lib/practice-sets-api", () => ({ listMySets: vi.fn(() => Promise.resolve([])) }));
 vi.mock("@/lib/teaching-api", () => ({ listAuthorTemplates: vi.fn(() => Promise.resolve([])) }));
 vi.mock("@/lib/workbench-api", () => ({
+  getWorkbench: vi.fn(() => Promise.resolve({ role: "learner", sent: [] })),
   getSchoolAiLimit: vi.fn(() => Promise.resolve(0)), setSchoolAiLimit: vi.fn(), getMyAiUsage: vi.fn(() => Promise.resolve(null)),
   AI_LIMIT_PRESETS: [{ tokens: 0, label: "No limit" }],
 }));
@@ -145,12 +146,14 @@ const task = (over: Partial<MyTask>): MyTask => ({
 it("shows courses only: what one joined and what one made, with no separate list of lessons", async () => {
   tasks.listMyTasks.mockResolvedValue([task({ id: "t1", title: "Essay", course_id: "c1", course_title: "Waves" })]);
   tasks.listMyCourses.mockResolvedValue([{ id: "c1", title: "Waves", status: "draft", task_count: 1, updated_at: 1 }]);
-  // Spec 2026-11-06: the older ``?tab=tasks`` lands on one's own courses.
+  // The older ``/tasks?tab=tasks`` moves on to one's own courses at /mine.
   search.value = "tab=tasks";
-  render(<TasksHub />);
-  expect(screen.getByRole("heading", { name: "My courses" })).toBeTruthy();
-  expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Courses tab: learning", "Courses tab: created"]);
-  expect(screen.getByRole("tab", { name: "Courses tab: created" }).getAttribute("aria-selected")).toBe("true");
+  const old = render(<TasksHub />);
+  await waitFor(() => expect(replace).toHaveBeenCalledWith("/mine?tab=tasks"));
+  old.unmount();
+  search.value = "";
+  render(<TasksHub part="made" />);
+  expect(screen.getByRole("heading", { name: "What I made" })).toBeTruthy();
   expect(await screen.findByText("Waves")).toBeTruthy();
   expect(screen.getByText("Draft · 1 lessons")).toBeTruthy();
   expect(screen.queryByText("Essay")).toBeNull();
@@ -165,7 +168,7 @@ it("offers Publish only for a draft that sits in a course", async () => {
   search.value = "task=t9";
   tasks.listMyTasks.mockResolvedValue([task({ id: "t9", title: "Draft", status: "draft" })]);
   tasks.getTask.mockResolvedValue(detail({ kind: "note" }));
-  const { unmount } = render(<TasksHub />);
+  const { unmount } = render(<TasksHub part="made" />);
   expect(await screen.findByText("This lesson is in no course. Add it to a course; it is published with the course.")).toBeTruthy();
   expect(screen.queryByRole("button", { name: "Publish" })).toBeNull();
   expect(screen.getByRole("button", { name: "Delete" })).toBeTruthy();
@@ -173,7 +176,7 @@ it("offers Publish only for a draft that sits in a course", async () => {
 
   tasks.getTask.mockResolvedValue(detail({ kind: "note", course_id: "c1", course_title: "Waves" }));
   tasks.publishTask.mockResolvedValue({});
-  render(<TasksHub />);
+  render(<TasksHub part="made" />);
   fireEvent.click(await screen.findByRole("button", { name: "Publish" }));
   await waitFor(() => expect(tasks.publishTask).toHaveBeenCalledWith("t9"));
 });
@@ -315,7 +318,7 @@ it("shows the raw id of a hidden entry when its name cannot be looked up", async
 it("lists the administration in the prototype's order, classification and tags included", async () => {
   const nav = render(<AdminNav />);
   const links = within(nav.container).getAllByRole("link").map((a) => a.getAttribute("href"));
-  expect(links).toEqual(["/admin/users", "/admin/review", "/admin/catalog", "/admin/quota", "/settings/llm"]);
+  expect(links).toEqual(["/admin/review", "/admin/users", "/admin/catalog", "/admin/quota", "/settings/llm"]);
   expect(within(nav.container).getByRole("link", { name: "Classification and tags" }).getAttribute("href")).toBe("/admin/catalog");
   expect(within(nav.container).queryByText("Classes, departments and grades")).toBeNull();
   await waitFor(() => expect(catalog.listReviewQueue).toHaveBeenCalled());

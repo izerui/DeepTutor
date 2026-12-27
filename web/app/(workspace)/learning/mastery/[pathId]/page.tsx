@@ -512,7 +512,7 @@ export default function MasteryTopicPage() {
               <div className="flex items-center gap-2">
                 <div className="h-1 w-24 overflow-hidden rounded-full bg-[var(--muted)]">
                   <div
-                    className="h-full rounded-full bg-[var(--success)] transition-[width] duration-500"
+                    className="h-full rounded-full bg-[var(--brand)] transition-[width] duration-500"
                     style={{ width: `${progress}%` }}
                   />
                 </div>

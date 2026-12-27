@@ -1,5 +1,5 @@
+import { AuthBrand } from "@/components/auth/AuthBrand";
 import { ThemeToggle } from "@/components/ThemeControls";
-import { TutorFace } from "@/components/common/TutorFace";
 
 export default function AuthLayout({
   children,
@@ -7,16 +7,14 @@ export default function AuthLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="dt-auth min-h-screen flex flex-col items-center justify-center bg-[var(--background)] px-5 py-10">
-      <div className="fixed bottom-5 right-5 z-40 rounded-full border border-border bg-card shadow-[var(--shadow-control)]">
-        <ThemeToggle />
-      </div>
-      <div className="mb-6 flex -space-x-2.5" aria-hidden>
-        {(["tutor", "guide", "solve", "quiz", "research", "viz", "reader"] as const).map(kind =>
-          <TutorFace key={kind} kind={kind} size={58} className="size-11 rounded-full ring-4 ring-background sm:size-[58px]" />
-        )}
-      </div>
-      {children}
+    <div className="dt-auth">
+      <AuthBrand />
+      <main className="relative grid place-items-center px-6 py-10 max-[960px]:items-start max-[960px]:pt-8">
+        {children}
+        <div className="fixed bottom-5 right-5 z-40 rounded-sm border border-border bg-card shadow-[var(--shadow-control)]">
+          <ThemeToggle />
+        </div>
+      </main>
     </div>
   );
 }

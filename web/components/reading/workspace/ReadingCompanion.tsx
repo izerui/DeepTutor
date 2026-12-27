@@ -71,7 +71,7 @@ import {
   useReadingActions,
   type ReadingActionCard,
 } from "@/components/reading/reading-actions-context";
-import { TutorFace } from "@/components/common/TutorFace";
+import { TutorMark } from "@/components/common/Marks";
 import { ReadingActionCards } from "./ReadingActionCards";
 import { ReadingComposer } from "./ReadingComposer";
 import { CompanionWelcome } from "./WorkspaceChrome";
@@ -482,7 +482,7 @@ export function ReadingCompanion({
           (save, export, link); the question list is the one thing that
           still opens here, over the conversation it jumps through. */}
       <header className="flex shrink-0 items-center gap-3 border-b border-[var(--border)] px-4 py-3">
-        <TutorFace kind="reader" size={32} />
+        <TutorMark size={32} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] font-semibold text-[var(--foreground)]">
             {t("Reading companion")}

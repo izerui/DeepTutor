@@ -34,7 +34,7 @@ it('puts the search beside New book and titles the library like the prototype', 
   expect(actions).not.toBeNull()
   expect(actions?.querySelector('button')?.textContent).toContain('New book')
   const title = screen.getByRole('heading', { level: 2, name: /My library/ })
-  expect(title.className).toContain('text-[24px]')
+  expect(title.className).toContain('text-[17px]')
 })
 
 // Prototype books.html `.bk-card`: a cover carrying the book's title and

@@ -1,24 +1,18 @@
 import {
-  BookMarked,
-  BookText,
+  BookOpen,
   Bot,
   CalendarDays,
-  ClipboardCheck,
-  ClipboardList,
+  Compass,
   FileBarChart,
-  GraduationCap,
-  HeartHandshake,
   House,
   LayoutGrid,
   Library,
-  ListTodo,
-  MessagesSquare,
+  MessageCircle,
+  NotebookText,
   PenLine,
-  Route,
   Settings,
   Shield,
   UserRound,
-  Store,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -33,10 +27,10 @@ import {
 } from '@/lib/learning-routes'
 
 /**
- * The one map of where things live (docs/design/spec/navigation-and-layout.md).
+ * The one map of where things live (docs/design/spec/information-architecture.md).
  *
- * Every rendered navigation surface — the rail and its children, the header's
- * location, the phone tab bar and the command palette — reads from here,
+ * Every rendered navigation surface — the rail, the header's location, an
+ * area's tabs, the phone tab bar and the command palette — reads from here,
  * so an entry is declared once and cannot drift between them. A destination
  * owns the route prefixes listed in `routes`; the longest matching prefix wins,
  * which is how /learning/books belongs to Books while /learning itself is
@@ -45,24 +39,27 @@ import {
 export type DestinationKey =
   | 'desk'
   | 'learning'
-  | 'market'
-  | 'books'
-  | 'mastery'
   | 'practice'
-  | 'reading'
-  | 'notes'
-  | 'knowledge'
-  | 'calendar'
-  | 'settings'
-  | 'admin'
   | 'chat'
-  | 'partners'
+  | 'library'
+  | 'market'
+  | 'calendar'
+  | 'mine'
+  | 'admin'
+  | 'settings'
   | 'courses'
+  | 'mastery'
+  | 'books'
   | 'subjects'
-  | 'reports'
   | 'practiceSets'
   | 'questions'
+  | 'partners'
+  | 'reading'
+  | 'notebooks'
+  | 'notes'
+  | 'knowledge'
   | 'kanban'
+  | 'reports'
   | 'space'
   | 'agents'
   | 'profile'
@@ -74,12 +71,12 @@ export interface Destination {
   label: string
   /** Translation key: what it is for, shown in search and on hover. */
   hint: string
-  /** Translation key for the phone tab bar, where a full label does not fit. */
-  short?: string
+  /** Translation key for its tab inside the area, when shorter than the label. */
+  tab?: string
   icon: LucideIcon
   /** Route prefixes this destination owns. */
   routes: readonly string[]
-  /** The area a sibling page belongs to; drives the rail highlight and the location bar. */
+  /** The area this page belongs to; drives the rail highlight and the location bar. */
   area?: DestinationKey
   requires?: Capability
   adminOnly?: boolean
@@ -88,53 +85,61 @@ export interface Destination {
 const d = (entry: Destination) => entry
 
 export const DESTINATIONS: Record<DestinationKey, Destination> = {
-  desk: d({ key: 'desk', href: '/start', label: 'Study desk', short: 'Desk tab', hint: 'Pick up where you left off, or start something new', icon: House, routes: ['/start'] }),
-  learning: d({ key: 'learning', href: LEARNING_HUB, label: 'My learning', short: 'Learning tab', hint: 'Everything you are learning and how far you are', icon: GraduationCap, routes: [LEARNING_HUB], requires: 'llm' }),
-  market: d({ key: 'market', href: '/market', label: 'Learning market', short: 'Market tab', hint: 'Find courses, paths, books and practice sets', icon: Store, routes: ['/market'] }),
-  books: d({ key: 'books', href: BOOKS_HOME, label: 'Books', hint: 'Read a book written for you, chapter by chapter', icon: BookMarked, routes: [BOOKS_HOME], requires: 'llm' }),
-  mastery: d({ key: 'mastery', href: MASTERY_HOME, label: 'Mastery Path', hint: 'Work through a map of knowledge points', icon: Route, routes: [MASTERY_HOME], requires: 'llm' }),
-  practice: d({ key: 'practice', href: PRACTICE_HOME, label: 'Practice', hint: 'Daily reviews, mistakes and your question bank', icon: ClipboardCheck, routes: [PRACTICE_HOME], requires: 'llm' }),
-  reading: d({ key: 'reading', href: READING_HOME, label: 'Immersive Reading', hint: 'Read your own material with the tutor beside you', icon: BookText, routes: [READING_HOME, WATCHING_HOME], requires: 'llm' }),
-  notes: d({ key: 'notes', href: '/co-writer', label: 'Notes area', hint: 'Write and organise your notes', icon: PenLine, routes: ['/co-writer', '/notebooks'] }),
-  knowledge: d({ key: 'knowledge', href: '/knowledge-bases', label: 'Knowledge Bases', hint: 'Material the tutor can cite from', icon: Library, routes: ['/knowledge-bases'] }),
+  desk: d({ key: 'desk', href: '/start', label: 'Today', hint: 'Pick up where you left off, or start something new', icon: House, routes: ['/start'] }),
+  learning: d({ key: 'learning', href: LEARNING_HUB, label: 'My learning', hint: 'Everything you are learning and how far you are', tab: 'All', icon: BookOpen, routes: [LEARNING_HUB], requires: 'llm' }),
+  practice: d({ key: 'practice', href: PRACTICE_HOME, label: 'Mistake book', hint: 'Daily reviews, mistakes and your question bank', icon: NotebookText, routes: [PRACTICE_HOME], requires: 'llm' }),
+  chat: d({ key: 'chat', href: '/chat', label: 'Ask the tutor', hint: 'Ask anything, with your material at hand', icon: MessageCircle, routes: ['/chat', '/session-handoff', '/whisper'], requires: 'llm' }),
+  library: d({ key: 'library', href: READING_HOME, label: 'Library', hint: 'Your reading material, notebooks, writing and knowledge bases', icon: Library, routes: [] }),
+  market: d({ key: 'market', href: '/market', label: 'Learning market', hint: 'Find courses, paths, books and practice sets', icon: Compass, routes: ['/market'] }),
   calendar: d({ key: 'calendar', href: '/calendar', label: 'Calendar', hint: 'What is due and when', icon: CalendarDays, routes: ['/calendar'] }),
+  mine: d({ key: 'mine', href: '/mine', label: 'What I made', hint: 'Courses and paths you made, their listing and who is learning them', tab: 'Content', icon: PenLine, routes: ['/mine'] }),
+  admin: d({ key: 'admin', href: '/admin/users', label: 'Platform admin', hint: 'Review, catalog, accounts and quotas', icon: Shield, routes: ['/admin'], adminOnly: true }),
   settings: d({ key: 'settings', href: '/settings', label: 'Settings', hint: 'Models, tools and preferences', icon: Settings, routes: ['/settings'] }),
-  admin: d({ key: 'admin', href: '/admin/users', label: 'Admin', hint: 'Review, catalog, accounts and quotas', icon: Shield, routes: ['/admin'], adminOnly: true }),
-  chat: d({ key: 'chat', href: '/chat', label: 'Ask the tutor', short: 'Ask tab', hint: 'Ask anything, with your material at hand', icon: MessagesSquare, routes: ['/chat', '/session-handoff', '/whisper'], requires: 'llm' }),
-  partners: d({ key: 'partners', href: '/partners', label: 'Partners', hint: 'Study companions you can talk to', icon: HeartHandshake, routes: ['/partners'], area: 'chat', requires: 'llm' }),
-  courses: d({ key: 'courses', href: '/tasks', label: 'My courses', hint: 'Courses you joined or made', icon: ClipboardList, routes: ['/tasks'], area: 'learning' }),
-  subjects: d({ key: 'subjects', href: '/courses', label: 'My subjects', hint: 'Your subjects and their material', icon: LayoutGrid, routes: ['/courses'], area: 'learning' }),
-  reports: d({ key: 'reports', href: '/reports', label: 'Learning reports', hint: 'Read-only progress on what you made', icon: FileBarChart, routes: ['/reports'], area: 'learning' }),
-  practiceSets: d({ key: 'practiceSets', href: '/practice-sets', label: 'Practice sets', hint: 'Whole sets to answer or write', icon: ClipboardList, routes: ['/practice-sets'], area: 'practice' }),
-  questions: d({ key: 'questions', href: '/space/questions', label: 'Question bank', hint: 'Every question you have answered', icon: ClipboardCheck, routes: ['/space/questions'], area: 'practice' }),
-  kanban: d({ key: 'kanban', href: '/kanban', label: 'Task Board', hint: 'Openings and deadlines by month', icon: ListTodo, routes: ['/kanban'], area: 'calendar' }),
+  // Inside "My learning"
+  courses: d({ key: 'courses', href: '/tasks', label: 'My courses', hint: 'Courses you joined', tab: 'Courses', icon: BookOpen, routes: ['/tasks'], area: 'learning' }),
+  mastery: d({ key: 'mastery', href: MASTERY_HOME, label: 'Mastery Path', hint: 'Work through a map of knowledge points', icon: BookOpen, routes: [MASTERY_HOME], area: 'learning', requires: 'llm' }),
+  books: d({ key: 'books', href: BOOKS_HOME, label: 'Books', hint: 'Read a book written for you, chapter by chapter', icon: BookOpen, routes: [BOOKS_HOME], area: 'learning', requires: 'llm' }),
+  subjects: d({ key: 'subjects', href: '/courses', label: 'My subjects', hint: 'Your subjects and their material', tab: 'By subject', icon: BookOpen, routes: ['/courses'], area: 'learning' }),
+  // Inside "Mistake book"
+  practiceSets: d({ key: 'practiceSets', href: '/practice-sets', label: 'Practice sets', hint: 'Whole sets to answer or write', icon: NotebookText, routes: ['/practice-sets'], area: 'practice' }),
+  questions: d({ key: 'questions', href: '/space/questions', label: 'Question bank', hint: 'Every question you have answered', icon: NotebookText, routes: ['/space/questions'], area: 'practice' }),
+  // Inside "Ask the tutor"
+  partners: d({ key: 'partners', href: '/partners', label: 'Partners', hint: 'Study companions you can talk to', icon: MessageCircle, routes: ['/partners'], area: 'chat', requires: 'llm' }),
+  // Inside "Library"
+  reading: d({ key: 'reading', href: READING_HOME, label: 'Reading material', hint: 'Read your own material with the tutor beside you', tab: 'Materials', icon: Library, routes: [READING_HOME, WATCHING_HOME], area: 'library', requires: 'llm' }),
+  notebooks: d({ key: 'notebooks', href: '/notebooks', label: 'Notebooks', hint: 'What you collected while learning', icon: Library, routes: ['/notebooks'], area: 'library' }),
+  notes: d({ key: 'notes', href: '/co-writer', label: 'Writing', hint: 'Write and organise your own pages', icon: Library, routes: ['/co-writer'], area: 'library' }),
+  knowledge: d({ key: 'knowledge', href: '/knowledge-bases', label: 'Knowledge Bases', hint: 'Material the tutor can cite from', icon: Library, routes: ['/knowledge-bases'], area: 'library' }),
+  // Inside "Calendar" and "What I made"
+  kanban: d({ key: 'kanban', href: '/kanban', label: 'Task Board', hint: 'Openings and deadlines by month', icon: CalendarDays, routes: ['/kanban'], area: 'calendar' }),
+  reports: d({ key: 'reports', href: '/reports', label: 'Learning reports', hint: 'Read-only progress on what you made', icon: FileBarChart, routes: ['/reports'], area: 'mine' }),
+  // Reached from the account menu
   space: d({ key: 'space', href: '/space', label: 'Learning Space', hint: 'Your learning record, memory and tools', icon: LayoutGrid, routes: ['/space', '/memory'] }),
-  agents: d({ key: 'agents', href: '/agents', label: 'My Agents', hint: 'Outside agents you have connected', icon: Bot, routes: ['/agents'], area: 'space' }),
+  agents: d({ key: 'agents', href: '/agents', label: 'My Agents', hint: 'Outside agents you have connected', icon: Bot, routes: ['/agents'], area: 'settings' }),
   profile: d({ key: 'profile', href: '/profile', label: 'My profile', hint: 'Your name, avatar and password', icon: UserRound, routes: ['/profile'] }),
 }
 
-/** The rail, in order. One entry per destination; nothing appears twice. */
-export const RAIL_GROUPS: readonly { id: string; label?: string; items: readonly DestinationKey[] }[] = [
-  { id: 'main', items: ['desk', 'learning', 'market'] },
-  { id: 'ways', label: 'Ways to learn', items: ['books', 'mastery', 'practice', 'reading'] },
-  { id: 'materials', label: 'My materials', items: ['notes', 'knowledge'] },
+/** The rail, in order. One entry per thing the learner came to do; nothing appears twice. */
+export const RAIL_GROUPS: readonly { id: string; label: string; items: readonly DestinationKey[] }[] = [
+  { id: 'study', label: 'Study', items: ['desk', 'learning', 'practice', 'chat', 'library'] },
+  { id: 'discover', label: 'Discover', items: ['market'] },
+  { id: 'schedule', label: 'Plan ahead', items: ['calendar'] },
+  { id: 'author', label: 'Author', items: ['mine'] },
+  { id: 'manage', label: 'Manage', items: ['admin'] },
 ]
-export const RAIL_FOOT: readonly DestinationKey[] = ['calendar', 'settings', 'admin']
 
-/** The ways to learn, shown on the desk's first screen as well (they are the rail's middle group). */
-export const STUDY_WAYS = RAIL_GROUPS[1].items
-
-/** Phone tab bar; the last slot opens the rail itself. */
-export const MOBILE_TABS: readonly DestinationKey[] = ['desk', 'learning', 'chat', 'market']
-
-/** Pages that open under their area in the left rail (decision 2026-12-22,
- * prototype option C): the area's own page shows as "Overview" first. The
- * header names only where you are; it no longer lists siblings beside it.
- * Twin pages with their own switch beside the title (calendar ↔ task board)
- * stay out. Partners is reached from chat, agents from the account menu. */
-export const RAIL_CHILDREN: Partial<Record<DestinationKey, readonly DestinationKey[]>> = {
-  learning: ['courses', 'subjects', 'reports'],
+/** The pages of one area, shown as tabs under its title. Everything else opens from them. */
+export const AREA_TABS: Partial<Record<DestinationKey, readonly DestinationKey[]>> = {
+  learning: ['learning', 'courses', 'mastery', 'books', 'subjects'],
+  library: ['reading', 'notebooks', 'notes', 'knowledge'],
+  mine: ['mine', 'reports'],
 }
+
+/** Ways to learn an account may hide (page customization): hidden ones leave the rail and the tabs. */
+export const STUDY_WAYS: readonly DestinationKey[] = ['books', 'mastery', 'practice', 'reading']
+
+/** Phone tab bar: the same five as the rail's first group. The header's menu opens the rail. */
+export const MOBILE_TABS: readonly DestinationKey[] = RAIL_GROUPS[0].items
 
 /** Account menu, below the profile: the personal places one rarely needs from the rail. */
 export const ACCOUNT_LINKS: readonly DestinationKey[] = ['space', 'agents', 'settings']
@@ -153,7 +158,12 @@ export function destinationFor(pathname: string): Destination | null {
   return byLength.find(({ route }) => owns(pathname, route))?.entry ?? null
 }
 
-/** The rail or tab entry to highlight: a sibling page lights up its area. */
+/** The rail group an area sits in, for the location bar. */
+export function groupOf(key: DestinationKey): string | null {
+  return RAIL_GROUPS.find(group => group.items.includes(key))?.label ?? null
+}
+
+/** The rail or tab entry to highlight: a page inside an area lights up the area. */
 export function areaFor(pathname: string): Destination | null {
   const entry = destinationFor(pathname)
   return entry?.area ? DESTINATIONS[entry.area] : entry
@@ -172,7 +182,6 @@ const WORKSPACE_PATTERNS: readonly RegExp[] = [
   /^\/learning\/reading\/(?!materials|folders)[^/]+/,
   /^\/learning\/watching\/[^/]+/,
   /^\/co-writer\/[^/]+/,
-  /^\/notebooks\/[^/]+/,
   /^\/partners\/(?!new|groups\/new)[^/]+/,
   /^\/whisper/,
 ]

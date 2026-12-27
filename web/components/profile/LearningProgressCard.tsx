@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { pageActionClass } from "@/components/layout/FeaturePage";
 import { getPracticeAnalytics, type PracticeAnalytics as BaseAnalytics } from "@/lib/practice-api";
 import { fetchAccountProgress, type AccountProgressSummary } from "@/lib/profile-api";
@@ -154,7 +154,7 @@ export function LearningProgressCard() {
                 const pct = Math.min(100, Math.max(0, pathMasteryPct(row)));
                 return (
                 <li key={`${row.content_workspace_id ?? ""}:${row.book_id}`} className="flex items-center gap-3 py-1.5">
-                  <TutorFace kind={faceForKey(row.book_id)} size={30} />
+                  <ItemMark id={row.book_id} size={30} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="truncate text-[14px] font-semibold text-[var(--foreground)]">{row.name}</span>
@@ -174,7 +174,7 @@ export function LearningProgressCard() {
                       aria-valuenow={pct}
                     >
                       <i
-                        className="block h-full rounded-full bg-[var(--success)]"
+                        className="block h-full rounded-full bg-[var(--brand)]"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

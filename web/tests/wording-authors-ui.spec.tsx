@@ -21,8 +21,9 @@ const { catalog, tasks, auth, search, t } = vi.hoisted(() => ({
 }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t, i18n: { language: "en" } }) }));
 vi.mock("@/hooks/useAuthStatus", () => ({ useAuthStatus: () => auth }));
+const { replace } = vi.hoisted(() => ({ replace: vi.fn() }));
 vi.mock("next/navigation", () => ({
-  useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),
+  useRouter: () => ({ replace, push: vi.fn() }),
   usePathname: () => "/market",
   useSearchParams: () => new URLSearchParams(search.value),
 }));
@@ -98,17 +99,12 @@ it("names the courses page My courses, under My learning, and keeps its route", 
   expect(destinationFor("/kanban")?.label).toBe("Task Board");
 });
 
-it("shows only the two course tabs and lists joined lessons inside their course", async () => {
+it("lists joined lessons inside their course, not in a list of their own", async () => {
   tasks.listAssignedTasks.mockResolvedValue([assigned()]);
   tasks.listAssignedCourses.mockResolvedValue([
     { id: "c_1", title: "Optics", description: "", provenance: { kind: "shared", name: "tina" }, published_at: 1, tasks: [assigned()] },
   ]);
   render(<TasksHub />);
-  expect(screen.getAllByRole("tab").map((tab) => tab.textContent)).toEqual(["Courses tab: learning", "Courses tab: created"]);
-  // Spec 2026-11-06 (scheme 3): the tabs read Learning / Created (zh 在学 / 创作).
-  expect([en["Courses tab: learning"], en["Courses tab: created"]]).toEqual(["Learning", "Created"]);
-  expect([zh["Courses tab: learning"], zh["Courses tab: created"]]).toEqual(["在学", "创作"]);
-  expect(screen.getByRole("tab", { name: "Courses tab: learning" }).getAttribute("aria-selected")).toBe("true");
   const courses = await screen.findByTestId("learner-courses");
   expect(within(courses).getByRole("button", { name: /Optics/ })).toBeTruthy();
   // The lesson is in its course, not repeated in a flat list.
@@ -134,20 +130,17 @@ it("opens ?task= of one's own lesson beside its course", async () => {
   search.value = "task=t_9";
   tasks.listMyCourses.mockResolvedValue([{ id: "c_1", title: "Optics", status: "draft", task_count: 1, updated_at: 1 }]);
   tasks.getTask.mockResolvedValue(lesson());
-  render(<TasksHub />);
-  expect(screen.getByRole("tab", { name: "Courses tab: created" }).getAttribute("aria-selected")).toBe("true");
+  render(<TasksHub part="made" />);
   const pane = await screen.findByTestId("lesson-in-course");
   expect(await within(pane).findByDisplayValue("Lab report")).toBeTruthy();
   expect(await within(pane).findByRole("button", { name: "Back to the course" })).toBeTruthy();
 });
 
-it("looks for ?task= among what one joined when it is not one's own", async () => {
+it("sends ?task= on to what one joined when it is not one's own", async () => {
   search.value = "task=t_1";
   tasks.getTask.mockRejectedValue(new Error("Lesson not found."));
-  tasks.getAssignedTask.mockResolvedValue(assigned());
-  render(<TasksHub />);
-  expect(await screen.findByTestId("learner-lesson-detail")).toBeTruthy();
-  expect(screen.getByRole("tab", { name: "Courses tab: learning" }).getAttribute("aria-selected")).toBe("true");
+  render(<TasksHub part="made" />);
+  await waitFor(() => expect(replace).toHaveBeenCalledWith("/tasks?tab=joined&task=t_1"));
 });
 
 it("shows how many items an author has, their average rating and learners", async () => {
@@ -191,7 +184,7 @@ it("hides the featured rows while searching", async () => {
   search.value = "q=wave";
   catalog.getFeatured.mockResolvedValue({ popular: [entry({ id: "p1", title: "Crowd favourite" })], top_rated: [entry({ id: "r1" })] });
   render(<MarketBrowser />);
-  expect(await screen.findByText("Listed one")).toBeTruthy();
+  expect((await screen.findAllByText("Listed one")).length).toBeGreaterThan(0);
   expect(screen.queryByTestId("market-featured")).toBeNull();
 });
 

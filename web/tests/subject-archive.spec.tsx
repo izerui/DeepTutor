@@ -6,7 +6,7 @@ import { SubjectReview } from "@/components/courses/subject/SubjectStageViews";
 import type { CourseState } from "@/lib/courses-api";
 import type { MasteryTopic } from "@/lib/learning-api";
 
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 vi.mock("react-i18next", () => ({

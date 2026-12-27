@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ChevronDown, Settings } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { LogoutButton } from "@/components/auth/LogoutButton";
@@ -16,8 +16,11 @@ import { NavItem } from "./NavItem";
 import { ACCOUNT_LINKS, DESTINATIONS, areaFor } from "./nav-model";
 import { usePopover } from "./shell-state";
 
-/** The account menu (spec §3): the personal places one rarely needs from the rail. */
-export function AccountMenu() {
+/**
+ * The account menu: the personal places one rarely needs from the rail. It
+ * opens from the header's avatar and from the name at the foot of the rail.
+ */
+export function AccountMenu({ placement = "header", compact = false }: { placement?: "header" | "rail"; compact?: boolean }) {
   const { t } = useTranslation();
   const pathname = usePathname();
   const { open, setOpen, box } = usePopover(pathname);
@@ -39,29 +42,43 @@ export function AccountMenu() {
     };
   }, []);
 
+  const face = auth?.username ? (
+    <UserAvatar username={auth.username} userId={auth.user_id} avatar={auth.avatar} role={auth.role} size={32} suppressTitle />
+  ) : (
+    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--avatar-line)] bg-[var(--accent)] text-[var(--primary-hover)]">
+      <UserRound size={16} strokeWidth={1.8} aria-hidden="true" />
+    </span>
+  );
+  const rail = placement === "rail";
+  // Without sign-in there is no name to show; the header's avatar still opens the menu.
+  if (rail && !auth?.username) return null;
+
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className={`relative ${rail && !compact ? "w-full" : ""}`}>
       <button
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t("Account menu") as string}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-9 items-center gap-1 rounded-full p-0.5 pr-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]"
+        className={rail && !compact
+          ? "flex w-full items-center gap-2.5 rounded-sm px-2 py-1.5 text-left transition-colors hover:bg-[var(--muted)]"
+          : "flex rounded-full transition-shadow hover:shadow-[0_0_0_3px_var(--muted)] aria-expanded:shadow-[0_0_0_3px_var(--ring-soft)]"}
       >
-        {auth?.username ? (
-          <UserAvatar username={auth.username} userId={auth.user_id} avatar={auth.avatar} role={auth.role} size={32} suppressTitle />
-        ) : (
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--accent)] text-[var(--primary)]">
-            <Settings size={16} strokeWidth={1.7} aria-hidden="true" />
+        {face}
+        {rail && !compact ? (
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[13px] font-semibold text-[var(--foreground)]">{auth?.username}</span>
+            <span className="block truncate text-[12px] text-[var(--muted-foreground)]">{t(auth?.role === "admin" ? "Administrator" : "Learner")}</span>
           </span>
-        )}
-        <ChevronDown size={13} strokeWidth={1.8} aria-hidden="true" className="max-md:hidden" />
+        ) : null}
       </button>
       {open ? (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2 flex w-64 flex-col gap-0.5 rounded-lg border border-[var(--border)] bg-[var(--popover)] p-2 shadow-[var(--shadow-raised)]"
+          className={`dt-popover-in absolute z-50 flex w-64 flex-col gap-0.5 rounded-md border border-[var(--border)] bg-[var(--popover)] p-1 shadow-[var(--shadow-raised)] ${
+            rail ? "bottom-full left-0 mb-2" : "right-0 top-full mt-2"
+          }`}
         >
           <ProfileLink />
           {ACCOUNT_LINKS.map((key) => (

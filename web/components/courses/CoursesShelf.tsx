@@ -23,7 +23,7 @@ import CourseDialog, { type StartingPoint } from "@/components/courses/CourseDia
 import { LearningCoursesLink } from "@/components/tasks/Courses";
 import { createCourse, deleteCourse, getCourseState, listCourses, updateCourse, type CourseState, type StudyCourse } from "@/lib/courses-api";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { present } from "@/components/courses/CourseNextStep";
 import { formatRelativeTime } from "@/lib/relative-time";
 import { listAllSessions, type SessionSummary } from "@/lib/session-api";
@@ -142,7 +142,7 @@ export default function CoursesShelf({ variant = "page" }: { variant?: "page" | 
   return (
     <section aria-labelledby="courses-shelf-title">
       {variant === "section" ? (
-        <h2 id="courses-shelf-title" className="mb-4 text-[24px] font-semibold leading-tight text-[var(--foreground)]">
+        <h2 id="courses-shelf-title" className="mb-4 text-[17px] font-semibold leading-tight text-[var(--foreground)]">
           {t("My subjects")}
         </h2>
       ) : (
@@ -399,7 +399,7 @@ function SubjectCard({
         {t("Conversations will not be deleted. They will move to Unclassified.")}
       </ConfirmDialog>
       {actionError && <p role="alert" className="text-[12px] text-[var(--destructive)]">{actionError}</p>}
-      <TutorFace kind={faceForKey(`subject:${course.id}`)} size={44} />
+      <ItemMark id={`subject:${course.id}`} size={44} />
       <div className="min-w-0">
         <h3 className="truncate text-[18px] font-semibold text-[var(--foreground)]">{course.name}</h3>
         <p className="mt-0.5 line-clamp-2 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
@@ -413,7 +413,7 @@ function SubjectCard({
             <span>{percent}%</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-[var(--muted)]" aria-hidden>
-            <div className="h-full rounded-full bg-[var(--success)]" style={{ width: `${percent}%` }} />
+            <div className="h-full rounded-full bg-[var(--brand)]" style={{ width: `${percent}%` }} />
           </div>
         </div>
       )}

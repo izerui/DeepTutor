@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { ChevronDown, ExternalLink, PenLine, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Modal from "@/components/common/Modal";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { PASS_STANDARDS, PassStandardControl } from "@/components/space/learning/PassStandardControl";
 import { BASELINE_INTERVALS } from "@/components/space/learning/ReviewTrail";
@@ -672,7 +672,7 @@ export default function SubjectOutline({
       ) : (
         <>
           <div className="flex gap-4 rounded-lg border border-[var(--border)] bg-[var(--card)] p-5">
-            <TutorFace kind={faceForKey(courseId)} size={56} />
+            <ItemMark id={courseId} size={56} />
             <div className="min-w-0">
               <p className="text-[22px] font-semibold leading-tight">{course?.name}</p>
               <p className="mt-1 text-[13px] text-[var(--muted-foreground)]">{course?.description || t("No goal written yet.")}</p>

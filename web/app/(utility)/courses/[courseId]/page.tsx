@@ -20,7 +20,7 @@ import {
 import { useTranslation } from "react-i18next";
 import CourseAssistantPanel from "@/components/courses/CourseAssistantPanel";
 import CourseConventions from "@/components/courses/CourseConventions";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { pageActionClass } from "@/components/layout/FeaturePage";
 import { useCourseStudySession } from "@/hooks/useCourseStudySession";
 import CourseDialog from "@/components/courses/CourseDialog";
@@ -404,7 +404,7 @@ export default function CourseDetailPage() {
             {t("My subjects")}
           </Link>
           <div className="mt-2 flex flex-wrap items-center gap-3">
-          <TutorFace kind={faceForKey(course.id)} size={40} />
+          <ItemMark id={course.id} size={40} />
           <div className="min-w-0 flex-1 basis-40">
             <div className="flex items-center gap-2">
               <h1 className="truncate text-[20px] font-semibold leading-tight text-[var(--foreground)]">

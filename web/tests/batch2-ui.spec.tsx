@@ -16,7 +16,7 @@ vi.mock("@/lib/workbench-api", () => ({
 }));
 vi.mock("@/components/catalog/MyListings", () => ({ MyListings: () => null }));
 vi.mock("@/hooks/useAuthStatus", () => ({ useAuthStatus: () => ({ isAdmin: false, loading: false }) }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
 
 import LearnerHome from "@/components/home/LearnerHome";
 import { LearnerCourses } from "@/components/tasks/Courses";

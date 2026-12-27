@@ -12,7 +12,7 @@ vi.mock("react-i18next", () => ({
       key.replace(/\{\{(\w+)\}\}/g, (_: string, name: string) => String(values?.[name] ?? "")),
   }),
 }));
-vi.mock("next/navigation", () => ({ useSearchParams: () => new URLSearchParams(search.value) }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useSearchParams: () => new URLSearchParams(search.value) }));
 vi.mock("@/lib/practice-sets-api", async () => ({
   ...(await vi.importActual<typeof import("@/lib/practice-sets-api")>("@/lib/practice-sets-api")),
   ...practice,

@@ -2,19 +2,17 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState, useTransition, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, useTransition, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import {
   BookOpen,
-  ChevronRight,
+  Check,
   Clock,
   FileText,
   Flag,
   GraduationCap,
   MessageCircleQuestion,
-  Play,
   Route,
   Target,
-  Upload,
   type LucideIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -22,103 +20,136 @@ import { useTranslation } from "react-i18next";
 import { useCapabilityAccess } from "@/components/access/CapabilityAccessContext";
 import { learningSurface } from "@/components/learning/surfaces";
 import { DESTINATIONS } from "@/components/layout/nav-model";
-import { useVisibleWays } from "@/components/layout/shell-state";
-import { PAGE_SECTION_TITLE_CLASS } from "@/components/layout/FeaturePage";
 import type { LearningActivity, LearningSources } from "@/lib/learning-dashboard";
 import { learningTodos } from "@/lib/learning-dashboard";
-import { bookRoute, LEARNING_HUB, MASTERY_HOME, practiceRoute, READING_HOME, READING_MATERIALS } from "@/lib/learning-routes";
+import { bookRoute, LEARNING_HUB, MASTERY_HOME, practiceRoute, READING_MATERIALS } from "@/lib/learning-routes";
 import { MASTERY_OPENING_SCOPE, masteryOpeningMessage, masterySessionRoute } from "@/lib/mastery-mode";
 import { setPendingPrompt } from "@/lib/pending-prompt";
 import { MASTERY_GOAL_SCOPE } from "@/lib/mastery-goal";
-import type { PracticeSummary } from "@/lib/practice-api";
+import { getPracticeAnalytics, type PracticeAnalytics, type PracticeSummary } from "@/lib/practice-api";
+import { formatRelativeTime } from "@/lib/relative-time";
+import { listSessions, type SessionSummary } from "@/lib/session-api";
 import type { AssignedTask } from "@/lib/tasks-api";
-import { assetPath, navigateTask, scopedUrl } from "@/lib/workspace-scope";
-
+import { getMyAiUsage, type AiUsage } from "@/lib/workbench-api";
+import { navigateTask, scopedUrl } from "@/lib/workspace-scope";
+import { Panel, Readout } from "@/shared/ui/Panel";
 
 const primaryLink =
-  "dt-action inline-flex min-h-10 items-center justify-center gap-2 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]";
+  "dt-action inline-flex h-10 items-center justify-center gap-2 rounded-sm bg-[var(--primary)] px-4 text-[14px] font-medium text-[var(--primary-foreground)] shadow-[var(--shadow-control)] hover:bg-[var(--primary-hover)]";
+const outlineLink =
+  "dt-action inline-flex h-10 items-center justify-center gap-2 rounded-sm border border-[var(--border)] bg-[var(--card)] px-4 text-[14px] font-medium shadow-[var(--shadow-control)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)]";
+const rowButton =
+  "inline-flex shrink-0 h-[30px] items-center justify-center whitespace-nowrap rounded-tag border px-2.5 text-[13px] font-medium shadow-[var(--shadow-control)]";
 
-/* ── Resume ─────────────────────────────────────────────────────────────── */
+/* ── Readout ────────────────────────────────────────────────────────────── */
 
-/**
- * "Pick up where you left off": the newest thing in progress, its place and
- * one button back into it (spec §2: the only button allowed to skip levels,
- * so it names its target). First visits get the question instead.
- */
+/** Where the learner stands, from their own practice record. A dash means the number could not be read. */
+export function DeskReadout({ practice, active, loading }: { practice: PracticeSummary | null; active: number; loading: boolean }) {
+  const { t } = useTranslation();
+  const [week, setWeek] = useState<PracticeAnalytics | null>(null);
+  useEffect(() => {
+    let alive = true;
+    getPracticeAnalytics("", 7, "*").then((next) => alive && setWeek(next)).catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  const reviews = week?.totals.reviews ?? 0;
+  const unit = t("questions unit") as string;
+  return (
+    <Readout
+      loading={loading}
+      cells={[
+        { key: "due", label: t("Due today"), value: practice?.due ?? "—", unit: practice ? unit : null, detail: practice?.overdue ? t("{{count}} overdue", { count: practice.overdue }) : t("Reviewed today: {{count}}", { count: practice?.reviewed_today ?? 0 }) },
+        { key: "wrong", label: t("Not right yet"), value: practice ? practice.open_mistakes ?? practice.mistakes : "—", unit: practice ? unit : null, detail: t("{{count}} new in 7 days", { count: week?.totals.mistakes ?? 0 }) },
+        { key: "active", label: t("In progress"), value: active, unit: t("items unit"), detail: t("Paths, books and material") },
+        { key: "answered", label: t("Answered in 7 days"), value: week ? week.totals.questions + reviews : "—", unit: week ? unit : null, detail: t("{{count}} of them reviews", { count: reviews }) },
+        { key: "right", label: t("Remembered in review"), value: reviews && week ? `${Math.round(((week.correct_reviews ?? 0) / reviews) * 100)}%` : "—", detail: reviews ? t("Last 7 days") : t("No reviews in 7 days") },
+        { key: "mastered", label: t("Mastered knowledge points"), value: week?.mastered_points ?? "—", unit: week?.mastered_points != null ? t("items unit") : null, detail: t("Across your paths") },
+      ]}
+    />
+  );
+}
+
+/* ── Continue ───────────────────────────────────────────────────────────── */
+
+/** "Pick up where you left off": the newest thing in progress and one button back into it. */
 export function DeskResume({ activity }: { activity: LearningActivity | null }) {
   const { t } = useTranslation();
   const surface = activity ? learningSurface(activity.kind) : null;
   const percent = activity?.progress ? Math.round(activity.progress * 100) : 0;
+  if (!activity || !surface) return null;
   return (
-    <section aria-labelledby="desk-title" data-testid="desk-resume" className="dt-desk-hero relative isolate overflow-hidden border-b border-[var(--border-soft)] pb-8">
-      {/* eslint-disable-next-line @next/next/no-img-element -- decorative art, sized by CSS */}
-      <img src={assetPath("/illustrations/summit.webp")} alt="" aria-hidden="true" className="dt-desk-art" />
-      <div className="relative max-w-[640px]">
-        {activity && surface ? (
-          <>
-            <p className="flex flex-wrap items-center gap-1.5 text-[14px] font-semibold text-[var(--primary)]">
-              {t("Pick up where you left off")}
-              <span aria-hidden="true">/</span>
-              {t(surface.title)}
-              {activity.workspaceName ? <span className="font-normal text-[var(--muted-foreground)]">· {activity.workspaceName}</span> : null}
-            </p>
-            <h1 id="desk-title" className="mt-2 break-words text-[28px] font-semibold leading-tight text-[var(--foreground)] md:text-[32px]">
-              {activity.title}
-            </h1>
-            {percent > 0 ? (
-              <div className="mt-3 flex max-w-[360px] items-center gap-3 text-[12px] text-[var(--muted-foreground)]">
-                <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-[var(--muted)]">
-                  <span className="block h-full rounded-full bg-[var(--primary)]" style={{ width: `${percent}%` }} />
-                </span>
-                {t("{{percent}}% done", { percent })}
-              </div>
-            ) : null}
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <Link href={activity.href} prefetch={false} className={primaryLink}>
-                <Play size={15} aria-hidden="true" />
-                {t("Continue learning")}
-              </Link>
-              <Link href={LEARNING_HUB} prefetch={false} className="inline-flex items-center gap-1 text-[14px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-                {t("Everything I am learning")}
-                <ChevronRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
-          </>
-        ) : (
-          <>
-            <h1 id="desk-title" className="text-[28px] font-semibold leading-tight text-[var(--foreground)] md:text-[28px]">
-              {t("What would you like to learn first?")}
-            </h1>
-            <p className="mt-2 text-[14px] text-[var(--muted-foreground)]">
-              {t("Name a topic, ask a question, or bring something to read. Each starts in the right place.")}
-            </p>
-          </>
-        )}
+    <Panel
+      headingId="desk-resume-title"
+      data-testid="desk-resume"
+      title={t("Pick up where you left off")}
+      action={<Link href={LEARNING_HUB} prefetch={false} className="dt-link">{t("Everything I am learning")}</Link>}
+    >
+      <p className="text-[12px] text-[var(--muted-foreground)]">
+        {t(surface.title)}
+        {activity.workspaceName ? ` · ${activity.workspaceName}` : ""}
+      </p>
+      <p className="mt-1.5 break-words text-[17px] font-semibold leading-snug">{activity.title}</p>
+      <div aria-hidden="true" className="mb-1.5 mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--muted)]">
+        <span className="block h-full rounded-full bg-[var(--brand)]" style={{ width: `${percent}%` }} />
       </div>
-    </section>
+      <p className="text-[12px] text-[var(--muted-foreground)]">{percent ? t("{{percent}}% done", { percent }) : t("Just started")}</p>
+      <Link href={activity.href} prefetch={false} className={`${primaryLink} mt-3.5 w-full`}>{t("Continue learning")}</Link>
+    </Panel>
   );
 }
 
-/* ── Ways to learn (phone) ──────────────────────────────────────────────── */
-
-/** The rail's "ways to learn", on the desk's first screen where the rail is a drawer (phones). */
-export function DeskWays() {
+/** How much AI is left today; nothing without a limit. */
+export function DeskUsage() {
   const { t } = useTranslation();
-  const ways = useVisibleWays();
-  if (!ways.length) return null;
+  const [usage, setUsage] = useState<AiUsage | null>(null);
+  useEffect(() => {
+    getMyAiUsage().then(setUsage).catch(() => setUsage(null));
+  }, []);
+  if (!usage?.limit || usage.remaining_percent == null) return null;
+  const used = Math.min(100, Math.max(0, 100 - usage.remaining_percent));
   return (
-    <nav aria-label={t("Ways to learn") as string} className="grid grid-cols-4 gap-1 border-b border-[var(--border-soft)] py-3 md:hidden">
-      {ways.map((key) => {
-        const entry = DESTINATIONS[key];
-        const Icon = entry.icon;
-        return (
-          <Link key={key} href={entry.href} prefetch={false} className="dt-nav-item flex min-h-16 flex-col items-center justify-center gap-1.5 rounded-sm text-center text-[12px] font-medium">
-            <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
-            <span className="leading-tight">{t(entry.label)}</span>
-          </Link>
-        );
-      })}
-    </nav>
+    <Panel title={t("Today's AI use")} headingId="desk-usage-title" data-testid="ai-usage">
+      <p className="text-[28px] font-semibold leading-tight tracking-[-0.025em]">{used}%</p>
+      <div aria-hidden="true" className="my-2 h-1.5 overflow-hidden rounded-full bg-[var(--muted)]">
+        <span className="block h-full rounded-full bg-[var(--brand)]" style={{ width: `${used}%` }} />
+      </div>
+      <p className={`text-[13px] ${usage.remaining_percent < 20 ? "text-[var(--warning)]" : "text-[var(--muted-foreground)]"}`}>
+        {usage.remaining_percent === 0
+          ? t("Today's AI usage is used up. Come back tomorrow.")
+          : t("AI left today: {{percent}}%", { percent: usage.remaining_percent })}
+      </p>
+    </Panel>
+  );
+}
+
+/** The last few conversations with the tutor. */
+export function DeskChats() {
+  const { t, i18n } = useTranslation();
+  const [rows, setRows] = useState<SessionSummary[]>([]);
+  useEffect(() => {
+    let alive = true;
+    listSessions(4, 0).then((next) => alive && setRows(next.slice(0, 4))).catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, []);
+  if (!rows.length) return null;
+  return (
+    <Panel title={t("Recently asked")} headingId="desk-chats-title"
+      action={<Link href={DESTINATIONS.chat.href} prefetch={false} className="dt-link">{t("All conversations")}</Link>}>
+      <ul className="divide-y divide-[var(--border-soft)]">
+        {rows.map((row) => (
+          <li key={row.session_id}>
+            <Link href={`/chat/${encodeURIComponent(row.session_id)}`} prefetch={false} className="group block py-2.5 first:pt-0">
+              <span className="block truncate text-[14px] font-medium group-hover:text-[var(--primary)]">{row.title || t("New Chat")}</span>
+              <span className="block text-[12px] text-[var(--muted-foreground)]">{formatRelativeTime(row.updated_at, i18n.language)}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Panel>
   );
 }
 
@@ -151,10 +182,11 @@ const INTENTS: Record<Intent, { icon: LucideIcon; label: string; placeholder: st
 };
 
 /**
- * One box, three ways to begin (spec §5 A). A topic becomes a mastery goal
- * (the new-goal dialog opens with it filled in), a question opens in Chat
- * ready to send, material goes to the reading library's upload. Each intent
- * keeps its own draft while the learner switches between them.
+ * One box, three ways to begin. A topic becomes a learning path (the new-goal
+ * dialog opens with it filled in), a question opens in Chat ready to send,
+ * material goes to the library's upload. Each keeps its own draft while the
+ * learner switches between them. It is the page's one solid button only when
+ * there is nothing to continue.
  */
 export function DeskStart({ heading }: { heading: boolean }) {
   const { t } = useTranslation();
@@ -188,85 +220,59 @@ export function DeskStart({ heading }: { heading: boolean }) {
   };
 
   return (
-    <section aria-labelledby="desk-start" data-testid="desk-start" className="min-w-0">
-      <h2 id="desk-start" className={heading ? `${PAGE_SECTION_TITLE_CLASS} mb-4` : "sr-only"}>{t("Start something new")}</h2>
-      <div role="tablist" aria-label={t("Start something new") as string} className="mb-3 flex flex-wrap gap-x-6 gap-y-1">
-        {(Object.keys(INTENTS) as Intent[]).map((key) => {
-          const Icon = INTENTS[key].icon;
-          const selected = key === intent;
-          return (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => setIntent(key)}
-              className={`flex min-h-9 items-center gap-1.5 border-b-2 text-[14px] font-medium transition-colors ${
-                selected ? "border-[var(--primary)] text-[var(--primary)]" : "border-transparent text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
-              }`}
-            >
-              <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
-              {t(INTENTS[key].label)}
-            </button>
-          );
-        })}
-      </div>
-      <form
-        onSubmit={submit}
-        className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 pb-3 pt-3.5 shadow-[var(--shadow-control)] transition-colors focus-within:border-[var(--primary)]"
-      >
+    <Panel
+      headingId="desk-start"
+      data-testid="desk-start"
+      title={t(heading ? "Start something new" : "What would you like to learn first?")}
+      action={
+        <div role="tablist" aria-label={t("Start something new") as string} className="dt-segment inline-flex gap-0.5 rounded-sm bg-muted p-[3px]">
+          {(Object.keys(INTENTS) as Intent[]).map((key) => {
+            const Icon = INTENTS[key].icon;
+            return (
+              <button key={key} type="button" role="tab" aria-selected={intent === key} onClick={() => setIntent(key)}
+                className={`inline-flex min-h-[30px] items-center gap-1.5 whitespace-nowrap px-2.5 text-[13px] font-medium transition-colors ${intent === key ? "text-foreground" : "text-[var(--muted-foreground)]"}`}>
+                <Icon size={14} strokeWidth={1.8} aria-hidden="true" className="max-sm:hidden" />
+                {t(INTENTS[key].label)}
+              </button>
+            );
+          })}
+        </div>
+      }
+    >
+      <form onSubmit={submit}>
         {intent === "material" ? (
-          <p className="min-h-[52px] text-[14px] leading-relaxed text-[var(--muted-foreground)]">
-            {t("Upload a PDF, an EPUB, a web page or a video, then read it with the tutor beside you.")}
+          <p className="min-h-11 text-[14px] leading-relaxed text-[var(--ink-secondary)]">
+            {t("Bring a PDF, a web page or a lecture, then read it with the tutor beside you.")}
           </p>
         ) : (
           <textarea
+            aria-label={t(spec.label) as string}
             rows={2}
-            value={text}
             disabled={!llm}
+            value={text}
             onChange={(event) => setDrafts((previous) => ({ ...previous, [intent]: event.target.value }))}
             onKeyDown={onKeyDown}
             placeholder={t(spec.placeholder) as string}
-            aria-label={t(spec.label) as string}
-            className="block min-h-[52px] w-full resize-none bg-transparent text-[16px] leading-relaxed text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
+            className="block w-full resize-none rounded-md border border-[var(--input)] bg-[var(--card)] px-3 py-2 text-[14px] leading-relaxed shadow-[var(--shadow-control)] placeholder:text-[var(--muted-foreground)] disabled:cursor-not-allowed"
           />
         )}
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          {intent === "material" ? (
-            <Link href={READING_HOME} prefetch={false} className="inline-flex min-h-9 items-center gap-1 rounded-sm px-2 text-[14px] text-[var(--muted-foreground)] hover:bg-[var(--surface-hover)] hover:text-[var(--foreground)]">
-              <BookOpen size={15} aria-hidden="true" />
-              {t("Open my library")}
-            </Link>
-          ) : null}
-          <button
-            type="submit"
-            disabled={!llm || opening || (intent !== "material" && !text.trim())}
-            aria-busy={opening || undefined}
-            className={`${primaryLink} ml-auto disabled:cursor-not-allowed`}
-          >
-            {intent === "material" ? <Upload size={15} aria-hidden="true" /> : null}
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          {llm ? spec.examples.map((key) => (
+            <button key={key} type="button" onClick={() => setDrafts((previous) => ({ ...previous, [intent]: t(key) as string }))}
+              className="h-[30px] rounded-tag border border-[var(--border-soft)] bg-[var(--surface-subtle)] px-2.5 text-[13px] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-hover)]">
+              {t(key)}
+            </button>
+          )) : (
+            <p className="text-[13px] text-[var(--muted-foreground)]">
+              {t("This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.")}
+            </p>
+          )}
+          <button type="submit" disabled={!llm || opening || (intent !== "material" && !text.trim())} className={`${heading ? outlineLink : primaryLink} ml-auto`}>
             {t(spec.action)}
-            {intent === "material" ? null : <ChevronRight size={15} aria-hidden="true" />}
           </button>
         </div>
       </form>
-      {!llm ? (
-        <p className="mt-2 text-[12px] text-[var(--muted-foreground)]">{t("This part uses AI, which is not on for your account yet. Ask your administrator to turn it on; it opens as soon as they do.")}</p>
-      ) : spec.examples.length ? (
-        <div className="mt-3 flex flex-wrap gap-2">
-          {spec.examples.map((key) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setDrafts((previous) => ({ ...previous, [intent]: t(key) as string }))}
-              className="dt-tag min-h-8 bg-[var(--muted)] px-2.5 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--primary)]"
-            >
-              {t(key)}
-            </button>
-          ))}
-        </div>
-      ) : null}
-    </section>
+    </Panel>
   );
 }
 
@@ -284,9 +290,9 @@ interface TodayRow {
 }
 
 const TONE: Record<TodayRow["tone"], string> = {
-  warn: "text-[var(--warning-foreground)]",
+  warn: "text-[var(--warning)]",
   bad: "text-[var(--destructive)]",
-  plain: "text-[var(--primary)]",
+  plain: "text-[var(--muted-foreground)]",
 };
 
 /**
@@ -299,90 +305,102 @@ export function DeskToday({
   sources,
   practice,
   assigned,
+  loading = false,
   onOpenTask,
 }: {
   sources: LearningSources;
   practice: PracticeSummary | null;
   assigned: AssignedTask[];
+  loading?: boolean;
   onOpenTask: (task: AssignedTask) => void;
 }) {
-  const { t, i18n } = useTranslation();
-  const rows: TodayRow[] = [];
-  const practiceHref = practiceRoute(undefined, "");
-  const due = practice?.due ?? 0;
-  const wrong = practice?.open_mistakes ?? 0;
-  if (due > 0) rows.push({ key: "due", icon: Clock, tone: "warn", title: t("{{count}} reviews due", { count: due }), detail: t("Practice"), action: t("Review"), href: practiceHref });
-  if (wrong > 0) rows.push({ key: "wrong", icon: Flag, tone: "bad", title: t("{{count}} questions still wrong", { count: wrong }), detail: t("Practice"), action: t("Correct"), href: practiceRoute(new URLSearchParams({ tab: "mistakes" }), "") });
-  const todos = learningTodos(sources);
-  for (const topic of todos.reviews.slice(0, 3)) {
-    const dueReviews = topic.reviews.filter((review) => review.due);
-    const workspace = topic.content_workspace_id || "";
-    rows.push({
-      key: `review:${workspace}:${topic.path_id}`,
-      icon: Route,
-      tone: "plain",
-      title: topic.name || topic.metadata.goal,
-      detail: `${t("Mastery Path")} · ${t("{{count}} reviews due", { count: dueReviews.length })}`,
-      action: t("Review"),
-      href: scopedUrl(masterySessionRoute(topic.path_id, "review", "", workspace), workspace),
-      onOpen: () =>
-        setPendingPrompt(
-          masteryOpeningMessage("review", t, { dueTitles: dueReviews.slice(0, 5).map((review) => review.knowledge_point_name) }),
-          MASTERY_OPENING_SCOPE,
-        ),
-    });
-  }
-  for (const task of assigned.filter((row) => row.state !== "completed" && row.state !== "closed").slice(0, 3)) {
-    rows.push({ key: `task:${task.key}`, icon: GraduationCap, tone: "plain", title: task.title, detail: t("From my courses"), action: t("Open"), onOpen: () => onOpenTask(task) });
-  }
-  for (const book of todos.books.filter((row) => row.status === "paused").slice(0, 2)) {
-    rows.push({
-      key: `book:${book.content_workspace_id || ""}:${book.id}`,
-      icon: BookOpen,
-      tone: "plain",
-      title: book.title,
-      detail: `${t("Books")} · ${t("Paused")}`,
-      action: t("Open"),
-      href: scopedUrl(bookRoute(book.id, null, ""), book.content_workspace_id || ""),
-    });
-  }
-  const date = new Intl.DateTimeFormat(i18n.language || undefined, { month: "long", day: "numeric", weekday: "long" }).format(new Date());
+  const { t } = useTranslation();
+  const rows = useMemo(() => {
+    const list: TodayRow[] = [];
+    const due = practice?.due ?? 0;
+    const wrong = practice?.open_mistakes ?? 0;
+    if (due > 0) list.push({ key: "due", icon: Clock, tone: "warn", title: t("{{count}} reviews due", { count: due }), detail: t("Mistake book"), action: t("Review"), href: practiceRoute(undefined, "") });
+    if (wrong > 0) list.push({ key: "wrong", icon: Flag, tone: "bad", title: t("{{count}} questions still wrong", { count: wrong }), detail: t("Mistake book"), action: t("Go through them"), href: practiceRoute(new URLSearchParams({ tab: "mistakes" }), "") });
+    const todos = learningTodos(sources);
+    for (const topic of todos.reviews.slice(0, 3)) {
+      const dueReviews = topic.reviews.filter((review) => review.due);
+      const workspace = topic.content_workspace_id || "";
+      list.push({
+        key: `review:${workspace}:${topic.path_id}`,
+        icon: Route,
+        tone: "plain",
+        title: topic.name || topic.metadata.goal,
+        detail: `${t("Mastery Path")} · ${t("{{count}} reviews due", { count: dueReviews.length })}`,
+        action: t("Review"),
+        href: scopedUrl(masterySessionRoute(topic.path_id, "review", "", workspace), workspace),
+        onOpen: () =>
+          setPendingPrompt(
+            masteryOpeningMessage("review", t, { dueTitles: dueReviews.slice(0, 5).map((review) => review.knowledge_point_name) }),
+            MASTERY_OPENING_SCOPE,
+          ),
+      });
+    }
+    for (const task of assigned.filter((row) => row.state !== "completed" && row.state !== "closed").slice(0, 3)) {
+      list.push({ key: `task:${task.key}`, icon: GraduationCap, tone: "plain", title: task.title, detail: t("From my courses"), action: t("Open"), onOpen: () => onOpenTask(task) });
+    }
+    for (const book of todos.books.filter((row) => row.status === "paused").slice(0, 2)) {
+      list.push({
+        key: `book:${book.content_workspace_id || ""}:${book.id}`,
+        icon: BookOpen,
+        tone: "plain",
+        title: book.title,
+        detail: `${t("Books")} · ${t("Paused")}`,
+        action: t("Open"),
+        href: scopedUrl(bookRoute(book.id, null, ""), book.content_workspace_id || ""),
+      });
+    }
+    return list;
+  }, [assigned, onOpenTask, practice, sources, t]);
 
   return (
-    <section aria-labelledby="desk-today" data-testid="home-today" className="min-w-0">
-      <div className="mb-2 flex items-center justify-between gap-3">
-        <h2 id="desk-today" className={PAGE_SECTION_TITLE_CLASS}>{t("Today")}</h2>
-        <Link href={DESTINATIONS.calendar.href} prefetch={false} className="text-[12px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">{date}</Link>
-      </div>
-      {rows.length === 0 ? (
-        <p className="border-y border-[var(--border-soft)] py-6 text-center text-[14px] text-[var(--muted-foreground)]">
-          {t("Nothing is due today.")}
-        </p>
+    <Panel
+      flush
+      headingId="desk-today"
+      data-testid="home-today"
+      title={t("Today's list")}
+      note={rows.length ? t("{{count}} to do", { count: rows.length }) : undefined}
+      action={<Link href={DESTINATIONS.calendar.href} prefetch={false} className="dt-link">{t("See it in the calendar")}</Link>}
+    >
+      {loading ? (
+        <div aria-busy="true" className="space-y-4 px-5 pb-5 pt-4">
+          {[56, 42, 48].map((width) => <span key={width} className="dt-sk block h-3" style={{ width: `${width}%` }} />)}
+        </div>
+      ) : rows.length === 0 ? (
+        <div className="flex flex-col items-center gap-1 px-5 py-10 text-center">
+          <span className="mb-2 flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--success-surface)] text-[var(--success)]"><Check size={20} strokeWidth={2} aria-hidden="true" /></span>
+          <p className="text-[15px] font-semibold">{t("Nothing is due today.")}</p>
+          <p className="text-[14px] text-[var(--muted-foreground)]">{t("Continue what you were learning, or start something new below.")}</p>
+        </div>
       ) : (
-        <ul className="divide-y divide-[var(--border-soft)] border-b border-[var(--border-soft)]">
-          {rows.map((row) => (
+        <ul className="mt-3 divide-y divide-[var(--border-soft)] border-t border-[var(--border-soft)]">
+          {rows.map((row, index) => (
             <li key={row.key}>
               <TodayLink row={row}>
-                <row.icon size={17} strokeWidth={1.8} aria-hidden="true" className={`shrink-0 ${TONE[row.tone]}`} />
+                <row.icon size={16} strokeWidth={1.8} aria-hidden="true" className={`shrink-0 ${TONE[row.tone]}`} />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-semibold text-[var(--foreground)]">{row.title}</span>
+                  <span className="block truncate text-[14px] font-medium">{row.title}</span>
                   <span className="block truncate text-[12px] text-[var(--muted-foreground)]">{row.detail}</span>
                 </span>
-                <span className="inline-flex shrink-0 items-center gap-0.5 text-[14px] text-[var(--ink-secondary)]">
+                <span className={`${rowButton} ${index === 0 ? "border-transparent bg-[var(--primary)] text-[var(--primary-foreground)] group-hover:bg-[var(--primary-hover)]" : "border-[var(--border)] bg-[var(--card)] group-hover:border-[var(--border-hover)]"}`}>
                   {row.action}
-                  <ChevronRight size={14} aria-hidden="true" />
                 </span>
               </TodayLink>
             </li>
           ))}
         </ul>
       )}
-    </section>
+    </Panel>
   );
 }
 
+/** The whole row opens it; the button at its end says what will happen. */
 function TodayLink({ row, children }: { row: TodayRow; children: ReactNode }) {
-  const shape = "flex min-h-[60px] w-full items-center gap-3 px-1 text-left transition-colors hover:bg-[var(--surface-hover)]";
+  const shape = "group flex min-h-[52px] w-full items-center gap-3 px-5 py-2 text-left transition-colors hover:bg-[var(--surface-hover)] max-sm:px-4";
   return row.href ? (
     <Link href={row.href} prefetch={false} onClick={row.onOpen} className={shape}>{children}</Link>
   ) : (

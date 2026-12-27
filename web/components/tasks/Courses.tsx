@@ -10,7 +10,7 @@ import { LoadingRows } from "@/shared/ui/LoadingRows";
 import { Skeleton } from "@/shared/ui/Skeleton";
 import { SourceBadge } from "@/components/common/SourceBadge";
 import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { catalogError, itemHref } from "@/components/catalog/catalog-format";
 import { AnnouncementsPanel } from "@/components/catalog/Announcements";
 import { leaveItem } from "@/lib/catalog-api";
@@ -132,7 +132,7 @@ export function CourseAuthorView({
                 <button type="button" onClick={() => { setSelected(course.id); setLesson(null); }}
                   aria-current={selected === course.id ? "page" : undefined}
                   className={`flex w-full items-center gap-3 rounded-sm px-3 py-2 text-left text-[14px] ${selected === course.id ? "dt-content-selected" : "hover:bg-muted"}`}>
-                  <TutorFace kind={faceForKey(`course:${course.id}`)} size={36} />
+                  <ItemMark id={`course:${course.id}`} size={36} />
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-medium text-[var(--foreground)]">{course.title}</span>
                     <span className="text-[12px] text-[var(--muted-foreground)]">
@@ -262,7 +262,7 @@ function CourseEditor({
       {course.status === "published" && (
         // Prototype courses.html: "课程编辑 / 学习报告" at the top of a published course.
         <nav aria-label={t("Course views")} className={SEGMENT_TRACK_CLASS}>
-          <Link href={`/tasks?tab=courses&edit=${encodeURIComponent(course.id)}`} aria-current="page" className={segmentTabClass(true)}>
+          <Link href={`/mine?edit=${encodeURIComponent(course.id)}`} aria-current="page" className={segmentTabClass(true)}>
             {t("Course editing")}
           </Link>
           {/* Platform batch 3 §1: how its learners are doing. */}
@@ -492,7 +492,7 @@ export function LearnerCourses({
               className={`flex w-full min-w-0 items-start gap-3 rounded-lg border-l-[3px] px-3 py-2.5 text-left transition-colors ${
                 current ? "border-[var(--primary)] bg-[var(--selected)]" : "border-transparent hover:bg-[var(--muted)]"
               }`}>
-              <TutorFace kind={faceForKey(`course:${course.id}`)} size={36} />
+              <ItemMark id={`course:${course.id}`} size={36} />
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">{course.title}</span>
                 <span className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
@@ -506,7 +506,7 @@ export function LearnerCourses({
                   {!course.unavailable && course.unlisted && <WithdrawnBadge unavailable={null} />}
                 </span>
                 <span className="mt-1.5 block h-1 overflow-hidden rounded-full bg-[var(--muted)]" aria-hidden>
-                  <span className="block h-full rounded-full bg-[var(--success)]"
+                  <span className="block h-full rounded-full bg-[var(--brand)]"
                     style={{ width: `${course.tasks.length ? Math.round((done / course.tasks.length) * 100) : 0}%` }} />
                 </span>
               </span>
@@ -522,7 +522,7 @@ export function LearnerCourses({
           <SourceBadge provenance={active.provenance} />
           <span className="ml-auto flex items-center gap-3">
             <span className="hidden h-1.5 w-28 overflow-hidden rounded-full bg-[var(--muted)] sm:block" aria-hidden>
-              <span className="block h-full rounded-full bg-[var(--success)]"
+              <span className="block h-full rounded-full bg-[var(--brand)]"
                 style={{ width: `${active.tasks.length ? Math.round((activeDone / active.tasks.length) * 100) : 0}%` }} />
             </span>
             {!active.unavailable && (

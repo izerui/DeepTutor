@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import { joinItem, type CatalogEntry } from "@/lib/catalog-api";
 import { formatRelativeTime } from "@/lib/relative-time";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 
 import { authorHref, authorLabel, catalogError, itemHref, kindLabel, studyHref } from "./catalog-format";
 import { FavoriteButton } from "./FavoriteButton";
@@ -70,7 +70,7 @@ export function ItemCard({
   return (
     <div className="dt-lift relative flex min-w-0 flex-col gap-2.5 rounded-lg border border-[var(--border-soft)] bg-card p-5" data-testid="market-card">
       <span className="flex items-center gap-1.5 pr-7 text-[12px] text-[var(--muted-foreground)]">
-        <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={40} />
+        <ItemMark id={`${entry.kind}:${entry.id}`} size={40} />
         <Icon size={13} aria-hidden className="shrink-0" />
         {kindLabel(entry.kind, t)}
         {entry.updated && (
@@ -150,7 +150,7 @@ export function ItemCard({
 }
 
 /** Prototype catalog.js `MK_ACT`: the card's join button says what joining does for this kind. */
-function joinLabel(kind: CatalogEntry["kind"], t: (key: string) => string): string {
+export function joinLabel(kind: CatalogEntry["kind"], t: (key: string) => string): string {
   switch (kind) {
     case "practice_set":
       return t("Join practice set");

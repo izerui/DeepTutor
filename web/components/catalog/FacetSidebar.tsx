@@ -1,13 +1,13 @@
 "use client";
 
-import { ChevronDown, ChevronRight, Filter, X } from "lucide-react";
+import { ChevronDown, ChevronRight, X } from "lucide-react";
 import { Fragment, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CATALOG_KINDS, type MarketFacets, type MarketQuery, type Taxonomy } from "@/lib/catalog-api";
 
 import { kindLabel } from "./catalog-format";
-import { clearConditions, hasConditions, removeValue, toggleValue, type FacetKey } from "./market-query";
+import { clearConditions, removeValue, toggleValue, type FacetKey } from "./market-query";
 import { pickName, subjectLabel, type TaxonomyIndexEntry } from "./useTaxonomy";
 
 const TOP_TAGS = 20;
@@ -26,8 +26,8 @@ function Option({ on, label, count, onToggle }: { on: boolean; label: string; co
 
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <fieldset className="min-w-0 border-t border-[var(--border-soft)] pb-1 pt-2.5">
-      <legend className="float-left mb-[7px] w-full text-[12px] text-[var(--muted-foreground)]">{title}</legend>
+    <fieldset className="min-w-0">
+      <legend className="float-left mb-[7px] w-full text-[12px] font-medium text-[var(--muted-foreground)]">{title}</legend>
       <div className="clear-left flex flex-wrap gap-1.5">{children}</div>
     </fieldset>
   );
@@ -110,17 +110,7 @@ export function FacetSidebar({
   const stageOptions = stages.filter((s) => has("stage", s.id) || count(facets?.stages, s.id) > 0);
 
   return (
-    <aside aria-label={t("Filters")} className="rounded-lg border border-[var(--border)] bg-[var(--card)] px-4 pb-4 pt-3.5 shadow-none" data-testid="facet-sidebar">
-      <div className="flex items-center gap-2 pb-2 pt-0.5 font-semibold text-[var(--foreground)]">
-        <Filter size={16} strokeWidth={1.8} aria-hidden />
-        {t("Filters")}
-        {hasConditions(query) && (
-          <button type="button" className="ml-auto text-[12px] font-normal text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline"
-            onClick={() => onChange(clearConditions(query))}>
-            {t("Clear filters")}
-          </button>
-        )}
-      </div>
+    <aside aria-label={t("Filters")} className="grid gap-x-6 gap-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-4 shadow-[var(--shadow-card)] sm:grid-cols-2 xl:grid-cols-3" data-testid="facet-sidebar">
       {stageOptions.length > 0 && (
       <Group title={t("Stage")}>
         {stageOptions
@@ -248,16 +238,16 @@ export function ActiveFilters({
   return (
     <div className="flex flex-wrap items-center gap-1.5" data-testid="active-filters">
       {chips.map((chip) => (
-        <span key={`${chip.key}:${chip.value}`} className="inline-flex items-center gap-1 rounded-full bg-[var(--muted)] px-2.5 py-0.5 text-[12px]">
+        <span key={`${chip.key}:${chip.value}`} className="dt-popover-in inline-flex h-[30px] items-center gap-1 rounded-full border border-[var(--border)] bg-[var(--card)] pl-3 pr-1 text-[13px]">
           {chip.label}
           <button type="button" aria-label={t("Remove filter {{name}}", { name: chip.label })}
-            className="text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+            className="flex h-6 w-6 items-center justify-center rounded-full text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
             onClick={() => onChange(chip.key === "q" ? { ...query, q: "", page: 1 } : removeValue(query, chip.key, chip.value))}>
             <X size={11} />
           </button>
         </span>
       ))}
-      <button type="button" className="text-[12px] text-[var(--primary)] hover:underline" onClick={() => onChange(clearConditions(query))}>
+      <button type="button" className="h-[30px] rounded-tag px-2 text-[13px] font-medium text-[var(--primary)] hover:bg-[var(--accent)]" onClick={() => onChange(clearConditions(query))}>
         {t("Clear all")}
       </button>
     </div>

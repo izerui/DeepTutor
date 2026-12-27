@@ -6,6 +6,7 @@ import PageCustomizeDialog from '@/components/customization/PageCustomizeDialog'
 import { DEFAULT_PAGE_CUSTOMIZATION, type PageCustomization } from '@/lib/page-customization'
 import StarterSuggestions from '@/components/chat/home/StarterSuggestions'
 import { AppRail } from '@/components/layout/AppRail'
+import { AreaTabs } from '@/components/layout/AreaTabs'
 
 initI18n('en')
 const harness = vi.hoisted(() => ({
@@ -130,20 +131,20 @@ it('uses custom starting prompts literally and hides an empty category', async (
   expect(prefill).toHaveBeenCalledWith('Private customized content')
   expect(pick).not.toHaveBeenCalled()
 })
-it('hides the selected way to learn from the rail while keeping the other entry points', () => {
-  harness.value!.learning.hidden_features = ['mastery']
-  render(<AppRail compact={false} canExpand />)
-  expect(screen.queryByRole('link', { name: 'Mastery Path' })).not.toBeInTheDocument()
+it('drops a hidden way to learn from the rail and from its area, and keeps the rest', () => {
+  harness.value!.learning.hidden_features = ['mastery', 'practice']
+  render(<><AppRail compact={false} canExpand /><AreaTabs area="learning" /></>)
+  expect(screen.queryByRole('link', { name: 'Mistake book' })).toBeNull()
+  expect(screen.queryByRole('link', { name: 'Learning path' })).toBeNull()
   expect(screen.getByRole('link', { name: 'Books' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'Learning market' })).toHaveAttribute('href', '/market')
 })
-it('keeps areas and a way to restore choices when every way to learn is hidden', () => {
+it('keeps every area reachable when every way to learn is hidden', () => {
   // Older choices could hide the market and courses; those are areas now and stay.
   harness.value!.learning.hidden_features = ['books', 'mastery', 'practice', 'reading', 'market', 'courses']
   render(<AppRail compact={false} canExpand />)
-  for (const name of ['Books', 'Mastery Path', 'Practice', 'Immersive Reading'])
-    expect(screen.queryByRole('link', { name })).toBeNull()
   expect(screen.getByRole('link', { name: 'Learning market' })).toBeInTheDocument()
   expect(screen.getByRole('link', { name: 'My learning' })).toBeInTheDocument()
-  expect(screen.getByRole('button', { name: 'Customize page' })).toBeInTheDocument()
+  // With reading material hidden the library opens on the notebooks.
+  expect(screen.getByRole('link', { name: 'Library' })).toHaveAttribute('href', '/notebooks')
 })

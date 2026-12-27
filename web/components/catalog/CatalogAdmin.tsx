@@ -1,7 +1,7 @@
 "use client";
 
-import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
-import { ArrowDown, ArrowLeft, ArrowUp } from "lucide-react";
+import { PageContainer } from "@/components/layout/FeaturePage";
+import { ArrowDown, ArrowUp } from "lucide-react";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -407,19 +407,12 @@ export function TagAdmin() {
 export default function CatalogAdmin() {
   const { t } = useTranslation();
   return (
-    <div className="h-full overflow-y-auto bg-[var(--background)] px-6 py-7 md:px-9 lg:py-9 [scrollbar-gutter:stable]">
-      <div className="space-y-8">
-        <div>
-          <Link href="/" className="mb-4 inline-flex items-center gap-1.5 text-sm md:hidden text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-            <ArrowLeft size={16} />
-            {t("Back")}
-          </Link>
-          <AdminNav />
-          <h1 className={PAGE_TITLE_CLASS}>{t("Classification and tags")}</h1>
-        </div>
+    <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]">
+      <PageContainer className="space-y-8">
+        <AdminNav />
         <TaxonomyAdmin />
         <TagAdmin />
-      </div>
+      </PageContainer>
     </div>
   );
 }

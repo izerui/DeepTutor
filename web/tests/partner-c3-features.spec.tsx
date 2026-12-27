@@ -19,7 +19,7 @@ const api = vi.hoisted(() => ({
 }))
 const chatProps = vi.hoisted(() => ({ last: null as null | Record<string, unknown> }))
 
-vi.mock('next/navigation', () => ({
+vi.mock('next/navigation', () => ({ usePathname: () => '/',
   useParams: () => ({ partnerId: 'ada' }),
   useSearchParams: () => new URLSearchParams(),
   useRouter: () => ({ replace: vi.fn(), push: vi.fn() }),

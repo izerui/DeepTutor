@@ -6,8 +6,8 @@ import * as api from "@/lib/practice-api";
 import * as sets from "@/lib/practice-sets-api";
 import type { NotebookEntry } from "@/lib/notebook-api";
 
-// The practice page (prototype practice.html): a sidebar of five parts with
-// their counts, the scope and import; today's review opens on the first question.
+// The mistake book (prototype mistakes.html): five tabs with their counts, the
+// scope and import; what is due opens on the first question.
 let query = "";
 const replace = vi.fn();
 vi.mock("next/navigation", () => ({
@@ -110,19 +110,19 @@ beforeEach(() => {
 
 it("shows the five parts with their counts and opens today's review on the first question", async () => {
   render(<PracticeRoutePage />);
-  const nav = await screen.findByRole("navigation", { name: "Practice" });
-  await waitFor(() => expect(within(nav).getByRole("button", { name: /Today's review\s*3/ })).toBeVisible());
-  expect(within(nav).getByRole("button", { name: /Question Bank\s*128/ })).toBeVisible();
+  const nav = await screen.findByRole("tablist", { name: "Mistake book" });
+  await waitFor(() => expect(within(nav).getByRole("tab", { name: /Due for review\s*3/ })).toBeVisible());
+  expect(within(nav).getByRole("tab", { name: /All questions\s*128/ })).toBeVisible();
   // The mistakes count is the open ones, not every question that was ever wrong.
-  expect(within(nav).getByRole("button", { name: /Mistakes\s*4/ })).toBeVisible();
-  expect(within(nav).getByRole("button", { name: /Practice sets\s*2/ })).toBeVisible();
-  expect(within(nav).getByRole("button", { name: "Practice analytics" })).toBeVisible();
+  expect(within(nav).getByRole("tab", { name: /Not right yet\s*4/ })).toBeVisible();
+  expect(within(nav).getByRole("tab", { name: /Practice sets\s*2/ })).toBeVisible();
+  expect(within(nav).getByRole("tab", { name: "Practice analytics" })).toBeVisible();
 
   expect(await screen.findByText("Find the limit of (1 + 2x)^(1/x)")).toBeVisible();
   expect(screen.getByText("Up next")).toBeVisible();
   expect(screen.getByText("Compare the infinitesimals")).toBeVisible();
   expect(await screen.findByText("Where this question came from")).toBeVisible();
-  expect(screen.getByText("Mastery Path · level 2")).toBeVisible();
+  expect(screen.getByText("Learning path · level 2")).toBeVisible();
   expect(screen.getByText("Today · review 2")).toBeVisible();
   // A wrong attempt in the history says why it was wrong.
   expect(screen.getByText("Took 1/x as a constant")).toBeVisible();
@@ -135,8 +135,8 @@ it("shows the five parts with their counts and opens today's review on the first
 
 it("switches parts through the address and opens mistakes on the open ones", async () => {
   render(<PracticeRoutePage />);
-  const nav = await screen.findByRole("navigation", { name: "Practice" });
-  fireEvent.click(within(nav).getByRole("button", { name: /Mistakes/ }));
+  const nav = await screen.findByRole("tablist", { name: "Mistake book" });
+  fireEvent.click(within(nav).getByRole("tab", { name: /Not right yet/ }));
   expect(replace).toHaveBeenLastCalledWith("/learning/practice?tab=mistakes", { scroll: false });
   query = "tab=mistakes";
   render(<PracticeRoutePage />);

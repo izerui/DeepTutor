@@ -8,7 +8,7 @@ import { useTranslation } from "react-i18next";
 
 import { PAGE_TITLE_CLASS, pageActionClass } from "@/components/layout/FeaturePage";
 import { MoreMenu } from "@/shared/ui/MoreMenu";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
   CATALOG_KINDS,
@@ -160,7 +160,7 @@ export default function ItemIntro() {
         {/* Prototype market-detail.html `.md-hero`: the same face as its market
             card, so the learner recognises what they clicked. */}
         <div className="flex min-w-0 items-start gap-4">
-        <TutorFace kind={faceForKey(`${item.kind}:${item.id}`)} size={72} />
+        <ItemMark id={`${item.kind}:${item.id}`} size={72} />
         <div className="min-w-0 flex-1 space-y-2">
           <p className="flex flex-wrap items-center gap-2 text-[12px] text-[var(--muted-foreground)]">
             <span>{kindLabel(item.kind, t)}</span>

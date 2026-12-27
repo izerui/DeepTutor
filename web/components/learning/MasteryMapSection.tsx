@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { InlineAlert } from "@/shared/ui/InlineAlert";
 import type { MapKnowledgePoint, MasteryTopic } from "@/lib/learning-api";
 import { MASTERY_HOME, masteryTopicRoute } from "@/lib/learning-routes";
@@ -80,13 +80,13 @@ export function MasteryMapSection({
   const mastered = points.filter((point) => point.status === "mastered").length;
   return (
     <section aria-label={t("Mastery path map")} className="mb-10">
-      <h2 id="mastery-map-title" className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[24px] font-semibold leading-tight text-[var(--foreground)]">
+      <h2 id="mastery-map-title" className="mb-3 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[17px] font-semibold leading-tight text-[var(--foreground)]">
         <span>{t("Mastery path map")}</span>
         {state === "loading" && (
-          <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">{t("Loading…")}</span>
+          <span className="text-[13px] font-normal text-[var(--muted-foreground)]">{t("Loading…")}</span>
         )}
         {state === "ready" && topics.length > 0 && (
-          <span className="font-sans text-[14px] font-normal text-[var(--muted-foreground)]">
+          <span className="text-[13px] font-normal text-[var(--muted-foreground)]">
             {t("{{count}} topics · {{mastered}} / {{total}} knowledge points mastered", {
               count: topics.length,
               mastered,
@@ -198,7 +198,7 @@ function MapRow({
     <div data-testid="mastery-map-row"
       className="grid items-center gap-x-6 gap-y-4 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] px-5 py-[18px] lg:grid-cols-[260px_minmax(0,1fr)_220px]">
       <div className="flex min-w-0 items-start gap-3">
-        <TutorFace kind={faceForKey(`path:${topic.path_id}`)} size={40} />
+        <ItemMark id={`path:${topic.path_id}`} size={40} />
         <div className="min-w-0">
           <p className="truncate text-[15px] font-semibold leading-snug text-[var(--foreground)]">{name}</p>
           {(topic.metadata.description || topic.metadata.goal) && (

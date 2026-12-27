@@ -17,7 +17,7 @@ vi.mock("@/lib/api", () => ({
   apiUrl: (url: string) => url,
   apiFetch: (...args: unknown[]) => mocks.fetch(...args),
 }));
-vi.mock("next/navigation", () => ({ useRouter: () => mocks.router }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => mocks.router }));
 function translate(key: string) {
   return key;
 }

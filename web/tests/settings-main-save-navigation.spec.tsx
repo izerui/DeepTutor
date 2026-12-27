@@ -48,11 +48,14 @@ it.each([null, true, false])(
         <p>Appearance settings</p>
       </SettingsMain>
     )
-    fireEvent.click(screen.getAllByRole('button', { name: 'Back to app' })[0])
+    // Any in-app link that leaves Settings waits for the answer first.
+    render(<a href="/learning?tab=x">My learning</a>)
+    fireEvent.click(screen.getByRole('link', { name: 'My learning' }))
+    expect(mocks.push).not.toHaveBeenCalled()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Save draft and return' }))
     })
-    if (result === true) expect(mocks.push).toHaveBeenCalledWith('/')
+    if (result === true) expect(mocks.push).toHaveBeenCalledWith('/learning?tab=x')
     else expect(mocks.push).not.toHaveBeenCalled()
     if (result === false) expect(screen.getByRole('alert')).toHaveTextContent('Current save failed')
     else expect(screen.queryByRole('alert')).toBeNull()

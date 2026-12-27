@@ -11,6 +11,7 @@ vi.mock("react-i18next", () => ({ useTranslation: () => ({ t, i18n: { language: 
 vi.mock("@/lib/tasks-api", () => api);
 vi.mock("@/lib/practice-api", () => ({
   getPracticeSummary: () => Promise.resolve({ due: 2, open_mistakes: 1 }),
+  getPracticeAnalytics: () => Promise.resolve({ totals: { questions: 0, mistakes: 0, reviews: 0 }, daily: [] }),
 }));
 vi.mock("@/lib/workbench-api", () => ({
   getMyAiUsage: vi.fn(() => Promise.resolve(null)),
@@ -19,7 +20,7 @@ vi.mock("@/lib/workbench-api", () => ({
 vi.mock("@/components/catalog/MyListings", () => ({ MyListings: () => null }));
 vi.mock("@/lib/notifications-api", () => notes);
 vi.mock("@/hooks/useAuthStatus", () => ({ useAuthStatus: () => ({ isAdmin: false, loading: false }) }));
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
 
 import LearnerHome from "@/components/home/LearnerHome";
 import { NotificationBell } from "@/components/notifications/NotificationBell";

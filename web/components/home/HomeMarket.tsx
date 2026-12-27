@@ -1,7 +1,6 @@
 "use client";
 
-import { ChevronRight, Search } from "lucide-react";
-import { PAGE_SECTION_TITLE_CLASS } from "@/components/layout/FeaturePage";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -9,8 +8,8 @@ import { useTranslation } from "react-i18next";
 
 import { authorLabel, catalogError, itemHref, kindLabel, studyHref } from "@/components/catalog/catalog-format";
 import { formatRating } from "@/components/catalog/Reviews";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
-import { primaryClass as primaryButton, actionClass as ghostButton } from "@/components/common/form-styles";
+import { Panel } from "@/shared/ui/Panel";
+import { actionClass as ghostButton } from "@/components/common/form-styles";
 import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { getCatalogItem, joinItem, type CatalogEntry } from "@/lib/catalog-api";
 
@@ -18,7 +17,8 @@ import { getCatalogItem, joinItem, type CatalogEntry } from "@/lib/catalog-api";
 export type HomeMarketEntry = Pick<CatalogEntry, "kind" | "id" | "title" | "author" | "author_role"> &
   Partial<Pick<CatalogEntry, "summary" | "learners" | "rating" | "rating_count" | "joined">>;
 
-const tag = "dt-tag bg-muted px-2 py-0.5 text-[12px] text-muted-foreground";
+const smallButton =
+  "dt-action inline-flex h-[30px] shrink-0 items-center rounded-tag border border-[var(--border)] bg-[var(--card)] px-2.5 text-[13px] font-medium hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)] disabled:cursor-not-allowed";
 
 function MarketTile({ entry, onJoined }: { entry: HomeMarketEntry; onJoined: () => void }) {
   const { t } = useTranslation();
@@ -52,36 +52,32 @@ function MarketTile({ entry, onJoined }: { entry: HomeMarketEntry; onJoined: () 
   };
 
   return (
-    <div className="dt-lift flex min-w-0 flex-col gap-2.5 rounded-lg border border-[var(--border-soft)] bg-card p-5" data-testid="home-market-card">
-      <div className="flex items-start justify-between gap-2">
-        <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={44} />
-        <span className="dt-tag border border-border px-2 py-0.5 text-[12px] text-muted-foreground">{kindLabel(entry.kind, t)}</span>
+    <li className="flex flex-wrap items-center gap-x-3 gap-y-2 px-5 py-3 transition-colors hover:bg-[var(--surface-hover)]" data-testid="home-market-card">
+      <div className="min-w-[220px] flex-1">
+        <p className="flex min-w-0 items-center gap-2">
+          <Link href={itemHref(entry.kind, entry.id)} className="truncate text-[14px] font-medium hover:text-[var(--primary)]">
+            {entry.title}
+          </Link>
+          <span className="dt-tag inline-flex h-[22px] shrink-0 items-center bg-[var(--muted)] px-2 text-[12px] font-medium">{kindLabel(entry.kind, t)}</span>
+        </p>
+        {entry.summary ? <p className="mt-0.5 truncate text-[13px] text-[var(--ink-secondary)]">{entry.summary}</p> : null}
+        <p className="mt-0.5 flex flex-wrap gap-x-3 text-[12px] text-[var(--muted-foreground)]">
+          <span>{authorLabel(entry, t)}</span>
+          {(entry.learners ?? 0) > 0 && <span>{t("{{count}} learners", { count: entry.learners })}</span>}
+          {rated && <span>★ {formatRating(entry.rating ?? 0)} ({entry.rating_count})</span>}
+        </p>
+        {error && <p role="alert" className="mt-1 text-[12px] text-destructive">{error}</p>}
       </div>
-      <Link href={itemHref(entry.kind, entry.id)} className="line-clamp-2 text-[18px] font-semibold leading-snug text-[var(--foreground)] hover:underline">
-        {entry.title}
-      </Link>
-      <span className="truncate text-[12px] text-[var(--muted-foreground)]">{authorLabel(entry, t)}</span>
-      <p className="line-clamp-2 min-h-[46px] text-[14px] leading-relaxed text-[var(--foreground)]/80">{entry.summary || ""}</p>
-      <div className="flex flex-wrap gap-1.5">
-        {(entry.learners ?? 0) > 0 && <span className={tag}>{t("{{count}} learners", { count: entry.learners })}</span>}
-        {rated && <span className={tag}>★ {formatRating(entry.rating ?? 0)} ({entry.rating_count})</span>}
-      </div>
-      <div className="mt-auto flex flex-wrap gap-1.5 pt-1">
-        {joined ? (
-          <button type="button" className={primaryButton} disabled={busy} onClick={study}>{t("Start learning")}</button>
-        ) : (
-          <button type="button" className={primaryButton} disabled={busy} onClick={join}>{t("Join")}</button>
-        )}
-        <Link href={itemHref(entry.kind, entry.id)} className={ghostButton}>{t("Details")}</Link>
-      </div>
-      {error && <p role="alert" className="text-[12px] text-destructive">{error}</p>}
-    </div>
+      <button type="button" className={smallButton} disabled={busy} onClick={joined ? study : join}>
+        {t(joined ? "Start learning" : "Join")}
+      </button>
+    </li>
   );
 }
 
-/** The prototype's "New in the learning market": a heading, a kind filter, a search that goes to the
- *  market, and the newest listings as cards. Shown even when nothing is new, with a way into the market. */
-export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJoined: () => void }) {
+/** What is new in the learning market: a kind filter, a search that goes to the market, and the
+ *  newest listings as rows. Shown even when nothing is new, with a way into the market. */
+export function HomeMarket({ items, loading = false, onJoined }: { items: HomeMarketEntry[]; loading?: boolean; onJoined: () => void }) {
   const { t } = useTranslation();
   const router = useRouter();
   const [kind, setKind] = useState("");
@@ -95,16 +91,9 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
   const shown = kind ? items.filter((item) => item.kind === kind) : items;
 
   return (
-    <section aria-labelledby="home-market" className="space-y-4" data-testid="home-market">
-      <div className="flex items-center justify-between gap-3">
-        <h2 id="home-market" className={PAGE_SECTION_TITLE_CLASS}>{t("New in the learning market")}</h2>
-        <Link href="/market" prefetch={false} className="inline-flex items-center gap-1 text-[14px] text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
-          {t("Learning market")}
-          <ChevronRight size={14} aria-hidden="true" />
-        </Link>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2">
+    <Panel flush headingId="home-market" data-testid="home-market" title={t("New in the learning market")}
+      action={<Link href="/market" prefetch={false} className="dt-link">{t("Learning market")}</Link>}>
+      <div className="flex flex-wrap items-center gap-2 px-5 py-3">
         {kinds.length > 0 && (
           <SegmentedTabs
             ariaLabel={t("Filter by kind")}
@@ -125,26 +114,30 @@ export function HomeMarket({ items, onJoined }: { items: HomeMarketEntry[]; onJo
           <Search size={16} aria-hidden className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} aria-label={t("Search courses, books and practice sets")}
             placeholder={t("Search courses, books and practice sets")}
-            className="h-9 w-full rounded-sm border border-border bg-card pl-9 pr-3 text-[14px] outline-none focus:border-ring" />
+            className="h-9 w-full rounded-sm border border-border bg-card pl-9 pr-3 text-[14px] shadow-[var(--shadow-control)] outline-none" />
         </form>
       </div>
 
-      {items.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-[var(--border)] px-6 py-10 text-center" data-testid="home-market-empty">
+      {loading ? (
+        <div aria-busy="true" className="space-y-4 px-5 pb-5">
+          {[60, 44, 52].map((width) => <span key={width} className="dt-sk block h-3" style={{ width: `${width}%` }} />)}
+        </div>
+      ) : items.length === 0 ? (
+        <div className="border-t border-[var(--border-soft)] px-6 py-10 text-center" data-testid="home-market-empty">
           <p className="text-[14px] text-[var(--muted-foreground)]">{t("Nothing new in the learning market yet.")}</p>
           <Link href="/market" className={`${ghostButton} mt-3`}>{t("Go to the learning market")}</Link>
         </div>
       ) : shown.length === 0 ? (
-        <p className="rounded-lg border border-dashed border-[var(--border)] px-6 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
+        <p className="border-t border-[var(--border-soft)] px-6 py-8 text-center text-[14px] text-[var(--muted-foreground)]">
           {t("Nothing of this kind yet.")}
         </p>
       ) : (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4">
+        <ul className="divide-y divide-[var(--border-soft)] border-t border-[var(--border-soft)]">
           {shown.map((entry) => (
             <MarketTile key={`${entry.kind}:${entry.id}`} entry={entry} onJoined={onJoined} />
           ))}
-        </div>
+        </ul>
       )}
-    </section>
+    </Panel>
   );
 }

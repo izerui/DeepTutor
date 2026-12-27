@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { DownloadButton } from "@/components/common/DownloadButton";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { PageHeader, PAGE_TITLE_CLASS, SEGMENT_TRACK_CLASS, pageActionClass, segmentTabClass } from "@/components/layout/FeaturePage";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
@@ -39,7 +39,7 @@ function when(seconds: number | null | undefined, never: string): string {
  * An administrator, who only reads the report, goes back to the intro page.
  */
 const backHref = (kind: ReportKind, id: string, admin: boolean) =>
-  kind === "course" && !admin ? "/tasks?tab=courses" : itemHref(kind, id);
+  kind === "course" && !admin ? "/mine" : itemHref(kind, id);
 
 /**
  * A practice set opened from a report; from a course's report it carries the
@@ -127,7 +127,7 @@ export function ReportIndex() {
           <p className="max-w-md text-[14px] text-[var(--muted-foreground)]">
             {t("List a course or Mastery Path you made in the learning market. Once people join, their progress shows here.")}
           </p>
-          <Link href="/tasks?tab=courses" className={`${pageActionClass("secondary")} mt-2`}>{t("Go to my courses")}</Link>
+          <Link href="/mine" className={`${pageActionClass("secondary")} mt-2`}>{t("Go to my courses")}</Link>
         </div>
       ) : (
         <ul className="divide-y divide-[var(--border)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--card)]">
@@ -135,7 +135,7 @@ export function ReportIndex() {
             <li key={`${entry.kind}:${entry.id}`}>
               <Link href={reportHref(entry)} data-testid="report-index-row"
                 className="flex flex-wrap items-center gap-3.5 px-4 py-3.5 transition-colors hover:bg-[var(--secondary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--ring)]">
-                <TutorFace kind={faceForKey(`${entry.kind}:${entry.id}`)} size={36} />
+                <ItemMark id={`${entry.kind}:${entry.id}`} size={36} />
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                   <span className="truncate text-[15px] font-semibold text-[var(--foreground)]">{entry.title}</span>
                   <span className="text-[13px] text-[var(--muted-foreground)]">
@@ -205,7 +205,7 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
         // Prototype courses.html: "课程编辑 / 学习报告" on both views of one's course.
         <div>
         <nav aria-label={t("Course views")} className={SEGMENT_TRACK_CLASS}>
-          <Link href={`/tasks?tab=courses&edit=${encodeURIComponent(report.id)}`} className={segmentTabClass(false)}>
+          <Link href={`/mine?edit=${encodeURIComponent(report.id)}`} className={segmentTabClass(false)}>
             {t("Course editing")}
           </Link>
           <Link href={`/reports?kind=course&id=${encodeURIComponent(report.id)}`} aria-current="page" className={segmentTabClass(true)}>

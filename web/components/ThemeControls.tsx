@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { Moon, Sun } from "lucide-react";
+import { Monitor, Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Tooltip from "@/shared/ui/Tooltip";
 import {
@@ -28,16 +28,21 @@ export function ThemePicker() {
   );
 }
 
+const NEXT: Record<ThemeMode, ThemeMode> = { system: "light", light: "dark", dark: "system" };
+const NAME: Record<ThemeMode, string> = { system: "System default", light: "Light", dark: "Dark" };
+
+/** Cycles system → light → dark. The new colours spread out from the button. */
 export function ThemeToggle() {
   const { t } = useTranslation();
-  const active = useSyncExternalStore(subscribeToThemeChanges, () => resolveTheme(mode()), () => "light");
-  const label = `${t("Theme")}: ${active === "dark" ? t("Light") : t("Dark")}`;
+  const selected = useSyncExternalStore(subscribeToThemeChanges, mode, (): ThemeMode => "system");
+  const next = NEXT[selected];
+  const label = `${t("Theme")}: ${t(NAME[selected])}`;
   return (
-    <Tooltip label={label}>
-    <button type="button" className="dt-theme-toggle" aria-label={label}
+    <Tooltip label={label} description={t("Switch to {{name}}", { name: t(NAME[next]) }) as string}>
+    <button type="button" className="dt-theme-toggle" data-mode={selected} aria-label={label}
       onClick={event => {
-        const next = active === "dark" ? "light" : "dark";
-        if (!document.startViewTransition || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+        const still = resolveTheme(next) === resolveTheme(selected);
+        if (still || !document.startViewTransition || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
           setTheme(next);
           return;
         }
@@ -47,11 +52,11 @@ export function ThemeToggle() {
         document.startViewTransition(() => setTheme(next)).ready.then(() => {
           document.documentElement.animate(
             { clipPath: [0, radius].map(r => `circle(${r}px at ${x}px ${y}px)`) },
-            { duration: 380, easing: "ease-out", pseudoElement: "::view-transition-new(root)" },
+            { duration: 550, easing: "cubic-bezier(.4,0,.2,1)", pseudoElement: "::view-transition-new(root)" },
           );
         }).catch(() => { /* Rapid changes may skip a transition. */ });
       }}>
-      <Sun size={18} aria-hidden /><Moon size={18} aria-hidden />
+      <Monitor size={16} strokeWidth={1.8} aria-hidden /><Sun size={16} strokeWidth={1.8} aria-hidden /><Moon size={16} strokeWidth={1.8} aria-hidden />
     </button>
     </Tooltip>
   );

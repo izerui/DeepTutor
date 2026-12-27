@@ -6,7 +6,7 @@ const fixture = vi.hoisted(() => ({
   courses: vi.fn(),
   query: new URLSearchParams('course=course-one&record=favorite&dt_workspace=research'),
 }))
-vi.mock('next/navigation', () => ({
+vi.mock('next/navigation', () => ({ usePathname: () => '/',
   useParams: () => ({ notebookId: 'source' }),
   useSearchParams: () => fixture.query,
 }))

@@ -11,7 +11,7 @@ vi.mock('@/lib/api', () => ({
   apiUrl: (s: string) => s,
   apiFetch: (...args: unknown[]) => mocks.fetch(...args),
 }))
-vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }))
+vi.mock('next/navigation', () => ({ usePathname: () => '/', useRouter: () => ({ push: vi.fn() }) }))
 vi.mock('react-i18next', () => ({
   useTranslation: () => ({ t: mocks.t }),
 }))

@@ -10,7 +10,7 @@ import { practiceMarkdown } from "@/lib/practice-content";
 
 let query = "course=course-a&view=mistakes";
 const replace = vi.fn();
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useSearchParams: () => new URLSearchParams(query),
   useRouter: () => ({ replace }),
 }));
@@ -198,7 +198,7 @@ it("keeps legacy Partner notebook entries readable without a synthetic chat link
 
 it("switches metrics and charts without losing course scope and exposes exact daily values", async () => {
   const { rerender } = render(<PracticeInsights courseId="course-a" revision={0} />);
-  await screen.findByText("Mastery Path");
+  await screen.findByText("Learning path");
   fireEvent.click(screen.getByRole("button", { name: /New mistakes/ }));
   expect(replace.mock.calls.at(-1)?.[0]).toContain(
     "course=course-a&view=mistakes&stats_metric=mistakes"
@@ -219,7 +219,7 @@ it("shows an error and permits retry instead of presenting failed data as zero",
   render(<PracticeInsights courseId="course-a" revision={0} />);
   expect(await screen.findByRole("alert")).toHaveTextContent("Offline");
   fireEvent.click(screen.getByRole("button", { name: "Retry" }));
-  await screen.findByText("Mastery Path");
+  await screen.findByText("Learning path");
   expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 });
 

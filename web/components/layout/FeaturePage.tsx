@@ -1,15 +1,12 @@
 import type { ComponentPropsWithRef, ReactNode, Ref, UIEventHandler } from 'react'
 
-/** Feature page standard, based on Personalized Learning:
- * - Fills its area like the learning market (DESIGN.md「宽屏」): no max width,
- *   horizontal gutters 24px, 36px from 768px. Forms and prose keep their own
- *   reading width inside it.
- * - Vertical padding 28px, 36px from 1024px; 24px from header to content.
- * - Serif page title 27px / 30px at 640px of usable content; no title icon.
- * - Sans description 12.5px, section label 13.5px; one h1 per page.
- * - Actions stack below the title under 640px of content and wrap in order.
- * - Grids share 520 / 800 / 1040px container breakpoints and a 12px gap.
- * - Readers, editors and chats retain pane-specific working toolbars.
+/** Page frame (DESIGN.md「Layout」):
+ * - Content is centred at 1520px at most, with 16px / 20px / 24px gutters.
+ *   Forms and prose keep their own reading width inside it.
+ * - Title 24px (22px under 640px of content); one h1 per page. The pages of
+ *   one area share its title and switch with tabs (AREA_TABS).
+ * - Actions sit at the end of the title row and wrap below it when narrow.
+ * - Readers, editors and chats keep their own pane toolbars.
  * Use FeaturePage once per scrolling page, or PageContainer inside an
  * existing scroller. Child components must not add another page gutter.
  */
@@ -23,7 +20,7 @@ export function PageContainer({
     <div
       {...props}
       data-page-container
-      className={`dt-page-container w-full min-w-0 px-6 md:px-9 ${spacing === 'page' ? 'py-7 lg:py-9' : 'py-3'} ${className}`}
+      className={`dt-page-container mx-auto w-full min-w-0 max-w-[1568px] px-4 md:px-5 lg:px-6 ${spacing === 'page' ? 'pb-12 pt-4 md:pt-5' : 'py-3'} ${className}`}
     >
       {children}
     </div>
@@ -53,52 +50,15 @@ export function FeaturePage({
   )
 }
 
-export const PAGE_TITLE_CLASS = 'dt-page-title min-w-0 break-words font-semibold leading-tight text-[var(--foreground)]'
-export const PAGE_DESCRIPTION_CLASS = 'mt-2 max-w-2xl text-[14px] leading-relaxed text-[var(--muted-foreground)]'
-export const PAGE_SECTION_TITLE_CLASS = ' text-[18px] font-semibold text-[var(--foreground)]'
 
-/** No decorative title icon or divider. Icons belong to cards and actions.
- * Secondary sections use h2 so a feature page always has one main heading.
- */
-export function PageHeader({
-  title,
-  description,
-  action,
-  meta,
-  level = 1,
-  titleId,
-  headingTour,
-}: {
-  title: ReactNode
-  description?: ReactNode
-  action?: ReactNode
-  meta?: ReactNode
-  level?: 1 | 2
-  titleId?: string
-  headingTour?: string
-}) {
-  const Heading = level === 1 ? 'h1' : 'h2'
-  return (
-    <header data-page-header className="dt-page-header mb-6 flex min-w-0 flex-col gap-4">
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-center gap-2.5">
-          <Heading id={titleId} data-tour={headingTour} className={level === 1 ? PAGE_TITLE_CLASS : PAGE_SECTION_TITLE_CLASS}>
-            {title}
-          </Heading>
-          {meta}
-        </div>
-        {description && <p className={PAGE_DESCRIPTION_CLASS}>{description}</p>}
-      </div>
-      {action && <div data-page-actions className="flex max-w-full shrink-0 flex-wrap items-center gap-2 [&>div]:max-w-full [&>div]:flex-wrap">{action}</div>}
-    </header>
-  )
-}
+export { PageHeader } from './PageHeader'
+export { PAGE_DESCRIPTION_CLASS, PAGE_SECTION_TITLE_CLASS, PAGE_TITLE_CLASS } from './page-classes'
 
 export function pageActionClass(variant: 'primary' | 'secondary' = 'primary') {
-  return `dt-page-action dt-action inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-[14px] font-medium leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-60 ${
+  return `dt-page-action dt-action inline-flex items-center justify-center gap-2 rounded-sm px-4 py-2 text-[14px] font-medium leading-[18px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${
     variant === 'primary'
-      ? 'dt-page-primary bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90'
-      : 'border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)]'
+      ? 'dt-page-primary bg-[var(--primary)] text-[var(--primary-foreground)] hover:bg-[var(--primary-hover)]'
+      : 'border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)]'
   }`
 }
 

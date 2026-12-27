@@ -34,7 +34,7 @@ const fixture = vi.hoisted(() => ({
 vi.mock("@/components/catalog/ListingPanel", () => ({
   ListingPanel: ({ kind, itemId }: { kind: string; itemId: string }) => <div data-testid="listing-panel">{`${kind}:${itemId}`}</div>,
 }));
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useParams: () => fixture.params,
   useSearchParams: () => fixture.search,
   useRouter: () => fixture.router,

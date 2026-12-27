@@ -85,13 +85,13 @@ export function usePracticeDue(pathname: string): number {
 }
 
 /**
- * The ways to learn the learner kept (page customization, "learning" page):
- * hidden ones leave the rail and the desk but stay reachable by address and
+ * The ways to learn the learner hid (page customization, "learning" page):
+ * they leave the rail and the area tabs but stay reachable by address and
  * search. Older choices that hid the market or courses are kept as stored and
  * not applied — those are areas, not ways.
  */
-export function useVisibleWays(): readonly DestinationKey[] {
+export function useHiddenWays(): readonly DestinationKey[] {
   const { value } = usePageCustomization();
   const hidden = value.learning.hidden_features;
-  return STUDY_WAYS.filter((key) => !hidden.includes(key));
+  return STUDY_WAYS.filter((key) => hidden.includes(key));
 }

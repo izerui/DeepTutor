@@ -1,16 +1,16 @@
 "use client";
+import { UnderTabs } from "@/components/layout/AreaTabs";
 import { PageContainer, PageHeader, pageActionClass } from "@/components/layout/FeaturePage";
-import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { LoadingCard, LoadingRows } from "@/shared/ui/LoadingRows";
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ClipboardList, Flag, PenLine, Plus } from "lucide-react";
+import { ClipboardList, Plus } from "lucide-react";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import { SourceBadge } from "@/components/common/SourceBadge";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import {
@@ -32,9 +32,7 @@ import { AttemptHistory } from "./AttemptHistory";
  * Practice sets (spec 2026-10-29 §8; spec 2026-11-05): everyone writes and
  * publishes them, and answers the ones they joined.
  *
- * Prototype practice-sets.html: a side menu (the sets one joined, one's own,
- * with counts, and where wrong answers go), the chosen part beside it. On a
- * phone the menu becomes the segmented tabs above the part.
+ * Two tabs under one title: the sets one joined and one's own, with counts.
  */
 export default function PracticeSetsHub() {
   const { isAdmin, loading } = useAuthStatus();
@@ -50,15 +48,9 @@ export default function PracticeSetsHub() {
 }
 
 type Part = "mine" | "joined";
-const PARTS: { key: Part; icon: typeof Flag; label: string; description: string }[] = [
-  {
-    key: "joined", icon: Flag, label: "Practice sets I joined",
-    description: "Practice sets you joined from the learning market or a course. Scores follow the rules their author set.",
-  },
-  {
-    key: "mine", icon: PenLine, label: "My practice sets",
-    description: "The practice sets you wrote; you are their author. Authors see the scores, with no rankings or comments.",
-  },
+const PARTS: { key: Part; label: string }[] = [
+  { key: "joined", label: "Practice sets I joined" },
+  { key: "mine", label: "My practice sets" },
 ];
 
 /**
@@ -111,83 +103,52 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
     setOpenSet(null);
     setTab(next);
   };
-  const part = PARTS.find((item) => item.key === tab);
   return (
-    <div className="flex h-full min-h-0 bg-[var(--background)]">
-      <aside className="hidden w-[232px] shrink-0 flex-col border-r border-[var(--border)] px-2.5 pb-6 pt-4 md:flex">
-        <p className="px-2.5 pb-2 text-[12px] font-medium text-[var(--muted-foreground)]">{t("Practice sets")}</p>
-        <nav aria-label={t("Practice sets")} className="space-y-0.5">
-          {PARTS.map((item) => {
-            const active = tab === item.key;
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.key}
-                type="button"
-                aria-current={active ? "page" : undefined}
-                onClick={() => choose(item.key)}
-                className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? "border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]" : "border-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]"}`}
-              >
-                <Icon size={15} strokeWidth={1.8} aria-hidden className="shrink-0 text-[var(--muted-foreground)]" />
-                <span className="min-w-0 flex-1 truncate">{t(item.label)}</span>
-                {counts[item.key] !== null && (
-                  <span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">{counts[item.key]}</span>
-                )}
-              </button>
-            );
-          })}
-        </nav>
-        <p className="mx-2.5 mt-4 border-t border-[var(--border)] pt-4 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
-          {t("Questions you get wrong in a submitted set go to your mistakes and into today's review.")}{" "}
-          <Link href="/learning/practice?tab=mistakes" className="text-[var(--foreground)] underline underline-offset-2">
-            {`${t("Practice")} › ${t("Mistakes")}`}
-          </Link>
-        </p>
-      </aside>
-
-      <main className="min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
-        <PageContainer>
-          <div className="space-y-6">
-            <SegmentedTabs
-              className="md:hidden"
-              ariaLabel={t("Practice sets")}
-              items={PARTS.map((item) => ({ key: item.key, label: t(item.label) }))}
-              value={tab}
-              onChange={choose}
-            />
-            {tab === null ? (
-              <LoadingRows count={1}><LoadingCard /></LoadingRows>
-            ) : (
-              <>
-                {part && (
-                  <PageHeader
-                    title={t(part.label)}
-                    description={t(part.description)}
-                    action={
-                      <button
-                        type="button"
-                        className={pageActionClass("primary")}
-                        onClick={() => {
-                          if (tab !== "mine") choose("mine");
-                          setCreateRequest((n) => n + 1);
-                        }}
-                      >
-                        <Plus size={16} aria-hidden />
-                        {t("New practice set")}
-                      </button>
-                    }
-                  />
-                )}
+    <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]">
+      <PageContainer>
+        <PageHeader
+          title={t("Practice sets")}
+          action={
+            <button
+              type="button"
+              className={pageActionClass("primary")}
+              onClick={() => {
+                if (tab !== "mine") choose("mine");
+                setCreateRequest((n) => n + 1);
+              }}
+            >
+              <Plus size={16} aria-hidden />
+              {t("New practice set")}
+            </button>
+          }
+        />
+        <UnderTabs
+          label={t("Practice sets")}
+          className="-mt-1 mb-4"
+          items={PARTS.map((item) => ({
+            key: item.key,
+            label: t(item.label),
+            count: counts[item.key],
+            active: tab === item.key,
+            onSelect: () => choose(item.key),
+          }))}
+        />
+        {tab === null ? (
+          <LoadingRows count={1}><LoadingCard /></LoadingRows>
+        ) : (
+          <>
                 {tab === "mine" ? (
                   <AuthorView initialSet={openSet} courseParam={openSet ? courseParam : null} createRequest={createRequest} onCreateHandled={() => setCreateRequest(0)} />
                 ) : (
                   <JoinedView initialSet={openSet} />
                 )}
-              </>
-            )}
-          </div>
-        </PageContainer>
-      </main>
+            <p className="mt-6 text-[13px] leading-relaxed text-[var(--muted-foreground)]">
+              {t("Questions you get wrong in a submitted set go to your mistakes and into today's review.")}{" "}
+              <Link href="/learning/practice?tab=mistakes" className="dt-link">{t("Open the mistake book")}</Link>
+            </p>
+          </>
+        )}
+      </PageContainer>
     </div>
   );
 }
@@ -287,7 +248,7 @@ function AuthorView({ initialSet, courseParam, createRequest = 0, onCreateHandle
             return (
               <li key={set.id} data-testid="my-set-card" className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
                 <div className="flex items-start gap-3">
-                  <TutorFace kind={faceForKey(`practice_set:${set.id}`)} size={40} />
+                  <ItemMark id={`practice_set:${set.id}`} size={40} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-[18px] font-semibold leading-snug text-[var(--foreground)]">{set.title}</p>
                     <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
@@ -421,7 +382,7 @@ function JoinedView({ initialSet }: { initialSet: string | null }) {
         return (
         <li key={set.id} className="flex min-w-0 flex-col gap-3 rounded-lg border border-[var(--border-soft)] bg-[var(--card)] p-5">
           <div className="flex items-start gap-3">
-            <TutorFace kind={faceForKey(`practice_set:${set.id}`)} size={40} />
+            <ItemMark id={`practice_set:${set.id}`} size={40} />
             <div className="min-w-0">
               <p className="truncate text-[18px] font-semibold leading-snug text-[var(--foreground)]">{set.title}</p>
               <p className="mt-0.5 flex flex-wrap items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">

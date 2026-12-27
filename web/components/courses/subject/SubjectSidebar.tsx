@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { TutorFace, faceForKey } from "@/components/common/TutorFace";
+import { ItemMark } from "@/components/common/Marks";
 import type { CourseWeek, StudyCourse } from "@/lib/courses-api";
 import type { MasteryPathOverview } from "@/lib/learning-api";
 import { masteryTopicRoute } from "@/lib/learning-routes";
@@ -73,7 +73,7 @@ export default function SubjectSidebar({
                     : "border-transparent hover:bg-[var(--secondary)]"
                 }`}
               >
-                <TutorFace kind={faceForKey(item.id)} size={34} />
+                <ItemMark id={item.id} size={34} />
                 <span className="min-w-0">
                   <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">{item.name}</span>
                   <span className="block truncate text-[12px] text-[var(--muted-foreground)]">
@@ -96,7 +96,7 @@ export default function SubjectSidebar({
                 href={masteryTopicRoute(row.path_id)}
                 className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 hover:bg-[var(--secondary)]"
               >
-                <TutorFace kind={faceForKey(row.path_id)} size={34} />
+                <ItemMark id={row.path_id} size={34} />
                 <span className="min-w-0">
                   <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">{row.name}</span>
                   <span

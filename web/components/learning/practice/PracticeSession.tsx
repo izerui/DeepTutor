@@ -449,7 +449,7 @@ function PracticeTurn({
             className="ml-auto h-1.5 w-36 overflow-hidden rounded-full bg-[var(--inset)]"
           >
             <span
-              className="block h-full rounded-full bg-[var(--success)]"
+              className="block h-full rounded-full bg-[var(--brand)]"
               style={{ width: `${Math.round(((position.index - 1) / (position.total || 1)) * 100)}%` }}
             />
           </span>

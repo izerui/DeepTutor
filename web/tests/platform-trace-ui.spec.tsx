@@ -37,6 +37,7 @@ vi.mock("@/lib/tasks-api", async () => ({
 }));
 vi.mock("@/lib/practice-api", () => ({
   getPracticeSummary: () => Promise.resolve({ due: 0, open_mistakes: 0 }),
+  getPracticeAnalytics: () => Promise.resolve({ totals: { questions: 0, mistakes: 0, reviews: 0 }, daily: [] }),
 }));
 vi.mock("@/lib/admin-api", () => admin);
 vi.mock("@/lib/workbench-api", () => ({
@@ -62,9 +63,9 @@ vi.mock("@/components/catalog/CatalogPreview", () => ({ CatalogPreview: () => nu
 
 import ReviewDesk from "@/components/catalog/ReviewDesk";
 import LearnerReportPage from "@/components/catalog/LearnerReport";
+import { learningRows } from "@/components/learning/LearningTable";
 import HomeRoute from "@/components/home/HomeRoute";
 import LearnerHome from "@/components/home/LearnerHome";
-import { JoinedSection } from "@/components/learning/MyLearningSections";
 import { authorTaskHref } from "@/components/home/task-links";
 import { notificationText } from "@/components/notifications/NotificationBell";
 import PracticeSetsHub from "@/components/practice-sets/PracticeSetsHub";
@@ -111,27 +112,26 @@ it("opens practice sets on what a learner joined, next to their own sets", async
   practice.listAssigned.mockResolvedValue([assignedSet()]);
   render(<PracticeSetsHub />);
   expect(await screen.findByText("Fractions")).toBeTruthy();
-  expect(screen.getByRole("tab", { name: "Practice sets I joined" }).getAttribute("aria-selected")).toBe("true");
-  expect(screen.getByRole("tab", { name: "My practice sets" })).toBeTruthy();
+  expect(screen.getByRole("tab", { name: /Practice sets I joined/ }).getAttribute("aria-selected")).toBe("true");
+  expect(screen.getByRole("tab", { name: /My practice sets/ })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Start" }));
   expect(screen.getByText("take set_x")).toBeTruthy();
 });
 
-it("lays practice sets out like the prototype: a side menu with counts, the part's own heading (practice-sets.html)", async () => {
+it("puts the joined sets and one's own under one title, with counts", async () => {
   practice.listAssigned.mockResolvedValue([assignedSet(), assignedSet({ id: "set_y", title: "Decimals" })]);
   practice.listMySets.mockResolvedValue([{ id: "set_own", title: "Mine", status: "draft", current_revision: 0 }]);
   render(<PracticeSetsHub />);
-  const menu = await screen.findByRole("navigation", { name: "Practice sets" });
-  const joined = within(menu).getByRole("button", { name: /Practice sets I joined/ });
+  const joined = await screen.findByRole("tab", { name: /Practice sets I joined/ });
   await waitFor(() => expect(joined.textContent).toContain("2"));
-  expect(joined.getAttribute("aria-current")).toBe("page");
-  expect(within(menu).getByRole("button", { name: /My practice sets/ }).textContent).toContain("1");
-  expect(screen.getByRole("heading", { level: 1, name: "Practice sets I joined" })).toBeTruthy();
-  // Wrong answers go to the practice page's mistakes (prototype ps-tip).
-  expect(screen.getByRole("link", { name: "Practice › Mistakes" }).getAttribute("href")).toBe("/learning/practice?tab=mistakes");
-  fireEvent.click(within(menu).getByRole("button", { name: /My practice sets/ }));
-  expect(await screen.findByRole("heading", { level: 1, name: "My practice sets" })).toBeTruthy();
-  expect(within(menu).getByRole("button", { name: /My practice sets/ }).getAttribute("aria-current")).toBe("page");
+  expect(joined.getAttribute("aria-selected")).toBe("true");
+  const own = screen.getByRole("tab", { name: /My practice sets/ });
+  expect(own.textContent).toContain("1");
+  expect(screen.getByRole("heading", { level: 1, name: "Practice sets" })).toBeTruthy();
+  // Wrong answers go to the mistake book.
+  expect(screen.getByRole("link", { name: "Open the mistake book" }).getAttribute("href")).toBe("/learning/practice?tab=mistakes");
+  fireEvent.click(own);
+  await waitFor(() => expect(own.getAttribute("aria-selected")).toBe("true"));
 });
 
 it("shows one's own sets as cards that open the editor full width (prototype practice-sets.html 我出的练习)", async () => {
@@ -175,21 +175,21 @@ it("opens someone else's set in the Joined tab to answer, and one's own in the e
   practice.listAssigned.mockResolvedValue([]);
   const { unmount } = render(<PracticeSetsHub />);
   expect(await screen.findByText("take set_other")).toBeTruthy();
-  expect(screen.getByRole("tab", { name: "Practice sets I joined" }).getAttribute("aria-selected")).toBe("true");
+  expect(screen.getByRole("tab", { name: /Practice sets I joined/ }).getAttribute("aria-selected")).toBe("true");
   expect(screen.queryByText("edit set_other")).toBeNull();
   unmount();
 
   search.value = "set=set_own";
   render(<PracticeSetsHub />);
   expect(await screen.findByText("edit set_own")).toBeTruthy();
-  expect(screen.getByRole("tab", { name: "My practice sets" }).getAttribute("aria-selected")).toBe("true");
+  expect(screen.getByRole("tab", { name: /My practice sets/ }).getAttribute("aria-selected")).toBe("true");
 });
 
 it("lists the sets one joined under their own tab", async () => {
   practice.listMySets.mockResolvedValue([]);
   practice.listAssigned.mockResolvedValue([assignedSet({ id: "set_j", title: "Joined quiz" })]);
   render(<PracticeSetsHub />);
-  fireEvent.click(await screen.findByRole("tab", { name: "Practice sets I joined" }));
+  fireEvent.click(await screen.findByRole("tab", { name: /Practice sets I joined/ }));
   expect(await screen.findByText("Joined quiz")).toBeTruthy();
 });
 
@@ -263,13 +263,13 @@ const joinedHome = home({
   announcements: [{ id: "a1", author: "tina", text: "Exam on Friday", pinned: false, created_at: 1, kind: "course", item_id: "crs_9", item_title: "Mechanics" }],
 });
 
-it("shows a learner what they joined on My learning, and the announcements on the desk", async () => {
+it("lists what a learner joined in My learning, and the announcements on Today", async () => {
   tasks.getHome.mockResolvedValue(joinedHome);
-  render(<JoinedSection items={joinedHome.joined ?? []} />);
-  const joined = screen.getByTestId("home-joined");
-  expect(within(joined).getByRole("heading", { name: "What I joined" })).toBeTruthy();
-  expect(within(joined).getByRole("link", { name: /Optics drill/ }).getAttribute("href")).toBe("/practice-sets?set=set_9");
-  expect(within(joined).getByRole("link", { name: /Mechanics/ }).getAttribute("href")).toBe("/tasks?course=crs_9");
+  const rows = learningRows([], [], joinedHome.joined ?? [], [], (key) => key);
+  expect(rows.map((row) => [row.title, row.href])).toEqual([
+    ["Optics drill", "/practice-sets?set=set_9"],
+    ["Mechanics", "/tasks?course=crs_9"],
+  ]);
   render(<LearnerHome />);
   expect(await screen.findByText("Exam on Friday")).toBeTruthy();
 });
@@ -328,7 +328,6 @@ it("opens the task of a joined course from ?tab=joined&task=", async () => {
   tasks.listAssignedTasks.mockResolvedValue([]);
   tasks.getAssignedTask.mockResolvedValue({ key: "t_other", title: "Lab report" } as AssignedTask);
   render(<TasksHub />);
-  expect(screen.getByRole("tab", { name: "Courses tab: learning" }).getAttribute("aria-selected")).toBe("true");
   expect(await screen.findByText("open Lab report")).toBeTruthy();
   expect(tasks.getAssignedTask).toHaveBeenCalledWith("t_other");
 });

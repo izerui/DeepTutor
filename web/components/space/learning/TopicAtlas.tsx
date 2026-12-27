@@ -50,6 +50,7 @@ export function TopicAtlas({
   onManage,
   unavailableTopics = [],
   finishedUnreviewed,
+  map,
 }: {
   topics: MasteryTopic[]
   /** Polish batch §1: paths one joined that were taken down or archived, kept read-only. */
@@ -73,6 +74,8 @@ export function TopicAtlas({
   onManage?: (template: AuthorTemplate, trigger: HTMLButtonElement) => void
   /** Spec 2026-11-11 §2: whether one finished a joined path and has not reviewed it yet. */
   finishedUnreviewed?: (kind: string, id: string) => boolean
+  /** Every path's knowledge points on one map, under the cards. */
+  map?: ReactNode
 }) {
   const { t } = useTranslation()
   const { rows: topics, control } = useLibraryFilter(allTopics)
@@ -115,12 +118,12 @@ export function TopicAtlas({
         ) : null
       }
     >
-      <div className="mt-6 flex items-center justify-between border-b border-border pb-4">
+      <div className="flex items-center justify-between">
         {control}
       </div>
       {dueCount > 0 && (
-        <section className="mt-8 flex flex-col gap-3 rounded-sm border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted-foreground)_7%,transparent)] px-4 py-3.5 text-sm text-[var(--foreground)] sm:flex-row sm:items-center">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] text-[var(--muted-foreground)]">
+        <section className="mt-4 flex flex-col gap-3 rounded-sm border border-[var(--accent-line)] bg-[var(--accent-soft)] px-4 py-3 text-sm text-[var(--foreground)] sm:flex-row sm:items-center">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[var(--accent)] text-[var(--primary)]">
             <Sparkles className="h-4 w-4" />
           </span>
           <div className="min-w-0 flex-1">
@@ -218,7 +221,7 @@ export function TopicAtlas({
           {own.length > 0 && (
             <section
               aria-label={t('Active learning topics')}
-              className={assigned.length > 0 ? 'mt-9' : `mt-9 ${pageGridClass(3)}`}
+              className={assigned.length > 0 ? 'mt-6' : `mt-4 ${pageGridClass(3)}`}
             >
               {assigned.length > 0 ? (
                 <>
@@ -272,6 +275,7 @@ export function TopicAtlas({
           }
         />
       ) : null}
+      {map ? <div className="mt-8">{map}</div> : null}
       {!loading && unavailableTopics.length > 0 && (
         <section aria-labelledby="mastery-unavailable-heading" className="mt-9" data-testid="unavailable-topics">
           <h2 id="mastery-unavailable-heading" className="text-[12px] font-semibold text-[var(--foreground)]">

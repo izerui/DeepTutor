@@ -483,7 +483,7 @@ export default function BookSidebar({
             className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--muted)]"
           >
             <div
-              className="h-full rounded-full bg-[var(--success)] transition-[width] duration-300"
+              className="h-full rounded-full bg-[var(--brand)] transition-[width] duration-300"
               style={{ width: `${chapterProgress.percent}%` }}
             />
           </div>

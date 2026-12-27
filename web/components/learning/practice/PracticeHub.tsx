@@ -5,19 +5,14 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useTranslation } from 'react-i18next'
 import {
-  BarChart3,
   CheckCircle2,
-  Clock,
-  Copy,
   Flag,
-  List,
   Upload,
-  type LucideIcon,
 } from 'lucide-react'
 import Modal from '@/components/common/Modal'
-import { PageContainer, pageActionClass } from '@/components/layout/FeaturePage'
+import { UnderTabs } from '@/components/layout/AreaTabs'
+import { PageContainer, PageHeader, pageActionClass } from '@/components/layout/FeaturePage'
 import { listNotebookEntries } from '@/lib/notebook-api'
-import { SegmentedTabs } from '@/components/ui/SegmentedTabs'
 import { LoadingCard, LoadingRows } from '@/shared/ui/LoadingRows'
 import { Skeleton } from '@/shared/ui/Skeleton'
 import { QuestionBankSection } from '@/components/space/question-bank'
@@ -42,20 +37,19 @@ import { PracticeSession } from './PracticeSession'
 import { useReviewDay } from './QuestionInsight'
 
 type Tab = 'today' | 'bank' | 'mistakes' | 'sets' | 'stats'
-const TABS: { key: Tab; icon: LucideIcon; label: string }[] = [
-  { key: 'today', icon: Clock, label: "Today's review" },
-  { key: 'bank', icon: List, label: 'Question Bank' },
-  { key: 'mistakes', icon: Flag, label: 'Mistakes' },
-  { key: 'sets', icon: Copy, label: 'Practice sets' },
-  { key: 'stats', icon: BarChart3, label: 'Practice analytics' },
+const TABS: { key: Tab; label: string }[] = [
+  { key: 'today', label: 'Due for review' },
+  { key: 'mistakes', label: 'Not right yet' },
+  { key: 'bank', label: 'All questions' },
+  { key: 'sets', label: 'Practice sets' },
+  { key: 'stats', label: 'Practice analytics' },
 ]
 const isTab = (value: string | null): value is Tab => TABS.some(tab => tab.key === value)
 
 /**
- * The practice page (prototype practice.html): a sidebar of today's review,
- * the question bank, mistakes, practice sets and analytics with their counts,
- * the review scope and import; the chosen part fills the rest of the screen.
- * ``?tab=`` keeps the part, ``?course=`` the subject scope.
+ * The mistake book (docs/design/prototype/mistakes.html): what is due, what is
+ * not right yet, every question, the practice sets one joined and the numbers,
+ * as tabs under one title. ``?tab=`` keeps the tab, ``?course=`` the subject.
  */
 export function PracticeHub() {
   const { t } = useTranslation()
@@ -141,8 +135,7 @@ export function PracticeHub() {
   }
   const scopeValue = courseId ? `course:${courseId}` : `ws:${workspace}`
   const scopeSelect = (
-    <label className="block">
-      <span className="text-[12px] text-muted-foreground">{t('Review scope')}</span>
+    <label className="contents">
       <select
         aria-label={t('Review scope')}
         value={scopeValue}
@@ -158,7 +151,7 @@ export function PracticeHub() {
             go({ course: null })
           }
         }}
-        className="mt-1.5 h-9 w-full rounded-lg border border-border bg-[var(--card)] px-2.5 text-[13px] text-foreground outline-none focus:border-[var(--ring)]"
+        className="h-9 max-w-[220px] rounded-sm border border-border bg-[var(--card)] px-3 text-[14px] text-foreground shadow-[var(--shadow-control)] outline-none"
       >
         <option value="ws:*">{t('All workspaces')}</option>
         <option value="ws:">{t('Default workspace')}</option>
@@ -183,52 +176,31 @@ export function PracticeHub() {
   )
 
   return (
-    <div className="flex h-full min-h-0 bg-[var(--background)]">
-      <aside className="hidden w-[232px] shrink-0 flex-col border-r border-[var(--border)] px-2.5 pb-6 pt-4 md:flex">
-        <p className="px-2.5 pb-2 text-[12px] font-medium text-muted-foreground">{t('Practice')}</p>
-        <nav aria-label={t('Practice')} className="space-y-0.5">
-          {TABS.map(item => {
-            const active = tab === item.key
-            const Icon = item.icon
-            return (
-              <button
-                key={item.key}
-                type="button"
-                aria-current={active ? 'page' : undefined}
-                onClick={() => go({ tab: item.key })}
-                className={`flex min-h-10 w-full items-center gap-2.5 rounded-lg border px-2.5 text-left text-[14px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-[var(--ring)] ${active ? 'border-[var(--border)] bg-[var(--card)] font-semibold text-[var(--foreground)] shadow-[0_1px_2px_rgba(0,0,0,0.04)]' : 'border-transparent text-[var(--foreground)] hover:bg-[var(--secondary)]'}`}
-              >
-                <Icon size={15} strokeWidth={1.8} className="shrink-0 text-muted-foreground" />
-                <span className="min-w-0 flex-1 truncate">{t(item.label)}</span>
-                {counts[item.key] !== null && (
-                  <span className="text-[12px] tabular-nums text-muted-foreground">{counts[item.key]}</span>
-                )}
-              </button>
-            )
-          })}
-        </nav>
-        <div className="mx-2.5 mt-4 border-t border-[var(--border)] pt-4">{scopeSelect}</div>
-        <button
-          type="button"
-          onClick={creation.begin}
-          className="mx-2.5 mt-4 inline-flex h-9 items-center justify-center gap-2 rounded-sm border border-border bg-[var(--card)] text-[13px] hover:bg-[var(--secondary)]"
-        >
-          <Upload size={14} />
-          {t('Import questions')}
-        </button>
-      </aside>
-
-      <main className="min-w-0 flex-1 overflow-y-auto [scrollbar-gutter:stable]">
+    <div className="h-full overflow-y-auto bg-[var(--background)] [scrollbar-gutter:stable]">
         <PageContainer>
-          <div className="mb-5 space-y-3 md:hidden">
-            <SegmentedTabs
-              ariaLabel={t('Practice')}
-              items={TABS.map(item => ({ key: item.key, label: t(item.label) }))}
-              value={tab}
-              onChange={tab => go({ tab })}
-            />
-            {scopeSelect}
-          </div>
+          <PageHeader
+            title={t('Mistake book')}
+            action={
+              <>
+                {scopeSelect}
+                <button type="button" onClick={creation.begin} className={pageActionClass('secondary')}>
+                  <Upload size={16} strokeWidth={1.8} aria-hidden />
+                  {t('Import questions')}
+                </button>
+              </>
+            }
+          />
+          <UnderTabs
+            label={t('Mistake book')}
+            className="-mt-1 mb-4"
+            items={TABS.map(item => ({
+              key: item.key,
+              label: t(item.label),
+              count: counts[item.key],
+              active: tab === item.key,
+              onSelect: () => go({ tab: item.key }),
+            }))}
+          />
           {creation.dialog}
           <Modal isOpen={importing} onClose={() => setImporting(false)} title={t('Import questions')} width="md">
             <div className="p-5">
@@ -283,7 +255,6 @@ export function PracticeHub() {
             </Section>
           )}
         </PageContainer>
-      </main>
     </div>
   )
 }
@@ -292,13 +263,11 @@ function notifyImported(message: string) {
   notify(message, { tone: 'success' })
 }
 
+/** A tab's content; its name is the tab itself, so only the explanation is written out. */
 function Section({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
-    <section>
-      <header className="mb-5">
-        <h1 className="text-[28px] font-semibold leading-tight">{title}</h1>
-        {description && <p className="mt-1 text-[14px] text-muted-foreground">{description}</p>}
-      </header>
+    <section aria-label={title}>
+      {description && <p className="mb-3 text-[13px] text-muted-foreground">{description}</p>}
       {children}
     </section>
   )

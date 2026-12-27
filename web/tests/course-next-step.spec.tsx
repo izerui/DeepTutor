@@ -6,7 +6,7 @@ import { initI18n } from "@/i18n/init";
 import type { CourseNextStepData, CourseState } from "@/lib/courses-api";
 
 const push = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ push }) }));
 initI18n("en");
 
 beforeEach(() => push.mockClear());

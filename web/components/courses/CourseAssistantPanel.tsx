@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, type MutableRefObject } from "react";
 import { Loader2, Plus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-import { TutorFace } from "@/components/common/TutorFace";
+import { TutorMark } from "@/components/common/Marks";
 import { MasteryComposer } from "@/components/space/learning/MasteryComposer";
 import { useChatStateAdapter } from "@/features/chat/ChatStateAdapter";
 import { COURSE_STUDY_CAPABILITY } from "@/hooks/useCourseStudySession";
@@ -70,7 +70,7 @@ export default function CourseAssistantPanel({
       className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--secondary)]"
     >
       <header className="flex items-center gap-2.5 border-b border-[var(--border)] px-4 py-3">
-        <TutorFace kind="tutor" size={30} />
+        <TutorMark size={30} />
         <div className="min-w-0 flex-1">
           <h2 className="text-[14px] font-semibold text-[var(--foreground)]">{t("Course assistant")}</h2>
           <p className="truncate text-[12px] text-[var(--muted-foreground)]">
@@ -113,7 +113,7 @@ export default function CourseAssistantPanel({
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-            <TutorFace kind="tutor" size={44} />
+            <TutorMark size={44} />
             <p className="mt-3 text-[18px] font-semibold text-[var(--foreground)]">
               {t("Plan “{{name}}” with the course assistant", { name: courseName })}
             </p>

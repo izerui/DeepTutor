@@ -171,20 +171,18 @@ export function NotificationBell({
         aria-label={unread ? t("Notifications ({{count}} unread)", { count: unread }) : t("Notifications")}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="relative flex h-8 w-8 items-center justify-center rounded-xs text-foreground/85 hover:bg-background/60 hover:text-[var(--foreground)]"
+        className="relative flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
       >
-        <Bell size={collapsed ? 18 : 15} strokeWidth={1.6} />
+        <Bell size={16} strokeWidth={1.8} aria-hidden="true" />
         {unread > 0 && (
-          <span className="absolute -right-0.5 -top-0.5 min-w-4 rounded-full bg-destructive px-1 text-center text-[12px] font-semibold leading-4 text-white">
-            {unread > 99 ? "99+" : unread}
-          </span>
+          <span aria-hidden="true" className="absolute right-[9px] top-2 h-[7px] w-[7px] rounded-full bg-[var(--primary)] ring-[1.5px] ring-[var(--background)]" />
         )}
       </button>
       {open && (
         <div
           role="dialog"
           aria-label={t("Notifications")}
-          className={`absolute z-50 w-80 max-w-[85vw] rounded-lg border border-[var(--border)] bg-[var(--popover)] p-2 shadow-xl ${
+          className={`absolute z-50 w-[340px] max-w-[85vw] dt-popover-in rounded-md border border-[var(--border)] bg-[var(--popover)] shadow-[var(--shadow-raised)] ${
             placement === "below"
               ? "right-0 top-full mt-2"
               : collapsed
@@ -192,12 +190,12 @@ export function NotificationBell({
                 : "bottom-full left-0 mb-2"
           }`}
         >
-          <div className="flex items-center justify-between px-2 py-1">
-            <span className="text-[13px] font-medium">{t("Notifications")}</span>
+          <div className="flex items-center justify-between border-b border-[var(--border-soft)] px-3.5 pb-2 pt-2.5">
+            <span className="text-[14px] font-semibold">{t("Notifications")}</span>
             {unread > 0 && (
               <button
                 type="button"
-                className="text-[12px] text-[var(--primary)] hover:underline"
+                className="text-[13px] font-medium text-[var(--primary)] hover:underline"
                 onClick={() => {
                   markNotificationsRead()
                     .then((count) => {
@@ -212,22 +210,21 @@ export function NotificationBell({
             )}
           </div>
           {items === null ? (
-            <p role="status" className="px-2 py-3 text-[12px] text-[var(--muted-foreground)]">{t("Loading…")}</p>
+            <p role="status" className="px-3.5 py-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("Loading…")}</p>
           ) : items.length === 0 ? (
-            <p className="px-2 py-3 text-[12px] text-[var(--muted-foreground)]">{t("No notifications yet.")}</p>
+            <p className="px-3.5 py-6 text-center text-[13px] text-[var(--muted-foreground)]">{t("No notifications yet.")}</p>
           ) : (
-            <ul className="max-h-96 space-y-0.5 overflow-y-auto">
+            <ul className="max-h-96 divide-y divide-[var(--border-soft)] overflow-y-auto">
               {items.map((item) => (
                 <li key={item.id}>
                   <button
                     type="button"
                     onClick={() => openItem(item)}
-                    className={`w-full rounded-sm px-2 py-1.5 text-left text-[13px] hover:bg-[var(--muted)] ${
-                      item.read ? "text-[var(--muted-foreground)]" : "font-medium text-[var(--foreground)]"
-                    }`}
+                    className="grid w-full grid-cols-[8px_minmax(0,1fr)] gap-x-2.5 px-3.5 py-2.5 text-left text-[14px] text-[var(--foreground)] transition-colors hover:bg-[var(--surface-hover)]"
                   >
-                    {notificationText(item, t)}
-                    <span className="block text-[12px] font-normal text-[var(--muted-foreground)]">
+                    <span aria-hidden="true" className={`mt-2 h-[7px] w-[7px] rounded-full ${item.read ? "" : "bg-[var(--primary)]"}`} />
+                    <span className={item.read ? "" : "font-medium"}>{notificationText(item, t)}</span>
+                    <span className="col-start-2 block text-[12px] font-normal text-[var(--muted-foreground)]">
                       {new Date(item.created_at * 1000).toLocaleString()}
                     </span>
                   </button>

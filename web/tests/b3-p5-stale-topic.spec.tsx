@@ -21,7 +21,7 @@ function deferred<T>() {
 }
 
 // ── Mocks ──────────────────────────────────────────────────────
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
 }));
 

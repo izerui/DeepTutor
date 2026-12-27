@@ -1,11 +1,10 @@
 "use client";
 import { PageHeader, pageActionClass } from "@/components/layout/FeaturePage";
 import { Plus } from "lucide-react";
-import { SegmentedTabs } from "@/components/ui/SegmentedTabs";
 import { LoadingCard, LoadingRows } from "@/shared/ui/LoadingRows";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -13,26 +12,45 @@ import { primaryClass } from "@/components/common/form-styles";
 import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { getAssignedTask, listAssignedTasks, type AssignedCourse, type AssignedTask } from "@/lib/tasks-api";
 
+import { PublishedSection } from "@/components/learning/MyLearningSections";
 import { CourseAuthorView, LearnerCourses } from "./Courses";
 import { LearnerLessonDetail } from "./LearnerLessonDetail";
 import { KIND_LABEL, STATE_LABEL, STATE_TONE } from "./task-format";
 
 /**
- * Courses (spec 2026-11-06 §1; the route stays ``/tasks``): the courses one
- * joined and the courses one made. A course's items are its lessons and are
- * seen inside it; there is no separate list of every lesson.
+ * Courses (spec 2026-11-06 §1): the ones one joined at ``/tasks``, inside "My
+ * learning", and the ones one made at ``/mine``. A course's items are its
+ * lessons and are seen inside it; there is no separate list of every lesson.
  */
-export default function TasksHub() {
+export default function TasksHub({ part = "joined" }: { part?: "joined" | "made" }) {
   const { t } = useTranslation();
+  const router = useRouter();
+  const params = useSearchParams();
   const { isAdmin, loading } = useAuthStatus();
-  // Bumped by the header's primary: opens "Created" with the title field ready.
-  const [createRequest, setCreateRequest] = useState(0);
-  if (loading) return <LoadingRows><LoadingCard /></LoadingRows>;
+  // Bumped by the header's primary: the title field of a new course takes the caret.
+  const [createRequest, setCreateRequest] = useState(params.get("create") === "1" ? 1 : 0);
+  // Links from before the two parts had their own address name one's own course on /tasks.
+  const elsewhere = part === "joined" && ownsTarget(params);
+  const query = params.toString();
+  useEffect(() => {
+    if (elsewhere) router.replace(`/mine?${query}`);
+  }, [elsewhere, query, router]);
+  if (loading || elsewhere) return <LoadingRows><LoadingCard /></LoadingRows>;
+  if (part === "joined") {
+    return (
+      <>
+        <PageHeader
+          title={t("My courses")}
+          action={<Link href="/market?kind=course" className={pageActionClass("secondary")}>{t("Find a course in the market")}</Link>}
+        />
+        <JoinedView />
+      </>
+    );
+  }
   return (
-    <div>
+    <>
       <PageHeader
-        title={t("My courses")}
-        description={t("The courses you are learning and the courses you created.")}
+        title={t("What I made")}
         action={
           <button type="button" className={pageActionClass("primary")} onClick={() => setCreateRequest((n) => n + 1)}>
             <Plus size={16} />
@@ -40,69 +58,31 @@ export default function TasksHub() {
           </button>
         }
       />
-      <CourseTabs isAdmin={isAdmin} createRequest={createRequest} onCreateHandled={() => setCreateRequest(0)} />
-    </div>
+      <CourseAuthorView
+        key={`${params.get("task") ?? ""}:${params.get("edit") ?? ""}`}
+        isAdmin={isAdmin}
+        initialLesson={params.get("task")}
+        initialCourse={params.get("edit")}
+        createRequest={createRequest}
+        onCreateHandled={() => setCreateRequest(0)}
+        // A lesson that is not one's own is looked for among what one joined.
+        onLessonMissing={() => router.replace(`/tasks?tab=joined&task=${encodeURIComponent(params.get("task") ?? "")}`)}
+      />
+      <PublishedSection />
+    </>
   );
 }
-
-type Tab = "joined" | "courses";
 
 /**
- * Where the links lead: ``?edit=`` opens one's own course (its intro page's "Open");
- * ``?course=`` and ``?tab=joined`` (``&task=``) open
- * what one joined; ``?tab=courses`` (and the older ``?tab=tasks``) one's own
- * courses; ``?task=`` alone one's own lesson inside its course, or — when it
- * is not one's own — that lesson among what one joined.
+ * Whether a ``/tasks`` link means something one made: ``?edit=`` and
+ * ``?tab=courses`` (older ``?tab=tasks``) do, and so does a bare ``?task=``,
+ * which moves on to what one joined when the lesson turns out not to be one's own.
  */
-function tabFor(params: URLSearchParams | null, isAdmin: boolean): Tab {
-  const tab = params?.get("tab");
-  if (params?.get("edit")) return "courses";
-  if (params?.get("course") || tab === "joined") return "joined";
-  if (tab === "courses" || tab === "tasks" || params?.get("task") || isAdmin) return "courses";
-  return "joined";
-}
-
-function CourseTabs({ isAdmin, createRequest = 0, onCreateHandled }: { isAdmin: boolean; createRequest?: number; onCreateHandled?: () => void }) {
-  const { t } = useTranslation();
-  const params = useSearchParams();
-  const taskParam = params.get("task");
-  // Set once ``?task=`` proved not to be one's own: it is looked for among what one joined.
-  const [notMine, setNotMine] = useState(false);
-  const ownLesson = params.get("tab") === "joined" || notMine ? null : taskParam;
-  const ownCourse = params.get("edit");
-  const [tab, setTab] = useState<Tab>(() => tabFor(params, isAdmin));
-  // A new link while already here (a notification) moves to where it leads.
-  const query = params.toString();
-  const [seen, setSeen] = useState(query);
-  if (query !== seen) {
-    setSeen(query);
-    setNotMine(false);
-    setTab(tabFor(params, isAdmin));
-  }
-  const [handledCreate, setHandledCreate] = useState(createRequest);
-  if (createRequest !== handledCreate) {
-    setHandledCreate(createRequest);
-    if (createRequest) setTab("courses");
-  }
-  return (
-    <div className="space-y-4">
-      <SegmentedTabs
-        items={[
-          { key: "joined", label: t("Courses tab: learning") },
-          { key: "courses", label: t("Courses tab: created") },
-        ]}
-        value={tab}
-        onChange={setTab}
-      />
-      {tab === "courses" ? (
-        <CourseAuthorView key={`${ownLesson ?? ""}:${ownCourse ?? ""}`} isAdmin={isAdmin} initialLesson={ownLesson}
-          initialCourse={ownCourse} createRequest={createRequest} onCreateHandled={onCreateHandled}
-          onLessonMissing={() => { setNotMine(true); setTab("joined"); }} />
-      ) : (
-        <JoinedView />
-      )}
-    </div>
-  );
+function ownsTarget(params: URLSearchParams): boolean {
+  const tab = params.get("tab");
+  if (params.get("edit")) return true;
+  if (params.get("course") || tab === "joined") return false;
+  return tab === "courses" || tab === "tasks" || Boolean(params.get("task"));
 }
 
 /** What one joined: each course with its lessons; lessons outside any course (handed over, older) below. */

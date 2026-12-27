@@ -12,7 +12,7 @@ const fixture = vi.hoisted(() => ({
   kbs: [] as KnowledgeBase[],
   fetch: vi.fn(), deleteKb: vi.fn(), refresh: vi.fn(), references: vi.fn(),
 }));
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useParams: () => fixture.params, useSearchParams: () => fixture.search,
   useRouter: () => fixture.router,
 }));

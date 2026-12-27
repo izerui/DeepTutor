@@ -7,7 +7,7 @@ import { selectWorkspace } from '@/lib/workspace-scope'
 import { invalidateClientCache, withClientCache } from '@/lib/client-cache'
 
 const fixture = vi.hoisted(() => ({ push: vi.fn(), query: new URLSearchParams() }))
-vi.mock('next/navigation', () => ({
+vi.mock('next/navigation', () => ({ usePathname: () => '/',
   useRouter: () => ({ push: fixture.push }),
   useSearchParams: () => fixture.query,
 }))

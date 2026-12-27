@@ -1,15 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
-import { BarChart3, Cpu, Flag, LayoutGrid, Users, type LucideIcon } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { SEGMENT_TRACK_CLASS, segmentTabClass } from "@/components/layout/FeaturePage";
+import { UnderTabs } from "@/components/layout/AreaTabs";
+import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
 import { listReviewQueue } from "@/lib/catalog-api";
 
-/** Fired after a review decision so the pending count in the admin column refreshes. */
+/** Fired after a review decision so the pending count on the review tab refreshes. */
 export const ADMIN_REVIEWS_CHANGED_EVENT = "dt:admin-reviews-changed";
 
 /** How many listings wait for review; ``null`` while unknown. */
@@ -38,77 +37,44 @@ interface AdminItem {
   /** Path prefix that marks the entry active. */
   match: string;
   label: string;
-  icon: LucideIcon;
   pending?: boolean;
 }
 
-/** The administration, in the prototype's order: accounts, review, classification, AI limit, models. */
+/** The administration, in order: review, accounts, classification, AI limit, models. */
 export const ADMIN_ITEMS: AdminItem[] = [
-  { href: "/admin/users", match: "/admin/users", label: "User Management", icon: Users },
-  { href: "/admin/review", match: "/admin/review", label: "Listing review", icon: Flag, pending: true },
-  { href: "/admin/catalog", match: "/admin/catalog", label: "Classification and tags", icon: LayoutGrid },
-  { href: "/admin/quota", match: "/admin/quota", label: "AI usage limit", icon: BarChart3 },
-  { href: "/settings/llm", match: "/settings/llm", label: "Models and settings", icon: Cpu },
+  { href: "/admin/review", match: "/admin/review", label: "Listing review", pending: true },
+  { href: "/admin/users", match: "/admin/users", label: "User Management" },
+  { href: "/admin/catalog", match: "/admin/catalog", label: "Classification and tags" },
+  { href: "/admin/quota", match: "/admin/quota", label: "AI usage limit" },
+  { href: "/settings/llm", match: "/settings/llm", label: "Models and settings" },
 ];
 
-function PendingBadge({ count }: { count: number | null }) {
-  if (!count) return null;
-  return (
-    <span className="ml-auto rounded-full bg-[var(--primary)] px-1.5 text-[12px] font-semibold text-[var(--primary-foreground)]" data-testid="pending-count">
-      {count}
-    </span>
-  );
-}
-
-/** Desktop: the administration column on the left of every admin page. */
-export function AdminSidebar() {
-  const { t } = useTranslation();
-  const pathname = usePathname() ?? "";
-  const pending = usePendingReviews();
-  return (
-    <aside className="hidden w-[232px] shrink-0 flex-col gap-0.5 border-r border-[var(--border)] px-3 py-5 md:flex" data-testid="admin-sidebar">
-      <div className="px-3 pb-2 text-[12px] font-semibold text-[var(--muted-foreground)]">{t("Admin")}</div>
-      <nav aria-label={t("Administration")} className="flex flex-col gap-0.5">
-        {ADMIN_ITEMS.map((item) => {
-          const active = pathname.startsWith(item.match);
-          const Icon = item.icon;
-          return (
-            <Link key={item.href} href={item.href} prefetch={false}
-              aria-current={active ? "page" : undefined}
-              className={`flex min-h-[38px] items-center gap-2.5 rounded-sm px-2.5 py-2 text-[14px] font-medium transition-colors ${
-                active ? "dt-nav-current" : "text-foreground hover:bg-muted"
-              }`}>
-              <Icon size={16} strokeWidth={1.7} className="shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />
-              <span className="min-w-0 truncate">{t(item.label)}</span>
-              {item.pending ? <PendingBadge count={pending} /> : null}
-            </Link>
-          );
-        })}
-      </nav>
-    </aside>
-  );
-}
-
-/** Phones (no left column): the same entries as a segmented strip above the page. */
-export function AdminNav({ refresh = 0 }: { refresh?: number }) {
+/** Title row of every administration page: one name, the page's actions, and the pages as tabs. */
+export function AdminNav({ refresh = 0, action, description }: { refresh?: number; action?: ReactNode; description?: ReactNode }) {
   const { t } = useTranslation();
   const pathname = usePathname() ?? "";
   const pending = usePendingReviews(refresh);
-  const tab = (active: boolean) => `inline-flex items-center gap-1.5 ${segmentTabClass(active)}`;
   useEffect(() => {
     if (refresh) window.dispatchEvent(new Event(ADMIN_REVIEWS_CHANGED_EVENT));
   }, [refresh]);
   return (
-    <nav aria-label={t("Administration")} className={`mb-6 md:hidden ${SEGMENT_TRACK_CLASS}`}>
-      {ADMIN_ITEMS.map((item) => {
-        const active = pathname.startsWith(item.match);
-        return (
-          <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={tab(active)}>
-            {t(item.label)}
-            {item.pending ? <PendingBadge count={pending} /> : null}
-          </Link>
-        );
-      })}
-    </nav>
+    <div className="mb-4">
+      <header data-page-header className="dt-page-header flex min-w-0 flex-col gap-3">
+        <h1 className={PAGE_TITLE_CLASS}>{t("Platform admin")}</h1>
+        {action ? <div data-page-actions className="flex min-w-0 flex-wrap items-center gap-2">{action}</div> : null}
+      </header>
+      <UnderTabs
+        label={t("Administration")}
+        className="mt-4"
+        items={ADMIN_ITEMS.map((item) => ({
+          key: item.href,
+          label: t(item.label),
+          href: item.href,
+          count: item.pending ? pending || null : null,
+          active: pathname.startsWith(item.match),
+        }))}
+      />
+      {description ? <p className="mt-4 text-[13px] text-[var(--muted-foreground)]">{description}</p> : null}
+    </div>
   );
 }

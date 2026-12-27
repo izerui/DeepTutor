@@ -22,6 +22,8 @@ export interface LearningActivity {
   updatedAt: number
   workspaceName?: string
   progress?: number
+  /** The record it stands for, as subjects reference it. */
+  refId?: string
 }
 export function isWatchingSession(session: SessionSummary): boolean {
   return (
@@ -30,11 +32,12 @@ export function isWatchingSession(session: SessionSummary): boolean {
   )
 }
 /** Every activity across the surfaces, newest first. Archived paths are not work in progress. */
-function allLearningActivity(sources: LearningSources): LearningActivity[] {
+export function allLearningActivity(sources: LearningSources): LearningActivity[] {
   return [
     ...sources.books.map(book => ({
       key: `book:${book.content_workspace_id || ""}:${book.id}`,
       kind: 'books' as const,
+      refId: book.id,
       title: book.title,
       href: scopedUrl(bookRoute(book.id, null, ""), book.content_workspace_id || ""),
       updatedAt: book.updated_at,
@@ -46,6 +49,7 @@ function allLearningActivity(sources: LearningSources): LearningActivity[] {
       .map(topic => ({
         key: `topic:${topic.content_workspace_id || ""}:${topic.path_id}`,
         kind: 'mastery' as const,
+        refId: topic.path_id,
         title: topic.name || topic.metadata.goal,
         href: scopedUrl(masteryTopicRoute(topic.path_id, ""), topic.content_workspace_id || ""),
         updatedAt: topic.updated_at,
@@ -55,6 +59,7 @@ function allLearningActivity(sources: LearningSources): LearningActivity[] {
     ...sources.reading.map(workspace => ({
       key: `reading:${workspace.content_workspace_id || ""}:${workspace.workspace_id}`,
       kind: 'reading' as const,
+      refId: workspace.workspace_id,
       title: workspace.title,
       href: scopedUrl(readingCollectionRoute(workspace.workspace_id, ""), workspace.content_workspace_id || ""),
       updatedAt: workspace.updated_at,

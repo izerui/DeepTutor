@@ -144,7 +144,7 @@ it("its author sees Open and the numbers, and no favorite or report", async () =
     open: { kind: "course", id: "c_1" }, stats,
   }));
   render(<ItemIntro />);
-  expect((await screen.findByTestId("item-open")).getAttribute("href")).toBe("/tasks?tab=courses&edit=c_1");
+  expect((await screen.findByTestId("item-open")).getAttribute("href")).toBe("/mine?edit=c_1");
   expect(screen.queryByTestId("favorite-button")).toBeNull();
   fireEvent.click(screen.getByTestId("item-more"));
   expect(screen.queryByRole("menuitem", { name: "Report this" })).toBeNull();
@@ -180,7 +180,7 @@ it("a knowledge base's numbers leave out who finished it", async () => {
 it("Open leads each kind to where its author works on it", () => {
   expect(openHref({ kind: "practice_set", id: "ps_1" })).toBe("/practice-sets?set=ps_1");
   expect(openHref({ kind: "mastery_path", id: "tpl_1", path_id: "topic_x", workspace_id: "" })).toBe("/learning/mastery/topic_x");
-  expect(openHref({ kind: "course", id: "c 1" })).toBe("/tasks?tab=courses&edit=c%201");
+  expect(openHref({ kind: "course", id: "c 1" })).toBe("/mine?edit=c%201");
 });
 
 // ── §6 reply notifications ─────────────────────────────────

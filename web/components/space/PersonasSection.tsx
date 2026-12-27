@@ -1,7 +1,7 @@
 "use client";
 
 import { pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
-import { TutorFace, faceForKey } from '@/components/common/TutorFace'
+import { ItemMark } from '@/components/common/Marks'
 import Tooltip from "@/shared/ui/Tooltip";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
@@ -364,7 +364,7 @@ export default function PersonasSection() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex min-w-0 flex-1 items-start gap-3">
-                      <TutorFace kind={faceForKey(persona.name)} size={36} />
+                      <ItemMark id={persona.name} size={36} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
                           <span className="truncate text-[15px] font-semibold text-[var(--foreground)]">

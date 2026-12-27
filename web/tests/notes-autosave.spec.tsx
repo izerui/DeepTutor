@@ -14,7 +14,7 @@ import {
 import { noteDraftKeys } from '@/features/notes/model/drafts'
 import type { NotePage, NoteSuggestion } from '@/lib/notes-api'
 const navigation = vi.hoisted(() => ({ push: vi.fn() }))
-vi.mock('next/navigation', () => ({ useRouter: () => navigation }))
+vi.mock('next/navigation', () => ({ usePathname: () => '/', useRouter: () => navigation }))
 vi.mock('react-i18next', () => ({ useTranslation: () => ({ t: (key: string) => key }) }))
 vi.mock('@/hooks/useAuthStatus', () => ({
   useAuthStatus: () => ({ statusAvailable: true, loading: false, enabled: false }),

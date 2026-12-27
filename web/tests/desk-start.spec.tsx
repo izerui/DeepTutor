@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const fixture = vi.hoisted(() => ({ llm: true, push: vi.fn(), pending: [] as Array<[string, string]> }));
 
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push: fixture.push }) }));
+vi.mock("next/navigation", () => ({ usePathname: () => '/', useRouter: () => ({ push: fixture.push }) }));
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ t: (key: string) => key }) }));
 vi.mock("@/components/access/CapabilityAccessContext", () => ({
   useCapabilityAccess: () => ({ has: () => fixture.llm }),

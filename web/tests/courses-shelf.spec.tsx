@@ -8,7 +8,7 @@ import { listCourses } from "@/lib/courses-api";
 initI18n("en");
 
 const push = vi.fn();
-vi.mock("next/navigation", () => ({
+vi.mock("next/navigation", () => ({ usePathname: () => '/',
   useRouter: () => ({ push, replace: vi.fn() }),
   useSearchParams: () => new URLSearchParams(),
 }));
@@ -84,7 +84,7 @@ describe("subject card", () => {
     render(<CoursesShelf />);
 
     const card = await screen.findByTestId("subject-card");
-    expect(await within(card).findByText("Mastery Path 5 / 12")).toBeTruthy();
+    expect(await within(card).findByText("Learning path 5 / 12")).toBeTruthy();
     expect(within(card).getByText("42%")).toBeTruthy();
     expect(within(card).getByText("Recommended next")).toBeTruthy();
     expect(within(card).getByText("2 reviews due")).toBeTruthy();

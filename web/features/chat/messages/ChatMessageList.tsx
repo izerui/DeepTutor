@@ -1,6 +1,7 @@
 "use client";
 
-import { TutorFace, type TutorFaceKind } from "@/components/common/TutorFace";
+import { TutorMark } from "@/components/common/Marks";
+import { type TutorFaceKind } from "@/components/common/TutorFace";
 import dynamic from "next/dynamic";
 import { UsageFooter } from "./UsageFooter";
 import { cumulativeMessageUsage, messageUsage } from "./usage-summary";
@@ -2466,7 +2467,7 @@ export const ChatMessageList = memo(function ChatMessageList({
             data-chat-message-id={msg.id}
             data-chat-message-role={msg.role}
           >
-            <TutorFace kind={assistantFace} size={30} className="mt-0.5 max-md:hidden" />
+            <TutorMark size={30} className="mt-0.5 max-md:hidden" />
             <div className="min-w-0 flex-1">
             <InlineFileCardProvider
               attachments={msg.attachments ?? []}

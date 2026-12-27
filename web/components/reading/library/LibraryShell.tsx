@@ -86,7 +86,7 @@ export function LibraryShell({
         </button>
       }
       tabs={
-        <nav className={`mt-5 ${SEGMENT_TRACK_CLASS}`}>
+        <nav className={SEGMENT_TRACK_CLASS}>
           <ViewTab
             href={scopedUrl(READING_HOME)}
             label={t('Collections')}

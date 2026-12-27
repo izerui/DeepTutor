@@ -4,26 +4,27 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { PAGE_TITLE_CLASS, PageContainer } from "@/components/layout/FeaturePage";
+import { Board, Panel } from "@/shared/ui/Panel";
 import { useFeatured } from "@/components/catalog/FeaturedRows";
 import { LearnerLessonDetail } from "@/components/tasks/LearnerLessonDetail";
 import { useLearningIndex } from "@/hooks/useLearningIndex";
 import { recentLearningActivity } from "@/lib/learning-dashboard";
 import { getAssignedTask, getHome, listMyTasks, type AssignedTask, type HomeData } from "@/lib/tasks-api";
-import { AiUsageNote } from "./AiUsage";
 import { FavoriteUpdates, HomeAnnouncements, PopularRow } from "./DeskSections";
 import { HomeMarket } from "./HomeMarket";
-import { DeskResume, DeskStart, DeskToday, DeskWays } from "./StudyDesk";
+import { DeskChats, DeskReadout, DeskResume, DeskStart, DeskToday, DeskUsage } from "./StudyDesk";
 import { authorTaskHref, isContentKey } from "./task-links";
 
 /**
- * The study desk (docs/design/spec/navigation-and-layout.md §5 A): one
- * question per region — where did I stop (resume), what is due (today), what
- * else could I start (one box, three intents) — then what is new to explore.
- * Everything a learner already owns or published lives in "My learning"; the
- * desk does not repeat it.
+ * Today (docs/design/prototype/index.html): a board. The main column answers
+ * where do I stand (readout), what is due (today's list) and what else could I
+ * start; the rail holds the one thing to pick up again, the AI left today and
+ * the last conversations. Everything a learner owns lives in "My learning";
+ * this page does not repeat it.
  */
 export default function LearnerHome() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const index = useLearningIndex();
   const [home, setHome] = useState<HomeData | null>(null);
   const [error, setError] = useState("");
@@ -55,20 +56,24 @@ export default function LearnerHome() {
       });
   }, [t, taskParam, router]);
 
+  const openTask = useCallback((task: AssignedTask) => {
+    setSelected(task);
+    window.scrollTo?.({ top: 0 });
+  }, []);
   const latest = index.loading ? undefined : recentLearningActivity(index.sources)[0] ?? null;
 
+  const activities = recentLearningActivity(index.sources);
+  const date = new Intl.DateTimeFormat(i18n.language || undefined, { month: "long", day: "numeric", weekday: "long" }).format(new Date());
+
   return (
-    <div className="dt-desk min-w-0 px-6 pb-16 pt-8 md:px-9 lg:pt-10">
-      {latest === undefined ? (
-        <div aria-busy="true" data-loading-skeleton className="h-[188px] animate-pulse border-b border-[var(--border-soft)]" />
-      ) : (
-        <DeskResume activity={latest} />
-      )}
-      <DeskWays />
-      {error ? <p role="alert" className="mt-4 text-[12px] text-destructive">{error}</p> : null}
-      <AiUsageNote />
+    <PageContainer>
+      <header className="mb-4">
+        <p className="text-[13px] text-[var(--muted-foreground)]">{date}</p>
+        <h1 className={PAGE_TITLE_CLASS}>{t("Today")}</h1>
+      </header>
+      {error ? <p role="alert" className="mb-4 text-[13px] text-destructive">{error}</p> : null}
       {selected ? (
-        <div className="mt-8">
+        <div className="mb-4">
           <LearnerLessonDetail
             key={selected.key}
             task={selected}
@@ -80,31 +85,30 @@ export default function LearnerHome() {
         </div>
       ) : null}
 
-      <div className="dt-desk-grid mt-8">
-        <div className="max-lg:order-2"><DeskStart heading={Boolean(latest)} /></div>
+      <Board
+        railLabel={t("At a glance") as string}
+        rail={
+          <>
+            {latest === undefined ? <Panel aria-busy="true" title={t("Pick up where you left off")}><span className="dt-sk block h-3 w-1/2" /><span className="dt-sk mt-3 block h-5 w-4/5" /><span className="dt-sk mt-4 block h-10 w-full" /></Panel> : <DeskResume activity={latest} />}
+            <DeskUsage />
+            <DeskChats />
+          </>
+        }
+      >
+        <DeskReadout practice={index.practice} active={activities.length} loading={index.loading} />
         <DeskToday
           sources={index.sources}
           practice={index.practice}
+          loading={index.loading}
           assigned={home?.assigned ?? []}
-          onOpenTask={(task) => {
-            setSelected(task);
-            window.scrollTo?.({ top: 0 });
-          }}
+          onOpenTask={openTask}
         />
-      </div>
-
-      <div className="mt-12 space-y-12">
-        {home ? (
-          <>
-            <HomeAnnouncements items={home.announcements ?? []} />
-            <HomeMarket items={home.market ?? []} onJoined={refresh} />
-          </>
-        ) : (
-          <div aria-busy="true" className="h-40 animate-pulse rounded-lg bg-[var(--muted)]" />
-        )}
+        <DeskStart heading={Boolean(latest)} />
+        <HomeAnnouncements items={home?.announcements ?? []} />
+        <HomeMarket items={home?.market ?? []} loading={!home} onJoined={refresh} />
         <FavoriteUpdates />
         <PopularRow popular={popular} />
-      </div>
-    </div>
+      </Board>
+    </PageContainer>
   );
 }

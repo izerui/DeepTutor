@@ -6,9 +6,9 @@ import { useTranslation } from 'react-i18next'
 import { FeaturePage, PageHeader } from '@/components/layout/FeaturePage'
 
 /**
- * The same page rhythm for "My learning" and each way to learn (layout B in
- * docs/design/spec/navigation-and-layout.md). These are first-level areas in
- * the rail, so there is no back link; readers keep their full-screen layouts.
+ * The frame of a way to learn: title row (with the area's tabs when it is one
+ * of an area's first-level pages), then the content. Readers keep their own
+ * full-screen layouts.
  */
 export function LearningShell({
   title,
@@ -56,17 +56,17 @@ export function LearningEmptyState({
   icon?: ReactNode
 }) {
   return (
-    <div className="my-6 rounded-lg border border-dashed border-[var(--border)] px-6 py-12 text-center">
+    <div className="rounded-lg border border-[var(--border-soft)] bg-[var(--card)] px-6 py-14 text-center shadow-[var(--shadow-card)]">
       {icon && (
-        <div className="mb-4 flex justify-center text-[var(--muted-foreground)]">{icon}</div>
+        <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-lg bg-[var(--muted)] text-[var(--muted-foreground)]">{icon}</div>
       )}
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <h2 className="text-[15px] font-semibold">{title}</h2>
       {description && (
-        <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-[var(--muted-foreground)]">
+        <p className="mx-auto mt-1 max-w-[420px] text-[14px] leading-relaxed text-[var(--muted-foreground)]">
           {description}
         </p>
       )}
-      {action && <div className="mt-5">{action}</div>}
+      {action && <div className="mt-4 flex justify-center gap-2">{action}</div>}
     </div>
   )
 }
@@ -103,12 +103,14 @@ export function LearningErrorState({
 export function LearningSkeleton({ count = 3 }: { count?: number }) {
   const { t } = useTranslation()
   return (
-    <div role="status" aria-label={t('Loading…')} className="my-6 grid gap-3" aria-busy="true">
+    <div role="status" aria-label={t('Loading…')} aria-busy="true"
+      className="divide-y divide-[var(--border-soft)] rounded-lg border border-[var(--border-soft)] bg-[var(--card)] shadow-[var(--shadow-card)]">
       {Array.from({ length: count }, (_, index) => (
-        <div
-          key={index}
-          className="h-20 animate-pulse rounded-lg border border-[var(--border)] bg-[color-mix(in_srgb,var(--muted)_60%,transparent)] motion-reduce:animate-none"
-        />
+        <div key={index} className="flex h-14 items-center gap-6 px-5">
+          <span className="dt-sk h-3" style={{ width: `${[38, 30, 44, 34, 40][index % 5]}%` }} />
+          <span className="dt-sk h-3 w-24 max-sm:hidden" />
+          <span className="dt-sk ml-auto h-3 w-14" />
+        </div>
       ))}
     </div>
   )
