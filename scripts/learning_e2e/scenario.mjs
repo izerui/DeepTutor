@@ -52,6 +52,8 @@ async function send(text) {
   await page.waitForTimeout(4000);
   const retry = page.getByRole("button", { name: "Retry" });
   if (await retry.isVisible().catch(() => false)) await retry.click();
+  // Or nothing was sent at all, and the words are still in the box.
+  else if ((await box.inputValue().catch(() => "")) === text) await box.press("Enter");
 }
 
 // A dev server compiling a route on first visit can abort that navigation.
