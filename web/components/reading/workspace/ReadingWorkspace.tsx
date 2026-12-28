@@ -148,8 +148,19 @@ export function ReadingWorkspacePage() {
   // with the native history API so the workspace is not torn down mid-answer,
   // and `useParams` does not follow that — `usePathname` does.
   const sessionIdParam = readingSessionIdFromPath(usePathname());
-  const courseId = useSearchParams().get("course")?.trim() ?? "";
+  const query = useSearchParams();
+  const courseId = query.get("course")?.trim() ?? "";
   const router = useRouter();
+  const pathname = usePathname();
+  const asked = {
+    materialId: query.get("material") ?? "",
+    // Said once: a reload keeps to what is being read by then.
+    onOpened: () => {
+      const rest = new URLSearchParams(query);
+      rest.delete("material");
+      router.replace(`${pathname}${rest.size ? `?${rest}` : ""}`, { scroll: false });
+    },
+  };
   const { t } = useTranslation();
   // The shell only needs to *send* (guided one-click prompts). Rendering the
   // transcript, editing, branching and cancelling all belong to the companion,
@@ -186,7 +197,7 @@ export function ReadingWorkspacePage() {
     buildMasteryPath,
     renameWorkspace,
     reportViewport,
-  } = useReadingWorkspace(workspaceId, sessionIdParam, courseId);
+  } = useReadingWorkspace(workspaceId, sessionIdParam, courseId, asked);
 
   // View-only state: what the reader is pointing at and which panels are open.
   const [transcriptSearch, setTranscriptSearch] = useState("");

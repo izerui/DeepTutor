@@ -53,6 +53,8 @@ export function useReadingWorkspace(
   workspaceId: string,
   sessionIdParam: string | null,
   courseId = "",
+  /** The file a link asks for (search); `onOpened` once it is the one being read, or cannot be. */
+  asked?: { materialId: string; onOpened: () => void },
 ) {
   const router = useRouter();
   const { t } = useTranslation();
@@ -91,17 +93,8 @@ export function useReadingWorkspace(
   useEffect(() => {
     let cancelled = false;
     // The async refresh owns the initial network hydration for this route.
-    // A link to one of its files (search) opens on that file; said once, so a
-    // reload keeps to what is being read by then.
-    const url = new URL(window.location.href);
-    const asked = url.searchParams.get("material");
-    if (asked) {
-      url.searchParams.delete("material");
-      window.history.replaceState(window.history.state, "", url);
-    }
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    void (asked ? activateReadingMaterial(workspaceId, asked).catch(() => undefined) : Promise.resolve())
-      .then(refresh)
+    void refresh()
       .catch((caught) => {
         if (!cancelled)
           setError(
@@ -386,6 +379,22 @@ export function useReadingWorkspace(
     },
     [reportViewport, t, workspace],
   );
+
+  // A link may lead to another file of the collection already open.
+  const wanted = asked?.materialId ?? "";
+  const opened = useRef(asked?.onOpened);
+  useEffect(() => {
+    opened.current = asked?.onOpened;
+  });
+  useEffect(() => {
+    if (!wanted || !workspace) return;
+    const candidate = workspace.tabs.find((tab) => tab.material.material_id === wanted)?.material;
+    // A failure says so in the notice; its tab is there to try again.
+    if (candidate) void switchMaterial(candidate);
+    else setNotice(t("This material could not be opened."));
+    opened.current?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once per file asked for, when the collection is here
+  }, [wanted, workspace?.workspace_id]);
 
   useEffect(() => {
     const onReaderAction = (event: Event) => {

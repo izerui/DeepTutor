@@ -207,6 +207,31 @@ describe("leaving a page with unsaved changes", () => {
     expect(moved).toHaveBeenCalledOnce();
     window.removeEventListener("popstate", moved);
   });
+  it("keeps the way forward while it asks", async () => {
+    window.history.pushState({ app: 1 }, "", "/ahead");
+    await back();
+    expect(window.location.pathname).toBe("/list");
+    render(<Editor />);
+    const forward = () => act(async () => { window.history.forward(); await new Promise((resolve) => setTimeout(resolve, 300)); });
+    await forward();
+    expect(window.location.pathname).toBe("/list");
+    await act(async () => { fireEvent.click(screen.getByText("Keep editing")); });
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 200)); });
+    await forward();
+    fireEvent.click(screen.getByText("Leave without saving"));
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 300)); });
+    expect(window.location.pathname).toBe("/ahead");
+  });
+  it("asks for what is written in a layer too, when several steps skip its own entry", async () => {
+    render(<Page />);
+    fireEvent.click(screen.getByText("Open"));
+    fireEvent.focusIn(screen.getByLabelText("Name"));
+    fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Ada" } });
+    await act(async () => { window.history.go(-2); await new Promise((resolve) => setTimeout(resolve, 300)); });
+    expect(window.location.pathname).toBe("/list");
+    await act(async () => { fireEvent.click(screen.getByText("Keep editing")); });
+    expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("Ada");
+  });
   it("lets one go back to where the edits live on", async () => {
     window.history.replaceState({ app: 1 }, "", "/settings/one");
     window.history.pushState({ app: 1 }, "", "/settings/two");

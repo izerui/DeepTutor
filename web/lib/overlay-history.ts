@@ -48,18 +48,21 @@ function read(target: Window) {
   const state = (target.history.state ?? {}) as Record<string, unknown>;
   return { guard: Boolean(state[GUARD]), href: target.location.href, index: Number(state[INDEX]) || 0, position: Number(state[POSITION]) || 0 };
 }
-/** Asked where a step back or forward leads; the answer, if there is something to ask, runs `go` to take it after all. */
-type Hold = (to: URL) => ((go: () => void) => void) | null;
+/** Asked where a step back or forward leads; null when there is nothing to ask, else asks: true to take it after all. */
+type Hold = (to: URL) => (() => Promise<boolean>) | null;
 let hold: Hold | null = null;
+/** While that question stands no guard is added: it would wipe out the way forward one may be on. */
+let questions = 0;
 
 export function holdBack(next: Hold | null): void {
   hold = next;
 }
 
 const held = () => layers.some((entry) => entry.back);
+const wantsGuard = () => !questions && held();
 
 function ensureGuard(): void {
-  if (!installed || here.guard || !held()) return;
+  if (!installed || here.guard || !wantsGuard()) return;
   pushing = true;
   try {
     installed.history.pushState({ ...(installed.history.state as object | null), [GUARD]: true, [POSITION]: here.position + 1 }, "", installed.location.href);
@@ -108,7 +111,7 @@ export function installOverlayHistory(target: Window): () => void {
     original[kind].call(history, state, unused, url);
     here = read(target);
     for (const listener of writes) listener();
-    if (!here.guard && held()) settle();
+    if (!here.guard && wantsGuard()) settle();
   };
   history.pushState = write("pushState");
   history.replaceState = write("replaceState");
@@ -142,10 +145,16 @@ export function installOverlayHistory(target: Window): () => void {
       const to = here.position;
       returning = {
         home: from.position,
-        arrive: () => ask(() => {
-          released = true;
-          history.go(to - here.position);
-        }),
+        arrive: () => {
+          questions += 1;
+          void ask().then((yes) => {
+            questions -= 1;
+            if (yes) {
+              released = true;
+              history.go(to - here.position);
+            } else settle();
+          });
+        },
       };
       history.go(from.position - to);
       return;

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, type RefObject } from "react";
 import { useTranslation } from "react-i18next";
 
 import { confirmAction } from "@/lib/confirm";
+import { guardLeaving } from "@/lib/leave-guard";
 import { pushLayer } from "@/lib/overlay-history";
 
 const WRITTEN = 'input:not([type=search], [type=checkbox], [type=radio], [type=file], [type=range], [type=color], [type=button], [type=submit]), textarea, [contenteditable="true"]';
@@ -62,11 +63,16 @@ export function useOverlay({
   const entered = useRef(new Map<Field, { before: string; now: string }>());
   const asking = useRef(false);
 
+  const unsaved = useCallback(() => {
+    const now = latest.current;
+    return Boolean(now.box?.current?.querySelector("[data-unsaved]")) ||
+      !now.keeps && [...entered.current].some(([field, { before, now: last }]) => (field.isConnected ? textOf(field) : last) !== before);
+  }, []);
+
   const dismiss = useCallback(() => {
     const now = latest.current;
     if (now.busy || asking.current) return;
-    const written = Boolean(latest.current.box?.current?.querySelector("[data-unsaved]")) || !now.keeps && [...entered.current].some(([field, { before, now: last }]) => (field.isConnected ? textOf(field) : last) !== before);
-    if (!written) {
+    if (!unsaved()) {
       now.onClose();
       return;
     }
@@ -80,7 +86,7 @@ export function useOverlay({
       asking.current = false;
       if (yes) latest.current.onClose();
     });
-  }, []);
+  }, [unsaved]);
 
   useEffect(() => {
     if (!open) return;
@@ -102,14 +108,17 @@ export function useOverlay({
     const saved = () => fields.clear();
     root?.addEventListener(SAVED, saved);
     const lift = pushLayer(dismiss, { escape, back });
+    // Leaving the page takes the layer with it, however one leaves.
+    const unguard = guardLeaving({ unsaved });
     return () => {
       lift();
+      unguard();
       root?.removeEventListener("focusin", enter);
       root?.removeEventListener("beforeinput", enter);
       root?.removeEventListener("input", write);
       root?.removeEventListener(SAVED, saved);
       fields.clear();
     };
-  }, [back, box, dismiss, escape, open]);
+  }, [back, box, dismiss, escape, open, unsaved]);
   return dismiss;
 }

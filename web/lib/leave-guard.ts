@@ -6,11 +6,14 @@ import { holdBack } from "@/lib/overlay-history";
 /**
  * Leaving a page with something unsaved on it asks first, whichever way one
  * leaves: a link, a jump made in code (`leaveTo`, `navigateTask`), the back
- * button, closing the tab.
+ * button, closing the tab. A page registers while it has changes; a layer over
+ * the page while it is open, and says when asked whether anything was written.
  */
 interface Guard {
   /** Still there after going to this path (another page of the settings). */
-  keeps: (pathname: string) => boolean;
+  keeps?: (pathname: string) => boolean;
+  /** Whether there is anything to lose right now; without it, there is. */
+  unsaved?: () => boolean;
   /** Asks in the page's own words (offering to save, say); true to leave. */
   ask?: () => Promise<boolean>;
 }
@@ -21,7 +24,7 @@ let asked: { among: Guard[]; drop: () => void } | null = null;
 /** One has said "leave": nothing asks again on the way out. */
 let leaving = false;
 
-const lost = (pathname: string) => [...guards].filter((guard) => !guard.keeps(pathname));
+const lost = (pathname?: string) => [...guards].filter((guard) => (guard.unsaved?.() ?? true) && !(pathname !== undefined && guard.keeps?.(pathname)));
 
 const askPlainly = () => confirmAction({
   title: i18n.t("Some changes here are not saved"),
@@ -54,8 +57,9 @@ export function leaveTo(path: string, go: () => void): void {
 
 /** Runs `go`, which puts something else in the place of what is being edited here: another row's detail. */
 export function leaveCurrent(go: () => void): void {
-  if (!guards.size) go();
-  else void ask([...guards]).then((yes) => {
+  const among = lost();
+  if (!among.length) go();
+  else void ask(among).then((yes) => {
     if (yes) pass(go);
   });
 }
@@ -86,7 +90,7 @@ function onClick(event: MouseEvent): void {
 }
 
 function onBeforeUnload(event: BeforeUnloadEvent): void {
-  if (leaving) return;
+  if (leaving || !lost().length) return;
   event.preventDefault();
   event.returnValue = "";
 }
@@ -97,9 +101,7 @@ export function guardLeaving(guard: Guard): () => void {
     window.addEventListener("beforeunload", onBeforeUnload);
     holdBack((to) => {
       const among = lost(to.pathname);
-      return leaving || !among.length ? null : (go) => void ask(among).then((yes) => {
-        if (yes) pass(go);
-      });
+      return leaving || !among.length ? null : () => ask(among);
     });
   }
   guards.add(guard);
