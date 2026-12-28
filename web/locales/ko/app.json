@@ -7820,5 +7820,16 @@
   "Closing this loses it.": "닫으면 사라집니다.",
   "Close without saving": "저장하지 않고 닫기",
   "Some changes here are not saved": "저장하지 않은 변경이 있습니다",
-  "Leaving loses them.": "떠나면 사라집니다."
+  "Leaving loses them.": "떠나면 사라집니다.",
+  "Search pages and what you have, or ask": "페이지와 내 콘텐츠 검색, 또는 질문",
+  "Pages and tools": "페이지와 도구",
+  "What you have": "내 콘텐츠",
+  "Take it further": "더 알아보기",
+  "Looking through what you have…": "내 콘텐츠를 찾는 중…",
+  "Some of what you have could not be looked through.": "일부 콘텐츠는 찾지 못했습니다.",
+  "Nothing you have is called that.": "그런 이름의 내 콘텐츠가 없습니다.",
+  "Every part is hidden.": "모든 항목이 숨겨져 있습니다.",
+  "Show them all": "모두 보기",
+  "Click to see that day in the calendar": "클릭하면 캘린더에서 그날을 봅니다",
+  "Today's AI use could not be refreshed; the numbers may be old.": "오늘의 AI 사용량을 새로고침하지 못했습니다. 숫자가 오래되었을 수 있습니다."
 }

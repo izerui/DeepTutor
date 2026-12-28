@@ -7878,5 +7878,16 @@
   "Closing this loses it.": "Fermer le fera perdre.",
   "Close without saving": "Fermer sans enregistrer",
   "Some changes here are not saved": "Des modifications ici ne sont pas enregistrées",
-  "Leaving loses them.": "Quitter les fera perdre."
+  "Leaving loses them.": "Quitter les fera perdre.",
+  "Search pages and what you have, or ask": "Chercher pages et contenus, ou demander",
+  "Pages and tools": "Pages et outils",
+  "What you have": "Vos contenus",
+  "Take it further": "Aller plus loin",
+  "Looking through what you have…": "Recherche dans vos contenus…",
+  "Some of what you have could not be looked through.": "Une partie de vos contenus n'a pas pu être parcourue.",
+  "Nothing you have is called that.": "Aucun de vos contenus ne porte ce nom.",
+  "Every part is hidden.": "Toutes les parties sont masquées.",
+  "Show them all": "Tout afficher",
+  "Click to see that day in the calendar": "Cliquez pour voir ce jour dans le calendrier",
+  "Today's AI use could not be refreshed; the numbers may be old.": "L'usage IA du jour n'a pas pu être actualisé ; les chiffres peuvent dater."
 }

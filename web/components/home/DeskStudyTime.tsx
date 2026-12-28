@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -109,6 +110,7 @@ export function DeskReadout({ range, numbers, practice, loading }: { range: Desk
 /** Study time, or questions answered, per day. "Today" still shows a week: one column compares with nothing. */
 export function DeskStudyChart({ range, numbers }: { range: DeskRange; numbers: DeskNumbers }) {
   const { t, i18n } = useTranslation();
+  const router = useRouter();
   const [metric, setMetric] = useState<"time" | "questions">("time");
   const window = range === 30 ? 30 : 7;
   const analytics = numbers.practice[window];
@@ -155,7 +157,8 @@ export function DeskStudyChart({ range, numbers }: { range: DeskRange; numbers: 
       ) : (
         <>
           <StackChart key={metric} label={t(metric === "time" ? "Study time" : "Questions answered") as string} series={series} rows={rows}
-            format={(value) => t(unit, { count: value }) as string} hint={t("Click to hide or show; Shift-click to keep only this one") as string} />
+            format={(value) => t(unit, { count: value }) as string} hint={t("Click to hide or show; Shift-click to keep only this one") as string}
+            onPick={(row) => router.push(`/calendar?day=${row.key}`)} pickHint={t("Click to see that day in the calendar") as string} />
           {empty ? (
             <p className="mt-2 text-[13px] text-[var(--muted-foreground)]">
               {metric === "time" ? t("Nothing counted yet. Time adds up on its own while you read, practise or talk with the tutor.") : t("No questions answered in these days yet.")}

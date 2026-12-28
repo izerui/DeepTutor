@@ -7911,5 +7911,16 @@
   "Closing this loses it.": "Zamknięcie spowoduje utratę.",
   "Close without saving": "Zamknij bez zapisywania",
   "Some changes here are not saved": "Niektóre zmiany nie są zapisane",
-  "Leaving loses them.": "Wyjście spowoduje ich utratę."
+  "Leaving loses them.": "Wyjście spowoduje ich utratę.",
+  "Search pages and what you have, or ask": "Szukaj stron i swoich treści albo zapytaj",
+  "Pages and tools": "Strony i narzędzia",
+  "What you have": "Twoje treści",
+  "Take it further": "Idź dalej",
+  "Looking through what you have…": "Przeszukiwanie Twoich treści…",
+  "Some of what you have could not be looked through.": "Części Twoich treści nie udało się przeszukać.",
+  "Nothing you have is called that.": "Nie masz niczego o tej nazwie.",
+  "Every part is hidden.": "Wszystkie części są ukryte.",
+  "Show them all": "Pokaż wszystkie",
+  "Click to see that day in the calendar": "Kliknij, aby zobaczyć ten dzień w kalendarzu",
+  "Today's AI use could not be refreshed; the numbers may be old.": "Nie udało się odświeżyć dzisiejszego użycia AI; liczby mogą być nieaktualne."
 }

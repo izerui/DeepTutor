@@ -66,6 +66,7 @@ export default function SettingsNav({ onNavigate }: { onNavigate?: () => void })
           className="pointer-events-none absolute left-2.5 top-3 text-[var(--muted-foreground)]"
         />
         <input
+          type="search"
           aria-label={t('Search settings')}
           placeholder={t('Search settings')}
           value={query}

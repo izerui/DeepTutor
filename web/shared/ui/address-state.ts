@@ -35,7 +35,7 @@ export function useAddressState<Key extends string>(keys: readonly Key[]) {
       else url.searchParams.delete(key);
     }
     if (url.href === window.location.href) return;
-    if (entries.some(([key]) => !PLACE.has(key))) url.searchParams.delete("page");
+    if (!("page" in next) && entries.some(([key]) => !PLACE.has(key))) url.searchParams.delete("page");
     window.history[options?.replace ? "replaceState" : "pushState"](window.history.state, "", url);
     window.dispatchEvent(new Event(CHANGED));
   }, []);

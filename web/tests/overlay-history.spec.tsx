@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import ConfirmHost from "@/components/common/ConfirmHost";
 import { useLeaveGuard } from "@/hooks/useLeaveGuard";
 import { leaveTo } from "@/lib/leave-guard";
+import { historyIndex } from "@/lib/overlay-history";
 import { Dialog } from "@/shared/ui/Dialog";
 
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "en" }, t: (key: string) => key }) }));
@@ -74,6 +75,36 @@ describe("the back button and what is open", () => {
     expect(window.location.pathname).toBe("/before");
   });
 
+  it("goes forward again without an extra press", async () => {
+    render(<Page />);
+    fireEvent.click(screen.getByText("Open"));
+    fireEvent.click(screen.getByText("Done"));
+    window.history.pushState({ app: 1 }, "", "/detail");
+    await back();
+    await back();
+    expect(window.location.pathname).toBe("/before");
+    const forward = () => act(async () => {
+      window.history.forward();
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    });
+    await forward();
+    expect(window.location.pathname).toBe("/list");
+    await forward();
+    expect(window.location.pathname).toBe("/detail");
+  });
+
+  it("counts steps, so a page knows whether going back leaves it", () => {
+    const start = historyIndex();
+    window.history.replaceState({ app: 1 }, "", "/list/first");
+    expect(historyIndex()).toBe(start);
+    render(<Page />);
+    fireEvent.click(screen.getByText("Open"));
+    expect(historyIndex()).toBe(start);
+    fireEvent.click(screen.getByText("Done"));
+    window.history.pushState({ app: 1 }, "", "/list");
+    expect(historyIndex()).toBe(start + 1);
+  });
+
   it("lets a new address take the spare entry over", async () => {
     render(<Page />);
     fireEvent.click(screen.getByText("Open"));
@@ -123,6 +154,15 @@ describe("closing a layer one has written in", () => {
     fireEvent.click(screen.getByText("Done"));
     expect(screen.queryByRole("dialog")).toBeNull();
   });
+});
+
+it("asks when a form says it is unsaved, whatever was changed in it", async () => {
+  const onClose = vi.fn();
+  render(<><Dialog open title="Event" onClose={onClose}><form data-unsaved="" /></Dialog><ConfirmHost /></>);
+  fireEvent.click(screen.getByRole("button", { name: "Close" }));
+  expect(onClose).not.toHaveBeenCalled();
+  await act(async () => { fireEvent.click(screen.getByText("Close without saving")); });
+  expect(onClose).toHaveBeenCalledOnce();
 });
 
 describe("leaving a page with unsaved changes", () => {

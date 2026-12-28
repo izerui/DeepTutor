@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useLeaveGuard } from "@/hooks/useLeaveGuard";
 import {
   getLearnerProfile,
   setLearnerProfile,
@@ -30,6 +31,8 @@ const fieldLabels: Record<keyof LearnerProfile, string> = {
 export function LearnerProfileEditor({ username }: { username: string }) {
   const { t } = useTranslation();
   const [profile, setProfile] = useState<LearnerProfile>({});
+  const [saved, setSaved] = useState<LearnerProfile>({});
+  useLeaveGuard(fields.some((field) => (profile[field] ?? "") !== (saved[field] ?? "")));
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -38,7 +41,9 @@ export function LearnerProfileEditor({ username }: { username: string }) {
     let active = true;
     void getLearnerProfile(username)
       .then((value) => {
-        if (active) setProfile(value ?? {});
+        if (!active) return;
+        setProfile(value ?? {});
+        setSaved(value ?? {});
       })
       .catch(() => {
         if (active) setMessage(t("Failed to load learner profile"));
@@ -57,6 +62,7 @@ export function LearnerProfileEditor({ username }: { username: string }) {
     try {
       const updated = await setLearnerProfile(username, profile);
       setProfile(updated ?? {});
+      setSaved(updated ?? {});
       setMessage(t("Saved"));
     } catch (error) {
       setMessage(

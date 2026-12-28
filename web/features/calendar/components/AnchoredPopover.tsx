@@ -31,7 +31,8 @@ export function AnchoredPopover({
 }: {
   anchor: Anchor
   onClose: () => void
-  children: ReactNode
+  /** A form inside closes itself with `dismiss`, which asks first when it is unsaved. */
+  children: ReactNode | ((dismiss: () => void) => ReactNode)
   width?: number
   label: string
 }) {
@@ -89,7 +90,7 @@ export function AnchoredPopover({
         visibility: 'hidden',
       }}
     >
-      {children}
+      {typeof children === 'function' ? children(dismiss) : children}
     </div>,
     document.body
   )

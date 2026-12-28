@@ -7911,5 +7911,16 @@
   "Closing this loses it.": "Якщо закрити, воно зникне.",
   "Close without saving": "Закрити без збереження",
   "Some changes here are not saved": "Деякі зміни тут не збережено",
-  "Leaving loses them.": "Якщо піти, вони зникнуть."
+  "Leaving loses them.": "Якщо піти, вони зникнуть.",
+  "Search pages and what you have, or ask": "Шукайте сторінки й своє або запитайте",
+  "Pages and tools": "Сторінки та інструменти",
+  "What you have": "Ваше",
+  "Take it further": "Далі з цим",
+  "Looking through what you have…": "Шукаємо у вашому…",
+  "Some of what you have could not be looked through.": "Частину вашого не вдалося переглянути.",
+  "Nothing you have is called that.": "У вас немає нічого з такою назвою.",
+  "Every part is hidden.": "Усі частини приховано.",
+  "Show them all": "Показати всі",
+  "Click to see that day in the calendar": "Натисніть, щоб побачити цей день у календарі",
+  "Today's AI use could not be refreshed; the numbers may be old.": "Не вдалося оновити сьогоднішнє використання ШІ; числа можуть бути старими."
 }

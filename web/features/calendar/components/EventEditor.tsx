@@ -31,6 +31,7 @@ export function EventEditor({
   error,
   onSave,
   onClose,
+  onDismiss,
 }: {
   initial: EventDraft
   calendars: CalendarEntry[]
@@ -39,6 +40,8 @@ export function EventEditor({
   error: string
   onSave: (draft: EventDraft, scope: EditScope) => void
   onClose: () => void
+  /** The cross: asks first when something was changed. */
+  onDismiss: () => void
 }) {
   const { t, i18n } = useTranslation()
   const [draft, setDraft] = useState(initial)
@@ -59,6 +62,7 @@ export function EventEditor({
   return (
     <form
       className="dt-cal-editor is-quick"
+      data-unsaved={JSON.stringify(draft) !== JSON.stringify(initial) || undefined}
       onSubmit={event => {
         event.preventDefault()
         if (valid && !busy)
@@ -70,7 +74,7 @@ export function EventEditor({
     >
       <div className="dt-cal-editor-head">
         <span className="dt-cal-editor-kicker">{t(recurring ? 'Edit event' : 'New event')}</span>
-        <HeaderActionButton icon={X} label={t('Close')} onClick={onClose} />
+        <HeaderActionButton icon={X} label={t('Close')} onClick={onDismiss} />
       </div>
       <fieldset disabled={busy}>
         <input

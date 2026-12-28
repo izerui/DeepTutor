@@ -7820,5 +7820,16 @@
   "Closing this loses it.": "Đóng lại sẽ mất.",
   "Close without saving": "Đóng, không lưu",
   "Some changes here are not saved": "Có thay đổi ở đây chưa được lưu",
-  "Leaving loses them.": "Rời đi sẽ mất."
+  "Leaving loses them.": "Rời đi sẽ mất.",
+  "Search pages and what you have, or ask": "Tìm trang, nội dung của bạn, hoặc hỏi",
+  "Pages and tools": "Trang và công cụ",
+  "What you have": "Nội dung của bạn",
+  "Take it further": "Tìm hiểu thêm",
+  "Looking through what you have…": "Đang tìm trong nội dung của bạn…",
+  "Some of what you have could not be looked through.": "Có phần nội dung của bạn không tìm được.",
+  "Nothing you have is called that.": "Bạn không có nội dung nào tên như vậy.",
+  "Every part is hidden.": "Mọi phần đều đang ẩn.",
+  "Show them all": "Hiện tất cả",
+  "Click to see that day in the calendar": "Nhấp để xem ngày đó trong lịch",
+  "Today's AI use could not be refreshed; the numbers may be old.": "Không cập nhật được lượng AI hôm nay; số liệu có thể đã cũ."
 }

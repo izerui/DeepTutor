@@ -94,7 +94,7 @@ export function AppHeader({
       <button type="button" onClick={onSearch} aria-label={t("Search") as string} aria-keyshortcuts="Meta+K Control+K"
         className={`dt-hit ${pill} ml-auto inline-flex text-left text-[var(--muted-foreground)] max-md:h-9 max-md:w-9 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:px-0 max-md:shadow-none md:w-[220px] xl:w-[300px]`}>
         <Search size={16} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
-        <span className="min-w-0 flex-1 truncate max-md:hidden">{t("Search pages, or type a question")}</span>
+        <span className="min-w-0 flex-1 truncate max-md:hidden">{t("Search pages and what you have, or ask")}</span>
         <kbd className="rounded-xs border border-[var(--border-soft)] bg-[var(--surface-subtle)] px-1.5 font-sans text-[12px] max-md:hidden">⌘K</kbd>
       </button>
       <UsagePill />

@@ -7849,5 +7849,16 @@
   "Closing this loses it.": "Kapatırsan kaybolur.",
   "Close without saving": "Kaydetmeden kapat",
   "Some changes here are not saved": "Buradaki bazı değişiklikler kaydedilmedi",
-  "Leaving loses them.": "Ayrılırsan kaybolurlar."
+  "Leaving loses them.": "Ayrılırsan kaybolurlar.",
+  "Search pages and what you have, or ask": "Sayfa ve içeriklerini ara ya da sor",
+  "Pages and tools": "Sayfalar ve araçlar",
+  "What you have": "Senin içeriklerin",
+  "Take it further": "Daha ileri git",
+  "Looking through what you have…": "İçeriklerin aranıyor…",
+  "Some of what you have could not be looked through.": "İçeriklerinin bir kısmı aranamadı.",
+  "Nothing you have is called that.": "Bu adda bir içeriğin yok.",
+  "Every part is hidden.": "Tüm bölümler gizli.",
+  "Show them all": "Hepsini göster",
+  "Click to see that day in the calendar": "O günü takvimde görmek için tıkla",
+  "Today's AI use could not be refreshed; the numbers may be old.": "Bugünkü yapay zekâ kullanımı yenilenemedi; sayılar eski olabilir."
 }

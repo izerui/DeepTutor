@@ -19,6 +19,7 @@ import {
   type AnnotationColor,
 } from "@/lib/reading-api";
 import { PlayAudioButton } from "@/components/voice/SpeechButton";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 export interface AnnotationPopoverProps {
   /** Viewport coordinates of the selection's end. */
@@ -89,6 +90,8 @@ export function AnnotationPopover({
   const [color, setColor] = useState<AnnotationColor>("yellow");
   const [noteOpen, setNoteOpen] = useState(false);
   const [note, setNote] = useState("");
+  // Escape stays below: the reader has uses of its own for the same key.
+  const dismiss = useOverlay({ open: true, onClose: onDismiss, box: ref, escape: false, back: isMobile });
   const [overflowOpen, setOverflowOpen] = useState(false);
   const inlineAi = aiActions?.slice(0, INLINE_AI_ACTIONS) ?? [];
   const overflowAi = aiActions?.slice(INLINE_AI_ACTIONS) ?? [];
@@ -120,7 +123,7 @@ export function AnnotationPopover({
     dragRef.current = null;
     const travelled = Math.max(0, event.clientY - drag.startY);
     setDragOffset(0);
-    if (travelled >= DRAG_CLOSE_THRESHOLD) onDismiss();
+    if (travelled >= DRAG_CLOSE_THRESHOLD) dismiss();
   };
 
   useLayoutEffect(() => {
@@ -146,11 +149,12 @@ export function AnnotationPopover({
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.stopPropagation();
-        onDismiss();
+        dismiss();
       }
     };
     const onPointerDown = (event: PointerEvent) => {
-      if (!ref.current?.contains(event.target as Node)) onDismiss();
+      // The question it asks is outside too.
+      if (!ref.current?.contains(event.target as Node) && !(event.target as Element).closest?.("[role=alertdialog]")) dismiss();
     };
     document.addEventListener("keydown", onKey);
     // Capture phase: the reader's own mouseup handler would otherwise clear the
@@ -160,7 +164,7 @@ export function AnnotationPopover({
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown, true);
     };
-  }, [onDismiss]);
+  }, [dismiss]);
 
   // The rows are shared by both presentations; only the frame they sit in
   // differs. `expanded` is what makes the body long: the note editor and the
@@ -170,6 +174,7 @@ export function AnnotationPopover({
 
   const body = (
     <>
+      {noteOpen && note.trim() ? <span hidden data-unsaved="" /> : null}
       <div className="flex items-center gap-1">
         <div onPointerDown={event => event.preventDefault()}>
           <PlayAudioButton

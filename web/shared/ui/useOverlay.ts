@@ -19,7 +19,8 @@ export function markSaved(element: Element | null | undefined): void {
 /** On a touch screen a focused text field brings up the keyboard over half the screen before one has read a word. */
 export function firstFocus(target: HTMLElement | null | undefined, box: HTMLElement | null | undefined): void {
   if (!target) return;
-  const typing = target.matches(`${WRITTEN}, input[type=search]`) && window.matchMedia?.("(pointer: coarse)").matches;
+  // A box one opens to type in (search) says so.
+  const typing = target.dataset.autofocus !== "always" && target.matches(`${WRITTEN}, input[type=search]`) && window.matchMedia?.("(pointer: coarse)").matches;
   (typing ? box : target)?.focus({ preventScroll: true });
 }
 
@@ -31,7 +32,8 @@ export function firstFocus(target: HTMLElement | null | undefined, box: HTMLElem
  *
  * "Written" is a text field whose content differs from when one entered it, on
  * whichever step or tab of the layer it was. `keeps` is for layers whose text is
- * saved elsewhere by now, or is only a filter.
+ * saved elsewhere by now, or is only a filter. A form that knows better, because
+ * it is more than text, says so with `data-unsaved`.
  */
 export function useOverlay({
   open,
@@ -52,9 +54,9 @@ export function useOverlay({
   keeps?: boolean;
 }): () => void {
   const { t } = useTranslation();
-  const latest = useRef({ onClose, busy, keeps, t });
+  const latest = useRef({ onClose, busy, keeps, t, box });
   useEffect(() => {
-    latest.current = { onClose, busy, keeps, t };
+    latest.current = { onClose, busy, keeps, t, box };
   });
   // Each field entered: how it stood, and how it was last seen (its step may be gone).
   const entered = useRef(new Map<Field, { before: string; now: string }>());
@@ -63,7 +65,7 @@ export function useOverlay({
   const dismiss = useCallback(() => {
     const now = latest.current;
     if (now.busy || asking.current) return;
-    const written = !now.keeps && [...entered.current].some(([field, { before, now: last }]) => (field.isConnected ? textOf(field) : last) !== before);
+    const written = Boolean(latest.current.box?.current?.querySelector("[data-unsaved]")) || !now.keeps && [...entered.current].some(([field, { before, now: last }]) => (field.isConnected ? textOf(field) : last) !== before);
     if (!written) {
       now.onClose();
       return;

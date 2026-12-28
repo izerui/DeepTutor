@@ -23,6 +23,7 @@ import { Button } from '@/shared/ui/Button'
 import { NameCell, type Column } from '@/shared/ui/DataTable'
 import { Dialog } from '@/shared/ui/Dialog'
 import { MoreMenu } from '@/shared/ui/MoreMenu'
+import { leaveCurrent } from '@/lib/leave-guard'
 
 const SWATCHES = ['#6366F1', '#3B82F6', '#10B981', '#F59E0B', '#EF4444', '#8B5CF6', '#64748B'] // design:user-palette
 
@@ -318,10 +319,10 @@ export default function NotebookConsole({
             key={notebook.id}
             type="button"
             aria-current={active ? 'true' : undefined}
-            onClick={() => {
+            onClick={() => leaveCurrent(() => {
               library.select(notebook.id)
               router.push(scopedUrl(notebookRoute(notebook.id, courseId)))
-            }}
+            })}
             className={`inline-flex h-9 max-w-[240px] items-center gap-2 rounded-sm border px-3 text-[14px] transition-colors ${active ? 'border-[var(--primary)] bg-[var(--accent)] font-medium' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--border-hover)]'}`}
           >
             {/* design:user-palette */}

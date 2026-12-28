@@ -1,6 +1,7 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
+import { useTranslation } from "react-i18next";
 
 import { cn } from "./styles";
 import Tooltip from "./Tooltip";
@@ -31,7 +32,8 @@ function niceStep(value: number): number {
 /**
  * Stacked columns over time (prototype `DT.stack`): one value axis, a legend
  * that hides a series on click (Shift keeps only it), and a tooltip with every
- * part on hover or arrow keys. The same numbers are in a table for screen readers.
+ * part on hover or arrow keys. A column can lead to what it is made of (`onPick`).
+ * The same numbers are in a table for screen readers.
  */
 export function StackChart({
   label,
@@ -39,6 +41,8 @@ export function StackChart({
   rows,
   format,
   hint,
+  onPick,
+  pickHint,
 }: {
   label: string;
   series: readonly StackSeries[];
@@ -47,7 +51,11 @@ export function StackChart({
   format: (value: number) => string;
   /** Tooltip of the legend buttons. */
   hint: string;
+  onPick?: (row: StackRow) => void;
+  /** What choosing a column does, said in its tooltip. */
+  pickHint?: string;
 }) {
+  const { t } = useTranslation();
   const [hidden, setHidden] = useState<ReadonlySet<string>>(new Set());
   const [at, setAt] = useState<number | null>(null);
   const shown = series.filter((item) => !hidden.has(item.key));
@@ -75,7 +83,9 @@ export function StackChart({
     setAt(next);
     event.currentTarget.querySelectorAll<HTMLElement>("[data-column]")[next]?.focus();
   };
-  const active = at === null ? null : rows[at];
+  // A finger has no hover: the first tap shows the numbers, the next one goes on.
+  const peek = useRef(false);
+  const active = at === null || !shown.length ? null : rows[at];
 
   return (
     <figure aria-label={label} className="dt-chart">
@@ -98,7 +108,12 @@ export function StackChart({
           {rows.map((row, index) => (
             <button key={row.key} type="button" data-column data-on={at === index || undefined} tabIndex={index === (at ?? 0) ? 0 : -1}
               aria-label={`${row.full}: ${format(total(row))}`}
-              onPointerEnter={() => setAt(index)} onFocus={() => setAt(index)} onBlur={() => setAt(null)}>
+              data-pick={onPick ? "" : undefined}
+              onClick={onPick ? () => {
+                if (peek.current) peek.current = false;
+                else onPick(row);
+              } : undefined}
+              onPointerEnter={(event) => { peek.current = event.pointerType === "touch" && at !== index; setAt(index); }} onFocus={() => setAt(index)} onBlur={() => setAt(null)}>
               <span className="dt-chart-stack" style={{ animationDelay: `${Math.min(index, 8) * 18}ms` }}>
                 {[...shown].reverse().map((item) => {
                   const value = row.values[item.key] ?? 0;
@@ -109,12 +124,18 @@ export function StackChart({
             </button>
           ))}
         </div>
+        {shown.length ? null : (
+          <p className="absolute inset-0 grid place-items-center px-12 text-center text-[13px] text-[var(--muted-foreground)]">
+            <span>{t("Every part is hidden.")} <button type="button" className="dt-link" onClick={() => setHidden(new Set())}>{t("Show them all")}</button></span>
+          </p>
+        )}
         {active && at !== null ? (
           <div role="presentation" className="dt-chart-tip" style={at < rows.length / 2 ? { left: `calc(44px + (100% - 44px) * ${(at + 1) / rows.length} + 6px)` } : { right: `calc((100% - 44px) * ${(rows.length - at) / rows.length} + 6px)` }}>
             <p><span>{active.full}</span><b>{format(total(active))}</b></p>
             {shown.map((item) => (
               <div key={item.key}><i style={{ background: item.color }} /><span>{item.label}</span><b>{format(active.values[item.key] ?? 0)}</b></div>
             ))}
+            {onPick && pickHint ? <p className="!mb-0 mt-1.5">{pickHint}</p> : null}
           </div>
         ) : null}
       </div>

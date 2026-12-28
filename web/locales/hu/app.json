@@ -7849,5 +7849,16 @@
   "Closing this loses it.": "Bezáráskor elvész.",
   "Close without saving": "Bezárás mentés nélkül",
   "Some changes here are not saved": "Néhány módosítás itt nincs elmentve",
-  "Leaving loses them.": "Ha elmész, elvesznek."
+  "Leaving loses them.": "Ha elmész, elvesznek.",
+  "Search pages and what you have, or ask": "Oldalak és saját anyagok keresése, vagy kérdezz",
+  "Pages and tools": "Oldalak és eszközök",
+  "What you have": "Saját anyagaid",
+  "Take it further": "Tovább ezzel",
+  "Looking through what you have…": "Keresés a saját anyagaid között…",
+  "Some of what you have could not be looked through.": "Az anyagaid egy részében nem lehetett keresni.",
+  "Nothing you have is called that.": "Nincs ilyen nevű anyagod.",
+  "Every part is hidden.": "Minden rész el van rejtve.",
+  "Show them all": "Mind megjelenítése",
+  "Click to see that day in the calendar": "Kattints a nap megnyitásához a naptárban",
+  "Today's AI use could not be refreshed; the numbers may be old.": "A mai MI-használat nem frissült; a számok régiek lehetnek."
 }

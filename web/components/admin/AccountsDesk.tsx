@@ -60,6 +60,12 @@ export function AccountsDesk() {
   const [refresh, setRefresh] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
 
+  const [usageFailed, setUsageFailed] = useState(false);
+  const loadUsage = useCallback(() => getAiOverview(1).then((next) => {
+    setUsage(new Map(next.accounts.map((row) => [row.user_id, row])));
+    setUsageFailed(false);
+  }, () => setUsageFailed(true)), []);
+
   const load = useCallback(async () => {
     setRefreshing(true);
     try {
@@ -71,8 +77,8 @@ export function AccountsDesk() {
       setRefreshing(false);
     }
     // The accounts are usable without the numbers beside them.
-    getAiOverview(1).then((next) => setUsage(new Map(next.accounts.map((row) => [row.user_id, row]))), () => undefined);
-  }, [t]);
+    void loadUsage();
+  }, [loadUsage, t]);
   useEffect(() => {
     void load();
   }, [load, refresh]);
@@ -190,7 +196,17 @@ export function AccountsDesk() {
             }
           />
         }
-        top={<MigrationResultsNotice />}
+        top={
+          <>
+            <MigrationResultsNotice />
+            {usageFailed ? (
+              <p role="status" className="mb-3 text-[13px] text-[var(--muted-foreground)]">
+                {t("Today's AI use could not be refreshed; the numbers may be old.")}{" "}
+                <button type="button" className="dt-link" onClick={() => void loadUsage()}>{t("Try again")}</button>
+              </p>
+            ) : null}
+          </>
+        }
         label={t("User Management")}
         storageKey="accounts"
         rowTestId="account-row"
@@ -291,7 +307,7 @@ function AccountDetail({ user, self, usage, joined: since, onRole, onDelete, onL
             <p className="mb-3 text-[13px] leading-relaxed text-[var(--muted-foreground)]">{t("Which models, skills and tools of the platform this learner may use.")}</p>
             <Button size="sm" variant="secondary" onClick={() => setAssigning(true)}><SlidersHorizontal size={14} aria-hidden="true" />{t("Manage assignments")}</Button>
           </DetailSection>
-          <div className="dt-plain-panel border-b border-[var(--border-soft)]"><BookPermissionEditor userId={user.id} /></div>
+          <div className="dt-plain-panel border-b border-[var(--border-soft)] px-5 py-4"><BookPermissionEditor userId={user.id} /></div>
           <div className="dt-plain-panel border-b border-[var(--border-soft)]"><LearnerProfileEditor username={user.username} /></div>
         </>
       )}

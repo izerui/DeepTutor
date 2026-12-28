@@ -7820,5 +7820,16 @@
   "Closing this loses it.": "閉じると失われます。",
   "Close without saving": "保存せずに閉じる",
   "Some changes here are not saved": "保存していない変更があります",
-  "Leaving loses them.": "離れると失われます。"
+  "Leaving loses them.": "離れると失われます。",
+  "Search pages and what you have, or ask": "ページや自分の内容を検索、または質問",
+  "Pages and tools": "ページと機能",
+  "What you have": "自分の内容",
+  "Take it further": "さらに調べる",
+  "Looking through what you have…": "自分の内容を検索中…",
+  "Some of what you have could not be looked through.": "一部の内容は検索できませんでした。",
+  "Nothing you have is called that.": "その名前の自分の内容はありません。",
+  "Every part is hidden.": "すべての項目が非表示です。",
+  "Show them all": "すべて表示",
+  "Click to see that day in the calendar": "クリックするとカレンダーでその日を見られます",
+  "Today's AI use could not be refreshed; the numbers may be old.": "今日の AI 使用量を更新できませんでした。数字が古い可能性があります。"
 }

@@ -7849,5 +7849,16 @@
   "Closing this loses it.": "关掉后，这次写的会丢失。",
   "Close without saving": "不保存，直接关掉",
   "Some changes here are not saved": "这里有修改还没保存",
-  "Leaving loses them.": "离开后，没保存的修改会丢失。"
+  "Leaving loses them.": "离开后，没保存的修改会丢失。",
+  "Search pages and what you have, or ask": "搜页面、自己的内容，或直接提问",
+  "Pages and tools": "页面和功能",
+  "What you have": "我的内容",
+  "Take it further": "接着去查",
+  "Looking through what you have…": "正在找你的内容…",
+  "Some of what you have could not be looked through.": "有一部分内容没查到，可能不全。",
+  "Nothing you have is called that.": "你的内容里没有叫这个名字的。",
+  "Every part is hidden.": "全部分类都隐藏了。",
+  "Show them all": "全部显示",
+  "Click to see that day in the calendar": "点一下，去日历看这一天",
+  "Today's AI use could not be refreshed; the numbers may be old.": "今天的 AI 用量没刷新成功，数字可能是旧的。"
 }

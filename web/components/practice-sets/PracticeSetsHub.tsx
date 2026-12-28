@@ -58,8 +58,8 @@ export default function PracticeSetsHub() {
   );
 }
 
-/** Where the list stood when a set was opened from it: its page, order and filters. */
-let listAddress = "";
+/** The set last opened from the list, and where the list stood then: its page, order and filters. */
+let cameFrom = { set: "", list: "" };
 
 type Part = "mine" | "joined";
 const PARTS: { key: Part; label: string }[] = [
@@ -110,10 +110,10 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
   // Opening one is a step of its own, so back returns to the list; closing it goes to where that list stood.
   const open = setParam;
   const enter = (id: string, part = tab) => {
-    if (part === tab) listAddress = window.location.search;
+    cameFrom = { set: id, list: part === tab ? window.location.search : "" };
     router.push(`/practice-sets?${new URLSearchParams({ set: id, tab: part ?? "" })}`);
   };
-  const list = () => `/practice-sets${listAddress || (tab ? `?tab=${tab}` : "")}`;
+  const list = () => `/practice-sets${(cameFrom.set === open && cameFrom.list) || (tab ? `?tab=${tab}` : "")}`;
   const close = () => leaveTo(list(), () => router.push(list()));
   if (tab === null) return <LoadingRows count={1} className="m-6"><LoadingCard /></LoadingRows>;
   if (open && tab === "joined") return <TakeSet key={open} setId={open} back={{ label: t("Back to practice sets"), onBack: close }} />;
@@ -121,7 +121,7 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
     return (
       <FeaturePage>
         <button type="button" className={`${actionClass} mb-3`} onClick={close}>{t("Back to my practice sets")}</button>
-        <SetEditor key={open} setId={open} onChanged={() => void refresh()} onDeleted={() => router.push(list())}
+        <SetEditor key={open} setId={open} onChanged={() => void refresh()} onDeleted={() => router.replace(list())}
           // Follow-ups §3: ``&course=`` (from a course's report) goes with that set, so it can be added to the course.
           courseId={courseParam} />
       </FeaturePage>

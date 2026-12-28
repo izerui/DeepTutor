@@ -1,7 +1,7 @@
 "use client";
 
 import { SearchX } from "lucide-react";
-import { useCallback, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { LearningEmptyState, LearningErrorState, LearningSkeleton } from "@/components/learning/LearningShell";
@@ -77,13 +77,9 @@ export function ListPage<Row>({
   const { t } = useTranslation();
   const keys = useMemo(() => ["q", ...filters.map((filter) => filter.key)], [filters]);
   const [values, setAddress] = useAddressState(keys);
-  // A link's row decides the page one arrives on; once one narrows the list, one starts from its top.
-  const [led, setLed] = useState(true);
   const setValues: typeof setAddress = (next, options) => {
-    leaveCurrent(() => {
-      setLed(false);
-      setAddress(next, options);
-    });
+    // A link's row decides the page one arrives on; narrowing the list starts from its top, and says so.
+    leaveCurrent(() => setAddress(initialKey ? { ...next, page: "1" } : next, options));
   };
   const [chosen, setChosen] = useState<string | null>(returnedRow);
   const [open, setOpen] = useState(Boolean(initialKey));
@@ -91,9 +87,17 @@ export function ListPage<Row>({
   if (named !== initialKey) {
     setNamed(initialKey);
     setChosen(null);
-    setLed(true);
     setOpen(Boolean(initialKey));
   }
+  // Back to a page of this same list: the row one had open there.
+  useEffect(() => {
+    const back = () => {
+      const row = returnedRow();
+      if (row) setChosen(row);
+    };
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
 
   const shown = useMemo(
     () => rows.filter((row) =>
@@ -101,7 +105,7 @@ export function ListPage<Row>({
       && (!search || !values.q || matches(values.q, ...search.text(row)))),
     [filters, rows, search, values],
   );
-  const listed = useTableView({ storageKey: table.storageKey, rows: shown, rowKey, columns: table.columns, group: table.group, address: true, wanted: led ? initialKey : null });
+  const listed = useTableView({ storageKey: table.storageKey, rows: shown, rowKey, columns: table.columns, group: table.group, address: true, wanted: initialKey });
   // What changes the row beside the list asks first when that row is being edited.
   const view = {
     ...listed,

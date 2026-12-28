@@ -1,6 +1,7 @@
 'use client'
 
 import { browserStorage } from '@/shared/storage'
+import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Download, Plus, Search, PanelRight, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -108,7 +109,9 @@ export default function CalendarPage() {
   const tasks = board?.cards.filter(card => (card.workspace_id ?? '') === workspaceId)
   const blocks = useTaskBlocks(workspaceId)
   const { calendars, error: calendarError } = useCalendars()
-  const [cursor, setCursor] = useState(() => new Date())
+  // Another page may ask for one day (the study chart): it opens there, with what was done.
+  const [asked, setAsked] = useState(useSearchParams()?.get('day') ?? '')
+  const [cursor, setCursor] = useState(() => (/^\d{4}-\d{2}-\d{2}$/.test(asked) ? fromDateKey(asked) : new Date()))
   const [view, setView] = useState<View>('month')
   const [now, setNow] = useState(() => new Date())
   const [toggles, setToggles] = useState<LayerToggles>(DEFAULT_LAYERS)
@@ -151,6 +154,11 @@ export default function CalendarPage() {
     toggles,
   })
   const footprints = footprintsByDay(layers.layers, toggles.footprints)
+  if (asked && layers.layers) {
+    setAsked('')
+    const day = footprintsByDay(layers.layers, true).get(asked)
+    if (day) setPanel({ kind: 'footprint', day, anchor: center })
+  }
   const sideShared = {
     calendars: entries,
     tasks: tasks ?? [],
@@ -606,8 +614,9 @@ export default function CalendarPage() {
           width={panel.kind === 'edit' ? 410 : 350}
           label={t(panel.kind === 'edit' ? 'Edit event' : 'Calendar details')}
         >
-          {panel.kind === 'edit' ? (
+          {dismiss => panel.kind === 'edit' ? (
             <EventEditor
+              onDismiss={dismiss}
               initial={panel.draft}
               calendars={entries}
               recurring={!!panel.original?.occurrence.recurring}

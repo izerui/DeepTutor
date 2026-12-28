@@ -37,6 +37,7 @@ import { StackChart, type StackRow } from "@/shared/ui/StackChart";
 
 import { catalogError, itemHref, kindLabel, STATUS_TONE, statusLabel } from "./catalog-format";
 import { PageTitle } from "@/components/layout/PageTitle";
+import { useAddressState } from "@/shared/ui/address-state";
 
 /**
  * A practice set opened from a report; from a course's report it carries the
@@ -173,7 +174,9 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
   const [loaded, setLoaded] = useState<{ range: Range; report: Report; at: number } | null>(null);
   const [error, setError] = useState("");
   const [reads, setReads] = useState(0);
-  const [range, setRange] = useState<Range>("7");
+  const [address, setAddress] = useAddressState(["range"]);
+  const range: Range = address.range === "30" || address.range === "all" ? address.range : "7";
+  const setRange = (next: Range) => setAddress({ range: next === "7" ? "" : next });
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState<string | null>(null);
   const others = useReported(!isAdmin).rows;

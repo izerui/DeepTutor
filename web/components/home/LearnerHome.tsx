@@ -17,6 +17,7 @@ import { DeskRangePicker, DeskReadout, DeskStudyChart, useDeskNumbers, type Desk
 import { DeskChats, DeskResume, DeskStart, DeskToday, DeskUsage } from "./StudyDesk";
 import { authorTaskHref, isContentKey } from "./task-links";
 import { PageTitle } from "@/components/layout/PageTitle";
+import { useAddressState } from "@/shared/ui/address-state";
 
 /**
  * Today (docs/design/prototype/index.html): a board. The main column answers
@@ -31,7 +32,9 @@ export default function LearnerHome() {
   const [home, setHome] = useState<HomeData | null>(null);
   const [error, setError] = useState("");
   const [selected, setSelected] = useState<AssignedTask | null>(null);
-  const [range, setRange] = useState<DeskRange>(1);
+  const [address, setAddress] = useAddressState(["range"]);
+  const range: DeskRange = address.range === "7" ? 7 : address.range === "30" ? 30 : 1;
+  const setRange = (next: DeskRange) => setAddress({ range: next === 1 ? "" : String(next) });
   const numbers = useDeskNumbers(range);
   const popular = useFeatured()?.popular ?? [];
 

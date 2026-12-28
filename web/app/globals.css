@@ -2273,6 +2273,7 @@ input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"]).rou
 .dt-chart-grid em { position: absolute; right: calc(100% + 8px); top: -9px; font-style: normal; font-size: 12px; line-height: 18px; color: var(--muted-foreground); font-variant-numeric: tabular-nums; }
 .dt-chart-columns { position: relative; display: flex; height: 100%; }
 .dt-chart-columns > button { position: relative; flex: 1 1 0; min-width: 0; height: 100%; display: flex; justify-content: center; border-radius: 4px; cursor: default; }
+.dt-chart-columns > button[data-pick] { cursor: pointer; }
 .dt-chart-columns > button[data-on] { background: var(--surface-hover); }
 .dt-chart-stack { display: flex; flex-direction: column; justify-content: flex-end; gap: 1.5px; width: min(44px, 58%); height: 100%; transform-origin: bottom; animation: dt-chart-grow 0.42s var(--ease) backwards; }
 .dt-chart-stack i { display: block; width: 100%; height: auto; border-radius: 2px; }

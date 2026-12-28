@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { AlertCircle, BookOpen, CheckCircle2, Loader2, Save } from "lucide-react";
+import { useLeaveGuard } from "@/hooks/useLeaveGuard";
 import { fetchBookPermission, saveBookPermission } from "../api";
 import type { BookPermission } from "../types";
 
@@ -45,6 +46,7 @@ function UserBookPermissionEditor({ userId }: { userId: string }) {
   }, [userId]);
 
   const dirty = saved !== null && saved !== permission.create;
+  useLeaveGuard(dirty);
   const save = async () => {
     if (!active.current || !dirty || saving) return;
     setSaving(true);

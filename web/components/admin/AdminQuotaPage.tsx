@@ -13,6 +13,7 @@ import { errorText } from "@/lib/server-message";
 import { getAiOverview, type AiOverview } from "@/lib/workbench-api";
 import { Panel, Readout } from "@/shared/ui/Panel";
 import { StackChart, type StackRow } from "@/shared/ui/StackChart";
+import { useAddressState } from "@/shared/ui/address-state";
 
 type Range = "7" | "30";
 
@@ -20,7 +21,9 @@ type Range = "7" | "30";
 export function AdminQuotaPage() {
   const { t, i18n } = useTranslation();
   const locale = i18n?.language ?? "en";
-  const [range, setRange] = useState<Range>("7");
+  const [address, setAddress] = useAddressState(["range"]);
+  const range: Range = address.range === "30" ? "30" : "7";
+  const setRange = (next: Range) => setAddress({ range: next === "7" ? "" : next });
   const [loaded, setLoaded] = useState<{ range: Range; data: AiOverview } | null>(null);
   const [error, setError] = useState("");
   const [refresh, setRefresh] = useState(0);

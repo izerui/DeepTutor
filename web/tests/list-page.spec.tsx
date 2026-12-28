@@ -88,5 +88,7 @@ describe("ListPage", () => {
     expect(first()).toBe("r0");
     fireEvent.change(screen.getByRole("combobox", { name: "Odd" }), { target: { value: "1" } });
     expect(first()).toBe("r1");
+    // Said in the address, so a reload does not jump back to the link's page.
+    expect(new URLSearchParams(window.location.search).get("page")).toBe("1");
   });
 });

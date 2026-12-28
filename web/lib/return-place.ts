@@ -38,16 +38,21 @@ function stop(): void {
 
 /**
  * The page is drawn after the address changes, its list after that, and a list
- * may first show what it had; so the place is held for a moment once reached.
+ * may first show what it had; so the place is held for a moment once reached,
+ * and sought again if the scroller it was reached in turns out to be on its way out.
+ * `leaving` are the scrollers of the page left; `patience` lets them go first.
  */
-function restore(top: number, leaving: ReadonlySet<Element>): void {
+function restore(top: number, leaving: ReadonlySet<Element>, patience: number): void {
   const started = performance.now();
+  let reached: { scroller: Element; at: number } | null = null;
   const step = () => {
-    const waited = performance.now() - started;
-    const scroller = [...document.querySelectorAll(SCROLLER)].find((element) => !leaving.has(element));
-    const reached = scroller && scroller.scrollHeight - scroller.clientHeight >= top;
-    if (reached) scroller.scrollTop = top;
-    if (waited < (reached ? HOLD_MS : WAIT_MS)) restoring = window.requestAnimationFrame(step);
+    const now = performance.now();
+    const scroller = [...document.querySelectorAll(SCROLLER)].find((element) => !leaving.has(element) || now - started > patience);
+    if (scroller && scroller.scrollHeight - scroller.clientHeight >= top) {
+      if (reached?.scroller !== scroller) reached = { scroller, at: now };
+      if (now - reached.at < HOLD_MS) scroller.scrollTop = top;
+    }
+    if (now - started < WAIT_MS) restoring = window.requestAnimationFrame(step);
     else restoring = 0;
   };
   restoring = window.requestAnimationFrame(step);
@@ -72,7 +77,9 @@ export function installReturnPlace(target: Window): void {
       traversing = false;
     });
     const top = places.get(arrived)?.top;
-    if (top) restore(top, new Set(from.path === last.path ? [] : document.querySelectorAll(SCROLLER)));
+    if (top === undefined) return;
+    // Another page draws its own scroller; another step in the same page may keep it.
+    restore(top, new Set(document.querySelectorAll(SCROLLER)), from.path === last.path ? 250 : Infinity);
   });
   target.addEventListener("dt:route-start", () => {
     if (traversing) return;

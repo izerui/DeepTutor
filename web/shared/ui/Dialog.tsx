@@ -125,7 +125,9 @@ export function Dialog({
   return (
     <div
       className={cn(
-        "fixed inset-0 z-[100] flex bg-[var(--overlay)]",
+        "fixed inset-0 flex bg-[var(--overlay)]",
+        // A question stands over whatever asked it, popovers included.
+        alert ? "z-[500]" : "z-[100]",
         placement === "right" ? "dt-fade-in justify-end" : "items-center justify-center p-4",
       )}
       onMouseDown={handleBackdrop}
