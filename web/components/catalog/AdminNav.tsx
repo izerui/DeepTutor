@@ -62,7 +62,7 @@ export function AdminNav({ refresh = 0, action, description }: { refresh?: numbe
     if (refresh) window.dispatchEvent(new Event(ADMIN_REVIEWS_CHANGED_EVENT));
   }, [refresh]);
   return (
-    <div className="mb-4">
+    <div className="dt-area-head mb-4">
       <header data-page-header className="dt-page-header flex min-w-0 flex-col gap-3">
         <PageTitle silent className={PAGE_TITLE_CLASS}>{t("Platform admin")}</PageTitle>
         {action ? <div data-page-actions className="flex min-w-0 flex-wrap items-center gap-2">{action}</div> : null}

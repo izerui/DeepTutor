@@ -2,8 +2,16 @@
 
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
+import { stripBasePath } from "@/lib/workspace-scope";
 
-// Once the path commits, the page's busy regions take over the same CSS line.
+// A tab can use a different URL while staying in the same view.
+function isTabSwitch(destination: string) {
+  const row = document.querySelector('main .dt-under-tabs:has(a[aria-current="page"])');
+  return !!row && Array.from(row.querySelectorAll("a")).some(
+    tab => stripBasePath(tab.pathname) === destination,
+  );
+}
+
 export default function RouteProgressLine() {
   const pathname = usePathname();
   const marker = useRef<HTMLSpanElement>(null);
@@ -14,7 +22,8 @@ export default function RouteProgressLine() {
     let timeout: number;
     const finish = () => signal.classList.remove("dt-navigation-pending");
     function start(event: Event) {
-      const changed = (event as CustomEvent<string>).detail !== pathname;
+      const destination = (event as CustomEvent<string>).detail;
+      const changed = destination !== pathname && !isTabSwitch(destination);
       window.clearTimeout(timeout);
       // Next calls the hook inside startTransition. A state update here
       // would wait for the suspended destination to render.

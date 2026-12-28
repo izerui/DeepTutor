@@ -1,7 +1,8 @@
 import type { ComponentPropsWithRef, ReactNode, Ref, UIEventHandler } from 'react'
 
 /** Page frame (DESIGN.md「Layout」):
- * - Content is centred at 1520px at most, with 16px / 20px / 24px gutters.
+ * - Content is capped at 1520px, with 16px / 20px / 24px gutters.
+ *   Tabbed lists stay left-aligned when the detail column comes and goes.
  *   Forms and prose keep their own reading width inside it.
  * - Title 24px (22px under 640px of content); one h1 per page. The pages of
  *   one area share its title and switch with tabs (AREA_TABS).

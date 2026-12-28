@@ -312,7 +312,7 @@
     h._seen = keyOf(b);
     $$("button", h).forEach((x) => { const on = x === b; if (x.getAttribute("aria-selected") !== String(on)) { x.setAttribute("role", "tab"); x.setAttribute("aria-selected", on); x.tabIndex = on ? 0 : -1; } });
   }
-  function reveal(h) { let n = h.nextElementSibling; if (!n) n = h.closest(".dhead, .tutor-h, .chead")?.nextElementSibling; for (; n; n = n.nextElementSibling) if (n.offsetParent !== null && !n.matches(".proto")) replay(n, "tab-in", 420); }
+  function reveal(h) { let n = h.nextElementSibling; if (!n) n = h.closest(".area-head, .dhead, .tutor-h, .chead")?.nextElementSibling; for (; n; n = n.nextElementSibling) if (n.offsetParent !== null && !n.matches(".proto")) replay(n, "tab-in", 420); }
   let backing = false;
   document.addEventListener("click", (e) => {
     const b = e.target.closest?.(".tabs > button"); if (!b) return; const h = b.parentElement, k = keyOf(b); h.classList.add("ink-on");

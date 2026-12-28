@@ -6,6 +6,15 @@
 (function () {
   const D = window.DT, { I, $, $$, esc, el, nav, pop, store } = D;
   const body = document.body, page = body.dataset.page || "";
+  if (["learning", "library", "mine", "admin"].includes(page)) {
+    const tabs = $(".ph + .tabs");
+    if (tabs) {
+      const heading = tabs.previousElementSibling;
+      const group = el('<div class="area-head"></div>');
+      heading.before(group);
+      group.append(heading, tabs);
+    }
+  }
 
   /* ───────── 未开通 AI 的账号：?ai=off 进入，本次浏览一直保持；?ai=on 恢复 ───────── */
   const aiq = new URLSearchParams(location.search).get("ai");

@@ -44,7 +44,7 @@ label:has(> input:not(:disabled)):hover > :is(input[type=checkbox], input[type=r
 .boot .sk-hide { visibility: hidden; }
 .topprog { position: fixed; inset: 0 0 auto; height: 2px; z-index: 300; pointer-events: none; opacity: 0; }
 .topprog i { display: block; height: 100%; width: 0; background: var(--primary); border-radius: 0 2px 2px 0; box-shadow: 0 0 8px color-mix(in srgb, var(--primary) 50%, transparent); }
-.topprog.run { opacity: 1; } .topprog.run i { width: 75%; transition: width 1.4s cubic-bezier(.1,.6,.2,1); }
+.topprog.run { opacity: 1; transition: opacity 0s .18s; } .topprog.run i { width: 75%; transition: width 1.4s cubic-bezier(.1,.6,.2,1); }
 @starting-style { .topprog.run i { width: 0; } }
 .topprog.run.done { opacity: 0; transition: opacity .25s var(--ease) .18s; } .topprog.run.done i { width: 100%; transition: width .18s var(--ease); }
 /* 换条件重新取数：旧内容留着、调淡 */

@@ -36,7 +36,12 @@ export function UnderTabs({
       if (tab) Object.assign(mark.style, { transform: `translateX(${tab.offsetLeft}px)`, width: `${tab.offsetWidth}px` });
     };
     place();
-    box.querySelector<HTMLElement>("[data-current]")?.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+    const active = box.querySelector<HTMLElement>("[data-current]");
+    if (active && box.scrollWidth > box.clientWidth) {
+      const bounds = box.getBoundingClientRect();
+      const target = active.getBoundingClientRect();
+      box.scrollLeft += Math.min(0, target.left - bounds.left) + Math.max(0, target.right - bounds.right);
+    }
     const frame = requestAnimationFrame(() => mark.setAttribute("data-ready", ""));
     const watch = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(place);
     watch?.observe(box);
@@ -57,7 +62,7 @@ export function UnderTabs({
       {items.map((item) => {
         const shared = { "data-current": item.active || undefined, className: "dt-under-tab" };
         return item.href ? (
-          <Link key={item.key} href={item.href} prefetch={false} aria-current={item.active ? "page" : undefined} {...shared}>
+          <Link key={item.key} href={item.href} scroll={false} aria-current={item.active ? "page" : undefined} {...shared}>
             {content(item)}
           </Link>
         ) : (

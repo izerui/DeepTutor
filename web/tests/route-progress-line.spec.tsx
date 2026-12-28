@@ -15,6 +15,20 @@ afterEach(() => {
 });
 
 describe("Route progress", () => {
+  it("keeps linked tabs local and still indicates navigation to another area", () => {
+    route.path = "/learning";
+    render(<><RouteProgressLine /><main>
+      <nav className="dt-under-tabs">
+        <a href="/learning" aria-current="page">All</a>
+        <a href="/tasks">Courses</a>
+      </nav>
+    </main></>);
+    start("/tasks");
+    expect(pending()).toBeNull();
+    start("/market");
+    expect(pending()).toBeInTheDocument();
+  });
+
   it("appears while the destination is suspended in the router transition", () => {
     const waiting = new Promise<void>(() => {});
     function Page() {

@@ -34,7 +34,7 @@ export function PageHeader({
   const home = useAreaHome()
   const area = level === 1 ? home : null
   return (
-    <div className={area ? 'mb-4' : 'mb-5'}>
+    <div className={area ? 'dt-area-head mb-4' : 'mb-5'}>
       <header data-page-header className="dt-page-header flex min-w-0 flex-col gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">

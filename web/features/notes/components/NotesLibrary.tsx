@@ -29,7 +29,7 @@ const NoteReview = dynamic(() => import("@/features/notes/components/NoteReview"
 export default function CoWriterHomePage() {
   const auth = useAuthStatus();
   const owner = auth.statusAvailable && !auth.loading ? (auth.enabled ? auth.userId : "local") : null;
-  return owner ? <NoteLibrary key={owner} /> : null;
+  return <NoteLibrary key={owner} ready={Boolean(owner)} />;
 }
 
 /**
@@ -37,7 +37,7 @@ export default function CoWriterHomePage() {
  * table, pinned pages first, with the chosen page's opening lines and its
  * subpages beside it.
  */
-function NoteLibrary() {
+function NoteLibrary({ ready }: { ready: boolean }) {
   const router = useRouter();
   const { t, i18n } = useTranslation();
   const [pages, setPages] = useState<NoteSummary[]>([]);
@@ -59,8 +59,8 @@ function NoteLibrary() {
   }, []);
 
   useEffect(() => {
-    void refresh();
-  }, [refresh]);
+    if (ready) void refresh();
+  }, [ready, refresh]);
 
   const handleCreate = useCallback(async () => {
     if (creating) return;
@@ -182,7 +182,7 @@ function NoteLibrary() {
       />
       <ListPage<NoteSummary>
         title={t("Notes area")}
-        action={<><NoteReview />{actions}</>}
+        action={ready ? <><NoteReview />{actions}</> : null}
         error={error}
         onRetry={() => void refresh()}
         loading={loading}

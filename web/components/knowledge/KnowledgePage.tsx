@@ -498,7 +498,7 @@ export default function KnowledgePage() {
         </div>
       )}
 
-      {loading || canonicalRoutePending ? (
+      {(loading && view !== "home") || canonicalRoutePending ? (
         <div className="flex flex-1 items-center justify-center">
           <Loader2 className="h-5 w-5 animate-spin text-[var(--muted-foreground)]" />
         </div>
@@ -506,6 +506,7 @@ export default function KnowledgePage() {
         <div className="flex min-h-0 flex-1 [&>*]:min-w-0 [&>*]:flex-1">
           {view === "home" ? (
             <KnowledgeHome
+              loading={loading}
               kbs={kbs}
               providers={providers}
               onOpenKb={openKb}

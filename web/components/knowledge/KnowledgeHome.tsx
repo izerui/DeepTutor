@@ -35,6 +35,7 @@ export type KnowledgeHomeSection = "knowledge-bases" | "knowledge-engines";
 type SourceId = "obsidian" | "marginnote4" | "kiwix";
 
 interface KnowledgeHomeProps {
+  loading?: boolean;
   kbs: KnowledgeBase[];
   providers: RagProviderSummary[];
   onOpenKb: (name: string) => void;
@@ -148,6 +149,7 @@ const WHERE: Record<EngineRow["where"], { label: string; detail: string }> = {
  * its own view, the engines behind them and the outside libraries one can connect.
  */
 export default function KnowledgeHome({
+  loading = false,
   kbs,
   providers,
   onOpenKb,
@@ -179,7 +181,7 @@ export default function KnowledgeHome({
     <div role="tablist" aria-label={t("Knowledge Bases") as string} className={`${SEGMENT_TRACK_CLASS} mb-3`}>
       {([["knowledge-bases", t("Knowledge bases"), kbs.length], ["knowledge-engines", t("Engines and outside sources"), engines.length]] as const).map(([key, label, count]) => (
         <button key={key} id={`${key}-tab`} type="button" role="tab" aria-selected={activeSection === key} onClick={() => onSectionChange(key)} className={`inline-flex items-center gap-1.5 ${segmentTabClass(activeSection === key)}`}>
-          {label}<span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">{count}</span>
+          {label}<span className="text-[12px] tabular-nums text-[var(--muted-foreground)]">{loading ? "—" : count}</span>
         </button>
       ))}
     </div>
@@ -187,7 +189,7 @@ export default function KnowledgeHome({
   const create = onCreate ? (
     <button type="button" onClick={onCreate} className={pageActionClass()}><Plus size={16} strokeWidth={1.8} aria-hidden="true" />{t("New knowledge base")}</button>
   ) : null;
-  const shared = { title: t("Knowledge Bases"), action: create, top: views };
+  const shared = { title: t("Knowledge Bases"), action: create, top: views, loading };
 
   const kinds = useMemo(() => {
     const groups = new Map<string, string>();
