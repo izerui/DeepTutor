@@ -32,7 +32,8 @@ describe("layout icon metadata", () => {
       "assetPath",
       `return (${declaration!.initializer!.getText(source)});`,
     )(assetPath);
-    expect(metadata.title).toBe("DeepTutor");
+    // PageTitle names the tab; a title here would override it when streaming ends.
+    expect(metadata.title).toBeUndefined();
     expect(metadata.icons).toEqual({
       icon: [
         { url: `${basePath}/favicon-16x16.png`, sizes: "16x16", type: "image/png" },

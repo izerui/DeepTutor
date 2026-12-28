@@ -311,6 +311,7 @@ export default function SpineEditor({
             >
               <div className="flex items-start justify-between gap-2">
                 <input
+                  aria-label={t("Title")}
                   value={chapter.title}
                   onChange={(e) =>
                     updateChapter(idx, { title: e.target.value })
@@ -319,6 +320,7 @@ export default function SpineEditor({
                 />
                 <div className="flex items-center gap-1">
                   <button
+                    aria-label={t("Move up")}
                     onClick={() => move(idx, -1)}
                     disabled={idx === 0}
                     className="rounded-xs border border-[var(--border)] p-1 text-[var(--muted-foreground)] disabled:opacity-30"
@@ -326,6 +328,7 @@ export default function SpineEditor({
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
                   <button
+                    aria-label={t("Move down")}
                     onClick={() => move(idx, 1)}
                     disabled={idx === chapters.length - 1}
                     className="rounded-xs border border-[var(--border)] p-1 text-[var(--muted-foreground)] disabled:opacity-30"
@@ -333,6 +336,7 @@ export default function SpineEditor({
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
                   <button
+                    aria-label={t("Remove")}
                     onClick={() => remove(idx)}
                     className="rounded-xs border border-destructive-line/60 p-1 text-destructive hover:bg-destructive-soft"
                   >
@@ -374,7 +378,7 @@ export default function SpineEditor({
                       </option>
                     ))}
                   </select>
-                  <span className="mt-1 block text-[12px] leading-snug text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                  <span className="mt-1 block text-[12px] leading-snug text-[var(--muted-foreground)]">
                     {t(
                       CONTENT_TYPE_OPTIONS.find(
                         (o) => o.value === chapter.content_type,

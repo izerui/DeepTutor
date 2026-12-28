@@ -7,6 +7,7 @@ import { useEffect, useRef, useState } from "react";
 import Tooltip from "@/shared/ui/Tooltip";
 
 import type { Translate } from "./format";
+import { PageTitle } from '@/components/layout/PageTitle';
 
 /**
  * The path's name, and the only place it can be changed.
@@ -87,7 +88,7 @@ export function PathTitle({
   if (!editing || !onRename) {
     return (
       <div className="flex min-w-0 items-center gap-2">
-        <h1 className={`truncate ${TITLE_TYPE}`}>{displayName}</h1>
+        <PageTitle className={`truncate ${TITLE_TYPE}`}>{displayName}</PageTitle>
         {/* Always present, like the reset/delete controls beside it. A
             hover-revealed affordance does not exist on a touch screen. */}
         {onRename && (
@@ -96,7 +97,7 @@ export function PathTitle({
               type="button"
               onClick={() => setEditing(true)}
               aria-label={t("Rename")}
-              className="shrink-0 cursor-pointer rounded-sm p-1.5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
+              className="shrink-0 cursor-pointer rounded-sm p-1.5 text-[var(--muted-foreground)] transition-colors hover:bg-[var(--accent)] hover:text-[var(--foreground)]"
             >
               <Pencil className="h-4 w-4" />
             </button>

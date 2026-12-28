@@ -28,6 +28,7 @@ import { DataTable, NameCell, type Column } from "@/shared/ui/DataTable";
 import { DetailHead, ListDetail } from "@/shared/ui/ListDetail";
 import { MoreMenu } from "@/shared/ui/MoreMenu";
 import Tooltip from "@/shared/ui/Tooltip";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 const STATUS: Record<CourseDetail["status"], { label: string; tone: string }> = {
   draft: { label: "Draft", tone: "bg-[var(--muted)] text-[var(--ink-secondary)]" },
@@ -179,7 +180,7 @@ export default function CourseWorkshop({ courseId, lessonId, onLeave }: { course
         <Back onLeave={onLeave} />
         <header data-page-header className="dt-page-header mb-4 mt-2 flex min-w-0 flex-col gap-3">
           <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 className={PAGE_TITLE_CLASS}>{course.title}</h1>
+            <PageTitle className={PAGE_TITLE_CLASS}>{course.title}</PageTitle>
             <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS[course.status].tone}`}>{t(STATUS[course.status].label)}</span>
           </div>
           <div data-page-actions className="flex shrink-0 flex-wrap items-center gap-2">

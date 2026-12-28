@@ -199,7 +199,7 @@ export function SettingsTourOverlay() {
               type="button"
               onClick={skipTour}
               aria-label={t("Skip tour")}
-              className="rounded-xs p-1 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] hover:text-[var(--foreground)]"
+              className="rounded-xs p-1 text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted)_40%,transparent)] hover:text-[var(--foreground)]"
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -230,7 +230,7 @@ export function SettingsTourOverlay() {
           <button
             type="button"
             onClick={skipTour}
-            className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-colors hover:text-[var(--muted-foreground)]"
+            className="text-[12px] text-[var(--muted-foreground)] transition-colors"
           >
             {t("Skip tour")}
           </button>

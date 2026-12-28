@@ -1205,7 +1205,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
   }
   return (
     <div className="flex h-full w-full">
-      <main className="relative flex flex-1 overflow-hidden bg-[var(--background)]">
+      <div className="relative flex flex-1 overflow-hidden bg-[var(--background)]">
         {structureOpen && detail?.spine && canEditBook && <BookStructureEditor key={detail.book.id} detail={detail} onChanged={refreshAfterEdit} onClose={() => setStructureOpen(false)} />}
         {/* One slot, one place, every view. The predecessor put a gradient
             progress card *inside* the creator's scrolling content and a
@@ -1473,7 +1473,7 @@ function BookPageInner({ workspaceId }: { workspaceId: string }) {
             onBookChanged={refreshAfterEdit}
           />
         )}
-      </main>
+      </div>
     </div>
   )
 }

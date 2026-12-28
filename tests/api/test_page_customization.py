@@ -45,7 +45,7 @@ async def test_private_choices_follow_the_account_across_workspaces(monkeypatch,
         assert saved.chat.controls.voice is False and saved.chat.controls.skills is True
         assert saved.chat.starters["solve"] == []
         assert saved.learning.hidden_features == ["mastery"]
-        assert "page_customization" not in await settings.get_ui_settings()
+        assert "page_customization" not in await settings.get_ui_settings(Response(), personal=True)
     account = tmp_path / "bob"
     other = await settings.get_page_customization(Response())
     assert other.chat.starters == {} and other.learning.hidden_features == []

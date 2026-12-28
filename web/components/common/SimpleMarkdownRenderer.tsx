@@ -148,6 +148,7 @@ export default function SimpleMarkdownRenderer({
     h1: ({ node, children, className: headingClassName, ...props }: any) => {
       const clean = stripLeadingHashes(children);
       return (
+        // eslint-disable-next-line no-restricted-syntax -- a heading inside the text, not the page
         <h1
           id={headingId(clean)}
           className={`scroll-mt-20 font-sans text-2xl font-semibold tracking-tight ${textColor} ${

@@ -37,6 +37,7 @@ import {
   setCliAppEnabled,
   uninstallCliApp,
 } from "@/lib/cli-apps-api";
+import { onRowKey } from "@/shared/ui/row-key";
 
 const PAGE_SIZE = 12;
 
@@ -246,7 +247,7 @@ function Installed({
                     {app.description}
                   </p>
                 )}
-                <p className="mt-1.5 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                <p className="mt-1.5 text-[12px] text-[var(--muted-foreground)]">
                   {app.installed_at
                     ? t("Installed {{when}}", {
                         when: formatDay(app.installed_at, i18n.language),
@@ -456,7 +457,7 @@ function Store({
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           placeholder={t("Search CLI apps…")}
-          className="w-full rounded-sm border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[var(--ring)]"
+          className="w-full rounded-sm border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[var(--ring)]"
           spellCheck={false}
         />
       </div>
@@ -545,12 +546,7 @@ function EntryCard({
       role="button"
       tabIndex={0}
       onClick={onOpen}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onOpen();
-        }
-      }}
+      onKeyDown={onRowKey(() => onOpen())}
       className="group flex cursor-pointer flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
     >
       <div className="flex items-start gap-2.5">
@@ -851,7 +847,7 @@ function Field({
 }) {
   return (
     <div className="rounded-sm border border-[color-mix(in_srgb,var(--border)_60%,transparent)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] px-4 py-3">
-      <div className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+      <div className="mb-1.5 block text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
         {label}
       </div>
       <div className="text-[13px] leading-relaxed text-[var(--muted-foreground)]">
@@ -973,7 +969,7 @@ function FilterChip({
         active
           ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
           : muted
-            ? "border-dashed border-[var(--border)] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] hover:text-[var(--foreground)]"
+            ? "border-dashed border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             : "border-[var(--border)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:text-[var(--foreground)]"
       }`}
     >
@@ -981,7 +977,7 @@ function FilterChip({
       {typeof count === "number" && (
         <span
           className={`tabular-nums ${
-            active ? "opacity-80" : "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
+            active ? "opacity-80" : "text-[var(--muted-foreground)]"
           }`}
         >
           {count}

@@ -15,6 +15,7 @@ import {
   settingsPageFamily,
   visibleSettingsPages,
 } from "@/features/settings/navigation/settings-pages";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 const loading = () => (
   <div
@@ -241,9 +242,9 @@ export default function SettingsPageContent({ section }: { section: string }) {
   if (!page)
     return (
       <div className="space-y-4">
-        <h1 className="text-xl font-semibold">
+        <PageTitle className="text-xl font-semibold">
           {t("This settings page is unavailable.")}
-        </h1>
+        </PageTitle>
         <Link href="/settings/general" className="text-sm underline">
           {t("Back to settings")}
         </Link>

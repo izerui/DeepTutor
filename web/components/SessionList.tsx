@@ -17,6 +17,7 @@ import {
   type DayGroupKey,
 } from "@/lib/relative-time";
 import { isPlaceholderSessionTitle } from "@/lib/session-title";
+import { onRowKey } from "@/shared/ui/row-key";
 
 interface SessionListProps {
   sessions: SessionSummary[];
@@ -121,13 +122,13 @@ export default function SessionList({
   if (sessions.length === 0) {
     if (compact) {
       return (
-        <div className="px-3 py-4 text-center text-[12px] text-muted-foreground/70">
+        <div className="px-3 py-4 text-center text-[12px] text-muted-foreground">
           {t("No conversations yet")}
         </div>
       );
     }
     return (
-      <div className="px-3 py-4 text-center text-[12px] text-muted-foreground/70">
+      <div className="px-3 py-4 text-center text-[12px] text-muted-foreground">
         {t("No conversations yet")}
       </div>
     );
@@ -144,12 +145,7 @@ export default function SessionList({
             <div
               key={session.session_id}
               onClick={() => void onSelect(session.session_id)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  void onSelect(session.session_id);
-                }
-              }}
+              onKeyDown={onRowKey(() => void onSelect(session.session_id))}
               role="button"
               tabIndex={0}
               className={`group flex items-center gap-2 rounded-sm px-2.5 py-1.5 transition-colors ${
@@ -169,6 +165,7 @@ export default function SessionList({
               />
               {isEditing ? (
                 <input
+                  aria-label={t("Rename")}
                   value={draftTitle}
                   autoFocus
                   onChange={(event) => setDraftTitle(event.target.value)}
@@ -254,12 +251,7 @@ export default function SessionList({
                 <div
                   key={session.session_id}
                   onClick={() => void onSelect(session.session_id)}
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" || event.key === " ") {
-                      event.preventDefault();
-                      void onSelect(session.session_id);
-                    }
-                  }}
+                  onKeyDown={onRowKey(() => void onSelect(session.session_id))}
                   role="button"
                   tabIndex={0}
                   className={`group relative w-full px-3 py-2.5 text-left transition-colors duration-150 ${
@@ -272,6 +264,7 @@ export default function SessionList({
                     <div className="min-w-0 flex-1">
                       {isEditing ? (
                         <input
+                          aria-label={t("Rename")}
                           value={draftTitle}
                           autoFocus
                           onChange={(event) =>

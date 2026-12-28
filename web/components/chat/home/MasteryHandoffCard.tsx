@@ -162,7 +162,7 @@ const MasteryHandoff = memo(function MasteryHandoff({
 
           {draft || data.opening_message ? (
             <label className="mt-3 block">
-              <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+              <span className="text-[12px] text-[var(--muted-foreground)]">
                 {t("Opens with")}
               </span>
               <textarea

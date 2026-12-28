@@ -3,7 +3,7 @@ import { ChevronDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 export const INPUT_CLS =
-  "h-[30px] rounded-sm border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] px-2.5 text-[12px] text-[var(--foreground)] outline-none transition-colors hover:border-[color-mix(in_srgb,var(--border)_50%,transparent)] focus:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]";
+  "h-[30px] rounded-sm border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_50%,transparent)] px-2.5 text-[12px] text-[var(--foreground)] outline-none transition-colors hover:border-[color-mix(in_srgb,var(--border)_50%,transparent)] focus:border-[color-mix(in_srgb,var(--primary)_35%,transparent)] placeholder:text-[var(--muted-foreground)]";
 
 export function Field({
   label,
@@ -16,7 +16,7 @@ export function Field({
 }) {
   return (
     <label className={`flex min-w-0 flex-col ${width || ""}`}>
-      <span className="mb-0.5 text-[12px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+      <span className="mb-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
         {label}
       </span>
       {children}
@@ -55,13 +55,13 @@ export function CollapsibleConfigSection({
       >
         <ChevronDown
           size={10}
-          className={`shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] transition-transform ${collapsed ? "-rotate-90" : ""}`}
+          className={`shrink-0 text-[var(--muted-foreground)] transition-transform ${collapsed ? "-rotate-90" : ""}`}
         />
-        <span className="text-[12px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]">
+        <span className="text-[12px] font-medium text-[var(--muted-foreground)]">
           {t("Settings")}
         </span>
         {collapsed && summary && (
-          <span className="min-w-0 truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_30%,transparent)]">
+          <span className="min-w-0 truncate text-[12px] text-[var(--muted-foreground)]">
             — {summary}
           </span>
         )}

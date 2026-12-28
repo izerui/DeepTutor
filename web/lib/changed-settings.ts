@@ -41,6 +41,16 @@ export function controlsOf(root: Element): string {
     .join("");
 }
 
+/** A row's words are the name of its controls, for screen readers and voice control.
+ * Controls that carry their own name keep it. */
+export function nameControls(root: Element, titleId: string): void {
+  for (const control of root.querySelectorAll<HTMLElement>("input:not([type=hidden]), select, textarea, [role=switch]")) {
+    const labels = (control as HTMLInputElement).labels;
+    if (control.hasAttribute("aria-label") || control.hasAttribute("aria-labelledby") || labels?.length || control.textContent?.trim() && control.matches("button")) continue;
+    control.setAttribute("aria-labelledby", titleId);
+  }
+}
+
 /** The learner is about to change something in this row: keep how it stood. */
 export function touchSetting(id: string, title: string, now: string): void {
   if (!rows.has(id)) rows.set(id, { title, before: now, changed: false });

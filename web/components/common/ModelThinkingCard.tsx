@@ -84,7 +84,7 @@ export default function ModelThinkingCard({
           <Loader2
             size={11}
             strokeWidth={1.8}
-            className="ml-1 animate-spin text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
+            className="ml-1 animate-spin text-[var(--muted-foreground)]"
           />
         )}
       </summary>
@@ -92,7 +92,7 @@ export default function ModelThinkingCard({
         {hasBody ? (
           <MarkdownRenderer content={content} variant="trace" />
         ) : (
-          <div className="text-[12px] italic text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+          <div className="text-[12px] italic text-[var(--muted-foreground)]">
             {placeholder}
           </div>
         )}

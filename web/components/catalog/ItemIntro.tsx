@@ -33,6 +33,7 @@ import { ListingPanel } from "./ListingPanel";
 import { ReportForm } from "./ReportForm";
 import { formatRating, ReviewsSection } from "./Reviews";
 import { useTaxonomy } from "./useTaxonomy";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 /**
  * Spec 2026-11-11 §3: below the introduction, what to study next (for who joined
@@ -168,7 +169,7 @@ export default function ItemIntro() {
               <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[item.status] ?? ""}`}>{statusLabel(item.status, t)}</span>
             )}
           </p>
-          <h1 className={PAGE_TITLE_CLASS}>{item.title}</h1>
+          <PageTitle className={PAGE_TITLE_CLASS}>{item.title}</PageTitle>
           <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[13px] text-[var(--muted-foreground)]">
             <Link href={authorHref(item.owner_id)} className="text-[var(--primary)] hover:underline">{authorLabel(item, t)}</Link>
             {/* Nobody yet reads as new, not as a zero (prototype shows counts only when there are some). */}

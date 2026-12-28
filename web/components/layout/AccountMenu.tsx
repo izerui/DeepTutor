@@ -57,13 +57,12 @@ export function AccountMenu({ placement = "header", compact = false }: { placeme
     <div ref={box} className={`relative ${rail && !compact ? "w-full" : ""}`}>
       <button
         type="button"
-        aria-haspopup="menu"
         aria-expanded={open}
         aria-label={t("Account menu") as string}
         onClick={() => setOpen((value) => !value)}
         className={rail && !compact
           ? "flex w-full items-center gap-2.5 rounded-sm px-2 py-1.5 text-left transition-colors hover:bg-[var(--muted)]"
-          : "flex rounded-full transition-shadow hover:shadow-[0_0_0_3px_var(--muted)] aria-expanded:shadow-[0_0_0_3px_var(--ring-soft)]"}
+          : "dt-hit flex rounded-full transition-shadow hover:shadow-[0_0_0_3px_var(--muted)] aria-expanded:shadow-[0_0_0_3px_var(--ring-soft)]"}
       >
         {face}
         {rail && !compact ? (
@@ -75,7 +74,8 @@ export function AccountMenu({ placement = "header", compact = false }: { placeme
       </button>
       {open ? (
         <div
-          role="menu"
+          role="group"
+          aria-label={t("Account menu") as string}
           className={`dt-popover-in absolute z-50 flex w-64 flex-col gap-0.5 rounded-md border border-[var(--border)] bg-[var(--popover)] p-1 shadow-[var(--shadow-raised)] ${
             rail ? "bottom-full left-0 mb-2" : "right-0 top-full mt-2"
           }`}

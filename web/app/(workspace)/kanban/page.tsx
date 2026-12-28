@@ -139,7 +139,7 @@ export default function KanbanPage() {
           <input
             disabled={!board || busy}
             aria-label={t('kanban.newTask')}
-            className="min-w-0 flex-1 bg-transparent px-3 py-2 text-[14px] outline-none placeholder:text-muted-foreground/75 focus-visible:outline-none"
+            className="min-w-0 flex-1 bg-transparent px-3 py-2 text-[14px] outline-none placeholder:text-muted-foreground focus-visible:outline-none"
             placeholder={t('kanban.placeholder')}
             maxLength={160}
             value={title}
@@ -385,7 +385,7 @@ export default function KanbanPage() {
                       aria-hidden
                       size={20}
                       strokeWidth={1.3}
-                      className="text-muted-foreground/40"
+                      className="text-muted-foreground"
                     />
                     <p className="text-[12px] text-muted-foreground">
                       {t(

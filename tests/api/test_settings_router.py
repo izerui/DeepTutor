@@ -6,6 +6,7 @@ import json
 from types import SimpleNamespace
 from typing import Any
 
+from fastapi import Response
 import pytest
 
 from deeptutor.api.routers import settings as settings_router
@@ -94,7 +95,7 @@ async def test_ui_settings_persist_supported_languages_independently(
     persisted = settings_router.load_ui_settings()
     assert persisted["language"] == language
     assert persisted["response_language"] == "en"
-    assert (await settings_router.get_ui_settings())["language"] == language
+    assert (await settings_router.get_ui_settings(Response(), personal=True))["language"] == language
     assert settings_router.LanguageUpdate(language=language).language == language
 
 
@@ -1736,7 +1737,7 @@ async def test_get_ui_settings_returns_persisted_interface_preferences(
         }
     )
 
-    response = await settings_router.get_ui_settings()
+    response = await settings_router.get_ui_settings(Response(), personal=True)
 
     assert response["theme"] == "dark"
     assert response["language"] == "zh"
@@ -2056,7 +2057,8 @@ def test_public_ui_read_omits_deployment_configuration(
 
     payload = TestClient(app).get("/api/settings/ui").json()
 
-    assert set(payload) == set(settings_router.PRESESSION_UI_FIELDS)
+    # The two flags describe the answer itself: whose values, and whether chosen.
+    assert set(payload) == {*settings_router.PRESESSION_UI_FIELDS, "personal", "language_set"}
     assert "enabled_optional_tools" not in payload
     assert "chat_response_timeout" not in payload
     assert "sidebar_nav_order" not in payload
@@ -2208,8 +2210,8 @@ async def test_learning_display_partial_updates_preserve_legacy_and_unrelated_fi
     assert saved["content_line_spacing"] == "compact"
     assert saved["language"] == "zh"
     assert interface_settings.get_ui_settings()["content_font_scale"] == 150
-    public = await settings_router.get_ui_settings()
-    assert set(public) == {"theme", "language", "response_language"}
+    public = await settings_router.get_ui_settings(Response(), personal=True)
+    assert set(public) == {"theme", "language", "response_language", "personal", "language_set"}
 
 
 @pytest.mark.parametrize(

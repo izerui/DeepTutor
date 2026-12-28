@@ -1086,7 +1086,7 @@ function EntityRow({ surface, ent, focused, pendingKind, t }: EntityRowProps) {
           {pendingKind && <PendingBadge kind={pendingKind} t={t} />}
         </div>
         {preview && (
-          <p className="mt-1 line-clamp-2 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_90%,transparent)]">
+          <p className="mt-1 line-clamp-2 text-[12px] text-[var(--muted-foreground)]">
             {preview}
           </p>
         )}
@@ -1428,6 +1428,7 @@ function DocPane({
       <div className="px-5 py-4">
         {editing ? (
           <textarea
+            aria-label={t("Content")}
             value={editorValue}
             onChange={(e) => onEditValue(e.target.value)}
             spellCheck={false}
@@ -1471,6 +1472,7 @@ function StreamPanel({ stages, onDismiss, t }: StreamPanelProps) {
           {t("Update progress")}
         </span>
         <button
+          aria-label={t("Close")}
           onClick={onDismiss}
           className="rounded-xs p-1 text-[var(--muted-foreground)] hover:bg-[var(--muted)]"
         >

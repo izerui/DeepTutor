@@ -465,7 +465,7 @@ function DashboardCard({
         </div>
         <ArrowUpRight
           size={16}
-          className="shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] transition-colors group-hover:text-[var(--foreground)]"
+          className="shrink-0 text-[var(--muted-foreground)] transition-colors group-hover:text-[var(--foreground)]"
         />
       </div>
       <p className="mt-3 text-[14px] leading-relaxed text-[var(--muted-foreground)]">

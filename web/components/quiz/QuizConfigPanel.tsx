@@ -176,7 +176,7 @@ export default memo(function QuizConfigPanel({
             className={`flex h-[26px] items-center justify-center rounded-xs text-[12px] font-medium transition-all ${
               value.mode === m
                 ? "bg-[var(--muted)] text-[var(--foreground)] shadow-sm"
-                : "text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] hover:text-[var(--muted-foreground)]"
+                : "text-[var(--muted-foreground)]"
             }`}
           >
             {m === "custom" ? t("Custom") : t("Mimic Paper")}
@@ -226,7 +226,7 @@ export default memo(function QuizConfigPanel({
 
           {showRatioBar && (
             <div className="rounded-sm border border-[color-mix(in_srgb,var(--border)_30%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] p-2.5">
-              <div className="mb-1.5 flex items-center justify-between text-[12px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+              <div className="mb-1.5 flex items-center justify-between text-[12px] font-medium text-[var(--muted-foreground)]">
                 <span>{t("Type Mix")}</span>
                 <span className="tabular-nums">
                   {totalCount}/{value.num_questions}
@@ -274,7 +274,7 @@ export default memo(function QuizConfigPanel({
                 <button
                   type="button"
                   onClick={() => onUploadPdf(null)}
-                  className="ml-auto shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] transition-colors hover:text-[var(--foreground)]"
+                  className="ml-auto shrink-0 text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
                   aria-label={t("Remove PDF")}
                 >
                   <X size={11} />
@@ -285,7 +285,7 @@ export default memo(function QuizConfigPanel({
                 className={`flex h-[30px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-dashed px-2.5 text-[12px] transition-colors ${
                   dragOver
                     ? "border-[color-mix(in_srgb,var(--primary)_35%,transparent)] text-[var(--primary)]"
-                    : "border-[color-mix(in_srgb,var(--border)_35%,transparent)] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] hover:border-[color-mix(in_srgb,var(--border)_55%,transparent)] hover:text-[var(--foreground)]"
+                    : "border-[color-mix(in_srgb,var(--border)_35%,transparent)] text-[var(--muted-foreground)] hover:border-[color-mix(in_srgb,var(--border)_55%,transparent)] hover:text-[var(--foreground)]"
                 }`}
                 onDragOver={(e) => {
                   e.preventDefault();
@@ -568,7 +568,7 @@ function TypeMultiSelect({ value, onChange }: TypeMultiSelectProps) {
             <span className="min-w-0 truncate text-left">{summary}</span>
             <ChevronDown
               size={12}
-              className={`shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] transition-transform ${
+              className={`shrink-0 text-[var(--muted-foreground)] transition-transform ${
                 open ? "rotate-180" : ""
               }`}
             />

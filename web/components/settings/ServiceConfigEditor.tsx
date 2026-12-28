@@ -1409,7 +1409,7 @@ function ContextWindowMeta({ model }: { model: CatalogModel }) {
       <span className="text-[color-mix(in_srgb,var(--foreground)_80%,transparent)]">{source}</span>
       {updatedAt && (
         <>
-          <span className="text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]">·</span>
+          <span className="text-[var(--muted-foreground)]">·</span>
           <span title={model.context_window_detected_at}>{updatedAt}</span>
         </>
       )}

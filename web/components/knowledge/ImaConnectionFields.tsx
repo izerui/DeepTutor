@@ -51,6 +51,7 @@ export default function ImaConnectionFields({
                 {t("Client ID")}
               </label>
               <input
+                aria-label={t("Client ID")}
                 value={connection.clientId}
                 onChange={(event) => connection.setClientId(event.target.value)}
                 disabled={submitting}
@@ -63,6 +64,7 @@ export default function ImaConnectionFields({
                 {t("API key")}
               </label>
               <input
+                aria-label={t("API key")}
                 value={connection.apiKey}
                 onChange={(event) => connection.setApiKey(event.target.value)}
                 disabled={submitting}
@@ -196,6 +198,7 @@ export default function ImaConnectionFields({
           </label>
           <div className="flex gap-2">
             <input
+              aria-label={t("Knowledge Base ID")}
               value={connection.manualKnowledgeBaseId}
               onChange={(event) =>
                 connection.setManualKnowledgeBaseId(event.target.value)

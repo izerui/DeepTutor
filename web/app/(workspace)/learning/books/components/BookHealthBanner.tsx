@@ -382,6 +382,7 @@ export default function BookHealthBanner({
             </Tooltip>
           )}
           <button
+            aria-label={t("Dismiss")}
             onClick={() => setDismissed(true)}
             className="rounded-xs p-1 text-warning-foreground hover:bg-white/40"
           >

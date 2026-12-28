@@ -57,11 +57,14 @@ export function I18nProvider({
 
   if (!enabled || readyLanguage !== nextLang) {
     return (
-      <div
-        aria-busy="true"
-        aria-hidden="true"
-        className="min-h-dvh bg-[var(--background)]"
-      />
+      <>
+        <title>DeepTutor</title>
+        <div
+          aria-busy="true"
+          aria-hidden="true"
+          className="min-h-dvh bg-[var(--background)]"
+        />
+      </>
     );
   }
   return children;

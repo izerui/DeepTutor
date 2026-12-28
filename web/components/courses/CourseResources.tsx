@@ -240,14 +240,14 @@ export default function CourseResources({
                       <span
                         role="note"
                         tabIndex={0}
-                        className="shrink-0 cursor-help text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]"
+                        className="shrink-0 cursor-help text-[12px] text-[var(--muted-foreground)]"
                       >
                         · {t("Unavailable")}
                       </span>
                     </Tooltip>
                   ) : null}
                 </span>
-                <span className="shrink-0 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
                   {kindNames[resource.kind]}
                 </span>
                 <button
@@ -284,7 +284,7 @@ export default function CourseResources({
                 if (rows.length === 0) return null;
                 return (
                   <div key={kind}>
-                    <p className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                    <p className="text-[12px] text-[var(--muted-foreground)]">
                       {kindNames[kind] ?? kind}
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -311,7 +311,7 @@ export default function CourseResources({
               })}
 
               <div className="border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)] pt-3">
-                <p className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                <p className="text-[12px] text-[var(--muted-foreground)]">
                   {t("Start something new")}
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-1.5">

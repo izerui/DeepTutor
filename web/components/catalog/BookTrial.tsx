@@ -12,6 +12,7 @@ import type { Block } from "@/lib/book-types";
 import { getBookTrial, type BookTrial as Trial } from "@/lib/catalog-api";
 
 import { catalogError, itemHref } from "./catalog-format";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 type TrialBlock = Trial["pages"][number]["blocks"][number];
 
@@ -68,7 +69,7 @@ export default function BookTrial() {
       {back}
       <header className="space-y-1">
         <p className="text-[12px] text-[var(--muted-foreground)]">{t("Try reading")}</p>
-        <h1 className={PAGE_TITLE_CLASS}>{trial.book.title}</h1>
+        <PageTitle className={PAGE_TITLE_CLASS}>{trial.book.title}</PageTitle>
         <p className="text-[13px] text-[var(--muted-foreground)]">
           {t("You are reading the first chapter. Join to read the whole book.")}
         </p>

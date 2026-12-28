@@ -223,7 +223,7 @@ export default function CourseSyllabus({
                       {unit.position + 1}. {unit.title}
                     </span>
                     {unit.topics.length > 0 ? (
-                      <span className="mt-0.5 block truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                      <span className="mt-0.5 block truncate text-[12px] text-[var(--muted-foreground)]">
                         {unit.topics.join(" · ")}
                       </span>
                     ) : null}

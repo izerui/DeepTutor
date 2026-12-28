@@ -16,12 +16,13 @@ import logging
 import time
 from typing import Any, List, Literal, Optional
 
-from fastapi import APIRouter, HTTPException, Query, Request, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, Field, field_validator
 
 logger = logging.getLogger(__name__)
 
+from deeptutor.api.routers.auth import recognize_session
 from deeptutor.multi_user.context import get_current_user
 from deeptutor.multi_user.model_access import allowed_llm_options
 from deeptutor.services.codebuddy_auth import get_codebuddy_auth_service
@@ -2259,21 +2260,48 @@ PRESESSION_UI_FIELDS = ("theme", "language", "response_language")
 
 
 @public_router.get("/ui")
-async def get_ui_settings():
+async def get_ui_settings(
+    response: Response, personal: bool = Depends(recognize_session)
+) -> dict[str, Any]:
     """Return the pre-session UI preferences: theme and the two languages.
 
     Public by design, which is why it is a narrow projection rather than the
     saved ``ui`` blob. The app shell — and the statically prerendered auth
-    pages, which have no session at all — adopt the persisted languages here
-    during bootstrap. Theme rides along so those pages can paint in the right
-    one instead of flashing.
+    pages, which have no session at all — read the languages here during
+    bootstrap. Theme rides along so those pages can paint in the right one.
+
+    A signed-in caller gets their own account's values (``personal``); without
+    a session these are only the deployment's defaults. ``language_set`` says
+    whether a language was ever chosen, because the merged default "en" looks
+    exactly like a choice and used to be remembered as one.
 
     Everything else under ``ui`` (sidebar_nav_order, enabled_optional_tools,
     chat_response_timeout, …) describes what the deployment has turned on, so
     it stays behind auth: read it from the ``ui`` key of GET /settings.
     """
+    response.headers["Cache-Control"] = "private, no-store"
     settings = load_ui_settings()
-    return {field: settings.get(field) for field in PRESESSION_UI_FIELDS}
+    return {
+        **{field: settings.get(field) for field in PRESESSION_UI_FIELDS},
+        "personal": personal,
+        "language_set": _language_was_chosen(),
+    }
+
+
+def _language_was_chosen() -> bool:
+    """Whether the stored language is a choice rather than a seeded default.
+
+    First-run setup used to seed this file with ``"language": "en"`` next to a
+    sidebar text; the settings page always saves both languages.
+    """
+    try:
+        saved = json.loads(_settings_file().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    if not isinstance(saved, dict) or not saved.get("language"):
+        return False
+    seeded = "sidebar_description" in saved and not saved.get("response_language")
+    return saved["language"] != "en" or not seeded
 
 
 @router.get("/display", response_model=DisplaySettings)

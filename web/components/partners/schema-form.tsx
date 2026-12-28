@@ -110,6 +110,7 @@ function JsonObjectField({
         description={description ?? t('JSON object, e.g. {"key": "value"}')}
       />
       <textarea
+        aria-label={label}
         value={draft}
         onChange={(e) => {
           const text = e.target.value;
@@ -226,6 +227,7 @@ export function SchemaField({
           description={description ?? t("One value per line")}
         />
         <textarea
+          aria-label={label}
           value={lines.join("\n")}
           onChange={(e) =>
             onChange(
@@ -293,6 +295,7 @@ export function SchemaField({
       <div>
         <FieldLabel label={label} description={description} />
         <input
+          aria-label={label}
           type="number"
           value={typeof value === "number" ? value : ""}
           onChange={(e) => {
@@ -317,6 +320,7 @@ export function SchemaField({
       <FieldLabel label={label} description={description} />
       <div className="relative">
         <input
+          aria-label={label}
           type={isSecret && !reveal ? "password" : "text"}
           autoComplete={isSecret ? "new-password" : "off"}
           spellCheck={!isSecret}

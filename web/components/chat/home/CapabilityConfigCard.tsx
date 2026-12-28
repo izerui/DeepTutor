@@ -97,7 +97,7 @@ function CapabilityConfigCardInner({
         </ul>
       ) : null}
       <footer className="flex items-center justify-between gap-2 border-t border-[color-mix(in_srgb,var(--border)_35%,transparent)] bg-[color-mix(in_srgb,var(--background)_40%,transparent)] px-3.5 py-2">
-        <span className="min-w-0 flex-1 truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
+        <span className="min-w-0 flex-1 truncate text-[12px] text-[var(--muted-foreground)]">
           {confirmed
             ? t("Edit any field to update settings.")
             : t("Confirm settings to enable sending.")}
@@ -108,8 +108,8 @@ function CapabilityConfigCardInner({
           disabled={confirmed || !canConfirm}
           className={`shrink-0 rounded-xs px-2.5 py-1 text-[12px] font-semibold transition-[background-color,box-shadow,opacity] disabled:cursor-not-allowed ${
             confirmed
-              ? "bg-transparent text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]"
-              : "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_2px_6px_color-mix(in_srgb,var(--primary)_28%,transparent)] hover:shadow-[0_4px_10px_color-mix(in_srgb,var(--primary)_40%,transparent)] disabled:bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] disabled:text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] disabled:shadow-none"
+              ? "bg-transparent text-[var(--muted-foreground)]"
+              : "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[0_2px_6px_color-mix(in_srgb,var(--primary)_28%,transparent)] hover:shadow-[0_4px_10px_color-mix(in_srgb,var(--primary)_40%,transparent)] disabled:bg-[color-mix(in_srgb,var(--muted-foreground)_15%,transparent)] disabled:text-[var(--muted-foreground)] disabled:shadow-none"
           }`}
         >
           {confirmed ? t("Confirmed") : t("Use these settings")}

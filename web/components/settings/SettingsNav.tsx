@@ -70,7 +70,7 @@ export default function SettingsNav({ onNavigate }: { onNavigate?: () => void })
           placeholder={t('Search settings')}
           value={query}
           onChange={event => setQuery(event.target.value)}
-          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-8 pr-7 text-[14px] outline-none placeholder:text-muted-foreground/70 focus:border-[var(--ring)]"
+          className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-8 pr-7 text-[14px] outline-none placeholder:text-muted-foreground focus:border-[var(--ring)]"
         />
         {query && (
           <button

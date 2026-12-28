@@ -552,7 +552,7 @@ export function ReadingWorkspacePage() {
       onStart={() => toggleCompanion(true)}
     >
     <WorkspaceMenuContext.Provider value={menuHost}>
-    <main
+    <div
       ref={mainRef}
       data-learning={learning ? "true" : undefined}
       data-reading-workspace=""
@@ -879,7 +879,7 @@ export function ReadingWorkspacePage() {
           onClose={() => setOrganizedNotes(null)}
         />
       )}
-    </main>
+    </div>
     </WorkspaceMenuContext.Provider>
     </ReadingActionsProvider>
   );

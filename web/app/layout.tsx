@@ -8,7 +8,9 @@ import ConfirmHost from "@/components/common/ConfirmHost";
 import TutorDrawerHost from "@/components/tutor/TutorDrawerHost";
 import ToastViewport from "@/components/common/ToastViewport";
 import MotionProvider from "@/components/common/MotionProvider";
+import { PhoneInputZoom } from "@/components/common/PhoneInputZoom";
 import RouteProgressLine from "@/components/common/RouteProgressLine";
+import { DocumentTitle } from "@/components/layout/PageTitle";
 import { WorkspaceNavigation } from "@/components/workspaces/WorkspaceNavigation";
 import { AppShellProvider } from "@/context/AppShellContext";
 import { I18nClientBridge } from "@/i18n/I18nClientBridge";
@@ -32,7 +34,6 @@ const fontMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "DeepTutor",
   description: "Agent-native intelligent learning companion",
   icons: {
     icon: [
@@ -71,8 +72,12 @@ export default function RootLayout({
         <AppShellProvider>
           <WorkspaceNavigation />
           <RouteProgressLine />
+          <PhoneInputZoom />
           <MotionProvider>
-            <I18nClientBridge>{children}</I18nClientBridge>
+            <I18nClientBridge>
+              <DocumentTitle />
+              {children}
+            </I18nClientBridge>
           </MotionProvider>
           <ToastViewport />
           <TutorDrawerHost />

@@ -61,10 +61,11 @@ function NumberSlider({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="shrink-0 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+      <span className="shrink-0 text-[12px] text-[var(--muted-foreground)]">
         {label}
       </span>
       <input
+        aria-label={label}
         type="range"
         min={min}
         max={max}

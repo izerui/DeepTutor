@@ -88,7 +88,7 @@ const CourseHandoff = memo(function CourseHandoff({
                 Saying so beats letting the learner click through expecting the
                 tutor's opening line and finding an empty index instead. */}
             {!data.label && needsSetup ? (
-              <span className="text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
+              <span className="text-[var(--muted-foreground)]">
                 {" · "}
                 {t("nothing here yet — you'll set one up")}
               </span>
@@ -97,7 +97,7 @@ const CourseHandoff = memo(function CourseHandoff({
 
           {data.prompt && acceptsPrompt ? (
             <label className="mt-3 block">
-              <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+              <span className="text-[12px] text-[var(--muted-foreground)]">
                 {t("Opens with")}
               </span>
               <textarea

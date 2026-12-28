@@ -488,7 +488,7 @@ export default function MyAgentsPicker({
                                         )}
                                       </p>
                                     ) : null}
-                                    <div className="mt-2 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
+                                    <div className="mt-2 text-[12px] text-[var(--muted-foreground)]">
                                       {row.messageCount} {t("messages")}
                                     </div>
                                   </div>

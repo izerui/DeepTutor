@@ -746,6 +746,7 @@ export default function BookChatPanel({
                 <FileText className="h-3 w-3 shrink-0 text-[var(--muted-foreground)]" />
                 <span className="truncate">{attachment.filename}</span>
                 <button
+                  aria-label={t("Remove attachment")}
                   type="button"
                   onClick={() =>
                     setAttachments((prev) => prev.filter((_, i) => i !== index))

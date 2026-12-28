@@ -355,6 +355,7 @@ export default function PartnerConfigure({
               {t("Name")}
             </label>
             <input
+              aria-label={t("Name")}
               value={name}
               onChange={(e) => setName(e.target.value)}
               className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"
@@ -375,6 +376,7 @@ export default function PartnerConfigure({
               {t("Description")}
             </label>
             <input
+              aria-label={t("Description")}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2 text-[14px] outline-none focus:border-[var(--ring)]"

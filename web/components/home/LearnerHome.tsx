@@ -16,6 +16,7 @@ import { HomeMarket } from "./HomeMarket";
 import { DeskRangePicker, DeskReadout, DeskStudyChart, useDeskNumbers, type DeskRange } from "./DeskStudyTime";
 import { DeskChats, DeskResume, DeskStart, DeskToday, DeskUsage } from "./StudyDesk";
 import { authorTaskHref, isContentKey } from "./task-links";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 /**
  * Today (docs/design/prototype/index.html): a board. The main column answers
@@ -72,7 +73,7 @@ export default function LearnerHome() {
       <header className="mb-4 flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-[13px] text-[var(--muted-foreground)]">{date}</p>
-          <h1 className={PAGE_TITLE_CLASS}>{t("Today")}</h1>
+          <PageTitle className={PAGE_TITLE_CLASS}>{t("Today")}</PageTitle>
         </div>
         <DeskRangePicker value={range} onChange={setRange} />
       </header>

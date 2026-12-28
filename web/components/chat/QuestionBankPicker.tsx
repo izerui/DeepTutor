@@ -355,7 +355,7 @@ export default function QuestionBankPicker({
                           {entry.question}
                         </p>
                         {provenanceLabel(entry) && (
-                          <div className="mt-1 truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
+                          <div className="mt-1 truncate text-[12px] text-[var(--muted-foreground)]">
                             {provenanceLabel(entry)}
                           </div>
                         )}

@@ -1086,7 +1086,7 @@ export default function QuizViewer({
           // learner sees in the rendered question above; this is just
           // where they type the missing word/phrase.
           <div>
-            <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+            <div className="mb-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">
               {t("Fill in the Blank")}
             </div>
             <input

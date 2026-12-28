@@ -629,7 +629,7 @@ export default function VisualizationViewer({
           {copied ? t("Copied") : t("Copy code")}
         </button>
 
-        <span className="ml-auto text-[12px] uppercase tracking-wider text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
+        <span className="ml-auto text-[12px] uppercase tracking-wider text-[var(--muted-foreground)]">
           {visualizationLabel(result)}
         </span>
       </div>

@@ -43,6 +43,10 @@ const config = [
           message: "Use @/shared/ui/Tooltip instead of a local tooltip implementation.",
         },
         {
+          selector: "JSXOpeningElement[name.name='h1']",
+          message: "Use PageTitle from @/components/layout/PageTitle: it also names the browser tab.",
+        },
+        {
           selector: "FunctionDeclaration[id.name=/Icon(Button|Btn)$/] JSXOpeningElement[name.type='JSXIdentifier'][name.name=/^[a-z]/] > JSXAttribute[name.name='title']",
           message: "Icon button hints must use @/shared/ui/Tooltip so they work on keyboard and touch.",
         },

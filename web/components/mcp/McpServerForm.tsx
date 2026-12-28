@@ -225,7 +225,7 @@ export default function McpServerForm({
 
       {showStdio && (
         <div className="space-y-4 rounded-sm border border-[color-mix(in_srgb,var(--border)_50%,transparent)] bg-[color-mix(in_srgb,var(--card)_30%,transparent)] px-4 py-4">
-          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             {t("Standard I/O (local process)")}
           </div>
           <div>
@@ -276,7 +276,7 @@ export default function McpServerForm({
 
       {showRemote && (
         <div className="space-y-4 rounded-sm border border-[color-mix(in_srgb,var(--border)_50%,transparent)] bg-[color-mix(in_srgb,var(--card)_30%,transparent)] px-4 py-4">
-          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
             {t("Remote (SSE / streamable HTTP)")}
           </div>
           <div>
@@ -326,6 +326,7 @@ export default function McpServerForm({
         <div>
           <label className={labelClass}>{t("Tool timeout (seconds)")}</label>
           <input
+            aria-label={t("Tool timeout (seconds)")}
             type="number"
             min={1}
             max={600}

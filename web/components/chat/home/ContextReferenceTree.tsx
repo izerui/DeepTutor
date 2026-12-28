@@ -52,7 +52,7 @@ function ElbowMark({
       height="12"
       viewBox="0 0 12 12"
       fill="none"
-      className={`mt-[3.5px] shrink-0 self-start text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)] ${flip}`}
+      className={`mt-[3.5px] shrink-0 self-start text-[var(--muted-foreground)] ${flip}`}
     >
       {/* vertical arm from the box edge, rounded-xs corner, horizontal arm */}
       <path
@@ -79,7 +79,7 @@ function FoldMark({ visible }: { visible: boolean }) {
       height="12"
       viewBox="0 0 12 12"
       fill="none"
-      className="shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]"
+      className="shrink-0 text-[var(--muted-foreground)]"
     >
       {visible && (
         <>
@@ -149,7 +149,7 @@ export default memo(function ContextReferenceTree({
             <span className="shrink-0 font-medium text-[var(--muted-foreground)]">
               {item.kind}
             </span>
-            <span className="min-w-0 truncate text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+            <span className="min-w-0 truncate text-[var(--muted-foreground)]">
               {item.label}
             </span>
           </>
@@ -175,7 +175,7 @@ export default memo(function ContextReferenceTree({
                 type="button"
                 onClick={item.onRemove}
                 aria-label={t("Remove")}
-                className="shrink-0 rounded-xs p-0.5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] opacity-0 transition-opacity hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover/ref:opacity-100"
+                className="shrink-0 rounded-xs p-0.5 text-[var(--muted-foreground)] opacity-0 transition-opacity hover:text-[var(--foreground)] focus-visible:opacity-100 group-hover/ref:opacity-100"
               >
                 <X size={11} strokeWidth={2} />
               </button>
@@ -190,7 +190,7 @@ export default memo(function ContextReferenceTree({
       type="button"
       onClick={() => setExpanded((prev) => !prev)}
       aria-expanded={expanded}
-      className={`flex items-center gap-1.5 rounded-xs text-[12px] font-medium leading-[1.6] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] transition-colors hover:text-[var(--foreground)] ${rowDirClass}`}
+      className={`flex items-center gap-1.5 rounded-xs text-[12px] font-medium leading-[1.6] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)] ${rowDirClass}`}
     >
       <FoldMark visible={!expanded} />
       <span>

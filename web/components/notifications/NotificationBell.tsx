@@ -232,7 +232,7 @@ export function NotificationBell({
         ].filter(Boolean).join(", ")}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="relative flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
+        className="dt-hit relative flex h-9 w-9 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
       >
         <Bell size={16} strokeWidth={1.8} aria-hidden="true" />
         {(waiting > 0 || runningJobs.length > 0) && (

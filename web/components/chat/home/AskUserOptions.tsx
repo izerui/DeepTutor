@@ -1543,7 +1543,7 @@ const QuestionBody = memo(function QuestionBody({
                 placeholder={question.placeholder ?? t("Type your reply…")}
                 rows={2}
                 disabled={locked}
-                className="min-h-[1.5rem] w-full resize-y bg-transparent pt-0.5 text-[14px] leading-snug text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] disabled:opacity-60"
+                className="min-h-[1.5rem] w-full resize-y bg-transparent pt-0.5 text-[14px] leading-snug text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)] disabled:opacity-60"
               />
             </div>
           ) : (
@@ -1628,7 +1628,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
         >
           <ChevronDown
             size={12}
-            className={`shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] transition-transform ${
+            className={`shrink-0 text-[var(--muted-foreground)] transition-transform ${
               collapsed ? "-rotate-90" : ""
             }`}
           />
@@ -1636,7 +1636,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
             {t("Your answers")}
           </span>
           {collapsed && (
-            <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               · {answeredCount}/{payload.questions.length} {t("answered")}
             </span>
           )}
@@ -1655,7 +1655,7 @@ const ResolvedAskUserCard = memo(function ResolvedAskUserCard({
                   {value ? (
                     <InlineMarkdown content={value} />
                   ) : (
-                    <span className="font-normal italic text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                    <span className="font-normal italic text-[var(--muted-foreground)]">
                       {t("(skipped)")}
                     </span>
                   )}

@@ -86,7 +86,7 @@ export default function ProcessLogs({
             </div>
           ))}
           {executing && logs.length === 0 && (
-            <div className="text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+            <div className="text-[var(--muted-foreground)]">
               {emptyMessage}
             </div>
           )}

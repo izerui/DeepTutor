@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import { fetchAuthStatus } from "@/lib/auth";
 import { copyText } from "@/lib/clipboard";
 import { createSessionHandoff, type SessionHandoff } from "@/lib/session-handoff-api";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 export default function SessionHandoffPage() {
   const router = useRouter();
@@ -66,9 +67,9 @@ export default function SessionHandoffPage() {
         <div className="rounded-lg border border-[var(--border)] bg-[var(--card)] p-6 shadow-sm">
           <div className="flex items-center gap-2.5">
             <KeyRound size={18} className="text-[var(--primary)]" />
-            <h1 className="text-lg font-semibold text-[var(--foreground)]">
+            <PageTitle className="text-lg font-semibold text-[var(--foreground)]">
               {t("Public device sign-in")}
-            </h1>
+            </PageTitle>
           </div>
           <form
             className="mt-5 space-y-3"

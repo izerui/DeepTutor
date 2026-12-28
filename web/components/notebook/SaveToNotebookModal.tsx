@@ -491,6 +491,7 @@ export default function SaveToNotebookModal({
               {t("Title")}
             </label>
             <input
+              aria-label={t("Title")}
               value={title}
               onChange={(e) => {
                 setTitle(e.target.value);
@@ -580,7 +581,7 @@ export default function SaveToNotebookModal({
                         <div className="mb-0.5 flex items-center gap-1.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                           <Icon className="h-3 w-3" />
                           <span>{t(roleLabelKey(msg.role))}</span>
-                          <span className="text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+                          <span className="text-[var(--muted-foreground)]">
                             ·
                           </span>
                           <span>#{idx + 1}</span>
@@ -588,7 +589,7 @@ export default function SaveToNotebookModal({
                         <p
                           className={`line-clamp-2 text-xs leading-5 ${
                             empty
-                              ? "italic text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
+                              ? "italic text-[var(--muted-foreground)]"
                               : "text-[color-mix(in_srgb,var(--foreground)_85%,transparent)]"
                           }`}
                         >
@@ -620,7 +621,7 @@ export default function SaveToNotebookModal({
                 </div>
               ) : notebooks.length === 0 ? (
                 <div className="flex flex-col items-center gap-2.5 px-3 py-6 text-center text-sm text-[var(--muted-foreground)]">
-                  <NotebookPen className="h-5 w-5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]" />
+                  <NotebookPen className="h-5 w-5 text-[var(--muted-foreground)]" />
                   <span>{t("No notebooks yet.")}</span>
                   <div className="flex w-full max-w-xs items-center gap-1.5">
                     <input
@@ -689,7 +690,7 @@ export default function SaveToNotebookModal({
                             {notebook.description}
                           </p>
                         )}
-                        <div className="mt-1 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
+                        <div className="mt-1 text-[12px] text-[var(--muted-foreground)]">
                           {notebook.record_count ?? 0} {t("records")}
                         </div>
                       </div>

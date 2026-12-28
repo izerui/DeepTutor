@@ -212,7 +212,7 @@ describe("AccountMenu", () => {
   it("puts profile, personal places and sign-out in the account menu", async () => {
     await render(<AccountMenu />);
     fireEvent.click(await screen.findByRole("button", { name: "Account menu" }));
-    const menu = screen.getByRole("menu");
+    const menu = screen.getByRole("group", { name: "Account menu" });
     expect(within(menu).getByRole("link", { name: "My profile" })).toBeInTheDocument();
     expect(within(menu).getByRole("link", { name: "Settings" })).toHaveAttribute("href", "/settings");
     expect(within(menu).getByRole("link", { name: "Learning Space" })).toBeInTheDocument();

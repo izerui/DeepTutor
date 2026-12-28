@@ -50,6 +50,7 @@ export default function BlockBodyEditor({
   return (
     <div className="space-y-2 rounded-lg border border-[color-mix(in_srgb,var(--primary)_40%,transparent)] bg-[var(--card)] p-2">
       <textarea
+        aria-label={t("Content")}
         ref={textareaRef}
         value={draft}
         onChange={(event) => setDraft(event.target.value)}

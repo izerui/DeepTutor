@@ -58,6 +58,7 @@ import {
   readCollapsedGroups,
   writeCollapsedGroups,
 } from "@/lib/sidebar-layout";
+import { onRowKey } from "@/shared/ui/row-key";
 
 interface OrganizedSessionListProps {
   sessions: SessionSummary[];
@@ -296,7 +297,7 @@ export default function OrganizedSessionList({
 
   if (entries.length === 0) {
     return (
-      <div className="px-3 py-2 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
+      <div className="px-3 py-2 text-[12px] text-[var(--muted-foreground)]">
         {emptyLabel ?? t("No conversations yet")}
       </div>
     );
@@ -321,12 +322,7 @@ export default function OrganizedSessionList({
           role="button"
           tabIndex={0}
           onClick={() => void onSelect(session.session_id)}
-          onKeyDown={(event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              void onSelect(session.session_id);
-            }
-          }}
+          onKeyDown={onRowKey(() => void onSelect(session.session_id))}
           aria-current={active ? "true" : undefined}
           className={roomy ? "dt-conversation group/session" : `group/session flex min-w-0 items-center gap-1.5 rounded-sm py-1.5 pr-1 transition-colors ${
             child ? "ml-4 border-l border-[color-mix(in_srgb,var(--border)_60%,transparent)] pl-2" : "pl-1.5"
@@ -388,6 +384,7 @@ export default function OrganizedSessionList({
           ) : null}
           {editing ? (
             <input
+              aria-label={t("Rename")}
               value={draftTitle}
               autoFocus
               data-no-drag
@@ -525,7 +522,7 @@ export default function OrganizedSessionList({
                 {courses.length > 0 ? (
                   <>
                     <div className="my-1 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)]" />
-                    <div className="px-2 py-1 text-[12px] font-medium uppercase tracking-wide text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
+                    <div className="px-2 py-1 text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
                       {t("Move to subject")}
                     </div>
                     <MenuButton
@@ -563,7 +560,7 @@ export default function OrganizedSessionList({
                 {(sessionWorkspaceId(session) || workspaces.some((workspace) => workspace.kind === "workspace" && !workspace.archived)) ? (
                   <>
                     <div className="my-1 border-t border-[color-mix(in_srgb,var(--border)_70%,transparent)]" />
-                    <div className="px-2 py-1 text-[12px] font-medium uppercase tracking-wide text-[color-mix(in_srgb,var(--muted-foreground)_65%,transparent)]">
+                    <div className="px-2 py-1 text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
                       {t("Move to workspace")}
                     </div>
                     <MenuButton

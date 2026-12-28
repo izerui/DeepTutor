@@ -397,7 +397,7 @@ function ProcessFold({
         type="button"
         onClick={() => setUserOpen(!open)}
         aria-expanded={open}
-        className="group/act flex items-center gap-2 text-left text-[12px] font-medium text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)] transition-colors hover:text-[var(--foreground)]"
+        className="group/act flex items-center gap-2 text-left text-[12px] font-medium text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
       >
         {toolCalls > 0
           ? t("{{count}} tool calls", { count: toolCalls })
@@ -1833,6 +1833,7 @@ export const UserMessage = memo(function UserMessage({
               <QuotedPassage key={index} quote={text} onRemove={() => setEditQuotes((prev) => prev.filter((_, i) => i !== index))} />
             ))}
             <textarea
+              aria-label={t("Edit")}
               autoFocus
               value={draft}
               disabled={submittingEdit}
@@ -1855,7 +1856,7 @@ export const UserMessage = memo(function UserMessage({
               className="w-full resize-none border-0 bg-transparent text-[14px] leading-relaxed text-[var(--foreground)] outline-none focus:outline-none"
             />
             <div className="mt-1 flex items-center justify-between gap-2">
-              <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+              <span className="text-[12px] text-[var(--muted-foreground)]">
                 {t("Use the arrows below to switch between branches.")}
               </span>
               <div className="flex shrink-0 items-center gap-1.5">

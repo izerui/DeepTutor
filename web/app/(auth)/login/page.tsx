@@ -12,6 +12,7 @@ import {
   inheritLoginHash,
   normalizeInternalReturnPath,
 } from "@/shared/auth/return-url";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 function LoginPageContent() {
   const { t } = useTranslation();
@@ -74,7 +75,7 @@ function LoginPageContent() {
   return (
     <div className="w-full max-w-[380px]">
       <div className="mb-6">
-        <h1 className="text-[var(--foreground)]">{t("Welcome back to DeepTutor")}</h1>
+        <PageTitle className="text-[var(--foreground)]">{t("Welcome back to DeepTutor")}</PageTitle>
         <p className="mt-1.5 text-[15px] text-[var(--muted-foreground)]">
           {t("Sign in to pick up yesterday's reviews and mastery paths.")}
         </p>

@@ -1,11 +1,11 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { PageHeader } from "@/components/layout/FeaturePage";
-import { compareSetting, controlsOf, touchSetting, useChangedSettings } from "@/lib/changed-settings";
+import { compareSetting, controlsOf, nameControls, touchSetting, useChangedSettings } from "@/lib/changed-settings";
 import type {
   CatalogProfile,
   ServiceName,
@@ -30,7 +30,7 @@ import { getLocale } from "@/lib/datetime";
 export const fieldControlClass =
   "block min-h-10 w-full rounded-sm border border-[var(--border)] px-3 py-2.5 text-[14px] leading-5 text-[var(--foreground)] outline-none transition-[border-color,box-shadow,background-color] duration-150 hover:border-[color-mix(in_srgb,var(--foreground)_22%,var(--border))] focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_16%,transparent)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-[var(--border)]";
 
-export const inputClass = `${fieldControlClass} bg-transparent placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]`;
+export const inputClass = `${fieldControlClass} bg-transparent placeholder:text-[var(--muted-foreground)]`;
 
 export const nativeSelectClass = `${fieldControlClass} bg-[var(--background)] cursor-pointer`;
 
@@ -160,6 +160,7 @@ export function SettingRow({
   const row = useRef<HTMLDivElement>(null);
   const page = usePathname() ?? "";
   const id = `${page}|${title}`;
+  const titleId = useId();
   const [differs, setDiffers] = useState(false);
   const names = useChangedSettings();
   const changed = differs && names.includes(title);
@@ -167,6 +168,9 @@ export function SettingRow({
   // drafts in different places, the controls always show the draft.
   useEffect(() => {
     if (row.current) setDiffers(compareSetting(id, controlsOf(row.current)));
+  });
+  useEffect(() => {
+    if (row.current) nameControls(row.current, titleId);
   });
   const touch = () => {
     if (row.current && !instant) touchSetting(id, title, controlsOf(row.current));
@@ -183,7 +187,7 @@ export function SettingRow({
     >
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 text-[14px] font-medium text-[var(--foreground)]">
-          {title}
+          <span id={titleId}>{title}</span>
           {changed ? <span className="dt-popover-in rounded-tag bg-[var(--accent)] px-1.5 text-[12px] font-medium leading-5 text-[var(--primary-hover)]">{t("Changed")}</span> : null}
         </div>
         {description && (

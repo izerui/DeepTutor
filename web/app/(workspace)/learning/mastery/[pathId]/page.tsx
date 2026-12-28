@@ -69,6 +69,7 @@ import {
 } from "@/lib/learning-api";
 import { setPendingPrompt } from "@/lib/pending-prompt";
 import { NEXT_CTA_LABELS, NEXT_LABELS } from "@/components/space/learning/next-step-copy";
+import { PageTitle } from '@/components/layout/PageTitle';
 
 export default function MasteryTopicPage() {
   const params = useParams<{ pathId: string }>();
@@ -428,9 +429,9 @@ export default function MasteryTopicPage() {
     return (
       <div className="mastery-shell flex h-full flex-col items-center justify-center px-6 text-center">
         <Compass className="h-10 w-10 text-[var(--muted-foreground)] opacity-40" />
-        <h1 className="mt-4 text-lg font-semibold">
+        <PageTitle className="mt-4 text-lg font-semibold">
           {t("This map could not be found")}
-        </h1>
+        </PageTitle>
         <p className="mt-2 text-sm text-[var(--muted-foreground)]">{error}</p>
         <Link
           href={scopedUrl(MASTERY_HOME)}
@@ -476,7 +477,7 @@ export default function MasteryTopicPage() {
     // Under `lg` the columns stack and the page scrolls normally — a phone has
     // no second column to balance, and a fixed-height stack there would just
     // be three tiny scrollers.
-    <main className="mastery-shell flex h-full flex-col overflow-y-auto [scrollbar-gutter:stable]">
+    <div className="mastery-shell flex h-full flex-col overflow-y-auto [scrollbar-gutter:stable]">
       <PageContainer className="flex flex-none flex-col pb-10 lg:min-h-0 lg:flex-1">
         <Link
           href={scopedUrl(MASTERY_HOME)}
@@ -858,6 +859,6 @@ export default function MasteryTopicPage() {
           onClose={() => setConfirmAction(null)}
         />
       )}
-    </main>
+    </div>
   );
 }

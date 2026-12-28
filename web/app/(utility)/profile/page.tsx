@@ -32,6 +32,7 @@ import { formatDate, type Language } from "@/lib/datetime";
 import { accountRoleLabelKey } from "@/lib/account-role";
 import { DeleteAccountCard } from "@/components/profile/DeleteAccountCard";
 import { PasswordCard } from "@/components/profile/PasswordCard";
+import { PageTitle } from '@/components/layout/PageTitle';
 
 const AVATAR_OUTPUT_SIZE = 256;
 // Decoding a huge photo just to throw away most pixels wastes memory; the
@@ -250,9 +251,9 @@ export default function ProfilePage() {
                   size={80}
                 />
                 <div className="min-w-0">
-                  <h1 className={`${PAGE_TITLE_CLASS} truncate text-[28px] sm:text-[28px]`}>
+                  <PageTitle className={`${PAGE_TITLE_CLASS} truncate text-[28px] sm:text-[28px]`}>
                     {profile.username}
-                  </h1>
+                  </PageTitle>
                   <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[14px] text-[var(--muted-foreground)]">
                     <span
                       className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium ${

@@ -8,6 +8,7 @@ import { Lock, ShieldCheck } from "lucide-react";
 import { AUTH_INPUT, AuthField, AuthModeSwitch, AuthNote, PasswordInput } from "@/components/auth/AuthCard";
 import { register, checkIsFirstUser, fetchAuthStatus, fetchRegistrationOpen } from "@/lib/auth";
 import { normalizeInternalReturnPath } from "@/shared/auth/return-url";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 export default function RegisterPage() {
   return (
@@ -72,7 +73,7 @@ function RegisterPageContent() {
   return (
     <div className="w-full max-w-[380px]">
       <div className="mb-6">
-        <h1 className="text-[var(--foreground)]">{t("Create your account")}</h1>
+        <PageTitle className="text-[var(--foreground)]">{t("Create your account")}</PageTitle>
         <p className="mt-1.5 text-[15px] text-[var(--muted-foreground)]">
           {t("After signing up you get your own learning space, subjects and tutors.")}
         </p>

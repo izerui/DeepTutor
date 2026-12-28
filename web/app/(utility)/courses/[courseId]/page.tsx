@@ -65,6 +65,7 @@ import {
   type SessionOrganizationPatch,
   type SessionSummary,
 } from "@/lib/session-api";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 export default function CourseDetailPage() {
   const { t } = useTranslation();
@@ -320,9 +321,9 @@ export default function CourseDetailPage() {
     return (
       <div className="py-16 text-center">
         <BookOpen className="mx-auto text-[var(--muted-foreground)]" />
-        <h1 className="mt-4 text-xl font-semibold">
+        <PageTitle className="mt-4 text-xl font-semibold">
           {t("Subject not found")}
-        </h1>
+        </PageTitle>
         <Link
           href="/courses"
           className="mt-3 inline-block text-sm text-[var(--primary)]"
@@ -408,9 +409,9 @@ export default function CourseDetailPage() {
           <ItemMark id={course.id} size={40} />
           <div className="min-w-0 flex-1 basis-40">
             <div className="flex items-center gap-2">
-              <h1 className="truncate text-[20px] font-semibold leading-tight text-[var(--foreground)]">
+              <PageTitle className="truncate text-[20px] font-semibold leading-tight text-[var(--foreground)]">
                 {course.name}
-              </h1>
+              </PageTitle>
               {course.status === "archived" ? (
                 <span className="rounded-full border border-[var(--border)] px-2 py-0.5 text-[12px] text-[var(--muted-foreground)]">
                   {t("Archived")}

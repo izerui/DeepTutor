@@ -27,6 +27,7 @@ import {
 } from "@/lib/whisper-transcript";
 
 import { randomUuid } from "@/lib/random-uuid";
+import { PageTitle } from '@/components/layout/PageTitle';
 
 function looksLikeRoomEnded(text: string): boolean {
   const t = (text || "").toLowerCase();
@@ -296,9 +297,9 @@ export default function WhisperPage() {
             className="mx-auto h-6 w-6 text-[var(--muted-foreground)]"
             aria-hidden
           />
-          <h1 className="mt-3 text-sm font-medium text-[var(--foreground)]">
+          <PageTitle className="mt-3 text-sm font-medium text-[var(--foreground)]">
             {t("Whisper is not installed on this server")}
-          </h1>
+          </PageTitle>
           <p className="mt-1.5 text-[12px] leading-relaxed text-[var(--muted-foreground)]">
             {t(
               "The practice room runs on a separate capability plugin that this deployment does not have. Ask your administrator to install it to use this page.",

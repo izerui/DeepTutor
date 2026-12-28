@@ -177,6 +177,7 @@ import {
   type SelectionTutorContext,
 } from "@/lib/selection-tutor";
 import { shouldReturnToChatAfterResearch } from "@/lib/deep-research-report";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 const NotebookRecordPicker = dynamic(
   () => import("@/components/notebook/NotebookRecordPicker"),
@@ -2696,9 +2697,9 @@ export default function ChatWorkspace() {
                 <div className="flex w-full flex-1 flex-col items-center pb-14 pt-4 animate-fade-in px-6">
                   <div className="mt-auto w-full max-w-[780px] flex flex-col items-center justify-center gap-4">
                     <TutorMark size={48} />
-                    <h1 className="text-center text-[24px] font-semibold leading-tight text-[var(--foreground)]">
+                    <PageTitle silent className="text-center text-[24px] font-semibold leading-tight text-[var(--foreground)]">
                       {t(welcomeGreeting)}
-                    </h1>
+                    </PageTitle>
                   </div>
                 </div>
               ) : (

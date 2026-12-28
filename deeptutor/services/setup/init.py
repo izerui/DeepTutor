@@ -23,8 +23,9 @@ _setup_logger = None
 
 DEFAULT_INTERFACE_SETTINGS = {
     # "system" follows the OS. "snow" remains the pure-white Default palette.
+    # No language: a default written here reads as the person's own choice, and
+    # they would meet an English page whatever their browser speaks.
     "theme": "system",
-    "language": "en",
     "sidebar_description": "✨ Data Intelligence Lab @ HKU",
     "sidebar_nav_order": {
         "start": ["/", "/history", "/knowledge-bases", "/notebooks"],

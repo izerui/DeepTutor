@@ -52,6 +52,7 @@ export default function PartnerReplyLanguageSelect({
     <select
       value={value}
       onChange={(event) => onChange(event.target.value)}
+      aria-label={t("Reply language") as string}
       className={className}
     >
       <option value="">

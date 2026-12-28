@@ -324,6 +324,7 @@ export function ReviewTrail({
             {selectedStrategy && (
               <Tooltip label={t("Duplicate")}>
                 <button
+                  aria-label={t("Duplicate")}
                   type="button"
                   onClick={() =>
                     void onStrategyDuplicate(
@@ -341,6 +342,7 @@ export function ReviewTrail({
             {editingCustom && (
               <Tooltip label={t("Delete and use default")}>
                 <button
+                  aria-label={t("Delete and use default")}
                   type="button"
                   onClick={() =>
                     void onStrategyDelete(selectedStrategyId).then(() =>

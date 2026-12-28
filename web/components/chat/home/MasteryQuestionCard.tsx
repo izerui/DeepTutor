@@ -266,7 +266,7 @@ const SingleMasteryQuestionCard = memo(function SingleMasteryQuestionCard({
               placeholder={t("Write your answer…")}
               rows={hasChoices ? 2 : 3}
               disabled={locked}
-              className="w-full resize-y rounded-sm border border-[var(--border)] bg-transparent px-2.5 py-2 text-[14px] leading-relaxed text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)] focus:border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] disabled:opacity-60"
+              className="w-full resize-y rounded-sm border border-[var(--border)] bg-transparent px-2.5 py-2 text-[14px] leading-relaxed text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--foreground)_35%,transparent)] disabled:opacity-60"
             />
           ) : (
             <button

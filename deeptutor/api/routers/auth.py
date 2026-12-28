@@ -494,6 +494,28 @@ async def require_auth(
     return payload
 
 
+async def recognize_session(
+    authorization: str | None = Header(default=None, alias="Authorization"),
+    dt_token: str | None = Cookie(default=None, alias=_COOKIE_NAME),
+) -> bool:
+    """Install the signed-in account on a route that also answers without one.
+
+    True when the request belongs to an account (or auth is off), so the route
+    reads that account's files; False leaves the pre-session defaults. Only for
+    routes that expose nothing but the caller's own presentation preferences —
+    it neither rejects nor checks a pending password change.
+    """
+    if not AUTH_ENABLED:
+        _install_current_user(None)
+        return True
+    token = _extract_token(authorization, dt_token)
+    payload = decode_token(token) if token else None
+    if not payload:
+        return False
+    _install_current_user(payload)
+    return True
+
+
 #: Response header marking a 403 caused by a pending temporary-password change;
 #: the frontend sends the person to ``/profile`` when it sees it.
 PASSWORD_CHANGE_HEADER = "X-DeepTutor-Password-Change"

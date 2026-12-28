@@ -323,7 +323,7 @@ export default function HistorySessionPicker({
                               placeholderLabel,
                             )}
                           </span>
-                          <span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]">
+                          <span className="mt-0.5 flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
                             <MessageSquare size={11} strokeWidth={1.8} />
                             {session.message_count ?? 0} {t("messages")}
                           </span>

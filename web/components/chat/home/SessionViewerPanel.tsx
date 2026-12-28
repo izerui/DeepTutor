@@ -1220,7 +1220,7 @@ function ActivityOpener({
             aria-label={t("Open URL")}
             placeholder={URL_PLACEHOLDER}
             autoFocus={autoFocus}
-            className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]"
+            className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
           />
           <button
             type="submit"

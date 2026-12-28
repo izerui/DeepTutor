@@ -30,14 +30,12 @@ import {
   LANGUAGE_EVENT,
   LANGUAGE_STORAGE_KEY,
   hasStoredLanguage,
-  hasStoredResponseLanguage,
   SIDEBAR_COLLAPSED_EVENT,
   SIDEBAR_COLLAPSED_STORAGE_KEY,
   normalizeCodeBlockShowLineNumbers,
   normalizeCodeBlockTheme,
   normalizeCodeBlockWrapLongLines,
   normalizeLanguage,
-  resolveResponseLanguage,
   readStoredActiveSessionId,
   readStoredCodeBlockShowLineNumbers,
   readStoredCodeBlockTheme,
@@ -65,7 +63,7 @@ import {
   normalizeLearningDisplay,
   type LearningDisplay,
 } from "@/lib/learning-display";
-import { isAppLanguage } from "@/i18n/languages";
+import { decideLanguage, localLanguage, type LanguageDecision } from "./interface-language";
 
 interface AppShellContextValue {
   theme: Theme;
@@ -187,80 +185,59 @@ export function AppShellProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    // The saved languages live in the backend's ui settings, but only the
-    // settings route ever read them, so every other page started in English
-    // until the user changed it again in this browser. Adopt them once, and
-    // only when this browser has made no choice of its own — a local selection
-    // is the more specific signal and must win.
-    //
-    // One fetch carries both fields: the interface locale and the
-    // reader-facing output language are stored together and are gated by the
-    // same "has this browser chosen yet?" question, so splitting them into two
-    // bootstraps would only give them a chance to disagree.
-    const controller = new AbortController();
+    // Which language wins is decided in one place: ./interface-language. A
+    // remembered language shows at once and the account's answer corrects it;
+    // a new browser waits briefly so the page does not open in the wrong one.
     let cancelled = false;
     let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+    const showLocal = () => {
+      if (cancelled) return;
+      setLanguageState(localLanguage().language);
+      setLanguageReady(true);
+    };
+    const remembered = hasStoredLanguage();
+    if (remembered) showLocal();
+    else fallbackTimer = setTimeout(showLocal, 1_500);
     void (async () => {
-      // Both keys are checked, not just the interface one. They were split
-      // after the interface language shipped, so a browser from before the
-      // split has `deeptutor-language` and no `deeptutor-response-language` —
-      // and returning here on the first alone locked it out of ever adopting
-      // the account's model output language.
-      const hadLanguageAtStart = hasStoredLanguage();
-      if (hadLanguageAtStart && !cancelled) {
-        setLanguageState(readStoredLanguage());
-      }
-      if (hadLanguageAtStart && hasStoredResponseLanguage()) {
-        if (!cancelled) {
-          setLanguageReady(true);
-        }
-        return;
-      }
-      fallbackTimer = setTimeout(() => {
-        controller.abort();
-        if (!cancelled) setLanguageReady(true);
-      }, 1_500);
+      const before = remembered ? readStoredLanguage() : null;
+      let decision: LanguageDecision | null = null;
       try {
         const response = await apiFetch(apiUrl("/api/settings/ui"), {
-          signal: controller.signal,
           skipAuthRedirect: true,
         });
-        if (!response.ok) return;
-        const payload = (await response.json()) as {
-          language?: unknown;
-          response_language?: unknown;
-        };
-        if (!isAppLanguage(payload.language)) return;
-        // Only what this browser is actually missing: a stored interface
-        // language is this user's own choice and the server must not overwrite
-        // it just because the response key was absent.
-        const hadLanguage = hasStoredLanguage();
-        if (!hadLanguage) writeStoredLanguage(payload.language);
-        if (!hasStoredResponseLanguage()) {
-          // A backend that predates the split sends no response_language;
-          // resolveResponseLanguage inherits the interface locale, matching
-          // what the server does for a legacy interface.json.
-          writeStoredResponseLanguage(
-            resolveResponseLanguage(
-              typeof payload.response_language === "string"
-                ? payload.response_language
-                : null,
-              payload.language,
-            ),
-          );
-        }
-        if (!cancelled && !hadLanguage) setLanguageState(payload.language);
+        if (response.ok) decision = decideLanguage(await response.json());
       } catch {
-        // Offline or unauthenticated: keep the local default.
+        // Offline: what this browser knows is enough.
       } finally {
-        if (fallbackTimer) clearTimeout(fallbackTimer);
-        if (!cancelled) setLanguageReady(true);
+        clearTimeout(fallbackTimer);
       }
+      if (cancelled) return;
+      // Someone changed it while the answer was on its way; theirs is newer.
+      const changedMeanwhile = (hasStoredLanguage() ? readStoredLanguage() : null) !== before;
+      if (!decision || changedMeanwhile) {
+        showLocal();
+        return;
+      }
+      if (decision.saveToAccount) {
+        const saved = await apiFetch(apiUrl("/api/settings/ui"), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ language: decision.language, response_language: decision.response }),
+          skipAuthRedirect: true,
+        }).then((response) => response.ok).catch(() => false);
+        if (cancelled) return;
+        decision = { ...decision, remember: saved };
+      }
+      if (decision.remember) {
+        writeStoredLanguage(decision.language);
+        writeStoredResponseLanguage(decision.response);
+      }
+      setLanguageState(decision.language);
+      setLanguageReady(true);
     })();
     return () => {
       cancelled = true;
-      if (fallbackTimer) clearTimeout(fallbackTimer);
-      controller.abort();
+      clearTimeout(fallbackTimer);
     };
   }, []);
 

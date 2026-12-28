@@ -426,6 +426,7 @@ export default function MemoryWorkbench({
           >
             {editing ? (
               <textarea
+                aria-label={t("Content")}
                 value={editorValue}
                 onChange={(e) => setEditorValue(e.target.value)}
                 className="h-[60vh] w-full resize-none rounded-xs border border-[var(--border)] bg-[var(--background)] p-3 font-mono text-[13px] outline-none focus:border-[var(--primary)]"

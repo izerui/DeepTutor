@@ -270,7 +270,7 @@ export default function ToolsSettingsPage() {
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("Search tools")}
             aria-label={t("Search tools")}
-            className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-10 pr-10 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_20%,transparent)]"
+            className="w-full rounded-lg border border-[var(--border)] bg-[var(--card)] py-2.5 pl-10 pr-10 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[var(--ring)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--ring)_20%,transparent)]"
             spellCheck={false}
           />
           {query && (
@@ -370,7 +370,7 @@ export default function ToolsSettingsPage() {
                           <Wrench
                             className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
                               isComingSoon || !isAvailable
-                                ? "text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]"
+                                ? "text-[var(--muted-foreground)]"
                                 : "text-[var(--muted-foreground)]"
                             }`}
                           />
@@ -392,7 +392,7 @@ export default function ToolsSettingsPage() {
                                   {tool.name}
                                 </span>
                                 {tool.aliases.length > 0 && (
-                                  <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                                  <span className="text-[12px] text-[var(--muted-foreground)]">
                                     {tool.aliases.join(" · ")}
                                   </span>
                                 )}
@@ -412,7 +412,7 @@ export default function ToolsSettingsPage() {
                               <p
                                 className={`mt-1 text-[13px] leading-relaxed ${
                                   isComingSoon
-                                    ? "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
+                                    ? "text-[var(--muted-foreground)]"
                                     : "text-[var(--muted-foreground)]"
                                 }`}
                               >
@@ -516,7 +516,7 @@ export default function ToolsSettingsPage() {
                             )}
                             {tool.parameters.length > 0 && (
                               <div>
-                                <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+                                <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
                                   {t("Parameters")}
                                 </div>
                                 <ul className="space-y-1.5">
@@ -528,7 +528,7 @@ export default function ToolsSettingsPage() {
                                       <span className="font-mono text-[12px] text-[var(--foreground)]">
                                         {p.name}
                                       </span>
-                                      <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                                      <span className="text-[12px] text-[var(--muted-foreground)]">
                                         {p.type}
                                         {p.required
                                           ? ""
@@ -604,7 +604,7 @@ function Field({
 }) {
   return (
     <div>
-      <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+      <div className="mb-1 text-[12px] font-semibold uppercase tracking-[0.14em] text-[var(--muted-foreground)]">
         {label}
       </div>
       <p

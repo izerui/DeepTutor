@@ -77,7 +77,7 @@ export default function SoulEditor({
             )
           }
           spellCheck={false}
-          className={`block w-full resize-none bg-transparent px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] ${heightClass}`}
+          className={`block w-full resize-none bg-transparent px-4 py-3.5 font-mono text-[13px] leading-[1.7] text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)] ${heightClass}`}
         />
       ) : (
         <div

@@ -36,6 +36,7 @@ import { Panel, Readout } from "@/shared/ui/Panel";
 import { StackChart, type StackRow } from "@/shared/ui/StackChart";
 
 import { catalogError, itemHref, kindLabel, STATUS_TONE, statusLabel } from "./catalog-format";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 /**
  * A practice set opened from a report; from a course's report it carries the
@@ -261,7 +262,7 @@ export function LearnerReportView({ kind, itemId }: { kind: ReportKind; itemId: 
       <PageContainer data-testid="learner-report">
         {back ?? <PageHeader title={t("Learning reports")} />}
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          {isAdmin ? <h1 className={`${PAGE_TITLE_CLASS} w-full`}>{name}</h1> : <h2 className={choice ? "sr-only" : "mr-2 text-[17px] font-semibold"}>{name}</h2>}
+          {isAdmin ? <PageTitle className={`${PAGE_TITLE_CLASS} w-full`}>{name}</PageTitle> : <h2 className={choice ? "sr-only" : "mr-2 text-[17px] font-semibold"}>{name}</h2>}
           {choice ? (
             <select aria-label={t("Whose report to read")} value={`${kind}:${itemId}`} className="dt-filter h-9 max-w-[280px] rounded-sm border bg-[var(--card)] px-3 text-[14px] font-medium"
               onChange={(event) => { const entry = choice.find((item) => `${item.kind}:${item.id}` === event.target.value); if (entry) router.push(reportHref(entry)); }}>

@@ -248,7 +248,7 @@ export default function StarterSuggestions({
             // hover; with nothing to show it is the only way forward, so it
             // stays visible.
             view.kind === "ready"
-              ? "text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)] opacity-0 focus-visible:opacity-100 group-hover/starters:opacity-100"
+              ? "text-[var(--muted-foreground)] opacity-0 focus-visible:opacity-100 group-hover/starters:opacity-100"
               : "text-[var(--muted-foreground)]"
           }`}
         >
@@ -270,7 +270,7 @@ export default function StarterSuggestions({
           </span>
         )}
         {view.kind === "idle" && view.note === "no-material" && (
-          <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+          <span className="text-[12px] text-[var(--muted-foreground)]">
             {t("Not enough history yet — have a conversation first.")}
           </span>
         )}

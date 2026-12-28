@@ -60,7 +60,7 @@ export default function SubagentRunTranscript({
       style={{ fontFamily: MONO_FONT }}
     >
       {visible.length === 0 ? (
-        <div className="text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">…</div>
+        <div className="text-[var(--muted-foreground)]">…</div>
       ) : (
         visible.map((event, idx) => (
           <SubagentLine
@@ -142,7 +142,7 @@ function SubagentLine({ channel, text }: { channel: string; text: string }) {
       );
     default:
       return (
-        <div className="whitespace-pre-wrap break-all pl-4 text-[12px] leading-[1.55] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+        <div className="whitespace-pre-wrap break-all pl-4 text-[12px] leading-[1.55] text-[var(--muted-foreground)]">
           {text}
         </div>
       );
@@ -172,7 +172,7 @@ function ToolResultBlock({ text }: { text: string }) {
         <button
           type="button"
           onClick={() => setOpen(!open)}
-          className="mt-1 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)] transition-colors hover:text-[var(--foreground)]"
+          className="mt-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:text-[var(--foreground)]"
         >
           {open
             ? zh

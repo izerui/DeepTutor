@@ -179,6 +179,7 @@ export default function GroupComposer({
               </p>
             </div>
             <button
+              aria-label={t("Remove")}
               type="button"
               onClick={onClearQuote}
               className="mt-0.5 shrink-0 text-[var(--muted-foreground)] hover:text-[var(--foreground)]"

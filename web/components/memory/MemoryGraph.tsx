@@ -38,6 +38,7 @@ import {
   type Layer,
   type MemoryGraph,
 } from "@/lib/memory-graph";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 interface ViewState {
   scale: number;
@@ -312,9 +313,9 @@ function Header({
           {t("Memory")}
         </Link>
         <div className="flex flex-col">
-          <h1 className="text-[16px] font-semibold tracking-tight text-[var(--foreground)]">
+          <PageTitle className="text-[16px] font-semibold tracking-tight text-[var(--foreground)]">
             {t("Memory graph")}
-          </h1>
+          </PageTitle>
           <p className="text-[12px] text-[var(--muted-foreground)]">
             {t(
               "L3 synthesis at the centre, L2 facts in the middle ring, L1 traces on the outside.",
@@ -844,7 +845,7 @@ function Controls({
             {layerOn[layer] ? (
               <Eye className="ml-1 h-3 w-3 text-[var(--muted-foreground)]" />
             ) : (
-              <EyeOff className="ml-1 h-3 w-3 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]" />
+              <EyeOff className="ml-1 h-3 w-3 text-[var(--muted-foreground)]" />
             )}
           </button>
         ))}

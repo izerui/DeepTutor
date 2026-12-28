@@ -68,6 +68,7 @@ import { topicDisplayName, type Translate } from "./format";
 
 
 import { StudyOutline } from "./StudyOutline";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 const OUTLINE_STORAGE_KEY = "dt.mastery.outline";
 
@@ -591,9 +592,9 @@ export function MasteryStudy({
     return (
       <div className="mastery-shell flex h-full flex-col items-center justify-center px-6 text-center">
         <MapIcon className="h-10 w-10 text-[var(--muted-foreground)] opacity-40" />
-        <h1 className="mt-4 text-lg font-semibold">
+        <PageTitle className="mt-4 text-lg font-semibold">
           {t("This learning map could not be found")}
-        </h1>
+        </PageTitle>
         <p className="mt-2 text-sm text-[var(--muted-foreground)]">
           {topicError}
         </p>
@@ -620,7 +621,7 @@ export function MasteryStudy({
     <MasteryTemplateContext.Provider
       value={authorPath ? (topic.origin?.template_id ?? "") : ""}
     >
-    <main className="mastery-shell flex h-full min-h-0 flex-col overflow-hidden">
+    <div className="mastery-shell flex h-full min-h-0 flex-col overflow-hidden">
       {/* The point being worked on is the title; the path it belongs to, and
           how much of it is mastered, is the line under it. */}
       <SceneHeader
@@ -912,7 +913,7 @@ export function MasteryStudy({
         onAutoOpen={() => setViewerOpen(true)}
       />
       <ChatViewerBridges viewerPanelRef={viewerPanelRef} />
-    </main>
+    </div>
     </MasteryTemplateContext.Provider>
   );
 }

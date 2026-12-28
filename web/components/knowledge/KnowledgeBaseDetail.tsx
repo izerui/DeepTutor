@@ -153,7 +153,7 @@ export default function KnowledgeBaseDetail({
 
   if (!kb) {
     return (
-      <main className="flex flex-1 items-center justify-center bg-[var(--background)] p-6">
+      <div className="flex flex-1 items-center justify-center bg-[var(--background)] p-6">
         <div className="max-w-sm rounded-lg border border-dashed border-[var(--border)] bg-[color-mix(in_srgb,var(--card)_40%,transparent)] p-8 text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-[var(--muted)] text-[var(--muted-foreground)]">
             <Database className="h-5 w-5" />
@@ -174,7 +174,7 @@ export default function KnowledgeBaseDetail({
             {t("Create your first knowledge base")}
           </button>}
         </div>
-      </main>
+      </div>
     );
   }
 

@@ -255,6 +255,7 @@ function ManageGroupDialog({
             {t("Manage Partner Group")}
           </h2>
           <button
+            aria-label={t("Close")}
             type="button"
             onClick={onClose}
             className="text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
@@ -267,6 +268,7 @@ function ManageGroupDialog({
           {t("Name")}
         </label>
         <input
+          aria-label={t("Name")}
           value={name}
           onChange={(event) => setName(event.target.value)}
           className="mt-1.5 w-full rounded-lg border border-[var(--border)] bg-[var(--card)] px-3 py-2.5 text-[13px] text-[var(--foreground)] outline-none focus:border-[var(--ring)]"
@@ -276,6 +278,7 @@ function ManageGroupDialog({
           {t("Description")}
         </label>
         <textarea
+          aria-label={t("Description")}
           value={description}
           onChange={(event) => setDescription(event.target.value)}
           rows={2}

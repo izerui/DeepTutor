@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 import { UnderTabs } from "@/components/layout/AreaTabs";
 import { PAGE_TITLE_CLASS } from "@/components/layout/FeaturePage";
 import { listReviewQueue } from "@/lib/catalog-api";
+import { PageTitle, usePageName } from "@/components/layout/PageTitle";
 
 /** Fired after a review decision so the pending count on the review tab refreshes. */
 export const ADMIN_REVIEWS_CHANGED_EVENT = "dt:admin-reviews-changed";
@@ -54,13 +55,16 @@ export function AdminNav({ refresh = 0, action, description }: { refresh?: numbe
   const { t } = useTranslation();
   const pathname = usePathname() ?? "";
   const pending = usePendingReviews(refresh);
+  // Every tab shows the same heading, so the browser tab says which one this is.
+  const here = ADMIN_ITEMS.find((item) => pathname.startsWith(item.match));
+  usePageName(here ? (t(here.label) as string) : null);
   useEffect(() => {
     if (refresh) window.dispatchEvent(new Event(ADMIN_REVIEWS_CHANGED_EVENT));
   }, [refresh]);
   return (
     <div className="mb-4">
       <header data-page-header className="dt-page-header flex min-w-0 flex-col gap-3">
-        <h1 className={PAGE_TITLE_CLASS}>{t("Platform admin")}</h1>
+        <PageTitle silent className={PAGE_TITLE_CLASS}>{t("Platform admin")}</PageTitle>
         {action ? <div data-page-actions className="flex min-w-0 flex-wrap items-center gap-2">{action}</div> : null}
       </header>
       <UnderTabs

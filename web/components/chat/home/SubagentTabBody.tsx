@@ -156,7 +156,7 @@ export default function SubagentTabBody({
                 ? t("Message {{name}} directly…", { name })
                 : t("Message the agent directly…")
             }
-            className="max-h-32 min-h-[36px] flex-1 resize-none rounded-sm border border-[var(--border)] bg-transparent px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] focus:border-[var(--ring)] disabled:opacity-60"
+            className="max-h-32 min-h-[36px] flex-1 resize-none rounded-sm border border-[var(--border)] bg-transparent px-3 py-2 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[var(--ring)] disabled:opacity-60"
           />
           <button
             type="button"

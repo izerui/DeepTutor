@@ -38,13 +38,13 @@ export function ActivityDetailGrid({
     >
       {rows.map(({ key, value, mono }) => (
         <Fragment key={key}>
-          <dt className="pt-[1px] font-mono text-[12px] not-italic leading-[1.7] text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)]">
+          <dt className="pt-[1px] font-mono text-[12px] not-italic leading-[1.7] text-[var(--muted-foreground)]">
             {key}
           </dt>
           <dd
             className={`min-w-0 break-words ${
               mono
-                ? "font-mono text-[12px] not-italic leading-[1.55] text-[color-mix(in_srgb,var(--muted-foreground)_85%,transparent)]"
+                ? "font-mono text-[12px] not-italic leading-[1.55] text-[var(--muted-foreground)]"
                 : "leading-[1.6]"
             }`}
           >

@@ -350,17 +350,6 @@ export default function PersonasSection() {
             return (
               <Tooltip key={persona.name} label={t("View persona")} as="li" side="top">
                 <div
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`${t("View persona")}: ${persona.name}`}
-                  onClick={() => void openView(persona)}
-                  onKeyDown={(e) => {
-                    if (e.target !== e.currentTarget) return;
-                    if (e.key === "Enter" || e.key === " ") {
-                      e.preventDefault();
-                      void openView(persona);
-                    }
-                  }}
                   className="group relative flex h-full cursor-pointer flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-5 transition-all hover:border-[var(--ring)] hover:shadow-[0_6px_20px_-12px_rgba(0,0,0,0.25)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -368,9 +357,15 @@ export default function PersonasSection() {
                       <ItemMark id={persona.name} size={36} />
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center gap-1.5">
-                          <span className="truncate text-[15px] font-semibold text-[var(--foreground)]">
+                          {/* The name opens the card and covers it; the card's other buttons lie above it. */}
+                          <button
+                            type="button"
+                            aria-label={`${t("View persona")}: ${persona.name}`}
+                            onClick={() => void openView(persona)}
+                            className="truncate text-[15px] font-semibold text-[var(--foreground)] after:absolute after:inset-0 after:rounded-lg after:content-['']"
+                          >
                             {persona.name}
-                          </span>
+                          </button>
                           {persona.source === "admin" ? (
                             <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--secondary)] px-2 py-0.5 text-[12px] font-medium text-[var(--muted-foreground)]">
                               {readOnly ? <Lock size={11} /> : null}
@@ -411,7 +406,7 @@ export default function PersonasSection() {
                         <Eye size={13} />
                       </span>
                     ) : (
-                      <div className="flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                      <div className="relative z-[1] flex shrink-0 items-center gap-0.5 opacity-0 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
                         <Tooltip label={t("Edit")} side="top">
                           <button
                             onClick={(e) => {
@@ -495,6 +490,7 @@ export default function PersonasSection() {
                   </button>
                 )}
                 <button
+                  aria-label={t("Close")}
                   onClick={() => setViewer(null)}
                   className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
                 >
@@ -548,6 +544,7 @@ export default function PersonasSection() {
                 </h3>
               </div>
               <button
+                aria-label={t("Close")}
                 onClick={() => setEditor(null)}
                 className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
@@ -579,7 +576,7 @@ export default function PersonasSection() {
                   className={`mt-1 text-[12px] transition-colors ${
                     editorNameInvalid
                       ? "text-[var(--destructive)]"
-                      : "text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
+                      : "text-[var(--muted-foreground)]"
                   }`}
                 >
                   {t("Lowercase letters, digits, and hyphens only.")}
@@ -605,6 +602,7 @@ export default function PersonasSection() {
                   {t("Markdown body")}
                 </label>
                 <textarea
+                  aria-label={t("Markdown body")}
                   value={editor.content}
                   onChange={(e) =>
                     setEditor({ ...editor, content: e.target.value })

@@ -9,6 +9,7 @@ import {
   completeSessionHandoff,
   exchangeSessionHandoff,
 } from "@/lib/session-handoff-api";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 function HandoffPageContent() {
   const router = useRouter();
@@ -54,9 +55,9 @@ function HandoffPageContent() {
       <div className="w-full max-w-sm rounded-lg border border-[var(--border)] bg-[var(--card)] p-7 shadow-sm">
         <div className="flex items-center gap-2.5">
           <KeyRound size={18} className="text-[var(--primary)]" />
-          <h1 className="text-lg font-semibold text-[var(--foreground)]">
+          <PageTitle className="text-lg font-semibold text-[var(--foreground)]">
             {t("Public device sign-in")}
-          </h1>
+          </PageTitle>
         </div>
         {status === "working" ? (
           <p className="mt-4 text-sm text-[var(--muted-foreground)]">

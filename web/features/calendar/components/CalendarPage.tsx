@@ -566,7 +566,7 @@ export default function CalendarPage() {
             onOpenItem={openItem}
           />
         )}
-        <main className="dt-cal-main">
+        <div className="dt-cal-main">
           <div className="dt-cal-main-head">
             <h2>{heading}</h2>
             <button type="button" aria-label={t('Previous')} onClick={() => navigate(-1)} className={sceneIconClass}><ChevronLeft size={16} aria-hidden /></button>
@@ -597,7 +597,7 @@ export default function CalendarPage() {
           ) : (
             <TimeGrid {...gridProps} days={days} />
           )}
-        </main>
+        </div>
       </div>
       {panel && (
         <AnchoredPopover

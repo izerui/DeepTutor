@@ -132,7 +132,7 @@ export function ActivityRow({
                 {title}
               </span>
               <span
-                className={`min-w-0 truncate font-normal text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] ${
+                className={`min-w-0 truncate font-normal text-[var(--muted-foreground)] ${
                   detailMono ? "font-mono text-[13px]" : ""
                 }`}
               >
@@ -162,7 +162,7 @@ export function ActivityRow({
         {expandable ? (
           <ChevronDown
             size={13}
-            className={`mt-1 shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_40%,transparent)] opacity-0 transition-[transform,opacity] duration-150 group-hover/row:opacity-100 ${
+            className={`mt-1 shrink-0 text-[var(--muted-foreground)] opacity-0 transition-[transform,opacity] duration-150 group-hover/row:opacity-100 ${
               open ? "" : "-rotate-90"
             }`}
           />

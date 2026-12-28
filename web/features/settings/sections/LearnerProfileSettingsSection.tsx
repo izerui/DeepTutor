@@ -9,6 +9,7 @@ import {
   getOwnLearnerProfile,
   type LearnerProfile,
 } from "@/lib/profile-api";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 const fields: Array<[keyof LearnerProfile, string]> = [
   ["age", "Age"],
@@ -50,8 +51,8 @@ export default function LearnerProfileSettingsPage() {
   };
 
   return (
-    <main className="mx-auto max-w-2xl px-6 py-8">
-      <h1 className="text-xl font-semibold">{t("Learner profile")}</h1>
+    <div className="mx-auto max-w-2xl px-6 py-8">
+      <PageTitle className="text-xl font-semibold">{t("Learner profile")}</PageTitle>
       <p className="mt-1 text-sm text-[var(--muted-foreground)]">
         {t("Personalize explanations and reading support for your account.")}
       </p>
@@ -78,6 +79,6 @@ export default function LearnerProfileSettingsPage() {
           </span>
         )}
       </div>
-    </main>
+    </div>
   );
 }

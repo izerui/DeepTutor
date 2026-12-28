@@ -7,6 +7,7 @@ import { MessageCircle } from "lucide-react";
 
 import { useCapabilityAccess } from "@/components/access/CapabilityAccessContext";
 import { openTutor, useTutorFocus, type TutorFocus } from "@/lib/tutor-focus";
+import { PageTitle } from "@/components/layout/PageTitle";
 
 const TutorPane = dynamic(() => import("@/components/tutor/TutorPane"), { ssr: false });
 
@@ -54,7 +55,7 @@ export function StudyScene({
       <div className="min-h-0 min-w-0 overflow-y-auto" data-feature-page>
         <div className="mx-auto max-w-[1180px] px-4 pb-12 pt-4 md:px-6 md:pt-5">
           <header className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <h1 className="min-w-0 text-[22px] font-semibold leading-snug tracking-[-0.01em] md:text-[24px]">{title}</h1>
+            <PageTitle className="min-w-0 text-[22px] font-semibold leading-snug tracking-[-0.01em] md:text-[24px]">{title}</PageTitle>
             {meta ? <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] text-[var(--muted-foreground)]">{meta}</div> : null}
             <div className="ml-auto flex flex-wrap items-center gap-2">
               {actions}

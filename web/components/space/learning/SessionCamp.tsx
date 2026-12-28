@@ -128,7 +128,7 @@ export function SessionCamp({
                         : `${session.message_count} ${t("messages")} · ${formatRelative(session.updated_at, zh)}`}
                     </span>
                     {session.last_message && (
-                      <span className="mt-1 block truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_75%,transparent)]">
+                      <span className="mt-1 block truncate text-[12px] text-[var(--muted-foreground)]">
                         {session.last_message}
                       </span>
                     )}

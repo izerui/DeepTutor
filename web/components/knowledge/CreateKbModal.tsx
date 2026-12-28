@@ -1114,7 +1114,7 @@ function NewModeFields({
         <div>
           <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("Index mode")}
-            <span className="ml-2 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+            <span className="ml-2 normal-case tracking-normal text-[var(--muted-foreground)]">
               · {t("optional")}
             </span>
           </label>
@@ -1144,11 +1144,11 @@ function NewModeFields({
         <div>
           <label className="mb-2 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
             {t("Initial documents")}
-            <span className="ml-1 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+            <span className="ml-1 normal-case tracking-normal text-[var(--muted-foreground)]">
               ({t("optional")})
             </span>
             {(isPageIndexCloud || isPageIndexOSS) && (
-              <span className="ml-2 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+              <span className="ml-2 normal-case tracking-normal text-[var(--muted-foreground)]">
                 ·{" "}
                 {isPageIndexOSS
                   ? t(
@@ -1244,7 +1244,7 @@ function LightRagServerFields({
       <div>
         <label className="mb-1 block text-[12px] font-medium uppercase tracking-wide text-[var(--muted-foreground)]">
           {t("API key")}
-          <span className="ml-2 normal-case tracking-normal text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+          <span className="ml-2 normal-case tracking-normal text-[var(--muted-foreground)]">
             · {t("optional")}
           </span>
         </label>

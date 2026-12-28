@@ -177,9 +177,11 @@ function NameRow({
   expandLabel?: string;
   status?: React.ReactNode;
 }) {
+  const { t } = useTranslation();
   if (renaming) {
     return (
       <input
+        aria-label={t("Rename")}
         autoFocus
         value={renameValue}
         onClick={(event) => event.stopPropagation()}
@@ -446,7 +448,7 @@ export function ModelCard({
         }
       />
       <div className="flex min-w-0 items-center gap-2">
-        <p className="min-w-0 flex-1 truncate font-mono text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+        <p className="min-w-0 flex-1 truncate font-mono text-[12px] text-[var(--muted-foreground)]">
           {model.model || t("No model id yet")}
         </p>
         <button
@@ -456,7 +458,7 @@ export function ModelCard({
             event.stopPropagation();
             onDelete();
           }}
-          className="shrink-0 rounded-xs p-1 text-[color-mix(in_srgb,var(--muted-foreground)_0%,transparent)] transition-colors hover:bg-[var(--accent)] hover:text-destructive focus-visible:text-destructive group-hover:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] max-sm:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
+          className="shrink-0 rounded-xs p-1 text-[color-mix(in_srgb,var(--muted-foreground)_0%,transparent)] transition-colors hover:bg-[var(--accent)] hover:text-destructive focus-visible:text-destructive group-hover:text-[var(--muted-foreground)] max-sm:text-[var(--muted-foreground)]"
         >
           <Trash2 className="h-3 w-3" />
         </button>

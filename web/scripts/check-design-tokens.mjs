@@ -291,6 +291,8 @@ if (!PROTOTYPE_ONLY) {
           }
         }
         if (/\.tsx?$/.test(file) && /(?<![\w-])font-serif(?![\w-])/.test(line) && !/serif \?/.test(line)) problems.push(`${rel}:${i + 1} 用了衬线体，全站只用 Geist（阅读器里读者自选的除外）`);
+        // 说明文字只有一种灰（ink-muted，4.5:1 刚够）；再调淡就看不清
+        if (/\.tsx?$/.test(file) && /text-(?:\[color-mix\(in_srgb,var\(--muted-foreground\)_(?!0%)|muted-foreground\/\d)/.test(line)) problems.push(`${rel}:${i + 1} 说明文字被调淡了，直接用 text-[var(--muted-foreground)]`);
         // text-[0px] 是隐藏文字的写法，不算字号
         for (const [, size] of line.matchAll(/text-\[([\d.]+px)\]|font-size:\s*([\d.]+px)/g).map((m) => [m[0], m[1] ?? m[2]])) {
           if (size !== "0px" && !sizeSet.has(size)) problems.push(`${rel}:${i + 1} 字号 ${size} 不在 DESIGN.md 的字号层级里（最小 12px）`);

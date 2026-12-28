@@ -11,6 +11,8 @@ export interface KeyboardSubmitEventLike {
   };
 }
 
+// Fields need not call these for safety: lib/ime-key-guard keeps composing keys
+// from every handler. They remain for handlers that must tell the two apart.
 const IME_PROCESS_KEY_CODE = 229;
 
 export function isImeComposing(

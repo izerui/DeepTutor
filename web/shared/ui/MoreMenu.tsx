@@ -55,7 +55,7 @@ export function MoreMenu({
           aria-expanded={open}
           data-testid={testId}
           onClick={() => setOpen((value) => !value)}
-          className="dt-action inline-flex size-9 shrink-0 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
+          className="dt-hit dt-action inline-flex size-9 shrink-0 items-center justify-center rounded-sm border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] transition-colors hover:bg-[var(--secondary)] hover:text-[var(--foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
         >
           <MoreHorizontal size={16} aria-hidden />
         </button>

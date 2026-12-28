@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next'
 import { MASTERY_HOME } from '@/lib/learning-routes'
 import { COURSE_UNAVAILABLE_KEY } from '@/lib/author-path-messages'
 import { scopedUrl } from '@/lib/workspace-scope'
+import { PageTitle } from '@/components/layout/PageTitle'
 
 /**
  * An author path the learner can no longer open: the author removed their
@@ -23,7 +24,7 @@ export function CourseUnavailable() {
         aria-hidden="true"
         className="h-10 w-10 text-[var(--muted-foreground)] opacity-40"
       />
-      <h1 className="mt-4 text-lg font-semibold">{t('This course is not available')}</h1>
+      <PageTitle className="mt-4 text-lg font-semibold">{t('This course is not available')}</PageTitle>
       <p className="mt-2 max-w-md text-sm text-[var(--muted-foreground)]">
         {t(COURSE_UNAVAILABLE_KEY)}
       </p>

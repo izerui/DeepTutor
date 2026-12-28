@@ -26,6 +26,7 @@ import {
   type HubSkillDetail,
   type HubSkillListing,
 } from "@/lib/skills-api";
+import { onRowKey } from "@/shared/ui/row-key";
 
 // Where the EduHub site lives, for "view on EduHub" links. The catalog
 // response carries the authoritative origin; this only backstops a failed load.
@@ -284,7 +285,7 @@ function ListView({
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
             placeholder={tr("搜索技能名称或描述…", "Search skills…")}
-            className="w-full rounded-sm border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] focus:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)]"
+            className="w-full rounded-sm border border-[var(--border)] bg-[var(--card)] py-2 pl-9 pr-3 text-[13px] text-[var(--foreground)] outline-none transition-colors placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)]"
           />
         </div>
       </div>
@@ -357,13 +358,7 @@ function SkillCard({
         tabIndex={0}
         aria-label={`${tr("查看详情", "View details")}: ${skill.name}`}
         onClick={onOpen}
-        onKeyDown={(e) => {
-          if (e.target !== e.currentTarget) return;
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onOpen();
-          }
-        }}
+        onKeyDown={onRowKey(() => onOpen())}
         className="group relative flex h-full cursor-pointer flex-col rounded-lg border border-[var(--border)] bg-[var(--card)] p-4 shadow-sm transition-all hover:border-[color-mix(in_srgb,var(--foreground)_30%,transparent)] hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-[color-mix(in_srgb,var(--primary)_40%,transparent)]"
       >
         <div className="flex items-start gap-2.5">
@@ -387,7 +382,7 @@ function SkillCard({
                 {skill.summary}
               </p>
             ) : (
-              <p className="mt-0.5 text-[12px] italic text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+              <p className="mt-0.5 text-[12px] italic text-[var(--muted-foreground)]">
                 {tr("还没有描述。", "No description.")}
               </p>
             )}

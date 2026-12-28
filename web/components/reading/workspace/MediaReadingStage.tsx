@@ -782,6 +782,7 @@ export function MediaReadingStage({
                   {editingNoteId ? t("Edit note") : t("New note")}
                 </label>
                 <textarea
+                  aria-label={t("Note")}
                   value={noteDraft}
                   data-testid="media-note-input"
                   onChange={(event) => { noteRevision.current += 1; setNoteDraft(event.target.value); }}

@@ -117,7 +117,7 @@ export default function ResearchOutlineEditor({
             {headerClickable && (
               <ChevronDown
                 size={12}
-                className={`shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] transition-transform ${
+                className={`shrink-0 text-[var(--muted-foreground)] transition-transform ${
                   displayCollapsed ? "-rotate-90" : ""
                 }`}
               />
@@ -126,13 +126,13 @@ export default function ResearchOutlineEditor({
               {t("Research Outline")}
             </h3>
             {displayCollapsed && validItems.length > 0 && (
-              <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_45%,transparent)]">
+              <span className="text-[12px] text-[var(--muted-foreground)]">
                 · {validItems.length} {t("sub-topics")}
               </span>
             )}
           </div>
           {statusLabel && (
-            <span className="flex items-center gap-1.5 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+            <span className="flex items-center gap-1.5 text-[12px] text-[var(--muted-foreground)]">
               <StatusIcon
                 size={12}
                 className={
@@ -147,7 +147,7 @@ export default function ResearchOutlineEditor({
           )}
         </div>
         {!locked && !collapsed && (
-          <p className="mt-0.5 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+          <p className="mt-0.5 text-[12px] text-[var(--muted-foreground)]">
             {t(
               "Review and edit the sub-topics below, then start the research. You can also type in the chat to regenerate the outline.",
             )}
@@ -162,7 +162,7 @@ export default function ResearchOutlineEditor({
                 key={index}
                 className="group flex items-start gap-2 px-3 py-1.5 transition-colors hover:bg-[color-mix(in_srgb,var(--muted-foreground)_2%,transparent)]"
               >
-                <span className="mt-[3px] w-4 shrink-0 text-center text-[12px] font-medium tabular-nums leading-tight text-[color-mix(in_srgb,var(--muted-foreground)_30%,transparent)]">
+                <span className="mt-[3px] w-4 shrink-0 text-center text-[12px] font-medium tabular-nums leading-tight text-[var(--muted-foreground)]">
                   {index + 1}
                 </span>
                 <div className="min-w-0 flex-1 space-y-0.5">
@@ -172,7 +172,7 @@ export default function ResearchOutlineEditor({
                         {item.title}
                       </div>
                       {item.overview && (
-                        <div className="text-[12px] leading-snug text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                        <div className="text-[12px] leading-snug text-[var(--muted-foreground)]">
                           {item.overview}
                         </div>
                       )}
@@ -186,7 +186,7 @@ export default function ResearchOutlineEditor({
                           updateItem(index, "title", e.target.value)
                         }
                         placeholder={t("Sub-topic title...")}
-                        className="w-full bg-transparent text-[12px] font-medium leading-snug text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_30%,transparent)]"
+                        className="w-full bg-transparent text-[12px] font-medium leading-snug text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
                       />
                       <textarea
                         value={item.overview ?? ""}
@@ -195,7 +195,7 @@ export default function ResearchOutlineEditor({
                         }
                         placeholder={t("Research direction and focus...")}
                         rows={1}
-                        className="w-full resize-none bg-transparent text-[12px] leading-snug text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_25%,transparent)]"
+                        className="w-full resize-none bg-transparent text-[12px] leading-snug text-[var(--muted-foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
                         style={
                           { fieldSizing: "content" } as React.CSSProperties
                         }
@@ -205,9 +205,10 @@ export default function ResearchOutlineEditor({
                 </div>
                 {!locked && items.length > 1 && (
                   <button
+                    aria-label={t("Remove")}
                     type="button"
                     onClick={() => removeItem(index)}
-                    className="mt-0.5 shrink-0 rounded-xs p-0.5 text-[color-mix(in_srgb,var(--muted-foreground)_20%,transparent)] opacity-0 transition-all hover:bg-destructive-soft hover:text-destructive/60 group-hover:opacity-100"
+                    className="mt-0.5 shrink-0 rounded-xs p-0.5 text-[var(--muted-foreground)] opacity-0 transition-all hover:bg-destructive-soft hover:text-destructive/60 group-hover:opacity-100"
                   >
                     <Trash2 size={12} />
                   </button>
@@ -221,7 +222,7 @@ export default function ResearchOutlineEditor({
               <button
                 type="button"
                 onClick={addItem}
-                className="flex items-center gap-1 rounded-xs px-2 py-1 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted-foreground)_5%,transparent)] hover:text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]"
+                className="flex items-center gap-1 rounded-xs px-2 py-1 text-[12px] text-[var(--muted-foreground)] transition-colors hover:bg-[color-mix(in_srgb,var(--muted-foreground)_5%,transparent)]"
               >
                 <Plus size={12} />
                 {t("Add sub-topic")}

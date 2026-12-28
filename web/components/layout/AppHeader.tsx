@@ -16,7 +16,7 @@ import { useAreaAccess } from "./area-access";
 import { areaFor, destinationFor, groupOf } from "./nav-model";
 
 const iconButton =
-  "flex h-9 w-9 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]";
+  "dt-hit flex h-9 w-9 shrink-0 items-center justify-center rounded-sm text-[var(--muted-foreground)] transition-colors hover:bg-[var(--muted)] hover:text-[var(--foreground)]";
 const pill =
   "h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm border border-[var(--border)] bg-[var(--card)] px-3 text-[14px] shadow-[var(--shadow-control)] transition-colors hover:border-[var(--border-hover)] hover:bg-[var(--surface-hover)]";
 
@@ -92,7 +92,7 @@ export function AppHeader({
       </nav>
 
       <button type="button" onClick={onSearch} aria-label={t("Search") as string} aria-keyshortcuts="Meta+K Control+K"
-        className={`${pill} ml-auto inline-flex text-left text-[var(--muted-foreground)] max-md:h-9 max-md:w-9 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:px-0 max-md:shadow-none md:w-[220px] xl:w-[300px]`}>
+        className={`dt-hit ${pill} ml-auto inline-flex text-left text-[var(--muted-foreground)] max-md:h-9 max-md:w-9 max-md:justify-center max-md:border-transparent max-md:bg-transparent max-md:px-0 max-md:shadow-none md:w-[220px] xl:w-[300px]`}>
         <Search size={16} strokeWidth={1.8} aria-hidden="true" className="shrink-0" />
         <span className="min-w-0 flex-1 truncate max-md:hidden">{t("Search pages, or type a question")}</span>
         <kbd className="rounded-xs border border-[var(--border-soft)] bg-[var(--surface-subtle)] px-1.5 font-sans text-[12px] max-md:hidden">⌘K</kbd>
@@ -101,7 +101,7 @@ export function AppHeader({
       {area?.key !== "chat" && landing("chat") ? (
         <Tooltip label={`${t("Ask the tutor")} (⌘J)`}>
           <button type="button" onClick={() => openTutor()} aria-haspopup="dialog" aria-keyshortcuts="Meta+J Control+J"
-            className={`dt-mentor-link ${pill} inline-flex font-medium text-[var(--primary)] max-sm:w-9 max-sm:justify-center max-sm:px-0`}>
+            className={`dt-hit dt-mentor-link ${pill} inline-flex font-medium text-[var(--primary)] max-sm:w-9 max-sm:justify-center max-sm:px-0`}>
             <MessageCircle size={16} strokeWidth={1.8} aria-hidden="true" />
             <span className="max-sm:sr-only">{t("Ask the tutor")}</span>
           </button>

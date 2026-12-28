@@ -62,7 +62,7 @@ export default function useNoteBlockDrag<B extends BlockSchema, I extends Inline
       current.moved = true
       suppressClick.current = true
       setDrop(destination(event))
-      const scroller = editor.domElement?.closest('main')
+      const scroller = editor.domElement?.closest('.dt-note-main')
       if (scroller) {
         const rect = scroller.getBoundingClientRect()
         if (event.clientY < rect.top + 36) scroller.scrollTop -= 18

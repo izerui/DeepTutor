@@ -19,6 +19,7 @@ import {
   type UnitKind,
 } from "@/lib/reading-api";
 import { unitLabel } from "./TextUnitView";
+import { onRowKey } from "@/shared/ui/row-key";
 
 export interface AnnotationListProps {
   annotations: AnnotationItem[];
@@ -91,7 +92,7 @@ export function AnnotationList({
 
       {!visibleAnnotations.length ? (
         <div className="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 px-6 text-center">
-          <Sparkles size={18} className="text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]" />
+          <Sparkles size={18} className="text-[var(--muted-foreground)]" />
           <p className="text-[14px] font-medium text-[var(--foreground)]">
             {t(
               view === "citations" ? "No citations yet" : "No annotations yet",
@@ -119,12 +120,7 @@ export function AnnotationList({
                       role="button"
                       tabIndex={0}
                       onClick={() => onSelect(annotation)}
-                      onKeyDown={(event) => {
-                        if (event.key === "Enter" || event.key === " ") {
-                          event.preventDefault();
-                          onSelect(annotation);
-                        }
-                      }}
+                      onKeyDown={onRowKey(() => onSelect(annotation))}
                       aria-current={annotation.annotation_id === activeId || undefined}
                       className={`group/anno relative flex w-full cursor-pointer gap-2.5 rounded-lg border px-2 py-2.5 text-left transition ${
                         annotation.annotation_id === activeId

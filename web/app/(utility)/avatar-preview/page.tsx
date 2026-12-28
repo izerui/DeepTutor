@@ -75,6 +75,7 @@ export default function AvatarPreview() {
 
   return (
     <div className="h-full overflow-y-auto bg-[var(--background)] p-8 text-[var(--foreground)]">
+      {/* eslint-disable-next-line no-restricted-syntax -- an internal sample page */}
       <h1 className="text-[15px] font-semibold">{t("Session avatars — states")}</h1>
       <p className="mt-1 max-w-[720px] text-[13px] leading-[1.7] text-[var(--muted-foreground)]">
         {t("Avatar state preview description")}
@@ -95,7 +96,7 @@ export default function AvatarPreview() {
         >
           {t("Step forward")}
         </button>
-        <span className="ml-2 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">{t("Size")}</span>
+        <span className="ml-2 text-[var(--muted-foreground)]">{t("Size")}</span>
         {[11, 12, 13, 14].map((px) => (
           <button
             key={px}
@@ -114,14 +115,14 @@ export default function AvatarPreview() {
 
       <div className="mt-7 flex flex-wrap items-start gap-10">
         <div>
-          <div className="mb-2 text-[12px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
+          <div className="mb-2 text-[12px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
             {t("Sidebar 1:1")}
           </div>
           <SidebarMock marks={marks} size={size} />
         </div>
 
         <div>
-          <div className="mb-2 text-[12px] uppercase tracking-[0.08em] text-[color-mix(in_srgb,var(--muted-foreground)_50%,transparent)]">
+          <div className="mb-2 text-[12px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
             {t("State snapshots · 4× zoom")}
           </div>
           <div className="flex gap-7 rounded-lg border border-[color-mix(in_srgb,var(--border)_60%,transparent)] p-5">
@@ -132,7 +133,7 @@ export default function AvatarPreview() {
                 <span style={{ zoom: 4 }}>
                   <SessionAvatar sessionId={mark} mark={mark} size={size} />
                 </span>
-                <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]">
+                <span className="text-[12px] text-[var(--muted-foreground)]">
                   {t({ running: "Running", unread: "Unread", failed: "Failed", idle: "Idle" }[mark])}
                 </span>
               </div>

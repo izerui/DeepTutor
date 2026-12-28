@@ -63,6 +63,7 @@ export default function CategoryManager({
             {renaming?.id === category.id ? (
               <>
                 <input
+                  aria-label={t("Rename")}
                   autoFocus
                   value={renaming.name}
                   disabled={busy}

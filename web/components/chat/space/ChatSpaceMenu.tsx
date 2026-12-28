@@ -318,7 +318,7 @@ export default memo(function ChatSpaceMenu({
                   <ChevronRight
                     size={14}
                     strokeWidth={1.8}
-                    className="shrink-0 text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]"
+                    className="shrink-0 text-[var(--muted-foreground)]"
                   />
                 )}
               </button>

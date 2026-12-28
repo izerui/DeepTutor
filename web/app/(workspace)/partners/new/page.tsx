@@ -37,6 +37,7 @@ import PartnerModelSelect from "@/components/partners/PartnerModelSelect";
 import PartnerReplyLanguageSelect from "@/components/partners/PartnerReplyLanguageSelect";
 import SoulPicker from "@/components/partners/SoulPicker";
 import ToolPicker from "@/components/partners/ToolPicker";
+import { PageTitle } from '@/components/layout/PageTitle';
 
 type StepKey = "identity" | "soul" | "mind" | "library" | "review";
 
@@ -274,7 +275,7 @@ export default function NewPartnerPage() {
             <ArrowLeft className="h-4 w-4" />
             {t("Partners")}
           </Link>
-          <h1 className={`${PAGE_TITLE_CLASS} mb-5 text-[28px] sm:text-[28px]`}>{t("New partner")}</h1>
+          <PageTitle className={`${PAGE_TITLE_CLASS} mb-5 text-[28px] sm:text-[28px]`}>{t("New partner")}</PageTitle>
 
           <div className="rounded-lg border border-[var(--border)] bg-[var(--card)]">
           {/* Step indicator */}

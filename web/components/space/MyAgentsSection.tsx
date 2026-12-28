@@ -49,6 +49,7 @@ import {
   type AgentScope,
   type ImportSource,
 } from "@/lib/chat-import";
+import { onRowKey } from "@/shared/ui/row-key";
 
 /**
  * "My Agents" — each named, scoped slice of an imported `.claude` / `.codex`
@@ -343,7 +344,7 @@ export default function MyAgentsSection() {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder={t("Search conversations...")}
-                  className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_55%,transparent)]"
+                  className="min-w-0 flex-1 bg-transparent text-[13px] text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)]"
                 />
               </label>
             </div>
@@ -438,13 +439,7 @@ function AgentCard({
       role="button"
       tabIndex={0}
       onClick={() => !renaming && onSelect()}
-      onKeyDown={(event) => {
-        if (renaming) return;
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onSelect();
-        }
-      }}
+      onKeyDown={onRowKey(() => onSelect())}
       className={`group relative flex items-center gap-3 rounded-lg border px-4 py-3 text-left transition-all ${
         active
           ? "border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] bg-[var(--card)] shadow-sm"
@@ -470,7 +465,7 @@ function AgentCard({
           {SOURCE_LABEL[agent.source]} · {scopeSummary(agent.scope, t)} ·{" "}
           {t("{{count}} conversations", { count })}
         </div>
-        <div className="mt-0.5 truncate text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+        <div className="mt-0.5 truncate text-[12px] text-[var(--muted-foreground)]">
           {agent.lastSyncAt
             ? t("Synced {{time}}", {
                 time: formatRelativeTime(agent.lastSyncAt / 1000, lang),
@@ -565,8 +560,10 @@ function RenameInput({
   // Mounted fresh whenever rename starts, so it seeds from `initial` without an
   // effect that would feed state back into a render.
   const [draft, setDraft] = useState(initial);
+  const { t } = useTranslation();
   return (
     <input
+      aria-label={t("Rename")}
       autoFocus
       value={draft}
       onClick={(e) => e.stopPropagation()}
@@ -630,12 +627,7 @@ function UngroupedCard({
       role="button"
       tabIndex={0}
       onClick={onSelect}
-      onKeyDown={(event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          onSelect();
-        }
-      }}
+      onKeyDown={onRowKey(() => onSelect())}
       className={`group flex items-center gap-3 rounded-lg border border-dashed px-4 py-3 text-left transition-all ${
         active
           ? "border-[color-mix(in_srgb,var(--foreground)_25%,transparent)] bg-[var(--card)] shadow-sm"

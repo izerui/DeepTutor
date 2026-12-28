@@ -39,7 +39,7 @@ export function ThemeToggle() {
   const label = `${t("Theme")}: ${t(NAME[selected])}`;
   return (
     <Tooltip label={label} description={t("Switch to {{name}}", { name: t(NAME[next]) }) as string}>
-    <button type="button" className="dt-theme-toggle" data-mode={selected} aria-label={label}
+    <button type="button" className="dt-hit dt-theme-toggle" data-mode={selected} aria-label={label}
       onClick={event => {
         const still = resolveTheme(next) === resolveTheme(selected);
         if (still || !document.startViewTransition || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {

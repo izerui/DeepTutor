@@ -108,7 +108,7 @@ export default function UserNoteBlock({
               }}
               rows={4}
               placeholder={t("Markdown supported. ⌘/Ctrl + Enter to save.")}
-              className="w-full resize-y rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)] outline-none placeholder:text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
+              className="w-full resize-y rounded-xs border border-[var(--border)] bg-[var(--background)] px-2 py-1.5 text-sm text-[var(--foreground)] outline-none placeholder:text-[var(--muted-foreground)] focus:border-[color-mix(in_srgb,var(--primary)_50%,transparent)]"
             />
             <div className="flex items-center justify-end gap-1.5">
               <button

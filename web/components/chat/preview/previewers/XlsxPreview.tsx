@@ -117,7 +117,7 @@ export default function XlsxPreview({ url }: { url: string }) {
           <tbody>
             {sheet.rows.map((cells, r) => (
               <tr key={r}>
-                <td className="sticky left-0 z-10 border border-[color-mix(in_srgb,var(--border)_50%,transparent)] bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] px-2 py-1 text-right text-[12px] tabular-nums text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+                <td className="sticky left-0 z-10 border border-[color-mix(in_srgb,var(--border)_50%,transparent)] bg-[color-mix(in_srgb,var(--muted)_55%,transparent)] px-2 py-1 text-right text-[12px] tabular-nums text-[var(--muted-foreground)]">
                   {r + 1}
                 </td>
                 {cells.map((cell, c) => (
@@ -138,7 +138,7 @@ export default function XlsxPreview({ url }: { url: string }) {
           </tbody>
         </table>
         {sheet.truncated ? (
-          <p className="px-3 py-2 text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_70%,transparent)]">
+          <p className="px-3 py-2 text-[12px] text-[var(--muted-foreground)]">
             {t("Large sheet — preview truncated. Download for the full file.")}
           </p>
         ) : null}

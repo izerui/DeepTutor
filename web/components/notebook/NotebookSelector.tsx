@@ -78,9 +78,9 @@ export default function NotebookSelector({
           </div>
         ) : notebooks.length === 0 ? (
           <div className="flex flex-col items-center gap-2 px-4 py-10 text-center text-sm text-[var(--muted-foreground)]">
-            <NotebookPen className="h-5 w-5 text-[color-mix(in_srgb,var(--muted-foreground)_60%,transparent)]" />
+            <NotebookPen className="h-5 w-5 text-[var(--muted-foreground)]" />
             <span>{t("No notebooks with records found")}</span>
-            <span className="text-[12px] text-[color-mix(in_srgb,var(--muted-foreground)_80%,transparent)]">
+            <span className="text-[12px] text-[var(--muted-foreground)]">
               {t("Save a chat result first to populate a notebook.")}
             </span>
           </div>

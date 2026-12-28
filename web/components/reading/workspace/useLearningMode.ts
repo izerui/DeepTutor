@@ -65,7 +65,7 @@ export function useReadingLearningMode(workspaceId: string) {
     // Entry-time default only; afterwards the learner's toggles rule.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-  const mainRef = useRef<HTMLElement | null>(null)
+  const mainRef = useRef<HTMLDivElement | null>(null)
 
   const openLearning = useCallback(() => {
     const snapshot: ReadingPanelState = {

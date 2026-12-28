@@ -155,6 +155,7 @@ export function UserAvatar({
       className={`relative inline-flex shrink-0 ${className ?? ""}`}
       style={{ width: size, height: size }}
       title={suppressTitle ? undefined : isAdmin ? `${username} — ${adminLabel}` : username}
+      role="img"
       aria-label={isAdmin ? `${username} (${adminLabel})` : username}
     >
       {descriptor.kind === "face" ? (

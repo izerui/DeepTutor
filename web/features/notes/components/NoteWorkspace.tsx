@@ -780,7 +780,7 @@ export default function NoteWorkspace({
               </button>
             </div>
           )}
-        <main className="dt-note-main" ref={setMainEl}>
+        <div className="dt-note-main" ref={setMainEl}>
           {page && margin !== 'none' && (
             <NoteOutline
               blocks={page.blocks}
@@ -844,7 +844,7 @@ export default function NoteWorkspace({
               )}
             </div>
           )}
-        </main>
+        </div>
         </div>
         {threads.open && owner && Companion && (
           <div ref={slot} className="dt-note-companion-slot">

@@ -126,7 +126,9 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     if (event.key === "ArrowDown" || event.key === "ArrowUp") {
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
-      setCursor((active + step + hits.length) % Math.max(hits.length, 1));
+      const next = (active + step + hits.length) % Math.max(hits.length, 1);
+      setCursor(next);
+      document.getElementById(`dt-hit-${hits[next]?.id}`)?.scrollIntoView?.({ block: "nearest" });
     } else if (event.key === "Enter" && hits[active]) {
       event.preventDefault();
       hits[active].run();
@@ -162,25 +164,26 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           className="min-w-0 flex-1 bg-transparent text-[14px] outline-none"
         />
       </label>
-      <ul id="dt-command-hits" role="listbox" className="mt-3 max-h-[min(60dvh,420px)] overflow-y-auto">
+      <ul id="dt-command-hits" role="listbox" aria-label={t("Search") as string} className="mt-3 max-h-[min(60dvh,420px)] overflow-y-auto">
         {hits.map((hit, index) => {
           const Icon = hit.icon;
           return (
-            <li key={hit.id} id={`dt-hit-${hit.id}`} role="option" aria-selected={index === active}>
-              <button
-                type="button"
-                onClick={hit.run}
-                onMouseEnter={() => setCursor(index)}
-                className={`flex min-h-12 w-full items-center gap-3 rounded-sm px-3 text-left transition-colors ${
-                  index === active ? "bg-[var(--surface-hover)]" : ""
-                }`}
-              >
-                <Icon size={18} strokeWidth={1.7} className="shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">{hit.label}</span>
-                  <span className="block truncate text-[12px] text-[var(--muted-foreground)]">{hit.hint}</span>
-                </span>
-              </button>
+            <li
+              key={hit.id}
+              id={`dt-hit-${hit.id}`}
+              role="option"
+              aria-selected={index === active}
+              onClick={hit.run}
+              onMouseEnter={() => setCursor(index)}
+              className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-sm px-3 text-left transition-colors ${
+                index === active ? "bg-[var(--surface-hover)]" : ""
+              }`}
+            >
+              <Icon size={18} strokeWidth={1.7} className="shrink-0 text-[var(--muted-foreground)]" aria-hidden="true" />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate text-[14px] font-medium text-[var(--foreground)]">{hit.label}</span>
+                <span className="block truncate text-[12px] text-[var(--muted-foreground)]">{hit.hint}</span>
+              </span>
             </li>
           );
         })}
