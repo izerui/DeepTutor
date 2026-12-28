@@ -7831,5 +7831,17 @@
   "Send it back": "Send it back",
   "New submission": "New submission",
   "Not studied yet": "Not studied yet",
-  "Later changes show at once, without another review": "Later changes show at once, without another review"
+  "Later changes show at once, without another review": "Later changes show at once, without another review",
+  "{{count}} selected on this page": "{{count}} selected on this page",
+  "Turning the page clears the selection": "Turning the page clears the selection",
+  "Go to page": "Go to page",
+  "{{count}} not started": "{{count}} not started",
+  "Stopping…": "Stopping…",
+  "Do the rest": "Do the rest",
+  "Deleted {{count}} accounts": "Deleted {{count}} accounts",
+  "Daily AI limit changed for {{count}} learners": "Daily AI limit changed for {{count}} learners",
+  "{{count}} moved out of the folder": "{{count}} moved out of the folder",
+  "{{count}} added to favorites": "{{count}} added to favorites",
+  "{{count}} removed from favorites": "{{count}} removed from favorites",
+  "{{count}} added to “{{name}}”": "{{count}} added to “{{name}}”"
 }

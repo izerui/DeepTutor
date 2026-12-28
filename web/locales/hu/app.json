@@ -7831,5 +7831,17 @@
   "Send it back": "Visszaküldés",
   "New submission": "Új beküldés",
   "Not studied yet": "Még nem tanult",
-  "Later changes show at once, without another review": "A későbbi módosítások azonnal megjelennek, újabb jóváhagyás nélkül"
+  "Later changes show at once, without another review": "A későbbi módosítások azonnal megjelennek, újabb jóváhagyás nélkül",
+  "{{count}} selected on this page": "{{count}} kijelölve ezen az oldalon",
+  "Turning the page clears the selection": "Lapozáskor a kijelölés törlődik",
+  "Go to page": "Ugrás oldalra",
+  "{{count}} not started": "{{count}} el sem kezdve",
+  "Stopping…": "Leállítás…",
+  "Do the rest": "A többi elvégzése",
+  "Deleted {{count}} accounts": "{{count}} fiók törölve",
+  "Daily AI limit changed for {{count}} learners": "A napi MI-keret {{count}} tanulónál módosítva",
+  "{{count}} moved out of the folder": "{{count}} áthelyezve a mappából",
+  "{{count}} added to favorites": "{{count}} hozzáadva a kedvencekhez",
+  "{{count}} removed from favorites": "{{count}} eltávolítva a kedvencekből",
+  "{{count}} added to “{{name}}”": "{{count}} hozzáadva ehhez: „{{name}}”"
 }

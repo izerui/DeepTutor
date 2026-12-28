@@ -107,20 +107,20 @@ export function AccountsDesk() {
     const one = rows.length === 1 ? rows[0] : null;
     if (!(await confirmAction({
       title: one ? t("Delete {{username}}?", { username: one.username }) : t("Delete {{count}} accounts?", { count: rows.length }),
-      body: t("This permanently removes the account and its assignments. This cannot be undone."),
+      body: [t("This permanently removes the account and its assignments. This cannot be undone."), one ? "" : rows.map((row) => row.username).join(t("source list separator"))].filter(Boolean).join("\n\n"),
       confirmLabel: one ? t("Delete user") : t("Delete users"),
       requireText: one?.username,
     }))) return;
     try {
-      const { done } = await runBatch({
+      const { done, complete } = await runBatch({
         title: t("Deleting {{count}} accounts", { count: rows.length }),
         items: rows.map((row) => ({ key: row.username, label: row.username })),
         work: deleteUser,
+        said: (count) => (one ? t("Deleted {{username}}", { username: one.username }) : t("Deleted {{count}} accounts", { count })),
       });
       const gone = new Set(done);
       setUsers((all) => all?.filter((row) => !gone.has(row.username)) ?? null);
-      clear?.();
-      if (one) notify(t("Deleted {{username}}", { username: one.username }), { tone: "success" });
+      if (complete) clear?.();
     } catch (reason) {
       notify(errorText(reason, t), { tone: "error" });
     }
@@ -233,8 +233,8 @@ export function AccountsDesk() {
       <CreateAccountDialog open={dialog === "create"} onClose={() => setDialog(null)} onCreated={reload} />
       <ImportAccountsDialog open={dialog === "import"} onClose={() => setDialog(null)} onImported={reload} />
       {limiting ? (
-        <LimitDialog rows={limiting.rows} onClose={() => setLimiting(null)} onDone={() => {
-          limiting.clear();
+        <LimitDialog rows={limiting.rows} onClose={() => setLimiting(null)} onDone={(complete) => {
+          if (complete) limiting.clear();
           setLimiting(null);
           reload();
         }} />
@@ -359,20 +359,20 @@ async function setDailyLimit(userId: string, tokens: number | null): Promise<voi
   await saveUserGrant(userId, { ...grant, ai_daily_tokens: tokens });
 }
 
-function LimitDialog({ rows, onClose, onDone }: { rows: UserRecord[]; onClose: () => void; onDone: () => void }) {
+function LimitDialog({ rows, onClose, onDone }: { rows: UserRecord[]; onClose: () => void; onDone: (complete: boolean) => void }) {
   const { t } = useTranslation();
   const [value, setValue] = useState<number | undefined>(undefined);
   const learners = rows.filter((row) => row.role !== "admin");
   const apply = async () => {
     onClose();
     try {
-      await runBatch({
+      const { complete } = await runBatch({
         title: t("Setting the daily AI limit of {{count}} accounts", { count: learners.length }),
         items: learners.map((row) => ({ key: row.id, label: row.username })),
         work: (id) => setDailyLimit(id, value ?? null),
+        said: (count) => t("Daily AI limit changed for {{count}} learners", { count }),
       });
-      notify(t("Daily AI limit changed"), { tone: "success" });
-      onDone();
+      onDone(complete);
     } catch (reason) {
       notify(errorText(reason, t), { tone: "error" });
     }

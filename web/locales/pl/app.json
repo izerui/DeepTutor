@@ -7893,5 +7893,17 @@
   "Send it back": "Odeślij",
   "New submission": "Nowe zgłoszenie",
   "Not studied yet": "Jeszcze bez nauki",
-  "Later changes show at once, without another review": "Późniejsze zmiany widać od razu, bez ponownego przeglądu"
+  "Later changes show at once, without another review": "Późniejsze zmiany widać od razu, bez ponownego przeglądu",
+  "{{count}} selected on this page": "Zaznaczono na tej stronie: {{count}}",
+  "Turning the page clears the selection": "Zmiana strony usuwa zaznaczenie",
+  "Go to page": "Idź do strony",
+  "{{count}} not started": "Nierozpoczęte: {{count}}",
+  "Stopping…": "Zatrzymywanie…",
+  "Do the rest": "Dokończ resztę",
+  "Deleted {{count}} accounts": "Usunięto konta: {{count}}",
+  "Daily AI limit changed for {{count}} learners": "Zmieniono dzienny limit AI dla {{count}} uczących się",
+  "{{count}} moved out of the folder": "Przeniesiono poza folder: {{count}}",
+  "{{count}} added to favorites": "Dodano do ulubionych: {{count}}",
+  "{{count}} removed from favorites": "Usunięto z ulubionych: {{count}}",
+  "{{count}} added to “{{name}}”": "Dodano do „{{name}}”: {{count}}"
 }

@@ -1942,6 +1942,7 @@ aside > .dt-panel:first-child { margin-top: 0; }
 .dt-pager button[aria-current] { border-color: var(--accent-line-strong); background: var(--accent); color: var(--primary-hover); font-weight: 600; }
 .dt-pager button:disabled { opacity: .45; }
 .dt-pager i { width: 24px; text-align: center; font-style: normal; }
+.dt-pager-jump { width: 84px; height: 32px; margin-left: 8px; padding: 0 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); font-size: 13px; text-align: center; }
 @keyframes dt-grow-x { from { transform: scaleX(0); } }
 .dt-grow-x { transform-origin: 0 50%; animation: dt-grow-x .35s var(--ease) backwards; }
 .dt-filter { border-color: var(--border); box-shadow: var(--shadow-control); }

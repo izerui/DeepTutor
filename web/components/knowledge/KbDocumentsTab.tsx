@@ -241,13 +241,13 @@ export default function KbDocumentsTab({ header, kb, task, uploadPolicy, onUploa
       confirmLabel: t("Take out"),
     }))) return;
     try {
-      const { done } = await runBatch({
+      const { complete } = await runBatch({
         title: t("Taking out {{count}} documents", { count: chosen.length }),
         items: chosen.map((file) => ({ key: file.name, label: baseOf(file.name) })),
         work: removeOne,
+        said: (count) => (one ? t("Took out “{{name}}”", { name: one }) : t("Took out {{count}} documents", { count })),
       });
-      if (done.length) notify(one ? t("Took out “{{name}}”", { name: one }) : t("Took out {{count}} documents", { count: done.length }), { tone: "success" });
-      clear?.();
+      if (complete) clear?.();
     } catch (reason) {
       // Deciding to keep a single document after all is not a failure.
       const said = errorText(reason, t);
@@ -260,19 +260,19 @@ export default function KbDocumentsTab({ header, kb, task, uploadPolicy, onUploa
     const from = chosen.filter((file) => folderOf(file.name) !== folder);
     if (!from.length) return;
     try {
-      await runBatch({
+      const { complete } = await runBatch({
         title: t("Moving {{count}} documents", { count: from.length }),
         items: from.map((file) => ({ key: file.name, label: baseOf(file.name) })),
         work: (path) => moveKbFile(kbRef, path, folder),
-      });
-      clear?.();
-      notify(folder ? t("Moved to {{name}}", { name: folder }) : t("Moved out of the folder"), {
-        tone: "success",
+        said: (count) => (from.length === 1
+          ? folder ? t("Moved to {{name}}", { name: folder }) : t("Moved out of the folder")
+          : folder ? t("{{count}} moved to “{{name}}”", { count, name: folder }) : t("{{count}} moved out of the folder", { count })),
         action: from.length === 1 ? { label: t("Undo"), run: () => {
           const name = baseOf(from[0].name);
           void moveKbFile(kbRef, folder ? `${folder}/${name}` : name, folderOf(from[0].name)).then(reload, (reason) => notify(errorText(reason, t), { tone: "error" }));
         } } : undefined,
       });
+      if (complete) clear?.();
     } catch (reason) {
       notify(errorText(reason, t), { tone: "error" });
     }

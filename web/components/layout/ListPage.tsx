@@ -6,8 +6,10 @@ import { useTranslation } from "react-i18next";
 
 import { LearningEmptyState, LearningErrorState, LearningSkeleton } from "@/components/learning/LearningShell";
 import { DataTable, type DataTableProps } from "@/shared/ui/DataTable";
-import { FilterBar, matches, useAddressState, type FilterField } from "@/shared/ui/FilterBar";
+import { useAddressState } from "@/shared/ui/address-state";
+import { FilterBar, matches, type FilterField } from "@/shared/ui/FilterBar";
 import { ListDetail } from "@/shared/ui/ListDetail";
+import { useTableView } from "@/shared/ui/table-view";
 import { PageContainer, PageHeader } from "./FeaturePage";
 
 export interface ListFilter<Row> extends FilterField {
@@ -16,8 +18,8 @@ export interface ListFilter<Row> extends FilterField {
 
 /**
  * A list page in full (docs/design/spec/navigation-and-layout.md §3): title
- * row, filters kept in the address, one table, the chosen row's detail beside
- * it, and the states around them (loading, failed, nothing yet, nothing
+ * row, filters, page and order kept in the address, one table, the chosen row's
+ * detail beside it — always a row of the page in view — and the states around them (loading, failed, nothing yet, nothing
  * matches). Pages bring their rows, columns and detail; they do not lay out.
  */
 export function ListPage<Row>({
@@ -43,7 +45,7 @@ export function ListPage<Row>({
   rows,
   rowKey,
   ...table
-}: Omit<DataTableProps<Row>, "selectedKey" | "onSelect" | "loading"> & {
+}: Omit<DataTableProps<Row>, "selectedKey" | "onSelect" | "loading" | "view" | "paging"> & {
   title?: ReactNode;
   /** Replaces the title row, for an area whose pages share one (the administration). */
   header?: ReactNode;
@@ -88,8 +90,9 @@ export function ListPage<Row>({
       && (!search || !values.q || matches(values.q, ...search.text(row)))),
     [filters, rows, search, values],
   );
+  const view = useTableView({ storageKey: table.storageKey, rows: shown, rowKey, columns: table.columns, group: table.group, address: true, wanted: initialKey });
   const wanted = chosen ?? initialKey;
-  const current = shown.find((row) => rowKey(row) === wanted) ?? shown[0];
+  const current = view.shown.find((row) => rowKey(row) === wanted) ?? view.shown[0];
   const close = useCallback(() => setOpen(false), []);
   const conditions = keys.some((key) => values[key]);
 
@@ -118,7 +121,7 @@ export function ListPage<Row>({
               </FilterBar>
             ) : null}
             {shown.length ? (
-              <DataTable {...table} rows={shown} rowKey={rowKey} selectedKey={detail && current ? rowKey(current) : null}
+              <DataTable {...table} view={view} rows={shown} rowKey={rowKey} selectedKey={detail && current ? rowKey(current) : null}
                 onSelect={detail || onChoose ? (row) => {
                   setChosen(rowKey(row));
                   setOpen(true);

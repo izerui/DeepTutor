@@ -24,7 +24,7 @@ import {
 import { formatRelativeTime } from "@/lib/relative-time";
 import { notify } from "@/lib/notifications";
 import { NameCell, type Column } from "@/shared/ui/DataTable";
-import { useAddressState } from "@/shared/ui/FilterBar";
+import { useAddressState } from "@/shared/ui/address-state";
 import { DetailHead, DetailSection } from "@/shared/ui/ListDetail";
 
 import { AdminNav } from "./AdminNav";

@@ -7802,5 +7802,17 @@
   "Send it back": "差し戻す",
   "New submission": "新規提出",
   "Not studied yet": "まだ学習していません",
-  "Later changes show at once, without another review": "その後の変更は再審査なしですぐ反映されます"
+  "Later changes show at once, without another review": "その後の変更は再審査なしですぐ反映されます",
+  "{{count}} selected on this page": "このページで {{count}} 件を選択中",
+  "Turning the page clears the selection": "ページを移ると選択は解除されます",
+  "Go to page": "ページへ移動",
+  "{{count}} not started": "{{count}} 件は未着手",
+  "Stopping…": "停止しています…",
+  "Do the rest": "残りを続ける",
+  "Deleted {{count}} accounts": "{{count}} 件のアカウントを削除しました",
+  "Daily AI limit changed for {{count}} learners": "{{count}} 人の 1 日の AI 上限を変更しました",
+  "{{count}} moved out of the folder": "{{count}} 件をフォルダーから出しました",
+  "{{count}} added to favorites": "{{count}} 件をお気に入りに追加しました",
+  "{{count}} removed from favorites": "{{count}} 件をお気に入りから外しました",
+  "{{count}} added to “{{name}}”": "{{count}} 件を「{{name}}」に追加しました"
 }

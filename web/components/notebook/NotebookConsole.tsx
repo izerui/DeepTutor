@@ -275,21 +275,20 @@ export default function NotebookConsole({
     })
     if (!sure) return
     try {
-      const outcome = await runBatch({ title: t('Deleting {{count}} notes', { count: records.length }), items: records.map(record => ({ key: record.id, label: record.title })), work: library.removeRecord })
-      notify(t('{{count}} deleted', { count: outcome.done.length }), { tone: 'success' })
-      after?.()
+      const { complete } = await runBatch({ title: t('Deleting {{count}} notes', { count: records.length }), items: records.map(record => ({ key: record.id, label: record.title })), work: library.removeRecord, said: count => t('{{count}} deleted', { count }) })
+      if (complete) after?.()
     } catch (err) {
       failed(err)
     }
   }
   const relocate = async (records: NotebookRecordItem[], target: string, mode: 'move' | 'copy') => {
     const name = notebooks.find(item => item.id === target)?.name ?? ''
-    const outcome = await runBatch({
+    return runBatch({
       title: t(mode === 'move' ? 'Moving {{count}} notes' : 'Copying {{count}} notes', { count: records.length }),
       items: records.map(record => ({ key: record.id, label: record.title })),
       work: id => library.relocateRecord(id, target, mode),
+      said: count => t(mode === 'move' ? '{{count}} moved to “{{name}}”' : '{{count}} copied to “{{name}}”', { count, name }),
     })
-    notify(t(mode === 'move' ? '{{count}} moved to “{{name}}”' : '{{count}} copied to “{{name}}”', { count: outcome.done.length, name }), { tone: 'success' })
   }
 
   const records = selected?.records ?? []
@@ -439,7 +438,7 @@ export default function NotebookConsole({
           onPick={(target, mode) => {
             const job = relocating
             setRelocating(null)
-            void relocate(job.records, target, mode).then(job.clear).catch(failed)
+            void relocate(job.records, target, mode).then(({ complete }) => { if (complete) job.clear() }).catch(failed)
           }}
         />
       ) : null}

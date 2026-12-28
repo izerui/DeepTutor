@@ -28,7 +28,7 @@ import { formatRelativeTime } from "@/lib/relative-time";
 import { errorText } from "@/lib/server-message";
 import { navigateTask } from "@/lib/workspace-scope";
 import { NameCell, type Column } from "@/shared/ui/DataTable";
-import { useAddressState } from "@/shared/ui/FilterBar";
+import { useAddressState } from "@/shared/ui/address-state";
 import { DetailHead, DetailSection } from "@/shared/ui/ListDetail";
 import { MoreMenu } from "@/shared/ui/MoreMenu";
 

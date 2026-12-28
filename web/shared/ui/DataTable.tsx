@@ -1,17 +1,20 @@
 "use client";
 
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from "lucide-react";
-import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { browserStorage } from "@/shared/storage";
 import { cn } from "./styles";
+import { SIZES, useTableView, type TableView } from "./table-view";
 
 /**
  * The list page's table (docs/design/prototype, any list): click a header to
  * sort (descending, ascending, back to the given order), ↑ ↓ to move between
  * rows, tick rows to act on several at once, real pages whose size is
  * remembered per table. On a phone each row becomes a two-line card.
+ *
+ * Ticks belong to the page in view and go when it is left: what is about to be
+ * deleted is always what one can see.
  */
 export interface Column<Row> {
   key: string;
@@ -47,72 +50,46 @@ export interface DataTableProps<Row> {
   note?: ReactNode;
   /** The server pages this list: the rows given are one page, shown whole. Sorting then belongs to the server too. */
   paging?: { page: number; pages: number; total: number; onPage: (page: number) => void };
+  /** Paging and order held by the page, when something beside the table follows them. */
+  view?: TableView<Row>;
   loading?: boolean;
   rowTestId?: string;
   className?: string;
 }
 
-const SIZES = [10, 20, 50];
-type Sort = { key: string; direction: "ascending" | "descending" } | null;
-
-function rememberedSize(key: string): number {
-  try {
-    const value = Number(browserStorage.readRaw("local", `deeptutor.table.${key}.size`));
-    return SIZES.includes(value) ? value : 20;
-  } catch {
-    return 20;
-  }
-}
-
 export function DataTable<Row>({
-  label, storageKey, rows, rowKey, columns, group, selectedKey, onSelect, onOpen, bulk, flashKey, note, paging, loading = false, rowTestId, className,
+  label, storageKey, rows, rowKey, columns, group, selectedKey, onSelect, onOpen, bulk, flashKey, note, paging, view, loading = false, rowTestId, className,
 }: DataTableProps<Row>) {
   const { t } = useTranslation();
   const id = useId();
   const root = useRef<HTMLDivElement>(null);
-  const [sort, setSort] = useState<Sort>(null);
-  const [size, setSize] = useState(20);
-  const [page, setPage] = useState(1);
-  const [ticked, setTicked] = useState<ReadonlySet<string>>(() => new Set());
-  // Read after mount: the server cannot know it.
-  useEffect(() => {
-    const frame = requestAnimationFrame(() => setSize(rememberedSize(storageKey)));
-    return () => cancelAnimationFrame(frame);
-  }, [storageKey]);
-
-  const ordered = useMemo(() => {
-    const read = columns.find((column) => column.key === sort?.key)?.sort;
-    if (!sort || !read) {
-      if (!group) return [...rows];
-      const keys = [...new Set(rows.map(group.of))];
-      return keys.flatMap((key) => rows.filter((row) => group.of(row) === key));
-    }
-    const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
-    const factor = sort.direction === "ascending" ? 1 : -1;
-    return rows
-      .map((row) => ({ row, value: read(row) }))
-      .sort((a, b) => {
-        const none = Number(a.value == null || a.value === "") - Number(b.value == null || b.value === "");
-        if (none || a.value == null || b.value == null) return none;
-        return factor * (typeof a.value === "number" && typeof b.value === "number" ? a.value - b.value : collator.compare(String(a.value), String(b.value)));
-      })
-      .map(({ row }) => row);
-  }, [columns, group, rows, sort]);
-
-  const pages = paging?.pages ?? Math.max(1, Math.ceil(ordered.length / size));
-  const current = paging?.page ?? Math.min(page, pages);
-  const shown = paging ? ordered : ordered.slice((current - 1) * size, current * size);
+  const own = useTableView({ storageKey, rows: view ? [] : rows, rowKey, columns, group });
+  const { ordered, sort, size, setSize, cycle, ...local } = view ?? own;
+  const pages = paging?.pages ?? local.pages;
+  const current = paging?.page ?? local.page;
+  const shown = paging ? ordered : local.shown;
   const total = paging?.total ?? ordered.length;
-  const picked = ordered.filter((row) => ticked.has(rowKey(row)));
+
+  const [ticked, setTicked] = useState<ReadonlySet<string>>(() => new Set());
+  const page = pages > 1 ? [current, size, sort?.key, sort?.direction].join("|") : "";
+  const [tickedOn, setTickedOn] = useState(page);
+  if (tickedOn !== page) {
+    setTickedOn(page);
+    setTicked(new Set());
+  }
+  const picked = shown.filter((row) => ticked.has(rowKey(row)));
   const clear = () => setTicked(new Set());
   const canTick = (row: Row) => !bulk?.disabled?.(row);
   const tickable = shown.filter(canTick);
   const allTicked = tickable.length > 0 && tickable.every((row) => ticked.has(rowKey(row)));
   const grouped = Boolean(group) && !sort;
 
-  const cycle = (key: string) => {
-    setPage(1);
-    setSort((now) => (now?.key !== key ? { key, direction: "descending" } : now.direction === "descending" ? { key, direction: "ascending" } : null));
+  const turn = (next: number) => {
+    (paging?.onPage ?? local.setPage)(next);
+    // From the foot of a long page, the next one begins at its first row.
+    const box = root.current;
+    const scroller = box?.closest("[data-feature-page]");
+    if (box && scroller && box.getBoundingClientRect().top < scroller.getBoundingClientRect().top) box.scrollIntoView({ block: "start" });
   };
   const toggle = (keys: string[], on: boolean) =>
     setTicked((now) => {
@@ -152,7 +129,8 @@ export function DataTable<Row>({
     <div ref={root} className={cn("dt-table-box", className)}>
       {bulk && picked.length ? (
         <div className="dt-bulk" role="region" aria-label={t("Selected rows") as string}>
-          <b className="font-semibold">{t("{{count}} selected", { count: picked.length })}</b>
+          <b className="font-semibold">{pages > 1 ? t("{{count}} selected on this page", { count: picked.length }) : t("{{count}} selected", { count: picked.length })}</b>
+          {pages > 1 ? <span className="text-[13px] text-[var(--muted-foreground)] max-md:hidden">{t("Turning the page clears the selection")}</span> : null}
           {bulk.actions(picked, clear)}
           <button type="button" className="dt-link ml-auto" onClick={clear}>{t("Clear selection")}</button>
         </div>
@@ -237,21 +215,12 @@ export function DataTable<Row>({
             <label className="flex items-center gap-1.5 max-sm:hidden">
               {t("Rows per page")}
               <select value={size} className="h-8 rounded-sm border border-[var(--border)] bg-[var(--card)] pl-2.5 text-[13px]"
-                onChange={(event) => {
-                  const next = Number(event.target.value);
-                  setSize(next);
-                  setPage(1);
-                  try {
-                    browserStorage.writeRaw("local", `deeptutor.table.${storageKey}.size`, String(next));
-                  } catch {
-                    /* Without storage the choice lasts for this visit. */
-                  }
-                }}>
+                onChange={(event) => setSize(Number(event.target.value))}>
                 {SIZES.map((value) => <option key={value} value={value}>{value}</option>)}
               </select>
             </label>
           ) : null}
-          {pages > 1 ? <Pager page={current} pages={pages} onPage={paging?.onPage ?? setPage} /> : null}
+          {pages > 1 ? <Pager page={current} pages={pages} onPage={turn} /> : null}
         </span>
       </div>
     </div>
@@ -276,6 +245,15 @@ export function Pager({ page, pages, onPage }: { page: number; pages: number; on
       </span>
       <span className="px-2 sm:hidden">{page} / {pages}</span>
       <button type="button" data-step="" aria-label={t("Next page") as string} disabled={page >= pages} onClick={() => onPage(page + 1)}><ChevronRight size={14} aria-hidden="true" /></button>
+      {pages > 7 ? (
+        <input type="text" inputMode="numeric" className="dt-pager-jump max-sm:hidden" aria-label={t("Go to page") as string} placeholder={t("Go to page") as string}
+          onKeyDown={(event) => {
+            if (event.key !== "Enter") return;
+            const wanted = Number.parseInt(event.currentTarget.value, 10);
+            event.currentTarget.value = "";
+            if (wanted > 0) onPage(Math.min(wanted, pages));
+          }} />
+      ) : null}
     </nav>
   );
 }

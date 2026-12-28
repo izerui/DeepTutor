@@ -7802,5 +7802,17 @@
   "Send it back": "돌려보내기",
   "New submission": "새 제출",
   "Not studied yet": "아직 학습 안 함",
-  "Later changes show at once, without another review": "이후 변경은 다시 심사하지 않고 바로 반영됩니다"
+  "Later changes show at once, without another review": "이후 변경은 다시 심사하지 않고 바로 반영됩니다",
+  "{{count}} selected on this page": "이 페이지에서 {{count}}개 선택됨",
+  "Turning the page clears the selection": "페이지를 넘기면 선택이 해제됩니다",
+  "Go to page": "페이지로 이동",
+  "{{count}} not started": "{{count}}개는 시작 안 함",
+  "Stopping…": "중지하는 중…",
+  "Do the rest": "나머지 계속하기",
+  "Deleted {{count}} accounts": "계정 {{count}}개를 삭제했습니다",
+  "Daily AI limit changed for {{count}} learners": "학습자 {{count}}명의 일일 AI 한도를 바꿨습니다",
+  "{{count}} moved out of the folder": "폴더에서 {{count}}개를 꺼냈습니다",
+  "{{count}} added to favorites": "{{count}}개를 즐겨찾기에 넣었습니다",
+  "{{count}} removed from favorites": "{{count}}개를 즐겨찾기에서 뺐습니다",
+  "{{count}} added to “{{name}}”": "{{count}}개를 “{{name}}”에 넣었습니다"
 }

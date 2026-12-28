@@ -4,7 +4,7 @@ import { Check, CircleAlert, Loader2 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { setBatchHost, type BatchOutcome, type BatchRequest } from "@/lib/batch";
+import { outcomeOf, setBatchHost, type BatchOutcome, type BatchRequest } from "@/lib/batch";
 import { Button } from "@/shared/ui/Button";
 import { Dialog } from "@/shared/ui/Dialog";
 
@@ -19,13 +19,14 @@ export default function BatchHost() {
   const settle = useRef<((outcome: BatchOutcome) => void) | null>(null);
   const progress = useRef<Record<string, State>>({});
   const list = useRef<HTMLUListElement>(null);
+  // Stopping lets the one being done finish: what was sent cannot be called back.
+  const stop = useRef(false);
+  const [phase, setPhase] = useState<"running" | "stopping" | "ended">("running");
 
   const finish = useCallback(() => {
     const entries = Object.entries(progress.current);
-    settle.current?.({
-      done: entries.filter(([, state]) => state === "done").map(([key]) => key),
-      failed: entries.filter(([, state]) => state !== "done").map(([key]) => key),
-    });
+    const keys = (wanted: State) => entries.filter(([, state]) => state === wanted).map(([key]) => key);
+    settle.current?.(outcomeOf(keys("done"), keys("failed"), keys("waiting")));
     settle.current = null;
     setRequest(null);
   }, []);
@@ -34,7 +35,10 @@ export default function BatchHost() {
       progress.current = { ...progress.current, [key]: state };
       setStates(progress.current);
     };
+    stop.current = false;
+    setPhase("running");
     for (const key of keys) {
+      if (stop.current) break;
       mark(key, "doing");
       list.current?.querySelector(`[data-key="${CSS.escape(key)}"]`)?.scrollIntoView?.({ block: "nearest" });
       try {
@@ -45,6 +49,7 @@ export default function BatchHost() {
         mark(key, "failed");
       }
     }
+    setPhase("ended");
     if (Object.values(progress.current).every((state) => state === "done")) window.setTimeout(finish, 500);
   }, [finish]);
 
@@ -64,23 +69,29 @@ export default function BatchHost() {
   const count = (state: State) => request.items.filter((item) => states[item.key] === state).length;
   const done = count("done");
   const failed = count("failed");
-  const busy = count("waiting") + count("doing") > 0;
+  const left = count("waiting");
+  const busy = phase !== "ended";
+  // Once it is over, what needs a look comes first.
+  const rank = (key: string) => (busy ? 0 : { failed: 0, waiting: 1, doing: 2, done: 3 }[states[key] ?? "waiting"]);
+  const items = [...request.items].sort((a, b) => rank(a.key) - rank(b.key));
   return (
     <Dialog open size="sm" busy={busy} title={request.title} closeLabel={t("Close") as string} onClose={finish}
-      footer={busy || failed ? (
+      footer={busy ? (
+        <Button variant="secondary" disabled={phase === "stopping"} onClick={() => { stop.current = true; setPhase("stopping"); }}>{t(phase === "stopping" ? "Stopping…" : "Stop")}</Button>
+      ) : failed || left ? (
         <>
-          <Button variant="secondary" disabled={busy} onClick={finish}>{t("Close")}</Button>
-          {failed && !busy ? <Button variant="primary" onClick={() => void run(request, request.items.filter((item) => states[item.key] === "failed").map((item) => item.key))}>{t("Try the failed ones again")}</Button> : null}
+          <Button variant="secondary" onClick={finish}>{t("Close")}</Button>
+          <Button variant="primary" onClick={() => void run(request, request.items.filter((item) => states[item.key] !== "done").map((item) => item.key))}>{t(left ? "Do the rest" : "Try the failed ones again")}</Button>
         </>
       ) : undefined}>
       <p aria-live="polite" className="text-[13px] text-[var(--muted-foreground)]">
-        {t("{{done}} of {{total}} done", { done, total: request.items.length })}{failed ? ` · ${t("{{count}} failed", { count: failed })}` : ""}
+        {t("{{done}} of {{total}} done", { done, total: request.items.length })}{failed ? ` · ${t("{{count}} failed", { count: failed })}` : ""}{!busy && left ? ` · ${t("{{count}} not started", { count: left })}` : ""}
       </p>
       <div role="progressbar" aria-label={request.title} aria-valuemin={0} aria-valuemax={request.items.length} aria-valuenow={done + failed} className="my-2.5 h-1.5 overflow-hidden rounded-full bg-[var(--muted)]">
         <span className="dt-job-bar block h-full rounded-full bg-[var(--brand)]" style={{ width: `${((done + failed) / request.items.length) * 100}%` }} />
       </div>
       <ul ref={list} className="max-h-[min(18rem,45dvh)] divide-y divide-[var(--border-soft)] overflow-y-auto">
-        {request.items.map((item) => {
+        {items.map((item) => {
           const state = states[item.key];
           return (
             <li key={item.key} data-key={item.key} data-state={state} className="flex items-start gap-2.5 py-2 text-[13px]">

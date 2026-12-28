@@ -7802,5 +7802,17 @@
   "Send it back": "Trả lại",
   "New submission": "Mới gửi",
   "Not studied yet": "Chưa học",
-  "Later changes show at once, without another review": "Các thay đổi sau đó có hiệu lực ngay, không cần duyệt lại"
+  "Later changes show at once, without another review": "Các thay đổi sau đó có hiệu lực ngay, không cần duyệt lại",
+  "{{count}} selected on this page": "Đã chọn {{count}} mục trên trang này",
+  "Turning the page clears the selection": "Sang trang khác sẽ bỏ chọn",
+  "Go to page": "Đến trang",
+  "{{count}} not started": "{{count}} mục chưa làm",
+  "Stopping…": "Đang dừng…",
+  "Do the rest": "Làm nốt phần còn lại",
+  "Deleted {{count}} accounts": "Đã xóa {{count}} tài khoản",
+  "Daily AI limit changed for {{count}} learners": "Đã đổi hạn mức AI hằng ngày cho {{count}} người học",
+  "{{count}} moved out of the folder": "Đã chuyển {{count}} mục ra khỏi thư mục",
+  "{{count}} added to favorites": "Đã thêm {{count}} mục vào yêu thích",
+  "{{count}} removed from favorites": "Đã bỏ {{count}} mục khỏi yêu thích",
+  "{{count}} added to “{{name}}”": "Đã thêm {{count}} mục vào “{{name}}”"
 }

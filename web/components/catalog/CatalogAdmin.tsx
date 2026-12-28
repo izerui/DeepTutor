@@ -25,7 +25,7 @@ import { confirmAction } from "@/lib/confirm";
 import { notify } from "@/lib/notifications";
 import { Button } from "@/shared/ui/Button";
 import type { Column } from "@/shared/ui/DataTable";
-import { useAddressState } from "@/shared/ui/FilterBar";
+import { useAddressState } from "@/shared/ui/address-state";
 import { DetailHead, DetailSection } from "@/shared/ui/ListDetail";
 import { Panel } from "@/shared/ui/Panel";
 

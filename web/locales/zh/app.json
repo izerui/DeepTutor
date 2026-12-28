@@ -7831,5 +7831,17 @@
   "Send it back": "退回",
   "New submission": "新提交",
   "Not studied yet": "还没来学",
-  "Later changes show at once, without another review": "以后改内容直接生效，不用再审"
+  "Later changes show at once, without another review": "以后改内容直接生效，不用再审",
+  "{{count}} selected on this page": "本页已选 {{count}} 项",
+  "Turning the page clears the selection": "翻页会清空勾选",
+  "Go to page": "跳到第几页",
+  "{{count}} not started": "{{count}} 项没开始",
+  "Stopping…": "正在停下…",
+  "Do the rest": "把剩下的做完",
+  "Deleted {{count}} accounts": "已删除 {{count}} 个账号",
+  "Daily AI limit changed for {{count}} learners": "{{count}} 位学习者的每日 AI 上限改好了",
+  "{{count}} moved out of the folder": "{{count}} 份已移出文件夹",
+  "{{count}} added to favorites": "已收藏 {{count}} 项",
+  "{{count}} removed from favorites": "已取消收藏 {{count}} 项",
+  "{{count}} added to “{{name}}”": "{{count}} 份已加入「{{name}}」"
 }

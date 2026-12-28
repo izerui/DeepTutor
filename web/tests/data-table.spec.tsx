@@ -2,7 +2,8 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { DataTable, type Column } from "@/shared/ui/DataTable";
-import { FilterBar, matches, useAddressState } from "@/shared/ui/FilterBar";
+import { useAddressState } from "@/shared/ui/address-state";
+import { FilterBar, matches } from "@/shared/ui/FilterBar";
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({ i18n: { language: "en" }, t: (key: string, values?: Record<string, unknown>) => key.replace(/{{(\w+)}}/g, (_, name) => String(values?.[name])) }),

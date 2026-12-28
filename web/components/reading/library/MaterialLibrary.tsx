@@ -141,13 +141,13 @@ export function MaterialLibraryPage() {
     if (!sure) return;
     const byKey = new Map(rows.map((row) => [keyOf(row), row]));
     try {
-      const outcome = await runBatch({
+      const { complete } = await runBatch({
         title: t("Deleting {{count}} materials", { count: rows.length }) as string,
         items: rows.map((row) => ({ key: keyOf(row), label: row.title })),
         work: (key) => { const row = byKey.get(key)!; return deleteReadingMaterial(row.material_id, row.content_workspace_id ?? ""); },
+        said: (count) => t("{{count}} deleted", { count }),
       });
-      if (outcome.done.length) notify(t("{{count}} deleted", { count: outcome.done.length }), { tone: "success" });
-      after?.();
+      if (complete) after?.();
     } catch (caught) {
       failed(caught);
     }
@@ -352,6 +352,7 @@ function AssignDialog({
       title: t("Adding {{count}} materials", { count: missing.length }),
       items: missing.map(row => ({ key: row.material_id, label: row.title })),
       work: id => addReadingWorkspaceMaterial(collectionId, id, false),
+      said: count => t("{{count}} added to “{{name}}”", { count, name: collections.find(collection => collection.workspace_id === collectionId)?.title ?? t("New collection") }),
     });
     if (!outcome.done.length) throw new Error(t("Save failed."));
   };

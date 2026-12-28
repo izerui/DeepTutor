@@ -7831,5 +7831,17 @@
   "Send it back": "Geri gönder",
   "New submission": "Yeni gönderim",
   "Not studied yet": "Henüz çalışmadı",
-  "Later changes show at once, without another review": "Sonraki değişiklikler yeniden incelenmeden hemen geçerli olur"
+  "Later changes show at once, without another review": "Sonraki değişiklikler yeniden incelenmeden hemen geçerli olur",
+  "{{count}} selected on this page": "Bu sayfada {{count}} seçili",
+  "Turning the page clears the selection": "Sayfa değişince seçim kalkar",
+  "Go to page": "Sayfaya git",
+  "{{count}} not started": "{{count}} başlatılmadı",
+  "Stopping…": "Durduruluyor…",
+  "Do the rest": "Kalanları yap",
+  "Deleted {{count}} accounts": "{{count}} hesap silindi",
+  "Daily AI limit changed for {{count}} learners": "{{count}} öğrencinin günlük yapay zekâ sınırı değişti",
+  "{{count}} moved out of the folder": "{{count}} öğe klasörden çıkarıldı",
+  "{{count}} added to favorites": "{{count}} öğe favorilere eklendi",
+  "{{count}} removed from favorites": "{{count}} öğe favorilerden çıkarıldı",
+  "{{count}} added to “{{name}}”": "{{count}} öğe “{{name}}” içine eklendi"
 }

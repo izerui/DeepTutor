@@ -7893,5 +7893,17 @@
   "Send it back": "Повернути",
   "New submission": "Нове подання",
   "Not studied yet": "Ще не навчався",
-  "Later changes show at once, without another review": "Подальші зміни діють одразу, без повторної перевірки"
+  "Later changes show at once, without another review": "Подальші зміни діють одразу, без повторної перевірки",
+  "{{count}} selected on this page": "Вибрано на цій сторінці: {{count}}",
+  "Turning the page clears the selection": "Перехід на іншу сторінку скидає вибір",
+  "Go to page": "До сторінки",
+  "{{count}} not started": "Не розпочато: {{count}}",
+  "Stopping…": "Зупиняється…",
+  "Do the rest": "Зробити решту",
+  "Deleted {{count}} accounts": "Видалено облікових записів: {{count}}",
+  "Daily AI limit changed for {{count}} learners": "Денний ліміт ШІ змінено для {{count}} учнів",
+  "{{count}} moved out of the folder": "Винесено з папки: {{count}}",
+  "{{count}} added to favorites": "Додано до обраного: {{count}}",
+  "{{count}} removed from favorites": "Вилучено з обраного: {{count}}",
+  "{{count}} added to “{{name}}”": "Додано до «{{name}}»: {{count}}"
 }

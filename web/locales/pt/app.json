@@ -7860,5 +7860,17 @@
   "Send it back": "Devolver",
   "New submission": "Novo envio",
   "Not studied yet": "Ainda não estudou",
-  "Later changes show at once, without another review": "Mudanças posteriores valem na hora, sem nova revisão"
+  "Later changes show at once, without another review": "Mudanças posteriores valem na hora, sem nova revisão",
+  "{{count}} selected on this page": "{{count}} selecionados nesta página",
+  "Turning the page clears the selection": "Mudar de página limpa a seleção",
+  "Go to page": "Ir para a página",
+  "{{count}} not started": "{{count}} não iniciados",
+  "Stopping…": "Parando…",
+  "Do the rest": "Fazer o restante",
+  "Deleted {{count}} accounts": "{{count}} contas excluídas",
+  "Daily AI limit changed for {{count}} learners": "Limite diário de IA alterado para {{count}} alunos",
+  "{{count}} moved out of the folder": "{{count}} movidos para fora da pasta",
+  "{{count}} added to favorites": "{{count}} adicionados aos favoritos",
+  "{{count}} removed from favorites": "{{count}} removidos dos favoritos",
+  "{{count}} added to “{{name}}”": "{{count}} adicionados a “{{name}}”"
 }

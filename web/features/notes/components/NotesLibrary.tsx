@@ -112,9 +112,8 @@ function NoteLibrary() {
     });
     if (!sure) return;
     try {
-      const outcome = await runBatch({ title: t("Deleting {{count}} pages", { count: picked.length }), items: picked.map((page) => ({ key: page.id, label: page.title || t("Untitled") })), work: deleteCoWriterDocument });
-      notify(t("{{count}} deleted", { count: outcome.done.length }), { tone: "success" });
-      after?.();
+      const { complete } = await runBatch({ title: t("Deleting {{count}} pages", { count: picked.length }), items: picked.map((page) => ({ key: page.id, label: page.title || t("Untitled") })), work: deleteCoWriterDocument, said: (count) => t("{{count}} deleted", { count }) });
+      if (complete) after?.();
     } catch (err) {
       failed(err);
     }

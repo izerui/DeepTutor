@@ -114,26 +114,28 @@ export default function MarketBrowser() {
 
   const joinAll = async (entries: CatalogEntry[], clear: () => void) => {
     try {
-      const { done } = await runBatch({
+      const { complete } = await runBatch({
         title: t("Joining {{count}} items", { count: entries.length }),
         items: entries.map((entry) => ({ key: itemKey(entry), label: entry.title })),
         work: (key) => joinItem(...splitKey(key)),
+        said: (count) => t("Joined {{count}}; they are in My learning", { count }),
+        action: { label: t("Go study"), run: () => router.push("/tasks") },
       });
-      clear();
+      if (complete) clear();
       reload();
-      if (done.length) notify(t("Joined {{count}}; they are in My learning", { count: done.length }), { tone: "success", action: { label: t("Go study"), run: () => router.push("/tasks") } });
     } catch (reason) {
       notify(catalogError(reason, t), { tone: "error" });
     }
   };
   const keepAll = async (entries: CatalogEntry[], favorited: boolean, clear: () => void) => {
     try {
-      await runBatch({
+      const { complete } = await runBatch({
         title: favorited ? t("Adding {{count}} to favorites", { count: entries.length }) : t("Removing {{count}} from favorites", { count: entries.length }),
         items: entries.map((entry) => ({ key: itemKey(entry), label: entry.title })),
         work: (key) => setFavorite(...splitKey(key), favorited),
+        said: (count) => (favorited ? t("{{count}} added to favorites", { count }) : t("{{count}} removed from favorites", { count })),
       });
-      clear();
+      if (complete) clear();
       reload();
     } catch (reason) {
       notify(catalogError(reason, t), { tone: "error" });
