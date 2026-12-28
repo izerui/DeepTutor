@@ -3991,7 +3991,7 @@
   "Save a draft before leaving. You can return and apply it later; your current settings will keep working.": "离开前可以保存草稿，下次回来继续配置并应用。当前生效的设置不会改变。",
   "Keep editing": "继续编辑",
   "Save draft and return": "保存草稿并返回",
-  "Leave without saving": "不保存，直接返回",
+  "Leave without saving": "不保存，直接离开",
   "General": "常规",
   "Runtime status": "运行状态",
   "Check configured services and resolve connection problems.": "查看已配置的服务，排查连接问题。",
@@ -7843,5 +7843,11 @@
   "{{count}} moved out of the folder": "{{count}} 份已移出文件夹",
   "{{count}} added to favorites": "已收藏 {{count}} 项",
   "{{count}} removed from favorites": "已取消收藏 {{count}} 项",
-  "{{count}} added to “{{name}}”": "{{count}} 份已加入「{{name}}」"
+  "{{count}} added to “{{name}}”": "{{count}} 份已加入「{{name}}」",
+  "Marking {{count}} questions as learned": "正在把 {{count}} 道题标为已掌握",
+  "What you wrote here is not saved": "这里写的内容还没保存",
+  "Closing this loses it.": "关掉后，这次写的会丢失。",
+  "Close without saving": "不保存，直接关掉",
+  "Some changes here are not saved": "这里有修改还没保存",
+  "Leaving loses them.": "离开后，没保存的修改会丢失。"
 }

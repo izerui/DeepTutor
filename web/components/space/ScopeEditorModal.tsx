@@ -151,8 +151,7 @@ export default function ScopeEditorModal({
       title={t("Edit scope")}
       titleIcon={<SlidersHorizontal className="h-[18px] w-[18px]" />}
       width="xl"
-      closeOnBackdrop={phase !== "saving"}
-      closeOnEscape={phase !== "saving"}
+      busy={phase === "saving"}
       showCloseButton={phase !== "saving"}
       footer={
         <div className="flex items-center justify-between gap-2">

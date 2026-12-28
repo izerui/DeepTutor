@@ -12,6 +12,7 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 
 import { PreferenceButton } from "./ReaderDisplayControls";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 const MIN_IMAGE_ZOOM = 1;
 const MAX_IMAGE_ZOOM = 6;
@@ -183,6 +184,8 @@ export function ReaderImageLightbox({
     return () => node.removeEventListener("wheel", onWheel);
   }, [zoomByFactor]);
 
+  // Escape is handled here with its other keys; the back button is not a key.
+  useOverlay({ open: true, onClose, escape: false });
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {

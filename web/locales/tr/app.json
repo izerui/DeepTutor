@@ -7843,5 +7843,11 @@
   "{{count}} moved out of the folder": "{{count}} öğe klasörden çıkarıldı",
   "{{count}} added to favorites": "{{count}} öğe favorilere eklendi",
   "{{count}} removed from favorites": "{{count}} öğe favorilerden çıkarıldı",
-  "{{count}} added to “{{name}}”": "{{count}} öğe “{{name}}” içine eklendi"
+  "{{count}} added to “{{name}}”": "{{count}} öğe “{{name}}” içine eklendi",
+  "Marking {{count}} questions as learned": "{{count}} soru öğrenildi olarak işaretleniyor",
+  "What you wrote here is not saved": "Buraya yazdıkların kaydedilmedi",
+  "Closing this loses it.": "Kapatırsan kaybolur.",
+  "Close without saving": "Kaydetmeden kapat",
+  "Some changes here are not saved": "Buradaki bazı değişiklikler kaydedilmedi",
+  "Leaving loses them.": "Ayrılırsan kaybolurlar."
 }

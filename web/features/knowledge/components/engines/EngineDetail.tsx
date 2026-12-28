@@ -72,6 +72,7 @@ import LightRagRoleModelsEditor, {
 } from "@/components/knowledge/LightRagRoleModelsEditor";
 import { selectionFromLightRagDefault } from "@/components/knowledge/IndexingModelSelector";
 import { PageTitle } from "@/components/layout/PageTitle";
+import { useLeaveGuard } from "@/hooks/useLeaveGuard";
 
 export interface EngineDetailProps {
   provider: RagProviderSummary;
@@ -431,6 +432,7 @@ export function LlamaIndexForm({
     () => !!form && !!loaded && JSON.stringify(form) !== JSON.stringify(loaded),
     [form, loaded],
   );
+  useLeaveGuard(dirty);
 
   if (!form) {
     return (
@@ -999,6 +1001,7 @@ function useEngineForm<T>(
     () => !!form && !!loaded && JSON.stringify(form) !== JSON.stringify(loaded),
     [form, loaded],
   );
+  useLeaveGuard(dirty);
   const patch = (p: Partial<T>) =>
     setForm((prev) => (prev ? { ...prev, ...p } : prev));
   return { loaded, form, setLoaded, setForm, saving, setSaving, dirty, patch };
@@ -1305,10 +1308,12 @@ function LightRagServerForm({
     };
   }, [onError]);
 
+  const normalizedUrl = serverUrl.trim().replace(/\/+$/, "");
+  const dirty = Boolean(loaded) && (normalizedUrl !== loaded!.server_url || apiKey.length > 0);
+  useLeaveGuard(dirty);
+
   if (!loaded) return <FormSkeleton />;
 
-  const normalizedUrl = serverUrl.trim().replace(/\/+$/, "");
-  const dirty = normalizedUrl !== loaded.server_url || apiKey.length > 0;
   const testedCurrentUrl = probe?.ok && probe.base_url === normalizedUrl;
 
   const test = async () => {

@@ -87,7 +87,7 @@ export function CreateTopicWizard({
     error: llmError,
     refresh,
   } = useLLMOptions();
-  const dialogRef = useModalDialog(onClose, busy, returnFocusRef);
+  const { dialogRef, dismiss } = useModalDialog(onClose, busy, returnFocusRef);
 
   const toggleSource = (key: string) => {
     setSelected((previous) => toggleSourceSelection(previous, key, candidates));
@@ -132,7 +132,7 @@ export function CreateTopicWizard({
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-[var(--overlay)] p-0 backdrop-blur-[2px] sm:items-center sm:p-6"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget && !busy) onClose();
+        if (event.target === event.currentTarget) dismiss();
       }}
     >
       <div
@@ -158,7 +158,7 @@ export function CreateTopicWizard({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={dismiss}
             disabled={busy}
             aria-label={t("Close")}
             className="rounded-sm p-2 text-[var(--muted-foreground)] hover:bg-[var(--accent)] disabled:opacity-40"

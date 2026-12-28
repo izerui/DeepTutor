@@ -103,7 +103,7 @@ function ColorPanel({
   const [draft, setDraft] = useState(colors)
   const [status, setStatus] = useState<TaskStatus>('todo')
   const [hex, setHex] = useState(colors.todo)
-  const dialogRef = useModalDialog(onClose, busy, triggerRef)
+  const { dialogRef, dismiss } = useModalDialog(onClose, busy, triggerRef)
   const validHex = /^#[0-9a-f]{6}$/i.test(hex)
   const changed = statuses.some(key => draft[key].toLowerCase() !== colors[key].toLowerCase())
 
@@ -126,7 +126,7 @@ function ColorPanel({
           type="button"
           aria-label={t('Close')}
           disabled={busy}
-          onClick={onClose}
+          onClick={dismiss}
           className="rounded-xs p-1 text-muted-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/40"
         >
           <X size={14} strokeWidth={1.7} />

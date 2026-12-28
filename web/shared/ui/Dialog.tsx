@@ -11,12 +11,10 @@ import {
 import { X } from "lucide-react";
 import { IconButton } from "./IconButton";
 import { cn } from "./styles";
+import { firstFocus, useOverlay } from "./useOverlay";
 
 const FOCUSABLE =
   'a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), button:not([disabled]), [tabindex]:not([tabindex="-1"]), [contenteditable="true"]';
-
-/** Open dialogs, the topmost last: Escape closes only that one. */
-const stack: object[] = [];
 
 export interface DialogProps {
   open: boolean;
@@ -33,6 +31,8 @@ export interface DialogProps {
   closeOnEscape?: boolean;
   busy?: boolean;
   alert?: boolean;
+  /** What is typed in it outlives it, or is only a filter: closing need not ask. */
+  keeps?: boolean;
   /** "right": a full-height panel at the right edge (the tutor, a form beside its list). */
   placement?: "center" | "right";
   /** Small buttons in the title row, before the close button. */
@@ -63,13 +63,14 @@ export function Dialog({
   closeOnEscape = true,
   busy = false,
   alert = false,
+  keeps = false,
   placement = "center",
   actions,
   bodyClassName,
   className,
 }: DialogProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
-  const tokenRef = useRef<object | null>(null);
+  const dismiss = useOverlay({ open, onClose, box: dialogRef, busy, escape: closeOnEscape, keeps });
   const titleId = useId();
   const descriptionId = useId();
 
@@ -84,7 +85,7 @@ export function Dialog({
         root?.querySelector<HTMLElement>("[data-autofocus]") ??
         root?.querySelector<HTMLElement>(FOCUSABLE) ??
         root;
-      target?.focus();
+      firstFocus(target, root);
     });
 
     return () => {
@@ -93,28 +94,6 @@ export function Dialog({
       if (previous && document.contains(previous)) previous.focus();
     };
   }, [open]);
-
-  useEffect(() => {
-    if (!open) return;
-    const token = {};
-    stack.push(token);
-    tokenRef.current = token;
-    return () => {
-      stack.splice(stack.indexOf(token), 1);
-    };
-  }, [open]);
-
-  useEffect(() => {
-    if (!open || !closeOnEscape || busy) return;
-    const handleEscape = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (stack[stack.length - 1] !== tokenRef.current) return;
-      event.stopPropagation();
-      onClose();
-    };
-    window.addEventListener("keydown", handleEscape);
-    return () => window.removeEventListener("keydown", handleEscape);
-  }, [busy, closeOnEscape, onClose, open]);
 
   if (!open) return null;
 
@@ -140,9 +119,7 @@ export function Dialog({
   };
 
   const handleBackdrop = (event: MouseEvent<HTMLDivElement>) => {
-    if (event.target === event.currentTarget && closeOnBackdrop && !busy) {
-      onClose();
-    }
+    if (event.target === event.currentTarget && closeOnBackdrop) dismiss();
   };
 
   return (
@@ -193,7 +170,7 @@ export function Dialog({
             icon={<X aria-hidden className="h-4 w-4" />}
             size="sm"
             disabled={busy}
-            onClick={onClose}
+            onClick={dismiss}
           />
         </header>
         <div className={bodyClassName ?? "min-h-0 flex-1 overflow-y-auto px-5 py-3.5 empty:hidden"}>

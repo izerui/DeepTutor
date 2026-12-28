@@ -79,6 +79,8 @@ import {
   selectionTutorKey,
   type SelectionTutorContext,
 } from "@/lib/selection-tutor";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 const PdfPreview = dynamic(
   () => import("@/components/chat/preview/previewers/PdfPreview"),
@@ -790,18 +792,9 @@ function SessionViewerPanelInner(
     [activeTabId],
   );
 
-  // ESC closes the panel.
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  // Beside the text it is a panel of the page; on a phone it covers it, and back puts it away.
+  const covers = useMediaQuery("(max-width: 767px)");
+  useOverlay({ open: open, onClose, back: covers, keeps: true });
 
   // The panel is lazy: it usually mounts *because* it was just opened, so its
   // first render is already open and would pop in with no slide. Hold one

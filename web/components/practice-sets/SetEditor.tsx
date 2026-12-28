@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLeaveGuard } from "@/hooks/useLeaveGuard";
 import { confirmAction } from "@/lib/confirm";
 import { Archive, BookOpen, Plus, Save, Send, Sparkles, Trash2, X } from "lucide-react";
 
@@ -92,6 +93,9 @@ export function SetEditor({
     };
   }, [setId, t]);
 
+  const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
+  useLeaveGuard(dirty);
+
   if (!draft || !saved) {
     return error ? (
       <p role="alert" className="text-[12px] text-[var(--destructive)]">{error}</p>
@@ -100,7 +104,6 @@ export function SetEditor({
     );
   }
 
-  const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
   const run = async (action: () => Promise<PracticeSetDraft | void>, message = "") => {
     setBusy(true);
     setError("");

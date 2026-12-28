@@ -1,12 +1,13 @@
 'use client'
 
-import { useEffect, type MouseEvent } from 'react'
+import type { MouseEvent } from 'react'
 import Link from 'next/link'
 import { FileText, Link2, MessagesSquare, X } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { scopedUrl } from '@/lib/workspace-scope'
 import type { NoteSummary } from '@/lib/notes-api'
 import { relativeTime, type NoteThreadView } from '../model/threads'
+import { useOverlay } from '@/shared/ui/useOverlay'
 
 /**
  * The bar's side drawers: pages linking here, and the conversations held
@@ -32,13 +33,7 @@ export default function NotePageDrawer({
   onClose: () => void
 }) {
   const { t, i18n } = useTranslation()
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [onClose])
+  useOverlay({ open: true, onClose })
   const title = pageTitle || t('Untitled')
   const open = threads.filter(thread => thread.state === 'running' || thread.state === 'unread').length
   return (

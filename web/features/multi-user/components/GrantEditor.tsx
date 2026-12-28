@@ -13,6 +13,7 @@ import { toggleToolName as toggleName } from "@/lib/mcp-tool-groups";
 import { fetchAdminResources, fetchUserGrant, saveUserGrant } from "../api";
 import type { GrantPayload, MultiUserResources } from "../types";
 import { AiLimitPicker } from "@/components/home/AiUsage";
+import { useLeaveGuard } from "@/hooks/useLeaveGuard";
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
@@ -172,6 +173,7 @@ export function GrantEditor({ userId }: { userId: string }) {
   const currentFingerprint = useMemo(() => grantFingerprint(grant), [grant]);
   const dirty =
     Boolean(savedFingerprint) && currentFingerprint !== savedFingerprint;
+  useLeaveGuard(dirty);
 
   const skillIds = useMemo(
     () =>

@@ -103,8 +103,7 @@ export default function CourseDialog({
       title={course ? t("Edit subject") : t("Create a subject")}
       titleIcon={<BookOpen size={18} strokeWidth={1.7} />}
       width="sm"
-      closeOnBackdrop={!busy}
-      closeOnEscape={!busy}
+      busy={busy}
     >
       <form onSubmit={submit} className="space-y-5 p-5">
         <label className="block">

@@ -12,6 +12,7 @@ import { notify } from '@/lib/notifications'
 import type { NotebookRecordItem, NotebookSummary } from '@/lib/notebook-api'
 import { favoriteSnapshot } from '@/lib/favorite-content'
 import { scopedUrl } from '@/lib/workspace-scope'
+import { useLeaveGuard } from '@/hooks/useLeaveGuard'
 import './favorites.css'
 
 const AddToNote = dynamic(() => import('@/features/notes/components/AddToNote'), { ssr: false })
@@ -66,6 +67,7 @@ export default function NotebookRecordDetail({
     setFailure('')
   }, [record.id, record.title, record.summary])
   const dirty = title !== record.title || summary !== (record.summary ?? '')
+  useLeaveGuard(dirty)
   const save = async () => {
     if (!title.trim()) {
       setFailure(t('A record needs a title.'))

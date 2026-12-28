@@ -71,7 +71,7 @@ export function PublishTemplateDialog({
     template: AuthorTemplate;
     warnings: PublishWarning[];
   } | null>(null);
-  const dialogRef = useModalDialog(onClose, busy, returnFocusRef);
+  const { dialogRef, dismiss } = useModalDialog(onClose, busy, returnFocusRef);
 
   const knownTemplateId = template?.id;
   const pathId = topic.path_id;
@@ -207,7 +207,7 @@ export function PublishTemplateDialog({
           </div>
           <button
             type="button"
-            onClick={published ? () => onPublished(published.template) : onClose}
+            onClick={published ? () => onPublished(published.template) : dismiss}
             disabled={busy}
             aria-label={t("Close")}
             className="rounded-sm p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"

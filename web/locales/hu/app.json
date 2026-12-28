@@ -7843,5 +7843,11 @@
   "{{count}} moved out of the folder": "{{count}} áthelyezve a mappából",
   "{{count}} added to favorites": "{{count}} hozzáadva a kedvencekhez",
   "{{count}} removed from favorites": "{{count}} eltávolítva a kedvencekből",
-  "{{count}} added to “{{name}}”": "{{count}} hozzáadva ehhez: „{{name}}”"
+  "{{count}} added to “{{name}}”": "{{count}} hozzáadva ehhez: „{{name}}”",
+  "Marking {{count}} questions as learned": "{{count}} kérdés megjelölése megtanultként",
+  "What you wrote here is not saved": "Amit ide írtál, nincs elmentve",
+  "Closing this loses it.": "Bezáráskor elvész.",
+  "Close without saving": "Bezárás mentés nélkül",
+  "Some changes here are not saved": "Néhány módosítás itt nincs elmentve",
+  "Leaving loses them.": "Ha elmész, elvesznek."
 }

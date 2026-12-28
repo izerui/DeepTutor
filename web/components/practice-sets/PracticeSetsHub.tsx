@@ -5,7 +5,7 @@ import { FeaturePage, PageHeader, pageActionClass } from "@/components/layout/Fe
 import { ListPage } from "@/components/layout/ListPage";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { ClipboardList, Plus } from "lucide-react";
@@ -23,6 +23,8 @@ import {
   type PracticeSetSummary,
 } from "@/lib/practice-sets-api";
 import { confirmAction } from "@/lib/confirm";
+import { leaveTo } from "@/lib/leave-guard";
+import { useAddressState } from "@/shared/ui/address-state";
 import { formatRelativeTime } from "@/lib/relative-time";
 import { errorText } from "@/lib/server-message";
 import { Button } from "@/shared/ui/Button";
@@ -56,6 +58,9 @@ export default function PracticeSetsHub() {
   );
 }
 
+/** Where the list stood when a set was opened from it: its page, order and filters. */
+let listAddress = "";
+
 type Part = "mine" | "joined";
 const PARTS: { key: Part; label: string }[] = [
   { key: "joined", label: "Practice sets I joined" },
@@ -74,11 +79,12 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
   isAdmin: boolean;
 }) {
   const { t } = useTranslation();
-  const [tab, setTab] = useState<Part | null>(() =>
-    setParam ? null : tabParam === "joined" ? "joined" : tabParam === "mine" || isAdmin ? "mine" : "joined",
-  );
-  // The set named in the address opens once, in the tab it belongs to.
-  const [open, setOpen] = useState<string | null>(setParam);
+  const router = useRouter();
+  const [address, setAddress] = useAddressState(["tab"]);
+  // A link may name only the set: then it opens in the tab it belongs to, once that is known.
+  const [found, setFound] = useState<Part | null>(setParam ? null : isAdmin ? "mine" : "joined");
+  const named = (address.tab || tabParam) ?? "";
+  const tab: Part | null = PARTS.some(({ key }) => key === named) ? (named as Part) : found;
   const [joined, setJoined] = useState<AssignedSet[] | null>(null);
   const [mine, setMine] = useState<PracticeSetSummary[] | null>(null);
   const [errors, setErrors] = useState<Partial<Record<Part, string>>>({});
@@ -95,25 +101,29 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
   }, [t]);
   useEffect(() => {
     let alive = true;
-    void refresh().then((own) => alive && setTab((now) => now ?? (own.some((row) => row.id === setParam) ? "mine" : "joined")));
+    void refresh().then((own) => alive && setFound((now) => now ?? (own.some((row) => row.id === setParam) ? "mine" : "joined")));
     return () => {
       alive = false;
     };
   }, [refresh, setParam]);
 
-  const close = () => {
-    setOpen(null);
-    void refresh();
+  // Opening one is a step of its own, so back returns to the list; closing it goes to where that list stood.
+  const open = setParam;
+  const enter = (id: string, part = tab) => {
+    if (part === tab) listAddress = window.location.search;
+    router.push(`/practice-sets?${new URLSearchParams({ set: id, tab: part ?? "" })}`);
   };
+  const list = () => `/practice-sets${listAddress || (tab ? `?tab=${tab}` : "")}`;
+  const close = () => leaveTo(list(), () => router.push(list()));
   if (tab === null) return <LoadingRows count={1} className="m-6"><LoadingCard /></LoadingRows>;
   if (open && tab === "joined") return <TakeSet key={open} setId={open} back={{ label: t("Back to practice sets"), onBack: close }} />;
   if (open)
     return (
       <FeaturePage>
         <button type="button" className={`${actionClass} mb-3`} onClick={close}>{t("Back to my practice sets")}</button>
-        <SetEditor key={open} setId={open} onChanged={() => void refresh()} onDeleted={close}
+        <SetEditor key={open} setId={open} onChanged={() => void refresh()} onDeleted={() => router.push(list())}
           // Follow-ups §3: ``&course=`` (from a course's report) goes with that set, so it can be added to the course.
-          courseId={courseParam && open === setParam ? courseParam : null} />
+          courseId={courseParam} />
       </FeaturePage>
     );
 
@@ -126,11 +136,11 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
         <UnderTabs
           label={t("Practice sets")}
           className="-mt-1 mb-4"
-          items={PARTS.map((item) => ({ key: item.key, label: t(item.label), count: counts[item.key], active: tab === item.key, onSelect: () => setTab(item.key) }))}
+          items={PARTS.map((item) => ({ key: item.key, label: t(item.label), count: counts[item.key], active: tab === item.key, onSelect: () => setAddress({ tab: item.key }) }))}
         />
       </>
     ),
-    onOpen: setOpen,
+    onOpen: enter,
     onRetry: () => void refresh(),
     error: errors[tab] ?? null,
   };
@@ -139,9 +149,7 @@ function AuthorTabs({ setParam, tabParam, courseParam, isAdmin }: {
       {tab === "mine" ? <OwnSets key="mine" {...shared} sets={mine} isAdmin={isAdmin} create={create} /> : <JoinedSets key="joined" {...shared} sets={joined} />}
       <NewSetDialog open={creating} onClose={() => setCreating(false)} onCreated={(id) => {
         setCreating(false);
-        setTab("mine");
-        setOpen(id);
-        void refresh();
+        enter(id, "mine");
       }} />
     </>
   );

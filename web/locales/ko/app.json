@@ -7814,5 +7814,11 @@
   "{{count}} moved out of the folder": "폴더에서 {{count}}개를 꺼냈습니다",
   "{{count}} added to favorites": "{{count}}개를 즐겨찾기에 넣었습니다",
   "{{count}} removed from favorites": "{{count}}개를 즐겨찾기에서 뺐습니다",
-  "{{count}} added to “{{name}}”": "{{count}}개를 “{{name}}”에 넣었습니다"
+  "{{count}} added to “{{name}}”": "{{count}}개를 “{{name}}”에 넣었습니다",
+  "Marking {{count}} questions as learned": "문제 {{count}}개를 익힘으로 표시하는 중",
+  "What you wrote here is not saved": "여기에 쓴 내용이 저장되지 않았습니다",
+  "Closing this loses it.": "닫으면 사라집니다.",
+  "Close without saving": "저장하지 않고 닫기",
+  "Some changes here are not saved": "저장하지 않은 변경이 있습니다",
+  "Leaving loses them.": "떠나면 사라집니다."
 }

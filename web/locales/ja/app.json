@@ -7814,5 +7814,11 @@
   "{{count}} moved out of the folder": "{{count}} 件をフォルダーから出しました",
   "{{count}} added to favorites": "{{count}} 件をお気に入りに追加しました",
   "{{count}} removed from favorites": "{{count}} 件をお気に入りから外しました",
-  "{{count}} added to “{{name}}”": "{{count}} 件を「{{name}}」に追加しました"
+  "{{count}} added to “{{name}}”": "{{count}} 件を「{{name}}」に追加しました",
+  "Marking {{count}} questions as learned": "{{count}} 問を習得済みにしています",
+  "What you wrote here is not saved": "ここに書いた内容は保存されていません",
+  "Closing this loses it.": "閉じると失われます。",
+  "Close without saving": "保存せずに閉じる",
+  "Some changes here are not saved": "保存していない変更があります",
+  "Leaving loses them.": "離れると失われます。"
 }

@@ -450,6 +450,7 @@ export default function SaveToNotebookModal({
 
   return (
     <PickerShell
+      form
       open={isOpen}
       onClose={onClose}
       labelledBy="save-to-notebook-title"

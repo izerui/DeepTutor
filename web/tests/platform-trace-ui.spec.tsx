@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, expect, it, vi } from "vitest";
 
 // Requirements trace: dead ends and leftover wording (traceability #1, #3–#7, #9, #10).
@@ -92,6 +92,7 @@ beforeEach(() => {
   workbench.getWorkbench.mockResolvedValue({ role: "learner", sent: [] });
   tasks.listAssignedCourses.mockResolvedValue([]);
   vi.spyOn(window, "confirm").mockReturnValue(true);
+  window.history.replaceState(null, "", "/practice-sets");
 });
 
 const assignedSet = (over: Partial<AssignedSet> = {}): AssignedSet => ({
@@ -112,7 +113,8 @@ it("opens practice sets on what a learner joined, next to their own sets", async
   expect(screen.getByRole("tab", { name: /Practice sets I joined/ }).getAttribute("aria-selected")).toBe("true");
   expect(screen.getByRole("tab", { name: /My practice sets/ })).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Start" }));
-  expect(screen.getByText("take set_x")).toBeTruthy();
+  // A step of its own, so back returns to the list.
+  expect(router.push).toHaveBeenCalledWith("/practice-sets?set=set_x&tab=joined");
 });
 
 it("puts the joined sets and one's own under one title, with counts", async () => {
@@ -149,10 +151,14 @@ it("lists one's own sets with their rules and scores; editing one takes the page
   expect(detail().getByText("Not published yet; only you can see it.")).toBeTruthy();
   expect(detail().queryByRole("link", { name: "Scores" })).toBeNull();
   fireEvent.click(detail().getByRole("button", { name: "Edit" }));
-  expect(screen.getByText("edit set_draft")).toBeTruthy();
+  expect(router.push).toHaveBeenCalledWith("/practice-sets?set=set_draft&tab=mine");
+  cleanup();
+  search.value = "set=set_draft&tab=mine";
+  render(<PracticeSetsHub />);
+  expect(await screen.findByText("edit set_draft")).toBeTruthy();
   expect(screen.queryByTestId("my-set-row")).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Back to my practice sets" }));
-  expect(await screen.findAllByTestId("my-set-row")).toHaveLength(2);
+  expect(router.push).toHaveBeenLastCalledWith("/practice-sets?tab=mine");
 });
 
 it("opens a sent set from its link for a learner", async () => {

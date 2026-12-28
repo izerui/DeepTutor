@@ -12,6 +12,8 @@ export interface ConfirmRequest {
   body?: string;
   /** The act itself, e.g. "Delete this course"; never a bare "OK". */
   confirmLabel: string;
+  /** The way back, when "Cancel" would leave open what is being cancelled. */
+  cancelLabel?: string;
   /** Default true: the button is red. */
   danger?: boolean;
   /** For what takes much with it: the button waits until this name is typed. */

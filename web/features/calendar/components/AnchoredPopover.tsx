@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { useOverlay } from '@/shared/ui/useOverlay'
 
 export interface Anchor {
   top: number
@@ -35,10 +36,7 @@ export function AnchoredPopover({
   label: string
 }) {
   const ref = useRef<HTMLDivElement>(null)
-  const closeRef = useRef(onClose)
-  useLayoutEffect(() => {
-    closeRef.current = onClose
-  }, [onClose])
+  const dismiss = useOverlay({ open: true, onClose, box: ref })
 
   useLayoutEffect(() => {
     const node = ref.current
@@ -61,28 +59,20 @@ export function AnchoredPopover({
   }, [anchor, width, children])
 
   useEffect(() => {
-    const dismiss = (event: PointerEvent) => {
+    const pressed = (event: PointerEvent) => {
       const target = event.target as Element | null
       if (ref.current?.contains(target as Node)) return
       // Menus and dialogs opened from inside the card live in their own portals.
       if (target?.closest?.('[role="dialog"], [role="menu"], [data-calendar-keep-popover]')) return
-      closeRef.current()
-    }
-    const keys = (event: KeyboardEvent) => {
-      if (event.key === 'Escape' && !event.defaultPrevented) {
-        event.stopPropagation()
-        closeRef.current()
-      }
+      dismiss()
     }
     // Next tick: the press that opened the card must not close it.
-    const timer = setTimeout(() => document.addEventListener('pointerdown', dismiss), 0)
-    document.addEventListener('keydown', keys)
+    const timer = setTimeout(() => document.addEventListener('pointerdown', pressed), 0)
     return () => {
       clearTimeout(timer)
-      document.removeEventListener('pointerdown', dismiss)
-      document.removeEventListener('keydown', keys)
+      document.removeEventListener('pointerdown', pressed)
     }
-  }, [])
+  }, [dismiss])
 
   if (typeof document === 'undefined') return null
   return createPortal(

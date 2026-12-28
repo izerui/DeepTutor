@@ -7843,5 +7843,11 @@
   "{{count}} moved out of the folder": "{{count}} moved out of the folder",
   "{{count}} added to favorites": "{{count}} added to favorites",
   "{{count}} removed from favorites": "{{count}} removed from favorites",
-  "{{count}} added to “{{name}}”": "{{count}} added to “{{name}}”"
+  "{{count}} added to “{{name}}”": "{{count}} added to “{{name}}”",
+  "Marking {{count}} questions as learned": "Marking {{count}} questions as learned",
+  "What you wrote here is not saved": "What you wrote here is not saved",
+  "Closing this loses it.": "Closing this loses it.",
+  "Close without saving": "Close without saving",
+  "Some changes here are not saved": "Some changes here are not saved",
+  "Leaving loses them.": "Leaving loses them."
 }

@@ -7905,5 +7905,11 @@
   "{{count}} moved out of the folder": "Przeniesiono poza folder: {{count}}",
   "{{count}} added to favorites": "Dodano do ulubionych: {{count}}",
   "{{count}} removed from favorites": "Usunięto z ulubionych: {{count}}",
-  "{{count}} added to “{{name}}”": "Dodano do „{{name}}”: {{count}}"
+  "{{count}} added to “{{name}}”": "Dodano do „{{name}}”: {{count}}",
+  "Marking {{count}} questions as learned": "Oznaczanie pytań jako opanowane: {{count}}",
+  "What you wrote here is not saved": "To, co tu napisano, nie jest zapisane",
+  "Closing this loses it.": "Zamknięcie spowoduje utratę.",
+  "Close without saving": "Zamknij bez zapisywania",
+  "Some changes here are not saved": "Niektóre zmiany nie są zapisane",
+  "Leaving loses them.": "Wyjście spowoduje ich utratę."
 }

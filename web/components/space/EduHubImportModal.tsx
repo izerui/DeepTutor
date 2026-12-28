@@ -27,6 +27,7 @@ import {
   type HubSkillListing,
 } from "@/lib/skills-api";
 import { onRowKey } from "@/shared/ui/row-key";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 // Where the EduHub site lives, for "view on EduHub" links. The catalog
 // response carries the authoritative origin; this only backstops a failed load.
@@ -102,16 +103,8 @@ export default function EduHubImportModal({
     void loadCatalog();
   }, [loadCatalog]);
 
-  // Escape closes (the detail view first, then the modal).
-  useEffect(() => {
-    function onKey(e: KeyboardEvent) {
-      if (e.key !== "Escape") return;
-      if (selected) setSelected(null);
-      else onClose();
-    }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, selected]);
+  useOverlay({ open: true, onClose });
+  useOverlay({ open: Boolean(selected), onClose: () => setSelected(null) });
 
   const filtered = useMemo(() => {
     if (!skills) return [];

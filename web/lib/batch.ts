@@ -23,8 +23,8 @@ export interface BatchRequest {
   work: (key: string) => Promise<unknown>;
   /** What was done, for that many of them: "6 deleted". */
   said: (count: number) => string;
-  /** One shortcut offered with it. */
-  action?: Notification["action"];
+  /** One shortcut offered with it, about those that were done. */
+  action?: (done: string[]) => Notification["action"];
 }
 
 export interface BatchOutcome {
@@ -54,7 +54,7 @@ function announce({ said, action }: BatchRequest, { done, failed, left, complete
       failed.length ? i18n.t("{{count}} failed", { count: failed.length }) : "",
       left.length ? i18n.t("{{count}} not started", { count: left.length }) : "",
     ].filter(Boolean).join(" · "),
-    { tone: complete ? "success" : failed.length ? "error" : "info", action: done.length ? action : undefined },
+    { tone: complete ? "success" : failed.length ? "error" : "info", action: done.length ? action?.(done) : undefined },
   );
 }
 

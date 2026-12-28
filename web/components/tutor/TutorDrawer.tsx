@@ -2,7 +2,7 @@
 
 import { BackToLatest } from "@/components/chat/BackToLatest";
 import { useRouter } from "next/navigation";
-import { useCallback, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Eye, Loader2, Maximize2, Plus, Send, Square, X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -53,18 +53,21 @@ export function TutorRuntime({ children }: { children: ReactNode }) {
 function Conversation({ opening, open, onClose }: { opening: TutorOpening; open: boolean; onClose: () => void }) {
   const { t } = useTranslation();
   const [sentFocus, setSentFocus] = useState("");
+  // Held here, above the panel: a half-written question is there when it opens again.
+  const [draft, setDraft] = useState("");
   return (
     <Dialog
       open={open}
       onClose={onClose}
       placement="right"
+      keeps
       title={t("Ask the tutor") as string}
       closeLabel={t("Close") as string}
       icon={<TutorMark size={28} />}
       actions={<TutorActions onLeave={onClose} onNew={() => setSentFocus("")} />}
       bodyClassName="flex min-h-0 flex-1 flex-col"
     >
-      <TutorConversation opening={opening} sentFocus={sentFocus} onSentFocus={setSentFocus} />
+      <TutorConversation opening={opening} sentFocus={sentFocus} onSentFocus={setSentFocus} draft={draft} onDraft={setDraft} />
     </Dialog>
   );
 }
@@ -95,24 +98,30 @@ export function TutorConversation({
   opening,
   sentFocus,
   onSentFocus,
+  draft,
+  onDraft: setDraft,
 }: {
   opening: TutorOpening;
   /** What the tutor already has: the same passage is not sent twice in a row. */
   sentFocus: string;
   onSentFocus: (focus: string) => void;
+  draft: string;
+  onDraft: (draft: string) => void;
 }) {
   const { t } = useTranslation();
   const chat = useChatStateAdapter();
   const { state, sendMessage, submitUserReply, cancelStreamingTurn } = chat;
   useWorkspaceChatActions();
-  const [draft, setDraft] = useState("");
   const [focus, setFocus] = useState<TutorFocus | null>(null);
   const [seen, setSeen] = useState(0);
   if (seen !== opening.id) {
     setSeen(opening.id);
     setFocus(opening.focus);
-    if (opening.prompt) setDraft(opening.prompt);
   }
+  const { prompt } = opening;
+  useEffect(() => {
+    if (prompt) setDraft(prompt);
+  }, [opening.id, prompt, setDraft]);
   const messages = state.messages;
   const last = messages[messages.length - 1];
   const awaiting = hasPendingAskUser(last?.events);
@@ -149,7 +158,7 @@ export function TutorConversation({
       notify(t(COMMAND_CONFIRMATION_FAILED), { tone: "error" });
       setDraft(content);
     });
-  }, [awaiting, focus, onSentFocus, sendMessage, sentFocus, shouldAutoScrollRef, submitUserReply, t]);
+  }, [awaiting, focus, onSentFocus, sendMessage, sentFocus, setDraft, shouldAutoScrollRef, submitUserReply, t]);
 
   const busy = state.isStreaming && !awaiting;
   const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {

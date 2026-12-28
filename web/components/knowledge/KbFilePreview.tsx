@@ -20,6 +20,7 @@ import {
   resolveSourceUrl,
   type FilePreviewSource,
 } from "@/components/chat/preview/previewerFor";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 // Full-size loading placeholder. Crucially, giving each dynamic() its own
 // `loading` keeps chunk-load suspension *inside* the preview pane. Without it,
@@ -112,14 +113,7 @@ export default function KbFilePreview({
   // the whole window so you're not stuck reading half a page at a time.
   const [fullscreen, setFullscreen] = useState(false);
 
-  useEffect(() => {
-    if (!fullscreen) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setFullscreen(false);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [fullscreen]);
+  useOverlay({ open: fullscreen, onClose: () => setFullscreen(false) });
 
   const previewUrl = useMemo(
     () => (source ? resolveSourceUrl(source, apiUrl) : null),

@@ -7905,5 +7905,11 @@
   "{{count}} moved out of the folder": "Винесено з папки: {{count}}",
   "{{count}} added to favorites": "Додано до обраного: {{count}}",
   "{{count}} removed from favorites": "Вилучено з обраного: {{count}}",
-  "{{count}} added to “{{name}}”": "Додано до «{{name}}»: {{count}}"
+  "{{count}} added to “{{name}}”": "Додано до «{{name}}»: {{count}}",
+  "Marking {{count}} questions as learned": "Позначаємо запитання як засвоєні: {{count}}",
+  "What you wrote here is not saved": "Написане тут не збережено",
+  "Closing this loses it.": "Якщо закрити, воно зникне.",
+  "Close without saving": "Закрити без збереження",
+  "Some changes here are not saved": "Деякі зміни тут не збережено",
+  "Leaving loses them.": "Якщо піти, вони зникнуть."
 }

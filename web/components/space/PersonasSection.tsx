@@ -3,7 +3,7 @@
 import { pageActionClass, pageGridClass } from '@/components/layout/FeaturePage'
 import { ItemMark } from '@/components/common/Marks'
 import Tooltip from "@/shared/ui/Tooltip";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useTranslation } from "react-i18next";
@@ -31,6 +31,7 @@ import {
   updatePersona,
   type PersonaInfo,
 } from "@/lib/personas-api";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 interface PersonaEditorState {
   mode: "create" | "edit";
@@ -94,6 +95,9 @@ export default function PersonasSection() {
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [editor, setEditor] = useState<PersonaEditorState | null>(null);
   const [viewer, setViewer] = useState<PersonaViewerState | null>(null);
+  const editorRef = useRef<HTMLDivElement>(null);
+  useOverlay({ open: Boolean(viewer), onClose: () => setViewer(null) });
+  const dismissEditor = useOverlay({ open: Boolean(editor), onClose: () => setEditor(null), box: editorRef, busy: editor?.saving });
   const [deleting, setDeleting] = useState<string | null>(null);
   const [courses, setCourses] = useState<StudyCourse[]>([]);
   const usage = useMemo(() => personaUsage(courses), [courses]);
@@ -526,6 +530,7 @@ export default function PersonasSection() {
       {/* Editor modal */}
       {editor && (
         <div
+          ref={editorRef}
           className="fixed inset-0 z-50 flex items-center justify-center bg-[var(--overlay)] p-4"
           role="dialog"
           aria-modal="true"
@@ -545,7 +550,7 @@ export default function PersonasSection() {
               </div>
               <button
                 aria-label={t("Close")}
-                onClick={() => setEditor(null)}
+                onClick={dismissEditor}
                 className="rounded-xs p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)]"
               >
                 <X size={14} />

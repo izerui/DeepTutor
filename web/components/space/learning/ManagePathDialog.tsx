@@ -44,7 +44,7 @@ export function ManagePathDialog({
   const [confirming, setConfirming] = useState<Confirming>(null);
   const confirmTriggerRef = useRef<HTMLButtonElement | null>(null);
   // While a confirmation is open, Escape belongs to it.
-  const dialogRef = useModalDialog(onClose, busy || confirming !== null, returnFocusRef);
+  const { dialogRef, dismiss } = useModalDialog(onClose, busy || confirming !== null, returnFocusRef);
   const templateId = template.id;
 
   const run = async (action: () => Promise<unknown>, after?: () => void) => {
@@ -91,7 +91,7 @@ export function ManagePathDialog({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={dismiss}
             disabled={busy}
             aria-label={t("Close")}
             className="rounded-sm p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--accent)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)] disabled:opacity-40"

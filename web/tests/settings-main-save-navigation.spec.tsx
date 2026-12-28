@@ -35,7 +35,9 @@ afterAll(() => {
   if (priorScroll) Object.defineProperty(HTMLElement.prototype, 'scrollTo', priorScroll)
   else Reflect.deleteProperty(HTMLElement.prototype, 'scrollTo')
 })
-beforeEach(() => {
+beforeEach(async () => {
+  // Having said "leave" holds for the rest of that task only.
+  await new Promise((resolve) => setTimeout(resolve))
   mocks.save.mockReset()
   mocks.push.mockReset()
 })
@@ -49,13 +51,13 @@ it.each([null, true, false])(
       </SettingsMain>
     )
     // Any in-app link that leaves Settings waits for the answer first.
-    render(<a href="/learning?tab=x">My learning</a>)
+    render(<a href="/learning?tab=x" onClick={(event) => { event.preventDefault(); mocks.push() }}>My learning</a>)
     fireEvent.click(screen.getByRole('link', { name: 'My learning' }))
     expect(mocks.push).not.toHaveBeenCalled()
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Save draft and return' }))
     })
-    if (result === true) expect(mocks.push).toHaveBeenCalledWith('/learning?tab=x')
+    if (result === true) expect(mocks.push).toHaveBeenCalledOnce()
     else expect(mocks.push).not.toHaveBeenCalled()
     if (result === false) expect(screen.getByRole('alert')).toHaveTextContent('Current save failed')
     else expect(screen.queryByRole('alert')).toBeNull()

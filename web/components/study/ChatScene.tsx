@@ -9,6 +9,7 @@ import { useAppShell } from "@/context/AppShellContext";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import Tooltip from "@/shared/ui/Tooltip";
 import { SceneHeader, sceneIconClass } from "./SceneHeader";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 /**
  * Work that fills the page (prototypes ask.html, paper.html): its title row, the
@@ -36,12 +37,7 @@ export function ChatScene({ lead, title, badge, meta, tabs, actions, side, sideL
   const wide = useMediaQuery("(min-width: 1081px)");
   const [open, setOpen] = useState(false);
   const close = useCallback(() => setOpen(false), []);
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [close, open]);
+  useOverlay({ open: open && !wide, onClose: close });
   const shown = Boolean(side) && !(wide && sidebarCollapsed && !keepSide);
   return (
     <div className="dt-list-page" data-detail={shown ? "" : undefined}>

@@ -2,9 +2,9 @@
 
 import { PageContainer } from '@/components/layout/FeaturePage'
 import { useSwitchFade } from '@/components/common/useSwitchFade'
-import { useEffect, useRef, useState } from 'react'
-import { stripBasePath } from '@/lib/workspace-scope'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { useLeaveGuard } from '@/hooks/useLeaveGuard'
+import { usePathname, useSearchParams } from 'next/navigation'
 import { List } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import SettingsNav from './SettingsNav'
@@ -17,11 +17,10 @@ import { useSettings } from '@/features/settings/store/SettingsStore'
 export default function SettingsMain({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
   const pathname = usePathname()
-  const router = useRouter()
   const { hasUnsavedChanges, saveDraft, saving, toast, setActiveSection } = useSettings()
   const [mobileOpen, setMobileOpen] = useState(false)
-  /** Where the learner was heading when unsaved changes stopped them. */
-  const [leaving, setLeaving] = useState<string | null>(null)
+  /** The question asked when unsaved changes stopped the learner from leaving. */
+  const [leaving, setLeaving] = useState<{ answer: (yes: boolean) => void } | null>(null)
   const [leaveFailed, setLeaveFailed] = useState(false)
   const scroller = useRef<HTMLDivElement>(null)
   const content = useRef<HTMLDivElement>(null)
@@ -68,27 +67,22 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
     }
   }, [t, wanted, section])
 
-  // Leaving with unsaved changes asks first: any in-app link that goes outside
-  // Settings waits for the answer, then continues to where it was heading.
+  // Leaving Settings with unsaved changes asks first, and offers to keep them as
+  // a draft. Going back only leaves from the page one came in on: from the
+  // others it leads to another settings page, and the edits are still there.
+  const entry = useRef({ path: pathname, length: 0 })
+  const [atEntry, setAtEntry] = useState(true)
   useEffect(() => {
-    if (!hasUnsavedChanges) return
-    const onClick = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>('a[href]') : null
-      if (!link || link.target || link.origin !== window.location.origin) return
-      const path = stripBasePath(link.pathname)
-      if (path === '/settings' || path.startsWith('/settings/')) return
-      event.preventDefault()
-      event.stopPropagation()
-      setLeaving(path + link.search + link.hash)
-    }
-    document.addEventListener('click', onClick, true)
-    return () => document.removeEventListener('click', onClick, true)
-  }, [hasUnsavedChanges])
-  const leave = () => {
-    const destination = leaving
+    // An entry whose address was replaced (/settings to its first page) is still the way in.
+    if (window.history.length === entry.current.length || !entry.current.length) entry.current = { path: pathname, length: window.history.length }
+    setAtEntry(entry.current.path === pathname)
+  }, [pathname])
+  const ask = useCallback(() => new Promise<boolean>((resolve) => setLeaving({ answer: resolve })), [])
+  useLeaveGuard(hasUnsavedChanges, { within: '/settings', back: atEntry, ask })
+  const answer = (yes: boolean) => {
+    leaving?.answer(yes)
     setLeaving(null)
-    if (destination) router.push(destination)
+    setLeaveFailed(false)
   }
 
   return (
@@ -135,9 +129,8 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
       </Modal>
       <Modal
         isOpen={leaving !== null}
-        onClose={() => {
-          if (!saving) setLeaving(null)
-        }}
+        onClose={() => answer(false)}
+        busy={saving}
         title={t('Keep your changes?')}
         width="sm"
       >
@@ -156,7 +149,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
             <button
               type="button"
               disabled={saving}
-              onClick={() => setLeaving(null)}
+              onClick={() => answer(false)}
               className="rounded-sm border border-[var(--border)] px-3 py-2 text-sm"
             >
               {t('Keep editing')}
@@ -167,7 +160,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
               onClick={async () => {
                 const saved = await saveDraft()
                 if (saved === null) return
-                if (saved) leave()
+                if (saved) answer(true)
                 else setLeaveFailed(true)
               }}
               className="rounded-sm bg-[var(--primary)] px-3 py-2 text-sm text-[var(--primary-foreground)] disabled:opacity-40"
@@ -178,7 +171,7 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
           <button
             type="button"
             disabled={saving}
-            onClick={leave}
+            onClick={() => answer(true)}
             className="text-xs text-[var(--muted-foreground)] underline underline-offset-4"
           >
             {t('Leave without saving')}

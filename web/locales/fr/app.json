@@ -7872,5 +7872,11 @@
   "{{count}} moved out of the folder": "{{count}} sortis du dossier",
   "{{count}} added to favorites": "{{count}} ajoutés aux favoris",
   "{{count}} removed from favorites": "{{count}} retirés des favoris",
-  "{{count}} added to “{{name}}”": "{{count}} ajoutés à « {{name}} »"
+  "{{count}} added to “{{name}}”": "{{count}} ajoutés à « {{name}} »",
+  "Marking {{count}} questions as learned": "{{count}} questions en cours de marquage comme acquises",
+  "What you wrote here is not saved": "Ce que vous avez écrit ici n'est pas enregistré",
+  "Closing this loses it.": "Fermer le fera perdre.",
+  "Close without saving": "Fermer sans enregistrer",
+  "Some changes here are not saved": "Des modifications ici ne sont pas enregistrées",
+  "Leaving loses them.": "Quitter les fera perdre."
 }

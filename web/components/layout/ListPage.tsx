@@ -6,6 +6,8 @@ import { useTranslation } from "react-i18next";
 
 import { LearningEmptyState, LearningErrorState, LearningSkeleton } from "@/components/learning/LearningShell";
 import { DataTable, type DataTableProps } from "@/shared/ui/DataTable";
+import { leaveCurrent } from "@/lib/leave-guard";
+import { rememberRow, returnedRow } from "@/lib/return-place";
 import { useAddressState } from "@/shared/ui/address-state";
 import { FilterBar, matches, type FilterField } from "@/shared/ui/FilterBar";
 import { ListDetail } from "@/shared/ui/ListDetail";
@@ -74,13 +76,22 @@ export function ListPage<Row>({
 }) {
   const { t } = useTranslation();
   const keys = useMemo(() => ["q", ...filters.map((filter) => filter.key)], [filters]);
-  const [values, setValues] = useAddressState(keys);
-  const [chosen, setChosen] = useState<string | null>(null);
+  const [values, setAddress] = useAddressState(keys);
+  // A link's row decides the page one arrives on; once one narrows the list, one starts from its top.
+  const [led, setLed] = useState(true);
+  const setValues: typeof setAddress = (next, options) => {
+    leaveCurrent(() => {
+      setLed(false);
+      setAddress(next, options);
+    });
+  };
+  const [chosen, setChosen] = useState<string | null>(returnedRow);
   const [open, setOpen] = useState(Boolean(initialKey));
   const [named, setNamed] = useState(initialKey);
   if (named !== initialKey) {
     setNamed(initialKey);
     setChosen(null);
+    setLed(true);
     setOpen(Boolean(initialKey));
   }
 
@@ -90,7 +101,14 @@ export function ListPage<Row>({
       && (!search || !values.q || matches(values.q, ...search.text(row)))),
     [filters, rows, search, values],
   );
-  const view = useTableView({ storageKey: table.storageKey, rows: shown, rowKey, columns: table.columns, group: table.group, address: true, wanted: initialKey });
+  const listed = useTableView({ storageKey: table.storageKey, rows: shown, rowKey, columns: table.columns, group: table.group, address: true, wanted: led ? initialKey : null });
+  // What changes the row beside the list asks first when that row is being edited.
+  const view = {
+    ...listed,
+    setPage: (page: number) => leaveCurrent(() => listed.setPage(page)),
+    setSize: (size: number) => leaveCurrent(() => listed.setSize(size)),
+    cycle: (key: string) => leaveCurrent(() => listed.cycle(key)),
+  };
   const wanted = chosen ?? initialKey;
   const current = view.shown.find((row) => rowKey(row) === wanted) ?? view.shown[0];
   const close = useCallback(() => setOpen(false), []);
@@ -123,9 +141,14 @@ export function ListPage<Row>({
             {shown.length ? (
               <DataTable {...table} view={view} rows={shown} rowKey={rowKey} selectedKey={detail && current ? rowKey(current) : null}
                 onSelect={detail || onChoose ? (row) => {
-                  setChosen(rowKey(row));
-                  setOpen(true);
-                  onChoose?.(row);
+                  const choose = () => {
+                    setChosen(rowKey(row));
+                    rememberRow(rowKey(row));
+                    setOpen(true);
+                    onChoose?.(row);
+                  };
+                  if (current && rowKey(row) === rowKey(current)) choose();
+                  else leaveCurrent(choose);
                 } : undefined} />
             ) : (
               <LearningEmptyState

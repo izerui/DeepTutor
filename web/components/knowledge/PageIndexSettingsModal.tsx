@@ -191,12 +191,11 @@ export default function PageIndexSettingsModal({
   return (
     <Modal
       isOpen={isOpen}
-      onClose={saving ? () => {} : onClose}
+      onClose={onClose}
       title={t("PageIndex settings")}
       titleIcon={<KeyRound size={16} />}
       width="md"
-      closeOnBackdrop={!saving}
-      closeOnEscape={!saving}
+      busy={saving}
     >
       {isOpen && (
         <PageIndexConfigForm

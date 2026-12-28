@@ -23,7 +23,11 @@ export default function BatchHost() {
   const stop = useRef(false);
   const [phase, setPhase] = useState<"running" | "stopping" | "ended">("running");
 
+  // All went well: the list leaves by itself, unless it was closed first and another batch is up.
+  const leaving = useRef(0);
+
   const finish = useCallback(() => {
+    window.clearTimeout(leaving.current);
     const entries = Object.entries(progress.current);
     const keys = (wanted: State) => entries.filter(([, state]) => state === wanted).map(([key]) => key);
     settle.current?.(outcomeOf(keys("done"), keys("failed"), keys("waiting")));
@@ -50,7 +54,7 @@ export default function BatchHost() {
       }
     }
     setPhase("ended");
-    if (Object.values(progress.current).every((state) => state === "done")) window.setTimeout(finish, 500);
+    if (Object.values(progress.current).every((state) => state === "done")) leaving.current = window.setTimeout(finish, 500);
   }, [finish]);
 
   useEffect(() => {

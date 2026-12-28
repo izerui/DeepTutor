@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { actionClass, inputClass, primaryClass } from "@/components/common/form-styles";
@@ -23,6 +23,8 @@ import { catalogError, itemHref, STATUS_TONE, statusLabel } from "./catalog-form
 import { TagInput } from "./TagInput";
 import { MAX_GRADES, MAX_STAGES, MAX_SUBJECTS, TaxonomyPicker } from "./TaxonomyPicker";
 import { useTaxonomy } from "./useTaxonomy";
+import { useLeaveGuard } from "@/hooks/useLeaveGuard";
+import { markSaved } from "@/shared/ui/useOverlay";
 
 export const TITLE_MAX = 80;
 export const SUMMARY_MAX = 1000;
@@ -135,6 +137,10 @@ export function ListingPanel({
     };
   }, [kind, itemId, loading, t]);
 
+  const dirty = Boolean(listing && fields) && JSON.stringify(fields) !== JSON.stringify(fieldsOf(listing!));
+  useLeaveGuard(dirty);
+  const box = useRef<HTMLElement>(null);
+
   if (loading || hidden) return null;
   if (!listing || !fields) {
     return error ? (
@@ -144,7 +150,6 @@ export function ListingPanel({
     );
   }
 
-  const dirty = JSON.stringify(fields) !== JSON.stringify(fieldsOf(listing));
   const missing = missingField(fields, t);
   const buttons = listingButtons(listing.status, listing.approved_once);
 
@@ -156,6 +161,7 @@ export function ListingPanel({
       const next = await work();
       setListing(next);
       setFields(fieldsOf(next));
+      markSaved(box.current);
       setNotice(message);
       onChanged?.();
     } catch (err) {
@@ -182,7 +188,7 @@ export function ListingPanel({
       : privateItem && action === "relist" ? t("Make public and put back") : actionLabel(action, isAdmin, t);
 
   return (
-    <section aria-labelledby={`listing-${kind}-${itemId}`} className="space-y-3 rounded-lg border border-[var(--border)] p-3" data-testid="listing-panel">
+    <section ref={box} aria-labelledby={`listing-${kind}-${itemId}`} className="space-y-3 rounded-lg border border-[var(--border)] p-3" data-testid="listing-panel">
       <div className="flex flex-wrap items-center gap-2">
         <h3 id={`listing-${kind}-${itemId}`} className="text-[13px] font-semibold">{t("Learning market")}</h3>
         <span className={`rounded-full px-2 py-0.5 text-[12px] font-medium ${STATUS_TONE[listing.status] ?? ""}`} data-testid="listing-status">

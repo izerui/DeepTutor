@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { useTutorFocus } from "@/lib/tutor-focus";
+import { useOverlay } from "./useOverlay";
 
 /**
  * The list page (docs/design/spec/navigation-and-layout.md §3): the list fills
@@ -30,22 +32,19 @@ export function ListDetail({
   /** Wide screens offer to close it too: the detail is something one asked for, not the page's other half. */
   closable?: boolean;
 }) {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  // A sheet covers the list, so back and Escape put it away; beside the list it
+  // is part of the page, and only one that was asked for closes on Escape.
+  const box = useRef<HTMLElement>(null);
+  const sheet = useMediaQuery("(max-width: 1080px)");
+  const dismiss = useOverlay({ open: open && Boolean(detail) && (sheet || closable), onClose, box, back: sheet, keeps: true });
   return (
     <div className="dt-list-page" data-detail={detail ? "" : undefined}>
       <div className="min-h-0 min-w-0 overflow-y-auto" data-feature-page>{children}</div>
       {detail ? (
         <>
-          <div aria-hidden="true" className="dt-sheet-mask" data-open={open || undefined} onClick={onClose} />
-          <aside aria-label={detailLabel} className="dt-detail" data-open={open || undefined} data-closable={closable || undefined}>
-            <button type="button" onClick={onClose} aria-label={closeLabel} className="dt-detail-close">
+          <div aria-hidden="true" className="dt-sheet-mask" data-open={open || undefined} onClick={dismiss} />
+          <aside ref={box} aria-label={detailLabel} className="dt-detail" data-open={open || undefined} data-closable={closable || undefined}>
+            <button type="button" onClick={dismiss} aria-label={closeLabel} className="dt-detail-close">
               <X size={16} strokeWidth={1.8} aria-hidden="true" />
             </button>
             {detail}

@@ -7,6 +7,7 @@ import { useTranslation } from "react-i18next";
 
 import { LearningEmptyState, LearningErrorState, LearningSkeleton } from "@/components/learning/LearningShell";
 import { PageContainer } from "@/components/layout/FeaturePage";
+import { runBatch } from "@/lib/batch";
 import { confirmAction } from "@/lib/confirm";
 import type { AssessmentSource, NotebookEntry, ScoreTrend } from "@/lib/notebook-api";
 import { notify } from "@/lib/notifications";
@@ -141,13 +142,19 @@ export default function QuestionBankSection({
       .then((made) => onPractice(made.entry_ids)).catch(failed).finally(() => setBusy(false));
   };
   const closeAll = async (entries: NotebookEntry[], clear: () => void) => {
-    const rows = entries.filter((entry) => !entry.resolved);
-    for (const entry of rows) if (!(await bank.toggleResolved(entry))) return;
-    clear();
-    notify(t("{{count}} questions marked as learned", { count: rows.length }), {
-      tone: "success",
-      action: { label: t("Undo"), run: () => void (async () => { for (const entry of rows) await bank.toggleResolved({ ...entry, resolved: true }); })() },
-    });
+    const rows = new Map(entries.filter((entry) => !entry.resolved).map((entry) => [String(entry.id), entry]));
+    try {
+      const { complete } = await runBatch({
+        title: t("Marking {{count}} questions as learned", { count: rows.size }),
+        items: [...rows].map(([key, entry]) => ({ key, label: entry.question })),
+        work: async (key) => { if (!(await bank.toggleResolved(rows.get(key)!))) throw new Error(t("Save failed.")); },
+        said: (count) => t("{{count}} questions marked as learned", { count }),
+        action: (done) => ({ label: t("Undo"), run: () => void (async () => { for (const key of done) await bank.toggleResolved({ ...rows.get(key)!, resolved: true }); })() }),
+      });
+      if (complete) clear();
+    } catch (reason) {
+      failed(reason);
+    }
   };
 
   const body = bank.loading ? (

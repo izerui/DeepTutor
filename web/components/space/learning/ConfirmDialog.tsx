@@ -26,7 +26,7 @@ export function ConfirmDialog({
   onClose: () => void;
   returnFocusRef: RefObject<HTMLElement | null>;
 }) {
-  const dialogRef = useModalDialog(onClose, busy, returnFocusRef);
+  const { dialogRef } = useModalDialog(onClose, busy, returnFocusRef);
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-[var(--overlay)] p-5 backdrop-blur-[2px]">
       <div

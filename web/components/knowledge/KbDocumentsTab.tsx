@@ -267,10 +267,10 @@ export default function KbDocumentsTab({ header, kb, task, uploadPolicy, onUploa
         said: (count) => (from.length === 1
           ? folder ? t("Moved to {{name}}", { name: folder }) : t("Moved out of the folder")
           : folder ? t("{{count}} moved to “{{name}}”", { count, name: folder }) : t("{{count}} moved out of the folder", { count })),
-        action: from.length === 1 ? { label: t("Undo"), run: () => {
+        action: () => (from.length === 1 ? { label: t("Undo"), run: () => {
           const name = baseOf(from[0].name);
           void moveKbFile(kbRef, folder ? `${folder}/${name}` : name, folderOf(from[0].name)).then(reload, (reason) => notify(errorText(reason, t), { tone: "error" }));
-        } } : undefined,
+        } } : undefined),
       });
       if (complete) clear?.();
     } catch (reason) {

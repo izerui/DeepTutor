@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FolderPlus, Loader2, Star, Trash2, Upload } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -70,6 +70,7 @@ export function MaterialLibraryPage() {
   const [showUpload, setShowUpload] = useState(requestedLearningCreation);
   const creation = useLearningCreation(() => setShowUpload(true));
   const [assigning, setAssigning] = useState<ReadingLibraryMaterial[] | null>(null);
+  const untick = useRef<(() => void) | undefined>(undefined);
   const [opening, setOpening] = useState("");
 
   const refresh = useCallback(async () => {
@@ -121,7 +122,8 @@ export function MaterialLibraryPage() {
       setOpening("");
     }
   }, [failed, opening, router]);
-  const assign = (rows: ReadingLibraryMaterial[]) => {
+  const assign = (rows: ReadingLibraryMaterial[], clear?: () => void) => {
+    untick.current = clear;
     const workspace = rows[0]?.content_workspace_id ?? "";
     // Collections live in one workspace: a material kept elsewhere is filed from there.
     if (rows.length === 1 && workspace !== activeWorkspaceId()) router.push(scopedUrl(`/learning/reading/materials?assign=${encodeURIComponent(rows[0].material_id)}`, workspace));
@@ -220,7 +222,7 @@ export function MaterialLibraryPage() {
         bulk={{
           actions: (picked, clear) => (
             <>
-              <Button size="sm" variant="secondary" onClick={() => assign(picked)}><FolderPlus size={14} aria-hidden="true" />{t("Add to a collection")}</Button>
+              <Button size="sm" variant="secondary" onClick={() => assign(picked, clear)}><FolderPlus size={14} aria-hidden="true" />{t("Add to a collection")}</Button>
               <Button size="sm" variant="danger" onClick={() => void remove(picked, clear)}><Trash2 size={14} aria-hidden="true" />{t("Delete")}</Button>
             </>
           ),
@@ -242,7 +244,7 @@ export function MaterialLibraryPage() {
           materials={assigning}
           collections={collections.filter((row) => (row.content_workspace_id ?? "") === (assigning[0].content_workspace_id ?? ""))}
           onClose={() => setAssigning(null)}
-          onAssigned={async () => { setAssigning(null); await refresh(); }}
+          onAssigned={async (complete) => { setAssigning(null); if (complete) untick.current?.(); await refresh(); }}
         />
       ) : null}
     </>
@@ -334,7 +336,7 @@ function AssignDialog({
   materials: ReadingLibraryMaterial[];
   collections: ReadingWorkspace[];
   onClose: () => void;
-  onAssigned: () => Promise<void>;
+  onAssigned: (complete: boolean) => Promise<void>;
 }) {
   const { t } = useTranslation();
   const router = useRouter();
@@ -355,6 +357,7 @@ function AssignDialog({
       said: count => t("{{count}} added to “{{name}}”", { count, name: collections.find(collection => collection.workspace_id === collectionId)?.title ?? t("New collection") }),
     });
     if (!outcome.done.length) throw new Error(t("Save failed."));
+    return outcome.complete;
   };
 
   if (creating) {

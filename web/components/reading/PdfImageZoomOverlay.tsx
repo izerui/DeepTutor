@@ -7,6 +7,7 @@ import { loadPdfjs, outputScale, type PdfDocument } from '@/lib/pdfjs-loader'
 import type { NormalisedBox } from '@/lib/pdf-page-geometry'
 import { MAX_PAGE_CANVAS_PIXELS } from '@/lib/reading-zoom'
 import Tooltip from '@/shared/ui/Tooltip'
+import { useOverlay } from '@/shared/ui/useOverlay'
 
 const MIN_ZOOM = 1
 const MAX_ZOOM = 4
@@ -220,6 +221,7 @@ export function PdfImageZoomOverlay({ doc, locator, box, onClose }: PdfImageZoom
     return () => previous?.focus?.({ preventScroll: true })
   }, [])
 
+  useOverlay({ open: true, onClose, escape: false })
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {

@@ -359,7 +359,8 @@ export default function KbIndexVersionsSection({
 
       <Modal
         isOpen={modelDialogOpen}
-        onClose={() => !submitting && setModelDialogOpen(false)}
+        onClose={() => setModelDialogOpen(false)}
+        busy={submitting}
         title={t("Rebuild index with current defaults")}
         width="sm"
         footer={

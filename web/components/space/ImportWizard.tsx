@@ -208,8 +208,7 @@ export default function ImportWizard({
       title={t("Import conversations")}
       titleIcon={titleIcon}
       width="xl"
-      closeOnBackdrop={phase !== "importing"}
-      closeOnEscape={phase !== "importing"}
+      busy={phase === "importing"}
       showCloseButton={phase !== "importing"}
       footer={
         <WizardFooter

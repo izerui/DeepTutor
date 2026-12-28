@@ -1,6 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
 import { afterEach, beforeEach, vi } from "vitest";
+import { installOverlayHistory } from "@/lib/overlay-history";
 
 // jsdom has no layout/ResizeObserver implementation. Geometry-specific tests
 // replace this with a controlled observer; unrelated component tests need only
@@ -80,6 +81,10 @@ Object.defineProperty(HTMLCanvasElement.prototype, "getContext", {
   configurable: true,
   value: vi.fn(() => null),
 });
+
+// As instrumentation-client.ts does before the app starts: Escape and the back
+// button reach the topmost layer through here.
+installOverlayHistory(window);
 
 const originalConsoleError = console.error;
 const actWarning =

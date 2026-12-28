@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "
 import { useTranslation } from "react-i18next";
 
 import { jobHref, jobsState, markJobsSeen, noJobs, onJobEnd, watchJobs, type Job } from "@/lib/jobs";
+import { leaveTo } from "@/lib/leave-guard";
 import { notify } from "@/lib/notifications";
 import {
   listNotifications,
@@ -175,7 +176,7 @@ export function NotificationBell({
   const openJob = useCallback((job: Job) => {
     setOpen(false);
     if (job.status !== "running") markJobsSeen([job.id]);
-    router.push(jobHref(job));
+    leaveTo(jobHref(job), () => router.push(jobHref(job)));
   }, [router]);
   useEffect(() => onJobEnd((job) => {
     notify(jobText(job, t), {
@@ -219,7 +220,8 @@ export function NotificationBell({
     if (!item.read) {
       markNotificationsRead([item.id]).then(setUnread).catch(() => undefined);
     }
-    if (item.link) router.push(item.link);
+    const { link } = item;
+    if (link) leaveTo(link, () => router.push(link));
   };
 
   return (

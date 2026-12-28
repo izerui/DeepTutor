@@ -14,6 +14,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import { pickerFlight, peekPickerOrigin } from "@/lib/picker-origin";
+import { firstFocus, useOverlay } from "@/shared/ui/useOverlay";
 
 // Ref-count of currently-open PickerShells. While any are open we mark the
 // <body> so global CSS can freeze ambient background animations (the sidebar
@@ -90,6 +91,8 @@ export interface PickerShellProps {
    * tint combo for pickers that want a frosted-glass look or a lighter scrim.
    */
   backdropClass?: string;
+  /** It asks for something in writing; most pickers only have a filter to type in. */
+  form?: boolean;
 }
 
 const FOCUSABLE_SELECTOR =
@@ -105,8 +108,10 @@ export default function PickerShell({
   align = "center",
   className,
   backdropClass = "bg-[var(--overlay)]",
+  form = false,
 }: PickerShellProps) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const dismiss = useOverlay({ open, onClose, box: dialogRef, keeps: !form });
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const reduceMotion = useReducedMotion();
   const cardControls = useAnimationControls();
@@ -199,7 +204,7 @@ export default function PickerShell({
           'input[type="search"], input[type="text"], input:not([type]), textarea',
         ) ??
         node.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
-      target?.focus({ preventScroll: true });
+      firstFocus(target, node);
     });
     return () => window.cancelAnimationFrame(id);
   }, [open]);
@@ -223,11 +228,6 @@ export default function PickerShell({
 
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onClose();
-        return;
-      }
       if (e.key !== "Tab") return;
       // Focus trap. Cycle within the dialog so Tab can never escape into
       // the page chrome behind us.
@@ -248,16 +248,14 @@ export default function PickerShell({
         first.focus();
       }
     },
-    [onClose],
+    [],
   );
 
   const handleBackdropMouseDown = useCallback(
     (e: React.MouseEvent) => {
-      if (e.target === e.currentTarget) {
-        onClose();
-      }
+      if (e.target === e.currentTarget) dismiss();
     },
-    [onClose],
+    [dismiss],
   );
 
   const alignmentClass =

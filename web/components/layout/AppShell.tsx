@@ -15,6 +15,7 @@ import { useAreaAccess } from "./area-access";
 import { MobileTabBar } from "./MobileTabBar";
 import { isWorkspacePath } from "./nav-model";
 import { useRailPreference } from "./shell-state";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 /* Lets a list inside the phone drawer dismiss it after a click without every
    layout threading a callback down. Null outside AppShell, so `drawer?.close()`
@@ -88,14 +89,7 @@ export default function AppShell({ sidebar, children }: { sidebar?: ReactNode; c
   const way = studyWay(pathname);
   useEffect(() => (way ? countStudyTime(way) : undefined), [way]);
 
-  useEffect(() => {
-    if (!drawer) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDrawer(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [drawer]);
+  useOverlay({ open: Boolean(drawer), onClose: close });
 
   // The provider sits here, not in one route group's layout: the rail reads
   // which ways to learn the learner hid, on every page that shows it.

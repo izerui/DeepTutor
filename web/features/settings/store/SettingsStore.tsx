@@ -2432,20 +2432,6 @@ export function SettingsProvider({ children }: { children: ReactNode }) {
 
   const hasUnsavedChanges = draftState === "unsaved";
 
-  // Moving between settings pages keeps unsaved edits (they live on the
-  // provider), but closing or reloading the tab cannot — that is the moment
-  // the work would disappear, so warn there. Only for edits with nowhere to
-  // fall back to: once saved as a draft the server already has them.
-  useEffect(() => {
-    if (!hasUnsavedChanges) return;
-    const warn = (event: BeforeUnloadEvent) => {
-      event.preventDefault();
-      event.returnValue = "";
-    };
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [hasUnsavedChanges]);
-
   const settingsLoading = catalogEditable === null;
 
   const editedUi = useMemo(() => ({ ...liveUi, ...(JSON.parse(pendingSignature).ui as Partial<UiSettings> | undefined),

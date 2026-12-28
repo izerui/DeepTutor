@@ -50,7 +50,8 @@ export default function LinkFolderModal({
   return (
     <Modal
       isOpen={isOpen}
-      onClose={submitting ? () => undefined : onClose}
+      onClose={onClose}
+      busy={submitting}
       title={t("Link a local folder")}
       titleIcon={<FolderSync className="h-4 w-4" />}
       width="sm"

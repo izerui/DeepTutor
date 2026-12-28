@@ -18,6 +18,8 @@ import {
   previewKindFor,
   resolveSourceUrl,
 } from "./previewerFor";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 // Heavy renderers are lazy so opening the drawer with a small image doesn't
 // pay the cost of loading the markdown / code-highlight chunks.
@@ -125,19 +127,9 @@ export default function FilePreviewDrawer({
     if (visible) closeBtnRef.current?.focus();
   }, [visible]);
 
-  // ESC closes (only while visible — listening on document is fine since the
-  // drawer is global).
-  useEffect(() => {
-    if (!visible) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.stopPropagation();
-        onClose();
-      }
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [visible, onClose]);
+  // Beside the text it is a panel of the page; on a phone it covers it, and back puts it away.
+  const covers = useMediaQuery("(max-width: 767px)");
+  useOverlay({ open: visible, onClose, back: covers, keeps: true });
 
   const previewUrl = renderedSource
     ? resolveSourceUrl(renderedSource, apiUrl)

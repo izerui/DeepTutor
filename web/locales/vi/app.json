@@ -7814,5 +7814,11 @@
   "{{count}} moved out of the folder": "Đã chuyển {{count}} mục ra khỏi thư mục",
   "{{count}} added to favorites": "Đã thêm {{count}} mục vào yêu thích",
   "{{count}} removed from favorites": "Đã bỏ {{count}} mục khỏi yêu thích",
-  "{{count}} added to “{{name}}”": "Đã thêm {{count}} mục vào “{{name}}”"
+  "{{count}} added to “{{name}}”": "Đã thêm {{count}} mục vào “{{name}}”",
+  "Marking {{count}} questions as learned": "Đang đánh dấu {{count}} câu là đã nắm",
+  "What you wrote here is not saved": "Nội dung bạn viết ở đây chưa được lưu",
+  "Closing this loses it.": "Đóng lại sẽ mất.",
+  "Close without saving": "Đóng, không lưu",
+  "Some changes here are not saved": "Có thay đổi ở đây chưa được lưu",
+  "Leaving loses them.": "Rời đi sẽ mất."
 }

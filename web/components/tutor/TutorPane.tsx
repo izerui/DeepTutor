@@ -20,6 +20,7 @@ function Pane({ focus, title }: { focus: TutorFocus; title?: string }) {
   const { t } = useTranslation();
   const root = useRef<HTMLElement>(null);
   const [sentFocus, setSentFocus] = useState("");
+  const [draft, setDraft] = useState("");
   const [asked, setAsked] = useState<TutorOpening>({ id: 1, prompt: "", focus, page: null });
   // Moving on to the next lesson or page moves what a question is about.
   const key = `${focus.title}\n${focus.detail ?? ""}`;
@@ -50,7 +51,7 @@ function Pane({ focus, title }: { focus: TutorFocus; title?: string }) {
         <h2 className="min-w-0 flex-1 truncate text-[15px] font-semibold">{title ?? t("Tutor")}</h2>
         <TutorActions onNew={() => setSentFocus("")} />
       </header>
-      <TutorConversation opening={asked} sentFocus={sentFocus} onSentFocus={setSentFocus} />
+      <TutorConversation opening={asked} sentFocus={sentFocus} onSentFocus={setSentFocus} draft={draft} onDraft={setDraft} />
     </aside>
   );
 }

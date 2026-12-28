@@ -1,7 +1,7 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
-import { useEffect, useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useChatWorkspaces } from "@/hooks/useChatWorkspaces";
@@ -13,6 +13,7 @@ import {
 
 import { FOLDER_COLORS, FolderGlyph, folderTone } from "./FolderGlyph";
 import Tooltip from "@/shared/ui/Tooltip";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 /**
  * Creating a collection and renaming or recolouring one are the same small
@@ -45,15 +46,8 @@ export function FolderDialog({
   const [working, setWorking] = useState(false);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      onClose();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [onClose]);
+  const box = useRef<HTMLFormElement>(null);
+  const dismiss = useOverlay({ open: true, onClose, box, busy: working });
 
   const destinations = [
     { id: "", name: t("Default workspace") },
@@ -96,10 +90,11 @@ export function FolderDialog({
     <div
       className="fixed inset-0 z-[110] flex items-center justify-center bg-[var(--overlay)] p-4"
       onMouseDown={(event) => {
-        if (event.target === event.currentTarget) onClose();
+        if (event.target === event.currentTarget) dismiss();
       }}
     >
       <form
+        ref={box}
         role="dialog"
         aria-modal="true"
         aria-labelledby={headingId}

@@ -4,6 +4,8 @@ import { useEffect, useId, useRef } from "react";
 import { X } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
+import { firstFocus, useOverlay } from "@/shared/ui/useOverlay";
+
 interface ModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -14,6 +16,10 @@ interface ModalProps {
   width?: "sm" | "md" | "lg" | "xl";
   closeOnBackdrop?: boolean;
   closeOnEscape?: boolean;
+  /** What is typed in it is saved elsewhere, or is only a filter: closing need not ask. */
+  keeps?: boolean;
+  /** Something is under way: it cannot be closed now. */
+  busy?: boolean;
   showCloseButton?: boolean;
   /** ``right``: a panel sliding in from the right edge (prototype ``.drawer``). */
   placement?: "center" | "right";
@@ -49,6 +55,8 @@ export default function Modal({
   width = "md",
   closeOnBackdrop = true,
   closeOnEscape = true,
+  keeps = false,
+  busy = false,
   showCloseButton = true,
   placement = "center",
 }: ModalProps) {
@@ -56,6 +64,7 @@ export default function Modal({
   const dialogRef = useRef<HTMLDivElement>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const titleId = useId();
+  const dismiss = useOverlay({ open: isOpen, onClose, box: dialogRef, busy, escape: closeOnEscape, keeps });
 
   // Body scroll lock + remember trigger for focus restoration on close.
   useEffect(() => {
@@ -78,7 +87,7 @@ export default function Modal({
       const explicit = node.querySelector<HTMLElement>("[data-autofocus]");
       const target =
         explicit ?? node.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
-      target?.focus();
+      firstFocus(target, node);
     });
     return () => window.cancelAnimationFrame(id);
   }, [isOpen]);
@@ -96,11 +105,6 @@ export default function Modal({
   if (!isOpen) return null;
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (closeOnEscape && e.key === "Escape") {
-      e.stopPropagation();
-      onClose();
-      return;
-    }
     if (e.key !== "Tab") return;
     const node = dialogRef.current;
     if (!node) return;
@@ -122,7 +126,7 @@ export default function Modal({
 
   const handleBackdropMouseDown = (e: React.MouseEvent) => {
     if (closeOnBackdrop && e.target === e.currentTarget) {
-      onClose();
+      dismiss();
     }
   };
 
@@ -145,6 +149,7 @@ export default function Modal({
         aria-modal="true"
         aria-labelledby={hasTitle ? titleId : undefined}
         aria-label={hasTitle ? undefined : (title ?? t("Dialog"))}
+        tabIndex={-1}
         onKeyDown={handleKeyDown}
         onMouseDown={(e) => e.stopPropagation()}
         className={
@@ -166,7 +171,8 @@ export default function Modal({
             {showCloseButton ? (
               <button
                 type="button"
-                onClick={onClose}
+                disabled={busy}
+                onClick={dismiss}
                 aria-label={t("Close")}
                 className="flex h-9 w-9 items-center justify-center rounded-sm p-1 transition-colors hover:bg-[var(--muted)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring)]"
               >

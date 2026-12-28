@@ -18,6 +18,7 @@ import {
   type VisualizeCanvasResult,
   type VisualizeResult,
 } from "@/lib/visualize-types";
+import { useOverlay } from "@/shared/ui/useOverlay";
 import "./svg-theme.css";
 
 const MathAnimatorViewer = dynamic(
@@ -545,17 +546,13 @@ export default function VisualizationViewer({
   const [showCode, setShowCode] = useState(false);
   const [copied, setCopied] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  useOverlay({ open: fullscreen, onClose: () => setFullscreen(false) });
 
   useEffect(() => {
     if (!fullscreen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setFullscreen(false);
-    };
-    document.addEventListener("keydown", onKey);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
-      document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prevOverflow;
     };
   }, [fullscreen]);

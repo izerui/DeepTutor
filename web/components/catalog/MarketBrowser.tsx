@@ -14,6 +14,7 @@ import { useAuthStatus } from "@/hooks/useAuthStatus";
 import { runBatch } from "@/lib/batch";
 import { CATALOG_KINDS, joinItem, marketQueryString, searchMarket, setFavorite, type CatalogEntry, type MarketPage, type MarketQuery, type SortOrder } from "@/lib/catalog-api";
 import { notify } from "@/lib/notifications";
+import { rememberRow, returnedRow } from "@/lib/return-place";
 import { Button } from "@/shared/ui/Button";
 import { DataTable } from "@/shared/ui/DataTable";
 
@@ -105,7 +106,7 @@ export default function MarketBrowser() {
   const facetCount = FACET_KEYS.filter((key) => key !== "kind").reduce((sum, key) => sum + (query[key] ?? []).length, 0);
   const [filtersOpen, setFiltersOpen] = useState(false);
   // The chosen row; until one is chosen the first row's detail stands beside the list.
-  const [chosen, setChosen] = useState("");
+  const [chosen, setChosen] = useState(() => returnedRow() ?? "");
   const [sheet, setSheet] = useState(false);
   const [flash, setFlash] = useState<string | null>(null);
   const closeSheet = useCallback(() => setSheet(false), []);
@@ -119,7 +120,7 @@ export default function MarketBrowser() {
         items: entries.map((entry) => ({ key: itemKey(entry), label: entry.title })),
         work: (key) => joinItem(...splitKey(key)),
         said: (count) => t("Joined {{count}}; they are in My learning", { count }),
-        action: { label: t("Go study"), run: () => router.push("/tasks") },
+        action: () => ({ label: t("Go study"), run: () => router.push("/tasks") }),
       });
       if (complete) clear();
       reload();
@@ -281,6 +282,7 @@ export default function MarketBrowser() {
             selectedKey={current ? itemKey(current) : null}
             onSelect={(entry) => {
               setChosen(itemKey(entry));
+              rememberRow(itemKey(entry));
               setSheet(true);
             }}
             onOpen={(entry) => router.push(itemHref(entry.kind, entry.id))}

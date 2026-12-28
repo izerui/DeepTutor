@@ -52,6 +52,9 @@ describe("ListPage", () => {
     expect(remove).toHaveBeenCalledWith(["r21"]);
     goTo(1);
     expect(screen.queryByText("Remove")).toBeNull();
+    fireEvent.click(within(screen.getAllByTestId("row")[0]).getByRole("checkbox"));
+    fireEvent.click(screen.getByRole("button", { name: /Rank/ }));
+    expect(screen.queryByText("Remove")).toBeNull();
   });
 
   it("keeps page and order in the address, and starts from the top when a condition changes", () => {
@@ -83,5 +86,7 @@ describe("ListPage", () => {
     expect(detail()).toBe("Row 25");
     goTo(1);
     expect(first()).toBe("r0");
+    fireEvent.change(screen.getByRole("combobox", { name: "Odd" }), { target: { value: "1" } });
+    expect(first()).toBe("r1");
   });
 });

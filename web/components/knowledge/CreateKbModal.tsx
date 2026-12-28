@@ -621,12 +621,11 @@ export default function CreateKbModal({
   return (
     <Modal
       isOpen={isOpen}
-      onClose={submitting ? () => {} : handleClose}
+      onClose={handleClose}
       title={t("Create knowledge base")}
       titleIcon={<Plus size={16} />}
       width="lg"
-      closeOnBackdrop={!submitting}
-      closeOnEscape={!submitting}
+      busy={submitting}
       footer={
         <div className="flex items-center justify-end gap-2">
           <button

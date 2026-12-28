@@ -80,6 +80,7 @@ export function PageQuizDialog({
       )}
       closeLabel={t("Close")}
       onClose={onClose}
+      keeps
     >
       <div className="max-h-[min(66vh,640px)] overflow-y-auto pr-1">
         {questions?.length ? (

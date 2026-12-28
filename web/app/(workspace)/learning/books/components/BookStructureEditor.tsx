@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { bookApi, type BookEditInput, type BookEditProposal } from "@/lib/book-api";
 import type { BookDetail } from "@/lib/book-types";
 import BookEditReview from "./BookEditReview";
+import { useOverlay } from "@/shared/ui/useOverlay";
 
 const actions: [BookEditInput["action"], string][] = [
   ["add_chapter", "Add chapter"], ["rename_chapter", "Rename chapter"], ["move_chapter", "Move chapter"], ["delete_chapter", "Delete chapter"],
@@ -14,12 +15,12 @@ export default function BookStructureEditor({ detail, onChanged, onClose }: {
 }) {
   const { t } = useTranslation();
   const dialog = useRef<HTMLDivElement>(null);
+  const dismiss = useOverlay({ open: true, onClose, box: dialog });
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null;
     const root = dialog.current;
     root?.querySelector<HTMLElement>("button")?.focus();
     const keydown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") { event.preventDefault(); onClose(); }
       if (event.key !== "Tab") return;
       const items = Array.from(root?.querySelectorAll<HTMLElement>("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), summary") || []);
       if (!items.length) return;
@@ -29,7 +30,7 @@ export default function BookStructureEditor({ detail, onChanged, onClose }: {
     };
     root?.addEventListener("keydown", keydown);
     return () => { root?.removeEventListener("keydown", keydown); previous?.focus(); };
-  }, [onClose]);
+  }, []);
   const [action, setAction] = useState<BookEditInput["action"]>("add_page");
   const chapters = detail.spine?.chapters.filter(ch => ch.content_type !== "overview") || [];
   const [chapterId, setChapterId] = useState(chapters[0]?.id || "");
@@ -56,7 +57,7 @@ export default function BookStructureEditor({ detail, onChanged, onClose }: {
   const inputClass = "w-full rounded-xs border border-[var(--border)] bg-[var(--background)] p-2";
   return <div ref={dialog} role="dialog" aria-modal="true" aria-label={t("Edit book structure")} className="absolute inset-0 z-40 overflow-auto bg-[var(--background)] p-6">
     <div className="mx-auto max-w-2xl space-y-4">
-      <div className="flex justify-between"><h2 className="text-lg font-semibold">{t("Edit book structure")}</h2><button onClick={onClose}>{t("Close")}</button></div>
+      <div className="flex justify-between"><h2 className="text-lg font-semibold">{t("Edit book structure")}</h2><button onClick={dismiss}>{t("Close")}</button></div>
       <p className="text-sm text-[var(--muted-foreground)]">{t("New sections generate when opened. Existing content stays intact. Review changes before applying.")}</p>
       <fieldset disabled={busy || !!proposal} className="space-y-3 disabled:opacity-60">
         <label className="block">{t("Action")}<select className={inputClass} value={action} onChange={e => setAction(e.target.value as BookEditInput["action"])}>{actions.map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}</select></label>

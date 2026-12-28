@@ -1,3 +1,5 @@
+import { leaveTo } from './leave-guard'
+
 /** Content scope belongs to the current task URL, never to a global tab preference. */
 export function activeWorkspaceId(): string {
   if (typeof window === 'undefined') return ''
@@ -118,6 +120,8 @@ export async function selectWorkspace(
 export function navigateTask(path: string, push: (path: string) => void): void {
   const url = new URL(path, window.location.origin)
   const target = url.searchParams.get('dt_workspace') ?? url.searchParams.get('workspace') ?? ''
-  if (target === activeWorkspaceId()) push(path)
-  else void selectWorkspace(target, path)
+  leaveTo(path, () => {
+    if (target === activeWorkspaceId()) push(path)
+    else void selectWorkspace(target, path)
+  })
 }

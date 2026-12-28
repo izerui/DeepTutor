@@ -71,7 +71,7 @@ export function DataTable<Row>({
   const total = paging?.total ?? ordered.length;
 
   const [ticked, setTicked] = useState<ReadonlySet<string>>(() => new Set());
-  const page = pages > 1 ? [current, size, sort?.key, sort?.direction].join("|") : "";
+  const page = [current, size, sort?.key, sort?.direction].join("|");
   const [tickedOn, setTickedOn] = useState(page);
   if (tickedOn !== page) {
     setTickedOn(page);

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 
+import { firstFocus, useOverlay } from "@/shared/ui/useOverlay";
+
 const FOCUSABLE = [
   "button:not([disabled])",
   "[href]",
@@ -11,23 +13,14 @@ const FOCUSABLE = [
   "[tabindex]:not([tabindex='-1'])",
 ].join(",");
 
-/** Escape, focus trap, initial focus, and focus restoration for app dialogs. */
+/** Escape and back, focus trap, initial focus, and focus restoration for app dialogs. `dismiss` is for the cross and the press beside it. */
 export function useModalDialog(
   onClose: () => void,
   closeDisabled = false,
   returnFocusRef?: RefObject<HTMLElement | null>,
-): RefObject<HTMLDivElement | null> {
+): { dialogRef: RefObject<HTMLDivElement | null>; dismiss: () => void } {
   const dialogRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef(onClose);
-  const disabledRef = useRef(closeDisabled);
-
-  useEffect(() => {
-    closeRef.current = onClose;
-  }, [onClose]);
-
-  useEffect(() => {
-    disabledRef.current = closeDisabled;
-  }, [closeDisabled]);
+  const dismiss = useOverlay({ open: true, onClose, box: dialogRef, busy: closeDisabled });
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -43,17 +36,10 @@ export function useModalDialog(
       const first =
         dialog.querySelector<HTMLElement>("[data-modal-initial-focus]") ??
         dialog.querySelector<HTMLElement>(FOCUSABLE);
-      (first ?? dialog).focus();
+      firstFocus(first ?? dialog, dialog);
     });
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        if (!disabledRef.current) {
-          event.preventDefault();
-          closeRef.current();
-        }
-        return;
-      }
       if (event.key !== "Tab") return;
       const focusable = Array.from(
         dialog.querySelectorAll<HTMLElement>(FOCUSABLE),
@@ -82,5 +68,5 @@ export function useModalDialog(
     };
   }, [returnFocusRef]);
 
-  return dialogRef;
+  return { dialogRef, dismiss };
 }

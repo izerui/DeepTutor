@@ -53,7 +53,7 @@ export function EditTopicRouteDialog({
   const [draft, setDraft] = useState(original);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const dialogRef = useModalDialog(onClose, busy, returnFocusRef);
+  const { dialogRef, dismiss } = useModalDialog(onClose, busy, returnFocusRef);
 
   const save = async () => {
     if (!isRouteDraftValid(draft)) return;
@@ -92,7 +92,7 @@ export function EditTopicRouteDialog({
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={dismiss}
             disabled={busy}
             aria-label={t("Close")}
             className="rounded-sm p-2 text-[var(--muted-foreground)] hover:bg-[var(--accent)]"

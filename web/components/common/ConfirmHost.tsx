@@ -43,10 +43,11 @@ export default function ConfirmHost() {
       title={request.title}
       closeLabel={t("Cancel") as string}
       onClose={refuse}
+      keeps
       icon={danger ? <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[var(--error-soft)] text-[var(--destructive)]"><TriangleAlert size={16} strokeWidth={1.8} aria-hidden="true" /></span> : undefined}
       footer={
         <>
-          <Button variant="secondary" data-autofocus={request.requireText ? undefined : ""} onClick={refuse}>{t("Cancel")}</Button>
+          <Button variant="secondary" data-autofocus={request.requireText ? undefined : ""} onClick={refuse}>{request.cancelLabel ?? t("Cancel")}</Button>
           <Button variant={danger ? "danger-solid" : "primary"} disabled={blocked} onClick={() => answer(true)}>{request.confirmLabel}</Button>
         </>
       }
