@@ -315,7 +315,7 @@ function AccountDetail({ user, self, usage, joined: since, onRole, onDelete, onL
         <Link href={authorHref(user.id)} className="dt-link">{t("See what they have in the market")}</Link>
       </DetailSection>
       <ResetPasswordDialog username={user.username} open={resetting} onClose={() => setResetting(false)} />
-      <Dialog open={assigning} onClose={() => setAssigning(false)} placement="right" className="max-w-[720px]" bodyClassName="flex min-h-0 flex-1 flex-col"
+      <Dialog open={assigning} onClose={() => setAssigning(false)} keeps placement="right" className="max-w-[720px]" bodyClassName="flex min-h-0 flex-1 flex-col"
         title={t("Assign access to {{username}}", { username: user.username })} closeLabel={t("Close") as string}>
         <GrantEditor userId={user.id} />
       </Dialog>

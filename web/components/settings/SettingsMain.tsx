@@ -2,7 +2,7 @@
 
 import { PageContainer } from '@/components/layout/FeaturePage'
 import { useSwitchFade } from '@/components/common/useSwitchFade'
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLeaveGuard } from '@/hooks/useLeaveGuard'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { List } from 'lucide-react'
@@ -12,7 +12,6 @@ import { SettingsToolbar } from './SettingsToolbar'
 import { SettingsLoadStatusBanner } from './SettingsLoadStatusBanner'
 import Modal from '@/components/common/Modal'
 import { SETTING_PARAM } from '@/features/settings/navigation/settings-items'
-import { historyIndex } from '@/lib/overlay-history'
 import { useSettings } from '@/features/settings/store/SettingsStore'
 
 export default function SettingsMain({ children }: { children: React.ReactNode }) {
@@ -69,15 +68,9 @@ export default function SettingsMain({ children }: { children: React.ReactNode }
   }, [t, wanted, section])
 
   // Leaving Settings with unsaved changes asks first, and offers to keep them as
-  // a draft. Going back only leaves from the page one came in on: from the
-  // others it leads to another settings page, and the edits are still there.
-  const entry = useRef(0)
-  // Once drawn: until then the step one is on is still the page one comes from.
-  useLayoutEffect(() => {
-    entry.current = historyIndex()
-  }, [])
+  // a draft; from one settings page to another they simply stay.
   const ask = useCallback(() => new Promise<boolean>((resolve) => setLeaving({ answer: resolve })), [])
-  useLeaveGuard(hasUnsavedChanges, { within: '/settings', at: pathname, leavesOnBack: () => historyIndex() <= entry.current, ask })
+  useLeaveGuard(hasUnsavedChanges, { within: '/settings', ask })
   const answer = (yes: boolean) => {
     leaving?.answer(yes)
     setLeaving(null)

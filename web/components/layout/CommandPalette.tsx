@@ -72,11 +72,16 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   const [found, setFound] = useState<(OwnFound & { query: string }) | null>(null);
   const text = query.trim();
   useEffect(() => {
-    if (!open) {
+    if (!open) return;
+    return () => {
       look.current = null;
-      return;
-    }
-    if (!text) return;
+      setFound(null);
+      setQuery("");
+      setCursor(0);
+    };
+  }, [ai, open]);
+  useEffect(() => {
+    if (!open || !text) return;
     const stop = new AbortController();
     const timer = window.setTimeout(() => {
       look.current ??= import("./own-content").then(({ ownContent }) => ownContent((key) => t(key) as string, ai));
@@ -190,10 +195,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
   return (
     <Dialog
       open={open}
-      onClose={() => {
-        setQuery("");
-        onClose();
-      }}
+      onClose={onClose}
       title={t("Search") as string}
       closeLabel={t("Close") as string}
       size="md"

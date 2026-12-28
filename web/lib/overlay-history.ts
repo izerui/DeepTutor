@@ -13,6 +13,10 @@
  * Every write to the history passes through here, so it is always known
  * whether the entry one stands on is the guard; asking at `popstate` would be
  * too late, one has already left it.
+ *
+ * A page with something unsaved can hold one back too (`holdBack`). By then the
+ * browser has moved, however many steps that was; nobody else is told, one is
+ * put back where one was, and only then is the question asked.
  */
 interface Layer {
   /** Asked to close: it may, or may ask first, or may stay (busy). */
@@ -24,11 +28,13 @@ interface Layer {
 const GUARD = "dtGuard";
 /** Which step an entry is, counted from where the tab began; the guard shares its page's. */
 const INDEX = "dtIndex";
+/** Which entry it is, guards counted too: how far to go to get back to it. */
+const POSITION = "dtPosition";
 /** Long enough for the layer that closed to be gone. */
 const SETTLE_MS = 120;
 
 const layers: Layer[] = [];
-let here = { guard: false, href: "", index: 0 };
+let here = { guard: false, href: "", index: 0, position: 0 };
 let installed: Window | null = null;
 let pushing = false;
 const writes = new Set<() => void>();
@@ -40,18 +46,23 @@ export function onHistoryWrite(listener: () => void): void {
 
 function read(target: Window) {
   const state = (target.history.state ?? {}) as Record<string, unknown>;
-  return { guard: Boolean(state[GUARD]), href: target.location.href, index: Number(state[INDEX]) || 0 };
+  return { guard: Boolean(state[GUARD]), href: target.location.href, index: Number(state[INDEX]) || 0, position: Number(state[POSITION]) || 0 };
+}
+/** Asked where a step back or forward leads; the answer, if there is something to ask, runs `go` to take it after all. */
+type Hold = (to: URL) => ((go: () => void) => void) | null;
+let hold: Hold | null = null;
+
+export function holdBack(next: Hold | null): void {
+  hold = next;
 }
 
-/** The step one is on: larger after going somewhere, the same after an address was replaced. */
-export const historyIndex = () => here.index;
 const held = () => layers.some((entry) => entry.back);
 
 function ensureGuard(): void {
   if (!installed || here.guard || !held()) return;
   pushing = true;
   try {
-    installed.history.pushState({ ...(installed.history.state as object | null), [GUARD]: true }, "", installed.location.href);
+    installed.history.pushState({ ...(installed.history.state as object | null), [GUARD]: true, [POSITION]: here.position + 1 }, "", installed.location.href);
   } finally {
     pushing = false;
   }
@@ -66,15 +77,12 @@ interface LayerOptions {
   escape?: boolean;
   /** The back button closes it. */
   back?: boolean;
-  /** The page itself, under anything that opens over it. */
-  under?: boolean;
 }
 
 /** Puts a layer on top; the function returned takes it away. */
-export function pushLayer(close: () => void, { escape = true, back = true, under = false }: LayerOptions = {}): () => void {
+export function pushLayer(close: () => void, { escape = true, back = true }: LayerOptions = {}): () => void {
   const entry: Layer = { close, escape, back };
-  if (under) layers.unshift(entry);
-  else layers.push(entry);
+  layers.push(entry);
   ensureGuard();
   return () => {
     const index = layers.indexOf(entry);
@@ -95,7 +103,7 @@ export function installOverlayHistory(target: Window): () => void {
       // Rewriting the guard's own entry keeps it one; a new address makes it an ordinary step.
       const same = kind === "replaceState" && here.guard && (url == null || new URL(url, target.location.href).href === here.href);
       const step = kind === "pushState" || (here.guard && !same) ? 1 : 0;
-      state = { ...rest, ...(same ? { [GUARD]: true } : null), [INDEX]: here.index + step };
+      state = { ...rest, ...(same ? { [GUARD]: true } : null), [INDEX]: here.index + step, [POSITION]: here.position + Number(kind === "pushState") };
     }
     original[kind].call(history, state, unused, url);
     here = read(target);
@@ -105,9 +113,43 @@ export function installOverlayHistory(target: Window): () => void {
   history.pushState = write("pushState");
   history.replaceState = write("replaceState");
 
-  const onPopState = () => {
+  /** On the way back to the entry one was held at, and what to do there. */
+  let returning: { home: number; arrive: () => void } | null = null;
+  let released = false;
+  const onPopState = (event: PopStateEvent) => {
     const from = here;
     here = read(target);
+    if (returning) {
+      event.stopImmediatePropagation();
+      const { home, arrive } = returning;
+      // Pressed again meanwhile: still not there.
+      if (here.position !== home) history.go(home - here.position);
+      else {
+        returning = null;
+        arrive();
+      }
+      return;
+    }
+    // An entry the browser made itself (a link to a place in the page) is one further on.
+    if ((target.history.state as Record<string, unknown> | null)?.[POSITION] === undefined) {
+      here = { ...here, index: from.index + 1, position: from.position + 1 };
+      return;
+    }
+    const ask = !released && from.index !== here.index && from.position !== here.position ? hold?.(new URL(here.href)) : null;
+    released = false;
+    if (ask) {
+      event.stopImmediatePropagation();
+      const to = here.position;
+      returning = {
+        home: from.position,
+        arrive: () => ask(() => {
+          released = true;
+          history.go(to - here.position);
+        }),
+      };
+      history.go(from.position - to);
+      return;
+    }
     // The page and its guard are the two entries of one step.
     if (from.guard === here.guard || from.index !== here.index) return;
     if (here.guard) {
@@ -142,6 +184,6 @@ export function installOverlayHistory(target: Window): () => void {
     target.removeEventListener("keydown", onKeyDown);
     Object.assign(history, original);
     installed = null;
-    here = { guard: false, href: "", index: 0 };
+    here = { guard: false, href: "", index: 0, position: 0 };
   };
 }

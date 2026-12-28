@@ -100,7 +100,8 @@ export function LearnerProfileEditor({ username }: { username: string }) {
           {t("Save")}
         </button>
       </div>
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      {/* What comes back would replace what is typed meanwhile. */}
+      <fieldset disabled={loading || saving} className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
         {fields.map((field) => (
           <label key={field} className="text-xs text-[var(--muted-foreground)]">
             {t(fieldLabels[field])}
@@ -124,7 +125,7 @@ export function LearnerProfileEditor({ username }: { username: string }) {
             />
           </label>
         ))}
-      </div>
+      </fieldset>
       {message && (
         <p className="mt-2 text-xs text-[var(--muted-foreground)]">{message}</p>
       )}

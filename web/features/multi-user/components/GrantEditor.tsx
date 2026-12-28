@@ -304,7 +304,7 @@ export function GrantEditor({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div className="flex min-h-0 flex-1 flex-col" data-unsaved={dirty || undefined}>
         <div className="shrink-0 border-b border-[var(--border)] px-5 py-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>

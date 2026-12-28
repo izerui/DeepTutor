@@ -1,7 +1,7 @@
 import i18n from "i18next";
 
 import { confirmAction } from "@/lib/confirm";
-import { pushLayer } from "@/lib/overlay-history";
+import { holdBack } from "@/lib/overlay-history";
 
 /**
  * Leaving a page with something unsaved on it asks first, whichever way one
@@ -91,29 +91,24 @@ function onBeforeUnload(event: BeforeUnloadEvent): void {
   event.returnValue = "";
 }
 
-/** `back` is false where going back does not leave what is guarded. */
-export function guardLeaving(guard: Guard, { back = true }: { back?: boolean } = {}): () => void {
+export function guardLeaving(guard: Guard): () => void {
   if (!guards.size) {
     document.addEventListener("click", onClick, true);
     window.addEventListener("beforeunload", onBeforeUnload);
+    holdBack((to) => {
+      const among = lost(to.pathname);
+      return leaving || !among.length ? null : (go) => void ask(among).then((yes) => {
+        if (yes) pass(go);
+      });
+    });
   }
   guards.add(guard);
-  const lift = back
-    ? pushLayer(() => {
-        void ask([guard]).then((yes) => {
-          if (!yes) return;
-          lift?.();
-          // From the guard entry the question put back, past this page.
-          window.setTimeout(() => pass(() => window.history.back()));
-        });
-      }, { escape: false, under: true })
-    : null;
   return () => {
-    lift?.();
     guards.delete(guard);
     if (asked?.among.includes(guard)) asked.drop();
     if (guards.size) return;
     document.removeEventListener("click", onClick, true);
     window.removeEventListener("beforeunload", onBeforeUnload);
+    holdBack(null);
   };
 }

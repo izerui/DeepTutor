@@ -83,8 +83,9 @@ export function StackChart({
     setAt(next);
     event.currentTarget.querySelectorAll<HTMLElement>("[data-column]")[next]?.focus();
   };
-  // A finger has no hover: the first tap shows the numbers, the next one goes on.
-  const peek = useRef(false);
+  // A finger has no hover: the first tap on a column shows its numbers, the next one goes on.
+  const touch = useRef(false);
+  const tapped = useRef(-1);
   const active = at === null || !shown.length ? null : rows[at];
 
   return (
@@ -98,7 +99,7 @@ export function StackChart({
           </Tooltip>
         ))}
       </div>
-      <div className="dt-chart-box" onPointerLeave={() => setAt(null)}>
+      <div className="dt-chart-box" onPointerLeave={(event) => { if (event.pointerType !== "touch") setAt(null); }}>
         <div aria-hidden="true" className="dt-chart-grid">
           {Array.from({ length: ticks + 1 }, (_, index) => (
             <span key={index} style={{ bottom: `${(index / ticks) * 100}%` }}><em>{step * index}</em></span>
@@ -110,10 +111,13 @@ export function StackChart({
               aria-label={`${row.full}: ${format(total(row))}`}
               data-pick={onPick ? "" : undefined}
               onClick={onPick ? () => {
-                if (peek.current) peek.current = false;
-                else onPick(row);
+                if (touch.current && tapped.current !== index) {
+                  tapped.current = index;
+                  setAt(index);
+                } else onPick(row);
               } : undefined}
-              onPointerEnter={(event) => { peek.current = event.pointerType === "touch" && at !== index; setAt(index); }} onFocus={() => setAt(index)} onBlur={() => setAt(null)}>
+              onPointerDown={(event) => { touch.current = event.pointerType === "touch"; }}
+              onPointerEnter={() => setAt(index)} onFocus={() => setAt(index)} onBlur={() => setAt(null)}>
               <span className="dt-chart-stack" style={{ animationDelay: `${Math.min(index, 8) * 18}ms` }}>
                 {[...shown].reverse().map((item) => {
                   const value = row.values[item.key] ?? 0;

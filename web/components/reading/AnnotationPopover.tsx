@@ -147,7 +147,8 @@ export function AnnotationPopover({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
+      // The question whether to lose the note has the key while it stands.
+      if (event.key === "Escape" && !document.querySelector("[role=alertdialog]")) {
         event.stopPropagation();
         dismiss();
       }

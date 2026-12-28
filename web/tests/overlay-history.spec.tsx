@@ -5,7 +5,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import ConfirmHost from "@/components/common/ConfirmHost";
 import { useLeaveGuard } from "@/hooks/useLeaveGuard";
 import { leaveTo } from "@/lib/leave-guard";
-import { historyIndex } from "@/lib/overlay-history";
 import { Dialog } from "@/shared/ui/Dialog";
 
 vi.mock("react-i18next", () => ({ useTranslation: () => ({ i18n: { language: "en" }, t: (key: string) => key }) }));
@@ -91,18 +90,6 @@ describe("the back button and what is open", () => {
     expect(window.location.pathname).toBe("/list");
     await forward();
     expect(window.location.pathname).toBe("/detail");
-  });
-
-  it("counts steps, so a page knows whether going back leaves it", () => {
-    const start = historyIndex();
-    window.history.replaceState({ app: 1 }, "", "/list/first");
-    expect(historyIndex()).toBe(start);
-    render(<Page />);
-    fireEvent.click(screen.getByText("Open"));
-    expect(historyIndex()).toBe(start);
-    fireEvent.click(screen.getByText("Done"));
-    window.history.pushState({ app: 1 }, "", "/list");
-    expect(historyIndex()).toBe(start + 1);
   });
 
   it("lets a new address take the spare entry over", async () => {
@@ -205,6 +192,31 @@ describe("leaving a page with unsaved changes", () => {
     fireEvent.click(screen.getByText("Leave without saving"));
     await act(async () => { await new Promise((resolve) => setTimeout(resolve, 400)); });
     expect(window.location.pathname).toBe("/before");
+  });
+  it("asks when several steps are taken at once, without the app hearing of the move", async () => {
+    window.history.pushState({ app: 1 }, "", "/list?tab=2");
+    render(<Editor />);
+    const moved = vi.fn();
+    window.addEventListener("popstate", moved);
+    await act(async () => { window.history.go(-2); await new Promise((resolve) => setTimeout(resolve, 300)); });
+    expect(window.location.search).toBe("?tab=2");
+    expect(moved).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByText("Leave without saving"));
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 300)); });
+    expect(window.location.pathname).toBe("/before");
+    expect(moved).toHaveBeenCalledOnce();
+    window.removeEventListener("popstate", moved);
+  });
+  it("lets one go back to where the edits live on", async () => {
+    window.history.replaceState({ app: 1 }, "", "/settings/one");
+    window.history.pushState({ app: 1 }, "", "/settings/two");
+    render(<Editor within="/settings" />);
+    await back();
+    expect(window.location.pathname).toBe("/settings/one");
+    expect(screen.queryByText("Leave without saving")).toBeNull();
+    await back();
+    expect(window.location.pathname).toBe("/settings/one");
+    expect(screen.getByText("Leave without saving")).toBeTruthy();
   });
   it("is out of the way once everything is saved", async () => {
     const { rerender } = render(<Editor />);

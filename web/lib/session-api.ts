@@ -167,6 +167,8 @@ export interface SessionSearchResult extends SessionSummary {
 
 export interface SessionSearchPage {
   sessions: SessionSearchResult[];
+  /** Across workspaces: those that could not be searched. */
+  unavailable_workspaces?: string[];
   total: number;
   limit: number;
   offset: number;

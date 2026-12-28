@@ -91,8 +91,17 @@ export function useReadingWorkspace(
   useEffect(() => {
     let cancelled = false;
     // The async refresh owns the initial network hydration for this route.
+    // A link to one of its files (search) opens on that file; said once, so a
+    // reload keeps to what is being read by then.
+    const url = new URL(window.location.href);
+    const asked = url.searchParams.get("material");
+    if (asked) {
+      url.searchParams.delete("material");
+      window.history.replaceState(window.history.state, "", url);
+    }
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    void refresh()
+    void (asked ? activateReadingMaterial(workspaceId, asked).catch(() => undefined) : Promise.resolve())
+      .then(refresh)
       .catch((caught) => {
         if (!cancelled)
           setError(
