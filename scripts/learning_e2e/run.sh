@@ -3,6 +3,7 @@
 # browser walk the main learner path end to end, then everything is torn down.
 #
 #   bash scripts/learning_e2e/run.sh            # dev frontend (default)
+#   E2E_PRODUCTION=1 bash scripts/learning_e2e/run.sh  # built frontend, single send
 #   KEEP=1 bash scripts/learning_e2e/run.sh     # leave the stage running
 #
 # Ports: backend 18181, frontend 13882, model 18190 (override BP/FP/MP).
@@ -54,7 +55,18 @@ cd "$stage"
 "${env_run[@]}" "$py" -B -c "from deeptutor.services.setup import init_user_directories; init_user_directories()"
 "${env_run[@]}" "$node" web/scripts/copy-pdfjs-assets.mjs >/dev/null
 "${env_run[@]}" "$py" -B -m uvicorn deeptutor.api.main:app --host 127.0.0.1 --port "$bp" --workers 1 > "$stage/backend.log" 2>&1 & pids+=($!)
-"${env_run[@]}" "$node" web/scripts/dev.mjs --webpack --hostname 127.0.0.1 --port "$fp" > "$stage/frontend.log" 2>&1 & pids+=($!)
+if [[ "${E2E_PRODUCTION:-}" == 1 ]]; then
+  (
+    cd web &&
+    "${env_run[@]}" "$node" node_modules/next/dist/bin/next build --webpack &&
+    cp -R public .next/standalone/ &&
+    cp -R .next/static .next/standalone/.next/
+  ) > "$stage/build.log" 2>&1 || { tail -40 "$stage/build.log"; exit 1; }
+  "${env_run[@]}" HOSTNAME=127.0.0.1 PORT="$fp" "$node" web/.next/standalone/server.js > "$stage/frontend.log" 2>&1 &
+else
+  "${env_run[@]}" "$node" web/scripts/dev.mjs --webpack --hostname 127.0.0.1 --port "$fp" > "$stage/frontend.log" 2>&1 &
+fi
+pids+=($!)
 for _ in $(seq 1 80); do
   if curl -fs "http://127.0.0.1:$bp/health/ready" >/dev/null && curl -fs "http://127.0.0.1:$fp$context_path/api/auth/is_first_user" | grep -q true; then
     ready=1; break

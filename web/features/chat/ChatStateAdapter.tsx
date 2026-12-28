@@ -2608,8 +2608,14 @@ export function ChatStateAdapterProvider({
       options: { awaitAck?: boolean; attempt?: number } = {},
     ): Promise<boolean> {
       const attempt = options.attempt ?? 0;
-      if (attempt > 0 && !stateRef.current.sessions[key]?.isStreaming) {
-        return Promise.resolve(false);
+      if (attempt > 0) {
+        // A lazy view can commit STREAM_START after the socket opens.
+        // Stop and replacement retire the pending submission synchronously.
+        const submissionId = "client_submission_id" in msg && msg.client_submission_id;
+        const stillPending = submissionId
+          ? pendingSubmissionIdsRef.current.get(key)?.submissionId === submissionId
+          : stateRef.current.sessions[key]?.isStreaming;
+        if (!stillPending) return Promise.resolve(false);
       }
       const runner = ensureRunner(key);
       // The transport owns reconnection and queues durable replies. Local

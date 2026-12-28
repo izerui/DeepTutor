@@ -51,6 +51,21 @@ async def main():
     await pg.click("#wNote"); await W(300); await pg.fill("#nt", "abc"); await K("Escape"); await W(300); chk("没保存" in await T(".dlg-h"), "抽屉：写了没存就关，会先问"); await pg.click(".modal-mask.on .mf .btn-outline"); await W(300); chk(await vis("#nt"), "抽屉：选继续编辑留在原处"); await pg.click("#nGo"); await W(400); chk("abc" in await T("#tb tr.click >> nth=0") and pg.url.endswith("#notes"), "抽屉：存好后换到笔记本，出现在第一行")
     await pg.go_back(); await W(400); chk(await cls("#tabs [data-t=kb]", "on"), "浏览器后退：回到知识库页签")
     # ⌘K
+    for query, target, selector in [
+        ("函数与极限.md", "study.html#doc", "#v-doc.on h1"),
+        ("直观理解", "study.html#video", "#v-video.on h1"),
+        ("用自己的话讲一遍", "writing.html", "h1"),
+        ("笔记本", "library.html#notes", "#tabs [data-t=notes].on"),
+    ]:
+        await K("Meta+k")
+        await pg.fill("#cmdkIn", query)
+        await pg.dispatch_event("#cmdkIn", "keydown", {"key": "Enter", "isComposing": True})
+        chk(await vis("#cmdk"), "搜索：输入法选字不跳转")
+        await K("Enter")
+        await pg.wait_for_url("**/" + target)
+        await pg.wait_for_selector(selector, timeout=5000)
+        await pg.wait_for_function("!document.body.classList.contains('boot') && !document.activeViewTransition")
+        chk(query in await T(selector), "搜索直达：" + query)
     await K("Meta+k"); await W(200); await pg.keyboard.type("复习节奏"); await W(80); chk(await vis(".cmdk mark"), "搜索：关键字标出来"); await K("Enter"); await pg.wait_for_url("**/settings.html**"); await W(500); chk(await vis("#set-rhythm") and await cls("#set-rhythm", "hit-flash"), "搜索：跳到那项设置并闪一下")
     # 设置
     await pg.click("#set-rhythm .seg button >> nth=2"); await W(100); chk(await cls("#set-rhythm", "changed") and "1 项没保存" in await T("#sv"), "设置：改了哪项标哪项"); await pg.click('.sb a[href="index.html"]'); await W(250); chk("没保存" in await T(".dlg-h"), "设置：没保存就离开会先问"); await pg.click(".modal-mask.on .mf button >> nth=0"); await W(250)
@@ -63,6 +78,10 @@ async def main():
     await pg.click(".legend2 button >> nth=0"); chk(await pg.get_attribute(".legend2 button >> nth=0", "aria-pressed") == "false", "图表：点图例隐藏"); await pg.hover(".hov >> nth=2"); await W(200); chk(await cls(".ctip", "on"), "图表：悬停出明细")
     await pg.click('[data-k="1"].tick'); await W(100); chk("做完 2 件" in await T("#tdN"), "清单：点圆圈标成做完"); await undo(); chk("做完 1 件" in await T("#tdN"), "清单：能撤销")
     await pg.fill("#tdI", "背 20 个单词"); await K("Enter"); await W(100); chk("背 20 个单词" in await T("#td"), "清单：自己加一件")
+    await go(pg, R + "index.html")
+    await pg.click("#ch .hov >> nth=1")
+    await pg.wait_for_selector("#ttl")
+    chk("12 月 17 日" in await T("#ttl"), "今天：点学习时长打开那一天的日历")
     # 右键盘换行
     await go(pg, R + "market.html"); t = await T("#det h2"); await K("ArrowDown"); await W(80); chk(await T("#det h2") != t and await cls("#det", "dp-in"), "列表：↓ 换选中，详情淡入")
     await pg.click(".more-btn"); await W(200); chk(await vis("#fl"), "筛选：更多筛选展开"); await pg.click(".fmore .cbx input"); await pg.keyboard.type("李"); await W(100); await K("Enter"); await W(500); chk(await T(".more-btn .cnt") == "1" and "李安" in await T("#tb tr.click >> nth=0"), "下拉：打字筛选、回车选中")

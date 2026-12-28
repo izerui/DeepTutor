@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { Database, MessageSquare } from "lucide-react";
 
@@ -32,9 +32,13 @@ const activeCap: CapabilityDef = {
 function Harness({
   knowledgeBases = [],
   selectedKnowledgeBases = [],
+  firstTurn,
+  onSend = () => {},
 }: {
   knowledgeBases?: { name: string }[];
   selectedKnowledgeBases?: string[];
+  firstTurn?: React.ComponentProps<typeof ChatComposer>["firstTurn"];
+  onSend?: (value: string) => void;
 }) {
   const [spaceOpen, setSpaceOpen] = useState(false);
   const composerRef = useRef<HTMLDivElement>(null);
@@ -93,7 +97,8 @@ function Harness({
       onSelectMemoryPicker={() => {}}
       onClearPersona={() => {}}
       onToggleMemoryFile={() => {}}
-      onSend={() => {}}
+      firstTurn={firstTurn}
+      onSend={onSend}
       onRemoveAttachment={() => {}}
       onRemoveHistory={() => {}}
       onRemoveAgent={() => {}}
@@ -111,6 +116,37 @@ function Harness({
     />
   );
 }
+
+it("sends the first question once when its workspace is ready", async () => {
+  const send = vi.fn();
+  const { rerender } = render(<Harness firstTurn={{ key: "a", status: "loading" }} onSend={send} />);
+  const box = screen.getByRole("textbox");
+  fireEvent.change(box, { target: { value: "why?" } });
+  fireEvent.keyDown(box, { key: "Enter" });
+  fireEvent.keyDown(box, { key: "Enter" });
+  expect(send).not.toHaveBeenCalled();
+  expect(box).toHaveValue("why?");
+  rerender(<Harness firstTurn={{ key: "a", status: "ready" }} onSend={send} />);
+  await waitFor(() => expect(send).toHaveBeenCalledExactlyOnceWith("why?"));
+  expect(box).toHaveValue("");
+});
+
+it.each(["edited", "failed", "switched"])("keeps the draft without sending when %s", async (reason) => {
+  const send = vi.fn();
+  const { rerender } = render(<Harness firstTurn={{ key: "a", status: "loading" }} onSend={send} />);
+  const box = screen.getByRole("textbox");
+  fireEvent.change(box, { target: { value: "first" } });
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  if (reason === "edited") fireEvent.change(box, { target: { value: "second" } });
+  if (reason === "failed") {
+    rerender(<Harness firstTurn={{ key: "a", status: "failed" }} onSend={send} />);
+    await screen.findByRole("button", { name: "Send" });
+  }
+  rerender(<Harness firstTurn={{ key: reason === "switched" ? "b" : "a", status: "ready" }} onSend={send} />);
+  await screen.findByRole("button", { name: "Send" });
+  expect(send).not.toHaveBeenCalled();
+  expect(box).toHaveValue(reason === "edited" ? "second" : "first");
+});
 
 it("keeps knowledge base entry available with 'No KB' summary when knowledge bases are empty", () => {
   render(<Harness knowledgeBases={[]} />);

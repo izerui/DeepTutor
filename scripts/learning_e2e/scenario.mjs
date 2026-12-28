@@ -42,13 +42,13 @@ await json(await api.post(`${F}/api/auth/login`, { data: { username: "learner", 
 const page = await ctx.newPage();
 const shot = (name) => page.screenshot({ path: path.join(OUT, `${name}.png`) });
 
-// Dev servers mount twice (React strict mode), which can drop the very first
-// send of a new conversation; production does not. Retry once, as a learner would.
+// Fast Refresh can reload a dev page mid-send. Release checks never resubmit.
 async function send(text) {
   const box = page.locator("textarea").first();
   await box.click();
   await box.pressSequentially(text, { delay: 5 });
   await box.press("Enter");
+  if (process.env.E2E_PRODUCTION === "1") return;
   await page.waitForTimeout(4000);
   const retry = page.getByRole("button", { name: "Retry" });
   if (await retry.isVisible().catch(() => false)) await retry.click();
@@ -79,12 +79,31 @@ async function step(name, body) {
 
 // 1. Chat: quote a passage of an answer and ask about it.
 await step("chat quote", async () => {
+  // A fast learner can submit before the default sources arrive.
+  let releaseSources;
+  const sources = new Promise(resolve => { releaseSources = resolve; });
+  if (process.env.E2E_PRODUCTION === "1") {
+    await page.route("**/api/knowledge-bases/list*", async route => {
+      await sources;
+      await route.continue();
+    }, { times: 1 });
+  }
   await visit(`${F}/chat`);
   await page.locator("textarea").first().waitFor({ timeout: 240000 });
-  await page.waitForTimeout(3000);
-  await send("请讲解 f(x)=x^3 的极值");
+  const question = "请讲解 f(x)=x^3 的极值";
+  try {
+    if (process.env.E2E_PRODUCTION !== "1") await page.waitForTimeout(3000);
+    await send(question);
+    if (process.env.E2E_PRODUCTION === "1") {
+      await page.locator('button[aria-busy="true"]').first().waitFor({ timeout: 5000 });
+    }
+  } finally {
+    releaseSources();
+  }
   const passage = page.getByText("第二步：令 f'(x)=0，解得驻点 x=0。").first();
   await passage.waitFor({ timeout: 90000 });
+  check("first question reaches the model once",
+    modelRequests().filter(r => (r.body.tools || []).length && lastUserText(r.body).includes(question)).length === 1);
   await page.waitForURL(/\/chat\/[^/?]+/);
   await page.reload({ waitUntil: "load" });
   await passage.waitFor({ timeout: 90000 });
@@ -106,6 +125,7 @@ await step("chat quote", async () => {
   }
   check("the selected passage is the target sentence", await page.evaluate(() => window.getSelection()?.toString().includes("第二步")));
   await page.getByRole("button", { name: "Add to chat" }).first().click();
+  await page.getByRole("button", { name: "Remove quoted passage" }).first().waitFor();
   await send("QUOTE-CHECK 为什么这里要令导数为 0？");
   await page.getByText("收到引用").first().waitFor({ timeout: 90000 });
   const sent = modelRequests().find((r) => (r.body.tools || []).length && lastUserText(r.body).includes("QUOTE-CHECK"));

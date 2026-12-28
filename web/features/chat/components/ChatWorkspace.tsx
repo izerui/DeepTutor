@@ -2921,6 +2921,17 @@ export default function ChatWorkspace() {
               {/* Batch 3 §8: a learner's AI left today (nothing without a limit). */}
               <div className="mx-auto w-full max-w-[780px] px-6"><AiUsageNote /></div>
               <ChatComposer
+                firstTurn={state.sessionId || sessionIdParam ? undefined : {
+                  key: JSON.stringify([
+                    state.sessionKey, state.workspaceId, requestedWorkspaceId, courseId,
+                    state.activeCapability, selectedPartner, selectedPartnerGroup, selectedAgent,
+                    draftTaskIds, notebookReferencesPayload, historyReferencesPayload, bookReferencesPayload,
+                    readingReferencesPayload, questionNotebookReferencesPayload, memoryReferencesPayload,
+                    state.personaSelection, state.resourceSelection,
+                  ]),
+                  status: state.knowledgeBasesInitialized ? "ready" : knowledgeBasesFailed ? "failed" : "loading",
+                  retry: refreshKnowledgeBases,
+                }}
                 customizable
                 composerRef={composerRef}
                 capMenuRef={capMenuRef}
@@ -3062,7 +3073,7 @@ export default function ChatWorkspace() {
                   onPrefill={handlePrefillComposer}
                   workspaceId={state.workspaceId || ""}
                   onPick={(prompt) => void handleSend(prompt)}
-                  disabled={state.isStreaming}
+                  disabled={state.isStreaming || (!state.knowledgeBasesInitialized && !knowledgeBasesFailed)}
                 />
               ) : null}
               <div

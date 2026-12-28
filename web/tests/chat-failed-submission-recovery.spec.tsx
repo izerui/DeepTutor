@@ -577,6 +577,22 @@ it("restores a persisted worker loss and retries the same mastery answer snapsho
   });
 });
 
+it("sends once if the connection opens before React commits the streaming view", () => {
+  vi.useFakeTimers();
+  try {
+    render(<ChatStateAdapterProvider><Harness /></ChatStateAdapterProvider>);
+    act(() => {
+      screen.getByText("Send").click();
+      fixture.connected = true;
+      vi.advanceTimersByTime(SUBMIT_CONNECT_RETRY_INTERVAL_MS);
+    });
+    expect(fixture.sent).toHaveLength(1);
+    expect(fixture.sent[0].type).toBe("start_turn");
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 it("marks a submission the server never received as unsent, not a failed reply", async () => {
   vi.useFakeTimers();
   try {
@@ -1036,6 +1052,9 @@ it("Stop before admission cannot erase another tab's newer same-ID retry", async
       requestSnapshot: original?.requestSnapshot,
     });
     await act(async () => fireEvent.click(screen.getByText("Stop")));
+    fixture.connected = true;
+    await act(async () => vi.advanceTimersByTimeAsync(GIVE_UP_MS));
+    expect(fixture.sent).toHaveLength(0);
     expect(readFailedSubmission("draft:general")?.submissionId)
       .toBe(original?.submissionId);
     expect(screen.getByTestId("submissionFailed").textContent).toBe("true");

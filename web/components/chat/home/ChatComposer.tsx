@@ -101,6 +101,7 @@ type SpaceSelectionCounts = {
 import type { ContextTreeItem } from "./ContextReferenceTree";
 import SelectedResources from "./SelectedResources";
 import { QuotedPassage } from "./QuotedPassage";
+import { notify } from "@/lib/notifications";
 import { isQuoteAttachment, quoteAttachment, quoteText, type QuotePendingAttachment } from "@/lib/quote-attachments";
 import { knowledgeBaseMatches, resolveKnowledgeBaseLabel } from "@/lib/knowledge-helpers";
 import { ComposerInput, type ComposerInputHandle } from "./ComposerInput";
@@ -230,6 +231,7 @@ const SEND_STATE_CLASS: Record<SendState, string> = {
 };
 
 export default memo(function ChatComposer({
+  firstTurn,
   taskSessionId,
   draftTaskIds = [],
   onDraftTaskIdsChange,
@@ -348,6 +350,7 @@ export default memo(function ChatComposer({
   inputHeader,
   showCapabilityChip = true,
 }: {
+  firstTurn?: { key: string; status: "loading" | "failed" | "ready"; retry?: () => void };
   taskSessionId?: string | null;
   draftTaskIds?: string[];
   onDraftTaskIdsChange?: (ids: string[]) => void;
@@ -580,6 +583,7 @@ export default memo(function ChatComposer({
   const CapIcon = activeCap.icon;
 
   const [hasContent, setHasContent] = useState(false);
+  const [waiting, setWaiting] = useState<{ key: string; revision: number; content: string } | null>(null);
   const [moreCapsOpen, setMoreCapsOpen] = useState(false);
   const [lastCapMenuOpen, setLastCapMenuOpen] = useState(capMenuOpen);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -977,6 +981,7 @@ export default memo(function ChatComposer({
   // every keystroke (no `hasContent` in deps), so the memoized ComposerInput
   // doesn't get re-rendered just because we observed a content-empty toggle.
   const handleInputChange = useCallback((val: string) => {
+    setWaiting(null);
     draftTextRef.current = val;
     const next = !!val.trim();
     setHasContent((prev) => (prev === next ? prev : next));
@@ -1000,6 +1005,12 @@ export default memo(function ChatComposer({
       if (isStreaming && !awaitingUserReply && !queueWhileStreaming) return false;
       if (capabilityNeedsConfig && !capabilityConfigConfirmed) {
         onRequestConfigConfirm();
+        return false;
+      }
+      // Keep the editable draft until its default sources have been resolved.
+      if (firstTurn && firstTurn.status !== "ready") {
+        if (firstTurn.status === "failed") firstTurn.retry?.();
+        setWaiting({ key: firstTurn.key, revision: draftRevisionRef.current, content });
         return false;
       }
       onSend(content);
@@ -1027,9 +1038,22 @@ export default memo(function ChatComposer({
       focusTextarea();
       return true;
     },
-    [awaitingUserReply, queueWhileStreaming, capabilityConfigConfirmed, capabilityNeedsConfig,
+    [firstTurn, awaitingUserReply, queueWhileStreaming, capabilityConfigConfirmed, capabilityNeedsConfig,
       cancelDraftSave, enqueueDraftWrite, focusTextarea, isStreaming, onRequestConfigConfirm, onSend],
   );
+
+  useEffect(() => {
+    if (!waiting) return;
+    const unchanged = waiting.key === firstTurn?.key && waiting.revision === draftRevisionRef.current;
+    if (unchanged && firstTurn.status === "loading") return;
+    const timer = window.setTimeout(() => {
+      setWaiting(null);
+      if (!unchanged || waiting.revision !== draftRevisionRef.current) return;
+      if (firstTurn.status === "ready") doSend(waiting.content);
+      else notify(t("guidedLearning.loadKbFailed"), { tone: "error" });
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [waiting, firstTurn, doSend, attachmentSignature, t]);
 
   const { board: taskBoard } = useTaskBoard();
   const linkedTaskIds = taskSessionId
@@ -1823,14 +1847,16 @@ export default memo(function ChatComposer({
                     </button>
                   </Tooltip>
                 ) : null}
-                <Tooltip label={sendTitle} side="top">
+                <Tooltip label={waiting ? t("Loading...") : sendTitle} side="top">
                   <button
                     type="button"
                     onClick={handleSendButtonClick}
-                    disabled={sendState === "idle"}
+                    disabled={sendState === "idle" || !!waiting}
+                    aria-busy={!!waiting}
                     className={`group relative ml-1 inline-grid h-8 w-8 shrink-0 place-items-center rounded-full transition-[background-color,box-shadow,transform] duration-200 active:scale-95 ${SEND_STATE_CLASS[sendState]}`}
-                    aria-label={sendLabel}
+                    aria-label={waiting ? t("Loading...") : sendLabel}
                   >
+                    {waiting && <Loader2 size={16} className="col-start-1 row-start-1 animate-spin" />}
                     {sendState === "streaming" && (
                       // Outside the fill, so "still working" reads at a glance
                       // and dims on hover to hand the control back as "stop".
@@ -1840,7 +1866,7 @@ export default memo(function ChatComposer({
                       size={16}
                       strokeWidth={2.5}
                       className={`col-start-1 row-start-1 transition-[opacity,transform] duration-200 ${
-                        sendState === "streaming"
+                        sendState === "streaming" || waiting
                           ? "scale-50 opacity-0"
                           : "scale-100 opacity-100"
                       }`}

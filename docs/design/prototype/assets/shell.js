@@ -135,7 +135,18 @@
   /* ───────── ⌘K：边打字边筛、关键字标出来、↑↓ 选、回车去；能直接跳到某一项设置 ───────── */
   const ALL = [
     ["常用", [["接着学：两个重要极限", "study.html", "route", "学习路线 · 第 3 关"], ["复习 6 道到期错题", "mistakes.html", "book", "错题本"], ["开始新的学习", "learning.html#new", "plus", "让导师排一条学习路线"], ["导入资料", "library.html#import", "upload", "资料库"], ["问导师", "ask.html", "tutor", "新对话"]]],
-    ["内容", [["两个重要极限", "study.html", "route", "知识点 · 高等数学", "极限"], ["导数入门十分钟", "learning.html#course", "learning", "课程 · 在学", "求导"], ["高等数学-函数与极限.md", "library.html", "file", "资料"], ["特征值与特征向量", "study.html#book", "book", "书 · 线性代数"], ["极限计算专项", "market.html", "market", "学习市场 · 210 人在学"], ["sin 3x / x 为什么是 3", "ask.html", "ask", "对话 · 今天"], ["考研数学一", "kb.html", "db", "知识库"]]],
+    ["内容", [
+      ["两个重要极限", "study.html", "route", "知识点 · 高等数学", "极限"],
+      ["导数入门十分钟", "learning.html#course", "learning", "课程 · 在学", "求导"],
+      ["高等数学-函数与极限.md", "study.html#doc", "file", "资料"],
+      ["极限的直观理解", "study.html#video", "play", "视频"],
+      ["特征值与特征向量", "study.html#book", "book", "书 · 线性代数"],
+      ["极限计算专项", "market.html", "market", "学习市场 · 210 人在学"],
+      ["sin 3x / x 为什么是 3", "ask.html", "ask", "对话 · 今天"],
+      ["考研数学一", "kb.html", "db", "知识库"],
+      ["用自己的话讲一遍：什么是极限", "writing.html", "pen", "写作"],
+      ["笔记本", "library.html#notes", "note", "资料库"],
+    ]],
     ["页面", [["今天", "index.html", "today", "学习"], ["我的学习", "learning.html", "learning", "学习"], ["错题本", "mistakes.html", "book", "学习"], ["问导师", "ask.html", "ask", "学习"], ["学习伙伴", "partners.html", "users", "问导师", "助教 定制"], ["资料库", "library.html", "library", "学习"], ["学习市场", "market.html", "market", "发现"], ["日历", "calendar.html", "calendar", "安排"], ["我做的", "mine.html", "mine", "作者"], ["设置", "settings.html", "settings", ""], ["平台管理", "admin.html", "admin", "管理"]]],
     ["设置项", [["主题", "settings.html#set-theme", "settings", "外观和语言", "深色 浅色 夜间 颜色"], ["界面语言", "settings.html#set-lang", "settings", "外观和语言", "英文 日文 language"], ["减少动画", "settings.html#set-calm", "settings", "外观和语言", "动效 晃眼"], ["每天大约学多久", "settings.html#set-daily", "settings", "学习习惯", "时长 计划"], ["错题复习节奏", "settings.html#set-rhythm", "settings", "学习习惯", "间隔 到期"], ["每天提醒", "settings.html#set-remind", "settings", "学习习惯", "通知 时间"], ["平常用的模型", "settings.html#set-model", "settings", "模型和用量", "推理"], ["改密码", "settings.html#set-pw", "settings", "个人资料", "安全"], ["导师记得的事", "settings.html#memory", "tutor", "设置", "记忆"]]],
   ];
@@ -151,7 +162,12 @@
     }
     const go = (i) => { const x = items[i]; if (!x) return; const [f, h] = x[1].split("#"); if (location.pathname.endsWith("/" + f) && h) { api.close(); setTimeout(() => { if (location.hash === "#" + h) dispatchEvent(new HashChangeEvent("hashchange")); else location.hash = h; }, 30); } else location.href = x[1]; };
     inp.addEventListener("input", () => { act = 0; paint(); });
-    inp.addEventListener("keydown", (e) => { const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (d && items.length) { e.preventDefault(); act = (act + d + items.length) % items.length; paint(); } if (e.key === "Enter") { e.preventDefault(); go(act); } });
+    inp.addEventListener("keydown", (e) => {
+      if (e.isComposing || e.keyCode === 229) return;
+      const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (d && items.length) { e.preventDefault(); act = (act + d + items.length) % items.length; paint(); }
+      if (e.key === "Enter") { e.preventDefault(); go(act); }
+    });
     w.addEventListener("mousedown", (e) => { if (e.target === w) api.close(); });
     w.addEventListener("click", (e) => { if (e.target.closest(".ck-x")) return api.close(); const a = e.target.closest("a[data-i]"); if (a && !e.metaKey) { e.preventDefault(); go(+a.dataset.i); } });
     w.addEventListener("mousemove", (e) => { const a = e.target.closest("a[data-i]"); if (a && +a.dataset.i !== act) { act = +a.dataset.i; $$("a[data-i]", l).forEach((x) => x.classList.toggle("act", x === a)); } });

@@ -87,7 +87,10 @@
   let id = 0; const E = (dd, h, len, c, t, s, o = {}) => ({ id: ++id, d: key(add(T0, dd)), h, len, c, t, s, go: c === "rv" ? "mistakes.html" : "study.html", ...o });
   const EV = [E(-1, 19, 1, "calc", "极限第 2 关", "函数极限的性质", { done: 1 }), E(0, 9.5, .5, "calc", "导数入门 第 1 节", "课程", { done: 1 }), E(0, 10, .5, "rv", "复习 6 道错题", "15 分钟"), E(0, 19, 1, "calc", "极限第 3 关", "两个重要极限"), E(0, 20.25, .5, "calc", "导数入门 第 2 节", "课程"), E(1, 19, 1, "linalg", "特征值 第 2 章", "书", { go: "study.html#book" }), E(2, 19, .75, "rv", "复习 3 道错题", "前一天到期的"), E(3, 19, 1, "calc", "极限第 4 关", "连续的定义"), E(4, 9, 1.5, "prob", "条件概率 第 1 节", "试读"), E(4, 14, 2, "calc", "真题一套", "练习卷", { go: "paper.html" }), E(7, 19, 1, "calc", "极限第 5 关", "间断点的分类"), E(8, 19, 1, "linalg", "特征值 第 3 章", "书", { go: "study.html#book" }), E(9, 19, .5, "rv", "复习 5 道错题", ""), E(-6, 19, 1, "calc", "极限第 1 关", "数列极限", { done: 1 }), E(-5, 19, .75, "calc", "函数的性质", "", { done: 1 }), E(-4, 19.5, .5, "linalg", "矩阵在做什么", "书", { done: 1 }), E(-2, 10, 1, "calc", "等价无穷小", "", { done: 1 })];
   const MIN = { 16: 45, 17: 50, 18: 35, 19: 0, 20: 55, 21: 75, 22: 25 }, mins = (d) => (d > T0 ? null : d.getMonth() === 11 && MIN[d.getDate()] != null ? MIN[d.getDate()] : (d.getDate() * 17 + d.getMonth() * 7) % 9 === 0 ? 0 : 18 + ((d.getDate() * 23 + d.getMonth() * 11) % 58));
-  let view = DT.nav.get("view", "week"), at = T0; const off = new Set(), shown = () => EV.filter((e) => !off.has(e.c)), cv = $("#cv");
+  const requested = new Date(`${DT.nav.get("day")}T00:00:00`);
+  const initialDay = Number.isNaN(requested.getTime()) ? null : requested;
+  let view = DT.nav.get("view", initialDay ? "day" : "week"), at = initialDay || T0;
+  const off = new Set(), shown = () => EV.filter((e) => !off.has(e.c)), cv = $("#cv");
 
   function grid(days) {
     let g = `<div class="week" id="wk" style="grid-template-columns:52px repeat(${days.length}, minmax(${days.length > 1 ? 88 : 200}px, 1fr))"><div class="dh"></div>${days.map((d) => `<div class="dh ${key(d) === key(T0) ? "today" : ""}">周${W[d.getDay()]}<b>${d.getDate()}</b></div>`).join("")}`;

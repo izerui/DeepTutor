@@ -71,7 +71,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     const course = row('market-row', '概率论基础')
     await expect.soft(course).toContainText('从抽球到贝叶斯公式')
     await course.click()
-    await expect.soft(detail).toContainText('Introduction')
+    await expect.soft(detail).toContainText(/简介|Introduction/)
     // The showcase learner has not joined this course; leave it again afterwards.
     const joined = page.waitForResponse(response => response.request().method() === 'POST' && response.url().includes('/join'))
     await detail.getByRole('button', { name: /^(加入学习|Join)/ }).click()
@@ -82,7 +82,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
 
   await test.step('tables and tags keep the prototype corners', async () => {
     await open(page, '/market')
-    const tag = row('market-row', '导数入门十分钟').getByText('You joined', { exact: true })
+    const tag = row('market-row', '导数入门十分钟').getByText(/^(已加入|You joined)$/)
     await shown(page, '/market', tag)
     expect.soft(await tag.evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('6px')
     expect.soft(await page.locator('.dt-table-box').first().evaluate(el => getComputedStyle(el).borderTopLeftRadius)).toBe('12px')
@@ -128,7 +128,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     const id = (Array.isArray(workspaces) ? workspaces : [])[0]?.workspace_id
     expect.soft(id).toBeTruthy()
     await open(page, `/learning/reading/${id}`)
-    const tabs = page.getByRole('tablist', { name: 'Saved reading marks' })
+    const tabs = page.getByRole('tablist', { name: /已保存的阅读标记|Saved reading marks/ })
     await shown(page, `/learning/reading/${id}`, tabs)
     const cut = await tabs.getByRole('tab').evaluateAll(items =>
       // The shared segmented tabs hold the label directly; older tabs wrapped it in a span.
@@ -162,10 +162,10 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     await expect(dialog).toBeHidden()
     await detail.getByRole('button', { name: /^(再做一次|Answer again)$/ }).click()
     await page.getByRole('button', { name: /^(再做一次|Answer again)$/ }).first().click()
-    const key = page.getByRole('button', { name: /^Question 1, Not answered yet/ })
+    const key = page.getByRole('button', { name: /^(问题 1, 尚未作答|Question 1, Not answered yet)/ })
     await expect(key).toBeVisible({ timeout: 30_000 })
     await page.keyboard.press('1')
-    await expect.soft(page.getByRole('button', { name: /^Question 1, Answered/ })).toBeVisible()
+    await expect.soft(page.getByRole('button', { name: /^(问题 1, 已答|Question 1, Answered)/ })).toBeVisible()
     await expect.soft(page.getByRole('timer')).toBeVisible()
   })
 
@@ -241,7 +241,7 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
   await test.step('the book footer keeps its parts apart on a phone', async () => {
     await page.setViewportSize({ width: 375, height: 800 })
     await page.reload()
-    const footer = page.locator('footer').filter({ hasText: /Previous chapter|Next chapter/ }).last()
+    const footer = page.locator('footer').filter({ hasText: /上一章|下一章|Previous chapter|Next chapter/ }).last()
     await footer.waitFor({ timeout: 30_000 })
     // Every text in the footer (chapter names, labels, progress) sits clear of the others.
     const overlaps = await footer.evaluate(el => {
@@ -266,12 +266,12 @@ test('pages with content keep the prototype layout', async ({ browser }) => {
     const greeting = page.getByRole('heading', { level: 1 })
     await shown(page, '/chat', greeting)
     // The closed conversation drawer also says "New chat"; measure the visible bar title.
-    const title = page.getByText('New chat', { exact: true }).locator('visible=true').first()
+    const title = page.getByText(/^(新对话|New chat)$/).locator('visible=true').first()
     const [heading, bar] = [await greeting.boundingBox(), await title.boundingBox()]
     // The greeting starts below the bar's title instead of running up under it.
     expect.soft(heading && bar && heading.y >= bar.y + bar.height).toBe(true)
     // …and ends above the composer instead of running down under it.
-    const composer = await page.getByPlaceholder('How can I help you today?').boundingBox()
+    const composer = await page.getByPlaceholder(/今天我能帮您什么|How can I help you today/).boundingBox()
     expect.soft(heading && composer && heading.y + heading.height <= composer.y).toBe(true)
     await page.setViewportSize({ width: 1440, height: 900 })
   })
