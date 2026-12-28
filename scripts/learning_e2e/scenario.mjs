@@ -50,10 +50,10 @@ async function send(text) {
   await box.press("Enter");
   if (process.env.E2E_PRODUCTION === "1") return;
   await page.waitForTimeout(4000);
-  const retry = page.getByRole("button", { name: "Retry" });
-  if (await retry.isVisible().catch(() => false)) await retry.click();
-  // Or nothing was sent at all, and the words are still in the box.
-  else if ((await box.inputValue().catch(() => "")) === text) await box.press("Enter");
+  // Only recover an intact dev draft. Never click an unrelated Retry button.
+  if ((await box.inputValue()) === text && !(await page.locator('button[aria-busy="true"]').count())) {
+    await box.press("Enter");
+  }
 }
 
 // A dev server compiling a route on first visit can abort that navigation.
@@ -128,13 +128,14 @@ await step("chat quote", async () => {
   await page.getByRole("button", { name: "Remove quoted passage" }).first().waitFor();
   await send("QUOTE-CHECK 为什么这里要令导数为 0？");
   await page.getByText("收到引用").first().waitFor({ timeout: 90000 });
-  const sent = modelRequests().find((r) => (r.body.tools || []).length && lastUserText(r.body).includes("QUOTE-CHECK"));
+  const sent = modelRequests().find((r) => /^QUOTE-CHECK /m.test(lastUserText(r.body)));
   check("model receives the quote labelled before the question",
     sent && /Quoted Passages[\s\S]*第二步[\s\S]*QUOTE-CHECK/.test(lastUserText(sent.body)));
   await page.reload({ waitUntil: "load" });
   await page.getByText("收到引用").first().waitFor({ timeout: 120000 });
-  const main = await page.locator("main").innerText();
-  check("quote survives a reload", main.includes("第二步：令 f'(x)=0") && main.includes("QUOTE-CHECK"));
+  const followup = page.locator('[data-chat-message-role="user"]').filter({ hasText: "QUOTE-CHECK" });
+  const quote = followup.locator("blockquote").filter({ hasText: "第二步：令 f'(x)=0" });
+  check("the follow-up retains its own quote after reload", await quote.isVisible());
   await shot("1-chat-quote");
 });
 
